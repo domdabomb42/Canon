@@ -1,0 +1,174 @@
+{
+  "source": "Independent audit risk cases plus independently stated source-boundary expectations",
+  "known_root_or_masculine_item_canons": [
+    119,
+    122,
+    175,
+    199,
+    236,
+    269,
+    290,
+    344,
+    364,
+    366,
+    441,
+    458,
+    471,
+    484,
+    497,
+    525,
+    530,
+    542,
+    611,
+    656,
+    658,
+    697,
+    706,
+    777,
+    791,
+    833,
+    851,
+    883,
+    999,
+    1041,
+    1042,
+    1050,
+    1051,
+    1063,
+    1095,
+    1125,
+    1131,
+    1146,
+    1196,
+    1202,
+    1264,
+    1283,
+    1286,
+    1312,
+    1315,
+    1323,
+    1324,
+    1326,
+    1331,
+    1333,
+    1336,
+    1344,
+    1355,
+    1356,
+    1362,
+    1372,
+    1376,
+    1379,
+    1391,
+    1398,
+    1401,
+    1413,
+    1434,
+    1438,
+    1504,
+    1512,
+    1518,
+    1572,
+    1594,
+    1611,
+    1620,
+    1622,
+    1629,
+    1641,
+    1672,
+    1683,
+    1684,
+    1720,
+    1741,
+    1745
+  ],
+  "false_empty_paragraph_canons": [
+    35,
+    314,
+    315,
+    547,
+    704,
+    766,
+    878,
+    1129,
+    1607
+  ],
+  "key_cases": {
+    "111": {
+      "latin_clauses": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "english_witness": "historical",
+      "english_must_not_contain": "Ca. 112"
+    },
+    "112": {
+      "english_present": true,
+      "english_clauses": [
+        "p1",
+        "p1i1",
+        "p1i2",
+        "p1i3",
+        "p2"
+      ],
+      "english_p3_absent": true
+    },
+    "230": {
+      "clauses": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "english_terms": [
+        "remuneration",
+        "communion"
+      ]
+    },
+    "604": {
+      "english_only_clause": "p3"
+    },
+    "694": {
+      "item_clauses": [
+        "p1i1",
+        "p1i2",
+        "p1i3"
+      ],
+      "version_relation": "same_2019_amendment_witness"
+    },
+    "695": {
+      "clauses": [
+        "p1",
+        "p2"
+      ],
+      "latin_in_english_page": "p1",
+      "english_paragraph": "p2"
+    },
+    "699": {
+      "clauses": [
+        "p1",
+        "p2"
+      ],
+      "excluded_editorial_term": "Rescriptum"
+    },
+    "700": {
+      "latin_term": "triginta",
+      "english_term": "ten days"
+    },
+    "721": {
+      "corrected_clause": "p3",
+      "raw_marker": "§ 4. Praetera",
+      "corrected_marker": "§ 3. Praetera"
+    },
+    "775": {
+      "english_paragraph": "p2"
+    },
+    "868": {
+      "latin_in_english_page": "p1i2",
+      "latin_only_clause": "p3"
+    },
+    "1673": {
+      "excluded_heading": "Art. 2 - De iure impugnandi matrimonium"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html": {
+      "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "audit_evidence_path": "audit/sources/competentias_2022_en.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html": {
+      "sha256": "750c2561c0a3fb50e1a2d9988083723d911e4ed3ca05780e008ab129b693e329",
+      "audit_evidence_path": "audit/sources/expedit_2023.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html": {
+      "sha256": "8834a6597b436bf6ec93cee36c4c422a853cbef0aaa4ebc9396367544c83a78c",
+      "audit_evidence_path": "audit/sources/communis_2019.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html": {
+      "sha256": "8519c25b3851d28f4b2c3d61abe53eeb19560e40b10af55fba80d5c34a5dfba6",
+      "audit_evidence_path": "audit/sources/authenticum_2020.html"
+    },
+    "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html": {
+      "sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+      "audit_evidence_path": "audit/sources/prelatures_2023.html"
+    },
+    "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html": {
+      "sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+      "audit_evidence_path": "audit/sources/concordia_2016.html"
+    },
+    "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html": {
+      "sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
+      "audit_evidence_path": "audit/sources/recognitum_2022.html"
+    },
+    "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html": {
+      "sha256": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29",
+      "cache_path": "data/raw/instruments/ad_tuendam_fidem_1998.html"
+    },
+    "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html": {
+      "sha256": "ab1830a12ea1dfa559be8198bfda49430f565e0fd2ead15fc14727bce28f906f",
+      "cache_path": "data/raw/instruments/omnium_in_mentem_2009.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html": {
+      "sha256": "fbfd24ba2b4e9f0895867e469af5aa38604640ba55492aa48675934e8e0b1421",
+      "cache_path": "data/raw/instruments/mitis_iudex_2015.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html": {
+      "sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+      "cache_path": "data/raw/instruments/spiritus_domini_2021.html"
+    },
+    "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html": {
+      "sha256": "d820af14f1db27014874c76471ad023723190bfdd6e24a8a0f29728c6e448463",
+      "cache_path": "data/raw/instruments/pascite_gregem_dei_2021.html"
+    }
+  }
+}

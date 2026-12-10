@@ -1,0 +1,26 @@
+{
+  "basis": "Targeted source comparisons recorded by the immutable independent audit; statuses concern selected web witnesses, not law in force or translation accuracy.",
+  "assessments": {
+    "111": {"relation": "latin_newer_than_english", "instrument": "de_concordia_2016"},
+    "112": {"relation": "latin_newer_than_historical_english", "instrument": "de_concordia_2016"},
+    "230": {"relation": "unreviewed_after_text_recovery", "instrument": "spiritus_domini_2021"},
+    "237": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "242": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "265": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "295": {"relation": "latin_newer_than_english", "instrument": "prelatures_2023"},
+    "296": {"relation": "latin_newer_than_english", "instrument": "prelatures_2023"},
+    "579": {"relation": "latin_newer_than_english", "instrument": "authenticum_charismatis_2020"},
+    "604": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "686": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "688": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "694": {"relation": "same_2019_amendment_witness", "instrument": "communis_vita_2019"},
+    "695": {"relation": "mixed_latin_and_english_on_english_page", "instrument": "recognitum_2022"},
+    "699": {"relation": "english_2022_latin_earlier_with_later_editorial_rescript", "instrument": "competentias_2022"},
+    "700": {"relation": "latin_2023_english_2022", "instrument": "expedit_2023"},
+    "775": {"relation": "english_newer_than_latin", "instrument": "competentias_2022"},
+    "868": {"relation": "mixed_latin_and_english_on_english_page", "instrument": "de_concordia_2016"},
+    "1116": {"relation": "latin_newer_than_english", "instrument": "de_concordia_2016"},
+    "1308": {"relation": "both_selected_witnesses_earlier", "instrument": "competentias_2022"},
+    "1310": {"relation": "both_selected_witnesses_earlier", "instrument": "competentias_2022"}
+  }
+}

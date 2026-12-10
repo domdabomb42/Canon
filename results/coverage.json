@@ -1,20 +1,25 @@
 {
   "canons": 1752,
   "latin_canons": 1752,
-  "english_canons": 1751,
-  "clauses": 3133,
+  "english_canons": 1752,
+  "clauses": 3454,
   "structural_canons": 1752,
   "preliminary_semantic_canons": 1,
+  "partial_semantic_canons": 1,
+  "fully_semantic_canons": 0,
+  "semantic_fragments": 2,
+  "elementary_verified_canons": 1,
   "mechanically_verified_semantic_canons": 0,
-  "reference_mentions": 1313,
+  "reference_mentions": 1674,
   "external_legal_mentions": 82,
-  "distinct_dependency_edges": 680,
+  "distinct_dependency_edges": 759,
   "reference_status": {
-    "exists": 1152,
-    "exists_amendment_review_required": 161
+    "exists": 1279,
+    "exists_amendment_review_required": 394,
+    "missing_paragraph_candidate": 1
   },
-  "scc_count": 1746,
-  "cyclic_scc_count": 7,
-  "candidate_findings": 17,
+  "scc_count": 1740,
+  "cyclic_scc_count": 8,
+  "candidate_findings": 18,
   "snapshot_verified": false
 }

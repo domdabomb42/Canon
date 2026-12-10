@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "target_date": "2026-12-10",
+  "snapshot_verified": false,
+  "discovery_source": "Vatican English Code index, data/amendments/index.json",
+  "discovered_links": 47,
+  "mapped_index_links": [
+    {
+      "url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+      "instrument_id": "recognitum_2022",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+      "instrument_id": "recognitum_2022",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "instrument_id": "competentias_2022",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/en/letters/2021/documents/papa-francesco_20210110_lettera-donne-lettorato-accolitato.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/ar/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/fr/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/it/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/pl/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/pt/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/es/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "instrument_id": "spiritus_domini_2021",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/fr/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/de/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/it/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/pt/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/francesco/es/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "instrument_id": "authenticum_charismatis_2020",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+      "instrument_id": "de_concordia_2016",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+      "instrument_id": "de_concordia_2016",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+      "instrument_id": "de_concordia_2016",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/zh_cn/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/zh_tw/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/fr/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/de/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/pl/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/pt/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/content/francesco/es/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "instrument_id": "mitis_iudex_2015",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_en.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_fr.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_ge.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_it.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_lt.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_po.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "https://www.vatican.va/holy_father/benedict_xvi/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici_sp.html",
+      "instrument_id": "omnium_in_mentem_2009",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/fr/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/de/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/hu/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/it/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/la/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/pt/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    },
+    {
+      "url": "http://www.vatican.va/content/john-paul-ii/es/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "status": "language_or_redirect_link_to_reviewed_instrument"
+    }
+  ],
+  "reviewed_instruments": [
+    {
+      "id": "ad_tuendam_fidem_1998",
+      "source_url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+      "source_sha256": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29",
+      "signed_date": "1998-05-18",
+      "effective_date": null,
+      "affected_cic_canons": [
+        750,
+        1371
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Section 4 adds canon 750 §2 and alters canon 1371 n.1; later Book VI revision must be assessed.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "omnium_in_mentem_2009",
+      "source_url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html",
+      "source_sha256": "ab1830a12ea1dfa559be8198bfda49430f565e0fd2ead15fc14727bce28f906f",
+      "signed_date": "2009-10-26",
+      "effective_date": null,
+      "affected_cic_canons": [
+        1008,
+        1009,
+        1086,
+        1117,
+        1124
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Articles 1–5 change the five listed CIC canons.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "mitis_iudex_2015",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "source_sha256": "fbfd24ba2b4e9f0895867e469af5aa38604640ba55492aa48675934e8e0b1421",
+      "signed_date": "2015-08-15",
+      "effective_date": "2015-12-08",
+      "affected_cic_canons": [
+        1671,
+        1672,
+        1673,
+        1674,
+        1675,
+        1676,
+        1677,
+        1678,
+        1679,
+        1680,
+        1681,
+        1682,
+        1683,
+        1684,
+        1685,
+        1686,
+        1687,
+        1688,
+        1689,
+        1690,
+        1691
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Instrument explicitly reforms canons 1671–1691 and states effective date.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "de_concordia_2016",
+      "source_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+      "source_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+      "signed_date": "2016-05-31",
+      "effective_date": null,
+      "affected_cic_canons": [
+        111,
+        112,
+        535,
+        868,
+        1108,
+        1109,
+        1111,
+        1112,
+        1116,
+        1127
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Articles 1–11 replace specified provisions or add paragraphs; effective date needs separate verification.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "communis_vita_2019",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+      "source_sha256": "8834a6597b436bf6ec93cee36c4c422a853cbef0aaa4ebc9396367544c83a78c",
+      "signed_date": "2019-03-19",
+      "effective_date": "2019-04-10",
+      "affected_cic_canons": [
+        694,
+        729
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Articles 1–2 replace canons 694 and 729.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "authenticum_charismatis_2020",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+      "source_sha256": "8519c25b3851d28f4b2c3d61abe53eeb19560e40b10af55fba80d5c34a5dfba6",
+      "signed_date": "2020-11-01",
+      "effective_date": "2020-11-10",
+      "affected_cic_canons": [
+        579
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Replaces canon 579.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "spiritus_domini_2021",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "source_sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+      "signed_date": "2021-01-10",
+      "effective_date": null,
+      "affected_cic_canons": [
+        230
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Replaces canon 230 §1; effective on publication, whose calendar date needs verification.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "pascite_gregem_dei_2021",
+      "source_url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html",
+      "source_sha256": "d820af14f1db27014874c76471ad023723190bfdd6e24a8a0f29728c6e448463",
+      "signed_date": "2021-05-23",
+      "effective_date": "2021-12-08",
+      "affected_cic_canons": [
+        1311,
+        1312,
+        1313,
+        1314,
+        1315,
+        1316,
+        1317,
+        1318,
+        1319,
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1325,
+        1326,
+        1327,
+        1328,
+        1329,
+        1330,
+        1331,
+        1332,
+        1333,
+        1334,
+        1335,
+        1336,
+        1337,
+        1338,
+        1339,
+        1340,
+        1341,
+        1342,
+        1343,
+        1344,
+        1345,
+        1346,
+        1347,
+        1348,
+        1349,
+        1350,
+        1351,
+        1352,
+        1353,
+        1354,
+        1355,
+        1356,
+        1357,
+        1358,
+        1359,
+        1360,
+        1361,
+        1362,
+        1363,
+        1364,
+        1365,
+        1366,
+        1367,
+        1368,
+        1369,
+        1370,
+        1371,
+        1372,
+        1373,
+        1374,
+        1375,
+        1376,
+        1377,
+        1378,
+        1379,
+        1380,
+        1381,
+        1382,
+        1383,
+        1384,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391,
+        1392,
+        1393,
+        1394,
+        1395,
+        1396,
+        1397,
+        1398,
+        1399
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Promulgates revised Book VI and abrogates the prior Book VI on 8 December 2021; provision mapping remains to be collated.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "competentias_2022",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "signed_date": "2022-02-11",
+      "effective_date": "2022-02-15",
+      "affected_cic_canons": [
+        237,
+        242,
+        265,
+        604,
+        686,
+        688,
+        699,
+        700,
+        775,
+        1308,
+        1310
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Articles 1–10 specify these eleven CIC canons; CCEO references are not entered as CIC amendments.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "recognitum_2022",
+      "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+      "source_sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
+      "signed_date": "2022-04-26",
+      "effective_date": "2022-04-26",
+      "affected_cic_canons": [
+        695
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Replaces canon 695 §1; same-day entry into force is stated in the instrument.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "prelatures_2023",
+      "source_url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+      "source_sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+      "signed_date": "2023-08-08",
+      "effective_date": null,
+      "affected_cic_canons": [
+        295,
+        296
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Articles 1–3 modify canon 295 §§1–2 and canon 296; effective date is publication day, not inferred from signature date.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    },
+    {
+      "id": "expedit_2023",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html",
+      "source_sha256": "750c2561c0a3fb50e1a2d9988083723d911e4ed3ca05780e008ab129b693e329",
+      "signed_date": "2023-04-02",
+      "effective_date": "2023-05-07",
+      "affected_cic_canons": [
+        700
+      ],
+      "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
+      "evidence_summary": "Replaces ten days with thirty in canon 700; specifies effective date.",
+      "review_status": "affected_canons_checked_against_instrument",
+      "law_in_force_certified": false
+    }
+  ],
+  "unreviewed_index_links": [],
+  "completeness": "unverified; index is not an exhaustive amendment register",
+  "selection_rule": "No automatic consolidated text or legislative precedence is asserted."
+}

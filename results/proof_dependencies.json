@@ -1,130 +1,610 @@
 {
-  "method": "syntax inventory; kernel assurance requires lake build",
-  "files": [
+  "method": "Lean #print axioms on elaborated declarations plus complete source token gate",
+  "allowed_foundational_axioms": [
+    "propext"
+  ],
+  "declaration_count": 85,
+  "theorem_count": 27,
+  "declarations": [
     {
+      "name": "CanonLaw.BookI.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookI/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookI.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.chunk3",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Generated.lean",
+      "line": 172,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Generated.lean",
+      "line": 218,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Preliminary.isMajor",
+      "kind": "def",
       "file": "CanonLaw/BookI/Preliminary.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": [
-        "major_iff_not_minor"
+      "line": 8,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Preliminary.isMinor",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Preliminary.lean",
+      "line": 10,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Preliminary.major_iff_not_minor",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Preliminary.lean",
+      "line": 12,
+      "axiom_dependencies": [
+        "propext"
       ]
     },
     {
+      "name": "CanonLaw.BookI.Preliminary.isInfant",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Preliminary.lean",
+      "line": 18,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookII/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookII.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk3",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 172,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk4",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 255,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk5",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 338,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk6",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 421,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.chunk7",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 504,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookII.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookII/Generated.lean",
+      "line": 570,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIII.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookIII/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookIII.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookIII/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIII.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookIII/Generated.lean",
+      "line": 99,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookIV/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookIV.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.chunk3",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 172,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.chunk4",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 255,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.chunk5",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 338,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.chunk6",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 421,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookIV.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "line": 444,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookV.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookV/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookV.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookV/Generated.lean",
+      "line": 66,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookVI.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookVI/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookVI.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookVI/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookVI.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookVI/Generated.lean",
+      "line": 101,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookVII.chunk1",
+      "kind": "def",
       "file": "CanonLaw/BookVII/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
-      "file": "CanonLaw/Core/Types.lean",
-      "imports": [],
-      "theorems": []
+      "name": "CanonLaw.BookVII.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
     },
     {
-      "file": "CanonLaw/Proofs/Scenarios.lean",
-      "imports": [
-        "CanonLaw.BookI.Preliminary"
-      ],
-      "theorems": []
+      "name": "CanonLaw.BookVII.chunk3",
+      "kind": "def",
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "line": 172,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.BookVII.chunk4",
+      "kind": "def",
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "line": 255,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookVII.chunk5",
+      "kind": "def",
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "line": 338,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookVII.canons",
+      "kind": "def",
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "line": 374,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIChunk1_covers",
+      "kind": "theorem",
       "file": "CanonLaw/Proofs/Structural.lean",
-      "imports": [],
-      "theorems": [
-        "idsChunk1_covers",
-        "idsChunk2_covers",
-        "idsChunk3_covers",
-        "idsChunk4_covers",
-        "idsChunk5_covers",
-        "idsChunk6_covers",
-        "idsChunk7_covers",
-        "idsChunk8_covers",
-        "idsChunk9_covers",
-        "idsChunk10_covers",
-        "idsChunk11_covers",
-        "idsChunk12_covers",
-        "idsChunk13_covers",
-        "idsChunk14_covers",
-        "idsChunk15_covers",
-        "idsChunk16_covers",
-        "idsChunk17_covers",
-        "idsChunk18_covers",
-        "idsChunk19_covers",
-        "idsChunk20_covers",
-        "idsChunk21_covers",
-        "idsChunk22_covers"
-      ]
+      "line": 12,
+      "axiom_dependencies": []
     },
     {
+      "name": "CanonLaw.Proofs.bookIChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 16,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIChunk3_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 20,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 24,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 28,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk3_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 32,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk4_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 36,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk5_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 40,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk6_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 44,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIChunk7_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 48,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIIChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 52,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIIIChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 56,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 60,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 64,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk3_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 68,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk4_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 72,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk5_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 76,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookIVChunk6_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 80,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 84,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 88,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 92,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIIChunk1_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 96,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIIChunk2_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 100,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIIChunk3_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 104,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIIChunk4_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 108,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.Proofs.bookVIIChunk5_covers",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 112,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk1",
+      "kind": "def",
       "file": "CanonLaw/References/Generated.lean",
-      "imports": [
-        "CanonLaw.Core.Types"
-      ],
-      "theorems": []
+      "line": 6,
+      "axiom_dependencies": []
     },
     {
-      "file": "CanonLaw.lean",
-      "imports": [
-        "CanonLaw.Core.Types",
-        "CanonLaw.BookI.Preliminary",
-        "CanonLaw.BookI.Generated",
-        "CanonLaw.BookII.Generated",
-        "CanonLaw.BookIII.Generated",
-        "CanonLaw.BookIV.Generated",
-        "CanonLaw.BookV.Generated",
-        "CanonLaw.BookVI.Generated",
-        "CanonLaw.BookVII.Generated",
-        "CanonLaw.References.Generated",
-        "CanonLaw.Proofs.Structural",
-        "CanonLaw.Proofs.Scenarios"
-      ],
-      "theorems": []
+      "name": "CanonLaw.References.chunk2",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 89,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk3",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 172,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk4",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 255,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk5",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 338,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk6",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 421,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk7",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 504,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk8",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 587,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk9",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 670,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk10",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 753,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk11",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 836,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk12",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 919,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk13",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1002,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk14",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1085,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk15",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1168,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk16",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1251,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk17",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1334,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk18",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1417,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk19",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1500,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk20",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1583,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.chunk21",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1666,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.References.citations",
+      "kind": "def",
+      "file": "CanonLaw/References/Generated.lean",
+      "line": 1743,
+      "axiom_dependencies": []
     }
   ],
-  "theorem_count": 23,
-  "violations": []
+  "violations": [],
+  "lean_exit_code": 0,
+  "lean_output": "'CanonLaw.BookI.chunk1' does not depend on any axioms\n'CanonLaw.BookI.chunk2' does not depend on any axioms\n'CanonLaw.BookI.chunk3' does not depend on any axioms\n'CanonLaw.BookI.canons' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMajor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMinor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.major_iff_not_minor' depends on axioms: [propext]\n'CanonLaw.BookI.Preliminary.isInfant' does not depend on any axioms\n'CanonLaw.BookII.chunk1' does not depend on any axioms\n'CanonLaw.BookII.chunk2' does not depend on any axioms\n'CanonLaw.BookII.chunk3' does not depend on any axioms\n'CanonLaw.BookII.chunk4' does not depend on any axioms\n'CanonLaw.BookII.chunk5' does not depend on any axioms\n'CanonLaw.BookII.chunk6' does not depend on any axioms\n'CanonLaw.BookII.chunk7' does not depend on any axioms\n'CanonLaw.BookII.canons' does not depend on any axioms\n'CanonLaw.BookIII.chunk1' does not depend on any axioms\n'CanonLaw.BookIII.chunk2' does not depend on any axioms\n'CanonLaw.BookIII.canons' does not depend on any axioms\n'CanonLaw.BookIV.chunk1' does not depend on any axioms\n'CanonLaw.BookIV.chunk2' does not depend on any axioms\n'CanonLaw.BookIV.chunk3' does not depend on any axioms\n'CanonLaw.BookIV.chunk4' does not depend on any axioms\n'CanonLaw.BookIV.chunk5' does not depend on any axioms\n'CanonLaw.BookIV.chunk6' does not depend on any axioms\n'CanonLaw.BookIV.canons' does not depend on any axioms\n'CanonLaw.BookV.chunk1' does not depend on any axioms\n'CanonLaw.BookV.canons' does not depend on any axioms\n'CanonLaw.BookVI.chunk1' does not depend on any axioms\n'CanonLaw.BookVI.chunk2' does not depend on any axioms\n'CanonLaw.BookVI.canons' does not depend on any axioms\n'CanonLaw.BookVII.chunk1' does not depend on any axioms\n'CanonLaw.BookVII.chunk2' does not depend on any axioms\n'CanonLaw.BookVII.chunk3' does not depend on any axioms\n'CanonLaw.BookVII.chunk4' does not depend on any axioms\n'CanonLaw.BookVII.chunk5' does not depend on any axioms\n'CanonLaw.BookVII.canons' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk7_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk5_covers' does not depend on any axioms\n'CanonLaw.References.chunk1' does not depend on any axioms\n'CanonLaw.References.chunk2' does not depend on any axioms\n'CanonLaw.References.chunk3' does not depend on any axioms\n'CanonLaw.References.chunk4' does not depend on any axioms\n'CanonLaw.References.chunk5' does not depend on any axioms\n'CanonLaw.References.chunk6' does not depend on any axioms\n'CanonLaw.References.chunk7' does not depend on any axioms\n'CanonLaw.References.chunk8' does not depend on any axioms\n'CanonLaw.References.chunk9' does not depend on any axioms\n'CanonLaw.References.chunk10' does not depend on any axioms\n'CanonLaw.References.chunk11' does not depend on any axioms\n'CanonLaw.References.chunk12' does not depend on any axioms\n'CanonLaw.References.chunk13' does not depend on any axioms\n'CanonLaw.References.chunk14' does not depend on any axioms\n'CanonLaw.References.chunk15' does not depend on any axioms\n'CanonLaw.References.chunk16' does not depend on any axioms\n'CanonLaw.References.chunk17' does not depend on any axioms\n'CanonLaw.References.chunk18' does not depend on any axioms\n'CanonLaw.References.chunk19' does not depend on any axioms\n'CanonLaw.References.chunk20' does not depend on any axioms\n'CanonLaw.References.chunk21' does not depend on any axioms\n'CanonLaw.References.citations' does not depend on any axioms\n"
 }

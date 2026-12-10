@@ -70,6 +70,18 @@ structure CanonRef where
   item : Option Nat := none
   deriving Repr, DecidableEq
 
+/-- Metadata for a preserved source-page variant; legal force is not inferred. -/
+structure WitnessMeta where
+  key : String
+  versionHint : String
+  sourceUrl : String
+  textSha256 : String
+  spanStart : Nat
+  spanEnd : Nat
+  languageStatus : String
+  editorial : Bool
+  deriving Repr
+
 structure Citation where
   sourceCanon : Nat
   target : CanonRef
@@ -77,6 +89,7 @@ structure Citation where
   sourceUrl : String
   language : String
   structuralCheck : String
+  parseStatus : String := "unreviewed"
   deriving Repr
 
 structure Amendment where
@@ -98,9 +111,11 @@ inductive ClauseStatus where
 
 structure Clause where
   identifier : String
-  latin : String
+  latin : Option String
   english : Option String
   status : ClauseStatus
+  alignmentStatus : String := "unreviewed"
+  englishLanguageStatus : String := "unreviewed"
   deriving Repr
 
 structure Canon where
@@ -112,6 +127,13 @@ structure Canon where
   englishUrl : String
   clauses : Array Clause
   sourceEditionCurrentVerified : Bool := false
+  latinWitnesses : Array WitnessMeta := #[]
+  englishWitnesses : Array WitnessMeta := #[]
+  latinVersionStatus : String := "unreviewed"
+  englishVersionStatus : String := "unreviewed"
+  versionAssessment : String := "unreviewed"
+  hierarchy : List String := []
+  candidateAmendments : List String := []
   deriving Repr
 
 end CanonLaw

@@ -1,0 +1,16 @@
+{
+  "corrections": [
+    {
+      "id": "WEB-721-P3",
+      "canon": "721",
+      "language": "latin",
+      "observed": "§ 4. Praetera",
+      "editorial_reading": "§ 3. Praetera",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 133, PDF page index 163",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
+      "status": "source_web_numbering_correction_recorded_raw_witness_preserved"
+    }
+  ]
+}

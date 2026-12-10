@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ingest import ROOT, refs
+from versions import ledger
 
 RESULTS = ROOT / "results"
 
@@ -57,7 +58,7 @@ def analyze(corpus: dict) -> dict:
     edges = []
     external_mentions = []
     findings = []
-    known_amended = {"112", "230", "295", "296", "579", "695", "700", "838"} | {str(n) for n in range(1311, 1400)}
+    known_amended = {str(n) for entry in ledger()['reviewed_instruments'] for n in entry['affected_cic_canons']}
     for canon in canons:
         source = canon["id"]
         seen = set()
@@ -77,24 +78,30 @@ def analyze(corpus: dict) -> dict:
                                               "surface": match.group(0), "source_url": edition["url"],
                                               "classification": "textual_mention_not_resolved_citation"})
             for ref in refs(edition["text"]):
-                key = (ref["target"], ref["paragraph"], language, ref["surface"])
+                key = (ref["target"], ref["paragraph"], ref.get("item"), language, ref["surface"], ref['source_span']['start'])
                 if key in seen:
                     continue
                 seen.add(key)
                 target = ref["target"]
-                status = "exists" if target in by_id else "missing_canon"
+                status = "unresolved_reference_syntax" if ref['parse_status']!='parsed' else "exists" if target in by_id else "missing_canon"
                 if status == "exists" and ref["paragraph"]:
                     prefix = "p" + ref["paragraph"]
                     if not any(q["id"] == prefix or q["id"].startswith(prefix + "i") for q in by_id[target]["clauses"]):
                         status = "missing_paragraph_candidate"
+                if status == "exists" and ref.get("item"):
+                    suffix='i'+ref['item']
+                    expected=('p'+ref['paragraph']+suffix) if ref['paragraph'] else None
+                    if not any(q['id']==expected or (expected is None and q['id'].endswith(suffix)) for q in by_id[target]['clauses']):
+                        status='missing_item_candidate'
                 if status == "exists" and target in known_amended:
                     status = "exists_amendment_review_required"
-                edge = {"source": source, "target": target, "paragraph": ref["paragraph"], "language": language,
+                edge = {"source": source, "target": target, "paragraph": ref["paragraph"], "item":ref.get("item"),
+                        "parse_status":ref['parse_status'], "source_span":ref['source_span'],"language": language,
                         "surface": ref["surface"], "status": status, "source_url": edition["url"]}
                 edges.append(edge)
-                if target in by_id:
+                if target in by_id and status!='unresolved_reference_syntax':
                     graph[source].add(target)
-                if status.startswith("missing"):
+                if status.startswith("missing") or status=='unresolved_reference_syntax':
                     finding_id = f"REF-{len(findings)+1:05d}"
                     findings.append({"id": finding_id, "category": status, "canons": [source, target],
                                      "source_text": edition["text"], "source_urls": [edition["url"]],
@@ -120,7 +127,7 @@ def analyze(corpus: dict) -> dict:
                              "preliminary_explanation": f"Paragraph numbers {gaps} are absent from extracted clauses.",
                              "remaining_uncertainties": ["manual source inspection needed"],
                              "evidence_kind": "mechanical_candidate_not_proved"})
-        if canon["english_translation_status"] != "unverified_against_current_law":
+        if canon["english_translation_status"] in {"earlier_version_English", "mixed_or_untranslated_English", "unavailable_in_source_page"}:
             findings.append({"id": f"TRANS-{canon['id']}", "category": "translation_version_review",
                              "canons": [canon["id"]], "source_text": canon["latin"]["text"],
                              "source_urls": [canon["latin"]["url"], canon["english"]["url"]],
@@ -144,12 +151,27 @@ def analyze(corpus: dict) -> dict:
                          "preliminary_explanation": "These canons form a directed citation cycle.",
                          "remaining_uncertainties": ["whether the cycle has semantic significance"],
                          "evidence_kind": "graph_candidate_not_proved"})
+    registry=json.loads((ROOT/'data/formalization_registry.json').read_text(encoding='utf-8'))
+    fragments=[]
+    for fragment in registry['fragments']:
+        if fragment['canon'] not in by_id:continue
+        if fragment['source_provision'] not in {q['id'] for q in by_id[fragment['canon']]['clauses']}:
+            raise ValueError(f'Registered source provision absent: {fragment["id"]}')
+        lean=(ROOT/fragment['lean_file']).read_text(encoding='utf-8')
+        for name in fragment['declarations']:
+            if not re.search(r'\b(?:def|theorem|lemma)\s+'+re.escape(name)+r'\b',lean):
+                raise ValueError(f'Registered declaration absent: {name}')
+        fragments.append(fragment)
+    semantic_canons={f['canon'] for f in fragments}
     counts = Counter(e["status"] for e in edges)
     stats = {"canons": len(canons), "latin_canons": sum(c["latin"] is not None and c["latin"]["text"] is not None for c in canons),
              "english_canons": sum(c["english"] is not None and c["english"]["text"] is not None for c in canons),
              "clauses": sum(len(c["clauses"]) for c in canons),
-             "structural_canons": len(canons), "preliminary_semantic_canons": 1,
-             "mechanically_verified_semantic_canons": 0, "reference_mentions": len(edges),
+             "structural_canons": len(canons), "preliminary_semantic_canons": len(semantic_canons),
+             "partial_semantic_canons":len(semantic_canons), "fully_semantic_canons":0,
+             "semantic_fragments":len(fragments),
+             "elementary_verified_canons":len({f['canon'] for f in fragments if f['proof_class'].startswith('elementary')}),
+             "mechanically_verified_semantic_canons": len({f['canon'] for f in fragments if f['substantive_legal_verification']}), "reference_mentions": len(edges),
              "external_legal_mentions": len(external_mentions),
              "distinct_dependency_edges": sum(len(v) for v in graph.values()),
              "reference_status": dict(sorted(counts.items())), "scc_count": len(comps),
@@ -172,7 +194,7 @@ def write(result: dict) -> None:
         for row in result["findings"]:
             writer.writerow({key: json.dumps(value, ensure_ascii=False) if isinstance(value, list) else value for key, value in row.items()})
     lines = ["digraph CanonReferences {"]
-    for e in sorted({(e["source"], e["target"]) for e in result["edges"] if e["status"] != "missing_canon"}, key=lambda pair: tuple(map(int, pair))):
+    for e in sorted({(e["source"], e["target"]) for e in result["edges"] if e["target"] and e["target"].isdigit() and e["status"] != "missing_canon"}, key=lambda pair: tuple(map(int, pair))):
         lines.append(f'  "{e[0]}" -> "{e[1]}";')
     lines.append("}")
     (RESULTS / "dependencies.dot").write_text("\n".join(lines) + "\n", encoding="utf-8")

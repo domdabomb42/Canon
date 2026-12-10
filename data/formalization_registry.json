@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope_note": "Reviewed source-linked declaration fragments; this registry does not certify a current legislative consolidation.",
+  "fragments": [
+    {
+      "id": "canon97-age-major-minor",
+      "canon": "97",
+      "source_provision": "p1",
+      "scope": "completed years are supplied; classifies major and minor age only",
+      "completeness": "complete_local_age_classification_not_whole_canon",
+      "declarations": ["isMajor", "isMinor", "major_iff_not_minor"],
+      "lean_file": "CanonLaw/BookI/Preliminary.lean",
+      "proof_class": "elementary_definitional_age_equivalence",
+      "substantive_legal_verification": false,
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+    },
+    {
+      "id": "canon97-infant-age-fragment",
+      "canon": "97",
+      "source_provision": "p2",
+      "scope": "minor younger than seven; excludes the remaining legal consequences and presumption",
+      "completeness": "partial",
+      "declarations": ["isInfant"],
+      "lean_file": "CanonLaw/BookI/Preliminary.lean",
+      "proof_class": "definition_only",
+      "substantive_legal_verification": false,
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+    }
+  ]
+}
