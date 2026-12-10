@@ -1,0 +1,163 @@
+[
+  {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "path": "audit/sources/aas_1983.pdf",
+    "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "path": "audit/sources/2723afd9b790e6f7.html",
+    "sha256": "f2fa43fa1a0dd8a0cb33e4f577a92ed50f6fb612d1bf76b4afe584b7eb124b15",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "path": "audit/sources/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
+    "path": "audit/sources/5731c0f1a434f7c6.html",
+    "sha256": "7f0c2de1f5decfb17b7332fe641a38bd61b11910098fe23af68620041baa103f",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+    "path": "audit/sources/0cc0464e6845f09c.html",
+    "sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
+    "path": "audit/sources/3f73bcdbf7f179c9.html",
+    "sha256": "d88c35aca419143b7e0f41ded7a2798160c30c10cd4f5ba7b73cafa7872d5aae",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "path": "audit/sources/93c0edb1d6978e26.html",
+    "sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "path": "audit/sources/2aecd4be6318f6b1.html",
+    "sha256": "e421c905320b6ddbb3367ee0127ae03772a247bbef91ee716bb68f99b12e7d12",
+    "matches_production_cache": false,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
+    "path": "audit/sources/ad31b5dacdcd9a00.html",
+    "sha256": "d698995e807fc195267b73ad2b8341cc1373cd62bdb4022b42c717d105f6373f",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "path": "audit/sources/cd8506361572d704.html",
+    "sha256": "a0731fe9d5d0500ecb5d38fb008bd41c4f130bd5b7f1b267d47bbebd80a1fd64",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "path": "audit/sources/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "path": "audit/sources/32944061c9a7ac8d.html",
+    "sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "path": "audit/sources/2c8c22997ae76945.html",
+    "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "path": "audit/sources/8074cb56d53601e7.html",
+    "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+    "path": "audit/sources/0c0ca7af5b981b96.html",
+    "sha256": "8a85a5ec741dbc051f8f23b29a8bec86a9e96cbbba621d83064ab48be2e17d51",
+    "matches_production_cache": true,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "path": "audit/sources/competentias_2022_en.html",
+    "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html",
+    "path": "audit/sources/expedit_2023.html",
+    "sha256": "750c2561c0a3fb50e1a2d9988083723d911e4ed3ca05780e008ab129b693e329",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+    "path": "audit/sources/communis_2019.html",
+    "sha256": "8834a6597b436bf6ec93cee36c4c422a853cbef0aaa4ebc9396367544c83a78c",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+    "path": "audit/sources/authenticum_2020.html",
+    "sha256": "8519c25b3851d28f4b2c3d61abe53eeb19560e40b10af55fba80d5c34a5dfba6",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+    "path": "audit/sources/prelatures_2023.html",
+    "sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+    "path": "audit/sources/concordia_2016.html",
+    "sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "path": "audit/sources/competentias_2022_la.html",
+    "sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  },
+  {
+    "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+    "path": "audit/sources/recognitum_2022.html",
+    "sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
+    "matches_production_cache": null,
+    "audit_date": "2026-12-10"
+  }
+]

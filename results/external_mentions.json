@@ -1,0 +1,658 @@
+[
+  {
+    "canon": "2",
+    "language": "latin",
+    "kind": "liturgical_law",
+    "surface": "leges liturgicae",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "2",
+    "language": "english",
+    "kind": "liturgical_law",
+    "surface": "liturgical laws",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann1-6_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "19",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "22",
+    "language": "latin",
+    "kind": "civil_law",
+    "surface": "Leges civiles",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "89",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "98",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "105",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "110",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "118",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "149",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "149",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "231",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "275",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "276",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "279",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "283",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "283",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "285",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "288",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "ius particulare",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "288",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "436",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "437",
+    "language": "english",
+    "kind": "liturgical_law",
+    "surface": "liturgical laws",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "482",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "492",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "521",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "527",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "535",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "538",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "541",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "553",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "554",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "555",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "555",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "564",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "566",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "668",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "668",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "764",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "925",
+    "language": "english",
+    "kind": "liturgical_law",
+    "surface": "liturgical laws",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "930",
+    "language": "english",
+    "kind": "liturgical_law",
+    "surface": "liturgical laws",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1062",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1071",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1105",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1176",
+    "language": "english",
+    "kind": "liturgical_law",
+    "surface": "liturgical laws",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1177",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1182",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1243",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "Particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1205-1243_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1274",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1276",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1279",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "ius particulare",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1279",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1284",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1284",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1287",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1290",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1299",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1303",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1304",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "Particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1327",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "Lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1327",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1362",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1362",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1470",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1470",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1500",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1509",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1520",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "Lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1520",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "Particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1558",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1561",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1561",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1580",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1653",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "lex particularis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1653",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1671",
+    "language": "latin",
+    "kind": "particular_law",
+    "surface": "ius particulare",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1671",
+    "language": "english",
+    "kind": "particular_law",
+    "surface": "particular law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1714",
+    "language": "latin",
+    "kind": "civil_law",
+    "surface": "lex civilis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1714",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1716",
+    "language": "latin",
+    "kind": "civil_law",
+    "surface": "lex civilis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1716",
+    "language": "latin",
+    "kind": "civil_law",
+    "surface": "lex civilis",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1716",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  },
+  {
+    "canon": "1716",
+    "language": "english",
+    "kind": "civil_law",
+    "surface": "civil law",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "classification": "textual_mention_not_resolved_citation"
+  }
+]

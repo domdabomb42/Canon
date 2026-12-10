@@ -1,0 +1,130 @@
+{
+  "method": "syntax inventory; kernel assurance requires lake build",
+  "files": [
+    {
+      "file": "CanonLaw/BookI/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookI/Preliminary.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": [
+        "major_iff_not_minor"
+      ]
+    },
+    {
+      "file": "CanonLaw/BookII/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookIII/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookV/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookVI/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/Core/Types.lean",
+      "imports": [],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/Proofs/Scenarios.lean",
+      "imports": [
+        "CanonLaw.BookI.Preliminary"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "imports": [],
+      "theorems": [
+        "idsChunk1_covers",
+        "idsChunk2_covers",
+        "idsChunk3_covers",
+        "idsChunk4_covers",
+        "idsChunk5_covers",
+        "idsChunk6_covers",
+        "idsChunk7_covers",
+        "idsChunk8_covers",
+        "idsChunk9_covers",
+        "idsChunk10_covers",
+        "idsChunk11_covers",
+        "idsChunk12_covers",
+        "idsChunk13_covers",
+        "idsChunk14_covers",
+        "idsChunk15_covers",
+        "idsChunk16_covers",
+        "idsChunk17_covers",
+        "idsChunk18_covers",
+        "idsChunk19_covers",
+        "idsChunk20_covers",
+        "idsChunk21_covers",
+        "idsChunk22_covers"
+      ]
+    },
+    {
+      "file": "CanonLaw/References/Generated.lean",
+      "imports": [
+        "CanonLaw.Core.Types"
+      ],
+      "theorems": []
+    },
+    {
+      "file": "CanonLaw.lean",
+      "imports": [
+        "CanonLaw.Core.Types",
+        "CanonLaw.BookI.Preliminary",
+        "CanonLaw.BookI.Generated",
+        "CanonLaw.BookII.Generated",
+        "CanonLaw.BookIII.Generated",
+        "CanonLaw.BookIV.Generated",
+        "CanonLaw.BookV.Generated",
+        "CanonLaw.BookVI.Generated",
+        "CanonLaw.BookVII.Generated",
+        "CanonLaw.References.Generated",
+        "CanonLaw.Proofs.Structural",
+        "CanonLaw.Proofs.Scenarios"
+      ],
+      "theorems": []
+    }
+  ],
+  "theorem_count": 23,
+  "violations": []
+}

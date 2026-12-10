@@ -1,0 +1,108 @@
+{
+  "runs": [
+    {
+      "command": [
+        "tools/ingest.py",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"latin\": 1752,\n  \"english\": 1752,\n  \"union\": 1752,\n  \"source_pages\": 50\n}\n"
+    },
+    {
+      "command": [
+        "tools/analyze.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"canons\": 1752,\n  \"latin_canons\": 1752,\n  \"english_canons\": 1751,\n  \"clauses\": 3133,\n  \"structural_canons\": 1752,\n  \"preliminary_semantic_canons\": 1,\n  \"mechanically_verified_semantic_canons\": 0,\n  \"reference_mentions\": 1313,\n  \"external_legal_mentions\": 82,\n  \"distinct_dependency_edges\": 680,\n  \"reference_status\": {\n    \"exists\": 1152,\n    \"exists_amendment_review_required\": 161\n  },\n  \"scc_count\": 1746,\n  \"cyclic_scc_count\": 7,\n  \"candidate_findings\": 17,\n  \"snapshot_verified\": false\n}\n"
+    },
+    {
+      "command": [
+        "tools/generate_lean.py"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "files": [
+    {
+      "file": "data/processed/corpus.json",
+      "byte_identical": true
+    },
+    {
+      "file": "data/processed/sources.json",
+      "byte_identical": true
+    },
+    {
+      "file": "data/amendments/index.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/candidates.csv",
+      "byte_identical": true
+    },
+    {
+      "file": "results/candidates.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/coverage.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/cycles.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/dependencies.dot",
+      "byte_identical": true
+    },
+    {
+      "file": "results/external_mentions.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/references.json",
+      "byte_identical": true
+    },
+    {
+      "file": "results/scc.json",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookI/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookII/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookIII/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookIV/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookV/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookVI/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/BookVII/Generated.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "byte_identical": true
+    },
+    {
+      "file": "CanonLaw/References/Generated.lean",
+      "byte_identical": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "canon_rows": 1752,
+  "proof_rows": 26,
+  "finding_rows": 17,
+  "issues": 14,
+  "targeted_manual_canons": 54,
+  "production_unchanged": true,
+  "changed_source_comparison": [
+    {
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "byte_identical": false,
+      "visible_text_equal": true
+    }
+  ]
+}

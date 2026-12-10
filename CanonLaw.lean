@@ -1,0 +1,12 @@
+import CanonLaw.Core.Types
+import CanonLaw.BookI.Preliminary
+import CanonLaw.BookI.Generated
+import CanonLaw.BookII.Generated
+import CanonLaw.BookIII.Generated
+import CanonLaw.BookIV.Generated
+import CanonLaw.BookV.Generated
+import CanonLaw.BookVI.Generated
+import CanonLaw.BookVII.Generated
+import CanonLaw.References.Generated
+import CanonLaw.Proofs.Structural
+import CanonLaw.Proofs.Scenarios

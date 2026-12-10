@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "C:\\Users\\jklus\\.elan\\bin\\lake.exe",
+      "build"
+    ],
+    "exit_code": 0,
+    "log": "audit/build.log"
+  },
+  {
+    "command": [
+      "C:\\Program Files\\Python310\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "log": "audit/tests.log"
+  },
+  {
+    "command": [
+      "C:\\Users\\jklus\\.elan\\bin\\lake.exe",
+      "env",
+      "lean",
+      "audit/Inspect.lean"
+    ],
+    "exit_code": 0,
+    "log": "audit/lean_inspection.log"
+  }
+]

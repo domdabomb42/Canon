@@ -1,0 +1,18 @@
+.lake/
+__pycache__/
+*.pyc
+.reference-lean-us-law/
+# Vatican source pages and derived full text are local research artifacts.
+data/raw/
+data/processed/corpus.json
+CanonLaw/Book*/Generated.lean
+CanonLaw/References/Generated.lean
+results/candidates.json
+results/candidates.csv
+# Audit source witnesses and isolated full-text reproduction remain local.
+audit/sources/
+audit/reproduction/
+audit/selected_canons.json
+audit/source_block_diagnostics.json
+audit/aas_1983_page_133.png
+audit/aas_1983_page_133.txt

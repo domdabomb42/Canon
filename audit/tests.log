@@ -1,0 +1,13 @@
+test_all_clauses_traceable (test_pipeline.CorpusTests) ... ok
+test_amended_text_is_not_mislabelled_translation (test_pipeline.CorpusTests) ... ok
+test_complete_source_editions (test_pipeline.CorpusTests) ... ok
+test_mutation_broken_citation (test_pipeline.CorpusTests) ... ok
+test_mutation_missing_paragraph (test_pipeline.CorpusTests) ... ok
+test_paragraph_parser (test_pipeline.CorpusTests) ... ok
+test_reference_parser (test_pipeline.CorpusTests) ... ok
+test_selected_text_occurs_in_cached_source (test_pipeline.CorpusTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.446s
+
+OK

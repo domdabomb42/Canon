@@ -1,0 +1,193 @@
+{
+  "audit_date": "2026-12-10",
+  "expected_canon_range": [
+    1,
+    1752
+  ],
+  "canons_acquired_with_nonempty_latin": {
+    "count": 1752,
+    "denominator": 1752,
+    "percent": 100.0,
+    "meaning": "Nonempty selected Latin field, not certified complete or current text."
+  },
+  "canons_with_nonempty_english": {
+    "count": 1751,
+    "denominator": 1752,
+    "percent": 99.942922,
+    "meaning": "Selected fields; English 112 is present historically in source but misattributed by parser."
+  },
+  "canons_structurally_represented_as_records": {
+    "count": 1752,
+    "denominator": 1752,
+    "percent": 100.0,
+    "meaning": "ID-bearing records, not complete accurate subdivision coverage."
+  },
+  "canons_with_partial_semantic_model": {
+    "count": 1,
+    "denominator": 1752,
+    "percent": 0.057078,
+    "meaning": "Canon 97 only; supplied completed-year age classifications."
+  },
+  "canons_fully_semantically_formalized": {
+    "count": 0,
+    "denominator": 1752,
+    "percent": 0.0,
+    "meaning": "No whole canon fully modeled."
+  },
+  "source_subdivisions_touched_by_semantics": {
+    "count": 2,
+    "denominator": null,
+    "percent": null,
+    "meaning": "97 §1 and part of §2. True total canonical subdivision denominator not established."
+  },
+  "source_subdivisions_with_complete_local_age_rule": {
+    "count": 1,
+    "denominator": null,
+    "percent": null,
+    "meaning": "97 §1 age classification, assuming completed years are supplied. Not a calendar-age computation."
+  },
+  "generated_clause_records_touched_by_semantics": {
+    "count": 2,
+    "denominator": 3133,
+    "percent": 0.063837,
+    "meaning": "Diagnostic implementation denominator only; 3133 is not a validated canonical subdivision count."
+  },
+  "canons_with_elementary_verified_property": {
+    "count": 1,
+    "denominator": 1752,
+    "percent": 0.057078,
+    "meaning": "97 §1: major iff not minor; elementary definitional arithmetic, not substantive legal verification."
+  },
+  "canons_with_substantive_verified_legal_property": {
+    "count": 0,
+    "denominator": 1752,
+    "percent": 0.0,
+    "meaning": "No legally substantive verification theorem identified."
+  },
+  "canons_independently_audited_automatically": {
+    "count": 1752,
+    "denominator": 1752,
+    "percent": 100.0,
+    "meaning": "All IDs, generated Latin, stored subdivisions and graph data scanned."
+  },
+  "canons_with_targeted_manual_review": {
+    "count": 54,
+    "denominator": 1752,
+    "percent": 3.082192,
+    "meaning": "Exact scope and IDs in manual_review_scope.json; not full-source certification."
+  },
+  "canons_with_all_existing_semantics_audited": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0,
+    "meaning": "All implemented semantic canons, not all Code canons."
+  },
+  "canons_with_unresolved_interpretations": {
+    "count": null,
+    "denominator": 1752,
+    "percent": null,
+    "meaning": "Unknown: no exhaustive interpretive catalog exists. Absence of semantics is not itself an interpretive dispute."
+  },
+  "named_lean_theorems": {
+    "count": 23,
+    "denominator": null,
+    "percent": null,
+    "meaning": "All project theorem/lemma declarations; excludes generated compiler declarations and anonymous examples."
+  },
+  "named_theorems_audited": {
+    "count": 23,
+    "denominator": 23,
+    "percent": 100.0,
+    "meaning": "Source review, kernel compilation and #print axioms."
+  },
+  "literal_id_list_theorems": {
+    "count": 22,
+    "denominator": 23,
+    "percent": 95.652174,
+    "meaning": "Separate natural-number lists."
+  },
+  "elementary_age_theorems": {
+    "count": 1,
+    "denominator": 23,
+    "percent": 4.347826,
+    "meaning": "Canon 97 definitional equivalence."
+  },
+  "substantive_verification_theorems": {
+    "count": 0,
+    "denominator": 23,
+    "percent": 0.0,
+    "meaning": "None."
+  },
+  "anonymous_examples": {
+    "count": 3,
+    "denominator": null,
+    "percent": null,
+    "meaning": "Closed arithmetic boundary examples, reviewed separately."
+  },
+  "reported_candidates": {
+    "count": 17,
+    "denominator": null,
+    "percent": null,
+    "meaning": "9 translation + 1 numbering + 7 citation-cycle candidates."
+  },
+  "reported_candidates_reviewed": {
+    "count": 17,
+    "denominator": 17,
+    "percent": 100.0,
+    "meaning": "All independently disposed."
+  },
+  "confirmed_reported_observations": {
+    "count": 13,
+    "denominator": 17,
+    "percent": 76.470588,
+    "meaning": "6 version mismatches + 1 web-numbering error + 6 ordinary citation cycles; NOT 13 legal errors."
+  },
+  "rejected_as_stated": {
+    "count": 3,
+    "denominator": 17,
+    "percent": 17.647059,
+    "meaning": "TRANS-112 source absence; TRANS-694 earlier version; CYCLE-002 operative-canon self-loop."
+  },
+  "reclassified": {
+    "count": 1,
+    "denominator": 17,
+    "percent": 5.882353,
+    "meaning": "TRANS-868 mixed-language/incomplete witness."
+  },
+  "verified_legal_conflicts": {
+    "count": 0,
+    "denominator": 17,
+    "percent": 0.0,
+    "meaning": "No model-level or canon-law contradiction verified; no such theorem exists."
+  },
+  "stored_clause_records": 3133,
+  "reference_rows": 1313,
+  "unique_graph_edges": 680,
+  "scc_count": 1746,
+  "cyclic_scc_count_in_extracted_graph": 7,
+  "external_phrase_mentions": 82,
+  "all_generated_clause_statuses": "structuralOnly",
+  "source_manifest_pages": 50,
+  "raw_html_files_including_indexes": 52,
+  "fresh_source_checks": {
+    "total_documents": 23,
+    "existing_page_urls": 14,
+    "byte_identical_to_cache": 13,
+    "one_byte_different_page_visible_text_equal": true,
+    "additional_primary_documents": 9
+  },
+  "cached_reproduction": {
+    "artifacts_compared": 20,
+    "byte_identical": 20
+  },
+  "issue_severity_counts": {
+    "HIGH": 5,
+    "MEDIUM": 9
+  },
+  "limitations": [
+    "No comprehensive current-law certification.",
+    "No independent denominator for actual canonical subdivisions.",
+    "Manual source review is targeted, not exhaustive.",
+    "Source-note token scan is triage and is not counted as confirmed corruption."
+  ]
+}

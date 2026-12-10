@@ -1,0 +1,207 @@
+{
+  "reference_probes": [
+    {
+      "id": "comma_before_paragraph",
+      "input": "can. 97, § 99",
+      "expected": "The absent paragraph 99 must be checked, not only canon 97.",
+      "actual": [
+        {
+          "target": "97",
+          "paragraph": null,
+          "surface": "can. 97"
+        }
+      ]
+    },
+    {
+      "id": "canonical_list",
+      "input": "cann. 284, 285, §§ 3 et 4, 286, 287, § 2",
+      "expected": "Targets 284, 285, 286, 287; paragraph qualifiers on 285 and 287.",
+      "actual": [
+        {
+          "target": "284",
+          "paragraph": null,
+          "surface": "cann. 284"
+        }
+      ]
+    },
+    {
+      "id": "list_missing_second_target",
+      "input": "cann. 97 et 9999",
+      "expected": "Target 9999 must be checked.",
+      "actual": [
+        {
+          "target": "97",
+          "paragraph": null,
+          "surface": "cann. 97"
+        }
+      ]
+    },
+    {
+      "id": "long_range",
+      "input": "cann. 1-100",
+      "expected": "All 100 canon targets or an explicit unresolved-range result.",
+      "actual": [
+        {
+          "target": "1",
+          "paragraph": null,
+          "surface": "cann. 1-100"
+        }
+      ]
+    },
+    {
+      "id": "nonbreaking_hyphen",
+      "input": "cann. 1331‑1333",
+      "expected": "Targets 1331, 1332, 1333.",
+      "actual": [
+        {
+          "target": "1331",
+          "paragraph": null,
+          "surface": "cann. 1331"
+        }
+      ]
+    },
+    {
+      "id": "item_reference",
+      "input": "can. 1303 § 1, 2°",
+      "expected": "Preserve item 2 as well as paragraph 1.",
+      "actual": [
+        {
+          "target": "1303",
+          "paragraph": "1",
+          "surface": "can. 1303 § 1"
+        }
+      ]
+    },
+    {
+      "id": "plain_missing_target_control",
+      "input": "can. 9999",
+      "expected": "Target 9999.",
+      "actual": [
+        {
+          "target": "9999",
+          "paragraph": null,
+          "surface": "can. 9999"
+        }
+      ]
+    },
+    {
+      "id": "plain_missing_paragraph_control",
+      "input": "can. 97 § 99",
+      "expected": "Canon 97 paragraph 99.",
+      "actual": [
+        {
+          "target": "97",
+          "paragraph": "99",
+          "surface": "can. 97 § 99"
+        }
+      ]
+    }
+  ],
+  "mutation_probes": [
+    {
+      "id": "comma_missing_paragraph",
+      "injected": "can. 97, § 99",
+      "output_edges": [
+        {
+          "source": "1",
+          "target": "97",
+          "paragraph": null,
+          "language": "latin",
+          "surface": "can. 97",
+          "status": "exists",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+        }
+      ],
+      "any_missing_finding": false
+    },
+    {
+      "id": "second_missing_canon",
+      "injected": "cann. 97 et 9999",
+      "output_edges": [
+        {
+          "source": "1",
+          "target": "97",
+          "paragraph": null,
+          "language": "latin",
+          "surface": "cann. 97",
+          "status": "exists",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+        }
+      ],
+      "any_missing_finding": false
+    },
+    {
+      "id": "invented_paragraph_accepted",
+      "injected": "can. 35 § 1",
+      "output_edges": [
+        {
+          "source": "1",
+          "target": "35",
+          "paragraph": "1",
+          "language": "latin",
+          "surface": "can. 35 § 1",
+          "status": "exists",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+        }
+      ],
+      "any_missing_finding": false
+    }
+  ],
+  "subdivision_probes": [
+    {
+      "input": "Actus ... firmo praescripto can. 76, § 1.",
+      "output": [
+        {
+          "id": "preamble",
+          "text": "Actus ... firmo praescripto can. 76,"
+        },
+        {
+          "id": "p1",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "input": "Praescriptioni obnoxia non sunt: 1° first; 2° second.",
+      "output": [
+        {
+          "id": "main",
+          "text": "Praescriptioni obnoxia non sunt: 1° first; 2° second."
+        }
+      ]
+    },
+    {
+      "input": "§ 1. Categories: 1º first; 2º second.",
+      "output": [
+        {
+          "id": "p1",
+          "text": "Categories: 1º first; 2º second."
+        }
+      ]
+    },
+    {
+      "input": "§ 1. Categories: 1) first; 2) second.",
+      "output": [
+        {
+          "id": "p1",
+          "text": "Categories: 1) first; 2) second."
+        }
+      ]
+    }
+  ],
+  "incomplete_proof_gate_probes": [
+    {
+      "input": "theorem bogus : False := by\n  exact sorry\n",
+      "flagged": false
+    },
+    {
+      "input": "private axiom bogus : False\n",
+      "flagged": false
+    },
+    {
+      "input": "theorem bogus : False := by sorry\n",
+      "flagged": true
+    }
+  ],
+  "semantic_count_after_removing_97": 1
+}

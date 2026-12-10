@@ -1,0 +1,136 @@
+{
+  "theorems": [
+    {
+      "name": "CanonLaw.BookI.Preliminary.major_iff_not_minor",
+      "file": "CanonLaw/BookI/Preliminary.lean",
+      "line": 12
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk1_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 5
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk2_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 9
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk3_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 13
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk4_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 17
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk5_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 21
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk6_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 25
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk7_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 29
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk8_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 33
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk9_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 37
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk10_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 41
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk11_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 45
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk12_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 49
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk13_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 53
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk14_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 57
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk15_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 61
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk16_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 65
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk17_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 69
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk18_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 73
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk19_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 77
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk20_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 81
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk21_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 85
+    },
+    {
+      "name": "CanonLaw.Proofs.idsChunk22_covers",
+      "file": "CanonLaw/Proofs/Structural.lean",
+      "line": 89
+    }
+  ],
+  "examples": [
+    {
+      "file": "CanonLaw/Proofs/Scenarios.lean",
+      "line": 6,
+      "statement": "example : CanonLaw.BookI.Preliminary.isMinor 17 := by"
+    },
+    {
+      "file": "CanonLaw/Proofs/Scenarios.lean",
+      "line": 8,
+      "statement": "example : CanonLaw.BookI.Preliminary.isMajor 18 := by"
+    },
+    {
+      "file": "CanonLaw/Proofs/Scenarios.lean",
+      "line": 10,
+      "statement": "example : \u00ac CanonLaw.BookI.Preliminary.isInfant 7 := by"
+    }
+  ]
+}
