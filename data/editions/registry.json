@@ -1,0 +1,676 @@
+{
+  "schema_version": 1,
+  "review_method": "assistant_read_primary_witnesses; no independent canonical approval",
+  "scope": "Provision wording and expressly recorded replacement events; incomplete historical inventory",
+  "law_in_force_certified": false,
+  "sources": {
+    "competentias_2022_la": {
+      "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "cache_path": "data/raw/instruments/competentias_2022_la.html",
+      "page_language": "la",
+      "encoding": "utf-8"
+    },
+    "competentias_2022": {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "cache_path": "data/raw/instruments/competentias_2022.html",
+      "page_language": "en",
+      "encoding": "utf-8"
+    },
+    "expedit_2023": {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html",
+      "sha256": "750c2561c0a3fb50e1a2d9988083723d911e4ed3ca05780e008ab129b693e329",
+      "cache_path": "data/raw/instruments/expedit_2023.html",
+      "page_language": "en",
+      "encoding": "utf-8"
+    },
+    "recognitum_2022": {
+      "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+      "sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
+      "cache_path": "data/raw/instruments/recognitum_2022.html",
+      "page_language": "la",
+      "encoding": "utf-8"
+    }
+  },
+  "instruments": {
+    "competentias_2022": {
+      "effective_date": "2022-02-15",
+      "date_basis": "explicit_calendar_date_in_instrument",
+      "date_evidence": [
+        {
+          "source_id": "competentias_2022_la",
+          "slice": {
+            "paragraph_index": 58,
+            "start": 0,
+            "end": 375,
+            "sha256": "ba80e8b4b0903163c45e04cff333a9be637cbf6d2f50bdb39ee34341eb29af9a"
+          }
+        },
+        {
+          "source_id": "competentias_2022",
+          "slice": {
+            "paragraph_index": 57,
+            "start": 0,
+            "end": 391,
+            "sha256": "c81f96c625bfc47325891301e1a3655dde6e0c58a7ae7ac70962259ba2224e9c"
+          }
+        }
+      ],
+      "promulgation_date": null
+    },
+    "expedit_2023": {
+      "effective_date": "2023-05-07",
+      "date_basis": "explicit_calendar_date_in_instrument",
+      "date_evidence": [
+        {
+          "source_id": "expedit_2023",
+          "slice": {
+            "paragraph_index": 12,
+            "start": 0,
+            "end": 394,
+            "sha256": "10e1af503d05a034c025fa6c962fb7e5653458e2db741dfd2d0d86c7584ecd56"
+          }
+        }
+      ],
+      "promulgation_date": null
+    },
+    "recognitum_2022": {
+      "effective_date": null,
+      "date_basis": "publication_day_not_independently_established",
+      "date_evidence": [
+        {
+          "source_id": "recognitum_2022",
+          "slice": {
+            "paragraph_index": 9,
+            "start": 0,
+            "end": 353,
+            "sha256": "454083749e68ee93caf19b75dc419205833a5c3074dcd189de72ef3b8edd36ae"
+          }
+        }
+      ],
+      "promulgation_date": null
+    }
+  },
+  "versions": [
+    {
+      "id": "CIC:237:p2:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 237,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 11,
+              "start": 5,
+              "end": 285,
+              "sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+            }
+          ],
+          "text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 10,
+              "start": 4,
+              "end": 267,
+              "sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+            }
+          ],
+          "text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+        }
+      ]
+    },
+    {
+      "id": "CIC:242:p1:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 242,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "2",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 14,
+              "start": 5,
+              "end": 438,
+              "sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+            }
+          ],
+          "text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 13,
+              "start": 4,
+              "end": 491,
+              "sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
+            }
+          ],
+          "text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
+        }
+      ]
+    },
+    {
+      "id": "CIC:265:whole:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 265,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 338,
+              "sha256": "13013db5e8b59c9a498b7e0d4667b547be8bd7e85d570c120176afb99c97ed22"
+            }
+          ],
+          "text_sha256": "13013db5e8b59c9a498b7e0d4667b547be8bd7e85d570c120176afb99c97ed22"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 335,
+              "sha256": "b42845775c1ad878c91461f8789820d116a0fe0e8e45d0f599baafc3c660dfc6"
+            }
+          ],
+          "text_sha256": "b42845775c1ad878c91461f8789820d116a0fe0e8e45d0f599baafc3c660dfc6"
+        }
+      ]
+    },
+    {
+      "id": "CIC:604:p3:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 604,
+        "paragraph": 3,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "4",
+      "operation": "insert",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 20,
+              "start": 5,
+              "end": 231,
+              "sha256": "180fa64c0b00531a3977dff8e5469a7e9304aa959ecfe6bc7115630340c3a3bf"
+            }
+          ],
+          "text_sha256": "180fa64c0b00531a3977dff8e5469a7e9304aa959ecfe6bc7115630340c3a3bf"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 19,
+              "start": 4,
+              "end": 223,
+              "sha256": "d36fc05226311627f8606f786bc64e52c3033645b17d620b309948ab679d8ea9"
+            }
+          ],
+          "text_sha256": "d36fc05226311627f8606f786bc64e52c3033645b17d620b309948ab679d8ea9"
+        }
+      ]
+    },
+    {
+      "id": "CIC:686:p1:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 686,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "5",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 23,
+              "start": 20,
+              "end": 427,
+              "sha256": "7cd908a1b6e4d7d94e31e0d9b44bd344cb244832f4032adfca550fababb8f836"
+            }
+          ],
+          "text_sha256": "7cd908a1b6e4d7d94e31e0d9b44bd344cb244832f4032adfca550fababb8f836"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 22,
+              "start": 19,
+              "end": 470,
+              "sha256": "ed689f5b37c3174642480cf8439d64f6d165579d540c80bf0bfaf7be1f806f1a"
+            }
+          ],
+          "text_sha256": "ed689f5b37c3174642480cf8439d64f6d165579d540c80bf0bfaf7be1f806f1a"
+        }
+      ]
+    },
+    {
+      "id": "CIC:688:p2:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 688,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "6",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 28,
+              "start": 20,
+              "end": 311,
+              "sha256": "5f6a7912072e090ff0497d82021504fc7ac089fefaba4b7acb81ff9baf2482ae"
+            }
+          ],
+          "text_sha256": "5f6a7912072e090ff0497d82021504fc7ac089fefaba4b7acb81ff9baf2482ae"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 27,
+              "start": 19,
+              "end": 373,
+              "sha256": "903809440917d319b536da1c5cc0cccbbbdd28e9115256754fc6d2b3fcab27df"
+            }
+          ],
+          "text_sha256": "903809440917d319b536da1c5cc0cccbbbdd28e9115256754fc6d2b3fcab27df"
+        }
+      ]
+    },
+    {
+      "id": "CIC:699:p2:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 699,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "7",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 33,
+              "start": 20,
+              "end": 166,
+              "sha256": "f37bdc1feebce1b1831f8816e466114af0d7bdba66a78b7ec3759d2487d4486c"
+            }
+          ],
+          "text_sha256": "f37bdc1feebce1b1831f8816e466114af0d7bdba66a78b7ec3759d2487d4486c"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 32,
+              "start": 19,
+              "end": 169,
+              "sha256": "1ccc628857ad7e7ac1fcf79d4c696d5ce9ec5e40712260964f1f053f32d325b6"
+            }
+          ],
+          "text_sha256": "1ccc628857ad7e7ac1fcf79d4c696d5ce9ec5e40712260964f1f053f32d325b6"
+        }
+      ]
+    },
+    {
+      "id": "CIC:700:whole:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 700,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "7",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 34,
+              "start": 16,
+              "end": 311,
+              "sha256": "aa6380aedd5979bd0f31e453012e54ac93c3528acf9fe883097cc9aeda9b2c79"
+            }
+          ],
+          "text_sha256": "aa6380aedd5979bd0f31e453012e54ac93c3528acf9fe883097cc9aeda9b2c79"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 33,
+              "start": 16,
+              "end": 366,
+              "sha256": "53b6211aaa7e5c39f46ee49cc2e68ed8d02d721a6decdf8d7ca163a555c074c7"
+            }
+          ],
+          "text_sha256": "53b6211aaa7e5c39f46ee49cc2e68ed8d02d721a6decdf8d7ca163a555c074c7"
+        }
+      ]
+    },
+    {
+      "id": "CIC:775:p2:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 775,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "8",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 40,
+              "start": 5,
+              "end": 145,
+              "sha256": "fd784b5b6d651bc9b10910dda73b30e557c2dfcfad5cda330ae06ea674e049c0"
+            }
+          ],
+          "text_sha256": "fd784b5b6d651bc9b10910dda73b30e557c2dfcfad5cda330ae06ea674e049c0"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 39,
+              "start": 4,
+              "end": 171,
+              "sha256": "213b2929ed5ca930dfe241ecbb61601fd241dc2f60b94a79a3b48411f98f92d8"
+            }
+          ],
+          "text_sha256": "213b2929ed5ca930dfe241ecbb61601fd241dc2f60b94a79a3b48411f98f92d8"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1308:whole:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 1308,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "9",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 43,
+              "start": 16,
+              "end": 219,
+              "sha256": "2da9a82859c6b10da8a63e1d7356c24a59d449a7e0fdf3247feb8b66240903b5"
+            },
+            {
+              "paragraph_index": 44,
+              "start": 0,
+              "end": 302,
+              "sha256": "73632aef0669e2634fcd0d60e43b18e3f7adcd8543d9296b6aa004280fa2bb11"
+            },
+            {
+              "paragraph_index": 45,
+              "start": 0,
+              "end": 199,
+              "sha256": "9bea9332724c9403ccd39d1a5a60c7b0f2fc5af0bed757e195d327cac106f3b1"
+            },
+            {
+              "paragraph_index": 46,
+              "start": 0,
+              "end": 149,
+              "sha256": "11f8c7d283e4cfc2132ea62e546a3313aea0ff380a6815da07175c6b2ee4fa27"
+            }
+          ],
+          "text_sha256": "87d1c84aa714194f08b746a57f2809becb0c58bcb19a59985b59044f085523c7"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 42,
+              "start": 16,
+              "end": 249,
+              "sha256": "b22e71cd2b6252a0e773806109570fd00359195a3c66b9ba01ab30db66c04b04"
+            },
+            {
+              "paragraph_index": 43,
+              "start": 0,
+              "end": 356,
+              "sha256": "9a078f1c051591f3ae097b63c3f98ecb6d5ff06fd5e6cdcca3c7b3f6c3f6131a"
+            },
+            {
+              "paragraph_index": 44,
+              "start": 0,
+              "end": 226,
+              "sha256": "a9fe6ff84e0c5f2255813bf9ba67bfb3e5ced2633751472f4f49e4a6b64f91eb"
+            },
+            {
+              "paragraph_index": 45,
+              "start": 0,
+              "end": 150,
+              "sha256": "28b491a798cfe28dd7291d4cdde382cff5c1720a1a6b383cca141fd13215063b"
+            }
+          ],
+          "text_sha256": "3577157dd433040d7963aceb46589e3531b49850398e8d6bc9d617d0aca14439"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1310:whole:competentias_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 1310,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "competentias_2022",
+      "article": "10",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "competentias_2022_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 54,
+              "start": 18,
+              "end": 294,
+              "sha256": "a86a8da0a1cc2f0813cb67f9fc8f883923209cfa9bd39679c4b8ad82b28da9d9"
+            },
+            {
+              "paragraph_index": 55,
+              "start": 0,
+              "end": 61,
+              "sha256": "e31abbeb3acc78e98e57b93e1ccba97ceb37df83b3aa9a2835be9d0490dd34f3"
+            }
+          ],
+          "text_sha256": "3cee661857dcd73a09299b8db8f2dff6dca4aac0fc440b157414b69fa9523cb4"
+        },
+        {
+          "source_id": "competentias_2022",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 53,
+              "start": 16,
+              "end": 278,
+              "sha256": "27bb49f74351858191c59dca003808bf68abab7029d2e426cd9b0a450fc8fd48"
+            },
+            {
+              "paragraph_index": 54,
+              "start": 0,
+              "end": 64,
+              "sha256": "2835c72a506486719c946edb5fff618f93342ff5b190048340421ae0219937c9"
+            }
+          ],
+          "text_sha256": "f4f48d1d2dcbc3df8703ce93bbaef101ae21e5edf5f0f873d2b9d1d20fcdb399"
+        }
+      ]
+    },
+    {
+      "id": "CIC:700:whole:expedit_2023",
+      "target": {
+        "code": "CIC",
+        "canon": 700,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "expedit_2023",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [
+        "CIC:700:whole:competentias_2022"
+      ],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "expedit_2023",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 8,
+              "start": 2,
+              "end": 332,
+              "sha256": "1ac2e186e3ae3a9f0a9593d8cb2b5852ea590e8c2fda057b66bd6b0969b66302"
+            }
+          ],
+          "text_sha256": "1ac2e186e3ae3a9f0a9593d8cb2b5852ea590e8c2fda057b66bd6b0969b66302"
+        }
+      ],
+      "replacement_evidence": {
+        "source_id": "expedit_2023",
+        "slice": {
+          "paragraph_index": 7,
+          "start": 0,
+          "end": 324,
+          "sha256": "f043559ca53357219f2d31cec464785b292a9b4125dce2ea21237c553876462d"
+        }
+      }
+    },
+    {
+      "id": "CIC:695:p1:recognitum_2022",
+      "target": {
+        "code": "CIC",
+        "canon": 695,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "recognitum_2022",
+      "article": "sole replacement provision",
+      "operation": "replace",
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "recognitum_2022",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 8,
+              "start": 0,
+              "end": 302,
+              "sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a"
+            }
+          ],
+          "text_sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a"
+        }
+      ]
+    }
+  ]
+}

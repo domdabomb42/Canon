@@ -1,0 +1,133 @@
+{
+  "success": true,
+  "steps": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/build_ledger.py",
+        "--offline"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/ingest.py",
+        "--offline"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/edition_registry.py",
+        "--offline"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/analyze.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/generate_lean.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/generate_versions.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/audit.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "test_count": 22,
+  "source_input_sha256": {
+    "CanonLaw/BookI/Generated.lean": "a58c8639fd745df2119c57dcf4b0c218e73a4bdfc44666c7b3df759dec8f0d89",
+    "CanonLaw/BookI/Preliminary.lean": "59f71154c3991c2c7b57bd440889190321ac081eaa4cd51a8d9f93b389e192af",
+    "CanonLaw/BookII/Generated.lean": "950d17d8283bf75ec2f8d782425a007a72685352c5a8a3736f76483c85589e39",
+    "CanonLaw/BookIII/Generated.lean": "6fdae11eac97cfb5d1f6ada8aa6707823268cd34d9e591000f9b38273588f809",
+    "CanonLaw/BookIV/Generated.lean": "bac84a359686a2412e940b214d309311f4626291f69f37870e72f019f62c8bef",
+    "CanonLaw/BookV/Generated.lean": "2e4fdbbd05d539bdc36caa9260d74e763130ea6f94be5572465235400c0ca198",
+    "CanonLaw/BookVI/Generated.lean": "3641819af8a1ad49a30281761e9260f1c34dedfa9ad7f91901bc76a53296f0e5",
+    "CanonLaw/BookVII/Generated.lean": "d2ab25c5fb7b87888364b89c39155cca49bcf465bc11cc9123401b6a94fce87e",
+    "CanonLaw/Core/Types.lean": "354afb25d0fb2c1642d2aacdcdedf09925d4007bf89d09bb7dee875be6ea7cc0",
+    "CanonLaw/Proofs/Scenarios.lean": "30644d956e2f3eb1db13cfb25c60d786cee7c744a7aa86bf0911bc78d042d6d3",
+    "CanonLaw/Proofs/Structural.lean": "65ce23aeb585d26c19104eaeac31b9d6f934d1d71a4eeba7b35169c20c0774aa",
+    "CanonLaw/References/Generated.lean": "0780fcf661c5774bb9f10388cb4392228c3cb8c6c6a7f6ff2b7ed1c5d0736c01",
+    "CanonLaw/Versions/Basic.lean": "c8fee6aa3c6d256984a03b4ca2d4be69f0ebda9af4f068973bfbeab19781d769",
+    "CanonLaw/Versions/Generated.lean": "802ea9a499e96b66c57261926f9cdd414314b80fa57ed58838befb3a8d0f0300",
+    "CanonLaw.lean": "5a46a254901d8bddc226cca3abf47da289903d3d670ef04eb7e766ef6595c518",
+    "data/amendments/index.json": "d5103a04a9a716d73644743964971e438c39c4656866eb8340dec5beae014b11",
+    "data/amendments/instrument_lock.json": "631d240e9573cc6c991026f8d3d563b46fe8315f87bea09e89667e891713146a",
+    "data/amendments/ledger.json": "cf5b7021fb321a7fbeb0e9a44d78ed5f9803bbc7e332cf99520a938e53f2ab80",
+    "data/amendments/witness_assessments.json": "cddeb98eff0b7ee9197063022cd68ff449fc7865e1d11e612b4c1b054eaea2d0",
+    "data/editions/registry.json": "799612b7c6a72cc4ea404ebeb5a229453639714e20c7db25e81c453e4af928bd",
+    "data/formalization_registry.json": "8f16d59f7c38b196910a8116a80224203bd45f29da4025ec5a8e035e2ebb24fb",
+    "data/source_corrections.json": "e02d0c83fde738cf426fe577c03d718783eb23dc5439e42ca099e9ef6b4645a6",
+    "data/source_lock.json": "9b66dd1607354a03ba661db8e52720d312f38297e9028464fc9dd58be0bdfe2a",
+    "lakefile.toml": "6cc68fdbf1030646170bec291d73d4bd49d651e2a68dc21bd70e640b44b784a4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "requirements.txt": "2dcb4886c1fbebba0c85b48b837213b6b627eb6f5dcceb8d438043f2fafcea9f",
+    "tests/fixtures/expected_source.json": "33ef52f55ce696ef5ba579a9fc71761d30d040dd291d4518b084c21bd11fdb6c",
+    "tests/fixtures/version_cases.json": "4aaf22c6be16b6e1334f0f5a5955374db41ba92d8e7b3f9c1656edcd254eb1b9",
+    "tests/test_editions.py": "dccf6442fdd3908dfee9ecb1f4ff0809ed195069c534859e66be8faab8acbbd5",
+    "tests/test_pipeline.py": "4e0ed2977f77afba7a84c7d69ccd818549bc4ecc2f5950accd0dba7781f1a7fb",
+    "tests/test_project_state.py": "5f0abd896b045842f5ec139698e9b176542e2ed0ff2900556edd29307eddc434",
+    "tools/analyze.py": "0e985650b770200167fb261a923283f2fc1b4bc3b19e020ca3c5fca1aa9e8bec",
+    "tools/audit.py": "bd34e2c6458f4d84ea116253d6b95ab67026d48ae8361285c635fcae907f50c9",
+    "tools/build_ledger.py": "c524b6d6380c53d47d0913235aab8dd7e874b2894cc506c12468387e10b42b43",
+    "tools/citations.py": "a7e7e5ca9ef718d2c94ef12c886e5e8a4c49e6f7063954ac3eb62a83acbc270e",
+    "tools/compare_audit.py": "3f59cdb576b5679e2358305fb415f6feb01a8617076dd61ff4f94eb06a20a86f",
+    "tools/edition_registry.py": "7c4a365265ff773b1e94c7476bb058e75e9973af07ea9b146d6e3923ac3e0136",
+    "tools/generate_lean.py": "60a76cef88e4cac43ebac213852389af8f1ac38daffc2367d5eabf19d95ad67c",
+    "tools/generate_versions.py": "591e734c517496ee6e515406e47fb89050af0f12cb5c52474c2b6952a1fb06b7",
+    "tools/ingest.py": "65c7545858f326d5633c108cbe021e4824b415f938144cd1918f4f412224d9ec",
+    "tools/project_state.py": "b749c1adeee239c9fe7f0af50ad2c611986e8ebd742a958eb1dae6374739487e",
+    "tools/source_parser.py": "6843303b0f49ab005c7b2642528d487fbb2993840817f9c54e1b93978bbefed3",
+    "tools/subdivisions.py": "90426ae4f314348ed19c2a1b376417ac48018f75da23e83dd2d4600398619a32",
+    "tools/verify.py": "bcf3fad350a43ef08e9e545d8b52dcaa6a1062d19c89bc3d4f776bda6f6063a3",
+    "tools/versions.py": "af6d61a44dee1589d2e6b47319671726daf245f056bd3b339f0cf67d2f5c3040"
+  }
+}

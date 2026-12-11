@@ -48,6 +48,10 @@
     "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html": {
       "sha256": "d820af14f1db27014874c76471ad023723190bfdd6e24a8a0f29728c6e448463",
       "cache_path": "data/raw/instruments/pascite_gregem_dei_2021.html"
+    },
+    "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html": {
+      "sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "cache_path": "data/raw/instruments/competentias_2022_la.html"
     }
   }
 }

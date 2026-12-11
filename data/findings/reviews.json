@@ -1,0 +1,21 @@
+{
+  "edition:CIC:700:whole:all:page-version-difference": {
+    "disposition": "confirmed_source_version_difference",
+    "review_basis": "Pinned 2022 Latin/English provision witnesses and 2023 Latin replacement; Latin web wording differs only in terminal punctuation from the latter.",
+    "evidence": [
+      "data/editions/registry.json",
+      "results/provision_versions.json"
+    ],
+    "legal_inconsistency_verified": false
+  },
+  "edition:CIC:695:p1:recognitum_2022:unknown-effective-date": {
+    "disposition": "unresolved_publication_date",
+    "review_basis": "The instrument states effectiveness on publication; signature date 2022-04-26 is not sufficient evidence of the publication date.",
+    "prior_checkpoint": "0072a26",
+    "correction": "Removed unsupported effective date 2022-04-26 from the ledger; retained signature date.",
+    "evidence": [
+      "data/editions/registry.json"
+    ],
+    "legal_inconsistency_verified": false
+  }
+}

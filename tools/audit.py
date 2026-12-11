@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 RESULTS=ROOT/'results'
 ALLOWED_FOUNDATIONAL_AXIOMS={'propext'}
-DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque)\s+([\w\']+)',re.M)
+DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque)\s+([\w\'!?]+)',re.M)
 FORBIDDEN=re.compile(r'\b(?:sorry|admit|axiom)\b')
 
 def code_without_comments_or_strings(source:str)->str:
@@ -54,6 +54,11 @@ def declarations(files:list[Path])->tuple[list[dict],list[dict]]:
     return found,violations
 
 def run()->dict:
+    # Imported .olean files must be rebuilt from the sources being inventoried.
+    # Inspecting an old successful build can miss a newly introduced dependency.
+    build=subprocess.run(['lake','build'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    if build.returncode:
+        raise RuntimeError('Lean build failed before dependency inspection:\n'+build.stdout+build.stderr)
     files=sorted((ROOT/'CanonLaw').rglob('*.lean'))+[ROOT/'CanonLaw.lean']
     decls,violations=declarations(files)
     inspection=RESULTS/'ProofInspect.lean'
@@ -61,7 +66,7 @@ def run()->dict:
     command=['lake','env','lean',str(inspection.relative_to(ROOT))]
     process=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
     axiom_lines={}
-    pattern=re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])")
+    pattern=re.compile(r"^'(.+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",re.M)
     for m in pattern.finditer(process.stdout):
         axiom_lines[m[1]]=[] if m[2] is None else [x.strip() for x in m[2].split(',') if x.strip()]
     for d in decls:

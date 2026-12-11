@@ -3,84 +3,334 @@
     "id": "ASTRA-001",
     "priority": "critical",
     "category": "amendment_snapshot",
-    "canons": ["111", "112", "230", "295", "296", "579", "694", "695", "699", "700", "838", "868", "1116", "1311-1399"],
-    "source_citations": ["https://www.vatican.va/archive/cdc/index.htm", "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html", "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.pdf"],
-    "file_paths": ["data/amendments/ledger.json", "data/processed/corpus.json", "tools/ingest.py"],
-    "existing_implementation": "Source variants and selected-new markers are retained; snapshot_verified is false.",
+    "canons": [
+      "111",
+      "112",
+      "230",
+      "295",
+      "296",
+      "579",
+      "694",
+      "695",
+      "699",
+      "700",
+      "838",
+      "868",
+      "1116",
+      "1311-1399"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cdc/index.htm",
+      "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+      "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.pdf"
+    ],
+    "file_paths": [
+      "data/amendments/ledger.json",
+      "data/processed/corpus.json",
+      "tools/ingest.py"
+    ],
+    "existing_implementation": "Thirteen provision versions and 24 pinned source witnesses across 12 canons; recorded-history selector and generic Lean proofs. Full legislative snapshot remains unverified.",
     "unresolved_question": "What exact Latin wording and effective date apply to each canon on 2026-12-10, including external legislation and authentic interpretations?",
-    "required_assumptions": ["Identify promulgation and entry-into-force evidence for each instrument"],
+    "required_assumptions": [
+      "Identify promulgation and entry-into-force evidence for each instrument"
+    ],
     "failed_approaches": [],
     "dependencies": [],
-    "acceptance_criteria": ["A per-canon amendment ledger cites the instrument, old/new text, promulgation and effective dates", "Unresolved cases remain explicitly unverified", "The snapshot flag is set only after a complete audit"]
+    "acceptance_criteria": [
+      "A per-canon amendment ledger cites the instrument, old/new text, promulgation and effective dates",
+      "Unresolved cases remain explicitly unverified",
+      "The snapshot flag is set only after a complete audit"
+    ],
+    "status": "in_progress",
+    "work_item_kind": "aggregate",
+    "milestone_ids": [
+      "ASTRA-001.1",
+      "ASTRA-001.2",
+      "ASTRA-001.3"
+    ],
+    "completion_requires": "Exhaustive historical source inventory, provision mappings, effective/promulgation evidence and qualified applicability review; submilestones alone do not close this task."
+  },
+  {
+    "id": "ASTRA-001.1",
+    "parent": "ASTRA-001",
+    "priority": "critical",
+    "category": "provision_version_evidence",
+    "work_item_kind": "work_item",
+    "status": "complete",
+    "dependencies": [],
+    "canons": [
+      "237",
+      "242",
+      "265",
+      "604",
+      "686",
+      "688",
+      "695",
+      "699",
+      "700",
+      "775",
+      "1308",
+      "1310"
+    ],
+    "unresolved_question": "Reconstruct pinned source spans and distinguish exact wording, historical versions, missing translations and unknown effective dates.",
+    "acceptance_criteria": [
+      "24 provision witnesses reproduce their reviewed hashes",
+      "Canon 700 2022 and 2023 witnesses remain separate",
+      "Recognitum publication condition is not replaced by its signature date"
+    ],
+    "completion_evidence": {
+      "files": [
+        "data/editions/registry.json",
+        "results/provision_versions.json",
+        "tests/test_editions.py"
+      ],
+      "declarations": []
+    },
+    "verification": "results/verification.json: complete offline pipeline, 22 passing tests, 109 inspected declarations, 43 theorems, zero unapproved dependencies",
+    "completed_milestone": "milestones/ASTRA-001-VERSION-SELECTION.md"
+  },
+  {
+    "id": "ASTRA-001.2",
+    "parent": "ASTRA-001",
+    "priority": "critical",
+    "category": "recorded_history_selection",
+    "work_item_kind": "work_item",
+    "status": "complete",
+    "dependencies": [
+      "ASTRA-001.1"
+    ],
+    "canons": [
+      "700",
+      "695"
+    ],
+    "unresolved_question": "Select only a unique eligible recorded version through explicit replacement links, abstaining on unknown dates and unresolved alternatives.",
+    "acceptance_criteria": [
+      "General soundness, temporal boundary and ambiguity-abstention theorems compile",
+      "Independent source-date fixtures pass in Python and Lean",
+      "No result certifies law in force"
+    ],
+    "completion_evidence": {
+      "files": [
+        "CanonLaw/Versions/Basic.lean",
+        "CanonLaw/Versions/Generated.lean",
+        "results/proof_dependencies.json"
+      ],
+      "declarations": [
+        "CanonLaw.Versions.selected_sound",
+        "CanonLaw.Versions.selected_not_future",
+        "CanonLaw.Versions.competing_candidates_abstain",
+        "CanonLaw.VersionData.canon700_2023_boundary"
+      ]
+    },
+    "verification": "results/verification.json: complete offline pipeline, 22 passing tests, 109 inspected declarations, 43 theorems, zero unapproved dependencies",
+    "completed_milestone": "milestones/ASTRA-001-VERSION-SELECTION.md"
+  },
+  {
+    "id": "ASTRA-001.3",
+    "parent": "ASTRA-001",
+    "priority": "critical",
+    "category": "remaining_edition_evidence",
+    "work_item_kind": "work_item",
+    "status": "pending",
+    "dependencies": [
+      "ASTRA-001.1",
+      "ASTRA-001.2"
+    ],
+    "canons": [
+      "1-1752"
+    ],
+    "unresolved_question": "Expand provision-level history to the remaining instruments, establish missing publication dates and predecessor witnesses, and assess special applications such as the 2026 canon 699 rescript.",
+    "file_paths": [
+      "data/amendments/ledger.json",
+      "data/editions/registry.json",
+      "ASTRA_HANDOFF.md"
+    ],
+    "acceptance_criteria": [
+      "Record individual source-backed publication/effective dates without inferred signature-date substitution",
+      "Map remaining reviewed instruments at provision level",
+      "Preserve unknown history and distinguish source replacement from jurisdictional applicability",
+      "Do not certify a complete snapshot until the instrument inventory and scope have been reviewed"
+    ]
   },
   {
     "id": "ASTRA-002",
     "priority": "critical",
     "category": "source_and_translation_audit",
-    "canons": ["111", "112", "295", "296", "579", "694", "695", "700", "868", "1116"],
-    "source_citations": ["https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html", "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html"],
-    "file_paths": ["data/processed/corpus.json", "results/candidates.json", "tools/ingest.py", "tests/test_pipeline.py"],
+    "canons": [
+      "111",
+      "112",
+      "295",
+      "296",
+      "579",
+      "694",
+      "695",
+      "700",
+      "868",
+      "1116"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html",
+      "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html"
+    ],
+    "file_paths": [
+      "data/processed/corpus.json",
+      "results/candidates.json",
+      "tools/ingest.py",
+      "tests/test_pipeline.py"
+    ],
     "existing_implementation": "Every Latin number is selected; 1752 English-page witnesses are selected, including historical and mixed-language text and 9 translation/version candidates are flagged.",
     "unresolved_question": "Which selected source variants and subdivision boundaries faithfully represent the relevant edition, and which English translations are current?",
-    "required_assumptions": ["The Vatican HTML is authentic but may combine multiple text versions"],
+    "required_assumptions": [
+      "The Vatican HTML is authentic but may combine multiple text versions"
+    ],
     "failed_approaches": [],
-    "dependencies": ["ASTRA-001"],
-    "acceptance_criteria": ["Independently spot-check all amended and parser-anomalous canons", "Correct old/new selection and clause boundaries", "Retain null where no vetted English translation exists"]
+    "dependencies": [
+      "ASTRA-001"
+    ],
+    "acceptance_criteria": [
+      "Independently spot-check all amended and parser-anomalous canons",
+      "Correct old/new selection and clause boundaries",
+      "Retain null where no vetted English translation exists"
+    ],
+    "status": "pending",
+    "work_item_kind": "work_item"
   },
   {
     "id": "ASTRA-003",
     "priority": "critical",
     "category": "foundational_logic",
-    "canons": ["7-22", "23-28", "35-93"],
-    "source_citations": ["https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"],
-    "file_paths": ["CanonLaw/Core/Types.lean", "CanonLaw/BookI/Preliminary.lean", "METHODOLOGY.md"],
+    "canons": [
+      "7-22",
+      "23-28",
+      "35-93"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+    ],
+    "file_paths": [
+      "CanonLaw/Core/Types.lean",
+      "CanonLaw/BookI/Preliminary.lean",
+      "METHODOLOGY.md"
+    ],
     "existing_implementation": "Modality and exception interfaces only; no inference logic or priority system.",
     "unresolved_question": "Which normative semantics handles overlapping roles, exceptions, dispensations, temporal scope, and potentially inconsistent rules without unsound classical explosion?",
-    "required_assumptions": ["Distinguish ecclesiastical from divine law", "Document source assertions separately from definitions"],
+    "required_assumptions": [
+      "Distinguish ecclesiastical from divine law",
+      "Document source assertions separately from definitions"
+    ],
     "failed_approaches": [],
-    "dependencies": ["ASTRA-001"],
-    "acceptance_criteria": ["State a formal semantics and its limits", "Give soundness arguments or proofs for implemented inference", "Provide examples covering exceptions, time, and conflicting rules"]
+    "dependencies": [
+      "ASTRA-001"
+    ],
+    "acceptance_criteria": [
+      "State a formal semantics and its limits",
+      "Give soundness arguments or proofs for implemented inference",
+      "Provide examples covering exceptions, time, and conflicting rules"
+    ],
+    "status": "pending",
+    "work_item_kind": "work_item"
   },
   {
     "id": "ASTRA-004",
     "priority": "high",
     "category": "canon_97_semantic_audit",
-    "canons": ["97"],
-    "source_citations": ["https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"],
-    "file_paths": ["CanonLaw/BookI/Preliminary.lean", "data/processed/corpus.json"],
+    "canons": [
+      "97"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+    ],
+    "file_paths": [
+      "CanonLaw/BookI/Preliminary.lean",
+      "data/processed/corpus.json"
+    ],
     "existing_implementation": "Completed-years majority/minority/infancy definitions and one arithmetic theorem.",
     "unresolved_question": "Does the partial model preserve exactly the source's completed-age wording and avoid unintended claims about legal responsibility or presumption of reason?",
-    "required_assumptions": ["Age supplied as completed years"],
+    "required_assumptions": [
+      "Age supplied as completed years"
+    ],
     "failed_approaches": [],
-    "dependencies": ["ASTRA-002"],
-    "acceptance_criteria": ["Latin and English clause audit", "Explicit rationale for each definition and omitted part", "No overstatement of the theorem as legal verification"]
+    "dependencies": [
+      "ASTRA-002"
+    ],
+    "acceptance_criteria": [
+      "Latin and English clause audit",
+      "Explicit rationale for each definition and omitted part",
+      "No overstatement of the theorem as legal verification"
+    ],
+    "status": "pending",
+    "work_item_kind": "work_item"
   },
   {
     "id": "ASTRA-005",
     "priority": "high",
     "category": "reference_and_graph_audit",
-    "canons": ["1-1752"],
-    "source_citations": ["https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html"],
-    "file_paths": ["tools/analyze.py", "results/references.json", "results/cycles.json", "results/candidates.json"],
+    "canons": [
+      "1-1752"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html"
+    ],
+    "file_paths": [
+      "tools/analyze.py",
+      "results/references.json",
+      "results/cycles.json",
+      "results/candidates.json"
+    ],
     "existing_implementation": "Target checks, 759 distinct internal edges, 8 cyclic components, and one missing-paragraph candidate.",
     "unresolved_question": "Which implicit, external, paragraph, and amendment-dependent references are missed or misclassified by the current extractor?",
-    "required_assumptions": ["Edition and amendment snapshot reviewed"],
+    "required_assumptions": [
+      "Edition and amendment snapshot reviewed"
+    ],
     "failed_approaches": [],
-    "dependencies": ["ASTRA-001", "ASTRA-002"],
-    "acceptance_criteria": ["Reference coverage against a manually reviewed sample", "External legislation classified", "Structural checks and any Lean certificates state exactly what they prove"]
+    "dependencies": [
+      "ASTRA-001",
+      "ASTRA-002"
+    ],
+    "acceptance_criteria": [
+      "Reference coverage against a manually reviewed sample",
+      "External legislation classified",
+      "Structural checks and any Lean certificates state exactly what they prove"
+    ],
+    "status": "pending",
+    "work_item_kind": "work_item"
   },
   {
     "id": "ASTRA-006",
     "priority": "high",
     "category": "complex_semantics_bundle",
-    "canons": ["834-1165", "1311-1399", "1400-1752"],
-    "source_citations": ["https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html"],
-    "file_paths": ["CanonLaw/BookIV/Generated.lean", "CanonLaw/BookVI/Generated.lean", "CanonLaw/BookVII/Generated.lean"],
+    "canons": [
+      "834-1165",
+      "1311-1399",
+      "1400-1752"
+    ],
+    "source_citations": [
+      "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html"
+    ],
+    "file_paths": [
+      "CanonLaw/BookIV/Generated.lean",
+      "CanonLaw/BookVI/Generated.lean",
+      "CanonLaw/BookVII/Generated.lean"
+    ],
     "existing_implementation": "Structural-only records with source URLs.",
     "unresolved_question": "How should sacramental validity versus liceity, marriage impediments, penal imputability, jurisdiction, and competing procedural rights be modeled without losing exceptions?",
-    "required_assumptions": ["Foundational logic reviewed", "Current Latin text established", "Qualified canon-law review for disputed readings"],
+    "required_assumptions": [
+      "Foundational logic reviewed",
+      "Current Latin text established",
+      "Qualified canon-law review for disputed readings"
+    ],
     "failed_approaches": [],
-    "dependencies": ["ASTRA-001", "ASTRA-002", "ASTRA-003"],
-    "acceptance_criteria": ["Every formalized rule cites its exact clause and exceptions", "A separate semantic audit checks implication direction and quantifiers", "Contested readings remain candidates"]
+    "dependencies": [
+      "ASTRA-001",
+      "ASTRA-002",
+      "ASTRA-003"
+    ],
+    "acceptance_criteria": [
+      "Every formalized rule cites its exact clause and exceptions",
+      "A separate semantic audit checks implication direction and quantifiers",
+      "Contested readings remain candidates"
+    ],
+    "status": "pending",
+    "work_item_kind": "work_item"
   }
 ]

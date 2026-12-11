@@ -5,6 +5,7 @@ __pycache__/
 # Vatican source pages and derived full text are local research artifacts.
 data/raw/
 data/processed/corpus.json
+data/processed/provision_versions.json
 CanonLaw/Book*/Generated.lean
 CanonLaw/References/Generated.lean
 results/candidates.json

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "baseline_review": "audit/findings_review.csv",
+  "legal_inconsistencies_verified": 0,
+  "findings": [
+    {
+      "id": "finding:ac8cd81ad82c2447",
+      "category": "missing_paragraph_candidate",
+      "canons": [
+        "672",
+        "255"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html"
+      ],
+      "generated_candidate_id": "REF-00001",
+      "status": "review_candidate",
+      "evidence_kind": "mechanical_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:40db440e5f7f5bab",
+      "category": "translation_version_review",
+      "canons": [
+        "111"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+      ],
+      "generated_candidate_id": "TRANS-111",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:eb7054bacb8874c0",
+      "category": "translation_version_review",
+      "canons": [
+        "112"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+      ],
+      "generated_candidate_id": "TRANS-112",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:634b7d0d8660ec10",
+      "category": "translation_version_review",
+      "canons": [
+        "295"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html"
+      ],
+      "generated_candidate_id": "TRANS-295",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:b49c2b9b24ef8b30",
+      "category": "translation_version_review",
+      "canons": [
+        "296"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html"
+      ],
+      "generated_candidate_id": "TRANS-296",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:2af5b3178d4aa883",
+      "category": "translation_version_review",
+      "canons": [
+        "579"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html"
+      ],
+      "generated_candidate_id": "TRANS-579",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:99bd3246c5a5c3e7",
+      "category": "translation_version_review",
+      "canons": [
+        "695"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html"
+      ],
+      "generated_candidate_id": "TRANS-695",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:04a49d34011bc63c",
+      "category": "translation_version_review",
+      "canons": [
+        "868"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html"
+      ],
+      "generated_candidate_id": "TRANS-868",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:91cbd4fb5b99ad13",
+      "category": "translation_version_review",
+      "canons": [
+        "1116"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html"
+      ],
+      "generated_candidate_id": "TRANS-1116",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:7c293ae67fec484d",
+      "category": "translation_version_review",
+      "canons": [
+        "1308"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html"
+      ],
+      "generated_candidate_id": "TRANS-1308",
+      "status": "review_candidate",
+      "evidence_kind": "source_comparison_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:c68d9c7da1780269",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "144",
+        "1108",
+        "1111",
+        "1112",
+        "1127"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-001",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:76ad60ce6088b5ed",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1342",
+        "1720"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-002",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:800f27acb57f0b66",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1734",
+        "1735"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-003",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:fb0accab8485b7b2",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "967",
+        "974"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-004",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:587feb3c8313e649",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1323",
+        "1324"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-005",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:8dd7a995ff360f7a",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1358",
+        "1361"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-006",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:0cbe54216c08f0c9",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1619",
+        "1622",
+        "1623"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-007",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "finding:68e402c8622c8d30",
+      "category": "circular_reference_not_contradiction",
+      "canons": [
+        "1736",
+        "1737"
+      ],
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html"
+      ],
+      "generated_candidate_id": "CYCLE-008",
+      "status": "review_candidate",
+      "evidence_kind": "graph_candidate_not_proved",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:700:whole:all:page-version-difference",
+      "category": "recorded_witness_version_difference",
+      "target_key": "CIC:700:whole:all",
+      "latin_versions": [
+        "CIC:700:whole:expedit_2023"
+      ],
+      "english_versions": [
+        "CIC:700:whole:competentias_2022"
+      ],
+      "status": "observed_source_difference",
+      "evidence_kind": "pinned_witness_comparison",
+      "comparison_statuses": {
+        "latin": "terminal_period_difference",
+        "english": "exact_normalized_match"
+      },
+      "legal_inconsistency_verified": false,
+      "review": {
+        "disposition": "confirmed_source_version_difference",
+        "review_basis": "Pinned 2022 Latin/English provision witnesses and 2023 Latin replacement; Latin web wording differs only in terminal punctuation from the latter.",
+        "evidence": [
+          "data/editions/registry.json",
+          "results/provision_versions.json"
+        ],
+        "legal_inconsistency_verified": false
+      }
+    },
+    {
+      "id": "edition:CIC:695:p1:recognitum_2022:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:695:p1:recognitum_2022",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false,
+      "review": {
+        "disposition": "unresolved_publication_date",
+        "review_basis": "The instrument states effectiveness on publication; signature date 2022-04-26 is not sufficient evidence of the publication date.",
+        "prior_checkpoint": "0072a26",
+        "correction": "Removed unsupported effective date 2022-04-26 from the ledger; retained signature date.",
+        "evidence": [
+          "data/editions/registry.json"
+        ],
+        "legal_inconsistency_verified": false
+      }
+    }
+  ],
+  "archived_reviews": {}
+}

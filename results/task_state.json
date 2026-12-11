@@ -1,0 +1,76 @@
+{
+  "next_dependency_ready_task": "ASTRA-001.3",
+  "ready_tasks": [
+    "ASTRA-001.3"
+  ],
+  "tasks": [
+    {
+      "id": "ASTRA-001",
+      "status": "in_progress",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-001.1",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-001.2",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-001.3",
+      "status": "pending",
+      "unmet_dependencies": [],
+      "ready": true
+    },
+    {
+      "id": "ASTRA-002",
+      "status": "pending",
+      "unmet_dependencies": [
+        "ASTRA-001"
+      ],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-003",
+      "status": "pending",
+      "unmet_dependencies": [
+        "ASTRA-001"
+      ],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-004",
+      "status": "pending",
+      "unmet_dependencies": [
+        "ASTRA-002"
+      ],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-005",
+      "status": "pending",
+      "unmet_dependencies": [
+        "ASTRA-001",
+        "ASTRA-002"
+      ],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-006",
+      "status": "pending",
+      "unmet_dependencies": [
+        "ASTRA-001",
+        "ASTRA-002",
+        "ASTRA-003"
+      ],
+      "ready": false
+    }
+  ],
+  "completed_work_items": 2
+}

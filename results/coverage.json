@@ -21,5 +21,22 @@
   "scc_count": 1740,
   "cyclic_scc_count": 8,
   "candidate_findings": 18,
-  "snapshot_verified": false
+  "snapshot_verified": false,
+  "edition_coverage": {
+    "provision_versions": 13,
+    "provision_witnesses": 24,
+    "provision_targets": 12,
+    "canons_with_version_records": 12,
+    "explicit_replacement_links": 1,
+    "unique_recorded_selections": 11,
+    "unknown_date_targets": 1,
+    "certified_current_provisions": 0
+  },
+  "version_selection_general_theorems": 8,
+  "version_selection_scenario_theorems": 8,
+  "partial_semantic_canon_percent": 0.057078,
+  "legal_inconsistencies_verified": 0,
+  "persistent_finding_count": 20,
+  "unresolved_interpretation_count": null,
+  "verified_legal_subdivision_denominator": null
 }

@@ -12,6 +12,7 @@ HEADING = re.compile(r"\b(TITULUS|TITLE|CAPUT|CHAPTER|PARS|PART|SECTIO|SECTION|A
 ANNOTATION = re.compile(r"\[[^\[\]]{0,1200}\]")
 FOOTER = re.compile(r"(?:_{8,}|\*\s*\*\s*\*|\(\s*n\s*:\s*indicates that|\(\s*cann\.\s*\d+\s*[-–]\s*\d+\s*\)\s*cf:)", re.I)
 RESCRIPT = re.compile(r"\bRescriptum ex Audientia Sanctissimi\b", re.I)
+EDITORIAL_SUFFIX = re.compile(r"\bCf\.\s+Apostolic Letter\b", re.I)
 ENGLISH_WORDS = frozenset("the and of to shall must are is with from person church those an a for may can one who which right member superior bishop".split())
 LATIN_WORDS = frozenset("quae qui quod autem sunt atque eius est sive ecclesiae episcopi dioecesani quisque territorio instituta vitae consecratae decreto possunt licentia sedis apostolicae sodalis dimitti debet delicta canonum praescripta".split())
 
@@ -63,6 +64,10 @@ def candidates(data: bytes, lower: int, upper: int, language: str) -> dict[str, 
     for i,m in enumerate(headers):
         end = headers[i+1].start() if i+1<len(headers) else len(body)
         raw = body[m.end():end]
+        editorial_suffix = EDITORIAL_SUFFIX.search(raw)
+        excluded_suffix = normalize(raw[editorial_suffix.start():]) if editorial_suffix else None
+        if editorial_suffix:
+            raw = raw[:editorial_suffix.start()]
         rescript = RESCRIPT.search(raw)
         excluded_rescript = bool(rescript and rescript.start()>0)
         if rescript and rescript.start()>0:
@@ -74,6 +79,8 @@ def candidates(data: bytes, lower: int, upper: int, language: str) -> dict[str, 
         footer = FOOTER.search(raw)
         if footer: raw = raw[:footer.start()]
         notes = [normalize(x) for x in ANNOTATION.findall(raw)]
+        if excluded_suffix:
+            notes.append(excluded_suffix)
         if excluded_rescript:
             notes.append('Subsequent Rescriptum ex Audientia Sanctissimi excluded from canon witness; retained in locked raw page')
         text = normalize(ANNOTATION.sub(" ",raw)).strip(' :—–-')

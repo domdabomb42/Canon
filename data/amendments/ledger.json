@@ -506,12 +506,12 @@
       "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
       "source_sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
       "signed_date": "2022-04-26",
-      "effective_date": "2022-04-26",
+      "effective_date": null,
       "affected_cic_canons": [
         695
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "evidence_summary": "Replaces canon 695 §1; same-day entry into force is stated in the instrument.",
+      "evidence_summary": "Replaces canon 695 §1; effective on publication in L’Osservatore Romano. The signature date alone does not establish the publication date.",
       "review_status": "affected_canons_checked_against_instrument",
       "law_in_force_certified": false
     },

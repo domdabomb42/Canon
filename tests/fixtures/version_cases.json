@@ -1,0 +1,13 @@
+{
+  "basis": "Effective dates explicitly stated in Competentias quasdam decernere and Expedit ut iura; Recognitum states publication-day effect without a separately verified publication date.",
+  "cases": [
+    {"name": "canon700_before_recorded_history", "code": "CIC", "canon": 700, "paragraph": null, "day": "2022-02-14", "selected": null, "status": "no_dated_version"},
+    {"name": "canon700_2022_boundary", "code": "CIC", "canon": 700, "paragraph": null, "day": "2022-02-15", "selected": "CIC:700:whole:competentias_2022", "status": "unique_recorded_version"},
+    {"name": "canon700_day_before_2023", "code": "CIC", "canon": 700, "paragraph": null, "day": "2023-05-06", "selected": "CIC:700:whole:competentias_2022", "status": "unique_recorded_version"},
+    {"name": "canon700_2023_boundary", "code": "CIC", "canon": 700, "paragraph": null, "day": "2023-05-07", "selected": "CIC:700:whole:expedit_2023", "status": "unique_recorded_version"},
+    {"name": "canon700_requested_snapshot", "code": "CIC", "canon": 700, "paragraph": null, "day": "2026-12-10", "selected": "CIC:700:whole:expedit_2023", "status": "unique_recorded_version"},
+    {"name": "canon695_unknown_publication_date", "code": "CIC", "canon": 695, "paragraph": 1, "day": "2026-12-10", "selected": null, "status": "undetermined_effective_date"},
+    {"name": "code_identity_is_distinct", "code": "CCEO", "canon": 700, "paragraph": null, "day": "2026-12-10", "selected": null, "status": "unmodeled_provision"},
+    {"name": "canon604_added_paragraph", "code": "CIC", "canon": 604, "paragraph": 3, "day": "2022-02-15", "selected": "CIC:604:p3:competentias_2022", "status": "unique_recorded_version"}
+  ]
+}

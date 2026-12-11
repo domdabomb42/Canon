@@ -16,6 +16,14 @@ Generated Lean arrays carry witness spans, version hints, hierarchy labels, sour
 
 `data/formalization_registry.json` links the sole semantic work to canon 97 §§1–2 and its precise limits. It gives one partial canon, two fragments, an elementary age theorem, and zero substantive legal verification theorems. Canon 202's calendar wording has no invented day counts. Normative semantics, precedence, exceptions, validity, and contested canonical readings await Astra and qualified review.
 
+## Provision-version selection
+
+`data/editions/registry.json` records reviewed paragraph indices and character spans within normalized HTML paragraphs, together with hashes of the original pages and extracted slices. The first milestone has 13 provision versions and 24 Latin or English witnesses across 12 canons. Full reconstructed text is written only to ignored `data/processed/provision_versions.json`. An instrument's page language and the language of its quoted provision are distinct fields.
+
+The selector uses explicit replacement links for the same code and exact provision key. A later date alone cannot defeat a competing version. Unknown effective dates or multiple unreplaced eligible versions produce abstention. Ordinal day numbers are supplied by Python's standard date library; no canonical calendar computation or interpretation of time limits is asserted. The generic Lean theorems prove membership, recorded-date eligibility, absence of a recorded replacement, uniqueness and abstention. Eight independently expected scenarios are checked over the generated history itself. These are mathematical properties of the evidence model and do not count as additional semantic canons.
+
+Canon 700's 2022 and 2023 versions are separately reconstructed from their primary instruments. The Latin quotation in the 2023 instrument places its final period outside the quotation, while the Code webpage includes the period in the canon text; the comparison records this difference without editing either witness. The older English web selection now excludes its trailing editorial citation. For canon 695, the previous ledger's effective date has been withdrawn: the source establishes effectiveness on publication, but the signature date does not independently establish that publication date. See `data/findings/reviews.json`.
+
 ## Reproduction
 
 Install the exact Python versions in `requirements.txt` and the Lean toolchain in `lean-toolchain`. Run the pipeline in `README.md`. `tools/compare_audit.py` compares the local preserved audit reproduction with current output and writes a text-free change manifest. `SOL_CORRECTION_REPORT.md` records the before-and-after issue assessment. The project still requires an independent full diplomatic collation of every source witness and a comprehensive amendment register before any claim of current law.
