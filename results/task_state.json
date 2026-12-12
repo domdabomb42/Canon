@@ -1,9 +1,34 @@
 {
-  "next_dependency_ready_task": "ASTRA-001.3.2",
+  "next_dependency_ready_task": "SEMANTIC-0004",
   "ready_tasks": [
+    "SEMANTIC-0004",
     "ASTRA-001.3.2"
   ],
   "tasks": [
+    {
+      "id": "SEMANTIC-0001",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "SEMANTIC-0002",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "SEMANTIC-0003",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "SEMANTIC-0004",
+      "status": "pending",
+      "unmet_dependencies": [],
+      "ready": true
+    },
     {
       "id": "ASTRA-001",
       "status": "in_progress",
@@ -90,5 +115,5 @@
       "ready": false
     }
   ],
-  "completed_work_items": 4
+  "completed_work_items": 7
 }

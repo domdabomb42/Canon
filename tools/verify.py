@@ -27,6 +27,7 @@ def run(offline: bool = False) -> dict:
         if process.returncode: break
     result['success']=len(result['steps'])==len(commands) and all(s['exit_code']==0 for s in result['steps'])
     inputs=[*ROOT.glob('tools/*.py'),*ROOT.glob('tests/**/*.py'),*ROOT.glob('tests/fixtures/*.json'),
+            *ROOT.glob('tests/fixtures/*.lean'),
             *ROOT.glob('CanonLaw/**/*.lean'),ROOT/'CanonLaw.lean',ROOT/'lean-toolchain',ROOT/'lakefile.toml',
             ROOT/'requirements.txt',*ROOT.glob('data/editions/*.json'),*ROOT.glob('data/amendments/*.json'),
             ROOT/'data/formalization_registry.json',ROOT/'data/source_lock.json',ROOT/'data/source_corrections.json']

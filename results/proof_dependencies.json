@@ -3,9 +3,125 @@
   "allowed_foundational_axioms": [
     "propext"
   ],
-  "declaration_count": 120,
-  "theorem_count": 52,
+  "declaration_count": 136,
+  "theorem_count": 65,
   "declarations": [
+    {
+      "name": "CanonLaw.BookI.Canon1.concerns",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Canon1.lean",
+      "line": 8,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon1.latin_in_scope",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon1.lean",
+      "line": 10,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon1.only_latin",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon1.lean",
+      "line": 13,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon1.other_church_excluded",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon1.lean",
+      "line": 16,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon1.scope_unique",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon1.lean",
+      "line": 19,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.preservation",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Canon2.lean",
+      "line": 13,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.preserved",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon2.lean",
+      "line": 16,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.contrary_undetermined",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon2.lean",
+      "line": 18,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.no_new_force",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon2.lean",
+      "line": 22,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.preservation_iff",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon2.lean",
+      "line": 26,
+      "axiom_dependencies": [
+        "propext"
+      ]
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.effect",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 14,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.qualifying_preserved",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 20,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.contrary_does_not_override",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 23,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.no_extension_to_other_parties",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 26,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.no_extension_to_other_makers",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 29,
+      "axiom_dependencies": []
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.preservation_iff",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon3.lean",
+      "line": 32,
+      "axiom_dependencies": [
+        "propext"
+      ]
+    },
     {
       "name": "CanonLaw.BookI.chunk1",
       "kind": "def",
@@ -897,5 +1013,5 @@
   ],
   "violations": [],
   "lean_exit_code": 0,
-  "lean_output": "'CanonLaw.BookI.chunk1' does not depend on any axioms\n'CanonLaw.BookI.chunk2' does not depend on any axioms\n'CanonLaw.BookI.chunk3' does not depend on any axioms\n'CanonLaw.BookI.canons' does not depend on any axioms\n'CanonLaw.BookI.Kinship.measure' does not depend on any axioms\n'CanonLaw.BookI.Kinship.collateral_symmetric' depends on axioms: [propext]\n'CanonLaw.BookI.Kinship.direct_extra_generation' depends on axioms: [propext]\n'CanonLaw.BookI.Kinship.siblings_second_degree' does not depend on any axioms\n'CanonLaw.BookI.Kinship.first_cousins_fourth_degree' does not depend on any axioms\n'CanonLaw.BookI.Kinship.affinity' does not depend on any axioms\n'CanonLaw.BookI.Kinship.wife_kindred' does not depend on any axioms\n'CanonLaw.BookI.Kinship.husband_kindred' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMajor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMinor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.major_iff_not_minor' depends on axioms: [propext]\n'CanonLaw.BookI.Preliminary.isInfant' does not depend on any axioms\n'CanonLaw.BookII.chunk1' does not depend on any axioms\n'CanonLaw.BookII.chunk2' does not depend on any axioms\n'CanonLaw.BookII.chunk3' does not depend on any axioms\n'CanonLaw.BookII.chunk4' does not depend on any axioms\n'CanonLaw.BookII.chunk5' does not depend on any axioms\n'CanonLaw.BookII.chunk6' does not depend on any axioms\n'CanonLaw.BookII.chunk7' does not depend on any axioms\n'CanonLaw.BookII.canons' does not depend on any axioms\n'CanonLaw.BookIII.chunk1' does not depend on any axioms\n'CanonLaw.BookIII.chunk2' does not depend on any axioms\n'CanonLaw.BookIII.canons' does not depend on any axioms\n'CanonLaw.BookIV.chunk1' does not depend on any axioms\n'CanonLaw.BookIV.chunk2' does not depend on any axioms\n'CanonLaw.BookIV.chunk3' does not depend on any axioms\n'CanonLaw.BookIV.chunk4' does not depend on any axioms\n'CanonLaw.BookIV.chunk5' does not depend on any axioms\n'CanonLaw.BookIV.chunk6' does not depend on any axioms\n'CanonLaw.BookIV.canons' does not depend on any axioms\n'CanonLaw.BookV.chunk1' does not depend on any axioms\n'CanonLaw.BookV.canons' does not depend on any axioms\n'CanonLaw.BookVI.chunk1' does not depend on any axioms\n'CanonLaw.BookVI.chunk2' does not depend on any axioms\n'CanonLaw.BookVI.canons' does not depend on any axioms\n'CanonLaw.BookVII.chunk1' does not depend on any axioms\n'CanonLaw.BookVII.chunk2' does not depend on any axioms\n'CanonLaw.BookVII.chunk3' does not depend on any axioms\n'CanonLaw.BookVII.chunk4' does not depend on any axioms\n'CanonLaw.BookVII.chunk5' does not depend on any axioms\n'CanonLaw.BookVII.canons' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk7_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk5_covers' does not depend on any axioms\n'CanonLaw.References.chunk1' does not depend on any axioms\n'CanonLaw.References.chunk2' does not depend on any axioms\n'CanonLaw.References.chunk3' does not depend on any axioms\n'CanonLaw.References.chunk4' does not depend on any axioms\n'CanonLaw.References.chunk5' does not depend on any axioms\n'CanonLaw.References.chunk6' does not depend on any axioms\n'CanonLaw.References.chunk7' does not depend on any axioms\n'CanonLaw.References.chunk8' does not depend on any axioms\n'CanonLaw.References.chunk9' does not depend on any axioms\n'CanonLaw.References.chunk10' does not depend on any axioms\n'CanonLaw.References.chunk11' does not depend on any axioms\n'CanonLaw.References.chunk12' does not depend on any axioms\n'CanonLaw.References.chunk13' does not depend on any axioms\n'CanonLaw.References.chunk14' does not depend on any axioms\n'CanonLaw.References.chunk15' does not depend on any axioms\n'CanonLaw.References.chunk16' does not depend on any axioms\n'CanonLaw.References.chunk17' does not depend on any axioms\n'CanonLaw.References.chunk18' does not depend on any axioms\n'CanonLaw.References.chunk19' does not depend on any axioms\n'CanonLaw.References.chunk20' does not depend on any axioms\n'CanonLaw.References.chunk21' does not depend on any axioms\n'CanonLaw.References.citations' does not depend on any axioms\n'CanonLaw.Versions.eligible' does not depend on any axioms\n'CanonLaw.Versions.hasUnknownDate' does not depend on any axioms\n'CanonLaw.Versions.superseded' does not depend on any axioms\n'CanonLaw.Versions.candidates' does not depend on any axioms\n'CanonLaw.Versions.unique?' depends on axioms: [propext]\n'CanonLaw.Versions.select' depends on axioms: [propext]\n'CanonLaw.Versions.unique_spec' depends on axioms: [propext]\n'CanonLaw.Versions.selection_spec' depends on axioms: [propext]\n'CanonLaw.Versions.unknown_date_abstains' depends on axioms: [propext]\n'CanonLaw.Versions.selected_candidate' depends on axioms: [propext]\n'CanonLaw.Versions.selected_sound' depends on axioms: [propext]\n'CanonLaw.Versions.selected_not_future' depends on axioms: [propext]\n'CanonLaw.Versions.selected_unique' depends on axioms: [propext]\n'CanonLaw.Versions.competing_candidates_abstain' depends on axioms: [propext]\n'CanonLaw.VersionData.registrySha256' does not depend on any axioms\n'CanonLaw.VersionData.history' does not depend on any axioms\n'CanonLaw.VersionData.canon700_before_recorded_history' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_2022_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_day_before_2023' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_2023_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_requested_snapshot' depends on axioms: [propext]\n'CanonLaw.VersionData.canon695_publication_day' depends on axioms: [propext]\n'CanonLaw.VersionData.code_identity_is_distinct' depends on axioms: [propext]\n'CanonLaw.VersionData.canon604_added_paragraph' depends on axioms: [propext]\n'CanonLaw.VersionData.canon838_before_recorded_effect' depends on axioms: [propext]\n'CanonLaw.VersionData.canon838_2017_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon695_before_publication' depends on axioms: [propext]\n"
+  "lean_output": "'CanonLaw.BookI.Canon1.concerns' does not depend on any axioms\n'CanonLaw.BookI.Canon1.latin_in_scope' does not depend on any axioms\n'CanonLaw.BookI.Canon1.only_latin' does not depend on any axioms\n'CanonLaw.BookI.Canon1.other_church_excluded' does not depend on any axioms\n'CanonLaw.BookI.Canon1.scope_unique' does not depend on any axioms\n'CanonLaw.BookI.Canon2.preservation' does not depend on any axioms\n'CanonLaw.BookI.Canon2.preserved' does not depend on any axioms\n'CanonLaw.BookI.Canon2.contrary_undetermined' does not depend on any axioms\n'CanonLaw.BookI.Canon2.no_new_force' does not depend on any axioms\n'CanonLaw.BookI.Canon2.preservation_iff' depends on axioms: [propext]\n'CanonLaw.BookI.Canon3.effect' does not depend on any axioms\n'CanonLaw.BookI.Canon3.qualifying_preserved' does not depend on any axioms\n'CanonLaw.BookI.Canon3.contrary_does_not_override' does not depend on any axioms\n'CanonLaw.BookI.Canon3.no_extension_to_other_parties' does not depend on any axioms\n'CanonLaw.BookI.Canon3.no_extension_to_other_makers' does not depend on any axioms\n'CanonLaw.BookI.Canon3.preservation_iff' depends on axioms: [propext]\n'CanonLaw.BookI.chunk1' does not depend on any axioms\n'CanonLaw.BookI.chunk2' does not depend on any axioms\n'CanonLaw.BookI.chunk3' does not depend on any axioms\n'CanonLaw.BookI.canons' does not depend on any axioms\n'CanonLaw.BookI.Kinship.measure' does not depend on any axioms\n'CanonLaw.BookI.Kinship.collateral_symmetric' depends on axioms: [propext]\n'CanonLaw.BookI.Kinship.direct_extra_generation' depends on axioms: [propext]\n'CanonLaw.BookI.Kinship.siblings_second_degree' does not depend on any axioms\n'CanonLaw.BookI.Kinship.first_cousins_fourth_degree' does not depend on any axioms\n'CanonLaw.BookI.Kinship.affinity' does not depend on any axioms\n'CanonLaw.BookI.Kinship.wife_kindred' does not depend on any axioms\n'CanonLaw.BookI.Kinship.husband_kindred' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMajor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.isMinor' does not depend on any axioms\n'CanonLaw.BookI.Preliminary.major_iff_not_minor' depends on axioms: [propext]\n'CanonLaw.BookI.Preliminary.isInfant' does not depend on any axioms\n'CanonLaw.BookII.chunk1' does not depend on any axioms\n'CanonLaw.BookII.chunk2' does not depend on any axioms\n'CanonLaw.BookII.chunk3' does not depend on any axioms\n'CanonLaw.BookII.chunk4' does not depend on any axioms\n'CanonLaw.BookII.chunk5' does not depend on any axioms\n'CanonLaw.BookII.chunk6' does not depend on any axioms\n'CanonLaw.BookII.chunk7' does not depend on any axioms\n'CanonLaw.BookII.canons' does not depend on any axioms\n'CanonLaw.BookIII.chunk1' does not depend on any axioms\n'CanonLaw.BookIII.chunk2' does not depend on any axioms\n'CanonLaw.BookIII.canons' does not depend on any axioms\n'CanonLaw.BookIV.chunk1' does not depend on any axioms\n'CanonLaw.BookIV.chunk2' does not depend on any axioms\n'CanonLaw.BookIV.chunk3' does not depend on any axioms\n'CanonLaw.BookIV.chunk4' does not depend on any axioms\n'CanonLaw.BookIV.chunk5' does not depend on any axioms\n'CanonLaw.BookIV.chunk6' does not depend on any axioms\n'CanonLaw.BookIV.canons' does not depend on any axioms\n'CanonLaw.BookV.chunk1' does not depend on any axioms\n'CanonLaw.BookV.canons' does not depend on any axioms\n'CanonLaw.BookVI.chunk1' does not depend on any axioms\n'CanonLaw.BookVI.chunk2' does not depend on any axioms\n'CanonLaw.BookVI.canons' does not depend on any axioms\n'CanonLaw.BookVII.chunk1' does not depend on any axioms\n'CanonLaw.BookVII.chunk2' does not depend on any axioms\n'CanonLaw.BookVII.chunk3' does not depend on any axioms\n'CanonLaw.BookVII.chunk4' does not depend on any axioms\n'CanonLaw.BookVII.chunk5' does not depend on any axioms\n'CanonLaw.BookVII.canons' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIChunk7_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk5_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookIVChunk6_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk1_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk2_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk3_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk4_covers' does not depend on any axioms\n'CanonLaw.Proofs.bookVIIChunk5_covers' does not depend on any axioms\n'CanonLaw.References.chunk1' does not depend on any axioms\n'CanonLaw.References.chunk2' does not depend on any axioms\n'CanonLaw.References.chunk3' does not depend on any axioms\n'CanonLaw.References.chunk4' does not depend on any axioms\n'CanonLaw.References.chunk5' does not depend on any axioms\n'CanonLaw.References.chunk6' does not depend on any axioms\n'CanonLaw.References.chunk7' does not depend on any axioms\n'CanonLaw.References.chunk8' does not depend on any axioms\n'CanonLaw.References.chunk9' does not depend on any axioms\n'CanonLaw.References.chunk10' does not depend on any axioms\n'CanonLaw.References.chunk11' does not depend on any axioms\n'CanonLaw.References.chunk12' does not depend on any axioms\n'CanonLaw.References.chunk13' does not depend on any axioms\n'CanonLaw.References.chunk14' does not depend on any axioms\n'CanonLaw.References.chunk15' does not depend on any axioms\n'CanonLaw.References.chunk16' does not depend on any axioms\n'CanonLaw.References.chunk17' does not depend on any axioms\n'CanonLaw.References.chunk18' does not depend on any axioms\n'CanonLaw.References.chunk19' does not depend on any axioms\n'CanonLaw.References.chunk20' does not depend on any axioms\n'CanonLaw.References.chunk21' does not depend on any axioms\n'CanonLaw.References.citations' does not depend on any axioms\n'CanonLaw.Versions.eligible' does not depend on any axioms\n'CanonLaw.Versions.hasUnknownDate' does not depend on any axioms\n'CanonLaw.Versions.superseded' does not depend on any axioms\n'CanonLaw.Versions.candidates' does not depend on any axioms\n'CanonLaw.Versions.unique?' depends on axioms: [propext]\n'CanonLaw.Versions.select' depends on axioms: [propext]\n'CanonLaw.Versions.unique_spec' depends on axioms: [propext]\n'CanonLaw.Versions.selection_spec' depends on axioms: [propext]\n'CanonLaw.Versions.unknown_date_abstains' depends on axioms: [propext]\n'CanonLaw.Versions.selected_candidate' depends on axioms: [propext]\n'CanonLaw.Versions.selected_sound' depends on axioms: [propext]\n'CanonLaw.Versions.selected_not_future' depends on axioms: [propext]\n'CanonLaw.Versions.selected_unique' depends on axioms: [propext]\n'CanonLaw.Versions.competing_candidates_abstain' depends on axioms: [propext]\n'CanonLaw.VersionData.registrySha256' does not depend on any axioms\n'CanonLaw.VersionData.history' does not depend on any axioms\n'CanonLaw.VersionData.canon700_before_recorded_history' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_2022_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_day_before_2023' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_2023_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon700_requested_snapshot' depends on axioms: [propext]\n'CanonLaw.VersionData.canon695_publication_day' depends on axioms: [propext]\n'CanonLaw.VersionData.code_identity_is_distinct' depends on axioms: [propext]\n'CanonLaw.VersionData.canon604_added_paragraph' depends on axioms: [propext]\n'CanonLaw.VersionData.canon838_before_recorded_effect' depends on axioms: [propext]\n'CanonLaw.VersionData.canon838_2017_boundary' depends on axioms: [propext]\n'CanonLaw.VersionData.canon695_before_publication' depends on axioms: [propext]\n"
 }

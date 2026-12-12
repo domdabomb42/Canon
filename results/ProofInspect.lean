@@ -1,5 +1,21 @@
 import CanonLaw
 
+#print axioms CanonLaw.BookI.Canon1.concerns
+#print axioms CanonLaw.BookI.Canon1.latin_in_scope
+#print axioms CanonLaw.BookI.Canon1.only_latin
+#print axioms CanonLaw.BookI.Canon1.other_church_excluded
+#print axioms CanonLaw.BookI.Canon1.scope_unique
+#print axioms CanonLaw.BookI.Canon2.preservation
+#print axioms CanonLaw.BookI.Canon2.preserved
+#print axioms CanonLaw.BookI.Canon2.contrary_undetermined
+#print axioms CanonLaw.BookI.Canon2.no_new_force
+#print axioms CanonLaw.BookI.Canon2.preservation_iff
+#print axioms CanonLaw.BookI.Canon3.effect
+#print axioms CanonLaw.BookI.Canon3.qualifying_preserved
+#print axioms CanonLaw.BookI.Canon3.contrary_does_not_override
+#print axioms CanonLaw.BookI.Canon3.no_extension_to_other_parties
+#print axioms CanonLaw.BookI.Canon3.no_extension_to_other_makers
+#print axioms CanonLaw.BookI.Canon3.preservation_iff
 #print axioms CanonLaw.BookI.chunk1
 #print axioms CanonLaw.BookI.chunk2
 #print axioms CanonLaw.BookI.chunk3

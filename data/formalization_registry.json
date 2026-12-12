@@ -109,6 +109,64 @@
       "completeness": "conditional_on_supplied_relationships",
       "proof_class": "conditional_model",
       "substantive_legal_verification": false
+    },
+    {
+      "id": "canon1-scope-preservation",
+      "canon": "1",
+      "source_provision": "main",
+      "scope": "Ecclesial scope only; Latin Church identity is supplied. Personal obligation is not inferred.",
+      "completeness": "witness_scoped_model_with_explicit_inputs",
+      "declarations": [
+        "concerns",
+        "latin_in_scope",
+        "only_latin",
+        "other_church_excluded",
+        "scope_unique"
+      ],
+      "lean_file": "CanonLaw/BookI/Canon1.lean",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false,
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "96b01ff940041b2c362d78e49cd93b5b3cb0ad69dfa59ecd1f862858cb9804b5"
+    },
+    {
+      "id": "canon2-scope-preservation",
+      "canon": "2",
+      "source_provision": "main",
+      "scope": "Conditional preservation of prior liturgical law; contrariety is supplied. Generality about rites and actual conflict judgments remain unresolved.",
+      "completeness": "witness_scoped_model_with_explicit_inputs",
+      "declarations": [
+        "preservation",
+        "preserved",
+        "contrary_undetermined",
+        "no_new_force",
+        "preservation_iff"
+      ],
+      "lean_file": "CanonLaw/BookI/Canon2.lean",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false,
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "dbaeeef362cbf0e19fa24658f478572629d3e7a93c4ce93c2082724ed84674b9"
+    },
+    {
+      "id": "canon3-scope-preservation",
+      "canon": "3",
+      "source_provision": "main",
+      "scope": "Effects of this Code on already concluded qualifying agreements; prior force and qualification are supplied. Other legislation is not adjudicated.",
+      "completeness": "witness_scoped_model_with_explicit_inputs",
+      "declarations": [
+        "effect",
+        "qualifying_preserved",
+        "contrary_does_not_override",
+        "no_extension_to_other_parties",
+        "no_extension_to_other_makers",
+        "preservation_iff"
+      ],
+      "lean_file": "CanonLaw/BookI/Canon3.lean",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false,
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "ed0de098a7a4666ba6ec5a4444d18407b6d29d20e4825371e0ac8fbc43628c95"
     }
   ]
 }

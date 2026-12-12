@@ -1,5 +1,85 @@
 [
   {
+    "id": "SEMANTIC-0001",
+    "status": "complete",
+    "dependencies": [],
+    "category": "witness_scoped_semantics",
+    "canons": [
+      "1"
+    ],
+    "scope": "Ecclesial scope only; Latin Church identity is supplied. Personal obligation is not inferred.",
+    "completion_evidence": {
+      "files": [
+        "CanonLaw/BookI/Canon1.lean"
+      ],
+      "declarations": [
+        "CanonLaw.BookI.Canon1.latin_in_scope",
+        "CanonLaw.BookI.Canon1.only_latin",
+        "CanonLaw.BookI.Canon1.other_church_excluded",
+        "CanonLaw.BookI.Canon1.scope_unique"
+      ]
+    }
+  },
+  {
+    "id": "SEMANTIC-0002",
+    "status": "complete",
+    "dependencies": [
+      "SEMANTIC-0001"
+    ],
+    "category": "witness_scoped_semantics",
+    "canons": [
+      "2"
+    ],
+    "scope": "Conditional preservation of prior liturgical law; contrariety is supplied. Generality about rites and actual conflict judgments remain unresolved.",
+    "completion_evidence": {
+      "files": [
+        "CanonLaw/BookI/Canon2.lean"
+      ],
+      "declarations": [
+        "CanonLaw.BookI.Canon2.preserved",
+        "CanonLaw.BookI.Canon2.contrary_undetermined",
+        "CanonLaw.BookI.Canon2.no_new_force",
+        "CanonLaw.BookI.Canon2.preservation_iff"
+      ]
+    }
+  },
+  {
+    "id": "SEMANTIC-0003",
+    "status": "complete",
+    "dependencies": [
+      "SEMANTIC-0002"
+    ],
+    "category": "witness_scoped_semantics",
+    "canons": [
+      "3"
+    ],
+    "scope": "Effects of this Code on already concluded qualifying agreements; prior force and qualification are supplied. Other legislation is not adjudicated.",
+    "completion_evidence": {
+      "files": [
+        "CanonLaw/BookI/Canon3.lean"
+      ],
+      "declarations": [
+        "CanonLaw.BookI.Canon3.qualifying_preserved",
+        "CanonLaw.BookI.Canon3.contrary_does_not_override",
+        "CanonLaw.BookI.Canon3.no_extension_to_other_parties",
+        "CanonLaw.BookI.Canon3.no_extension_to_other_makers",
+        "CanonLaw.BookI.Canon3.preservation_iff"
+      ]
+    }
+  },
+  {
+    "id": "SEMANTIC-0004",
+    "status": "pending",
+    "dependencies": [
+      "SEMANTIC-0003"
+    ],
+    "category": "witness_scoped_semantics",
+    "canons": [
+      "4"
+    ],
+    "scope": "Next sequential canon: inspect cached Latin; retain unresolved interpretations explicitly."
+  },
+  {
     "id": "ASTRA-001",
     "priority": "critical",
     "category": "amendment_snapshot",
