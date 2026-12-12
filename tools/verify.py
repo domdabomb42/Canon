@@ -36,6 +36,10 @@ def run(offline: bool = False) -> dict:
             *ROOT.glob('review/*provision-map.tsv'),
             ROOT/'review/rules.tsv',
             ROOT/'review/semantic-index.json',
+            ROOT/'review/provision-ledger.json',
+            ROOT/'review/all-canons.json',
+            ROOT/'results/proof_dependencies.json',
+            ROOT/'data/processed/reconciled-candidate-inventory.json',
             ROOT/'review/historical-subdivision-encoding.json',
             ROOT/'review/reviewed-subdivision-corrections.json',*ROOT.glob('data/editions/*.json'),*ROOT.glob('data/amendments/*.json'),
             ROOT/'data/formalization_registry.json',ROOT/'data/source_lock.json',ROOT/'data/source_corrections.json']

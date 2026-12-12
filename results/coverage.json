@@ -22,6 +22,20 @@
   "cyclic_scc_count": 8,
   "candidate_findings": 18,
   "snapshot_verified": false,
+  "candidate_formalization_coverage": {
+    "candidate_canons": 1752,
+    "candidate_provisions": 3442,
+    "explicitly_mapped_provisions": 3442,
+    "provisions_with_all_linked_declarations_audited": 3442,
+    "generated_candidate_definitions": 4135,
+    "generated_candidate_theorems": 3000,
+    "audited_project_declarations": 7520,
+    "audited_project_theorems": 3251,
+    "legacy_fragments": 10,
+    "provisions_with_registered_amendment_selection": 15,
+    "fully_certified_provisions": 0,
+    "fully_certified_canons": 0
+  },
   "edition_coverage": {
     "provision_versions": 17,
     "provision_witnesses": 29,

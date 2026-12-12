@@ -98,6 +98,8 @@ def build() -> dict:
     findings = finding_registry(read('results/candidates.json'), editions, reviews)
     write('results/findings_registry.json',findings)
     coverage = read('results/coverage.json')
+    from build_unified_registry import build as build_unified
+    coverage['candidate_formalization_coverage'] = build_unified()
     coverage['edition_coverage'] = editions['metrics']
     coverage['version_selection_general_theorems'] = sum(d['kind']=='theorem' and d['file']=='CanonLaw/Versions/Basic.lean' for d in proof['declarations'])
     coverage['version_selection_scenario_theorems'] = sum(d['kind']=='theorem' and d['file']=='CanonLaw/Versions/Generated.lean' for d in proof['declarations'])
