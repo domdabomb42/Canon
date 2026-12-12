@@ -72,12 +72,12 @@ def mutations(t,types):
 def val(x):return str(x).lower() if type(x) is bool else str(x)
 
 def main():
-    index=json.loads((R/'semantic-index.json').read_text()); vectors=json.loads((R/'test-vectors.json').read_text())
+    index=json.loads((R/'semantic-index.json').read_text(encoding='utf-8')); vectors=json.loads((R/'test-vectors.json').read_text(encoding='utf-8'))
     original=collections.defaultdict(list)
     for v in vectors:original[v['canon'],v['rule']].append(v)
     stats=collections.Counter();weak=[];additional=[];rulechecks=[]
     for record in index:
-        n=record['canon']; src=(ROOT/record['lean_file']).read_text();module=record['lean_file'].removesuffix('.lean').replace('/','.')
+        n=record['canon']; src=(ROOT/record['lean_file']).read_text(encoding='utf-8');module=record['lean_file'].removesuffix('.lean').replace('/','.')
         for q in record['rules']:
             name=q['name'];args=q['args'];key=n,name; types=dict(args)
             m=re.search(r'^def '+re.escape(name)+r' (.*?) : Bool :=\n  ([^\n]+)$',src,re.M);assert m,key

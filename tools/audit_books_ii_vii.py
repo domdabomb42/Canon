@@ -8,8 +8,8 @@ def write(name,rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--require-complete',action='store_true');a=p.parse_args()
-    ledger=[x for x in json.loads((R/'provision-ledger.json').read_text()) if x['canon']>=204]
-    index=[x for x in json.loads((R/'semantic-index.json').read_text()) if x['canon']>=204]
+    ledger=[x for x in json.loads((R/'provision-ledger.json').read_text(encoding='utf-8')) if x['canon']>=204]
+    index=[x for x in json.loads((R/'semantic-index.json').read_text(encoding='utf-8')) if x['canon']>=204]
     links=collections.defaultdict(list); counts=collections.defaultdict(collections.Counter); provisions=[]; rules=[]
     for r in ledger:
         n=r['canon']; b=book(n); c=counts[b]; c['provisions']+=1

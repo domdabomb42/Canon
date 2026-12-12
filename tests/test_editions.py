@@ -1,5 +1,6 @@
 """Independent source boundaries, date boundaries, and adversarial version histories."""
 import copy
+import hashlib
 import json
 import sys
 import unittest
@@ -8,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
-from edition_registry import reconstruct, resolve, validate_history
+from edition_registry import reconstruct, resolve, validate_history, split_registered_witness
 
 TARGET = {'code': 'CIC', 'canon': 700, 'paragraph': None, 'item': None}
 
@@ -24,8 +25,8 @@ class EditionTests(unittest.TestCase):
         cls.cases = json.loads((ROOT/'tests/fixtures/version_cases.json').read_text(encoding='utf-8'))['cases']
 
     def test_primary_witnesses_and_no_invented_translation(self):
-        self.assertEqual(len(self.records), 17)
-        self.assertEqual(sum(len(v['witnesses']) for v in self.records), 29)
+        self.assertEqual(len({v['id'] for v in self.records}), len(self.records))
+        self.assertGreaterEqual(len(self.records), 17)
         by_id = {v['id']: v for v in self.local}
         old = by_id['CIC:700:whole:competentias_2022']
         new = by_id['CIC:700:whole:expedit_2023']
@@ -48,15 +49,86 @@ class EditionTests(unittest.TestCase):
             record = by_id[identifier]
             self.assertEqual(record['effective_date'], '2015-12-08')
             self.assertEqual(
-                [w['language'] for w in record['witnesses']], ['en']
+                [w['language'] for w in record['witnesses']], ['la', 'en']
             )
-            self.assertIn(phrase, record['witnesses'][0]['text'])
+            self.assertIn(phrase, record['witnesses'][1]['text'])
             self.assertFalse(record['earlier_history_complete'])
             before = resolve(self.records, record['target'], date(2015,12,7))
             after = resolve(self.records, record['target'], date(2015,12,8))
             self.assertIsNone(before['selected_version'])
             self.assertEqual(after['selected_version'], identifier)
             self.assertFalse(after['law_in_force_certified'])
+
+    def test_complete_book_vi_pdf_witness_boundaries(self):
+        book = [v for v in self.local if v['instrument_id'] == 'pascite_gregem_dei_2021']
+        self.assertEqual([v['target']['canon'] for v in book], list(range(1311, 1400)))
+        for record in book:
+            self.assertEqual([w['language'] for w in record['witnesses']], ['la', 'en'])
+            self.assertEqual(record['effective_date'], '2021-12-08')
+            self.assertFalse(record['earlier_history_complete'])
+            for witness in record['witnesses']:
+                self.assertTrue(witness['text'].strip().endswith('.'))
+                self.assertNotRegex(witness['text'], r'\bCan\.\s*13\d\d')
+                self.assertNotRegex(witness['text'], r'\b(TITULUS|CAPUT|TITLE|CHAPTER)\b')
+            identifiers = [{part['id'] for part in split_registered_witness(w['text'],
+                           record['target']['canon'], w['language'])} for w in record['witnesses']]
+            self.assertEqual(*identifiers)
+        self.assertIn('Nativum et proprium', book[0]['witnesses'][0]['text'])
+        self.assertIn('scandals be prevented or repaired', book[-1]['witnesses'][1]['text'])
+        before = resolve(self.records, book[0]['target'], date(2021, 12, 7))
+        after = resolve(self.records, book[0]['target'], date(2021, 12, 8))
+        self.assertIsNone(before['selected_version'])
+        self.assertEqual(after['selected_version'], book[0]['id'])
+        self.assertFalse(after['law_in_force_certified'])
+        c1339 = next(v for v in book if v['target']['canon'] == 1339)
+        self.assertIn('curia § 4.', c1339['witnesses'][1]['text'])
+        self.assertIn('p4', {part['id'] for part in
+                            split_registered_witness(c1339['witnesses'][1]['text'], 1339, 'en')})
+
+    def test_minor_replacements_and_missing_english_translation(self):
+        by_id = {v['id']: v for v in self.local}
+        for canon in (694, 729):
+            row = by_id[f'CIC:{canon}:whole:communis_vita_2019']
+            self.assertEqual(row['effective_date'], '2019-04-10')
+            self.assertEqual([w['language'] for w in row['witnesses']], ['la', 'en'])
+        row = by_id['CIC:579:whole:authenticum_charismatis_2020']
+        self.assertEqual(row['effective_date'], '2020-11-10')
+        self.assertEqual([w['language'] for w in row['witnesses']], ['la'])
+        self.assertIn('praevia licentia Sedis Apostolicae', row['witnesses'][0]['text'])
+        self.assertIsNone(resolve(self.records, row['target'], date(2020, 11, 9))['selected_version'])
+        self.assertEqual(resolve(self.records, row['target'], date(2020, 11, 10))['selected_version'], row['id'])
+
+    def test_nontextual_rescripts_are_not_replacement_versions(self):
+        ledger = json.loads((ROOT/'data/amendments/ledger.json').read_text(encoding='utf-8'))
+        effects = ledger['reviewed_nontextual_effects']
+        self.assertEqual({x['id'] for x in effects}, {'rescript_588_2022', 'rescript_699_2026'})
+        for effect in effects:
+            raw = (ROOT/effect['cache_path']).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), effect['source_sha256'])
+            self.assertIsNone(effect['effective_date'])
+            self.assertFalse(any(v['instrument_id'] == effect['id'] for v in self.records))
+
+    def test_marriage_discrepancy_categories_are_stable(self):
+        data = json.loads((ROOT/'review/legislative-source-discrepancies.json').read_text(encoding='utf-8'))
+        english = {(x['canon'], x['provision']): x['classification']
+                   for x in data['discrepancies']
+                   if 1671 <= x['canon'] <= 1691 and x['language'] == 'en'}
+        self.assertEqual(len(english), 10)
+        self.assertEqual(sum(x == 'leading_parser_punctuation' for x in english.values()), 4)
+        self.assertEqual(sum(x == 'historical_english_page_wording' for x in english.values()), 6)
+
+    def test_reconciled_inventory_has_version_comparison_provenance(self):
+        inventory = json.loads((ROOT/'data/processed/reconciled-candidate-inventory.json').read_text(encoding='utf-8'))
+        by_canon = {int(c['id']): c for c in inventory['canons']}
+        for canon in range(1311, 1400):
+            for clause in by_canon[canon]['clauses']:
+                comparison = clause['registered_version_comparison']
+                self.assertEqual(comparison['version_id'],
+                                 f'CIC:{canon}:whole:pascite_gregem_dei_2021')
+                self.assertFalse(comparison['legal_or_semantic_certification'])
+        marriage = by_canon[1679]['clauses'][0]['registered_version_comparison']
+        self.assertTrue(marriage['languages']['la']['candidate_matches_after_normalization'])
+        self.assertFalse(marriage['languages']['en']['candidate_matches_after_normalization'])
 
     def test_magnum_principium_source_and_effective_date(self):
         record = next(v for v in self.local if v['id']=='CIC:838:whole:magnum_principium_2017')

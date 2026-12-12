@@ -92,8 +92,16 @@ def reconstruct(registry: dict) -> tuple[list[dict], list[dict]]:
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != source['sha256']:
             raise ValueError(f'Changed source bytes: {identifier}')
-        soup = BeautifulSoup(raw.decode(source['encoding']), 'html.parser')
-        paragraphs[identifier] = [normalize(p.get_text(' ', strip=True)) for p in soup.select(source.get('block_selector', 'p'))]
+        if source.get('format') == 'pdf':
+            from io import BytesIO
+            from pypdf import PdfReader
+            pages = [page.extract_text() for page in PdfReader(BytesIO(raw)).pages]
+            if source.get('strip_latin_page_numbers'):
+                pages = [re.sub(r'^\s*___\s*\d+\s*', '', page) for page in pages]
+            paragraphs[identifier] = [normalize(page) for page in pages]
+        else:
+            soup = BeautifulSoup(raw.decode(source['encoding']), 'html.parser')
+            paragraphs[identifier] = [normalize(p.get_text(' ', strip=True)) for p in soup.select(source.get('block_selector', 'p'))]
     def read_slice(source_id: str, span: dict) -> str:
         text = paragraphs[source_id][span['paragraph_index']]
         if not 0 <= span['start'] < span['end'] <= len(text):
@@ -144,6 +152,27 @@ def selected_provision(canon: dict, language: str, target: dict) -> str | None:
             end = markers[i+1].start() if i+1 < len(markers) else len(text)
             return normalize(text[marker.end():end])
     return None
+
+
+def split_registered_witness(text: str, canon: int, language: str) -> list[dict]:
+    """Parse a registered witness while preserving a known PDF punctuation gap.
+
+    The English Book VI PDF omits the period before canon 1339 paragraph 4.
+    The temporary period is used only to locate the boundary, then removed.
+    The registered witness text and its source hash remain untouched.
+    """
+    from subdivisions import split_clauses
+    if canon == 1339 and language == 'en':
+        marker = 'secret archive of the curia § 4.'
+        if text.count(marker) != 1:
+            raise ValueError('Canon 1339 English PDF boundary changed; review source')
+        clauses = split_clauses(text.replace(marker, 'secret archive of the curia. § 4.', 1))
+        previous = next(row for row in clauses if row['id'] == 'p3')
+        if not previous['text'].endswith('curia.'):
+            raise ValueError('Canon 1339 paragraph 3 boundary changed')
+        previous['text'] = previous['text'][:-1]
+        return clauses
+    return split_clauses(text)
 
 def acquire_sources(registry: dict, offline: bool) -> None:
     import requests

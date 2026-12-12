@@ -126,6 +126,7 @@ def build():
                 ),
                 "alignment_status": source.get("alignment_status"),
                 "registered_version_id": source.get("source_version_id"),
+                "registered_version_comparison": source.get("registered_version_comparison"),
                 "known_amendment_instruments": affected[n],
                 "version_certified": False
             },
@@ -186,6 +187,9 @@ def build():
         "provisions_with_registered_amendment_selection": sum(
             bool(r["source"]["registered_version_id"])
             for r in provisions
+        ),
+        "provisions_with_registered_version_comparison": sum(
+            bool(r['source']['registered_version_comparison']) for r in provisions
         ),
         "fully_certified_provisions": 0,
         "fully_certified_canons": 0

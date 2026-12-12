@@ -73,15 +73,28 @@ def verify_source(identifier:str,url:str,source:dict,offline:bool):
 def build(offline:bool=False):
     manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))['sources']
     discovery=json.loads(INDEX.read_text(encoding='utf-8'))
+    edition=json.loads((ROOT/'data/editions/registry.json').read_text(encoding='utf-8'))
     entries=[]
     for identifier,signed,effective,canons,url,description in REVIEWED:
         source=manifest[url]
         verify_source(identifier,url,source,offline)
+        edition_meta=edition['instruments'].get(identifier,{})
+        if edition_meta and edition_meta['effective_date'] != effective:
+            raise ValueError(f'Ledger and edition dates disagree: {identifier}')
         entries.append({'id':identifier,'source_url':url,'source_sha256':source['sha256'],
-                        'signed_date':signed,'effective_date':effective,'affected_cic_canons':canons,
+                        'signed_date':signed,'promulgation_date':edition_meta.get('promulgation_date'),
+                        'publication_date':edition_meta.get('promulgation_date'),
+                        'effective_date':effective,
+                        'effective_date_basis':edition_meta.get('date_basis','unverified_or_not_registered'),
+                        'affected_cic_canons':canons,
                         'affected_subdivisions_status':'instrument reviewed at article level; precise replacement mapping remains provision-specific',
+                        'registered_version_ids':[v['id'] for v in edition['versions'] if v['instrument_id']==identifier],
+                        'transitional_provisions':'not_collated' if identifier != 'mitis_iudex_2015' else 'canon_1679_sentence_publication_transition_needs_separate_review',
                         'evidence_summary':description,'review_status':'affected_canons_checked_against_instrument',
                         'law_in_force_certified':False})
+    nontextual=json.loads((ROOT/'data/amendments/nontextual_effects.json').read_text(encoding='utf-8'))['effects']
+    for effect in nontextual:
+        verify_source(effect['id'], effect['source_url'], {'sha256':effect['source_sha256']}, offline)
     # The index is discovery, not proof that each link changes a CIC canon.
     aliases={'recognitum':'recognitum_2022','competentias':'competentias_2022',
              'spiritus domini':'spiritus_domini_2021','authenticum charismatis':'authenticum_charismatis_2020',
@@ -92,14 +105,16 @@ def build(offline:bool=False):
         match=next((identifier for phrase,identifier in aliases.items() if phrase in r['label'].lower()),None)
         if match: mapped.append({'url':r['url'],'instrument_id':match,'status':'language_or_redirect_link_to_reviewed_instrument'})
         else: unreviewed.append({'label':r['label'],'url':r['url'],'status':'discovered_not_mapped_or_applied'})
-    out={'schema_version':1,'target_date':'2026-12-10','snapshot_verified':False,
+    out={'schema_version':1,'target_date':'2026-12-12','snapshot_verified':False,
          'discovery_source':'Vatican English Code index, data/amendments/index.json',
          'discovered_links':len(discovery),'mapped_index_links':mapped,'reviewed_instruments':entries,
+         'reviewed_nontextual_effects':nontextual,
          'unreviewed_index_links':unreviewed,
          'completeness':'unverified; index is not an exhaustive amendment register',
          'selection_rule':'No automatic consolidated text or legislative precedence is asserted.'}
     OUT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    return {'reviewed':len(entries),'affected_canon_ids':len(set(n for e in entries for n in e['affected_cic_canons'])),
+    return {'reviewed':len(entries),'nontextual_effects':len(nontextual),
+            'affected_canon_ids':len(set(n for e in entries+nontextual for n in e['affected_cic_canons'])),
             'unreviewed_index_links':len(unreviewed)}
 
 if __name__=='__main__':

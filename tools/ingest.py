@@ -152,7 +152,7 @@ def build(offline:bool)->dict:
                        'alignment_status':'unreviewed_version_correspondence',
                        'version_assessment':assessment,
                        'candidate_amendments':candidate_instruments(number)})
-    corpus={'snapshot_requested':'2026-12-10','snapshot_verified':False,
+    corpus={'snapshot_requested':'2026-12-12','snapshot_verified':False,
             'source_edition_note':'Locked Vatican web witnesses; legislative applicability unresolved.',
             'source_lock':'data/source_lock.json','canons':canons}
     OUT.mkdir(exist_ok=True)

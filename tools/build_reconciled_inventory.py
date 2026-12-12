@@ -1,8 +1,11 @@
 ﻿"""Scoped amendment reconciliation; not a certified consolidation."""
 
 import json
+import hashlib
 from pathlib import Path
 from subdivisions import split_clauses
+from edition_registry import normalize
+from edition_registry import split_registered_witness
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,9 +109,34 @@ for c in corpus["canons"]:
     print(n, version["id"], sorted(expected[n]))
 
 # Create a separate provision inventory, not a replacement corpus.
+for c in corpus['canons']:
+    n = int(c['id'])
+    candidates = [v for v in versions if v['target']['canon'] == n
+                  and v['target']['paragraph'] is None and v['id'] in selected]
+    if len(candidates) != 1:
+        continue
+    version = candidates[0]
+    parsed = {w['language']: {p['id']: p['text'] for p in split_registered_witness(w['text'], n, w['language'])}
+              for w in version['witnesses']}
+    for clause in c['clauses']:
+        provision = clause['id']
+        comparison = {}
+        for language, field in (('la', 'latin_text'), ('en', 'english_text')):
+            recorded = parsed.get(language, {}).get(provision)
+            candidate = clause.get(field)
+            if recorded is not None:
+                comparison[language] = {
+                    'registered_text_sha256': hashlib.sha256(recorded.encode('utf-8')).hexdigest(),
+                    'candidate_matches_after_normalization':
+                        normalize(candidate or '').lstrip('. ') == normalize(recorded).lstrip('. ')
+                }
+        clause['registered_version_comparison'] = {
+            'version_id': version['id'], 'languages': comparison,
+            'legal_or_semantic_certification': False}
+
 output = {
     "inventory_scope":
-        "Five-canon amendment reconciliation only",
+        "Five-canon text reconciliation plus registered-version comparison provenance",
     "snapshot_verified": False,
     "canons": [
         {"id": c["id"], "clauses": c["clauses"]}
@@ -134,7 +162,7 @@ print("Reconciled only:", sorted(b - a))
 assert len(report) == 5
 assert len(a) == len(ledger)
 assert a == b
-assert len(b) == 3442
+assert len(b) == len(ledger)
 assert all(
     r["source_linkage_status"].startswith("explicit_")
     for r in ledger

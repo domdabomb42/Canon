@@ -16,8 +16,11 @@ def run(offline: bool = False) -> dict:
               ['tools/edition_registry.py',*option],
               ['tools/audit_provisions.py'],
               ['tools/build_reconciled_inventory.py'],
+              ['tools/audit_legislative_mappings.py'],
               ['tools/analyze.py'],['tools/generate_lean.py'],
-              ['tools/generate_versions.py'],['tools/audit.py'],['-m','unittest','discover','-s','tests','-v']]
+              ['tools/generate_versions.py'],['tools/audit.py'],
+              ['tools/build_unified_registry.py'],
+              ['-m','unittest','discover','-s','tests','-v']]
     result={'success':False,'steps':[],'test_count':None,'source_input_sha256':{}}
     for command in commands:
         print('Running python '+' '.join(command),flush=True)
@@ -37,6 +40,8 @@ def run(offline: bool = False) -> dict:
             ROOT/'review/rules.tsv',
             ROOT/'review/semantic-index.json',
             ROOT/'review/provision-ledger.json',
+            ROOT/'review/legislative-mapping-triage.json',
+            ROOT/'review/legislative-source-discrepancies.json',
             ROOT/'review/all-canons.json',
             ROOT/'results/proof_dependencies.json',
             ROOT/'data/processed/reconciled-candidate-inventory.json',

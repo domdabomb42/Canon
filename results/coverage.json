@@ -33,16 +33,17 @@
     "audited_project_theorems": 3251,
     "legacy_fragments": 10,
     "provisions_with_registered_amendment_selection": 15,
+    "provisions_with_registered_version_comparison": 340,
     "fully_certified_provisions": 0,
     "fully_certified_canons": 0
   },
   "edition_coverage": {
-    "provision_versions": 17,
-    "provision_witnesses": 29,
-    "provision_targets": 16,
-    "canons_with_version_records": 16,
+    "provision_versions": 127,
+    "provision_witnesses": 251,
+    "provision_targets": 126,
+    "canons_with_version_records": 126,
     "explicit_replacement_links": 1,
-    "unique_recorded_selections": 16,
+    "unique_recorded_selections": 126,
     "unknown_date_targets": 0,
     "certified_current_provisions": 0
   },

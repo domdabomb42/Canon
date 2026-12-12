@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-12",
+  "snapshot_verified": false,
+  "questions": [
+    {
+      "id": "SOURCE-001",
+      "scope": "1983-2026 amendment corpus",
+      "question": "Which additional AAS or official instruments alter CIC provisions or their application beyond the thirteen text changing instruments and two rescripts recorded here?",
+      "needed_evidence": "AAS and official publication-by-publication collation, including authentic interpretations and special legislation"
+    },
+    {
+      "id": "SOURCE-002",
+      "scope": "Book VI, canons 1311-1399",
+      "question": "Which PDF text-layer word spacing artifacts and later amendments affect the extracted 2021 wording?",
+      "needed_evidence": "Page-by-page visual collation of the Latin and English promulgated witnesses and subsequent instrument chronology"
+    },
+    {
+      "id": "SOURCE-003",
+      "scope": "canon 579 English",
+      "question": "Is there an official English replacement witness distinct from the Vatican English webpage's Latin quotation?",
+      "needed_evidence": "Official English publication or a recorded finding that none is available"
+    },
+    {
+      "id": "DATE-001",
+      "scope": "rescript_588_2022",
+      "question": "What is the operative publication date for the rescript's same-day effect clause?",
+      "needed_evidence": "Dated L'Osservatore Romano issue or AAS publication record"
+    },
+    {
+      "id": "DATE-002",
+      "scope": "rescript_699_2026",
+      "question": "When was the rescript published in L'Osservatore Romano, and how should immediate effect be dated?",
+      "needed_evidence": "Dated publication witness and qualified canonical review"
+    },
+    {
+      "id": "SCOPE-001",
+      "scope": "canon 699 paragraph 2",
+      "question": "How does the 2026 restricted authorization interact with the 2022 general amendment?",
+      "needed_evidence": "Official instrument collation and qualified canonical review; no general text restoration inferred"
+    },
+    {
+      "id": "VERSION-001",
+      "scope": "unregistered affected canons",
+      "question": "Which exact subdivisions and succession links remain to be registered for the other instruments in the ledger?",
+      "needed_evidence": "Provision-level Latin and available English witnesses, explicit replacement clauses and checked effective dates"
+    }
+  ]
+}

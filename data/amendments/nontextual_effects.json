@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "review_status": "primary_press_witness_read; applicability_requires_canonical_review",
+  "effects": [
+    {
+      "id": "rescript_588_2022",
+      "title": "Rescriptum ex Audientia Ss.mi concerning derogation from canon 588 section 2",
+      "instrument_kind": "rescript; case-specific authorization faculty",
+      "audience_date": "2022-02-11",
+      "publication_date": "2022-05-18",
+      "effective_date": null,
+      "effective_date_question": "Press bulletin says effective today but orders publication in L'Osservatore Romano; newspaper publication date has not been independently checked.",
+      "source_url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/05/18/0371/00782.html",
+      "source_sha256": "cf3c6f63f1cd860bcd1b8dbf4c64ab764d64454fe9172d09f746682ccd41d8d1",
+      "cache_path": "data/raw/instruments/rescript_588_2022.html",
+      "affected_cic_canons": [588],
+      "affected_subdivisions": ["588:p2"],
+      "operation": "derogation_with_individual_authorization; no statutory-text replacement registered",
+      "transitional_provision": null,
+      "supersedes": [],
+      "unresolved": ["Scope of individual grants and interaction with institute proper law require qualified review."]
+    },
+    {
+      "id": "rescript_699_2026",
+      "title": "Rescriptum ex Audientia Sanctissimi concerning dismissal decree for a monastery major superior",
+      "instrument_kind": "rescript; restricted authorization faculty",
+      "audience_date": "2026-03-25",
+      "publication_date": "2026-05-28",
+      "effective_date": null,
+      "effective_date_question": "The rescript says it enters into force immediately but orders publication in L'Osservatore Romano; the newspaper publication date is not independently checked.",
+      "source_url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/05/28/260528f.html",
+      "source_sha256": "19a886730fe860da23de2cef6db969c7a30ad537391537f425af0e6c661ca807",
+      "cache_path": "data/raw/instruments/rescript_699_2026.html",
+      "affected_cic_canons": [699],
+      "affected_subdivisions": ["699:p2"],
+      "operation": "restricted_authorization; no statutory-text replacement registered",
+      "transitional_provision": null,
+      "supersedes": [],
+      "unresolved": ["Restricted scope and relation to the 2022 general canon 699 amendment require qualified review."]
+    }
+  ]
+}

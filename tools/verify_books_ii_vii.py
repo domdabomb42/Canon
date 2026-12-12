@@ -4,9 +4,9 @@ from pathlib import Path
 from verify_rule_translation import Parser,evaluate,val
 ROOT=Path(__file__).resolve().parents[1]; R=ROOT/'review'
 models={}
-for rec in json.loads((R/'semantic-index.json').read_text()):
+for rec in json.loads((R/'semantic-index.json').read_text(encoding='utf-8')):
     if rec['canon']<204:continue
-    s=(ROOT/rec['lean_file']).read_text(); ns=rec['lean_file'].removesuffix('.lean').replace('/','.')
+    s=(ROOT/rec['lean_file']).read_text(encoding='utf-8'); ns=rec['lean_file'].removesuffix('.lean').replace('/','.')
     for q in rec['rules']:
         m=re.search(r'^def '+re.escape(q['name'])+r' (.*?) : Bool :=\n  ([^\n]+)$',s,re.M);assert m
         models[rec['canon'],q['name']]=(q['args'],Parser(m[2]).parse(),ns)

@@ -11,9 +11,9 @@ def convert(v):
     if v.isdigit():return int(v)
     raise ValueError(v)
 def main():
-    index=json.loads((ROOT/'review/semantic-index.json').read_text());models={};count=collections.Counter()
+    index=json.loads((ROOT/'review/semantic-index.json').read_text(encoding='utf-8'));models={};count=collections.Counter()
     for r in index:
-        s=(ROOT/r['lean_file']).read_text();ns=r['lean_file'].removesuffix('.lean').replace('/','.')
+        s=(ROOT/r['lean_file']).read_text(encoding='utf-8');ns=r['lean_file'].removesuffix('.lean').replace('/','.')
         for q in r['rules']:
             m=re.search(r'^def '+re.escape(q['name'])+r' (.*?) : Bool :=\n  ([^\n]+)$',s,re.M);assert m
             models[ns+'.'+q['name']]=(q['args'],Parser(m[2]).parse())
@@ -28,7 +28,7 @@ def main():
                 count['universal_boolean_instances_checked']+=1
             count['named_generated_statements_checked']+=1
     for file in ['canon_rule_cases.lean','mutation_witnesses.lean']:
-        for line in (ROOT/'tests/fixtures'/file).read_text().splitlines():
+        for line in (ROOT/'tests/fixtures'/file).read_text(encoding='utf-8').splitlines():
             if not line.startswith('example'):continue
             m=re.fullmatch(r'example : ([\w.]+) (.*?) = (true|false) := by decide',line);assert m,line
             args,t=models[m[1]];vals=m[2].split();assert len(vals)==len(args)

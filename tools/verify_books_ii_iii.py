@@ -95,7 +95,7 @@ C=[
 (833,'rectorProfessionWitnessRoute',[False,True,True],True),
 (833,'universityTeacherProfessionDuty',[True,True,True],True),
 ]
-idx={(x['canon'],q['name']):(x,q) for x in json.loads((R/'semantic-index.json').read_text()) for q in x['rules']}
+idx={(x['canon'],q['name']):(x,q) for x in json.loads((R/'semantic-index.json').read_text(encoding='utf-8')) for q in x['rules']}
 imports=set(); examples=[]; counts=collections.Counter()
 for n,name,args,expected in C:
     x,q=idx[n,name];assert len(args)==len(q['args']),(n,name)
@@ -105,7 +105,7 @@ for n,name,args,expected in C:
     val=lambda v:str(v).lower() if type(v)==bool else str(v)
     examples.append(f'example : {module}.{name} {" ".join(map(val,args))} = {val(expected)} := by decide')
 (ROOT/'tests/fixtures/books_ii_iii_cases.lean').write_text('\n'.join(['import '+x for x in sorted(imports)]+['']+examples)+'\n')
-rows=[x for x in json.loads((R/'provision-ledger.json').read_text()) if 204<=x['canon']<=833]
+rows=[x for x in json.loads((R/'provision-ledger.json').read_text(encoding='utf-8')) if 204<=x['canon']<=833]
 bybook={}
 for book,a,b in [(2,204,746),(3,747,833)]:
     subset=[x for x in rows if a<=x['canon']<=b];stats=collections.Counter(x['source_linkage_status'] for x in subset)
