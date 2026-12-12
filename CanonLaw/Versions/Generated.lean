@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "e4af500d30b542fd0e4c30270382b4b6d21d1c6cceed4de389b1ebe6aa91a15f"
+def registrySha256 : String := "937bf6eb24491bcaab549f9b4cf75168074c43da6b642880308254588ec8b18b"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },
@@ -20,7 +20,7 @@ def history : List Version := [
   { key := "CIC:1308:whole:competentias_2022", provision := "CIC:1308:whole:all", effectiveDay := some 738201, supersedes := [] },
   { key := "CIC:1310:whole:competentias_2022", provision := "CIC:1310:whole:all", effectiveDay := some 738201, supersedes := [] },
   { key := "CIC:700:whole:expedit_2023", provision := "CIC:700:whole:all", effectiveDay := some 738647, supersedes := ["CIC:700:whole:competentias_2022"] },
-  { key := "CIC:695:p1:recognitum_2022", provision := "CIC:695:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:695:p1:recognitum_2022", provision := "CIC:695:p1:all", effectiveDay := some 738271, supersedes := [] },
   { key := "CIC:838:whole:magnum_principium_2017", provision := "CIC:838:whole:all", effectiveDay := some 736603, supersedes := [] }
 ]
 
@@ -44,8 +44,8 @@ theorem canon700_requested_snapshot :
     ((select history "CIC:700:whole:all" 739960).map (·.key)) = some "CIC:700:whole:expedit_2023" := by
   decide
 
-theorem canon695_unknown_publication_date :
-    ((select history "CIC:695:p1:all" 739960).map (·.key)) = none := by
+theorem canon695_publication_day :
+    ((select history "CIC:695:p1:all" 738271).map (·.key)) = some "CIC:695:p1:recognitum_2022" := by
   decide
 
 theorem code_identity_is_distinct :
@@ -62,6 +62,10 @@ theorem canon838_before_recorded_effect :
 
 theorem canon838_2017_boundary :
     ((select history "CIC:838:whole:all" 736603).map (·.key)) = some "CIC:838:whole:magnum_principium_2017" := by
+  decide
+
+theorem canon695_before_publication :
+    ((select history "CIC:695:p1:all" 738270).map (·.key)) = none := by
   decide
 
 end CanonLaw.VersionData

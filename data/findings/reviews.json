@@ -9,14 +9,16 @@
     "legal_inconsistency_verified": false
   },
   "edition:CIC:695:p1:recognitum_2022:unknown-effective-date": {
-    "disposition": "unresolved_publication_date",
+    "disposition": "resolved_by_dated_publication",
     "review_basis": "The instrument states effectiveness on publication; signature date 2022-04-26 is not sufficient evidence of the publication date.",
     "prior_checkpoint": "0072a26",
     "correction": "Removed unsupported effective date 2022-04-26 from the ledger; retained signature date.",
     "evidence": [
       "data/editions/registry.json"
     ],
-    "legal_inconsistency_verified": false
+    "legal_inconsistency_verified": false,
+    "resolution_source": "https://www.osservatoreromano.va/it/news/2022-04/quo-094/recognitum-librum-vi.html",
+    "verified_publication_date": "2022-04-26"
   },
   "ledger:magnum_principium_2017:missing-instrument": {
     "disposition": "resolved_catalogue_omission",

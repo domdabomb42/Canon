@@ -631,8 +631,8 @@
           "text_sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a"
         }
       ],
-      "effective_date": null,
-      "effective_day": null,
+      "effective_date": "2022-04-26",
+      "effective_day": 738271,
       "target_key": "CIC:695:p1:all",
       "supersedes_closure": []
     },
@@ -892,13 +892,15 @@
         "item": null
       },
       "as_of": "2026-12-10",
-      "status": "undetermined_effective_date",
-      "selected_version": null,
-      "eligible_versions": [],
-      "candidate_versions": [],
-      "unknown_date_versions": [
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:695:p1:recognitum_2022",
+      "eligible_versions": [
         "CIC:695:p1:recognitum_2022"
       ],
+      "candidate_versions": [
+        "CIC:695:p1:recognitum_2022"
+      ],
+      "unknown_date_versions": [],
       "history_complete": false,
       "law_in_force_certified": false
     },
@@ -1239,8 +1241,8 @@
     "provision_targets": 13,
     "canons_with_version_records": 13,
     "explicit_replacement_links": 1,
-    "unique_recorded_selections": 12,
-    "unknown_date_targets": 1,
+    "unique_recorded_selections": 13,
+    "unknown_date_targets": 0,
     "certified_current_provisions": 0
   }
 }

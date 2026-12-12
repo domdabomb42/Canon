@@ -34,7 +34,7 @@ class EditionTests(unittest.TestCase):
         self.assertIn('intra triginta dies', new['witnesses'][0]['text'])
         self.assertEqual([w['language'] for w in new['witnesses']], ['la'])
         self.assertEqual(new['supersedes'], [old['id']])
-        self.assertIsNone(by_id['CIC:695:p1:recognitum_2022']['effective_date'])
+        self.assertEqual(by_id['CIC:695:p1:recognitum_2022']['effective_date'], '2022-04-26')
 
     def test_magnum_principium_source_and_effective_date(self):
         record = next(v for v in self.local if v['id']=='CIC:838:whole:magnum_principium_2017')
@@ -92,7 +92,7 @@ class EditionTests(unittest.TestCase):
         registry['versions'][0]['witnesses'][0]['slices'][0]['start'] += 1
         with self.assertRaisesRegex(ValueError, 'reviewed hash'): reconstruct(registry)
         registry = copy.deepcopy(self.registry)
-        registry['instruments']['recognitum_2022']['effective_date'] = '2022-04-26'
+        registry['instruments']['recognitum_2022']['effective_date'] = '2022-04-25'
         with self.assertRaisesRegex(ValueError, 'disagree'): reconstruct(registry)
         registry = copy.deepcopy(self.registry)
         next(v for v in registry['versions'] if v['id']=='CIC:700:whole:expedit_2023').pop('replacement_evidence')

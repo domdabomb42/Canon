@@ -45,6 +45,14 @@
       "cache_path": "data/raw/instruments/magnum_principium_2017_en.html",
       "page_language": "en",
       "encoding": "utf-8"
+    },
+    "recognitum_publication": {
+      "url": "https://www.osservatoreromano.va/it/news/2022-04/quo-094/recognitum-librum-vi.html",
+      "cache_path": "data/raw/instruments/recognitum_publication.html",
+      "sha256": "32eb4eb9ceb3ab1fdd63208ce081071b7a052e49716727e5f2a147dab86cf3a3",
+      "encoding": "utf-8",
+      "page_language": "it",
+      "block_selector": "div.date"
     }
   },
   "instruments": {
@@ -90,8 +98,8 @@
       "promulgation_date": null
     },
     "recognitum_2022": {
-      "effective_date": null,
-      "date_basis": "publication_day_not_independently_established",
+      "effective_date": "2022-04-26",
+      "date_basis": "dated_newspaper_publication_and_same_day_effect_clause",
       "date_evidence": [
         {
           "source_id": "recognitum_2022",
@@ -101,9 +109,18 @@
             "end": 353,
             "sha256": "454083749e68ee93caf19b75dc419205833a5c3074dcd189de72ef3b8edd36ae"
           }
+        },
+        {
+          "source_id": "recognitum_publication",
+          "slice": {
+            "paragraph_index": 0,
+            "start": 0,
+            "end": 14,
+            "sha256": "f74774e799071b09abdd7e7254241bbd9b7bce804d4be03f47c4b4c0a9c71596"
+          }
         }
       ],
-      "promulgation_date": null
+      "promulgation_date": "2022-04-26"
     },
     "magnum_principium_2017": {
       "effective_date": "2017-10-01",

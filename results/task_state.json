@@ -36,7 +36,7 @@
     },
     {
       "id": "ASTRA-001.3.2",
-      "status": "pending",
+      "status": "in_progress",
       "unmet_dependencies": [],
       "ready": true
     },
@@ -82,7 +82,13 @@
         "ASTRA-003"
       ],
       "ready": false
+    },
+    {
+      "id": "KINSHIP-001",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
     }
   ],
-  "completed_work_items": 3
+  "completed_work_items": 4
 }

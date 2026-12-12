@@ -194,7 +194,7 @@
     "priority": "critical",
     "category": "remaining_edition_evidence",
     "work_item_kind": "work_item",
-    "status": "pending",
+    "status": "in_progress",
     "dependencies": [
       "ASTRA-001.3.1"
     ],
@@ -203,7 +203,6 @@
     ],
     "unresolved_question": "Continue systematic instrument discovery and provision mapping; establish missing publication dates, predecessor witnesses and scoped applicability.",
     "next_evidence_targets": [
-      "Recognitum Librum VI publication date",
       "2026 canon 699 rescript scope",
       "Unmapped provisions of already catalogued instruments",
       "1983 promulgated predecessor witnesses"
@@ -212,7 +211,10 @@
       "Use primary sources for each temporal or scope assertion",
       "Leave incomplete historical coverage explicit",
       "Do not infer force from source-page wording or signature dates"
-    ]
+    ],
+    "completed_evidence": {
+      "Recognitum publication date": "https://www.osservatoreromano.va/it/news/2022-04/quo-094/recognitum-librum-vi.html"
+    }
   },
   {
     "id": "ASTRA-002",
@@ -394,5 +396,25 @@
     ],
     "status": "pending",
     "work_item_kind": "work_item"
+  },
+  {
+    "id": "KINSHIP-001",
+    "status": "complete",
+    "dependencies": [],
+    "category": "witness_scoped_semantics",
+    "canons": [
+      "108",
+      "109"
+    ],
+    "scope": "Counting and affinity given externally established lines and valid marriage. Genealogical derivation and applicability remain open.",
+    "completion_evidence": {
+      "files": [
+        "CanonLaw/BookI/Kinship.lean"
+      ],
+      "declarations": [
+        "CanonLaw.BookI.Kinship.collateral_symmetric",
+        "CanonLaw.BookI.Kinship.husband_kindred"
+      ]
+    }
   }
 ]

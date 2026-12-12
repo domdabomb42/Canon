@@ -1,5 +1,5 @@
 {
-  "basis": "Effective dates explicitly stated in Competentias quasdam decernere and Expedit ut iura; Recognitum states publication-day effect without a separately verified publication date. Magnum Principium expressly specifies 1 October 2017.",
+  "basis": "Recorded effective dates and the dated publication of Recognitum in issue 94.",
   "cases": [
     {
       "name": "canon700_before_recorded_history",
@@ -47,13 +47,13 @@
       "status": "unique_recorded_version"
     },
     {
-      "name": "canon695_unknown_publication_date",
+      "name": "canon695_publication_day",
       "code": "CIC",
       "canon": 695,
       "paragraph": 1,
-      "day": "2026-12-10",
-      "selected": null,
-      "status": "undetermined_effective_date"
+      "day": "2022-04-26",
+      "selected": "CIC:695:p1:recognitum_2022",
+      "status": "unique_recorded_version"
     },
     {
       "name": "code_identity_is_distinct",
@@ -90,6 +90,15 @@
       "day": "2017-10-01",
       "selected": "CIC:838:whole:magnum_principium_2017",
       "status": "unique_recorded_version"
+    },
+    {
+      "name": "canon695_before_publication",
+      "code": "CIC",
+      "canon": 695,
+      "paragraph": 1,
+      "day": "2022-04-25",
+      "selected": null,
+      "status": "no_dated_version"
     }
   ]
 }

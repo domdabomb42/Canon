@@ -4,6 +4,14 @@ import CanonLaw
 #print axioms CanonLaw.BookI.chunk2
 #print axioms CanonLaw.BookI.chunk3
 #print axioms CanonLaw.BookI.canons
+#print axioms CanonLaw.BookI.Kinship.measure
+#print axioms CanonLaw.BookI.Kinship.collateral_symmetric
+#print axioms CanonLaw.BookI.Kinship.direct_extra_generation
+#print axioms CanonLaw.BookI.Kinship.siblings_second_degree
+#print axioms CanonLaw.BookI.Kinship.first_cousins_fourth_degree
+#print axioms CanonLaw.BookI.Kinship.affinity
+#print axioms CanonLaw.BookI.Kinship.wife_kindred
+#print axioms CanonLaw.BookI.Kinship.husband_kindred
 #print axioms CanonLaw.BookI.Preliminary.isMajor
 #print axioms CanonLaw.BookI.Preliminary.isMinor
 #print axioms CanonLaw.BookI.Preliminary.major_iff_not_minor
@@ -106,8 +114,9 @@ import CanonLaw
 #print axioms CanonLaw.VersionData.canon700_day_before_2023
 #print axioms CanonLaw.VersionData.canon700_2023_boundary
 #print axioms CanonLaw.VersionData.canon700_requested_snapshot
-#print axioms CanonLaw.VersionData.canon695_unknown_publication_date
+#print axioms CanonLaw.VersionData.canon695_publication_day
 #print axioms CanonLaw.VersionData.code_identity_is_distinct
 #print axioms CanonLaw.VersionData.canon604_added_paragraph
 #print axioms CanonLaw.VersionData.canon838_before_recorded_effect
 #print axioms CanonLaw.VersionData.canon838_2017_boundary
+#print axioms CanonLaw.VersionData.canon695_before_publication

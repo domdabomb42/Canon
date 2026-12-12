@@ -93,7 +93,7 @@ def reconstruct(registry: dict) -> tuple[list[dict], list[dict]]:
         if hashlib.sha256(raw).hexdigest() != source['sha256']:
             raise ValueError(f'Changed source bytes: {identifier}')
         soup = BeautifulSoup(raw.decode(source['encoding']), 'html.parser')
-        paragraphs[identifier] = [normalize(p.get_text(' ', strip=True)) for p in soup.find_all('p')]
+        paragraphs[identifier] = [normalize(p.get_text(' ', strip=True)) for p in soup.select(source.get('block_selector', 'p'))]
     def read_slice(source_id: str, span: dict) -> str:
         text = paragraphs[source_id][span['paragraph_index']]
         if not 0 <= span['start'] < span['end'] <= len(text):

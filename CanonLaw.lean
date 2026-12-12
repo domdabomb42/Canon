@@ -2,6 +2,7 @@ import CanonLaw.Core.Types
 import CanonLaw.Versions.Basic
 import CanonLaw.Versions.Generated
 import CanonLaw.BookI.Preliminary
+import CanonLaw.BookI.Kinship
 import CanonLaw.BookI.Generated
 import CanonLaw.BookII.Generated
 import CanonLaw.BookIII.Generated

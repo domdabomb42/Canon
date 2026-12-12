@@ -8,7 +8,11 @@
       "source_provision": "p1",
       "scope": "completed years are supplied; classifies major and minor age only",
       "completeness": "complete_local_age_classification_not_whole_canon",
-      "declarations": ["isMajor", "isMinor", "major_iff_not_minor"],
+      "declarations": [
+        "isMajor",
+        "isMinor",
+        "major_iff_not_minor"
+      ],
       "lean_file": "CanonLaw/BookI/Preliminary.lean",
       "proof_class": "elementary_definitional_age_equivalence",
       "substantive_legal_verification": false,
@@ -20,11 +24,91 @@
       "source_provision": "p2",
       "scope": "minor younger than seven; excludes the remaining legal consequences and presumption",
       "completeness": "partial",
-      "declarations": ["isInfant"],
+      "declarations": [
+        "isInfant"
+      ],
       "lean_file": "CanonLaw/BookI/Preliminary.lean",
       "proof_class": "definition_only",
       "substantive_legal_verification": false,
       "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html"
+    },
+    {
+      "id": "kinship-108-p1",
+      "canon": "108",
+      "source_provision": "p1",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "34cb9f049e0b93c8adbfe6cb7f95edeb19867511bbd59aa60a9354a6da5dd5de",
+      "lean_file": "CanonLaw/BookI/Kinship.lean",
+      "declarations": [
+        "measure"
+      ],
+      "scope": "A supplied genealogical line has a kind and degree.",
+      "completeness": "conditional_on_supplied_relationships",
+      "proof_class": "definition_only",
+      "substantive_legal_verification": false
+    },
+    {
+      "id": "kinship-108-p2",
+      "canon": "108",
+      "source_provision": "p2",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "d796dc38eae067b2f3970154ecb2e943999ec74467b51385f5657835e60ee5b1",
+      "lean_file": "CanonLaw/BookI/Kinship.lean",
+      "declarations": [
+        "direct_extra_generation"
+      ],
+      "scope": "Count descendants on a supplied direct line excluding the common ancestor.",
+      "completeness": "conditional_on_supplied_relationships",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false
+    },
+    {
+      "id": "kinship-108-p3",
+      "canon": "108",
+      "source_provision": "p3",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "fd26ce017f469517198af97363dcbaffea66929758f86d92c48e0c468bcd44e0",
+      "lean_file": "CanonLaw/BookI/Kinship.lean",
+      "declarations": [
+        "collateral_symmetric",
+        "siblings_second_degree",
+        "first_cousins_fourth_degree"
+      ],
+      "scope": "Count both supplied branches excluding their common ancestor. Genealogical evidence is external.",
+      "completeness": "conditional_on_supplied_relationships",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false
+    },
+    {
+      "id": "kinship-109-p1",
+      "canon": "109",
+      "source_provision": "p1",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "03cfb011cbded68362d18c8fc432385feca9b5f8cf4aa0d0ea20a12d75ebe8b7",
+      "lean_file": "CanonLaw/BookI/Kinship.lean",
+      "declarations": [
+        "affinity"
+      ],
+      "scope": "Assume a valid marriage. Consummation is not required. Affinity links a spouse to the other spouse?s blood relatives.",
+      "completeness": "conditional_on_supplied_relationships",
+      "proof_class": "definition_only",
+      "substantive_legal_verification": false
+    },
+    {
+      "id": "kinship-109-p2",
+      "canon": "109",
+      "source_provision": "p2",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "latin_sha256": "d8067b57da945191f6962c6b2a4eb84f372bce5dec2f5a726cda135b7d9c3b09",
+      "lean_file": "CanonLaw/BookI/Kinship.lean",
+      "declarations": [
+        "wife_kindred",
+        "husband_kindred"
+      ],
+      "scope": "Transfer the same line and degree from either spouse?s blood relationship. No further propagation is inferred.",
+      "completeness": "conditional_on_supplied_relationships",
+      "proof_class": "conditional_model",
+      "substantive_legal_verification": false
     }
   ]
 }

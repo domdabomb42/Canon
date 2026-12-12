@@ -118,7 +118,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn(('9999','missing_canon'),[(e['target'],e['status']) for e in edges])
         self.assertIn(('35','missing_paragraph_candidate'),[(e['target'],e['status']) for e in edges])
         sample['canons']=[c for c in sample['canons'] if c['id']!='97']
-        self.assertEqual(analyze(sample)['stats']['preliminary_semantic_canons'],0)
+        self.assertEqual(analyze(sample)['stats']['preliminary_semantic_canons'], analyze(self.corpus)['stats']['preliminary_semantic_canons'] - 1)
 
     def test_amendment_dates_are_candidates_only(self):
         ledger=json.loads((ROOT/'data/amendments/ledger.json').read_text(encoding='utf-8'))
