@@ -1,0 +1,658 @@
+[
+  {
+    "constant": "Bool",
+    "occurrences": 14695
+  },
+  {
+    "constant": "Eq",
+    "occurrences": 6484
+  },
+  {
+    "constant": "Bool.false",
+    "occurrences": 5921
+  },
+  {
+    "constant": "Bool.true",
+    "occurrences": 4245
+  },
+  {
+    "constant": "Decidable.decide",
+    "occurrences": 3365
+  },
+  {
+    "constant": "Eq.refl",
+    "occurrences": 3182
+  },
+  {
+    "constant": "id",
+    "occurrences": 3167
+  },
+  {
+    "constant": "of_decide_eq_true",
+    "occurrences": 3164
+  },
+  {
+    "constant": "instDecidableEqBool",
+    "occurrences": 3134
+  },
+  {
+    "constant": "Eq.symm",
+    "occurrences": 3050
+  },
+  {
+    "constant": "Eq.ndrec",
+    "occurrences": 3048
+  },
+  {
+    "constant": "Bool.casesOn",
+    "occurrences": 3040
+  },
+  {
+    "constant": "Bool.and",
+    "occurrences": 2717
+  },
+  {
+    "constant": "Nat",
+    "occurrences": 656
+  },
+  {
+    "constant": "Bool.or",
+    "occurrences": 560
+  },
+  {
+    "constant": "Bool.not",
+    "occurrences": 540
+  },
+  {
+    "constant": "instOfNatNat",
+    "occurrences": 396
+  },
+  {
+    "constant": "OfNat.ofNat",
+    "occurrences": 396
+  },
+  {
+    "constant": "instLENat",
+    "occurrences": 164
+  },
+  {
+    "constant": "And",
+    "occurrences": 164
+  },
+  {
+    "constant": "Nat.decLe",
+    "occurrences": 161
+  },
+  {
+    "constant": "List",
+    "occurrences": 131
+  },
+  {
+    "constant": "Option.some",
+    "occurrences": 111
+  },
+  {
+    "constant": "GE.ge",
+    "occurrences": 102
+  },
+  {
+    "constant": "Option",
+    "occurrences": 101
+  },
+  {
+    "constant": "Option.none",
+    "occurrences": 83
+  },
+  {
+    "constant": "String",
+    "occurrences": 73
+  },
+  {
+    "constant": "LE.le",
+    "occurrences": 71
+  },
+  {
+    "constant": "instDecidableAnd",
+    "occurrences": 66
+  },
+  {
+    "constant": "List.nil",
+    "occurrences": 64
+  },
+  {
+    "constant": "List.cons",
+    "occurrences": 62
+  },
+  {
+    "constant": "Array",
+    "occurrences": 62
+  },
+  {
+    "constant": "instHAdd",
+    "occurrences": 57
+  },
+  {
+    "constant": "instAddNat",
+    "occurrences": 57
+  },
+  {
+    "constant": "HAdd.hAdd",
+    "occurrences": 57
+  },
+  {
+    "constant": "List.map",
+    "occurrences": 52
+  },
+  {
+    "constant": "Array.toList",
+    "occurrences": 52
+  },
+  {
+    "constant": "List.range",
+    "occurrences": 52
+  },
+  {
+    "constant": "List.toArray",
+    "occurrences": 47
+  },
+  {
+    "constant": "congrArg",
+    "occurrences": 41
+  },
+  {
+    "constant": "Eq.trans",
+    "occurrences": 40
+  },
+  {
+    "constant": "instDecidableEqNat",
+    "occurrences": 40
+  },
+  {
+    "constant": "instLTNat",
+    "occurrences": 38
+  },
+  {
+    "constant": "Nat.decLt",
+    "occurrences": 36
+  },
+  {
+    "constant": "True",
+    "occurrences": 35
+  },
+  {
+    "constant": "eq_self",
+    "occurrences": 34
+  },
+  {
+    "constant": "of_eq_true",
+    "occurrences": 34
+  },
+  {
+    "constant": "congrFun'",
+    "occurrences": 33
+  },
+  {
+    "constant": "rfl",
+    "occurrences": 28
+  },
+  {
+    "constant": "instDecidableEqList",
+    "occurrences": 26
+  },
+  {
+    "constant": "LT.lt",
+    "occurrences": 23
+  },
+  {
+    "constant": "False",
+    "occurrences": 22
+  },
+  {
+    "constant": "Option.map",
+    "occurrences": 22
+  },
+  {
+    "constant": "Ne",
+    "occurrences": 20
+  },
+  {
+    "constant": "Unit",
+    "occurrences": 20
+  },
+  {
+    "constant": "GT.gt",
+    "occurrences": 18
+  },
+  {
+    "constant": "ite",
+    "occurrences": 17
+  },
+  {
+    "constant": "Iff",
+    "occurrences": 16
+  },
+  {
+    "constant": "Bool.and_false",
+    "occurrences": 16
+  },
+  {
+    "constant": "congr",
+    "occurrences": 15
+  },
+  {
+    "constant": "False.elim",
+    "occurrences": 13
+  },
+  {
+    "constant": "HMul.hMul",
+    "occurrences": 12
+  },
+  {
+    "constant": "instHMul",
+    "occurrences": 12
+  },
+  {
+    "constant": "instMulNat",
+    "occurrences": 12
+  },
+  {
+    "constant": "Bool.not_true",
+    "occurrences": 12
+  },
+  {
+    "constant": "Bool.false_eq_true",
+    "occurrences": 11
+  },
+  {
+    "constant": "ite_eq_right_of_eq_false",
+    "occurrences": 11
+  },
+  {
+    "constant": "Or",
+    "occurrences": 11
+  },
+  {
+    "constant": "instDecidableEqString",
+    "occurrences": 11
+  },
+  {
+    "constant": "Not",
+    "occurrences": 10
+  },
+  {
+    "constant": "noConfusion_of_Nat",
+    "occurrences": 10
+  },
+  {
+    "constant": "Eq.mp",
+    "occurrences": 10
+  },
+  {
+    "constant": "and_false",
+    "occurrences": 9
+  },
+  {
+    "constant": "Prod",
+    "occurrences": 9
+  },
+  {
+    "constant": "HAppend.hAppend",
+    "occurrences": 9
+  },
+  {
+    "constant": "instHAppendOfAppend",
+    "occurrences": 9
+  },
+  {
+    "constant": "Option.instDecidableEq",
+    "occurrences": 9
+  },
+  {
+    "constant": "ite_eq_left_of_eq_true",
+    "occurrences": 8
+  },
+  {
+    "constant": "eq_false'",
+    "occurrences": 8
+  },
+  {
+    "constant": "Option.ctorIdx",
+    "occurrences": 8
+  },
+  {
+    "constant": "And.intro",
+    "occurrences": 8
+  },
+  {
+    "constant": "Array.instAppend",
+    "occurrences": 7
+  },
+  {
+    "constant": "List.instMembership",
+    "occurrences": 7
+  },
+  {
+    "constant": "Membership.mem",
+    "occurrences": 7
+  },
+  {
+    "constant": "iff_self",
+    "occurrences": 6
+  },
+  {
+    "constant": "Bool.and_self",
+    "occurrences": 6
+  },
+  {
+    "constant": "false_and",
+    "occurrences": 6
+  },
+  {
+    "constant": "instDecidableNot",
+    "occurrences": 6
+  },
+  {
+    "constant": "Bool.false_and",
+    "occurrences": 6
+  },
+  {
+    "constant": "Decidable.decide.congr_simp",
+    "occurrences": 6
+  },
+  {
+    "constant": "Prod.mk",
+    "occurrences": 5
+  },
+  {
+    "constant": "Bool.or_true",
+    "occurrences": 5
+  },
+  {
+    "constant": "Bool.true_eq_false",
+    "occurrences": 4
+  },
+  {
+    "constant": "Bool.true_or",
+    "occurrences": 4
+  },
+  {
+    "constant": "Option.decidableEqNone",
+    "occurrences": 4
+  },
+  {
+    "constant": "BEq.beq",
+    "occurrences": 4
+  },
+  {
+    "constant": "instBEqOfDecidableEq",
+    "occurrences": 4
+  },
+  {
+    "constant": "and_true",
+    "occurrences": 3
+  },
+  {
+    "constant": "and_self",
+    "occurrences": 3
+  },
+  {
+    "constant": "Bool.and_true",
+    "occurrences": 3
+  },
+  {
+    "constant": "Eq.mpr",
+    "occurrences": 3
+  },
+  {
+    "constant": "Exists.intro",
+    "occurrences": 3
+  },
+  {
+    "constant": "And.left",
+    "occurrences": 3
+  },
+  {
+    "constant": "List.length",
+    "occurrences": 3
+  },
+  {
+    "constant": "ge_iff_le._simp_1",
+    "occurrences": 3
+  },
+  {
+    "constant": "List.any",
+    "occurrences": 3
+  },
+  {
+    "constant": "gt_iff_lt._simp_1",
+    "occurrences": 3
+  },
+  {
+    "constant": "And.right",
+    "occurrences": 3
+  },
+  {
+    "constant": "Bool.not_false",
+    "occurrences": 2
+  },
+  {
+    "constant": "Eq.casesOn",
+    "occurrences": 2
+  },
+  {
+    "constant": "HEq.refl",
+    "occurrences": 2
+  },
+  {
+    "constant": "HEq",
+    "occurrences": 2
+  },
+  {
+    "constant": "Option.some.inj",
+    "occurrences": 2
+  },
+  {
+    "constant": "Exists",
+    "occurrences": 2
+  },
+  {
+    "constant": "eq_true",
+    "occurrences": 2
+  },
+  {
+    "constant": "Option.some.injEq",
+    "occurrences": 2
+  },
+  {
+    "constant": "Or.inr",
+    "occurrences": 2
+  },
+  {
+    "constant": "Or.inl",
+    "occurrences": 2
+  },
+  {
+    "constant": "List.instAppend",
+    "occurrences": 2
+  },
+  {
+    "constant": "Prod.snd",
+    "occurrences": 2
+  },
+  {
+    "constant": "Nat.succ",
+    "occurrences": 2
+  },
+  {
+    "constant": "Nat.mul_pos_iff_of_pos_left._simp_1",
+    "occurrences": 2
+  },
+  {
+    "constant": "Nat.zero_lt_succ._simp_1",
+    "occurrences": 2
+  },
+  {
+    "constant": "decide_false",
+    "occurrences": 2
+  },
+  {
+    "constant": "Nat.lt_irrefl._simp_1",
+    "occurrences": 2
+  },
+  {
+    "constant": "instDecidableFalse",
+    "occurrences": 2
+  },
+  {
+    "constant": "List.filter",
+    "occurrences": 2
+  },
+  {
+    "constant": "Iff.mp",
+    "occurrences": 2
+  },
+  {
+    "constant": "Iff.rfl",
+    "occurrences": 1
+  },
+  {
+    "constant": "dite",
+    "occurrences": 1
+  },
+  {
+    "constant": "eq_false",
+    "occurrences": 1
+  },
+  {
+    "constant": "false_or",
+    "occurrences": 1
+  },
+  {
+    "constant": "And.casesOn",
+    "occurrences": 1
+  },
+  {
+    "constant": "Or.casesOn",
+    "occurrences": 1
+  },
+  {
+    "constant": "Nat.add_comm",
+    "occurrences": 1
+  },
+  {
+    "constant": "Nat.add_left_cancel_iff._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "Nat.zero_add",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.length_append",
+    "occurrences": 1
+  },
+  {
+    "constant": "Nat.not_lt._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "Bool.not_or",
+    "occurrences": 1
+  },
+  {
+    "constant": "instDecidableIff",
+    "occurrences": 1
+  },
+  {
+    "constant": "True.intro",
+    "occurrences": 1
+  },
+  {
+    "constant": "Bool.false_or",
+    "occurrences": 1
+  },
+  {
+    "constant": "Bool.decide_and",
+    "occurrences": 1
+  },
+  {
+    "constant": "instDecidableTrue",
+    "occurrences": 1
+  },
+  {
+    "constant": "not_false_eq_true",
+    "occurrences": 1
+  },
+  {
+    "constant": "decide_true",
+    "occurrences": 1
+  },
+  {
+    "constant": "Option.casesOn",
+    "occurrences": 1
+  },
+  {
+    "constant": "Option.isNone",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.not_mem_nil._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.mem_cons._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "or_false",
+    "occurrences": 1
+  },
+  {
+    "constant": "decide_eq_true_eq",
+    "occurrences": 1
+  },
+  {
+    "constant": "Bool.not_eq_eq_eq_not._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "instLawfulBEqString",
+    "occurrences": 1
+  },
+  {
+    "constant": "beq_iff_eq._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.mem_filter._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "Bool.and_eq_true",
+    "occurrences": 1
+  },
+  {
+    "constant": "true_and",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.contains",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.ne_cons_self._simp_1",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.ctorIdx",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.casesOn",
+    "occurrences": 1
+  },
+  {
+    "constant": "List.cons.injEq",
+    "occurrences": 1
+  }
+]

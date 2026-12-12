@@ -1,0 +1,40 @@
+{
+  "stage": 1,
+  "audited_declarations": 7520,
+  "audited_theorems": 3251,
+  "generated_candidate_rules": 4135,
+  "generated_candidate_theorems": 3000,
+  "mapped_provisions": 3442,
+  "rules_without_explicit_provision_mapping": 83,
+  "legacy_fragments": 10,
+  "total_input_occurrences": 9047,
+  "unique_input_name_type_pairs": 6228,
+  "input_types": {
+    "Bool": 8850,
+    "Nat": 197
+  },
+  "repeated_input_name_type_pairs": 1073,
+  "identity_or_negated_identity_rules": 1155,
+  "distinct_expression_shapes": 296,
+  "repeated_expression_shape_groups": 88,
+  "rules_with_identifier_reference_hints": 162,
+  "fixture_cases": 20436,
+  "category_hint_counts": {
+    "unclassified": 1118,
+    "permission": 108,
+    "prohibition": 196,
+    "penalty": 83,
+    "obligation": 1106,
+    "local_gate": 912,
+    "dispensation_or_exception": 135,
+    "authority": 218,
+    "temporal": 115,
+    "procedure": 171,
+    "validity": 157,
+    "status": 148,
+    "liceity": 21,
+    "right": 107
+  },
+  "semantic_classification_complete": false,
+  "legal_certification_complete": false
+}

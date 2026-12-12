@@ -1,0 +1,7722 @@
+[
+  {
+    "source": "CanonLaw.BookI.Canon2.contrary_undetermined",
+    "target": "CanonLaw.BookI.Canon2.Conclusion",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.no_new_force",
+    "target": "CanonLaw.BookI.Canon2.Conclusion",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preservation",
+    "target": "CanonLaw.BookI.Canon2.Conclusion",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preservation",
+    "target": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preservation_iff",
+    "target": "CanonLaw.BookI.Canon2.Conclusion",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preservation_iff",
+    "target": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preserved",
+    "target": "CanonLaw.BookI.Canon2.Conclusion",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon2.preserved",
+    "target": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.contrary_does_not_override",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.effect",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.effect",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.no_extension_to_other_makers",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.no_extension_to_other_parties",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.preservation_iff",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.preservation_iff",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.qualifying_preserved",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon3.qualifying_preserved",
+    "target": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.Complies",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.Complies",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.Complies",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.Complies",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.abstention_two_models",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.abstention_two_models",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.abstention_two_models",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.abstention_two_models",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.apply526",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_exception_blocks",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.canon526_no_specific_conflict",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.express_exception_blocks",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.impairment_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.impairment_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.impairment_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.impairment_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.impairment_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Title.terms",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.invalid_prior_title_not_created",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.isProtected",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.later_acquisition_not_covered",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.loss_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.loss_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.loss_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.loss_incompatible",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Reading.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Reading.independentRights",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.mere_contrariety_irrelevant",
+    "target": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.model_satisfiable",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.model_satisfiable",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.model_satisfiable",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.model_satisfiable",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_complete",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_complete",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_complete",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_complete",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_complete",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_sound",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_sound",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_sound",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_sound",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.output_sound",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.outside_scope",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.outside_scope",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.preservation",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.preservation",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.preservation",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.preservation",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.preservation",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.prior_revocation_blocks",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilegeRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilegeRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilegeRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilegeRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Reading.independentRights",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.privilege_only_readings_agree",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.rightRoute",
+    "target": "CanonLaw.BookI.Canon4.instReprReading.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.scopedProtection",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.scopedProtection",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Reading.independentRights",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Canon4.shared_implies_independent",
+    "target": "CanonLaw.CanonRef",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.affinity",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.collateral_symmetric",
+    "target": "CanonLaw.BookI.Kinship.Line.collateral",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.collateral_symmetric",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.collateral_symmetric",
+    "target": "CanonLaw.BookI.Kinship.LineKind.collateral",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.direct_extra_generation",
+    "target": "CanonLaw.BookI.Kinship.Line.direct",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.direct_extra_generation",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.direct_extra_generation",
+    "target": "CanonLaw.BookI.Kinship.LineKind.direct",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.first_cousins_fourth_degree",
+    "target": "CanonLaw.BookI.Kinship.Line.collateral",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.first_cousins_fourth_degree",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.first_cousins_fourth_degree",
+    "target": "CanonLaw.BookI.Kinship.LineKind.collateral",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.husband_kindred",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.measure",
+    "target": "CanonLaw.BookI.Kinship.Line",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.measure",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.measure",
+    "target": "CanonLaw.BookI.Kinship.LineKind.collateral",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.measure",
+    "target": "CanonLaw.BookI.Kinship.LineKind.direct",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.measure",
+    "target": "CanonLaw.BookI.Kinship.measure.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.siblings_second_degree",
+    "target": "CanonLaw.BookI.Kinship.Line.collateral",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.siblings_second_degree",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.siblings_second_degree",
+    "target": "CanonLaw.BookI.Kinship.LineKind.collateral",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.Kinship.wife_kindred",
+    "target": "CanonLaw.BookI.Kinship.LineKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookI.chunk3",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk3",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk4",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk5",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk6",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookII.chunk7",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIII.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk3",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk4",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk5",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookIV.chunk6",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookV.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVI.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.canons",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk1",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk2",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk3",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk4",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.Canon.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.Clause",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.Clause.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.ClauseStatus.structuralOnly",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.WitnessMeta",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.BookVII.chunk5",
+    "target": "CanonLaw.WitnessMeta.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalInteractions.repeal_compatible_with_title",
+    "target": "CanonLaw.BookI.Canon4.Facts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalInteractions.repeal_compatible_with_title",
+    "target": "CanonLaw.BookI.Canon4.Facts.title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalInteractions.repeal_compatible_with_title",
+    "target": "CanonLaw.BookI.Canon4.Reading",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalInteractions.repeal_compatible_with_title",
+    "target": "CanonLaw.BookI.Canon4.Title",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.both",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.both",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.both",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.both",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.both",
+    "target": "CanonLaw.LocalJudgments.both.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence.ctorIdx",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.conjunction_true_requires_both",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.either",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.negate",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.negate",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.negate",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.negate",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.negate",
+    "target": "CanonLaw.LocalJudgments.instReprEvidence.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.Evidence.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.LocalJudgments.unknown_exception_blocks_positive_guarantee",
+    "target": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk3_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIChunk3_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk3_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk3_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk4_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk4_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk5_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk5_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk6_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk6_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk7_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIChunk7_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIIChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIIChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIIChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIIIChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk3_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk3_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk4_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk4_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk5_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk5_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk6_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookIVChunk6_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk1_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk1_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk2_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk2_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk3_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk3_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk4_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk4_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk5_covers",
+    "target": "CanonLaw.Canon",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Proofs.bookVIIChunk5_covers",
+    "target": "CanonLaw.Canon.number",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk1",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk1",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk1",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk10",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk10",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk10",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk11",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk11",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk11",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk12",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk12",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk12",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk13",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk13",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk13",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk14",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk14",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk14",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk15",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk15",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk15",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk16",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk16",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk16",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk17",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk17",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk17",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk18",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk18",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk18",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk19",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk19",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk19",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk2",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk2",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk2",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk20",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk20",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk20",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk21",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk21",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk21",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk3",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk3",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk3",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk4",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk4",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk4",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk5",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk5",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk5",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk6",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk6",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk6",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk7",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk7",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk7",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk8",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk8",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk8",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk9",
+    "target": "CanonLaw.CanonRef.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk9",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.chunk9",
+    "target": "CanonLaw.Citation.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.References.citations",
+    "target": "CanonLaw.Citation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.baptismEffect",
+    "target": "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.certaintyDisposition",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.certaintyDisposition",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.certaintyDisposition",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.certaintyDisposition",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.meritsAssessment",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.dispositionsAgreeWith1608",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.dispositionsAgreeWith1608",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.dispositionsAgreeWith1608",
+    "target": "CanonLaw.Review.BacklogIVVII.instDecidableEqCertaintyDisposition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.eucharisticDescription",
+    "target": "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.eucharisticOfferingIsAmongDescriptions",
+    "target": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.offeringToFather",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.favoredUncertaintyFollowsFavorOfLaw",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.favoredUncertaintyFollowsFavorOfLaw",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.ordinaryUncertaintyDoesNotProveClaim",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.ordinaryUncertaintyDoesNotProveClaim",
+    "target": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BacklogIVVII.validBaptismHasEveryListedEffect",
+    "target": "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.alternative_blocks_only_eligible_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.alternative_blocks_only_eligible_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.alternative_blocks_only_eligible_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.c1395p1_not_in_exception",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.c1397_not_in_exception",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.declared_request_alone_insufficient",
+    "target": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.dismissalDutyFor",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.dismissalDutyFor",
+    "target": "CanonLaw.Review.BooksIIVI.dismissalDutyFor.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.dismissalForList",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.imposedOrDeclared",
+    "target": "CanonLaw.Review.BooksIIVI.CensureStatus",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.imposedOrDeclared",
+    "target": "CanonLaw.Review.BooksIIVI.imposedOrDeclared.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.imposed_death_exception",
+    "target": "CanonLaw.Review.BooksIIVI.CensureStatus.imposed",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.prescriptionResult",
+    "target": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.prescriptionResult",
+    "target": "CanonLaw.Review.BooksIIVI.instReprPrescriptionClass.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.prohibitionSuspended",
+    "target": "CanonLaw.Review.BooksIIVI.CensureStatus",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.prohibitionSuspended",
+    "target": "CanonLaw.Review.BooksIIVI.prohibitionSuspended.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.qualifying_exception_does_not_displace_other_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.qualifying_exception_does_not_displace_other_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.qualifying_exception_does_not_displace_other_ground",
+    "target": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.reserved_not_determined",
+    "target": "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.seven_year_boundary",
+    "target": "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.twenty_year_differs_at_seven",
+    "target": "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.twenty_year_differs_at_seven",
+    "target": "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVI.undeclared_request_suspends_without_death",
+    "target": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.age_boundary_screen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.aboveMaximum",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.apostolicPermissionGranted",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionGranted",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionRequired",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.covered",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.divisible",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.preciousForArtOrHistory",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.priorPartsOmitted",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.alienationPermissionDefect",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.votiveGift",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticEvidence",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.conditionInvalidity",
+    "target": "CanonLaw.Review.BooksIIVII.MarriageCondition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.conditionInvalidity",
+    "target": "CanonLaw.Review.BooksIIVII.instReprMarriageCondition.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.conditionLiceityBar",
+    "target": "CanonLaw.Review.BooksIIVII.MarriageCondition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.conditionLiceityBar",
+    "target": "CanonLaw.Review.BooksIIVII.instReprMarriageCondition.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.eastern_route_not_extended_to_confirmation",
+    "target": "CanonLaw.Sacrament.confirmation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.Evidence.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.established_mitigation_defeats_even_unknown_screen",
+    "target": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.exception_clock_ignores_petition_disposition",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.first_see_bar_even_with_ordinary_title",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.first_see_bar_even_with_ordinary_title",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.first_see_bar_even_with_ordinary_title",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.noOrdinaryTitle",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.ordinaryTitlePresent",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.forumScreen",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.local_consent_not_apostolic_permission",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+    "target": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.no_decision_and_new_decree_clocks_distinct",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.no_decision_and_new_decree_clocks_distinct",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.no_decision_and_new_decree_clocks_distinct",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.no_decision_and_new_decree_clocks_distinct",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.no_defect_from_this_screen_not_global_validity",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_papal_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_papal_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_papal_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_rota_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_rota_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.ordinary_title_cannot_override_rota_reservation",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.overlapping_reservations_not_arbitrarily_ranked",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.overlapping_reservations_not_arbitrarily_ranked",
+    "target": "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.overlapping_reservations_not_arbitrarily_ranked",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.permission_does_not_decide_condition_validity",
+    "target": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.permission_not_valid_if_prior_parts_omitted",
+    "target": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.newDecreeNotification",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.thirtiethDay",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.recourseStart",
+    "target": "CanonLaw.Review.BooksIIVII.instReprPetitionDisposition.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.RecipientClass",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.baptism861ExceptionEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicFaithOnSacrament",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinister",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinisterUnavailable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.dangerAvoided",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.deathDanger",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.graveNeedJudged",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.necessityOrBenefit",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.otherChurchSacramentValid",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.ownMinisterUnavailable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.ownRequest",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.properlyDisposed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.recipient",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.SharingFacts.sacrament",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Review.BooksIIVII.instReprRecipientClass.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Sacrament",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.Sacrament.baptism",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingRoute",
+    "target": "CanonLaw.instDecidableEqSacrament",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingSacrament",
+    "target": "CanonLaw.Review.BooksIIVII.sharingSacrament.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.sharingSacrament",
+    "target": "CanonLaw.Sacrament",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.Evidence",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.Evidence.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unknown_exemption_never_establishes_automatic",
+    "target": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unresolved_clock_not_guessed",
+    "target": "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unresolved_clock_not_guessed",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unresolved_clock_not_guessed",
+    "target": "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.unresolved_clock_not_guessed",
+    "target": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.valid_condition_can_be_illicit",
+    "target": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIIVII.written_permission_does_not_cure_false_condition",
+    "target": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.defenseDenialSurvivesPublication",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.groundsCanCoexist",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedIrremediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedIrremediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.absoluteIncompetence",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedIrremediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.defenseDenied",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedRemediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedRemediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.missingReasons",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.selectedRemediableGrounds",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.wrongNumberJudges",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.BooksIVVII.wrongNumberNotSameAsAbsoluteIncompetence",
+    "target": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.customTransition.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.absolute_suppression_conflicts_with_revival",
+    "target": "CanonLaw.Review.Foundations.customTransitionCompliant.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.adult_can_be_assimilated_without_becoming_infant",
+    "target": "CanonLaw.Review.Foundations.PersonalStatus",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.adult_can_be_assimilated_without_becoming_infant",
+    "target": "CanonLaw.Review.Foundations.PersonalStatus.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.adult_can_be_assimilated_without_becoming_infant",
+    "target": "CanonLaw.Review.Foundations.instDecidableEqPersonalStatus",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.assessDispensation",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.assessDispensation",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.cause_doubt_does_not_create_authority",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.authorityAndObjectGate",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.cause_doubt_does_not_create_authority",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.invalidOnCauseGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customFormationGate",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransition",
+    "target": "CanonLaw.Review.Foundations.customTransition.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransitionCompliant",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.customTransitionCompliant",
+    "target": "CanonLaw.Review.Foundations.customTransitionCompliant.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.decree_and_rescript_priority_not_interchangeable",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.decree_and_rescript_priority_not_interchangeable",
+    "target": "CanonLaw.Review.Foundations.instDecidableEqInstrumentPriority",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.doubt_is_not_positive_repeal",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.doubt_is_not_positive_repeal",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.eligible_does_not_compel_tolerance",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityDecreePriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityDecreePriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority.later",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityDecreePriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityRescriptPriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityRescriptPriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority.earlier",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.equalSpecificityRescriptPriority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.express_mention_defeats_default_rescript_priority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.express_mention_defeats_default_rescript_priority",
+    "target": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.IgnoranceObject",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorancePresumption",
+    "target": "CanonLaw.Review.Foundations.ignorancePresumption.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_law_is_not_presumed",
+    "target": "CanonLaw.Review.Foundations.IgnoranceObject.law",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_law_is_not_presumed",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_law_is_not_presumed",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_nonnotorious_other_fact_rebuttable",
+    "target": "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_nonnotorious_other_fact_rebuttable",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_nonnotorious_other_fact_rebuttable",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_nonnotorious_other_fact_rebuttable",
+    "target": "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.ignorance_of_nonnotorious_other_fact_rebuttable",
+    "target": "CanonLaw.Review.Foundations.instDecidableEqIgnorancePresumption",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.illicit_not_necessarily_invalid_on_cause_ground",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.illicitOnCauseGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.illicit_not_necessarily_invalid_on_cause_ground",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.invalidOnCauseGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.innovative_interpretation_not_retroactive",
+    "target": "CanonLaw.Review.Foundations.InterpretationKind.expands",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.innovative_interpretation_not_retroactive",
+    "target": "CanonLaw.Review.Foundations.InterpretationKind.explainsDoubt",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.innovative_interpretation_not_retroactive",
+    "target": "CanonLaw.Review.Foundations.InterpretationKind.restricts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.interpretationRetroactive",
+    "target": "CanonLaw.Review.Foundations.InterpretationKind",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.interpretationRetroactive",
+    "target": "CanonLaw.Review.Foundations.InterpretationKind.declaratoryCertain",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.interpretationRetroactive",
+    "target": "CanonLaw.Review.Foundations.instDecidableEqInterpretationKind",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.no_authority_can_dispense_constitutive_rule_on_this_model",
+    "target": "CanonLaw.Review.Foundations.DispensationAssessment.authorityAndObjectGate",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.no_damage_no_repair_on_this_rule",
+    "target": "CanonLaw.Review.Foundations.DecreeResponse.repairDue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.old_custom_age_alone_not_enough",
+    "target": "CanonLaw.Review.Foundations.customTransition.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.recourse_presumption_does_not_discharge_duty",
+    "target": "CanonLaw.Review.Foundations.DecreeResponse.issueStillDue",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.recourse_presumption_does_not_discharge_duty",
+    "target": "CanonLaw.Review.Foundations.DecreeResponse.negativeForRecourse",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.rejected_old_custom_cannot_be_tolerated",
+    "target": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.repealJudgment",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.repealJudgment",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment.groundsEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.repealJudgment",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.repealJudgment",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+    "target": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.responseAfterDeadline",
+    "target": "CanonLaw.Review.Foundations.DecreeResponse",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.responseAfterDeadline",
+    "target": "CanonLaw.Review.Foundations.DecreeResponse.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.statusOf",
+    "target": "CanonLaw.Review.Foundations.PersonalStatus",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.statusOf",
+    "target": "CanonLaw.Review.Foundations.PersonalStatus.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.universal_contrariety_does_not_override_special",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.universal_contrariety_does_not_override_special",
+    "target": "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.Foundations.universal_contrariety_does_not_override_special",
+    "target": "CanonLaw.Review.Foundations.instDecidableEqRepealJudgment",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.acceptance_without_confirmation_not_full_office",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.acceptance_without_confirmation_not_full_office",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.electionTitle",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.electionTitle",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.electionTitle",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.governedByOtherLaw",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.electionTitle",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.none",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.electionTitle",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.casesOn",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.ctorIdx",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceability_requires_removal_ground",
+    "target": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqRemovalGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceableRemoval",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.enforceableRemoval",
+    "target": "CanonLaw.Review.OfficeAndCapacity.instReprRemovalGround.repr.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.pending_confirmation_and_administration_nullity",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.pending_confirmation_and_administration_nullity",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.pending_confirmation_and_administration_nullity",
+    "target": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqOfficeTitle",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.removal_can_exist_before_enforcement",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.removedByLaw",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.removedByLaw",
+    "target": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.removedByLaw",
+    "target": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqRemovalGround",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.required_confirmation_notice_changes_title",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Review.OfficeAndCapacity.required_confirmation_notice_changes_title",
+    "target": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+    "dependency_kinds": [
+      "type"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon604_added_paragraph",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon604_added_paragraph",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon695_before_publication",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon695_before_publication",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon695_publication_day",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon695_publication_day",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_2022_boundary",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_2022_boundary",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_2023_boundary",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_2023_boundary",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_before_recorded_history",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_before_recorded_history",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_day_before_2023",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_day_before_2023",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_requested_snapshot",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon700_requested_snapshot",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon838_2017_boundary",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon838_2017_boundary",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon838_before_recorded_effect",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.canon838_before_recorded_effect",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.code_identity_is_distinct",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.code_identity_is_distinct",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.history",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.VersionData.history",
+    "target": "CanonLaw.Versions.Version.mk",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.candidates",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.candidates",
+    "target": "CanonLaw.Versions.Version.provision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.competing_candidates_abstain",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.competing_candidates_abstain",
+    "target": "CanonLaw.Versions.competing_candidates_abstain._simp_1_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.eligible",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.eligible",
+    "target": "CanonLaw.Versions.Version.effectiveDay",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.eligible",
+    "target": "CanonLaw.Versions.eligible.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.hasUnknownDate",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.hasUnknownDate",
+    "target": "CanonLaw.Versions.Version.effectiveDay",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.hasUnknownDate",
+    "target": "CanonLaw.Versions.Version.provision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.select",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_candidate",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_not_future",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_not_future",
+    "target": "CanonLaw.Versions.Version.effectiveDay",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_not_future",
+    "target": "CanonLaw.Versions.Version.provision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_not_future",
+    "target": "CanonLaw.Versions.eligible.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_sound",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_sound",
+    "target": "CanonLaw.Versions.Version.provision",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_sound",
+    "target": "CanonLaw.Versions.selected_sound._simp_1_2",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selected_unique",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selection_spec",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.selection_spec",
+    "target": "CanonLaw.Versions.selection_spec._simp_1_2",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.superseded",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.superseded",
+    "target": "CanonLaw.Versions.Version.key",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.superseded",
+    "target": "CanonLaw.Versions.Version.provision",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.superseded",
+    "target": "CanonLaw.Versions.Version.supersedes",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.unique?",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.unique?",
+    "target": "CanonLaw.Versions.unique?.match_1",
+    "dependency_kinds": [
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.unique_spec",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  },
+  {
+    "source": "CanonLaw.Versions.unknown_date_abstains",
+    "target": "CanonLaw.Versions.Version",
+    "dependency_kinds": [
+      "type",
+      "value"
+    ]
+  }
+]

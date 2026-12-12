@@ -1,0 +1,13 @@
+{
+  "audited_declarations": 7520,
+  "inspected_declarations": 7520,
+  "direct_audited_declaration_edges": 3520,
+  "cross_canon_declaration_edges": 0,
+  "cross_canon_definition_to_definition_edges": 0,
+  "generated_rule_to_generated_rule_edges": 0,
+  "cross_canon_generated_rule_edges": 0,
+  "project_boundary_dependencies": 1033,
+  "unique_external_constants": 164,
+  "declarations_without_available_value": 0,
+  "semantic_correctness_certified": false
+}

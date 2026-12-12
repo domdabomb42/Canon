@@ -1,0 +1,1881 @@
+{
+  "summary": {
+    "multi_canon_interaction_declarations": 40,
+    "multi_canon_theorems": 36,
+    "multi_canon_definitions": 4,
+    "distinct_canons_in_interactions": 50,
+    "unique_boundary_constants": 253,
+    "boundary_dependencies": 1033,
+    "semantic_correctness_certified": false
+  },
+  "interactions": [
+    {
+      "declaration": "CanonLaw.BookI.Canon4.outside_scope",
+      "kind": "theorem",
+      "file": "CanonLaw/BookI/Canon4.lean",
+      "referenced_canons": [
+        1,
+        4
+      ],
+      "dependencies_by_canon": {
+        "1": [
+          "CanonLaw.BookI.Canon1.concerns"
+        ],
+        "4": [
+          "CanonLaw.BookI.Canon4.isProtected"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.BookI.Canon4.scopedProtection",
+      "kind": "def",
+      "file": "CanonLaw/BookI/Canon4.lean",
+      "referenced_canons": [
+        1,
+        4
+      ],
+      "dependencies_by_canon": {
+        "1": [
+          "CanonLaw.BookI.Canon1.concerns"
+        ],
+        "4": [
+          "CanonLaw.BookI.Canon4.isProtected"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.administration_consent_not_alienation_permission",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1277,
+        1281,
+        1292
+      ],
+      "dependencies_by_canon": {
+        "1277": [
+          "CanonLaw.BookV.Canon1277.extraordinaryAdministrationConsentGate"
+        ],
+        "1281": [
+          "CanonLaw.BookV.Canon1281.extraordinaryActInvalidity"
+        ],
+        "1292": [
+          "CanonLaw.BookV.Canon1292.holySeeAlienationPermissionRequired"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.administrative_clock_distinction",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1734,
+        1737
+      ],
+      "dependencies_by_canon": {
+        "1734": [
+          "CanonLaw.BookVII.Canon1734.priorPetitionTimeliness"
+        ],
+        "1737": [
+          "CanonLaw.BookVII.Canon1737.recourseTimeliness"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.automaticSanctionScreen",
+      "kind": "def",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.automaticPenaltyExcluded",
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.baptism_not_confirmation_capacity",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        842,
+        889
+      ],
+      "dependencies_by_canon": {
+        "842": [
+          "CanonLaw.BookIV.Canon842.otherSacramentValidityGate"
+        ],
+        "889": [
+          "CanonLaw.BookIV.Canon889.recipientCapacity"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.briefer_track_not_affirmative_sentence",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1683,
+        1687
+      ],
+      "dependencies_by_canon": {
+        "1683": [
+          "CanonLaw.BookVII.Canon1683.brieferProcessGate"
+        ],
+        "1687": [
+          "CanonLaw.BookVII.Canon1687.bishopNullityDecisionGate",
+          "CanonLaw.BookVII.Canon1687.ordinaryReferralDuty"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.confirmation_implies_baptism",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        842,
+        889
+      ],
+      "dependencies_by_canon": {
+        "842": [
+          "CanonLaw.BookIV.Canon842.otherSacramentValidityGate"
+        ],
+        "889": [
+          "CanonLaw.BookIV.Canon889.recipientCapacity"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.death_danger_faculty",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        966,
+        976,
+        977
+      ],
+      "dependencies_by_canon": {
+        "966": [
+          "CanonLaw.BookIV.Canon966.absolutionMinisterValidityGate"
+        ],
+        "976": [
+          "CanonLaw.BookIV.Canon976.deathAbsolutionFaculty"
+        ],
+        "977": [
+          "CanonLaw.BookIV.Canon977.accompliceInvalidity"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.defense_denial_not_disclosure_exception",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1598,
+        1620
+      ],
+      "dependencies_by_canon": {
+        "1598": [
+          "CanonLaw.BookVII.Canon1598.restrictedActDisclosureGate"
+        ],
+        "1620": [
+          "CanonLaw.BookVII.Canon1620.defenseDenialIrremediableNullity"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.extraordinary_form_not_bond_dispensation",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1085,
+        1116,
+        1141
+      ],
+      "dependencies_by_canon": {
+        "1085": [
+          "CanonLaw.BookIV.Canon1085.priorBondInvalidity"
+        ],
+        "1116": [
+          "CanonLaw.BookIV.Canon1116.witnessOnlyException"
+        ],
+        "1141": [
+          "CanonLaw.BookIV.Canon1141.humanDissolutionBar"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.marriage_executory_not_res_judicata",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1641,
+        1643,
+        1679,
+        1682,
+        1712
+      ],
+      "dependencies_by_canon": {
+        "1641": [
+          "CanonLaw.BookVII.Canon1641.concordantSentenceFinalityGround"
+        ],
+        "1643": [
+          "CanonLaw.BookVII.Canon1643.statusCaseFinalityBar"
+        ],
+        "1679": [
+          "CanonLaw.BookVII.Canon1679.firstNullitySentenceExecutiveGate"
+        ],
+        "1682": [
+          "CanonLaw.BookVII.Canon1682.priorBondProceduralBarLifted"
+        ],
+        "1712": [
+          "CanonLaw.BookVII.Canon1712.clericalStateLoss"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.minor_penal_boundary",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        97,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "97": [
+          "CanonLaw.BookI.Canon97.major"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.other_mitigation_blocks_automatic",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.automaticPenaltyExcluded",
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.ContinuationInteractions.transfer_equity_does_not_waive_1747",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/ContinuationInteractions.lean",
+      "referenced_canons": [
+        1747,
+        1752
+      ],
+      "dependencies_by_canon": {
+        "1747": [
+          "CanonLaw.BookVII.Canon1747.replacementPastorBar"
+        ],
+        "1752": [
+          "CanonLaw.BookVII.Canon1752.transferReviewGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.LocalInteractions.association_unlawful_dismissal_model",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/LocalInteractions.lean",
+      "referenced_canons": [
+        306,
+        308
+      ],
+      "dependencies_by_canon": {
+        "306": [
+          "CanonLaw.BookII.Canon306.associationBenefits"
+        ],
+        "308": [
+          "CanonLaw.BookII.Canon308.dismissalBar"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.LocalInteractions.formation_threshold_not_survival_threshold",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/LocalInteractions.lean",
+      "referenced_canons": [
+        115,
+        120
+      ],
+      "dependencies_by_canon": {
+        "115": [
+          "CanonLaw.BookI.Canon115.aggregateSizeGate"
+        ],
+        "120": [
+          "CanonLaw.BookI.Canon120.extinctionGround",
+          "CanonLaw.BookI.Canon120.lastMemberExercise"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.LocalInteractions.permanent_deacon_exception",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/LocalInteractions.lean",
+      "referenced_canons": [
+        285,
+        286,
+        288
+      ],
+      "dependencies_by_canon": {
+        "285": [
+          "CanonLaw.BookII.Canon285.civilOfficeBar"
+        ],
+        "286": [
+          "CanonLaw.BookII.Canon286.businessBar"
+        ],
+        "288": [
+          "CanonLaw.BookII.Canon288.listedRulesBind"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.LocalInteractions.presumption_and_rebuttal_can_coexist",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/LocalInteractions.lean",
+      "referenced_canons": [
+        124,
+        126
+      ],
+      "dependencies_by_canon": {
+        "124": [
+          "CanonLaw.BookI.Canon124.validityPresumption"
+        ],
+        "126": [
+          "CanonLaw.BookI.Canon126.invalidityGround"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.LocalInteractions.repeal_compatible_with_title",
+      "kind": "theorem",
+      "file": "CanonLaw/Proofs/LocalInteractions.lean",
+      "referenced_canons": [
+        4,
+        6
+      ],
+      "dependencies_by_canon": {
+        "4": [
+          "CanonLaw.BookI.Canon4.Complies",
+          "CanonLaw.BookI.Canon4.isProtected"
+        ],
+        "6": [
+          "CanonLaw.BookI.Canon6.abrogates1917"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BacklogIVVII.desireDoesNotEstablishActualBaptism",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BacklogIVVII.lean",
+      "referenced_canons": [
+        842,
+        849
+      ],
+      "dependencies_by_canon": {
+        "842": [
+          "CanonLaw.BookIV.Canon842.otherSacramentValidityGate"
+        ],
+        "849": [
+          "CanonLaw.BookIV.Canon849.baptismSalvificNecessityDescription"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIIII.catholic_name_consent_not_canonical_degree_authority",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIIII.lean",
+      "referenced_canons": [
+        808,
+        817
+      ],
+      "dependencies_by_canon": {
+        "808": [
+          "CanonLaw.BookIII.Canon808.catholicUniversityNameGate"
+        ],
+        "817": [
+          "CanonLaw.BookIII.Canon817.canonicalDegreeGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVI.repentance_promise_not_always_sufficient_for_remission",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVI.lean",
+      "referenced_canons": [
+        1347,
+        1358
+      ],
+      "dependencies_by_canon": {
+        "1347": [
+          "CanonLaw.BookVI.Canon1347.contemptPurgedGate"
+        ],
+        "1358": [
+          "CanonLaw.BookVI.Canon1358.censureRemissionGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVI.sixteen_mitigated_not_age_exempt",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVI.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.automaticPenaltyScreen",
+      "kind": "def",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.culpable_disturbance_not_exemption",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.reasonLossExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.culpableDisturbanceMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.defensive_grounds_disjoint",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.moderateDefenseExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.excessiveDefenseMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.defensive_grounds_partition",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.moderateDefenseExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.excessiveDefenseMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.deliberate_disturbance_not_mitigation",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1324,
+        1326
+      ],
+      "dependencies_by_canon": {
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.culpableDisturbanceMitigation"
+        ],
+        "1326": [
+          "CanonLaw.BookVI.Canon1326.deliberateDisturbanceAggravation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.explicit_exemption_blocks_automatic",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.fear_grounds_disjoint",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.fearNecessityExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.fearNecessityMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.fear_grounds_exhaust_local_classification",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.fearNecessityExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.fearNecessityMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.ignorance_of_penalty_not_ignorance_of_violation",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.faultlessIgnoranceExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.penaltyIgnoranceMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.mandatory_mitigation_blocks_automatic",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIIVII.negligence_without_provision_blocks_automatic",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIIVII.lean",
+      "referenced_canons": [
+        1321,
+        1323,
+        1324
+      ],
+      "dependencies_by_canon": {
+        "1321": [
+          "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate"
+        ],
+        "1323": [
+          "CanonLaw.BookVI.Canon1323.ageExemption"
+        ],
+        "1324": [
+          "CanonLaw.BookVI.Canon1324.minorMitigation"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.BooksIVVII.brieferEligibilityNotAffirmativeJudgment",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/BooksIVVII.lean",
+      "referenced_canons": [
+        1683,
+        1687
+      ],
+      "dependencies_by_canon": {
+        "1683": [
+          "CanonLaw.BookVII.Canon1683.brieferProcessGate"
+        ],
+        "1687": [
+          "CanonLaw.BookVII.Canon1687.brieferSentenceGate",
+          "CanonLaw.BookVII.Canon1687.ordinaryReferralDuty"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.Foundations.customFormationGate",
+      "kind": "def",
+      "file": "CanonLaw/Review/Foundations.lean",
+      "referenced_canons": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "dependencies_by_canon": {
+        "23": [
+          "CanonLaw.BookI.Canon23.customForceGate"
+        ],
+        "24": [
+          "CanonLaw.BookI.Canon24.customBlocked"
+        ],
+        "25": [
+          "CanonLaw.BookI.Canon25.observanceGate"
+        ],
+        "26": [
+          "CanonLaw.BookI.Canon26.durationGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.Foundations.divine_conflict_not_cured_by_approval",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/Foundations.lean",
+      "referenced_canons": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "dependencies_by_canon": {
+        "23": [
+          "CanonLaw.BookI.Canon23.customForceGate"
+        ],
+        "24": [
+          "CanonLaw.BookI.Canon24.customBlocked"
+        ],
+        "25": [
+          "CanonLaw.BookI.Canon25.observanceGate"
+        ],
+        "26": [
+          "CanonLaw.BookI.Canon26.durationGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.Foundations.formation_requires_legal_intent",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/Foundations.lean",
+      "referenced_canons": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "dependencies_by_canon": {
+        "23": [
+          "CanonLaw.BookI.Canon23.customForceGate"
+        ],
+        "24": [
+          "CanonLaw.BookI.Canon24.customBlocked"
+        ],
+        "25": [
+          "CanonLaw.BookI.Canon25.observanceGate"
+        ],
+        "26": [
+          "CanonLaw.BookI.Canon26.durationGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    },
+    {
+      "declaration": "CanonLaw.Review.Foundations.reprobated_contrary_custom_not_cured_by_duration",
+      "kind": "theorem",
+      "file": "CanonLaw/Review/Foundations.lean",
+      "referenced_canons": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "dependencies_by_canon": {
+        "23": [
+          "CanonLaw.BookI.Canon23.customForceGate"
+        ],
+        "24": [
+          "CanonLaw.BookI.Canon24.customBlocked"
+        ],
+        "25": [
+          "CanonLaw.BookI.Canon25.observanceGate"
+        ],
+        "26": [
+          "CanonLaw.BookI.Canon26.durationGate"
+        ]
+      },
+      "observed_mathematical_interaction": true,
+      "legal_correctness_verified": false
+    }
+  ],
+  "boundary_constants": [
+    {
+      "name": "CanonLaw.Canon",
+      "references": 59
+    },
+    {
+      "name": "CanonLaw.Canon.mk",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.Clause",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.Clause.mk",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.ClauseStatus.structuralOnly",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.WitnessMeta",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.WitnessMeta.mk",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.Canon.number",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.Versions.Version",
+      "references": 26
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts",
+      "references": 24
+    },
+    {
+      "name": "CanonLaw.CanonRef.mk",
+      "references": 24
+    },
+    {
+      "name": "CanonLaw.Citation",
+      "references": 22
+    },
+    {
+      "name": "CanonLaw.Citation.mk",
+      "references": 21
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Reading",
+      "references": 19
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.title",
+      "references": 17
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Title",
+      "references": 14
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+      "references": 12
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.inUse",
+      "references": 12
+    },
+    {
+      "name": "CanonLaw.Versions.Version.key",
+      "references": 12
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+      "references": 11
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+      "references": 11
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+      "references": 11
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.validBefore",
+      "references": 11
+    },
+    {
+      "name": "CanonLaw.CanonRef",
+      "references": 10
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.privilege",
+      "references": 9
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.mk",
+      "references": 8
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+      "references": 8
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.LineKind",
+      "references": 8
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence",
+      "references": 8
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Facts.contrary",
+      "references": 7
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+      "references": 7
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.CodeEffect",
+      "references": 6
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+      "references": 6
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+      "references": 6
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence.unknown",
+      "references": 6
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.Conclusion",
+      "references": 5
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "references": 5
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "references": 5
+    },
+    {
+      "name": "CanonLaw.Versions.Version.provision",
+      "references": 5
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.LineKind.collateral",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence.casesOn",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "references": 4
+    },
+    {
+      "name": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Reading.independentRights",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.Line.collateral",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RelationToLaw",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.customTransition.match_1",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RepealJudgment",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.Versions.Version.effectiveDay",
+      "references": 3
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.LineKind.direct",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.MarriageCondition",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.instReprMarriageCondition.repr.match_1",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Sacrament",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.customTransitionCompliant.match_1",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.PersonalStatus",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.PersonalStatus.mk",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.authorityAndObjectGate",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.invalidOnCauseGround",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqRemovalGround",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.Versions.eligible.match_1",
+      "references": 2
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Title.terms",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.Reading.casesOn",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.BookI.Canon4.instReprReading.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.Line.direct",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.Line",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.BookI.Kinship.measure.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.both.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.Evidence.ctorIdx",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.LocalJudgments.instReprEvidence.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.meritsAssessment",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.instDecidableEqCertaintyDisposition",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.offeringToFather",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.dismissalDutyFor.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.imposedOrDeclared.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.imposed",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.instReprPrescriptionClass.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.prohibitionSuspended.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.aboveMaximum",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.apostolicPermissionGranted",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionGranted",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionRequired",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.covered",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.divisible",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.preciousForArtOrHistory",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.priorPartsOmitted",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.votiveGift",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Sacrament.confirmation",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.casesOn",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.noOrdinaryTitle",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.ordinaryTitlePresent",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.newDecreeNotification",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.thirtiethDay",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.instReprPetitionDisposition.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.RecipientClass",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.baptism861ExceptionEstablished",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicFaithOnSacrament",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinister",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinisterUnavailable",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.dangerAvoided",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.deathDanger",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.graveNeedJudged",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.necessityOrBenefit",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.otherChurchSacramentValid",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownMinisterUnavailable",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownRequest",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.properlyDisposed",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.recipient",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.sacrament",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.instReprRecipientClass.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Sacrament.baptism",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.instDecidableEqSacrament",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIIVII.sharingSacrament.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.absoluteIncompetence",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.defenseDenied",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.missingReasons",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.wrongNumberJudges",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.instDecidableEqPersonalStatus",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.mk",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.instDecidableEqInstrumentPriority",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.later",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.earlier",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.ignorancePresumption.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject.law",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.instDecidableEqIgnorancePresumption",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.illicitOnCauseGround",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.expands",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.explainsDoubt",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.restricts",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InterpretationKind",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.declaratoryCertain",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.instDecidableEqInterpretationKind",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.repairDue",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.issueStillDue",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.negativeForRecourse",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.groundsEstablished",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DecreeResponse",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.mk",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.Foundations.instDecidableEqRepealJudgment",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.governedByOtherLaw",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.none",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.casesOn",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.ctorIdx",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.instReprRemovalGround.repr.match_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqOfficeTitle",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.Version.mk",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.competing_candidates_abstain._simp_1_1",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.selected_sound._simp_1_2",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.selection_spec._simp_1_2",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.Version.supersedes",
+      "references": 1
+    },
+    {
+      "name": "CanonLaw.Versions.unique?.match_1",
+      "references": 1
+    }
+  ]
+}

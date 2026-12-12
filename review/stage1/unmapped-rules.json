@@ -1,0 +1,3955 @@
+[
+  {
+    "name": "CanonLaw.BookI.Canon5.ordinarySuppression",
+    "canon": 5,
+    "short_name": "ordinarySuppression",
+    "lean_file": "CanonLaw/BookI/Canon5.lean",
+    "line": 36,
+    "inputs": [
+      {
+        "name": "prior",
+        "type": "Bool"
+      },
+      {
+        "name": "contrary",
+        "type": "Bool"
+      },
+      {
+        "name": "reprobated",
+        "type": "Bool"
+      },
+      {
+        "name": "expressOther",
+        "type": "Bool"
+      },
+      {
+        "name": "centenary",
+        "type": "Bool"
+      },
+      {
+        "name": "immemorial",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "prior and contrary and not reprobated and not expressOther and not (centenary or immemorial)",
+    "lean_expression": "(prior && contrary && (!reprobated) && (!expressOther) && (!(centenary || immemorial)))",
+    "intended_meaning": "§1: default suppression outside express provision and centenary/immemorial categories; status of non-tolerated old customs not decided.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookI.Canon5.ordinarySuppression_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookI/Canon5.lean",
+        "line": 42,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 12,
+    "grid_assignments": 64,
+    "positive_assignments": 1,
+    "shape_id": "2333ad500541e863018b9dceeffd84614f37378a566d0277fc716f5c05a97c3a",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon232.exclusiveChurchFormation",
+    "canon": 232,
+    "short_name": "exclusiveChurchFormation",
+    "lean_file": "CanonLaw/BookII/Canon232.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "designatedForSacredMinistry",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "designatedForSacredMinistry",
+    "lean_expression": "designatedForSacredMinistry",
+    "intended_meaning": "Church's exclusive proper right and duty of formation.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon262.rectorPastorGate",
+    "canon": 262,
+    "short_name": "rectorPastorGate",
+    "lean_file": "CanonLaw/BookII/Canon262.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "inSeminary",
+        "type": "Bool"
+      },
+      {
+        "name": "rectorOrDelegate",
+        "type": "Bool"
+      },
+      {
+        "name": "matrimonialMatter",
+        "type": "Bool"
+      },
+      {
+        "name": "exception985",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "inSeminary and rectorOrDelegate and not matrimonialMatter and not exception985",
+    "lean_expression": "(inSeminary && rectorOrDelegate && (!matrimonialMatter) && (!exception985))",
+    "intended_meaning": "Default pastor function of rector/delegate; reservation c.985 supplied.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon262.rectorPastorGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon262.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "37ed14cb7d09165354c343187b1f13309e0537738653f08557380b6cddba04e2",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [
+      985
+    ],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon265.unattachedClericBar",
+    "canon": 265,
+    "short_name": "unattachedClericBar",
+    "lean_file": "CanonLaw/BookII/Canon265.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "cleric",
+        "type": "Bool"
+      },
+      {
+        "name": "lawfullyIncardinated",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "cleric and not lawfullyIncardinated",
+    "lean_expression": "(cleric && (!lawfullyIncardinated))",
+    "intended_meaning": "Prohibits unattached clergy; qualifying entities include 2022 expanded route, classification supplied.",
+    "category_hints": [
+      "prohibition"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon265.unattachedClericBar_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon265.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "46fa7a96238080e38485c209c7e3fa91801fdea2190e218ea33531d9e296efae",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon270.excardinationLiceityGate",
+    "canon": 270,
+    "short_name": "excardinationLiceityGate",
+    "lean_file": "CanonLaw/BookII/Canon270.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "justCause",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "justCause",
+    "lean_expression": "justCause",
+    "intended_meaning": "Grant only for just cause; refusal requires evident grave cause.",
+    "category_hints": [
+      "liceity",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon270.refusalGate",
+    "canon": 270,
+    "short_name": "refusalGate",
+    "lean_file": "CanonLaw/BookII/Canon270.lean",
+    "line": 18,
+    "inputs": [
+      {
+        "name": "evidentGraveCause",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "evidentGraveCause",
+    "lean_expression": "evidentGraveCause",
+    "intended_meaning": "Restriction on refusal; recourse separate.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon280.commonLifePreservationDuty",
+    "canon": 280,
+    "short_name": "commonLifePreservationDuty",
+    "lean_file": "CanonLaw/BookII/Canon280.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "existingClericsCommonLife",
+        "type": "Bool"
+      },
+      {
+        "name": "feasiblePreservation",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "existingClericsCommonLife and feasiblePreservation",
+    "lean_expression": "(existingClericsCommonLife && feasiblePreservation)",
+    "intended_meaning": "Existing common life to be preserved as far as possible; recommendation otherwise.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon280.commonLifePreservationDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon280.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon290.lossClericalStateGround",
+    "canon": 290,
+    "short_name": "lossClericalStateGround",
+    "lean_file": "CanonLaw/BookII/Canon290.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "declarationOfInvalidOrdination",
+        "type": "Bool"
+      },
+      {
+        "name": "lawfulDismissal",
+        "type": "Bool"
+      },
+      {
+        "name": "apostolicRescript",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "declarationOfInvalidOrdination or lawfulDismissal or apostolicRescript",
+    "lean_expression": "(declarationOfInvalidOrdination || lawfulDismissal || apostolicRescript)",
+    "intended_meaning": "Three grounds of state loss; valid ordination itself never becomes invalid.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon290.lossClericalStateGround_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon290.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 6,
+    "grid_assignments": 8,
+    "positive_assignments": 7,
+    "shape_id": "61e14931e1735a0bc9d53cd8712b648a711b9e8a325946f38a8d4287ace3130f",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon291.celibacyDispensationNotImplied",
+    "canon": 291,
+    "short_name": "celibacyDispensationNotImplied",
+    "lean_file": "CanonLaw/BookII/Canon291.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "lostState",
+        "type": "Bool"
+      },
+      {
+        "name": "invalidOrdinationDeclaration",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "lostState and not invalidOrdinationDeclaration",
+    "lean_expression": "(lostState && (!invalidOrdinationDeclaration))",
+    "intended_meaning": "State loss does not imply celibacy dispensation except c.290 n.1 case; papal dispensation distinct.",
+    "category_hints": [
+      "dispensation_or_exception"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon291.celibacyDispensationNotImplied_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon291.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "46fa7a96238080e38485c209c7e3fa91801fdea2190e218ea33531d9e296efae",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon292.ordersExerciseBar",
+    "canon": 292,
+    "short_name": "ordersExerciseBar",
+    "lean_file": "CanonLaw/BookII/Canon292.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "lawfulStateLoss",
+        "type": "Bool"
+      },
+      {
+        "name": "exception976",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "lawfulStateLoss and not exception976",
+    "lean_expression": "(lawfulStateLoss && (!exception976))",
+    "intended_meaning": "Bar on exercise of orders after lawful loss, with c.976 reservation; rights/offices lost separately.",
+    "category_hints": [
+      "prohibition"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon292.ordersExerciseBar_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon292.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "46fa7a96238080e38485c209c7e3fa91801fdea2190e218ea33531d9e296efae",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [
+      976
+    ],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon296.cooperationAgreementRoute",
+    "canon": 296,
+    "short_name": "cooperationAgreementRoute",
+    "lean_file": "CanonLaw/BookII/Canon296.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "layPerson",
+        "type": "Bool"
+      },
+      {
+        "name": "agreementWithPrelature",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "layPerson and agreementWithPrelature",
+    "lean_expression": "(layPerson && agreementWithPrelature)",
+    "intended_meaning": "Historical witness: lay cooperation via agreement; amended provision including c.107 reservation not modeled.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon296.cooperationAgreementRoute_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon296.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon297.localConsentGate",
+    "canon": 297,
+    "short_name": "localConsentGate",
+    "lean_file": "CanonLaw/BookII/Canon297.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "pastoralOrMissionaryWork",
+        "type": "Bool"
+      },
+      {
+        "name": "priorDiocesanBishopConsent",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "not pastoralOrMissionaryWork or priorDiocesanBishopConsent",
+    "lean_expression": "((!pastoralOrMissionaryWork) || priorDiocesanBishopConsent)",
+    "intended_meaning": "Local prior-consent gate for exercise of prelature work; statutes determine relations.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon297.localConsentGate_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon297.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 3,
+    "shape_id": "4737f1b1aa57b45543078b425afe4b54013557eed5d19c0ebdde30ae538c0ec1",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon310.associationNotSubject",
+    "canon": 310,
+    "short_name": "associationNotSubject",
+    "lean_file": "CanonLaw/BookII/Canon310.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "privateAssociation",
+        "type": "Bool"
+      },
+      {
+        "name": "juridicPersonality",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "privateAssociation and not juridicPersonality",
+    "lean_expression": "(privateAssociation && (!juridicPersonality))",
+    "intended_meaning": "Association as such not subject of rights/duties; members can jointly own and contract.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon310.associationNotSubject_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon310.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "46fa7a96238080e38485c209c7e3fa91801fdea2190e218ea33531d9e296efae",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon313.publicAssociationPersonality",
+    "canon": 313,
+    "short_name": "publicAssociationPersonality",
+    "lean_file": "CanonLaw/BookII/Canon313.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "publicAssociation",
+        "type": "Bool"
+      },
+      {
+        "name": "competentErectionDecree",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "publicAssociation and competentErectionDecree",
+    "lean_expression": "(publicAssociation && competentErectionDecree)",
+    "intended_meaning": "Personality constituted through decree of erection; mission as required.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon313.publicAssociationPersonality_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon313.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon367.legateCeases",
+    "canon": 367,
+    "short_name": "legateCeases",
+    "lean_file": "CanonLaw/BookII/Canon367.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "mandateFulfilled",
+        "type": "Bool"
+      },
+      {
+        "name": "recallNotified",
+        "type": "Bool"
+      },
+      {
+        "name": "resignationAccepted",
+        "type": "Bool"
+      },
+      {
+        "name": "seeVacant",
+        "type": "Bool"
+      },
+      {
+        "name": "letterProvidesCessation",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "mandateFulfilled or recallNotified or resignationAccepted or (seeVacant and letterProvidesCessation)",
+    "lean_expression": "(mandateFulfilled || recallNotified || resignationAccepted || (seeVacant && letterProvidesCessation))",
+    "intended_meaning": "Vacancy by itself does not end appointment.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon367.legateCeases_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon367.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 32,
+    "positive_assignments": 29,
+    "shape_id": "a0073086b392dc0ce1fd61f5dedeb4ff0c390af0cc56535ebce3738b0104d67e",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon429.residenceDuty",
+    "canon": 429,
+    "short_name": "residenceDuty",
+    "lean_file": "CanonLaw/BookII/Canon429.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "diocesanAdministrator",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "diocesanAdministrator",
+    "lean_expression": "diocesanAdministrator",
+    "intended_meaning": "Residence and c.388 Mass obligation.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon464.proxyForbidden",
+    "canon": 464,
+    "short_name": "proxyForbidden",
+    "lean_file": "CanonLaw/BookII/Canon464.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "synodMember",
+        "type": "Bool"
+      },
+      {
+        "name": "legitimatelyImpeded",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "synodMember and legitimatelyImpeded",
+    "lean_expression": "(synodMember && legitimatelyImpeded)",
+    "intended_meaning": "No substitute proxy; notification duty.",
+    "category_hints": [
+      "prohibition"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon464.proxyForbidden_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon464.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon466.legislativeCompetence",
+    "canon": 466,
+    "short_name": "legislativeCompetence",
+    "lean_file": "CanonLaw/BookII/Canon466.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "diocesanBishop",
+        "type": "Bool"
+      },
+      {
+        "name": "diocesanSynod",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "diocesanBishop and diocesanSynod",
+    "lean_expression": "(diocesanBishop && diocesanSynod)",
+    "intended_meaning": "Sole legislator; other votes consultative.",
+    "category_hints": [
+      "authority"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon466.legislativeCompetence_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon466.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon474.signatureGate",
+    "canon": 474,
+    "short_name": "signatureGate",
+    "lean_file": "CanonLaw/BookII/Canon474.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "juridicEffect",
+        "type": "Bool"
+      },
+      {
+        "name": "ordinarySigned",
+        "type": "Bool"
+      },
+      {
+        "name": "chancellorOrNotarySigned",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "juridicEffect and ordinarySigned and chancellorOrNotarySigned",
+    "lean_expression": "(juridicEffect && ordinarySigned && chancellorOrNotarySigned)",
+    "intended_meaning": "Explicit signature validity requirement.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon474.signatureGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon474.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon478.kinshipExclusion",
+    "canon": 478,
+    "short_name": "kinshipExclusion",
+    "lean_file": "CanonLaw/BookII/Canon478.lean",
+    "line": 18,
+    "inputs": [
+      {
+        "name": "bloodRelative",
+        "type": "Bool"
+      },
+      {
+        "name": "degree",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "bloodRelative and degree <= 4",
+    "lean_expression": "(bloodRelative && (decide (degree ≤ 4)))",
+    "intended_meaning": "§2: prohibition of appointment; degree supplied.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 8,
+    "grid_assignments": 36,
+    "positive_assignments": 5,
+    "shape_id": "e477e918900a4440d53a817ba00a92ea45f8eae71310db2c340e73181e3b325e",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon486.archiveProtectionDuty",
+    "canon": 486,
+    "short_name": "archiveProtectionDuty",
+    "lean_file": "CanonLaw/BookII/Canon486.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "diocesanOrParochialDocument",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "diocesanOrParochialDocument",
+    "lean_expression": "diocesanOrParochialDocument",
+    "intended_meaning": "§1: preservation duty.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon487.archiveAccessGate",
+    "canon": 487,
+    "short_name": "archiveAccessGate",
+    "lean_file": "CanonLaw/BookII/Canon487.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "bishopPermission",
+        "type": "Bool"
+      },
+      {
+        "name": "moderatorPermission",
+        "type": "Bool"
+      },
+      {
+        "name": "chancellorPermission",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "bishopPermission or (moderatorPermission and chancellorPermission)",
+    "lean_expression": "(bishopPermission || (moderatorPermission && chancellorPermission))",
+    "intended_meaning": "§1: ordinary archive access.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon487.archiveAccessGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon487.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      },
+      {
+        "name": "CanonLaw.BookII.Canon487.archiveAccessGate_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon487.lean",
+        "line": 27,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 6,
+    "grid_assignments": 8,
+    "positive_assignments": 5,
+    "shape_id": "94dd19cecbedb16d237b5fa4b1740bb41bf874e54abdc1d6ea59975e0f049c22",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon489.retentionRuleTrigger",
+    "canon": 489,
+    "short_name": "retentionRuleTrigger",
+    "lean_file": "CanonLaw/BookII/Canon489.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "moralsCriminalCase",
+        "type": "Bool"
+      },
+      {
+        "name": "accusedDied",
+        "type": "Bool"
+      },
+      {
+        "name": "yearsSinceCondemnation",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "moralsCriminalCase and (accusedDied or yearsSinceCondemnation >= 10)",
+    "lean_expression": "(moralsCriminalCase && (accusedDied || (decide (yearsSinceCondemnation ≥ 10))))",
+    "intended_meaning": "§2: historical retention-rule trigger, subject to other binding preservation law; summary and judgment retained.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 10,
+    "grid_assignments": 84,
+    "positive_assignments": 33,
+    "shape_id": "e5ac66d54b1b5531e9870211e0923085510495f61cbbe13c73c41d3df7294f7d",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon490.vacantSeeSecretAccessGate",
+    "canon": 490,
+    "short_name": "vacantSeeSecretAccessGate",
+    "lean_file": "CanonLaw/BookII/Canon490.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "seeVacant",
+        "type": "Bool"
+      },
+      {
+        "name": "diocesanAdministrator",
+        "type": "Bool"
+      },
+      {
+        "name": "trueNecessity",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "seeVacant and diocesanAdministrator and trueNecessity",
+    "lean_expression": "(seeVacant && diocesanAdministrator && trueNecessity)",
+    "intended_meaning": "§2: exceptional opening of secret archive.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon490.vacantSeeSecretAccessGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon490.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon520.instituteEntrustmentGate",
+    "canon": 520,
+    "short_name": "instituteEntrustmentGate",
+    "lean_file": "CanonLaw/BookII/Canon520.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "diocesanBishop",
+        "type": "Bool"
+      },
+      {
+        "name": "clericalInstituteOrSociety",
+        "type": "Bool"
+      },
+      {
+        "name": "superiorConsent",
+        "type": "Bool"
+      },
+      {
+        "name": "priestPastorOrModerator",
+        "type": "Bool"
+      },
+      {
+        "name": "writtenAgreement",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "diocesanBishop and clericalInstituteOrSociety and superiorConsent and priestPastorOrModerator and writtenAgreement",
+    "lean_expression": "(diocesanBishop && clericalInstituteOrSociety && superiorConsent && priestPastorOrModerator && writtenAgreement)",
+    "intended_meaning": "§§1–2: entrustment distinct from juridic person holding pastor office.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon520.instituteEntrustmentGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon520.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 12,
+    "grid_assignments": 32,
+    "positive_assignments": 1,
+    "shape_id": "77f348527bbad638e9d1ea51f5e5ec17b6341a126654b399a893d983b9245db9",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon639.instituteLiabilityRoute",
+    "canon": 639,
+    "short_name": "instituteLiabilityRoute",
+    "lean_file": "CanonLaw/BookII/Canon639.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "memberContracts",
+        "type": "Bool"
+      },
+      {
+        "name": "instituteBusiness",
+        "type": "Bool"
+      },
+      {
+        "name": "superiorMandate",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "memberContracts and instituteBusiness and superiorMandate",
+    "lean_expression": "(memberContracts && instituteBusiness && superiorMandate)",
+    "intended_meaning": "§2: liability route; other remedies separate.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon639.instituteLiabilityRoute_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon639.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon687.voiceLost",
+    "canon": 687,
+    "short_name": "voiceLost",
+    "lean_file": "CanonLaw/BookII/Canon687.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "exclaustratedMember",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "exclaustratedMember",
+    "lean_expression": "exclaustratedMember",
+    "intended_meaning": "Active and passive voice unavailable.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon700.recourseTimeGate",
+    "canon": 700,
+    "short_name": "recourseTimeGate",
+    "lean_file": "CanonLaw/BookII/Canon700.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "receivedNotice",
+        "type": "Bool"
+      },
+      {
+        "name": "elapsedDays",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "receivedNotice and elapsedDays <= 30",
+    "lean_expression": "(receivedNotice && (decide (elapsedDays ≤ 30)))",
+    "intended_meaning": "2023 revised time threshold; calendar computation and other procedural requirements separate.",
+    "category_hints": [
+      "temporal",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 8,
+    "grid_assignments": 38,
+    "positive_assignments": 12,
+    "shape_id": "dba833c7bf6cc9b6ad6a2cf221ad5ca972f59f57892a082d1580ee8a13084d9c",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon701.ordersExerciseGate",
+    "canon": 701,
+    "short_name": "ordersExerciseGate",
+    "lean_file": "CanonLaw/BookII/Canon701.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "dismissedCleric",
+        "type": "Bool"
+      },
+      {
+        "name": "bishopReceivesOrPermits",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "dismissedCleric and bishopReceivesOrPermits",
+    "lean_expression": "(dismissedCleric && bishopReceivesOrPermits)",
+    "intended_meaning": "Removes this specific post-dismissal bar.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon701.ordersExerciseGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon701.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookII.Canon729.additionalDismissalGround",
+    "canon": 729,
+    "short_name": "additionalDismissalGround",
+    "lean_file": "CanonLaw/BookII/Canon729.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "constitutionSpecified",
+        "type": "Bool"
+      },
+      {
+        "name": "grave",
+        "type": "Bool"
+      },
+      {
+        "name": "external",
+        "type": "Bool"
+      },
+      {
+        "name": "attributable",
+        "type": "Bool"
+      },
+      {
+        "name": "legallyProven",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "constitutionSpecified and grave and external and attributable and legallyProven",
+    "lean_expression": "(constitutionSpecified && grave && external && attributable && legallyProven)",
+    "intended_meaning": "Additional grounds; procedure and amended cross-references separately reviewed.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookII.Canon729.additionalDismissalGround_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookII/Canon729.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 12,
+    "grid_assignments": 32,
+    "positive_assignments": 1,
+    "shape_id": "77f348527bbad638e9d1ea51f5e5ec17b6341a126654b399a893d983b9245db9",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon849.baptismMatterFormGate",
+    "canon": 849,
+    "short_name": "baptismMatterFormGate",
+    "lean_file": "CanonLaw/BookIV/Canon849.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "trueWater",
+        "type": "Bool"
+      },
+      {
+        "name": "properVerbalForm",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "trueWater and properVerbalForm",
+    "lean_expression": "(trueWater && properVerbalForm)",
+    "intended_meaning": "Necessary matter and form, not sufficient for every validity question.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon849.baptismMatterFormGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon849.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon852.infantRuleExtension",
+    "canon": 852,
+    "short_name": "infantRuleExtension",
+    "lean_file": "CanonLaw/BookIV/Canon852.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "lacksUseOfReason",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "lacksUseOfReason",
+    "lean_expression": "lacksUseOfReason",
+    "intended_meaning": "§2: infant baptism rules extend to persons not responsible for themselves.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon919.fastException",
+    "canon": 919,
+    "short_name": "fastException",
+    "lean_file": "CanonLaw/BookIV/Canon919.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "waterOrMedicine",
+        "type": "Bool"
+      },
+      {
+        "name": "elderlyInfirmOrCarer",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "waterOrMedicine or elderlyInfirmOrCarer",
+    "lean_expression": "(waterOrMedicine || elderlyInfirmOrCarer)",
+    "intended_meaning": "§§1 and 3: exceptions to ordinary one-hour fast, with separate priest exception.",
+    "category_hints": [
+      "dispensation_or_exception"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon919.fastException_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon919.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 3,
+    "shape_id": "eee6f5c47830dea95207443885407beaa3d0b554da7cdd6f1f710062f4a499a3",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon924.matterGate",
+    "canon": 924,
+    "short_name": "matterGate",
+    "lean_file": "CanonLaw/BookIV/Canon924.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "wheatBread",
+        "type": "Bool"
+      },
+      {
+        "name": "naturalGrapeWine",
+        "type": "Bool"
+      },
+      {
+        "name": "uncorruptedMatter",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "wheatBread and naturalGrapeWine and uncorruptedMatter",
+    "lean_expression": "(wheatBread && naturalGrapeWine && uncorruptedMatter)",
+    "intended_meaning": "§§2–3: necessary matter classification, not complete validity model.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon924.matterGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon924.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon934.cathedralReservationDuty",
+    "canon": 934,
+    "short_name": "cathedralReservationDuty",
+    "lean_file": "CanonLaw/BookIV/Canon934.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "cathedral",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "cathedral",
+    "lean_expression": "cathedral",
+    "intended_meaning": "§1 item 1: reservation in cathedral required.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon944.processionRecommendation",
+    "canon": 944,
+    "short_name": "processionRecommendation",
+    "lean_file": "CanonLaw/BookIV/Canon944.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "bishopJudgesPossible",
+        "type": "Bool"
+      },
+      {
+        "name": "publicWitness",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "bishopJudgesPossible and publicWitness",
+    "lean_expression": "(bishopJudgesPossible && publicWitness)",
+    "intended_meaning": "§1: procession where bishop judges possible.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon944.processionRecommendation_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon944.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon955.transferRecordDuty",
+    "canon": 955,
+    "short_name": "transferRecordDuty",
+    "lean_file": "CanonLaw/BookIV/Canon955.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "massObligationsTransferred",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "massObligationsTransferred",
+    "lean_expression": "massObligationsTransferred",
+    "intended_meaning": "§4: record accepted and transferred obligations.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon967.habitualFacultyExternalGate",
+    "canon": 967,
+    "short_name": "habitualFacultyExternalGate",
+    "lean_file": "CanonLaw/BookIV/Canon967.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "habitualFaculty",
+        "type": "Bool"
+      },
+      {
+        "name": "localOrdinaryNotDenied",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "habitualFaculty and localOrdinaryNotDenied",
+    "lean_expression": "(habitualFaculty && localOrdinaryNotDenied)",
+    "intended_meaning": "§2: exercise elsewhere unless local ordinary denied in particular case.",
+    "category_hints": [
+      "authority",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon967.habitualFacultyExternalGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon967.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon971.consultationDuty",
+    "canon": 971,
+    "short_name": "consultationDuty",
+    "lean_file": "CanonLaw/BookIV/Canon971.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "priestOtherOrdinary",
+        "type": "Bool"
+      },
+      {
+        "name": "possibleConsultation",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "priestOtherOrdinary and possibleConsultation",
+    "lean_expression": "(priestOtherOrdinary && possibleConsultation)",
+    "intended_meaning": "As far as possible hear own ordinary before habitual grant.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon971.consultationDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon971.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon978.confessorDoctrineDuty",
+    "canon": 978,
+    "short_name": "confessorDoctrineDuty",
+    "lean_file": "CanonLaw/BookIV/Canon978.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "confessor",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "confessor",
+    "lean_expression": "confessor",
+    "intended_meaning": "Adhere to magisterial doctrine and competent authority norms.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon981.penanceImpositionDuty",
+    "canon": 981,
+    "short_name": "penanceImpositionDuty",
+    "lean_file": "CanonLaw/BookIV/Canon981.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "confessor",
+        "type": "Bool"
+      },
+      {
+        "name": "penitentAbsolved",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "confessor and penitentAbsolved",
+    "lean_expression": "(confessor && penitentAbsolved)",
+    "intended_meaning": "Impose salutary suitable penance according to sins and condition.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon981.penanceImpositionDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon981.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1000.singleAnointingException",
+    "canon": 1000,
+    "short_name": "singleAnointingException",
+    "lean_file": "CanonLaw/BookIV/Canon1000.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "necessity",
+        "type": "Bool"
+      },
+      {
+        "name": "singleAnointing",
+        "type": "Bool"
+      },
+      {
+        "name": "entireFormula",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "necessity and singleAnointing and entireFormula",
+    "lean_expression": "(necessity && singleAnointing && entireFormula)",
+    "intended_meaning": "§1: necessity exception to ordinary anointings.",
+    "category_hints": [
+      "dispensation_or_exception"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1000.singleAnointingException_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1000.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1018.administratorLetterGate",
+    "canon": 1018,
+    "short_name": "administratorLetterGate",
+    "lean_file": "CanonLaw/BookIV/Canon1018.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "diocesanAdministrator",
+        "type": "Bool"
+      },
+      {
+        "name": "consultorsConsent",
+        "type": "Bool"
+      },
+      {
+        "name": "notPreviouslyDenied",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "diocesanAdministrator and consultorsConsent and notPreviouslyDenied",
+    "lean_expression": "(diocesanAdministrator && consultorsConsent && notPreviouslyDenied)",
+    "intended_meaning": "§§1–2: administrator route to dimissorial letters.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1018.administratorLetterGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1018.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1025.ordinationLiceityGate",
+    "canon": 1025,
+    "short_name": "ordinationLiceityGate",
+    "lean_file": "CanonLaw/BookIV/Canon1025.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "probation",
+        "type": "Bool"
+      },
+      {
+        "name": "qualities",
+        "type": "Bool"
+      },
+      {
+        "name": "noIrregularityOrImpediment",
+        "type": "Bool"
+      },
+      {
+        "name": "prerequisites",
+        "type": "Bool"
+      },
+      {
+        "name": "documents",
+        "type": "Bool"
+      },
+      {
+        "name": "investigation",
+        "type": "Bool"
+      },
+      {
+        "name": "usefulForMinistry",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "probation and qualities and noIrregularityOrImpediment and prerequisites and documents and investigation and usefulForMinistry",
+    "lean_expression": "(probation && qualities && noIrregularityOrImpediment && prerequisites && documents && investigation && usefulForMinistry)",
+    "intended_meaning": "§§1–2: local liceity gate, other norms separately.",
+    "category_hints": [
+      "liceity",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1025.ordinationLiceityGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1025.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 16,
+    "grid_assignments": 128,
+    "positive_assignments": 1,
+    "shape_id": "4cf4c5daec7130042a7a64de2c77bdbd7506658c2a23470b388a400b2bfb80ac",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1050.marriedPermanentDeaconDocuments",
+    "canon": 1050,
+    "short_name": "marriedPermanentDeaconDocuments",
+    "lean_file": "CanonLaw/BookIV/Canon1050.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "marriedCandidate",
+        "type": "Bool"
+      },
+      {
+        "name": "marriageTestimony",
+        "type": "Bool"
+      },
+      {
+        "name": "wifeConsentTestimony",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "marriedCandidate and marriageTestimony and wifeConsentTestimony",
+    "lean_expression": "(marriedCandidate && marriageTestimony && wifeConsentTestimony)",
+    "intended_meaning": "Item 3: additional documentation for married candidates.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1050.marriedPermanentDeaconDocuments_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1050.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1080.preparedWeddingDispensationGate",
+    "canon": 1080,
+    "short_name": "preparedWeddingDispensationGate",
+    "lean_file": "CanonLaw/BookIV/Canon1080.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "allPrepared",
+        "type": "Bool"
+      },
+      {
+        "name": "probableGraveHarmIfDelayed",
+        "type": "Bool"
+      },
+      {
+        "name": "competentDispenser",
+        "type": "Bool"
+      },
+      {
+        "name": "notReservedItem1",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "allPrepared and probableGraveHarmIfDelayed and competentDispenser and notReservedItem1",
+    "lean_expression": "(allPrepared && probableGraveHarmIfDelayed && competentDispenser && notReservedItem1)",
+    "intended_meaning": "§1: emergency competence gate for discovered impediment.",
+    "category_hints": [
+      "dispensation_or_exception",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1080.preparedWeddingDispensationGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1080.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [
+      1
+    ],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1090.crimeImpediment",
+    "canon": 1090,
+    "short_name": "crimeImpediment",
+    "lean_file": "CanonLaw/BookIV/Canon1090.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "spouseKilledForMarriage",
+        "type": "Bool"
+      },
+      {
+        "name": "mutualCooperationInSpouseKilling",
+        "type": "Bool"
+      },
+      {
+        "name": "noDispensation",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "noDispensation and (spouseKilledForMarriage or mutualCooperationInSpouseKilling)",
+    "lean_expression": "(noDispensation && (spouseKilledForMarriage || mutualCooperationInSpouseKilling))",
+    "intended_meaning": "§§1–2: crime impediment, legal classifications supplied.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1090.crimeImpediment_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1090.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      },
+      {
+        "name": "CanonLaw.BookIV.Canon1090.crimeImpediment_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1090.lean",
+        "line": 28,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 6,
+    "grid_assignments": 8,
+    "positive_assignments": 3,
+    "shape_id": "1c411fa3e8a1867613107dca44075aedd13b24cb5deefaf6a9b66fc3d0ba2153",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1091.bloodRelationshipBarrier",
+    "canon": 1091,
+    "short_name": "bloodRelationshipBarrier",
+    "lean_file": "CanonLaw/BookIV/Canon1091.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "directLine",
+        "type": "Bool"
+      },
+      {
+        "name": "collateral",
+        "type": "Bool"
+      },
+      {
+        "name": "collateralDegree",
+        "type": "Nat"
+      },
+      {
+        "name": "notDispensed",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "notDispensed and (directLine or (collateral and collateralDegree >= 2 and collateralDegree <= 4))",
+    "lean_expression": "(notDispensed && (directLine || (collateral && (decide (collateralDegree ≥ 2)) && (decide (collateralDegree ≤ 4)))))",
+    "intended_meaning": "§§1–2: direct and specified collateral consanguinity; non-dispensable lines separately.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 17,
+    "grid_assignments": 144,
+    "positive_assignments": 39,
+    "shape_id": "110c145f95c149aee77459ed6d84c02360df392c21e0650028e07c74351487a0",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1096.ignoranceNonPresumption",
+    "canon": 1096,
+    "short_name": "ignoranceNonPresumption",
+    "lean_file": "CanonLaw/BookIV/Canon1096.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "afterPuberty",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "afterPuberty",
+    "lean_expression": "afterPuberty",
+    "intended_meaning": "§2: ignorance of essential marriage nature not presumed.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1109.territorialOfficeAssistanceGate",
+    "canon": 1109,
+    "short_name": "territorialOfficeAssistanceGate",
+    "lean_file": "CanonLaw/BookIV/Canon1109.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "localOrdinaryOrPastor",
+        "type": "Bool"
+      },
+      {
+        "name": "withinTerritory",
+        "type": "Bool"
+      },
+      {
+        "name": "noApplicableCensureOrSuspension",
+        "type": "Bool"
+      },
+      {
+        "name": "latinParty",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "localOrdinaryOrPastor and withinTerritory and noApplicableCensureOrSuspension and latinParty",
+    "lean_expression": "(localOrdinaryOrPastor && withinTerritory && noApplicableCensureOrSuspension && latinParty)",
+    "intended_meaning": "Office faculty conditions, Eastern wording amendments separately reviewed.",
+    "category_hints": [
+      "status",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1109.territorialOfficeAssistanceGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1109.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1138.afterWeddingPresumption",
+    "canon": 1138,
+    "short_name": "afterWeddingPresumption",
+    "lean_file": "CanonLaw/BookIV/Canon1138.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "daysAfterWedding",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "daysAfterWedding >= 180",
+    "lean_expression": "(decide (daysAfterWedding ≥ 180))",
+    "intended_meaning": "Timing branch of legitimacy presumption; distinct post-dissolution branch.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 4,
+    "grid_assignments": 21,
+    "positive_assignments": 2,
+    "shape_id": "245b4e9a273698bb8f64241e5b694bf28557b11635a6760f1beeb48616f45d0e",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1145.privateInterrogationGate",
+    "canon": 1145,
+    "short_name": "privateInterrogationGate",
+    "lean_file": "CanonLaw/BookIV/Canon1145.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "ordinaryFormCannotBeObserved",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "ordinaryFormCannotBeObserved",
+    "lean_expression": "ordinaryFormCannotBeObserved",
+    "intended_meaning": "§2: private interrogation valid and licit if regular form unavailable.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1174.constitutionsHoursDuty",
+    "canon": 1174,
+    "short_name": "constitutionsHoursDuty",
+    "lean_file": "CanonLaw/BookIV/Canon1174.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "instituteOrSocietyMember",
+        "type": "Bool"
+      },
+      {
+        "name": "constitutionRequires",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "instituteOrSocietyMember and constitutionRequires",
+    "lean_expression": "(instituteOrSocietyMember && constitutionRequires)",
+    "intended_meaning": "§1: obligation according to constitutions.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1174.constitutionsHoursDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1174.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1180.cemeteryChoiceGate",
+    "canon": 1180,
+    "short_name": "cemeteryChoiceGate",
+    "lean_file": "CanonLaw/BookIV/Canon1180.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "notLegallyProhibited",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "notLegallyProhibited",
+    "lean_expression": "notLegallyProhibited",
+    "intended_meaning": "§2: right of cemetery choice.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1196.privateVowDispensationGate",
+    "canon": 1196,
+    "short_name": "privateVowDispensationGate",
+    "lean_file": "CanonLaw/BookIV/Canon1196.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "competentDispenser",
+        "type": "Bool"
+      },
+      {
+        "name": "justCause",
+        "type": "Bool"
+      },
+      {
+        "name": "noInjuryAcquiredRight",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "competentDispenser and justCause and noInjuryAcquiredRight",
+    "lean_expression": "(competentDispenser && justCause && noInjuryAcquiredRight)",
+    "intended_meaning": "Dispensation conditions.",
+    "category_hints": [
+      "dispensation_or_exception",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1196.privateVowDispensationGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1196.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookIV.Canon1202.oathCessation",
+    "canon": 1202,
+    "short_name": "oathCessation",
+    "lean_file": "CanonLaw/BookIV/Canon1202.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "beneficiaryRemits",
+        "type": "Bool"
+      },
+      {
+        "name": "matterSubstantiallyChanged",
+        "type": "Bool"
+      },
+      {
+        "name": "evilIndifferentOrImpedingGreaterGood",
+        "type": "Bool"
+      },
+      {
+        "name": "purposeOrConditionCeases",
+        "type": "Bool"
+      },
+      {
+        "name": "dispensedOrCommuted",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "beneficiaryRemits or matterSubstantiallyChanged or evilIndifferentOrImpedingGreaterGood or purposeOrConditionCeases or dispensedOrCommuted",
+    "lean_expression": "(beneficiaryRemits || matterSubstantiallyChanged || evilIndifferentOrImpedingGreaterGood || purposeOrConditionCeases || dispensedOrCommuted)",
+    "intended_meaning": "Enumerated cessation grounds.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookIV.Canon1202.oathCessation_sufficient",
+        "kind": "theorem",
+        "file": "CanonLaw/BookIV/Canon1202.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 32,
+    "positive_assignments": 31,
+    "shape_id": "7a3f7201359de8e1b78b6011869d9b1a658d5538ca4867a5ea0e0282c32b9664",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookV.Canon1261.freeDonationRight",
+    "canon": 1261,
+    "short_name": "freeDonationRight",
+    "lean_file": "CanonLaw/BookV/Canon1261.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "faithful",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "faithful",
+    "lean_expression": "faithful",
+    "intended_meaning": "§1: freedom to give goods to Church.",
+    "category_hints": [
+      "right"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookV.Canon1264.sacramentalOfferingNormCompetence",
+    "canon": 1264,
+    "short_name": "sacramentalOfferingNormCompetence",
+    "lean_file": "CanonLaw/BookV/Canon1264.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "provincialBishopsMeeting",
+        "type": "Bool"
+      },
+      {
+        "name": "noOtherLawProvision",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "provincialBishopsMeeting and noOtherLawProvision",
+    "lean_expression": "(provincialBishopsMeeting && noOtherLawProvision)",
+    "intended_meaning": "Competence for fees and offerings unless law otherwise.",
+    "category_hints": [
+      "authority"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookV.Canon1264.sacramentalOfferingNormCompetence_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookV/Canon1264.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookV.Canon1283.priorInventoryDuty",
+    "canon": 1283,
+    "short_name": "priorInventoryDuty",
+    "lean_file": "CanonLaw/BookV/Canon1283.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "administratorBeforeFunction",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "administratorBeforeFunction",
+    "lean_expression": "administratorBeforeFunction",
+    "intended_meaning": "Oath and inventory before beginning function.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookV.Canon1307.obligationRegisterDuty",
+    "canon": 1307,
+    "short_name": "obligationRegisterDuty",
+    "lean_file": "CanonLaw/BookV/Canon1307.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "piousFoundationObligations",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "piousFoundationObligations",
+    "lean_expression": "piousFoundationObligations",
+    "intended_meaning": "§§1–2: accessible list and record.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1428.auditorProofCollectionCompetence",
+    "canon": 1428,
+    "short_name": "auditorProofCollectionCompetence",
+    "lean_file": "CanonLaw/BookVII/Canon1428.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "auditor",
+        "type": "Bool"
+      },
+      {
+        "name": "judgeMandate",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "auditor and judgeMandate",
+    "lean_expression": "(auditor && judgeMandate)",
+    "intended_meaning": "§3: collect and hand proofs to judge.",
+    "category_hints": [
+      "authority"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1428.auditorProofCollectionCompetence_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1428.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1433.requiredOfficialCitationInvalidity",
+    "canon": 1433,
+    "short_name": "requiredOfficialCitationInvalidity",
+    "lean_file": "CanonLaw/BookVII/Canon1433.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "officialRequired",
+        "type": "Bool"
+      },
+      {
+        "name": "notCited",
+        "type": "Bool"
+      },
+      {
+        "name": "notParticipated",
+        "type": "Bool"
+      },
+      {
+        "name": "notAbleFulfillBeforeSentence",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "officialRequired and notCited and notParticipated and notAbleFulfillBeforeSentence",
+    "lean_expression": "(officialRequired && notCited && notParticipated && notAbleFulfillBeforeSentence)",
+    "intended_meaning": "Invalid acts if missing required official and no cure.",
+    "category_hints": [
+      "validity",
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1433.requiredOfficialCitationInvalidity_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1433.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1462.latePeremptoryExpenseLiability",
+    "canon": 1462,
+    "short_name": "latePeremptoryExpenseLiability",
+    "lean_file": "CanonLaw/BookVII/Canon1462.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "litisFinitaException",
+        "type": "Bool"
+      },
+      {
+        "name": "lateProposal",
+        "type": "Bool"
+      },
+      {
+        "name": "notProvedNoMaliciousDelay",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "litisFinitaException and lateProposal and notProvedNoMaliciousDelay",
+    "lean_expression": "(litisFinitaException && lateProposal && notProvedNoMaliciousDelay)",
+    "intended_meaning": "§1: late exception not rejected but expenses possible.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1462.latePeremptoryExpenseLiability_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1462.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1465.judicialDeadlineShorteningGate",
+    "canon": 1465,
+    "short_name": "judicialDeadlineShorteningGate",
+    "lean_file": "CanonLaw/BookVII/Canon1465.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "partiesAgree",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "partiesAgree",
+    "lean_expression": "partiesAgree",
+    "intended_meaning": "§2: valid shortening only by agreement; statutory periods separate.",
+    "category_hints": [
+      "temporal",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1504.libellusContentGate",
+    "canon": 1504,
+    "short_name": "libellusContentGate",
+    "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "judgeClaimAndClaimant",
+        "type": "Bool"
+      },
+      {
+        "name": "identifiedRightFactsProof",
+        "type": "Bool"
+      },
+      {
+        "name": "signatureDateAddress",
+        "type": "Bool"
+      },
+      {
+        "name": "respondentResidence",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "judgeClaimAndClaimant and identifiedRightFactsProof and signatureDateAddress and respondentResidence",
+    "lean_expression": "(judgeClaimAndClaimant && identifiedRightFactsProof && signatureDateAddress && respondentResidence)",
+    "intended_meaning": "Four listed content requirements.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1504.libellusContentGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1504.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1512.prescriptionInterruption",
+    "canon": 1512,
+    "short_name": "prescriptionInterruption",
+    "lean_file": "CanonLaw/BookVII/Canon1512.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "legitimateCitationOrAppearance",
+        "type": "Bool"
+      },
+      {
+        "name": "noContraryProvision",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "legitimateCitationOrAppearance and noContraryProvision",
+    "lean_expression": "(legitimateCitationOrAppearance && noContraryProvision)",
+    "intended_meaning": "Item 4: prescription interrupted.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1512.prescriptionInterruption_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1512.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1518.partyChangeSuspension",
+    "canon": 1518,
+    "short_name": "partyChangeSuspension",
+    "lean_file": "CanonLaw/BookVII/Canon1518.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "deathStatusOrOfficeChange",
+        "type": "Bool"
+      },
+      {
+        "name": "caseNotConcluded",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "deathStatusOrOfficeChange and caseNotConcluded",
+    "lean_expression": "(deathStatusOrOfficeChange && caseNotConcluded)",
+    "intended_meaning": "Item 1: suspend pending successor/interested party resumes.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1518.partyChangeSuspension_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1518.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1531.partyTruthDuty",
+    "canon": 1531,
+    "short_name": "partyTruthDuty",
+    "lean_file": "CanonLaw/BookVII/Canon1531.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "legitimatelyQuestioned",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "legitimatelyQuestioned",
+    "lean_expression": "legitimatelyQuestioned",
+    "intended_meaning": "Respond and tell whole truth, subject to applicable exceptions.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1572.testimonySourceEvaluationDuty",
+    "canon": 1572,
+    "short_name": "testimonySourceEvaluationDuty",
+    "lean_file": "CanonLaw/BookVII/Canon1572.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "evaluatingWitnessTestimony",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "evaluatingWitnessTestimony",
+    "lean_expression": "evaluatingWitnessTestimony",
+    "intended_meaning": "Judge considers source, reputation, consistency and corroboration.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1596.thirdPartyInterventionGate",
+    "canon": 1596,
+    "short_name": "thirdPartyInterventionGate",
+    "lean_file": "CanonLaw/BookVII/Canon1596.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "interestShown",
+        "type": "Bool"
+      },
+      {
+        "name": "libellusBeforeConclusion",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "interestShown and libellusBeforeConclusion",
+    "lean_expression": "(interestShown && libellusBeforeConclusion)",
+    "intended_meaning": "§§1–2: intervention gate.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1596.thirdPartyInterventionGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1596.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1608.affirmativeJudgmentCertaintyGate",
+    "canon": 1608,
+    "short_name": "affirmativeJudgmentCertaintyGate",
+    "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "moralCertainty",
+        "type": "Bool"
+      },
+      {
+        "name": "derivedFromActsAndProofs",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "moralCertainty and derivedFromActsAndProofs",
+    "lean_expression": "(moralCertainty && derivedFromActsAndProofs)",
+    "intended_meaning": "§§1–2: moral certainty from record; favor of law separate.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1608.affirmativeJudgmentCertaintyGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1608.lean",
+        "line": 21,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1609.dissentTransmissionRight",
+    "canon": 1609,
+    "short_name": "dissentTransmissionRight",
+    "lean_file": "CanonLaw/BookVII/Canon1609.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "collegiateJudgeDissents",
+        "type": "Bool"
+      },
+      {
+        "name": "appealMade",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "collegiateJudgeDissents and appealMade",
+    "lean_expression": "(collegiateJudgeDissents && appealMade)",
+    "intended_meaning": "§4: may demand transmission of dissent.",
+    "category_hints": [
+      "right"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1609.dissentTransmissionRight_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1609.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1610.collegiateSentenceWritingDuty",
+    "canon": 1610,
+    "short_name": "collegiateSentenceWritingDuty",
+    "lean_file": "CanonLaw/BookVII/Canon1610.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "collegiateTribunal",
+        "type": "Bool"
+      },
+      {
+        "name": "relator",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "collegiateTribunal and relator",
+    "lean_expression": "(collegiateTribunal && relator)",
+    "intended_meaning": "§2: relator writes and submits for approval.",
+    "category_hints": [
+      "obligation",
+      "procedure"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1610.collegiateSentenceWritingDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1610.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1611.sentenceContentGate",
+    "canon": 1611,
+    "short_name": "sentenceContentGate",
+    "lean_file": "CanonLaw/BookVII/Canon1611.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "answersDoubts",
+        "type": "Bool"
+      },
+      {
+        "name": "determinesObligations",
+        "type": "Bool"
+      },
+      {
+        "name": "legalFactualReasons",
+        "type": "Bool"
+      },
+      {
+        "name": "determinesExpenses",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "answersDoubts and determinesObligations and legalFactualReasons and determinesExpenses",
+    "lean_expression": "(answersDoubts && determinesObligations && legalFactualReasons && determinesExpenses)",
+    "intended_meaning": "Required sentence content.",
+    "category_hints": [
+      "procedure",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1611.sentenceContentGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1611.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 10,
+    "grid_assignments": 16,
+    "positive_assignments": 1,
+    "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1642.resJudicataException",
+    "canon": 1642,
+    "short_name": "resJudicataException",
+    "lean_file": "CanonLaw/BookVII/Canon1642.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "sameCase",
+        "type": "Bool"
+      },
+      {
+        "name": "resJudicata",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "sameCase and resJudicata",
+    "lean_expression": "(sameCase && resJudicata)",
+    "intended_meaning": "§2: prevents new introduction, ex officio possible.",
+    "category_hints": [
+      "dispensation_or_exception"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1642.resJudicataException_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1642.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1647.restitutioExecutionSuspension",
+    "canon": 1647,
+    "short_name": "restitutioExecutionSuspension",
+    "lean_file": "CanonLaw/BookVII/Canon1647.lean",
+    "line": 15,
+    "inputs": [
+      {
+        "name": "restitutioPetition",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "restitutioPetition",
+    "lean_expression": "restitutioPetition",
+    "intended_meaning": "§1: execution suspended subject to anti-delay exception.",
+    "category_hints": [
+      "unclassified"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "legacy_partial_or_superseded",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1654.executorReferralDuty",
+    "canon": 1654,
+    "short_name": "executorReferralDuty",
+    "lean_file": "CanonLaw/BookVII/Canon1654.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "nullityOrManifestInjusticeDiscovered",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "nullityOrManifestInjusticeDiscovered",
+    "lean_expression": "nullityOrManifestInjusticeDiscovered",
+    "intended_meaning": "§2: refrain, inform parties and refer to issuing tribunal.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 2,
+    "grid_assignments": 2,
+    "positive_assignments": 1,
+    "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+    "identity_proxy": true,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1658.oralLibellusAdditionalGate",
+    "canon": 1658,
+    "short_name": "oralLibellusAdditionalGate",
+    "lean_file": "CanonLaw/BookVII/Canon1658.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "clearCompleteFacts",
+        "type": "Bool"
+      },
+      {
+        "name": "proofIndication",
+        "type": "Bool"
+      },
+      {
+        "name": "documentsAttached",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "clearCompleteFacts and proofIndication and documentsAttached",
+    "lean_expression": "(clearCompleteFacts && proofIndication && documentsAttached)",
+    "intended_meaning": "Additional libellus requirements.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1658.oralLibellusAdditionalGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1658.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1659.oralResponseTimeGate",
+    "canon": 1659,
+    "short_name": "oralResponseTimeGate",
+    "lean_file": "CanonLaw/BookVII/Canon1659.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "days",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "days <= 15",
+    "lean_expression": "(decide (days ≤ 15))",
+    "intended_meaning": "§1: respondent written response deadline.",
+    "category_hints": [
+      "temporal",
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 4,
+    "grid_assignments": 21,
+    "positive_assignments": 10,
+    "shape_id": "2f538a27073d810051161377f5727b928d2582b7b22edf40340e5e86026750d9",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1676.initialResponsePeriod",
+    "canon": 1676,
+    "short_name": "initialResponsePeriod",
+    "lean_file": "CanonLaw/BookVII/Canon1676.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "days",
+        "type": "Nat"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "days == 15",
+    "lean_expression": "(decide (days = 15))",
+    "intended_meaning": "§1: response period specified for bond defender and applicable respondent.",
+    "category_hints": [
+      "temporal"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [],
+    "fixture_cases": 4,
+    "grid_assignments": 21,
+    "positive_assignments": 1,
+    "shape_id": "d48d471be3c70f554efcddcb1548c2c36f46b123cd11b4b0d38174a87d8fbd72",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1676.doubtFormulationGate",
+    "canon": 1676,
+    "short_name": "doubtFormulationGate",
+    "lean_file": "CanonLaw/BookVII/Canon1676.lean",
+    "line": 18,
+    "inputs": [
+      {
+        "name": "responsePeriodElapsed",
+        "type": "Bool"
+      },
+      {
+        "name": "admonitionIfNeeded",
+        "type": "Bool"
+      },
+      {
+        "name": "bondDefenderHeard",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "responsePeriodElapsed and admonitionIfNeeded and bondDefenderHeard",
+    "lean_expression": "(responsePeriodElapsed && admonitionIfNeeded && bondDefenderHeard)",
+    "intended_meaning": "§2: procedural prerequisites to decree.",
+    "category_hints": [
+      "local_gate"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1676.doubtFormulationGate_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1676.lean",
+        "line": 24,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 8,
+    "grid_assignments": 8,
+    "positive_assignments": 1,
+    "shape_id": "34ca18cd1c9449ef12841376e5c1fe265f84e60d03a6cf126d0eeb97569d7326",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1717.investigatorJudgeBar",
+    "canon": 1717,
+    "short_name": "investigatorJudgeBar",
+    "lean_file": "CanonLaw/BookVII/Canon1717.lean",
+    "line": 25,
+    "inputs": [
+      {
+        "name": "investigatedSameMatter",
+        "type": "Bool"
+      },
+      {
+        "name": "laterJudicialProcess",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "investigatedSameMatter and laterJudicialProcess",
+    "lean_expression": "(investigatedSameMatter && laterJudicialProcess)",
+    "intended_meaning": "§3: investigator cannot judge same case.",
+    "category_hints": [
+      "prohibition"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1717.investigatorJudgeBar_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1717.lean",
+        "line": 31,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  },
+  {
+    "name": "CanonLaw.BookVII.Canon1738.exOfficioRepresentationDuty",
+    "canon": 1738,
+    "short_name": "exOfficioRepresentationDuty",
+    "lean_file": "CanonLaw/BookVII/Canon1738.lean",
+    "line": 14,
+    "inputs": [
+      {
+        "name": "noRepresentative",
+        "type": "Bool"
+      },
+      {
+        "name": "superiorDeemsNecessary",
+        "type": "Bool"
+      }
+    ],
+    "output_type": "Bool",
+    "expression": "noRepresentative and superiorDeemsNecessary",
+    "lean_expression": "(noRepresentative && superiorDeemsNecessary)",
+    "intended_meaning": "Mandatory appointment on specified conditions.",
+    "category_hints": [
+      "obligation"
+    ],
+    "source_provisions": [],
+    "source_mapping_present": false,
+    "axiom_dependencies": [],
+    "named_theorems": [
+      {
+        "name": "CanonLaw.BookVII.Canon1738.exOfficioRepresentationDuty_blocked",
+        "kind": "theorem",
+        "file": "CanonLaw/BookVII/Canon1738.lean",
+        "line": 20,
+        "axiom_dependencies": [],
+        "mechanically_audited": true
+      }
+    ],
+    "fixture_cases": 4,
+    "grid_assignments": 4,
+    "positive_assignments": 1,
+    "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+    "identity_proxy": false,
+    "negated_identity_proxy": false,
+    "identifier_canon_hints": [],
+    "review_status": "candidate",
+    "mechanically_audited": true,
+    "semantic_verification_complete": false,
+    "legal_review_complete": false,
+    "cross_canon_integration_complete": false
+  }
+]

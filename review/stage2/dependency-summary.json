@@ -1,0 +1,25 @@
+{
+  "stage": 2,
+  "canon_nodes": 1752,
+  "candidate_provisions": 3442,
+  "registered_versions_examined": 148,
+  "textual_reference_mentions": 2149,
+  "reference_mentions_by_layer": {
+    "candidate_provision_text": 1675,
+    "registered_legislative_witness": 474
+  },
+  "reference_status_counts": {
+    "canon_exists": 2148,
+    "subdivision_not_found_in_candidate_inventory": 1
+  },
+  "candidate_textual_edges": 755,
+  "candidate_textual_cyclic_components": 8,
+  "registered_version_edges": 185,
+  "registered_version_cyclic_components": 2,
+  "candidate_semantic_dependencies": 1087,
+  "rules_with_candidate_dependencies": 571,
+  "shared_cross_canon_input_groups": 664,
+  "verified_semantic_dependencies": 0,
+  "legal_contradictions_established": 0,
+  "legislative_consolidation_certified": false
+}

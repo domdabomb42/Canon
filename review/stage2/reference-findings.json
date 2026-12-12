@@ -1,0 +1,26 @@
+[
+  {
+    "id": "REF-672-001",
+    "source_canon": 672,
+    "source_provision": "main",
+    "category": "english_translation_cross_reference_error",
+    "observed_reference": {
+      "canon": 255,
+      "paragraph": 4
+    },
+    "latin_supported_reference": {
+      "canon": 285,
+      "paragraph": 4
+    },
+    "english_source": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+    "latin_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_surface": "can. 255, ?4",
+    "latin_surface": "285, ? 4",
+    "classification": "verified_online_source_discrepancy",
+    "original_witness_preserved": true,
+    "source_text_modified": false,
+    "legislative_contradiction_established": false,
+    "semantic_impact_reviewed": false,
+    "independent_legal_review_complete": false
+  }
+]
