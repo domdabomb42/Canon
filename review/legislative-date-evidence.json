@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "publication_date": "1998-07-01",
+      "candidate_effective_date": "1998-10-01",
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+      "format": "pdf",
+      "pages": [
+        456
+      ],
+      "anchors": [
+        "1 Iulii 1998",
+        "Ad tuendam fidem"
+      ],
+      "qualification": "Nominal three-month calculation; exact boundary requires canonical review.",
+      "cache_path": "data/raw/instruments/ad_tuendam_fidem_1998_date_evidence.pdf",
+      "source_sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+      "extracted_block_hashes": [
+        "456e7aad4fd4148fb8e86cc91e2e4968752e0d1abea5346c48bc5bded94544ae"
+      ],
+      "candidate_date_certified": false,
+      "requires_canonical_review": true
+    },
+    {
+      "instrument_id": "omnium_in_mentem_2009",
+      "publication_date": "2010-01-08",
+      "candidate_effective_date": "2010-04-08",
+      "url": "https://www.vatican.va/archive/aas/documents/2010/gennaio%202010.pdf",
+      "format": "pdf",
+      "pages": [
+        0,
+        7
+      ],
+      "anchors": [
+        "8 Ianuarii 2010",
+        "Omnium in mentem"
+      ],
+      "qualification": "Nominal effective date; actual distribution and historical applicability disputed.",
+      "additional_evidence": [
+        "https://www.vatican.va/roman_curia/pontifical_councils/intrptxt/documents/rc_pc_intrptxt_doc_20091215_omnium-in-mentem_it.html",
+        "https://www.iustel.com/V2/Revistas/detalle_revista.asp?id_noticia=410374"
+      ],
+      "cache_path": "data/raw/instruments/omnium_in_mentem_2009_date_evidence.pdf",
+      "source_sha256": "f4a909ed90543a1e3675440bfae3cc919a29689540f4d4d24f7e896f7e0f03e0",
+      "extracted_block_hashes": [
+        "dbdd0e817fd0129d6c71ecfb8713a13af06c44fcb1a5726bc6519141f11718b2",
+        "9ea1d2b1c732cc0de8d70bdbe820b70ff00895f43068312d6aab6f2b62047151"
+      ],
+      "candidate_date_certified": false,
+      "requires_canonical_review": true
+    },
+    {
+      "instrument_id": "de_concordia_2016",
+      "announcement_date": "2016-09-15",
+      "reported_newspaper_issue_date": "2016-09-16",
+      "candidate_effective_date": "2016-12-16",
+      "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2016/09/15/160915b.html",
+      "format": "html",
+      "anchors": [
+        "15.09.2016",
+        "De Concordia inter Codices"
+      ],
+      "qualification": "Effective date supported by canonical scholarship; newspaper issue requires separate primary collation.",
+      "additional_evidence": [
+        "https://paperity.org/p/230237147/le-modifiche-in-materia-di-forma-canonica-del-matrimonio-introdotte-dal-motu-proprio-de"
+      ],
+      "cache_path": "data/raw/instruments/de_concordia_2016_date_evidence.html",
+      "source_sha256": "7494938e006f9447c10a2273a84545b6d1325e792e9d535ceb8abab4de76d39b",
+      "extracted_block_hashes": [
+        "a7e4c97ddffce203659f00365e7afc7777f9302f073239df6039df3932bd32d8"
+      ],
+      "candidate_date_certified": false,
+      "requires_canonical_review": true
+    }
+  ],
+  "applicability_certified": false
+}

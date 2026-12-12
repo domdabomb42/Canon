@@ -250,13 +250,15 @@
       "promulgation_date": null,
       "publication_date": null,
       "effective_date": null,
-      "effective_date_basis": "unverified_or_not_registered",
+      "effective_date_basis": "publication_evidence_recorded_candidate_effective_date_pending_canonical_review",
       "affected_cic_canons": [
         750,
         1371
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "registered_version_ids": [],
+      "registered_version_ids": [
+        "CIC:750:whole:ad_tuendam_fidem_1998"
+      ],
       "transitional_provisions": "not_collated",
       "evidence_summary": "Section 4 adds canon 750 §2 and alters canon 1371 n.1; later Book VI revision must be assessed.",
       "review_status": "affected_canons_checked_against_instrument",
@@ -270,7 +272,7 @@
       "promulgation_date": null,
       "publication_date": null,
       "effective_date": null,
-      "effective_date_basis": "unverified_or_not_registered",
+      "effective_date_basis": "publication_evidence_recorded_candidate_effective_date_pending_canonical_review",
       "affected_cic_canons": [
         1008,
         1009,
@@ -279,7 +281,13 @@
         1124
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "registered_version_ids": [],
+      "registered_version_ids": [
+        "CIC:1008:whole:omnium_in_mentem_2009",
+        "CIC:1009:p3:omnium_in_mentem_2009",
+        "CIC:1086:p1:omnium_in_mentem_2009",
+        "CIC:1117:whole:omnium_in_mentem_2009",
+        "CIC:1124:whole:omnium_in_mentem_2009"
+      ],
       "transitional_provisions": "not_collated",
       "evidence_summary": "Articles 1–5 change the five listed CIC canons.",
       "review_status": "affected_canons_checked_against_instrument",
@@ -354,7 +362,7 @@
       "promulgation_date": null,
       "publication_date": null,
       "effective_date": null,
-      "effective_date_basis": "unverified_or_not_registered",
+      "effective_date_basis": "publication_evidence_recorded_candidate_effective_date_pending_canonical_review",
       "affected_cic_canons": [
         111,
         112,
@@ -368,7 +376,19 @@
         1127
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "registered_version_ids": [],
+      "registered_version_ids": [
+        "CIC:111:whole:de_concordia_2016",
+        "CIC:112:whole:de_concordia_2016",
+        "CIC:535:p2:de_concordia_2016",
+        "CIC:868:p1i2:de_concordia_2016",
+        "CIC:868:p3:de_concordia_2016",
+        "CIC:1108:p3:de_concordia_2016",
+        "CIC:1109:whole:de_concordia_2016",
+        "CIC:1111:p1:de_concordia_2016",
+        "CIC:1112:p1:de_concordia_2016",
+        "CIC:1116:p3:de_concordia_2016",
+        "CIC:1127:p1:de_concordia_2016"
+      ],
       "transitional_provisions": "not_collated",
       "evidence_summary": "Articles 1–11 replace specified provisions or add paragraphs; effective date needs separate verification.",
       "review_status": "affected_canons_checked_against_instrument",
@@ -444,15 +464,17 @@
       "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
       "source_sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
       "signed_date": "2021-01-10",
-      "promulgation_date": null,
-      "publication_date": null,
-      "effective_date": null,
-      "effective_date_basis": "unverified_or_not_registered",
+      "promulgation_date": "2021-01-11",
+      "publication_date": "2021-01-11",
+      "effective_date": "2021-01-11",
+      "effective_date_basis": "same_day_effect_clause_and_official_newspaper",
       "affected_cic_canons": [
         230
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "registered_version_ids": [],
+      "registered_version_ids": [
+        "CIC:230:p1:spiritus_domini_2021"
+      ],
       "transitional_provisions": "not_collated",
       "evidence_summary": "Replaces canon 230 §1; effective on publication, whose calendar date needs verification.",
       "review_status": "affected_canons_checked_against_instrument",
@@ -722,16 +744,20 @@
       "source_url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
       "source_sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
       "signed_date": "2023-08-08",
-      "promulgation_date": null,
-      "publication_date": null,
-      "effective_date": null,
-      "effective_date_basis": "unverified_or_not_registered",
+      "promulgation_date": "2023-08-08",
+      "publication_date": "2023-08-08",
+      "effective_date": "2023-08-08",
+      "effective_date_basis": "same_day_effect_clause_and_official_newspaper",
       "affected_cic_canons": [
         295,
         296
       ],
       "affected_subdivisions_status": "instrument reviewed at article level; precise replacement mapping remains provision-specific",
-      "registered_version_ids": [],
+      "registered_version_ids": [
+        "CIC:295:p1:prelatures_2023",
+        "CIC:295:p2:prelatures_2023",
+        "CIC:296:whole:prelatures_2023"
+      ],
       "transitional_provisions": "not_collated",
       "evidence_summary": "Articles 1–3 modify canon 295 §§1–2 and canon 296; effective date is publication day, not inferred from signature date.",
       "review_status": "affected_canons_checked_against_instrument",

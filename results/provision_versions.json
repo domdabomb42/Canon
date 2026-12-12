@@ -7641,9 +7641,1270 @@
       "effective_day": 737739,
       "target_key": "CIC:579:whole:all",
       "supersedes_closure": []
+    },
+    {
+      "id": "CIC:750:whole:ad_tuendam_fidem_1998",
+      "target": {
+        "code": "CIC",
+        "canon": 750,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "article": "4A",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "ad_tuendam_fidem_1998",
+        "slice": {
+          "paragraph_index": 11,
+          "start": 0,
+          "end": 214,
+          "sha256": "ae660595f6882334dc0d573a305195f322c235376c39024ee238c44093e5c4a1"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "ad_tuendam_fidem_1998_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 14,
+              "start": 9,
+              "end": 450,
+              "sha256": "4321f1a47bf1f43fbb193f3073808e35b4a284f3220d0e42fc90d7470c86617c"
+            },
+            {
+              "paragraph_index": 15,
+              "start": 0,
+              "end": 354,
+              "sha256": "7d997563a7fda5f88fb2ae6185c86b7eff29f9f146ca614fc5c0ea94a922025c"
+            }
+          ],
+          "text_sha256": "8c66e9cb25d143cfc8158c57e068b130569fc9d006358cbfb49889b9fb4ceab3"
+        },
+        {
+          "source_id": "ad_tuendam_fidem_1998",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 12,
+              "start": 12,
+              "end": 564,
+              "sha256": "309fb229def20fbd7e4e33aa03b17f4b883ef5e7aac85de28ac72c49cb81569f"
+            },
+            {
+              "paragraph_index": 13,
+              "start": 0,
+              "end": 401,
+              "sha256": "d518637c25ff3ba163cbf346788c14256e6b3040c6d902589959aef5dfde3b46"
+            }
+          ],
+          "text_sha256": "819ea8f9f7c7049ac08ba1d41a85ca7095aed0d96813fe7b82b68bd9268bd89f"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:750:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1008:whole:omnium_in_mentem_2009",
+      "target": {
+        "code": "CIC",
+        "canon": 1008,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "omnium_in_mentem_2009",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "omnium_in_mentem_2009",
+        "slice": {
+          "paragraph_index": 13,
+          "start": 0,
+          "end": 98,
+          "sha256": "19ae1c0445d0b6e5e2f802b88d11e1f729b919472719488ac40288743cfa45c3"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "omnium_in_mentem_2009_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 15,
+              "start": 1,
+              "end": 249,
+              "sha256": "ea04c985909e34e3fab81e628daa073cdb5f96e2a0b476b31847b3e8782b0211"
+            }
+          ],
+          "text_sha256": "ea04c985909e34e3fab81e628daa073cdb5f96e2a0b476b31847b3e8782b0211"
+        },
+        {
+          "source_id": "omnium_in_mentem_2009",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 14,
+              "start": 1,
+              "end": 303,
+              "sha256": "ccbe31f9e4e60946765cd5af4c31a7cb0fa0b9e2d9040ff95639ec3e04403b0f"
+            }
+          ],
+          "text_sha256": "ccbe31f9e4e60946765cd5af4c31a7cb0fa0b9e2d9040ff95639ec3e04403b0f"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1008:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1009:p3:omnium_in_mentem_2009",
+      "target": {
+        "code": "CIC",
+        "canon": 1009,
+        "paragraph": 3,
+        "item": null
+      },
+      "instrument_id": "omnium_in_mentem_2009",
+      "article": "2",
+      "operation": "add",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "omnium_in_mentem_2009",
+        "slice": {
+          "paragraph_index": 15,
+          "start": 0,
+          "end": 272,
+          "sha256": "e80e2fe278849146502220533cb063248de105f450b8859c47a92042cca5eaf1"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "omnium_in_mentem_2009_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 17,
+              "start": 1,
+              "end": 209,
+              "sha256": "36e3810426581f954e08298e24288786dd7ae701bd83f6368c2493afaa1b3c71"
+            }
+          ],
+          "text_sha256": "36e3810426581f954e08298e24288786dd7ae701bd83f6368c2493afaa1b3c71"
+        },
+        {
+          "source_id": "omnium_in_mentem_2009",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 16,
+              "start": 1,
+              "end": 263,
+              "sha256": "8fc0a93653c66a8d6dd0e42e931d3ecdc0431e19d50444fc3e8645c4c0f06a89"
+            }
+          ],
+          "text_sha256": "8fc0a93653c66a8d6dd0e42e931d3ecdc0431e19d50444fc3e8645c4c0f06a89"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1009:p3:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1086:p1:omnium_in_mentem_2009",
+      "target": {
+        "code": "CIC",
+        "canon": 1086,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "omnium_in_mentem_2009",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "omnium_in_mentem_2009",
+        "slice": {
+          "paragraph_index": 17,
+          "start": 0,
+          "end": 82,
+          "sha256": "9313dafc98d4e432000c7473710e4d15f33be5667c70d53ffaa4c1402634ba09"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "omnium_in_mentem_2009_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 19,
+              "start": 1,
+              "end": 145,
+              "sha256": "e60a254d5d25b16df8cdc38389a3c4ffb145441d4492025c4c93b4a88a0feab0"
+            }
+          ],
+          "text_sha256": "e60a254d5d25b16df8cdc38389a3c4ffb145441d4492025c4c93b4a88a0feab0"
+        },
+        {
+          "source_id": "omnium_in_mentem_2009",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 18,
+              "start": 1,
+              "end": 151,
+              "sha256": "1a7c370ab8da880d5eb9c801a4ddf2cc14d876bb96c41062e94c9201b9d91b66"
+            }
+          ],
+          "text_sha256": "1a7c370ab8da880d5eb9c801a4ddf2cc14d876bb96c41062e94c9201b9d91b66"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1086:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1117:whole:omnium_in_mentem_2009",
+      "target": {
+        "code": "CIC",
+        "canon": 1117,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "omnium_in_mentem_2009",
+      "article": "4",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "omnium_in_mentem_2009",
+        "slice": {
+          "paragraph_index": 19,
+          "start": 0,
+          "end": 78,
+          "sha256": "620dba4d3cab8c68db02362594ab9a7dfee382276d07ca7b8ae32c4f823234b2"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "omnium_in_mentem_2009_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 21,
+              "start": 1,
+              "end": 182,
+              "sha256": "8abee426b4d30f1e9a9a64f03b12658e93c93a94faed746bab50983d4605ccc8"
+            }
+          ],
+          "text_sha256": "8abee426b4d30f1e9a9a64f03b12658e93c93a94faed746bab50983d4605ccc8"
+        },
+        {
+          "source_id": "omnium_in_mentem_2009",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 20,
+              "start": 1,
+              "end": 209,
+              "sha256": "8fec75a395949c2cd5d30d24bc660f6dbb298dac5d38c403a415b4e3e15d2aaa"
+            }
+          ],
+          "text_sha256": "8fec75a395949c2cd5d30d24bc660f6dbb298dac5d38c403a415b4e3e15d2aaa"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1117:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1124:whole:omnium_in_mentem_2009",
+      "target": {
+        "code": "CIC",
+        "canon": 1124,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "omnium_in_mentem_2009",
+      "article": "5",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "omnium_in_mentem_2009",
+        "slice": {
+          "paragraph_index": 21,
+          "start": 0,
+          "end": 78,
+          "sha256": "c5fb886eb6cf27330d647065faa70a995eab74540e73ce565d497d444af945a7"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "omnium_in_mentem_2009_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 23,
+              "start": 1,
+              "end": 309,
+              "sha256": "ea9f47f4956494cc9f53d44065dd94931b20f8af1eff37c97787dc1c4dab12ff"
+            }
+          ],
+          "text_sha256": "ea9f47f4956494cc9f53d44065dd94931b20f8af1eff37c97787dc1c4dab12ff"
+        },
+        {
+          "source_id": "omnium_in_mentem_2009",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 22,
+              "start": 1,
+              "end": 307,
+              "sha256": "4c2cef52eecad2e5cf9c5cdc570f53322a2a4836d88e289e7a4ce6f0a3d3ceb2"
+            }
+          ],
+          "text_sha256": "4c2cef52eecad2e5cf9c5cdc570f53322a2a4836d88e289e7a4ce6f0a3d3ceb2"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1124:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:111:whole:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 111,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 14,
+          "start": 0,
+          "end": 129,
+          "sha256": "9ed24c4b17c57e075705d303114b4d795051beaf822697ebaba35407d9f5d714"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 15,
+              "start": 0,
+              "end": 299,
+              "sha256": "a7ed9044dc327c5cf88bed1c86b654efe57c08a99f13a466d3d8dcec0025b3be"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 115,
+              "sha256": "4a6672b944ce6d2453f0e2ca673c66bb9b09114bf2a62467e709bca4db2d789e"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 216,
+              "sha256": "7bb3e0a038a9553ca881b6cc733518b53c7361c4c5e7f89f531c2b5be0d04a63"
+            }
+          ],
+          "text_sha256": "7a997af77e80fbf99454a91d05ec6fce4cefce67a7d19d1e1f304a486439b9b2"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:111:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:112:whole:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 112,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "2",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 18,
+          "start": 0,
+          "end": 129,
+          "sha256": "e47216121bf1ec8c976d74f9d98db9ea2006ef6e5b1cc98b6bf72d38b04d4ab8"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 19,
+              "start": 0,
+              "end": 66,
+              "sha256": "f48263392aeac50787f4620080a16b5b96385dd0a1d4332e3830c2a1f96e8233"
+            },
+            {
+              "paragraph_index": 20,
+              "start": 0,
+              "end": 47,
+              "sha256": "66cfac557117bc0d329efe71e955982a794d0c4719cbdbe9908b74b15ac6ca57"
+            },
+            {
+              "paragraph_index": 21,
+              "start": 0,
+              "end": 187,
+              "sha256": "aeba65cfad1e56906aa76087f06fd2864805bde54af728b8bff08e2e260ef3d2"
+            },
+            {
+              "paragraph_index": 22,
+              "start": 0,
+              "end": 261,
+              "sha256": "743d3de71b015282f46a2a18fae62b60ae2c35732ffeb6ab94fd6121c669f1ae"
+            },
+            {
+              "paragraph_index": 23,
+              "start": 0,
+              "end": 136,
+              "sha256": "190c121aa888474a1ed87d289d80c5cf88457644b1b1892ec7f758d1e80e2012"
+            },
+            {
+              "paragraph_index": 24,
+              "start": 0,
+              "end": 287,
+              "sha256": "617ddffa88fb1d389df1946c5eaaffa8798cdbf9dde86e996677d6aecb8b26eb"
+            }
+          ],
+          "text_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:112:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:535:p2:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 535,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 25,
+          "start": 0,
+          "end": 77,
+          "sha256": "077babaa7218f699bf4b78675585887b0cfda391e1adc4bbbf43da40c1f230bc"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 26,
+              "start": 4,
+              "end": 414,
+              "sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617"
+            }
+          ],
+          "text_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:535:p2:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:868:p1i2:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 868,
+        "paragraph": 1,
+        "item": 2
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "4",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 27,
+          "start": 0,
+          "end": 92,
+          "sha256": "dcd46edd7b980db9d68557e2f34014db515028f3e3912be3fd45f8e67c4db1a2"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 28,
+              "start": 7,
+              "end": 199,
+              "sha256": "948435af57e1ad9daad7a3400af35b97b38a1c2d1f1551a13fde4e3fb03eb09a"
+            }
+          ],
+          "text_sha256": "948435af57e1ad9daad7a3400af35b97b38a1c2d1f1551a13fde4e3fb03eb09a"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:868:p1:i2",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:868:p3:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 868,
+        "paragraph": 3,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "5",
+      "operation": "add",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 29,
+          "start": 0,
+          "end": 70,
+          "sha256": "289c00d4570db4851b858d3d32356fe2a77194fce78150edd3275f94a19265af"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 30,
+              "start": 4,
+              "end": 227,
+              "sha256": "840b35d811e0d1c98f0eeeb228f068a9ec8a6d599ca6d2ff14c96cac4963d5e6"
+            }
+          ],
+          "text_sha256": "840b35d811e0d1c98f0eeeb228f068a9ec8a6d599ca6d2ff14c96cac4963d5e6"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:868:p3:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1108:p3:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1108,
+        "paragraph": 3,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "6",
+      "operation": "add",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 31,
+          "start": 0,
+          "end": 71,
+          "sha256": "e51663d5f4986f4edff47d04277c28231ecc9538a56949d4f04b40843ce3a038"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 32,
+              "start": 4,
+              "end": 152,
+              "sha256": "d1184e6cbc337cc1cf47947281c38623c984507ac7b363277b8c0a9849a39729"
+            }
+          ],
+          "text_sha256": "d1184e6cbc337cc1cf47947281c38623c984507ac7b363277b8c0a9849a39729"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1108:p3:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1109:whole:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1109,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "7",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 33,
+          "start": 0,
+          "end": 59,
+          "sha256": "f93e3d062a7dc974c03bbc0df296bbbff87f90f132e5208858f27c6d3a521e02"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 34,
+              "start": 0,
+              "end": 328,
+              "sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b"
+            }
+          ],
+          "text_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1109:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1111:p1:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1111,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "8",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 35,
+          "start": 0,
+          "end": 76,
+          "sha256": "69a11f38af1fc01173ceb8b88ac37e62504e968fcaf91cd7542c2a60cf9882c3"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 36,
+              "start": 4,
+              "end": 235,
+              "sha256": "a6a675d5d588fc6af258ebdd75211bb3fbbb1ad8fe8c643392fdfa3f52236c13"
+            }
+          ],
+          "text_sha256": "a6a675d5d588fc6af258ebdd75211bb3fbbb1ad8fe8c643392fdfa3f52236c13"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1111:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1112:p1:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1112,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "9",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 37,
+          "start": 0,
+          "end": 76,
+          "sha256": "c1dfdf8022efd59771e7d2fb0df252af4be729aee10b136ae80425937bc3ffa4"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 38,
+              "start": 4,
+              "end": 228,
+              "sha256": "63dbca8fe815423d1b59b30e6a9e511a76c9baf3127a73d53bc597cd58df6972"
+            }
+          ],
+          "text_sha256": "63dbca8fe815423d1b59b30e6a9e511a76c9baf3127a73d53bc597cd58df6972"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1112:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1116:p3:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1116,
+        "paragraph": 3,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "10",
+      "operation": "add",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 39,
+          "start": 0,
+          "end": 73,
+          "sha256": "18d12dfb3780235b98eff24f464acfcd60806b310c14ba74ad508bfeb789b87d"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 40,
+              "start": 4,
+              "end": 479,
+              "sha256": "a9fe0b6533d7b0e595ae3ed2cdaf6b873bf43c45c380ecabac5cf0e066cf6d0f"
+            }
+          ],
+          "text_sha256": "a9fe0b6533d7b0e595ae3ed2cdaf6b873bf43c45c380ecabac5cf0e066cf6d0f"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1116:p3:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1127:p1:de_concordia_2016",
+      "target": {
+        "code": "CIC",
+        "canon": 1127,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "de_concordia_2016",
+      "article": "11",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "de_concordia_2016",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 77,
+          "sha256": "075d6f0655e23b48f60cb1283a041bfb0fae06398ef23e31dac46d79a313246c"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "de_concordia_2016",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 42,
+              "start": 4,
+              "end": 334,
+              "sha256": "d4c9953861a2aa7c74ad7bfa6f2fc821fefb97d80dfe72c5e0f43898641145fa"
+            }
+          ],
+          "text_sha256": "d4c9953861a2aa7c74ad7bfa6f2fc821fefb97d80dfe72c5e0f43898641145fa"
+        }
+      ],
+      "effective_date": null,
+      "effective_day": null,
+      "target_key": "CIC:1127:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:230:p1:spiritus_domini_2021",
+      "target": {
+        "code": "CIC",
+        "canon": 230,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "spiritus_domini_2021",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "spiritus_domini_2021",
+        "slice": {
+          "paragraph_index": 11,
+          "start": 0,
+          "end": 250,
+          "sha256": "437c13101d292edb3bbdfab9a4682085d85e4ddc63b7e2b7b36142ee58ea4acf"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "spiritus_domini_2021_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 11,
+              "start": 1,
+              "end": 292,
+              "sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e"
+            }
+          ],
+          "text_sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e"
+        },
+        {
+          "source_id": "spiritus_domini_2021",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 12,
+              "start": 2,
+              "end": 345,
+              "sha256": "28338d19e23c11ab126b1929f9a12871088a23d175f48758e03fd84f9bc6fee9"
+            }
+          ],
+          "text_sha256": "28338d19e23c11ab126b1929f9a12871088a23d175f48758e03fd84f9bc6fee9"
+        }
+      ],
+      "effective_date": "2021-01-11",
+      "effective_day": 737801,
+      "target_key": "CIC:230:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:295:p1:prelatures_2023",
+      "target": {
+        "code": "CIC",
+        "canon": 295,
+        "paragraph": 1,
+        "item": null
+      },
+      "instrument_id": "prelatures_2023",
+      "article": "1",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "prelatures_2023",
+        "slice": {
+          "paragraph_index": 12,
+          "start": 0,
+          "end": 418,
+          "sha256": "9eefc2af5cb58db68e7ebc91fbc4c9caf95b44d0e7faaa267ffb8ec505215dda"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "prelatures_2023",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 13,
+              "start": 15,
+              "end": 430,
+              "sha256": "033fff395a4b1321aebc27556e1124762756108bd64dbdcf4f582f3d7e5f57f8"
+            }
+          ],
+          "text_sha256": "033fff395a4b1321aebc27556e1124762756108bd64dbdcf4f582f3d7e5f57f8"
+        }
+      ],
+      "effective_date": "2023-08-08",
+      "effective_day": 738740,
+      "target_key": "CIC:295:p1:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:295:p2:prelatures_2023",
+      "target": {
+        "code": "CIC",
+        "canon": 295,
+        "paragraph": 2,
+        "item": null
+      },
+      "instrument_id": "prelatures_2023",
+      "article": "2",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "prelatures_2023",
+        "slice": {
+          "paragraph_index": 15,
+          "start": 0,
+          "end": 275,
+          "sha256": "deba3f3018e21991d270dcdc6456056c1026e7569fc10b449eeb47aee1181801"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "prelatures_2023",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 16,
+              "start": 15,
+              "end": 201,
+              "sha256": "829a23fa8816be6b87d994c75e7dff30d6e6d116fa088a003edeeeb639ed443a"
+            }
+          ],
+          "text_sha256": "829a23fa8816be6b87d994c75e7dff30d6e6d116fa088a003edeeeb639ed443a"
+        }
+      ],
+      "effective_date": "2023-08-08",
+      "effective_day": 738740,
+      "target_key": "CIC:295:p2:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:296:whole:prelatures_2023",
+      "target": {
+        "code": "CIC",
+        "canon": 296,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "prelatures_2023",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "prelatures_2023",
+        "slice": {
+          "paragraph_index": 18,
+          "start": 0,
+          "end": 195,
+          "sha256": "043a5809e67b930db37df71a248c8875dae7a7b21b70c300c9cf290b682e608f"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "prelatures_2023",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 19,
+              "start": 10,
+              "end": 276,
+              "sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031"
+            }
+          ],
+          "text_sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031"
+        }
+      ],
+      "effective_date": "2023-08-08",
+      "effective_day": 738740,
+      "target_key": "CIC:296:whole:all",
+      "supersedes_closure": []
     }
   ],
   "queries": [
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1008,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1008:whole:omnium_in_mentem_2009"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1009,
+        "paragraph": 3,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1009:p3:omnium_in_mentem_2009"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1086,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1086:p1:omnium_in_mentem_2009"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1108,
+        "paragraph": 3,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1108:p3:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1109,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1109:whole:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1111,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1111:p1:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1112,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1112:p1:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1116,
+        "paragraph": 3,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1116:p3:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1117,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1117:whole:omnium_in_mentem_2009"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 111,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:111:whole:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1124,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1124:whole:omnium_in_mentem_2009"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1127,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:1127:p1:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 112,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:112:whole:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
     {
       "target": {
         "code": "CIC",
@@ -9887,6 +11148,26 @@
     {
       "target": {
         "code": "CIC",
+        "canon": 230,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:230:p1:spiritus_domini_2021",
+      "eligible_versions": [
+        "CIC:230:p1:spiritus_domini_2021"
+      ],
+      "candidate_versions": [
+        "CIC:230:p1:spiritus_domini_2021"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
         "canon": 237,
         "paragraph": 2,
         "item": null
@@ -9941,6 +11222,84 @@
         "CIC:265:whole:competentias_2022"
       ],
       "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 295,
+        "paragraph": 1,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:295:p1:prelatures_2023",
+      "eligible_versions": [
+        "CIC:295:p1:prelatures_2023"
+      ],
+      "candidate_versions": [
+        "CIC:295:p1:prelatures_2023"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 295,
+        "paragraph": 2,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:295:p2:prelatures_2023",
+      "eligible_versions": [
+        "CIC:295:p2:prelatures_2023"
+      ],
+      "candidate_versions": [
+        "CIC:295:p2:prelatures_2023"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 296,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:296:whole:prelatures_2023",
+      "eligible_versions": [
+        "CIC:296:whole:prelatures_2023"
+      ],
+      "candidate_versions": [
+        "CIC:296:whole:prelatures_2023"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 535,
+        "paragraph": 2,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:535:p2:de_concordia_2016"
+      ],
       "history_complete": false,
       "law_in_force_certified": false
     },
@@ -10128,6 +11487,24 @@
     {
       "target": {
         "code": "CIC",
+        "canon": 750,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:750:whole:ad_tuendam_fidem_1998"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
         "canon": 775,
         "paragraph": 2,
         "item": null
@@ -10164,9 +11541,317 @@
       "unknown_date_versions": [],
       "history_complete": false,
       "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 868,
+        "paragraph": 1,
+        "item": 2
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:868:p1i2:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 868,
+        "paragraph": 3,
+        "item": null
+      },
+      "as_of": "2026-12-12",
+      "status": "undetermined_effective_date",
+      "selected_version": null,
+      "eligible_versions": [],
+      "candidate_versions": [],
+      "unknown_date_versions": [
+        "CIC:868:p3:de_concordia_2016"
+      ],
+      "history_complete": false,
+      "law_in_force_certified": false
     }
   ],
   "selected_page_alignments": [
+    {
+      "target_key": "CIC:1008:whole:all",
+      "page_language": "latin",
+      "text_sha256": "dd611e79e31fd8c174fc9b7f5ad8bd44606e5ea046749b4b7501fd699288dd30",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1008:whole:omnium_in_mentem_2009",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1008:whole:all",
+      "page_language": "english",
+      "text_sha256": "81659e941e4906d72861e4e1eb26e3e124ef9a6afbd4d82db4befcc1c973a533",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1008:whole:omnium_in_mentem_2009",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1009:p3:all",
+      "page_language": "latin",
+      "text_sha256": "876ea32636fbb5f8de358eda26bc384062c1e628781f2386096c4f1948ef7014",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1009:p3:omnium_in_mentem_2009",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1009:p3:all",
+      "page_language": "english",
+      "text_sha256": "8fc0a93653c66a8d6dd0e42e931d3ecdc0431e19d50444fc3e8645c4c0f06a89",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1009:p3:omnium_in_mentem_2009",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1086:p1:all",
+      "page_language": "latin",
+      "text_sha256": "0fe02925f459917a8f1462e1645e451a4e174fde437489c1460adaddf819fed4",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1086:p1:omnium_in_mentem_2009",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1086:p1:all",
+      "page_language": "english",
+      "text_sha256": "47c62f925cff14378e4b3a1aa35b397fb874dbc1edcd897feb65dabd1bf86728",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1086:p1:omnium_in_mentem_2009",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1108:p3:all",
+      "page_language": "latin",
+      "text_sha256": "d1184e6cbc337cc1cf47947281c38623c984507ac7b363277b8c0a9849a39729",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1108:p3:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1108:p3:all",
+      "page_language": "english",
+      "text_sha256": null,
+      "status": "unavailable",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1109:whole:all",
+      "page_language": "latin",
+      "text_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1109:whole:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1109:whole:all",
+      "page_language": "english",
+      "text_sha256": "6b830ae53579ec495539e1c4b6175758140f0bf2eb6aa6bb18a6e564f5ba7751",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1111:p1:all",
+      "page_language": "latin",
+      "text_sha256": "a6a675d5d588fc6af258ebdd75211bb3fbbb1ad8fe8c643392fdfa3f52236c13",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1111:p1:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1111:p1:all",
+      "page_language": "english",
+      "text_sha256": "3e3fd45aa2f0558f3280c8803d20f70de113a6692a59bc629f535ac096a28710",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1112:p1:all",
+      "page_language": "latin",
+      "text_sha256": "63dbca8fe815423d1b59b30e6a9e511a76c9baf3127a73d53bc597cd58df6972",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1112:p1:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1112:p1:all",
+      "page_language": "english",
+      "text_sha256": "bbc763a33fd0883c16a023d3598d3834472b8dfa561614d1bf260af4fd0fe213",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1116:p3:all",
+      "page_language": "latin",
+      "text_sha256": "a9fe0b6533d7b0e595ae3ed2cdaf6b873bf43c45c380ecabac5cf0e066cf6d0f",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1116:p3:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1116:p3:all",
+      "page_language": "english",
+      "text_sha256": null,
+      "status": "unavailable",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1117:whole:all",
+      "page_language": "latin",
+      "text_sha256": "82ef3bf93a218154a7041b514a1b9fcbe465cd805ee13f9648cafc93c90ab841",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1117:whole:omnium_in_mentem_2009",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1117:whole:all",
+      "page_language": "english",
+      "text_sha256": "02301c27430aab9269e9f0966883f40d0cb8e9bb8f47ed0a456119d24990f85f",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1117:whole:omnium_in_mentem_2009",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:111:whole:all",
+      "page_language": "latin",
+      "text_sha256": "7a997af77e80fbf99454a91d05ec6fce4cefce67a7d19d1e1f304a486439b9b2",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:111:whole:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:111:whole:all",
+      "page_language": "english",
+      "text_sha256": "f16b6bf128e1dc6b6ab0c86d5297c21216df8d598e838dc820bef85299739de8",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1124:whole:all",
+      "page_language": "latin",
+      "text_sha256": "0529ad6a19a50ffe3e6ce9060b5ed44eb9ac159f3240c8546a8545d8f2da283c",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1124:whole:omnium_in_mentem_2009",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1124:whole:all",
+      "page_language": "english",
+      "text_sha256": "4c78c97083e3de3da2933220cd3705c793a3b49d67c72dac360e3cad0febe2d5",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:1124:whole:omnium_in_mentem_2009",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1127:p1:all",
+      "page_language": "latin",
+      "text_sha256": "d4c9953861a2aa7c74ad7bfa6f2fc821fefb97d80dfe72c5e0f43898641145fa",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:1127:p1:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:1127:p1:all",
+      "page_language": "english",
+      "text_sha256": "f2a34a7da8ad5da59fcc3c2116a8f0aa5e6c51c438de34418b94f0bf445ac624",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:112:whole:all",
+      "page_language": "latin",
+      "text_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:112:whole:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:112:whole:all",
+      "page_language": "english",
+      "text_sha256": "ace8704d2d8d4184030d0bd39623f7f9158424bb9a403b595d17769b18051cf3",
+      "status": "no_exact_match",
+      "matches": []
+    },
     {
       "target_key": "CIC:1308:whole:all",
       "page_language": "latin",
@@ -11831,6 +13516,30 @@
       ]
     },
     {
+      "target_key": "CIC:230:p1:all",
+      "page_language": "latin",
+      "text_sha256": "941d6b792d706a8ba5f577b7340e48b54ec276c9d1889ba917035614d46edee1",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:230:p1:spiritus_domini_2021",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:230:p1:all",
+      "page_language": "english",
+      "text_sha256": "60fcd39737f5c725cc13690029be52e77886bc3c4d36bc8e1d886dd94179125f",
+      "status": "terminal_period_difference",
+      "matches": [
+        {
+          "version_id": "CIC:230:p1:spiritus_domini_2021",
+          "witness_language": "en"
+        }
+      ]
+    },
+    {
       "target_key": "CIC:237:p2:all",
       "page_language": "latin",
       "text_sha256": "534b3940737553d793e5e3bb68bcec242b7bc01937487624a98be7207923a159",
@@ -11884,6 +13593,87 @@
         {
           "version_id": "CIC:265:whole:competentias_2022",
           "witness_language": "en"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:295:p1:all",
+      "page_language": "latin",
+      "text_sha256": "033fff395a4b1321aebc27556e1124762756108bd64dbdcf4f582f3d7e5f57f8",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:295:p1:prelatures_2023",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:295:p1:all",
+      "page_language": "english",
+      "text_sha256": "dd30d396198ec6fa4d4c60ae83e9117aa63784cb86da143933ffd5c0e2788b71",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:295:p2:all",
+      "page_language": "latin",
+      "text_sha256": "829a23fa8816be6b87d994c75e7dff30d6e6d116fa088a003edeeeb639ed443a",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:295:p2:prelatures_2023",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:295:p2:all",
+      "page_language": "english",
+      "text_sha256": "77720157174a59dc3ead0285cb6961c7d98b363416343fbc30a3f683bfa50585",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:296:whole:all",
+      "page_language": "latin",
+      "text_sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:296:whole:prelatures_2023",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:296:whole:all",
+      "page_language": "english",
+      "text_sha256": "302e6cf5dd90a6f5a7e859e06edf5387fa1147e6f3a58f97e57408a53471d962",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:535:p2:all",
+      "page_language": "latin",
+      "text_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:535:p2:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:535:p2:all",
+      "page_language": "english",
+      "text_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:535:p2:de_concordia_2016",
+          "witness_language": "la"
         }
       ]
     },
@@ -12074,6 +13864,25 @@
       ]
     },
     {
+      "target_key": "CIC:750:whole:all",
+      "page_language": "latin",
+      "text_sha256": "8c66e9cb25d143cfc8158c57e068b130569fc9d006358cbfb49889b9fb4ceab3",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:750:whole:ad_tuendam_fidem_1998",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:750:whole:all",
+      "page_language": "english",
+      "text_sha256": "a7e31d3ff74eb95d530a623168a4444a190f3f3cbdd551341cf2f971787e257a",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
       "target_key": "CIC:775:p2:all",
       "page_language": "latin",
       "text_sha256": "a0fbcd211e7ddeb1ccac2c6bbcd73fda15b624364a8489ccd84fec33f8f405db",
@@ -12115,16 +13924,49 @@
           "witness_language": "en"
         }
       ]
+    },
+    {
+      "target_key": "CIC:868:p1:i2",
+      "page_language": "latin",
+      "text_sha256": null,
+      "status": "unavailable",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:868:p1:i2",
+      "page_language": "english",
+      "text_sha256": null,
+      "status": "unavailable",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:868:p3:all",
+      "page_language": "latin",
+      "text_sha256": "840b35d811e0d1c98f0eeeb228f068a9ec8a6d599ca6d2ff14c96cac4963d5e6",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:868:p3:de_concordia_2016",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:868:p3:all",
+      "page_language": "english",
+      "text_sha256": null,
+      "status": "unavailable",
+      "matches": []
     }
   ],
   "metrics": {
-    "provision_versions": 127,
-    "provision_witnesses": 251,
-    "provision_targets": 126,
-    "canons_with_version_records": 126,
+    "provision_versions": 148,
+    "provision_witnesses": 279,
+    "provision_targets": 147,
+    "canons_with_version_records": 145,
     "explicit_replacement_links": 1,
-    "unique_recorded_selections": 126,
-    "unknown_date_targets": 0,
+    "unique_recorded_selections": 130,
+    "unknown_date_targets": 17,
     "certified_current_provisions": 0
   }
 }

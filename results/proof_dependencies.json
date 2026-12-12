@@ -52701,7 +52701,7 @@
       "name": "CanonLaw.VersionData.canon700_before_recorded_history",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 140,
+      "line": 161,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52710,7 +52710,7 @@
       "name": "CanonLaw.VersionData.canon700_2022_boundary",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 144,
+      "line": 165,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52719,7 +52719,7 @@
       "name": "CanonLaw.VersionData.canon700_day_before_2023",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 148,
+      "line": 169,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52728,7 +52728,7 @@
       "name": "CanonLaw.VersionData.canon700_2023_boundary",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 152,
+      "line": 173,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52737,7 +52737,7 @@
       "name": "CanonLaw.VersionData.canon700_requested_snapshot",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 156,
+      "line": 177,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52746,7 +52746,7 @@
       "name": "CanonLaw.VersionData.canon695_publication_day",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 160,
+      "line": 181,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52755,7 +52755,7 @@
       "name": "CanonLaw.VersionData.code_identity_is_distinct",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 164,
+      "line": 185,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52764,7 +52764,7 @@
       "name": "CanonLaw.VersionData.canon604_added_paragraph",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 168,
+      "line": 189,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52773,7 +52773,7 @@
       "name": "CanonLaw.VersionData.canon838_before_recorded_effect",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 172,
+      "line": 193,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52782,7 +52782,7 @@
       "name": "CanonLaw.VersionData.canon838_2017_boundary",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 176,
+      "line": 197,
       "axiom_dependencies": [
         "propext"
       ]
@@ -52791,7 +52791,7 @@
       "name": "CanonLaw.VersionData.canon695_before_publication",
       "kind": "theorem",
       "file": "CanonLaw/Versions/Generated.lean",
-      "line": 180,
+      "line": 201,
       "axiom_dependencies": [
         "propext"
       ]

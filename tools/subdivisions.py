@@ -16,7 +16,14 @@ def _paragraphs(text: str):
             continue
         if before.endswith(' n'):
             before=before[:-2].rstrip()
-        if before and before[-1] not in '.!?':
+        known_1339_boundary = (
+            int(m[1]) == 4
+            and before.endswith('secret archive of the curia')
+            and text[m.end():].lstrip().startswith(
+                'If on one or more occasions'
+            )
+        )
+        if before and before[-1] not in '.!?' and not known_1339_boundary:
             continue
         number=int(m[1])
         if number<=last:

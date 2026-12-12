@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "canon": 237,
+      "provision": "p2",
+      "version_id": "CIC:237:p2:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+          "registered_text": "Seminarium interdioecesanum ne erigatur nisi prius confirmatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+          "candidate_sha256": "534b3940737553d793e5e3bb68bcec242b7bc01937487624a98be7207923a159",
+          "registered_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+        }
+      ],
+      "linked_rules": [
+        "interdiocesanErectionGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 242,
+      "provision": "p1",
+      "version_id": "CIC:242:p1:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+          "registered_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio , ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis quoque adiunctis, confirmante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+          "candidate_sha256": "fc87ef0ba6eb0d7292c1bef20f8c971ab761922f9f14e0d8349af53d01e0069f",
+          "registered_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+        }
+      ],
+      "linked_rules": [
+        "formationProgramConfirmationGate",
+        "formationProgramAdaptationGate",
+        "formationProgramDuty"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 265,
+      "provision": "main",
+      "version_id": "CIC:265:whole:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "Quemlibet clericum oportet esse incardinatum aut alicui Ecclesiae particulari vel praelaturae personali, aut alicui instituto vitae consecratae vel societati hac facultate praeditis, ita ut clerici acephali seu vagi minime admittantur.",
+          "registered_text": "Quemlibet clericum oportet esse incardinatum aut alicui Ecclesiae particulari vel praelaturae personali, aut alicui instituto vitae consecratae vel societati hac facultate praeditis, aut etiam alicui Consociationi publicae clericali quae eandem faculatem ab Apostolica Sede obtinuerit, ita ut clerici acephali seu vagi minime admittantur.",
+          "candidate_sha256": "c9d2fe523971ee64c71e2bf89f0ec1bc9a5276a33f41d50f1f2b630165f16826",
+          "registered_sha256": "13013db5e8b59c9a498b7e0d4667b547be8bd7e85d570c120176afb99c97ed22"
+        }
+      ],
+      "linked_rules": [
+        "publicClericalAssociationIncardinationGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 686,
+      "provision": "p1",
+      "version_id": "CIC:686:p1:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "Supremus Moderator, de consensu sui consilii, sodali a votis perpetuis professo, gravi de causa concedere potest indultum exclaustrationis, non tamen ultra triennium, praevio consensu Ordinarii loci in quo commorari debet, si agitur de clerico. Indultum prorogare vel ilud ultra triennium concedere Sanctae Sedi vel, si de institutis iuris dioecesani agitur, Episcopo dioecesano reservatur.",
+          "registered_text": "Supremus Moderator; de consensu sui consilii, sodali a votis perpetuis professo, gravi de causa concedere potest indultum exclaustrationis, non tamen ultra quinquennium, praevio consensu Ordinarii loci in quo commorari debet, si agitur de clerico. Indultum prorogare vel illud ultra quinquennium concedere solummodo Sanctae Sedi vel, si de institutis iuris dioecesani agitur, Episcopo dioecesano reservatur.",
+          "candidate_sha256": "0ee14b0eda2d51150b9adb295190f57f0ed0cbb3964de2e1ef5cf2799eaaa3dd",
+          "registered_sha256": "7cd908a1b6e4d7d94e31e0d9b44bd344cb244832f4032adfca550fababb8f836"
+        }
+      ],
+      "linked_rules": [
+        "ordinaryExclaustrationGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 688,
+      "provision": "p2",
+      "version_id": "CIC:688:p2:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii; in institutis autem iuris dioecesani et in monasteriis, de quibus in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
+          "registered_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest a supremo Moderatore de consensu eius consilii; quoad monasterium sui iuris, de quo in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
+          "candidate_sha256": "3f8d23f840d2dacf6dcc205fac927d3028ea718b4f95c3b244996da0d133aec8",
+          "registered_sha256": "5f6a7912072e090ff0497d82021504fc7ac089fefaba4b7acb81ff9baf2482ae"
+        }
+      ],
+      "linked_rules": [
+        "temporaryDepartureGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 699,
+      "provision": "p2",
+      "version_id": "CIC:699:p2:competentias_2022",
+      "classification": "historical_latin_and_rescript_scope",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "In monasteriis sui iuris, de quibus in can. 615, dimissionem decernere pertinet ad Episcopum dioecesanum, cui Superior acta a consilio suo recognita submittat. [",
+          "registered_text": "In monasteriis sui iuris, de quibus in can. 615, dimissionem sodalis professi decernere pertinet ad Superiorem Maiorem, de consensu eius Consilii.",
+          "candidate_sha256": "549ec9d96c85a45bea01ae4fb5ca08d070e9b3ed2956320ed151e34bfd2c8319",
+          "registered_sha256": "f37bdc1feebce1b1831f8816e466114af0d7bdba66a78b7ec3759d2487d4486c"
+        },
+        {
+          "language": "en",
+          "candidate_text": "In the autonomous monasteries mentioned in can. 615, it belongs to the major superior, with the consent of his or her council, to decide on dismissal. [",
+          "registered_text": "In the autonomous monasteries mentioned in can. 615, it belongs to the major superior, with the consent of his or her council, to decide on dismissal.",
+          "candidate_sha256": "a5fdf908da8f74bd1a57bc4b8621390826030b2641a392e9665e369b65d276df",
+          "registered_sha256": "1ccc628857ad7e7ac1fcf79d4c696d5ce9ec5e40712260964f1f053f32d325b6"
+        }
+      ],
+      "linked_rules": [
+        "autonomousMonasteryDismissalHistoricalRoute"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 750,
+      "provision": "p1",
+      "version_id": "CIC:750:whole:ad_tuendam_fidem_1998",
+      "classification": "english_translation_difference",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "A person must believe with divine and Catholic faith all those things contained in the word of God, written or handed on, that is, in the one deposit of faith entrusted to the Church, and at the same time proposed as divinely revealed either by the solemn magisterium of the Church or by its ordinary and universal magisterium which is manifested by the common adherence of the Christian faithful under the leadership of the sacred magisterium; therefore all are bound to avoid any doctrines whatsoever contrary to them.",
+          "registered_text": "Those things are to be believed by divine and catholic faith which are contained in the word of God as it has been written or handed down by tradition, that is, in the single deposit of faith entrusted to the Church, and which are at the same time proposed as divinely revealed either by the solemn Magisterium of the Church, or by its ordinary and universal Magisterium, which in fact is manifested by the common adherence of Christ’s faithful under the guidance of the sacred Magisterium. All are therefore bound to avoid any contrary doctrines.",
+          "candidate_sha256": "6edc409dfbfde2d0a4653c4a673fd098489a85c626a9a16ca2a584343bed5b16",
+          "registered_sha256": "c46df66c6dd56c84231cd41741dc52ae9a9e4a8cd832afe80455fe30eff865d4"
+        }
+      ],
+      "linked_rules": [
+        "divineFaithDuty",
+        "contraryRevealedDoctrineAvoidance"
+      ],
+      "version_selection_status": "undetermined_effective_date",
+      "source_urls": [
+        "https://www.vatican.va/content/john-paul-ii/la/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+        "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 750,
+      "provision": "p2",
+      "version_id": "CIC:750:whole:ad_tuendam_fidem_1998",
+      "classification": "english_translation_difference",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "Each and every thing which is proposed definitively by the magisterium of the Church concerning the doctrine of faith and morals, that is, each and every thing which is required to safeguard reverently and to expound faithfully the same deposit of faith, is also to be firm-ly embraced and retained; therefore, one who rejects those propositions which are to be held definitively is opposed to the doctrine of the Catholic Church.",
+          "registered_text": "Furthermore, each and everything set forth definitively by the Magisterium of the Church regarding teaching on faith and morals must be firmly accepted and held; namely, those things required for the holy keeping and faithful exposition of the deposit of faith; therefore, anyone who rejects propositions which are to be held definitively sets himself against the teaching of the Catholic Church.",
+          "candidate_sha256": "96882a7ae6a6d1d2a54ebaf54242242abaea36a9ca1e6f2a5b153a765cc14b64",
+          "registered_sha256": "c5f49382c44b5d7e0c0e9201b86f8f6c079964e216895ff42bd662815f36afdd"
+        }
+      ],
+      "linked_rules": [
+        "definitiveAssentDuty",
+        "definitiveRejectionOpposesDoctrine"
+      ],
+      "version_selection_status": "undetermined_effective_date",
+      "source_urls": [
+        "https://www.vatican.va/content/john-paul-ii/la/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+        "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 775,
+      "provision": "p2",
+      "version_id": "CIC:775:p2:competentias_2022",
+      "classification": "possible_historical_latin_wording",
+      "comparisons": [
+        {
+          "language": "la",
+          "candidate_text": "Episcoporum conferentiae est, si utile videatur, curare ut catechismi pro suo territorio, praevia Sedis Apostolicae approbatione, edantur.",
+          "registered_text": "Episcoporum conferentiae est, si utile videatur, curare, ut catechismi pro suo territorio, praevia Sedis Apostolicae confirmatione, edantur.",
+          "candidate_sha256": "a0fbcd211e7ddeb1ccac2c6bbcd73fda15b624364a8489ccd84fec33f8f405db",
+          "registered_sha256": "fd784b5b6d651bc9b10910dda73b30e557c2dfcfad5cda330ae06ea674e049c0"
+        }
+      ],
+      "linked_rules": [
+        "conferenceCatechismGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1397,
+      "provision": "p1",
+      "version_id": "CIC:1397:whole:pascite_gregem_dei_2021",
+      "classification": "english_penalty_cross_reference_difference",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "One who commits homicide, or who by force or by fraud abducts, imprisons, mutilates or gravely wounds a person, is to be punished, according to the gravity of the offence, with the penalties mentioned in can. 1336, §§ 2-4. In the case of the homicide of one of those persons mentioned in can. 1370, the offender is punished with the penalties prescribed there and also in § 3 of this canon.",
+          "registered_text": "One who commits homicide, or who by force or by fraud abducts, imprisons, mutilates or gravely wounds a person, is to be punished, according to the gravity of the offence, with the penalties mentioned in can. 1336. In the case of the homicide of one of those persons mentioned in can. 1370, the offender is punished with the penalties prescribed there and also in § 3 of this canon.",
+          "candidate_sha256": "52380833389298a30935e3f6f516622ad41b9f3facb2e520e9c957a1c2569f7f",
+          "registered_sha256": "953facb4ac8dab23d732a0b03cc521aa0a27df7c7abcecc9fc7147eb2e61ee0d"
+        }
+      ],
+      "linked_rules": [
+        "homicideOrViolentDeprivationGround",
+        "protectedOfficeHomicideSpecialRule"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1679,
+      "provision": "main",
+      "version_id": "CIC:1679:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "Unless there are full proofs from elsewhere, in order to evaluate the depositions of the parties according to the norm of can. 1536, the judge, if possible, is to use witnesses to the credibility of those parties in addition to other indications and supporting factors.",
+          "registered_text": "The sentence that first declared the nullity of the marriage, once the terms as determined by cann. 1630-1633 have passed, becomes executive.",
+          "candidate_sha256": "ff40042c7c5624b278221db3a438b8b1ad76222615a411007dc07c7a0cf8b37a",
+          "registered_sha256": "d9618346fb2b310ced4763ed8940f7fdbc9cf17634124384fc9f5a16e91091d8"
+        }
+      ],
+      "linked_rules": [
+        "firstNullitySentenceExecutiveGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1681,
+      "provision": "main",
+      "version_id": "CIC:1681:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "Whenever, during the instruction of a case, a very probable doubt emerges that consummation of the marriage did not occur, after suspending the case of nullity with the consent of the parties, the tribunal can complete the instruction for a dispensation super rato and then transmit the acts to the Apostolic See together with a petition for a dispensation from either one or both of the spouses and the votum of the tribunal and the bishop.",
+          "registered_text": "If a sentence has become effective, one can go at any time to a tribunal of the third level for a new proposition of the case according to the norm of can. 1644, provided new and grave proofs or arguments are brought forward within the peremptory time limit of thirty days from the proposed challenge.",
+          "candidate_sha256": "d935a94e71f619190dcbdf86d77e6395007dc637f39009be124c28dbde40f9ac",
+          "registered_sha256": "6d92ce1a7559774b2bf95aeec649dcaa73f95e354a1d5cefd24a49d914523291"
+        }
+      ],
+      "linked_rules": [
+        "newPropositionDeadlineGate"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1682,
+      "provision": "p1",
+      "version_id": "CIC:1682:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "The sentence which first declared the nullity of the marriage is to be transmitted ex officio to the appellate tribunal within twenty days from the publication of the sentence, together with the appeals, if there are any, and the other acts of the trial.",
+          "registered_text": "After the sentence declaring the nullity of the marriage has become effective, the parties whose marriage has been declared null can contract a new marriage unless a prohibition attached to the sentence itself or established by the local ordinary forbids this.",
+          "candidate_sha256": "6ee3c2c99f10c04a6e9745364543fb9abbc899c9d3c5116e75c6ecf1338b9589",
+          "registered_sha256": "1cac3d5ecf10693f55ac420bf0547a7fd393d5f433491af22f9e474fb36d7712"
+        }
+      ],
+      "linked_rules": [
+        "priorBondProceduralBarLifted"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1682,
+      "provision": "p2",
+      "version_id": "CIC:1682:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "If a sentence in favor of the nullity of a marriage was given in the first grade of a trial, the appellate tribunal is either to confirm the decision at once by decree or to admit the case to an ordinary examination in a new grade, after having weighed carefully the observations of the defender of the bond and those of the parties if there are any.",
+          "registered_text": "As soon as the sentence becomes effective, the judicial vicar must notify the local ordinary of the place in which the marriage took place. The local ordinary must take care that the declaration of the nullity of the marriage and any possible prohibitions are noted as soon as possible in the marriage and baptismal registers.",
+          "candidate_sha256": "57d4c3a13c031ab39b1903c811b50a6f59d17bd6303a6caca653b0faa9d27f1c",
+          "registered_sha256": "64ead04c5646259187a97c66d27857a45c550e47291f9af2a346a2d3c1969596"
+        }
+      ],
+      "linked_rules": [
+        "nullityNotificationDuty",
+        "registerEntryDuty"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1685,
+      "provision": "main",
+      "version_id": "CIC:1685:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "As soon as the sentence is executed, the judicial vicar must notify the local ordinary of the place in which the marriage was celebrated. The local ordinary must take care that the declaration of the nullity of the marriage and any possible prohibitions are noted as soon as possible in the marriage and baptismal registers.",
+          "registered_text": "The judicial vicar, by the same decree which determines the formula of the doubt, having named an instructor and an assessor, cites all who must take part to a session, which in turn must be held within thirty days according to can. 1686.",
+          "candidate_sha256": "f7ba54c43bff6727f97f0dd7651737662dafbaddb2e4c96aad9b4f6c19e62732",
+          "registered_sha256": "cecb0356aa8d4eeb809f87a94b2b49b3618cdaa27057cf7ccbcc5da4ba881338"
+        }
+      ],
+      "linked_rules": [
+        "brieferSessionDeadline",
+        "brieferVicarDesignationCitationDuty"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    },
+    {
+      "canon": 1686,
+      "provision": "main",
+      "version_id": "CIC:1686:whole:mitis_iudex_2015",
+      "classification": "historical_english_wording_candidate",
+      "comparisons": [
+        {
+          "language": "en",
+          "candidate_text": "After receiving a petition proposed according to the norm of can. 1677, the judicial vicar or a judge designated by him can declare the nullity of a marriage by sentence if a document subject to no contradiction or exception clearly establishes the existence of a diriment impediment or a defect of legitimate form, provided that it is equally certain that no dispensation was given, or establishes the lack of a valid mandate of a proxy. In these cases, the formalities of the ordinary process are omitted except for the citation of the parties and the intervention of the defender of the bond.",
+          "registered_text": "The instructor, insofar as possible, collects the proofs in a single session and establishes a time limit of fifteen days to present the observations in favor of the bond and the defense briefs of the parties, if there are any.",
+          "candidate_sha256": "8d46fb552463a674fb002c4ba63772b05aa6719bbf6d621ff157f0070acb370f",
+          "registered_sha256": "ff422f43e05a45aec0d292f4fce13a0c74e8189da1b5150adf41748829de4b4e"
+        }
+      ],
+      "linked_rules": [
+        "briefObservationPeriod",
+        "singleSessionEvidenceDuty"
+      ],
+      "version_selection_status": "unique_recorded_version",
+      "source_urls": [
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+      ],
+      "legal_review_complete": false,
+      "semantic_review_complete": false
+    }
+  ],
+  "legally_certified": false
+}

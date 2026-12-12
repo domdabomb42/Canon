@@ -1,0 +1,2518 @@
+[
+  {
+    "canon": 265,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:265:whole:competentias_2022",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "source_format": "html",
+    "source_blocks": [
+      17
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "acultate praeditis, ita ut clerici aceph",
+        "registered": "acultate praeditis, aut etiam alicui Consociationi publicae clericali quae eandem faculatem ab Apostolica Sede obtinuerit, ita ut clerici aceph"
+      }
+    ],
+    "existing_text": "Quemlibet clericum oportet esse incardinatum aut alicui Ecclesiae particulari vel praelaturae personali, aut alicui instituto vitae consecratae vel societati hac facultate praeditis, ita ut clerici acephali seu vagi minime admittantur.",
+    "registered_text": "Quemlibet clericum oportet esse incardinatum aut alicui Ecclesiae particulari vel praelaturae personali, aut alicui instituto vitae consecratae vel societati hac facultate praeditis, aut etiam alicui Consociationi publicae clericali quae eandem faculatem ab Apostolica Sede obtinuerit, ita ut clerici acephali seu vagi minime admittantur.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1311,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1311:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      0
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "the imposition or declaration of penalti",
+        "registered": "the imposition or de claration of penalti"
+      }
+    ],
+    "existing_text": "The one who is at the head of a Church must safeguard and promote the good of the community itself and of each of Christ’s faithful, through pastoral charity, example of life, advice and exhortation and, if necessary, also through the imposition or declaration of penalties, in accordance with the provisions of the law, which are always to be applied with canonical equity and having in mind the restoration of justice, the reform of the offender, and the repair of scandal.",
+    "registered_text": "The one who is at the head of a Church must safeguard and promote the good of the community itself and of each of Christ’s faithful, through pastoral charity, example of life, advice and exhortation and, if necessary, also through the imposition or de claration of penalties, in accordance with the provisions of the law, which are always to be applied with canonical equity and having in mind the restoration of justice, the reform of the offender, and the repair of scandal.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1312,
+    "provision": "p1i1",
+    "language": "la",
+    "version": "CIC:1312:whole:pascite_gregem_dei_2021",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      0
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": ", quae in cann. 1331‑1333 recensentur;",
+        "registered": ", quae in cann. 1331-1333 recensentur;"
+      }
+    ],
+    "existing_text": "poenae medicinales seu censurae, quae in cann. 1331‑1333 recensentur;",
+    "registered_text": "poenae medicinales seu censurae, quae in cann. 1331-1333 recensentur;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1314,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1314:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      0
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": " ferendae sententiae , that is, not bindi",
+        "registered": " ferendae sententiae, that is, not bindi"
+      }
+    ],
+    "existing_text": "A penalty is ordinarily ferendae sententiae , that is, not binding upon the offender until it has been imposed. It is, however, latae sententiae if the law or precept expressly lays this down, so that it is incurred automatically upon the commission of an offence.",
+    "registered_text": "A penalty is ordinarily ferendae sententiae, that is, not binding upon the offender until it has been imposed. It is, however, latae sententiae if the law or precept expressly lays this down, so that it is incurred automatically upon the commission of an offence.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1315,
+    "provision": "p1",
+    "language": "la",
+    "version": "CIC:1315:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      0
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": " etiam legem divinamcongrua poena munire",
+        "registered": " etiam legem divinam congrua poena munire"
+      }
+    ],
+    "existing_text": "Qui potestatem habet leges poenales ferendi, potest etiam legem divinamcongrua poena munire.",
+    "registered_text": "Qui potestatem habet leges poenales ferendi, potest etiam legem divinam congrua poena munire.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1317,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1317:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      1
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "nae eatenus constituantur, quatenus vere",
+        "registered": "nae eatenus constitu antur, quatenus vere"
+      }
+    ],
+    "existing_text": "Poenae eatenus constituantur, quatenus vere necessariae sint ad aptius providendum ecclesiasticae disciplinae. A legislatore autem inferiore dimissio e statu clericali constitui nequit.",
+    "registered_text": "Poenae eatenus constitu antur, quatenus vere necessariae sint ad aptius providendum ecclesiasticae disciplinae. A legislatore autem inferiore dimissio e statu clericali constitui nequit.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1318,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1318:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      1
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "owever, especially excommunication, are ",
+        "registered": "owever, especially e xcommunication, are "
+      }
+    ],
+    "existing_text": "Latae sententiae penalties are not to be established, except perhaps for some outstanding and malicious offences which may be either more grave by reason of scandal or such that they cannot be effectively punished by ferendae sententiae penalties; censures, however, especially excommunication, are not to be established, except with the greatest moderation, and only for offences of special gravity.",
+    "registered_text": "Latae sententiae penalties are not to be established, except perhaps for some outstanding and malicious offences which may be either more grave by reason of scandal or such that they cannot be effectively punished by ferendae sententiae penalties; censures, however, especially e xcommunication, are not to be established, except with the greatest moderation, and only for offences of special gravity.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1319,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1319:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      1
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "al forum in accordance with the provisio",
+        "registered": "al forum in accordan ce with the provisio"
+      },
+      {
+        "operation": "insert",
+        "existing": "ovisions of cann. 48-58, to that extent ",
+        "registered": "ovisions of cann. 48 -58, to that extent "
+      }
+    ],
+    "existing_text": "To the extent to which one can impose precepts by virtue of the power of governance in the external forum in accordance with the provisions of cann. 48-58, to that extent can one also by precept threaten determined penalties, with the exception of perpetual expiatory penalties.",
+    "registered_text": "To the extent to which one can impose precepts by virtue of the power of governance in the external forum in accordan ce with the provisions of cann. 48 -58, to that extent can one also by precept threaten determined penalties, with the exception of perpetual expiatory penalties.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1319,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1319:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      1
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ept is to be imposed, what is establishe",
+        "registered": "ept is to be imposed , what is establishe"
+      }
+    ],
+    "existing_text": "If, after the matter has been very carefully considered, a penal precept is to be imposed, what is established in cann. 1317 and 1318 is to be observed.",
+    "registered_text": "If, after the matter has been very carefully considered, a penal precept is to be imposed , what is established in cann. 1317 and 1318 is to be observed.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1323,
+    "provision": "maini5",
+    "language": "en",
+    "version": "CIC:1323:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      2
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "tion, in lawful self-defence or defence ",
+        "registered": "tion, in lawful self -defence or defence "
+      }
+    ],
+    "existing_text": "acted, within the limits of due moderation, in lawful self-defence or defence of another against an unjust aggressor;",
+    "registered_text": "acted, within the limits of due moderation, in lawful self -defence or defence of another against an unjust aggressor;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1324,
+    "provision": "p1i2",
+    "language": "en",
+    "version": "CIC:1324:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      2,
+      3
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "one who was lacking the use of reason ",
+        "registered": "one who was lackin g the use of reason "
+      }
+    ],
+    "existing_text": "one who was lacking the use of reason because of culpable drunkenness or other mental disturbance of a similar kind, without prejudice to the provision of can. 1326 § 1 n. 4;",
+    "registered_text": "one who was lackin g the use of reason because of culpable drunkenness or other mental disturbance of a similar kind, without prejudice to the provision of can. 1326 § 1 n. 4;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1324,
+    "provision": "p1i6",
+    "language": "la",
+    "version": "CIC:1324:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      1,
+      2
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "sa contra iniustum sui vel alterius aggr",
+        "registered": "sa contra iniustum s ui vel alterius aggr"
+      }
+    ],
+    "existing_text": "ab eo, qui legitimae tutelae causa contra iniustum sui vel alterius aggressorem egit, nec tamen debitum servavit moderamen;",
+    "registered_text": "ab eo, qui legitimae tutelae causa contra iniustum s ui vel alterius aggressorem egit, nec tamen debitum servavit moderamen;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1324,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1324:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      2,
+      3
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "is any other circumstance present which ",
+        "registered": "is any other circums tance present which "
+      }
+    ],
+    "existing_text": "A judge can do the same if there is any other circumstance present which would reduce the gravity of the offence.",
+    "registered_text": "A judge can do the same if there is any other circums tance present which would reduce the gravity of the offence.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1325,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1325:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      2
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ssa vel supina vel affectata numquam con",
+        "registered": "ssa vel supina vel a ffectata numquam con"
+      }
+    ],
+    "existing_text": "Ignorantia crassa vel supina vel affectata numquam considerari potest in applicandis praescriptis cann. 1323 et 1324.",
+    "registered_text": "Ignorantia crassa vel supina vel a ffectata numquam considerari potest in applicandis praescriptis cann. 1323 et 1324.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1326,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1326:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      3
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": " is latae sententiae , another penalty or",
+        "registered": " is latae sententiae, another penalty or"
+      }
+    ],
+    "existing_text": "In the cases mentioned in § 1, if the penalty constituted is latae sententiae , another penalty or a penance may be added.",
+    "registered_text": "In the cases mentioned in § 1, if the penalty constituted is latae sententiae, another penalty or a penance may be added.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1329,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1329:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      4
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ncur the same penalty if, without their ",
+        "registered": "ncur the same penalt y if, without their "
+      }
+    ],
+    "existing_text": "In the case of a latae sententiae penalty attached to an offence, accomplices, even though not mentioned in the law or precept, incur the same penalty if, without their assistance, the crime would not have been committed, and if the penalty is of such a nature as to be able to affect them; otherwise, they can be punished with ferendae sententiae penalties.",
+    "registered_text": "In the case of a latae sententiae penalty attached to an offence, accomplices, even though not mentioned in the law or precept, incur the same penalt y if, without their assistance, the crime would not have been committed, and if the penalty is of such a nature as to be able to affect them; otherwise, they can be punished with ferendae sententiae penalties.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i5",
+    "language": "en",
+    "version": "CIC:1331:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      4,
+      5
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "lly incapable of acquiring offices, duti",
+        "registered": "lly incapable of acq uiring offices, duti"
+      }
+    ],
+    "existing_text": "is legally incapable of acquiring offices, duties, ministries, functions, rights, privileges or honorific titles.",
+    "registered_text": "is legally incapable of acq uiring offices, duties, ministries, functions, rights, privileges or honorific titles.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1333,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1333:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      5,
+      6
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "precept it may be prescribed that, after",
+        "registered": "precept it may be pr escribed that, after"
+      }
+    ],
+    "existing_text": "In a law or a precept it may be prescribed that, after a judgement or decree which impose or declare the penalty, a suspended person cannot validly perform acts of governance.",
+    "registered_text": "In a law or a precept it may be pr escribed that, after a judgement or decree which impose or declare the penalty, a suspended person cannot validly perform acts of governance.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1333,
+    "provision": "p3i3",
+    "language": "en",
+    "version": "CIC:1333:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      5,
+      6
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": " is latae sententiae .",
+        "registered": " is latae sententiae."
+      }
+    ],
+    "existing_text": "the right to administer goods which may belong to an office held by the person suspended, if the penalty is latae sententiae .",
+    "registered_text": "the right to administer goods which may belong to an office held by the person suspended, if the penalty is latae sententiae.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1334,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1334:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      6
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "tent of a suspension, within the limits ",
+        "registered": "tent of a suspension , within the limits "
+      }
+    ],
+    "existing_text": "The extent of a suspension, within the limits laid down in the preceding canon, is defined either by the law or precept, or by the judgement or decree whereby the penalty is imposed.",
+    "registered_text": "The extent of a suspension , within the limits laid down in the preceding canon, is defined either by the law or precept, or by the judgement or decree whereby the penalty is imposed.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i6",
+    "language": "la",
+    "version": "CIC:1336:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      4,
+      5
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "bus canonicis vel partem habendi cum iur",
+        "registered": "bus canonicis vel pa rtem habendi cum iur"
+      }
+    ],
+    "existing_text": "fruendi voce activa vel passiva in electionibus canonicis vel partem habendi cum iure ferendi suffragium in consiliis vel collegiis ecclesialibus;",
+    "registered_text": "fruendi voce activa vel passiva in electionibus canonicis vel pa rtem habendi cum iure ferendi suffragium in consiliis vel collegiis ecclesialibus;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1339,
+    "provision": "p3",
+    "language": "en",
+    "version": "CIC:1339:whole:pascite_gregem_dei_2021",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": "archive of the curia § 4. If on one or more occasions warnings or corrections have been made to someone to no effect, or if it is not possible to expect them to have any effect, the Ordinary is to issue a penal precept in which he sets out exactly what is to be done or avoided.",
+        "registered": "archive of the curia"
+      }
+    ],
+    "existing_text": "The fact that there has been a warning or a correction must always be proven, at least from some document to be kept in the secret archive of the curia § 4. If on one or more occasions warnings or corrections have been made to someone to no effect, or if it is not possible to expect them to have any effect, the Ordinary is to issue a penal precept in which he sets out exactly what is to be done or avoided.",
+    "registered_text": "The fact that there has been a warning or a correction must always be proven, at least from some document to be kept in the secret archive of the curia",
+    "legally_certified": false
+  },
+  {
+    "canon": 1339,
+    "provision": "p4",
+    "language": "en",
+    "version": "CIC:1339:whole:pascite_gregem_dei_2021",
+    "classification": "missing_language_or_provision",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8
+    ],
+    "changes": [],
+    "existing_text": null,
+    "registered_text": "If on one or more occasions warnings or corrections have been made to someone to no effect, or if it is not possible to expect them to have any effect, the Ordinary is to issue a penal precept in which he sets out exactly what is to be done or avoided.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1342,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1342:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8,
+      9
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "clared by means of an extra-judicial dec",
+        "registered": "clared by means of a n extra -judicial de"
+      },
+      {
+        "operation": "insert",
+        "existing": "by means of an extra-judicial decree, ob",
+        "registered": "y means of a n extra -judicial decree, ob"
+      }
+    ],
+    "existing_text": "Whenever there are just reasons against the use of a judicial procedure, a penalty can be imposed or declared by means of an extra-judicial decree, observing canon 1720, especially in what concerns the right of defence and the moral certainty in the mind of the one issuing the decree, in accordance with the provision of can. 1608. Penal remedies and penances may in any case whatever be applied by a decree.",
+    "registered_text": "Whenever there are just reasons against the use of a judicial procedure, a penalty can be imposed or declared by means of a n extra -judicial decree, observing canon 1720, especially in what concerns the right of defence and the moral certainty in the mind of the one issuing the decree, in accordance with the provision of can. 1608. Penal remedies and penances may in any case whatever be applied by a decree.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1343,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1343:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      6
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ta id quod expostulant iustitiae restitu",
+        "registered": "ta id quod expostula nt iustitiae restitu"
+      },
+      {
+        "operation": "insert",
+        "existing": "iustitiae restitutio, rei emendatio et s",
+        "registered": "iustitiae restitutio , rei emendatio et s"
+      }
+    ],
+    "existing_text": "Si lex aut praeceptum iudici facultatem concedat applicandi vel non applicandi poenam, iste, salvo praescripto can. 1326, § 3, rem definiat, pro sua conscientia et prudentia, iuxta id quod expostulant iustitiae restitutio, rei emendatio et scandali reparatio; iudex autem his in casibus potest etiam, si res ferat, poenam temperare vel in eius locum paenitentiam imponere.",
+    "registered_text": "Si lex aut praeceptum iudici facultatem concedat applicandi vel non applicandi poenam, iste, salvo praescripto can. 1326, § 3, rem definiat, pro sua conscientia et prudentia, iuxta id quod expostula nt iustitiae restitutio , rei emendatio et scandali reparatio; iudex autem his in casibus potest etiam, si res ferat, poenam temperare vel in eius locum paenitentiam imponere.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1347,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1347:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      9
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ed of the offence and has made suitable ",
+        "registered": "ed of the offence an d has made suitable "
+      }
+    ],
+    "existing_text": "The offender is said to have purged the contempt if he or she has truly repented of the offence and has made suitable reparation for the scandal and harm, or at least seriously promised to make it.",
+    "registered_text": "The offender is said to have purged the contempt if he or she has truly repented of the offence an d has made suitable reparation for the scandal and harm, or at least seriously promised to make it.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1350,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1350:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      10
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ause he has been dismissed from the cler",
+        "registered": "ause he has been dis missed from the cler"
+      }
+    ],
+    "existing_text": "If a person is truly in need because he has been dismissed from the clerical state, the Ordinary is to provide in the best way possible, but not by the conferral of an office, ministry or function.",
+    "registered_text": "If a person is truly in need because he has been dis missed from the clerical state, the Ordinary is to provide in the best way possible, but not by the conferral of an office, ministry or function.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1354,
+    "provision": "p1",
+    "language": "la",
+    "version": "CIC:1354:whole:pascite_gregem_dei_2021",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      7,
+      8
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "s, qui in cann. 1355‑1356 recensentur, om",
+        "registered": "s, qui in cann. 1355 -1356 recensentur, om"
+      }
+    ],
+    "existing_text": "Praeter eos, qui in cann. 1355‑1356 recensentur, omnes, qui a lege, quae poena munita est, dispensare possunt vel a praecepto poenam comminanti eximere, possunt etiam eam poenam remittere.",
+    "registered_text": "Praeter eos, qui in cann. 1355 -1356 recensentur, omnes, qui a lege, quae poena munita est, dispensare possunt vel a praecepto poenam comminanti eximere, possunt etiam eam poenam remittere.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1355,
+    "provision": "p1i2",
+    "language": "la",
+    "version": "CIC:1355:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": " delinquens versatur, consulto tamen, ni",
+        "registered": " delinquens versatur , consulto tamen, ni"
+      }
+    ],
+    "existing_text": "Ordinarius loci in quo delinquens versatur, consulto tamen, nisi propter extraordinarias circumstantias impossibile sit, Ordinario, de quo sub n. 1.",
+    "registered_text": "Ordinarius loci in quo delinquens versatur , consulto tamen, nisi propter extraordinarias circumstantias impossibile sit, Ordinario, de quo sub n. 1.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1356,
+    "provision": "p2",
+    "language": "la",
+    "version": "CIC:1356:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "raordinarias circumstantias impossibile ",
+        "registered": "raordinarias circums tantias impossibile "
+      }
+    ],
+    "existing_text": "Antequam remissio fiat, consulendus est, nisi propter extraordinarias circumstantias impossibile sit, praecepti auctor, vel qui poenam irrogavit vel declaravit.",
+    "registered_text": "Antequam remissio fiat, consulendus est, nisi propter extraordinarias circums tantias impossibile sit, praecepti auctor, vel qui poenam irrogavit vel declaravit.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1357,
+    "provision": "p1",
+    "language": "la",
+    "version": "CIC:1357:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      8
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "re potest in foro interno sacramentali, ",
+        "registered": "re potest in foro in terno sacramentali, "
+      }
+    ],
+    "existing_text": "Firmis praescriptis cann. 508 et 976, censuram latae sententiae excommunicationis vel interdicti non declaratam confessarius remittere potest in foro interno sacramentali, si paenitenti durum sit in statu gravis peccati permanere per tempus necessarium ut Superior competens provideat.",
+    "registered_text": "Firmis praescriptis cann. 508 et 976, censuram latae sententiae excommunicationis vel interdicti non declaratam confessarius remittere potest in foro in terno sacramentali, si paenitenti durum sit in statu gravis peccati permanere per tempus necessarium ut Superior competens provideat.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1357,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1357:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      11
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "te penance and, to the extent demanded, ",
+        "registered": "te penance and, to t he extent demanded, "
+      }
+    ],
+    "existing_text": "In granting the remission, the confessor is to impose upon the penitent, under pain of again incurring the censure, the obligation to have recourse within one month to the competent Superior or to a priest having the requisite faculty, and to abide by his instructions. In the meantime, the confessor is to impose an appropriate penance and, to the extent demanded, to require reparation of scandal and harm. The recourse, however, may be made even through the confessor, without mention of a name.",
+    "registered_text": "In granting the remission, the confessor is to impose upon the penitent, under pain of again incurring the censure, the obligation to have recourse within one month to the competent Superior or to a priest having the requisite faculty, and to abide by his instructions. In the meantime, the confessor is to impose an appropriate penance and, to t he extent demanded, to require reparation of scandal and harm. The recourse, however, may be made even through the confessor, without mention of a name.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1362,
+    "provision": "p3",
+    "language": "la",
+    "version": "CIC:1362:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      9
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "suspensione, cessationis processus poena",
+        "registered": "suspensione, cessati onis processus poena"
+      }
+    ],
+    "existing_text": "Reo ad normam can. 1723 citato vel modo praeviso in can. 1507, § 3, certiore facto de exhibitione accusationis libelli iuxta can. 1721, § 1, praescriptio actionis criminalis suspenditur per tres annos, quo termino elapso vel interrupta suspensione, cessationis processus poenalis causa, rursus currit tempus, quod adiungitur ad illud iam decursum pro praescriptione. Eadem suspensio pariter viget si, servato can. 1720, n. 1, ad poenam irrogandam vel declarandam per decretum extra iudicium procedatur.",
+    "registered_text": "Reo ad normam can. 1723 citato vel modo praeviso in can. 1507, § 3, certiore facto de exhibitione accusationis libelli iuxta can. 1721, § 1, praescriptio actionis criminalis suspenditur per tres annos, quo termino elapso vel interrupta suspensione, cessati onis processus poenalis causa, rursus currit tempus, quod adiungitur ad illud iam decursum pro praescriptione. Eadem suspensio pariter viget si, servato can. 1720, n. 1, ad poenam irrogandam vel declarandam per decretum extra iudicium procedatur.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1363,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1363:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      13
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "imposed by an extra-judicial decree.",
+        "registered": "imposed by an extra- judicial decree."
+      }
+    ],
+    "existing_text": "The same applies, with the necessary adjustments, if the penalty was imposed by an extra-judicial decree.",
+    "registered_text": "The same applies, with the necessary adjustments, if the penalty was imposed by an extra- judicial decree.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1364,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1364:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      13
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "If a long-standing contempt o",
+        "registered": "If a long -standing contempt o"
+      }
+    ],
+    "existing_text": "If a long-standing contempt or the gravity of scandal calls for it, other penalties may be added, not excluding dismissal from the clerical state.",
+    "registered_text": "If a long -standing contempt or the gravity of scandal calls for it, other penalties may be added, not excluding dismissal from the clerical state.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1367,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1367:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      13
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": " brought up in a non-Catholic religion a",
+        "registered": " brought up in a non -Catholic religion a"
+      }
+    ],
+    "existing_text": "Parents and those taking the place of parents who hand over their children to be baptised or brought up in a non-Catholic religion are to be punished with a censure or other just penalty.",
+    "registered_text": "Parents and those taking the place of parents who hand over their children to be baptised or brought up in a non -Catholic religion are to be punished with a censure or other just penalty.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1368,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1368:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      10
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "imit vel odium contemptumve excitat, ius",
+        "registered": "imit vel odium conte mptumve excitat, ius"
+      }
+    ],
+    "existing_text": "Qui in publico spectaculo vel concione, vel in scripto publice evulgato, vel aliter instrumentis communicationis socialis utens, blasphemiam profert, aut bonos mores graviter laedit, aut in religionem vel Ecclesiam iniurias exprimit vel odium contemptumve excitat, iusta poena puniatur.",
+    "registered_text": "Qui in publico spectaculo vel concione, vel in scripto publice evulgato, vel aliter instrumentis communicationis socialis utens, blasphemiam profert, aut bonos mores graviter laedit, aut in religionem vel Ecclesiam iniurias exprimit vel odium conte mptumve excitat, iusta poena puniatur.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1371,
+    "provision": "p2",
+    "language": "la",
+    "version": "CIC:1371:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      10
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "s in can. 1336, §§ 2-4, puniatur.",
+        "registered": "s in can. 1336, §§ 2 -4, puniatur."
+      }
+    ],
+    "existing_text": "Qui obligationes sibi ex poena impositas violat, poenis de quibus in can. 1336, §§ 2-4, puniatur.",
+    "registered_text": "Qui obligationes sibi ex poena impositas violat, poenis de quibus in can. 1336, §§ 2 -4, puniatur.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1371,
+    "provision": "p6",
+    "language": "en",
+    "version": "CIC:1371:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      14
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "on of can. 1336 §§ 2-4, with the additio",
+        "registered": "on of can. 1336 §§ 2 -4, with the additio"
+      }
+    ],
+    "existing_text": "A person who neglects to report an offence, when required to do so by a canonical law, is to be punished according to the provision of can. 1336 §§ 2-4, with the addition of other penalties according to the gravity of the offence.",
+    "registered_text": "A person who neglects to report an offence, when required to do so by a canonical law, is to be punished according to the provision of can. 1336 §§ 2 -4, with the addition of other penalties according to the gravity of the offence.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1372,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1372:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      14
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "n of can. 1336 §§ 2-4:",
+        "registered": "n of can. 1336 §§ 2- 4:"
+      }
+    ],
+    "existing_text": "The following are to be punished according to the provision of can. 1336 §§ 2-4:",
+    "registered_text": "The following are to be punished according to the provision of can. 1336 §§ 2- 4:",
+    "legally_certified": false
+  },
+  {
+    "canon": 1376,
+    "provision": "p1i2",
+    "language": "la",
+    "version": "CIC:1376:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      11
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "quisine praescripta con",
+        "registered": "qui sine praescripta con"
+      }
+    ],
+    "existing_text": "quisine praescripta consultatione, consensu vel licentia aut sine alio requisito iure ad validitatem vel ad liceitatem imposito bona ecclesiastica alienat vel in ea actus administrationis exsequitur.",
+    "registered_text": "qui sine praescripta consultatione, consensu vel licentia aut sine alio requisito iure ad validitatem vel ad liceitatem imposito bona ecclesiastica alienat vel in ea actus administrationis exsequitur.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1376,
+    "provision": "p2",
+    "language": "la",
+    "version": "CIC:1376:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      11
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "a officii privatione, firma damnum repar",
+        "registered": "a officii privatione , firma damnum repar"
+      }
+    ],
+    "existing_text": "Iusta poena puniatur, non exclusa officii privatione, firma damnum reparandi obligatione:",
+    "registered_text": "Iusta poena puniatur, non exclusa officii privatione , firma damnum reparandi obligatione:",
+    "legally_certified": false
+  },
+  {
+    "canon": 1377,
+    "provision": "p1",
+    "language": "la",
+    "version": "CIC:1377:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      11
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "rmam can. 1336, §§ 2-4; item qui ea dona",
+        "registered": "rmam can. 1336, §§ 2 -4; item qui ea dona"
+      }
+    ],
+    "existing_text": "Qui quidvis donat vel pollicetur ut aliquis officium vel munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur ad normam can. 1336, §§ 2-4; item qui ea dona vel pollicitationes acceptat pro delicti gravitate puniatur, non exclusa officii privatione, firma damnum reparandi obligatione.",
+    "registered_text": "Qui quidvis donat vel pollicetur ut aliquis officium vel munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur ad normam can. 1336, §§ 2 -4; item qui ea dona vel pollicitationes acceptat pro delicti gravitate puniatur, non exclusa officii privatione, firma damnum reparandi obligatione.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1377,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1377:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      15
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ne or with other penalties, not excludin",
+        "registered": "ne or with other pen alties, not excludin"
+      }
+    ],
+    "existing_text": "A person who in the exercise of an office or function requests an offering beyond that which has been established, or additional sums, or something for his or her own benefit, is to be punished with an appropriate monetary fine or with other penalties, not excluding deprivation of office, without prejudice to the obligation of repairing the harm.",
+    "registered_text": "A person who in the exercise of an office or function requests an offering beyond that which has been established, or additional sums, or something for his or her own benefit, is to be punished with an appropriate monetary fine or with other pen alties, not excluding deprivation of office, without prejudice to the obligation of repairing the harm.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1379,
+    "provision": "p4",
+    "language": "la",
+    "version": "CIC:1379:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      11,
+      12
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "deliberate sacramentum administrat illis",
+        "registered": "deliberate sacrament um administrat illis"
+      }
+    ],
+    "existing_text": "Qui deliberate sacramentum administrat illis qui recipere prohibentur, puniatur suspensione, cui aliae poenae ex can. 1336, §§ 2-4, addi possunt.",
+    "registered_text": "Qui deliberate sacrament um administrat illis qui recipere prohibentur, puniatur suspensione, cui aliae poenae ex can. 1336, §§ 2-4, addi possunt.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1383,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1383:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      17
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "on who unlawfully traffics in Mass offer",
+        "registered": "on who unlawfully tr affics in Mass offer"
+      }
+    ],
+    "existing_text": "A person who unlawfully traffics in Mass offerings is to be punished with a censure or with the penalties mentioned in can. 1336 §§ 2-4.",
+    "registered_text": "A person who unlawfully tr affics in Mass offerings is to be punished with a censure or with the penalties mentioned in can. 1336 §§ 2-4.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1385,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1385:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      17
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "th suspension, prohibitions and deprivat",
+        "registered": "th suspension, prohi bitions and deprivat"
+      }
+    ],
+    "existing_text": "A priest who in confession, or on the occasion or under the pretext of confession, solicits a penitent to commit a sin against the sixth commandment of the Decalogue, is to be punished, according to the gravity of the offence, with suspension, prohibitions and deprivations; in the more serious cases he is to be dismissed from the clerical state.",
+    "registered_text": "A priest who in confession, or on the occasion or under the pretext of confession, solicits a penitent to commit a sin against the sixth commandment of the Decalogue, is to be punished, according to the gravity of the offence, with suspension, prohi bitions and deprivations; in the more serious cases he is to be dismissed from the clerical state.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1390,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1390:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      17,
+      18
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": " an ecclesiastical Superior incurs a lat",
+        "registered": " an ecclesiastical S uperior incurs a lat"
+      }
+    ],
+    "existing_text": "A person who falsely denounces a confessor of the offence mentioned in can. 1385 to an ecclesiastical Superior incurs a latae sententiae interdict and, if a cleric, he incurs also a suspension.",
+    "registered_text": "A person who falsely denounces a confessor of the offence mentioned in can. 1385 to an ecclesiastical S uperior incurs a latae sententiae interdict and, if a cleric, he incurs also a suspension.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1392,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1392:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      18
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ed in can. 1336 §§ 2-4, and in the more ",
+        "registered": "ed in can. 1336 §§ 2 -4, and in the more "
+      }
+    ],
+    "existing_text": "A cleric who voluntarily and unlawfully abandons the sacred ministry, for six months continuously, with the intention of withdrawing himself from the competent Church authority, is to be punished, according to the gravity of the offence, with suspension or additionally with the penalties established in can. 1336 §§ 2-4, and in the more serious cases may be dismissed from the clerical state.",
+    "registered_text": "A cleric who voluntarily and unlawfully abandons the sacred ministry, for six months continuously, with the intention of withdrawing himself from the competent Church authority, is to be punished, according to the gravity of the offence, with suspension or additionally with the penalties established in can. 1336 §§ 2 -4, and in the more serious cases may be dismissed from the clerical state.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1393,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1393:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      18
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ed in can. 1336 §§ 2-4, according to the",
+        "registered": "ed in can. 1336 §§ 2 -4, according to the"
+      }
+    ],
+    "existing_text": "A cleric or religious who engages in trading or business contrary to the provisions of the canons is to be punished with the penalties mentioned in can. 1336 §§ 2-4, according to the gravity of the offence.",
+    "registered_text": "A cleric or religious who engages in trading or business contrary to the provisions of the canons is to be punished with the penalties mentioned in can. 1336 §§ 2 -4, according to the gravity of the offence.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1395,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1395:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      18,
+      19
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "ncubinage, other than in the case mentio",
+        "registered": "ncubinage, other tha n in the case mentio"
+      }
+    ],
+    "existing_text": "A cleric living in concubinage, other than in the case mentioned in can. 1394, and a cleric who continues in some other external sin against the sixth commandment of the Decalogue which causes scandal, is to be punished with suspension. To this, other penalties can progressively be added if after a warning he persists in the offence, until eventually he can be dismissed from the clerical state.",
+    "registered_text": "A cleric living in concubinage, other tha n in the case mentioned in can. 1394, and a cleric who continues in some other external sin against the sixth commandment of the Decalogue which causes scandal, is to be punished with suspension. To this, other penalties can progressively be added if after a warning he persists in the offence, until eventually he can be dismissed from the clerical state.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1395,
+    "provision": "p3",
+    "language": "la",
+    "version": "CIC:1395:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      13,
+      14
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "r clericus qui vi, minis vel abusu suae ",
+        "registered": "r clericus qui vi, m inis vel abusu suae "
+      }
+    ],
+    "existing_text": "Eadem poena de qua in § 2 puniatur clericus qui vi, minis vel abusu suae auctoritatis delictum committit contra sextum Decalogi praeceptum aut aliquem cogit ad actus sexuales exsequendos vel subeundos.",
+    "registered_text": "Eadem poena de qua in § 2 puniatur clericus qui vi, m inis vel abusu suae auctoritatis delictum committit contra sextum Decalogi praeceptum aut aliquem cogit ad actus sexuales exsequendos vel subeundos.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1397,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1397:whole:pascite_gregem_dei_2021",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      19
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": "ntioned in can. 1336, §§ 2-4. In the case of the",
+        "registered": "ntioned in can. 1336. In the case of the"
+      }
+    ],
+    "existing_text": "One who commits homicide, or who by force or by fraud abducts, imprisons, mutilates or gravely wounds a person, is to be punished, according to the gravity of the offence, with the penalties mentioned in can. 1336, §§ 2-4. In the case of the homicide of one of those persons mentioned in can. 1370, the offender is punished with the penalties prescribed there and also in § 3 of this canon.",
+    "registered_text": "One who commits homicide, or who by force or by fraud abducts, imprisons, mutilates or gravely wounds a person, is to be punished, according to the gravity of the offence, with the penalties mentioned in can. 1336. In the case of the homicide of one of those persons mentioned in can. 1370, the offender is punished with the penalties prescribed there and also in § 3 of this canon.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1398,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1398:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      19
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "eric is to be punished with deprivation ",
+        "registered": "eric is to be punish ed with deprivation "
+      }
+    ],
+    "existing_text": "A cleric is to be punished with deprivation of office and with other just penalties, not excluding, where the case calls for it, dismissal from the clerical state, if he:",
+    "registered_text": "A cleric is to be punish ed with deprivation of office and with other just penalties, not excluding, where the case calls for it, dismissal from the clerical state, if he:",
+    "legally_certified": false
+  },
+  {
+    "canon": 1398,
+    "provision": "p1i2",
+    "language": "en",
+    "version": "CIC:1398:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      19
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "pose himself or herself pornographically",
+        "registered": "pose himself or hers elf pornographically"
+      }
+    ],
+    "existing_text": "grooms or induces a minor or a person who habitually has an imperfect use of reason or one to whom the law recognises equal protection to expose himself or herself pornographically or to take part in pornographic exhibitions, whether real or simulated;",
+    "registered_text": "grooms or induces a minor or a person who habitually has an imperfect use of reason or one to whom the law recognises equal protection to expose himself or hers elf pornographically or to take part in pornographic exhibitions, whether real or simulated;",
+    "legally_certified": false
+  },
+  {
+    "canon": 1398,
+    "provision": "p2",
+    "language": "la",
+    "version": "CIC:1398:whole:pascite_gregem_dei_2021",
+    "classification": "spacing_only_requires_collation",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+    "source_format": "pdf",
+    "source_blocks": [
+      14
+    ],
+    "changes": [
+      {
+        "operation": "insert",
+        "existing": "instituti vitae consecratae vel societat",
+        "registered": "instituti vitae cons ecratae vel societat"
+      },
+      {
+        "operation": "insert",
+        "existing": "el in can. 1395, § 3, puniatur ad normam",
+        "registered": "el in can. 1395, § 3 , puniatur ad normam"
+      },
+      {
+        "operation": "insert",
+        "existing": "rmam can. 1336, §§ 2-4, adiunctis quoque",
+        "registered": "rmam can. 1336, §§ 2 -4, adiunctis quoque"
+      }
+    ],
+    "existing_text": "Sodalis instituti vitae consecratae vel societatis vitae apostolicae, et fidelis quilibet aliqua dignitate gaudens aut officio vel functione in Ecclesia fungens, si delictum committat de quo in § 1 vel in can. 1395, § 3, puniatur ad normam can. 1336, §§ 2-4, adiunctis quoque aliis poenis pro delicti gravitate.",
+    "registered_text": "Sodalis instituti vitae cons ecratae vel societatis vitae apostolicae, et fidelis quilibet aliqua dignitate gaudens aut officio vel functione in Ecclesia fungens, si delictum committat de quo in § 1 vel in can. 1395, § 3 , puniatur ad normam can. 1336, §§ 2 -4, adiunctis quoque aliis poenis pro delicti gravitate.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1679,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1679:whole:mitis_iudex_2015",
+    "classification": "leading_punctuation_artifact",
+    "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      55
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": ". Sententia, quae matr",
+        "registered": "Sententia, quae matr"
+      }
+    ],
+    "existing_text": ". Sententia, quae matrimonii nullitatem primum declaravit, elapsis terminis a cann. 1630-1633 ordinatis, fit exsecutiva.",
+    "registered_text": "Sententia, quae matrimonii nullitatem primum declaravit, elapsis terminis a cann. 1630-1633 ordinatis, fit exsecutiva.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1679,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1679:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      98
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "Unless there are full proofs",
+        "registered": "The sentence that fir"
+      },
+      {
+        "operation": "delete",
+        "existing": "Unless there are full proofs fro",
+        "registered": "The sentence that first"
+      },
+      {
+        "operation": "delete",
+        "existing": "Unless there are full proofs from elsewhere, in order to",
+        "registered": "The sentence that first "
+      },
+      {
+        "operation": "replace",
+        "existing": "ull proofs from elsewhere, in order to eva",
+        "registered": "The sentence that first decl"
+      },
+      {
+        "operation": "delete",
+        "existing": " proofs from elsewhere, in order to evaluate ",
+        "registered": "The sentence that first decla"
+      },
+      {
+        "operation": "replace",
+        "existing": "s from elsewhere, in order to evaluate the depositions of",
+        "registered": "The sentence that first declare"
+      },
+      {
+        "operation": "replace",
+        "existing": "order to evaluate the depositions of the ",
+        "registered": "The sentence that first declared the nullit"
+      },
+      {
+        "operation": "replace",
+        "existing": "r to evaluate the depositions of the parties according to ",
+        "registered": "ntence that first declared the nullity of "
+      },
+      {
+        "operation": "delete",
+        "existing": "positions of the parties according to the ",
+        "registered": "ce that first declared the nullity of th"
+      },
+      {
+        "operation": "delete",
+        "existing": "itions of the parties according to the norm of ",
+        "registered": "e that first declared the nullity of the"
+      },
+      {
+        "operation": "delete",
+        "existing": "f the parties according to the norm of can. 15",
+        "registered": " that first declared the nullity of the "
+      },
+      {
+        "operation": "delete",
+        "existing": "s according to the norm of can. 1536, the judge, if possible, i",
+        "registered": "first declared the nullity of the marria"
+      },
+      {
+        "operation": "delete",
+        "existing": "of can. 1536, the judge, if possible, is to use witnes",
+        "registered": "irst declared the nullity of the marriag"
+      },
+      {
+        "operation": "delete",
+        "existing": "he judge, if possible, is to use witnesses to the credibility of those partie",
+        "registered": "rst declared the nullity of the marriage"
+      },
+      {
+        "operation": "insert",
+        "existing": "he credibility of those parties in addit",
+        "registered": "ed the nullity of the marriage, once the terms as de"
+      },
+      {
+        "operation": "insert",
+        "existing": "e credibility of those parties in additi",
+        "registered": "y of the marriage, once the terms as determined by c"
+      },
+      {
+        "operation": "insert",
+        "existing": " credibility of those parties in additio",
+        "registered": "iage, once the terms as determined by cann. 1630-1633 have passed, becomes ex"
+      },
+      {
+        "operation": "replace",
+        "existing": "dibility of those parties in addition to ot",
+        "registered": "n. 1630-1633 have passed, becomes executive."
+      },
+      {
+        "operation": "replace",
+        "existing": "ty of those parties in addition to other indica",
+        "registered": "ave passed, becomes executive."
+      },
+      {
+        "operation": "replace",
+        "existing": "se parties in addition to other indications and s",
+        "registered": "sed, becomes executive."
+      },
+      {
+        "operation": "delete",
+        "existing": " in addition to other indications and supporting factors.",
+        "registered": "d, becomes executive."
+      }
+    ],
+    "existing_text": "Unless there are full proofs from elsewhere, in order to evaluate the depositions of the parties according to the norm of can. 1536, the judge, if possible, is to use witnesses to the credibility of those parties in addition to other indications and supporting factors.",
+    "registered_text": "The sentence that first declared the nullity of the marriage, once the terms as determined by cann. 1630-1633 have passed, becomes executive.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1681,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1681:whole:mitis_iudex_2015",
+    "classification": "leading_punctuation_artifact",
+    "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      60
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": ". Si sententia exsecut",
+        "registered": "Si sententia exsecut"
+      }
+    ],
+    "existing_text": ". Si sententia exsecutiva prolata sit, potest quovis tempore ad tribunal tertii gradus pro nova causae propositione ad normam can. 1644 provocari, novis iisque gravibus probationibus vel argumentis intra peremptorium terminum triginta dierum a proposita impugnatione allatis.",
+    "registered_text": "Si sententia exsecutiva prolata sit, potest quovis tempore ad tribunal tertii gradus pro nova causae propositione ad normam can. 1644 provocari, novis iisque gravibus probationibus vel argumentis intra peremptorium terminum triginta dierum a proposita impugnatione allatis.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1681,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1681:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      108
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "Whenever, during the i",
+        "registered": "If a sentence has become e"
+      },
+      {
+        "operation": "insert",
+        "existing": "Whenever, during the ins",
+        "registered": "If a sentence has become effe"
+      },
+      {
+        "operation": "insert",
+        "existing": "Whenever, during the inst",
+        "registered": "If a sentence has become effective, one can go at an"
+      },
+      {
+        "operation": "delete",
+        "existing": "Whenever, during the instruc",
+        "registered": "has become effective, one can go at any "
+      },
+      {
+        "operation": "replace",
+        "existing": "Whenever, during the instruction",
+        "registered": "s become effective, one can go at any time to a tribunal of the third"
+      },
+      {
+        "operation": "insert",
+        "existing": "Whenever, during the instruction o",
+        "registered": "at any time to a tribunal of the third lev"
+      },
+      {
+        "operation": "replace",
+        "existing": "Whenever, during the instruction of ",
+        "registered": "any time to a tribunal of the third level for"
+      },
+      {
+        "operation": "insert",
+        "existing": "henever, during the instruction of a cas",
+        "registered": "o a tribunal of the third level for a new "
+      },
+      {
+        "operation": "delete",
+        "existing": "enever, during the instruction of a case, a",
+        "registered": " tribunal of the third level for a new p"
+      },
+      {
+        "operation": "replace",
+        "existing": "er, during the instruction of a case, a very",
+        "registered": "tribunal of the third level for a new proposition"
+      },
+      {
+        "operation": "replace",
+        "existing": "uring the instruction of a case, a very prob",
+        "registered": "f the third level for a new proposition o"
+      },
+      {
+        "operation": "replace",
+        "existing": "he instruction of a case, a very probable d",
+        "registered": "e third level for a new proposition of th"
+      },
+      {
+        "operation": "replace",
+        "existing": "nstruction of a case, a very probable doubt emer",
+        "registered": "third level for a new proposition of the "
+      },
+      {
+        "operation": "replace",
+        "existing": "f a case, a very probable doubt emerges that co",
+        "registered": " level for a new proposition of the case "
+      },
+      {
+        "operation": "delete",
+        "existing": ", a very probable doubt emerges that consummation ",
+        "registered": "evel for a new proposition of the case a"
+      },
+      {
+        "operation": "replace",
+        "existing": "obable doubt emerges that consummation of the marriage",
+        "registered": "vel for a new proposition of the case acc"
+      },
+      {
+        "operation": "delete",
+        "existing": "consummation of the marriage did not occur, after suspending the case of nullity with",
+        "registered": " proposition of the case according to th"
+      },
+      {
+        "operation": "replace",
+        "existing": "suspending the case of nullity with the consent of the parti",
+        "registered": "osition of the case according to the norm "
+      },
+      {
+        "operation": "delete",
+        "existing": " nullity with the consent of the parties, the tribunal ",
+        "registered": "ion of the case according to the norm of"
+      },
+      {
+        "operation": "replace",
+        "existing": "e consent of the parties, the tribunal can complete the instruction for a di",
+        "registered": "on of the case according to the norm of c"
+      },
+      {
+        "operation": "replace",
+        "existing": " can complete the instruction for a dispensation super rato and then transmit the acts to the Apostolic Se",
+        "registered": "of the case according to the norm of can."
+      },
+      {
+        "operation": "replace",
+        "existing": "mit the acts to the Apostolic See togethe",
+        "registered": "se according to the norm of can. 1644, provided new and gra"
+      },
+      {
+        "operation": "insert",
+        "existing": "t the acts to the Apostolic See together",
+        "registered": "norm of can. 1644, provided new and grave"
+      },
+      {
+        "operation": "replace",
+        "existing": " the acts to the Apostolic See together with",
+        "registered": "rm of can. 1644, provided new and grave p"
+      },
+      {
+        "operation": "replace",
+        "existing": "acts to the Apostolic See together with a",
+        "registered": " of can. 1644, provided new and grave proof"
+      },
+      {
+        "operation": "replace",
+        "existing": "ts to the Apostolic See together with a p",
+        "registered": "can. 1644, provided new and grave proofs "
+      },
+      {
+        "operation": "insert",
+        "existing": " to the Apostolic See together with a pe",
+        "registered": "n. 1644, provided new and grave proofs or argument"
+      },
+      {
+        "operation": "insert",
+        "existing": "o the Apostolic See together with a peti",
+        "registered": "vided new and grave proofs or arguments are brought forwa"
+      },
+      {
+        "operation": "insert",
+        "existing": " the Apostolic See together with a petit",
+        "registered": "e proofs or arguments are brought forward within"
+      },
+      {
+        "operation": "insert",
+        "existing": "the Apostolic See together with a petiti",
+        "registered": "or arguments are brought forward within t"
+      },
+      {
+        "operation": "replace",
+        "existing": "he Apostolic See together with a petition",
+        "registered": " arguments are brought forward within the"
+      },
+      {
+        "operation": "replace",
+        "existing": " Apostolic See together with a petition fo",
+        "registered": "rguments are brought forward within the per"
+      },
+      {
+        "operation": "insert",
+        "existing": "ostolic See together with a petition for",
+        "registered": "ents are brought forward within the perempto"
+      },
+      {
+        "operation": "insert",
+        "existing": "ic See together with a petition for a di",
+        "registered": "brought forward within the peremptory time"
+      },
+      {
+        "operation": "replace",
+        "existing": "c See together with a petition for a disp",
+        "registered": "ught forward within the peremptory time lim"
+      },
+      {
+        "operation": "insert",
+        "existing": "e together with a petition for a dispens",
+        "registered": "orward within the peremptory time limit of thirty"
+      },
+      {
+        "operation": "insert",
+        "existing": "together with a petition for a dispensat",
+        "registered": "in the peremptory time limit of thirty days fro"
+      },
+      {
+        "operation": "insert",
+        "existing": "ogether with a petition for a dispensati",
+        "registered": "eremptory time limit of thirty days from the p"
+      },
+      {
+        "operation": "delete",
+        "existing": "gether with a petition for a dispensation fro",
+        "registered": "ry time limit of thirty days from the pr"
+      },
+      {
+        "operation": "replace",
+        "existing": " with a petition for a dispensation from e",
+        "registered": "y time limit of thirty days from the propo"
+      },
+      {
+        "operation": "replace",
+        "existing": "h a petition for a dispensation from eith",
+        "registered": "me limit of thirty days from the proposed "
+      },
+      {
+        "operation": "delete",
+        "existing": "a petition for a dispensation from either one or ",
+        "registered": "limit of thirty days from the proposed c"
+      },
+      {
+        "operation": "delete",
+        "existing": "a dispensation from either one or both of the spouses and the ",
+        "registered": "of thirty days from the proposed challen"
+      },
+      {
+        "operation": "replace",
+        "existing": " one or both of the spouses and the votum",
+        "registered": "hirty days from the proposed challenge."
+      },
+      {
+        "operation": "delete",
+        "existing": "e or both of the spouses and the votum of",
+        "registered": " days from the proposed challenge."
+      },
+      {
+        "operation": "delete",
+        "existing": "r both of the spouses and the votum of the t",
+        "registered": "ays from the proposed challenge."
+      },
+      {
+        "operation": "replace",
+        "existing": " of the spouses and the votum of the trib",
+        "registered": "s from the proposed challenge."
+      },
+      {
+        "operation": "delete",
+        "existing": "f the spouses and the votum of the tribunal and the bishop.",
+        "registered": "from the proposed challenge."
+      },
+      {
+        "operation": "replace",
+        "existing": "otum of the tribunal and the bishop.",
+        "registered": "om the proposed challenge."
+      },
+      {
+        "operation": "replace",
+        "existing": "m of the tribunal and the bishop.",
+        "registered": "the proposed challenge."
+      },
+      {
+        "operation": "delete",
+        "existing": "the tribunal and the bishop.",
+        "registered": "e proposed challenge."
+      }
+    ],
+    "existing_text": "Whenever, during the instruction of a case, a very probable doubt emerges that consummation of the marriage did not occur, after suspending the case of nullity with the consent of the parties, the tribunal can complete the instruction for a dispensation super rato and then transmit the acts to the Apostolic See together with a petition for a dispensation from either one or both of the spouses and the votum of the tribunal and the bishop.",
+    "registered_text": "If a sentence has become effective, one can go at any time to a tribunal of the third level for a new proposition of the case according to the norm of can. 1644, provided new and grave proofs or arguments are brought forward within the peremptory time limit of thirty days from the proposed challenge.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1682,
+    "provision": "p1",
+    "language": "en",
+    "version": "CIC:1682:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      110,
+      112
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "The sentence which fi",
+        "registered": "After the sentence declarin"
+      },
+      {
+        "operation": "delete",
+        "existing": "The sentence which first declared the nullity",
+        "registered": "After the sentence declaring the nullit"
+      },
+      {
+        "operation": "replace",
+        "existing": "e which first declared the nullity of the ",
+        "registered": " the sentence declaring the nullity of the "
+      },
+      {
+        "operation": "replace",
+        "existing": "ity of the marriage is to be transmitted ",
+        "registered": "ity of the marriage has become effective, "
+      },
+      {
+        "operation": "delete",
+        "existing": "y of the marriage is to be transmitted ex o",
+        "registered": " of the marriage has become effective, t"
+      },
+      {
+        "operation": "replace",
+        "existing": "he marriage is to be transmitted ex officio to",
+        "registered": " the marriage has become effective, the pa"
+      },
+      {
+        "operation": "delete",
+        "existing": "iage is to be transmitted ex officio to the",
+        "registered": "e marriage has become effective, the par"
+      },
+      {
+        "operation": "delete",
+        "existing": " is to be transmitted ex officio to the a",
+        "registered": " marriage has become effective, the part"
+      },
+      {
+        "operation": "delete",
+        "existing": " to be transmitted ex officio to the appell",
+        "registered": "arriage has become effective, the partie"
+      },
+      {
+        "operation": "insert",
+        "existing": "e transmitted ex officio to the appellat",
+        "registered": "riage has become effective, the parties who"
+      },
+      {
+        "operation": "replace",
+        "existing": " transmitted ex officio to the appellate tribunal",
+        "registered": "e has become effective, the parties whose"
+      },
+      {
+        "operation": "replace",
+        "existing": "ed ex officio to the appellate tribunal within twenty days from the publication of ",
+        "registered": "has become effective, the parties whose m"
+      },
+      {
+        "operation": "insert",
+        "existing": "enty days from the publication of the se",
+        "registered": "ome effective, the parties whose marriage has been declared null can contract a n"
+      },
+      {
+        "operation": "delete",
+        "existing": "nty days from the publication of the sent",
+        "registered": "has been declared null can contract a ne"
+      },
+      {
+        "operation": "replace",
+        "existing": "y days from the publication of the senten",
+        "registered": "as been declared null can contract a new m"
+      },
+      {
+        "operation": "insert",
+        "existing": "ays from the publication of the sentence",
+        "registered": "een declared null can contract a new marriage unless a prohibition attached to the"
+      },
+      {
+        "operation": "insert",
+        "existing": "rom the publication of the sentence, tog",
+        "registered": "nless a prohibition attached to the sentence itsel"
+      },
+      {
+        "operation": "delete",
+        "existing": "om the publication of the sentence, toget",
+        "registered": "hibition attached to the sentence itself"
+      },
+      {
+        "operation": "delete",
+        "existing": "tion of the sentence, together with the a",
+        "registered": "ched to the sentence itself or establish"
+      },
+      {
+        "operation": "insert",
+        "existing": "on of the sentence, together with the ap",
+        "registered": "hed to the sentence itself or established"
+      },
+      {
+        "operation": "insert",
+        "existing": "n of the sentence, together with the app",
+        "registered": "d to the sentence itself or established by th"
+      },
+      {
+        "operation": "replace",
+        "existing": " of the sentence, together with the appea",
+        "registered": "he sentence itself or established by the l"
+      },
+      {
+        "operation": "insert",
+        "existing": "f the sentence, together with the appeal",
+        "registered": "sentence itself or established by the loc"
+      },
+      {
+        "operation": "insert",
+        "existing": " the sentence, together with the appeals",
+        "registered": "ntence itself or established by the local ord"
+      },
+      {
+        "operation": "replace",
+        "existing": "he sentence, together with the appeals, i",
+        "registered": "itself or established by the local ordina"
+      },
+      {
+        "operation": "replace",
+        "existing": " sentence, together with the appeals, if the",
+        "registered": "self or established by the local ordinary "
+      },
+      {
+        "operation": "replace",
+        "existing": ", together with the appeals, if there are an",
+        "registered": " established by the local ordinary forbids "
+      },
+      {
+        "operation": "insert",
+        "existing": "ther with the appeals, if there are any,",
+        "registered": "blished by the local ordinary forbids this."
+      },
+      {
+        "operation": "delete",
+        "existing": "her with the appeals, if there are any, and ",
+        "registered": "cal ordinary forbids this."
+      },
+      {
+        "operation": "replace",
+        "existing": "h the appeals, if there are any, and the other acts of the trial.",
+        "registered": " ordinary forbids this."
+      },
+      {
+        "operation": "delete",
+        "existing": ", and the other acts of the trial.",
+        "registered": "rdinary forbids this."
+      }
+    ],
+    "existing_text": "The sentence which first declared the nullity of the marriage is to be transmitted ex officio to the appellate tribunal within twenty days from the publication of the sentence, together with the appeals, if there are any, and the other acts of the trial.",
+    "registered_text": "After the sentence declaring the nullity of the marriage has become effective, the parties whose marriage has been declared null can contract a new marriage unless a prohibition attached to the sentence itself or established by the local ordinary forbids this.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1682,
+    "provision": "p2",
+    "language": "en",
+    "version": "CIC:1682:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      110,
+      112
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "If a sentence in favor",
+        "registered": "As soon as the sentence bec"
+      },
+      {
+        "operation": "insert",
+        "existing": "If a sentence in favor o",
+        "registered": "As soon as the sentence becomes ef"
+      },
+      {
+        "operation": "insert",
+        "existing": "If a sentence in favor of the null",
+        "registered": "oon as the sentence becomes effective, the judicial vicar must notify the local ordinary of the place in which the marriag"
+      },
+      {
+        "operation": "replace",
+        "existing": "If a sentence in favor of the nullity ",
+        "registered": "ary of the place in which the marriage took place. "
+      },
+      {
+        "operation": "replace",
+        "existing": "If a sentence in favor of the nullity of",
+        "registered": "lace in which the marriage took place. The local ordinary must take c"
+      },
+      {
+        "operation": "insert",
+        "existing": " a sentence in favor of the nullity of a",
+        "registered": " place. The local ordinary must take care that the declaration of the nullity of t"
+      },
+      {
+        "operation": "replace",
+        "existing": "r of the nullity of a marriage was given ",
+        "registered": "n of the nullity of the marriage and any po"
+      },
+      {
+        "operation": "replace",
+        "existing": "llity of a marriage was given in the firs",
+        "registered": "ity of the marriage and any possible prohibitions are noted as soon as possible "
+      },
+      {
+        "operation": "replace",
+        "existing": "y of a marriage was given in the first gr",
+        "registered": "itions are noted as soon as possible in the marriage"
+      },
+      {
+        "operation": "replace",
+        "existing": "of a marriage was given in the first grad",
+        "registered": "ted as soon as possible in the marriage an"
+      },
+      {
+        "operation": "delete",
+        "existing": " a marriage was given in the first grade ",
+        "registered": " as soon as possible in the marriage and"
+      },
+      {
+        "operation": "replace",
+        "existing": "ge was given in the first grade of a trial",
+        "registered": " as possible in the marriage and baptismal"
+      },
+      {
+        "operation": "delete",
+        "existing": "was given in the first grade of a trial, the appellate ",
+        "registered": " possible in the marriage and baptismal "
+      },
+      {
+        "operation": "replace",
+        "existing": "irst grade of a trial, the appellate tribunal",
+        "registered": "ssible in the marriage and baptismal regi"
+      },
+      {
+        "operation": "delete",
+        "existing": "rade of a trial, the appellate tribunal is either to confirm the decision at once by decree or to admit the case to an ordinary examination in a new grade, after having weighed carefully the observations of the defender of the bond and those of the pa",
+        "registered": "ible in the marriage and baptismal regis"
+      },
+      {
+        "operation": "replace",
+        "existing": "der of the bond and those of the parties if there are",
+        "registered": "in the marriage and baptismal registers."
+      },
+      {
+        "operation": "delete",
+        "existing": "d and those of the parties if there are an",
+        "registered": "the marriage and baptismal registers."
+      },
+      {
+        "operation": "insert",
+        "existing": "d those of the parties if there are any.",
+        "registered": "e marriage and baptismal registers."
+      },
+      {
+        "operation": "insert",
+        "existing": " those of the parties if there are any.",
+        "registered": "age and baptismal registers."
+      },
+      {
+        "operation": "delete",
+        "existing": "those of the parties if there are any.",
+        "registered": " and baptismal registers."
+      },
+      {
+        "operation": "delete",
+        "existing": " of the parties if there are any.",
+        "registered": "and baptismal registers."
+      },
+      {
+        "operation": "replace",
+        "existing": " the parties if there are any.",
+        "registered": "d baptismal registers."
+      }
+    ],
+    "existing_text": "If a sentence in favor of the nullity of a marriage was given in the first grade of a trial, the appellate tribunal is either to confirm the decision at once by decree or to admit the case to an ordinary examination in a new grade, after having weighed carefully the observations of the defender of the bond and those of the parties if there are any.",
+    "registered_text": "As soon as the sentence becomes effective, the judicial vicar must notify the local ordinary of the place in which the marriage took place. The local ordinary must take care that the declaration of the nullity of the marriage and any possible prohibitions are noted as soon as possible in the marriage and baptismal registers.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1685,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1685:whole:mitis_iudex_2015",
+    "classification": "leading_punctuation_artifact",
+    "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      68
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": ". Vicarius iudicialis,",
+        "registered": "Vicarius iudicialis,"
+      }
+    ],
+    "existing_text": ". Vicarius iudicialis, eodem decreto quo dubii formulam determinat, instructore et assessore nominatis, ad sessionem non ultra triginta dies iuxta can. 1686 celebrandam omnes citet qui in ea interesse debent.",
+    "registered_text": "Vicarius iudicialis, eodem decreto quo dubii formulam determinat, instructore et assessore nominatis, ad sessionem non ultra triginta dies iuxta can. 1686 celebrandam omnes citet qui in ea interesse debent.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1685,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1685:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      122
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "As soon as the sentence is executed, the judicial vicar mu",
+        "registered": "The judicial vicar, b"
+      },
+      {
+        "operation": "insert",
+        "existing": ", the judicial vicar must notify the loc",
+        "registered": "The judicial vicar, by the same decree "
+      },
+      {
+        "operation": "replace",
+        "existing": " the judicial vicar must notify the local ordinary",
+        "registered": "The judicial vicar, by the same decree wh"
+      },
+      {
+        "operation": "replace",
+        "existing": "car must notify the local ordinary of the ",
+        "registered": "icial vicar, by the same decree which determine"
+      },
+      {
+        "operation": "replace",
+        "existing": " must notify the local ordinary of the pla",
+        "registered": "car, by the same decree which determines th"
+      },
+      {
+        "operation": "insert",
+        "existing": "st notify the local ordinary of the plac",
+        "registered": " by the same decree which determines the formula of the doubt,"
+      },
+      {
+        "operation": "replace",
+        "existing": " notify the local ordinary of the place in ",
+        "registered": "h determines the formula of the doubt, havi"
+      },
+      {
+        "operation": "delete",
+        "existing": "ify the local ordinary of the place in whi",
+        "registered": "termines the formula of the doubt, havin"
+      },
+      {
+        "operation": "replace",
+        "existing": "cal ordinary of the place in which the mar",
+        "registered": " the formula of the doubt, having named an instr"
+      },
+      {
+        "operation": "replace",
+        "existing": " ordinary of the place in which the marri",
+        "registered": "ula of the doubt, having named an instructor and"
+      },
+      {
+        "operation": "insert",
+        "existing": "rdinary of the place in which the marria",
+        "registered": "e doubt, having named an instructor and an a"
+      },
+      {
+        "operation": "insert",
+        "existing": "nary of the place in which the marriage ",
+        "registered": ", having named an instructor and an assessor, cites all who must take part "
+      },
+      {
+        "operation": "delete",
+        "existing": "y of the place in which the marriage was celebrated. The local ordinary must t",
+        "registered": "sessor, cites all who must take part to "
+      },
+      {
+        "operation": "delete",
+        "existing": "s celebrated. The local ordinary must take care that",
+        "registered": "essor, cites all who must take part to a"
+      },
+      {
+        "operation": "replace",
+        "existing": " ordinary must take care that the declara",
+        "registered": "s all who must take part to a session, wh"
+      },
+      {
+        "operation": "delete",
+        "existing": "dinary must take care that the declaration of",
+        "registered": "ll who must take part to a session, whic"
+      },
+      {
+        "operation": "replace",
+        "existing": "ust take care that the declaration of the",
+        "registered": "who must take part to a session, which in tur"
+      },
+      {
+        "operation": "replace",
+        "existing": "t take care that the declaration of the nullity o",
+        "registered": "st take part to a session, which in turn m"
+      },
+      {
+        "operation": "insert",
+        "existing": "that the declaration of the nullity of t",
+        "registered": "ke part to a session, which in turn must "
+      },
+      {
+        "operation": "replace",
+        "existing": "hat the declaration of the nullity of the marriage and any possible prohibitions are noted ",
+        "registered": " part to a session, which in turn must be"
+      },
+      {
+        "operation": "replace",
+        "existing": "d any possible prohibitions are noted as soon as possible in the marriage and",
+        "registered": "rt to a session, which in turn must be hel"
+      },
+      {
+        "operation": "insert",
+        "existing": "oon as possible in the marriage and bapt",
+        "registered": " session, which in turn must be held within thirty d"
+      },
+      {
+        "operation": "insert",
+        "existing": "n as possible in the marriage and baptis",
+        "registered": "h in turn must be held within thirty days "
+      },
+      {
+        "operation": "replace",
+        "existing": " as possible in the marriage and baptisma",
+        "registered": "n turn must be held within thirty days according to can"
+      },
+      {
+        "operation": "replace",
+        "existing": "s possible in the marriage and baptismal regis",
+        "registered": "eld within thirty days according to can. 1"
+      },
+      {
+        "operation": "insert",
+        "existing": "le in the marriage and baptismal registe",
+        "registered": "within thirty days according to can. 1686."
+      },
+      {
+        "operation": "replace",
+        "existing": "e in the marriage and baptismal registers",
+        "registered": "thirty days according to can. 1686."
+      },
+      {
+        "operation": "replace",
+        "existing": "in the marriage and baptismal registers.",
+        "registered": "irty days according to can. 1686."
+      },
+      {
+        "operation": "replace",
+        "existing": " the marriage and baptismal registers.",
+        "registered": "days according to can. 1686."
+      },
+      {
+        "operation": "replace",
+        "existing": "riage and baptismal registers.",
+        "registered": "s according to can. 1686."
+      }
+    ],
+    "existing_text": "As soon as the sentence is executed, the judicial vicar must notify the local ordinary of the place in which the marriage was celebrated. The local ordinary must take care that the declaration of the nullity of the marriage and any possible prohibitions are noted as soon as possible in the marriage and baptismal registers.",
+    "registered_text": "The judicial vicar, by the same decree which determines the formula of the doubt, having named an instructor and an assessor, cites all who must take part to a session, which in turn must be held within thirty days according to can. 1686.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1686,
+    "provision": "main",
+    "language": "la",
+    "version": "CIC:1686:whole:mitis_iudex_2015",
+    "classification": "leading_punctuation_artifact",
+    "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      69
+    ],
+    "changes": [
+      {
+        "operation": "delete",
+        "existing": ". Instructor una sessi",
+        "registered": "Instructor una sessi"
+      }
+    ],
+    "existing_text": ". Instructor una sessione, quatenus fieri possit, probationes colligat et terminum quindecim dierum statuat ad animadversiones pro vinculo et defensiones pro partibus, si quae habeantur, exhibendas.",
+    "registered_text": "Instructor una sessione, quatenus fieri possit, probationes colligat et terminum quindecim dierum statuat ad animadversiones pro vinculo et defensiones pro partibus, si quae habeantur, exhibendas.",
+    "legally_certified": false
+  },
+  {
+    "canon": 1686,
+    "provision": "main",
+    "language": "en",
+    "version": "CIC:1686:whole:mitis_iudex_2015",
+    "classification": "wording_difference_requires_review",
+    "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+    "source_format": "html",
+    "source_blocks": [
+      124
+    ],
+    "changes": [
+      {
+        "operation": "replace",
+        "existing": "After receiving a pet",
+        "registered": "The instructor, insofar as possible, col"
+      },
+      {
+        "operation": "replace",
+        "existing": "After receiving a petiti",
+        "registered": "he instructor, insofar as possible, colle"
+      },
+      {
+        "operation": "replace",
+        "existing": "After receiving a petition proposed",
+        "registered": "instructor, insofar as possible, collects "
+      },
+      {
+        "operation": "delete",
+        "existing": "After receiving a petition proposed according to t",
+        "registered": "tructor, insofar as possible, collects t"
+      },
+      {
+        "operation": "insert",
+        "existing": "ng a petition proposed according to the ",
+        "registered": "ctor, insofar as possible, collects the proo"
+      },
+      {
+        "operation": "replace",
+        "existing": "g a petition proposed according to the no",
+        "registered": " insofar as possible, collects the proofs"
+      },
+      {
+        "operation": "delete",
+        "existing": "a petition proposed according to the norm ",
+        "registered": "nsofar as possible, collects the proofs "
+      },
+      {
+        "operation": "replace",
+        "existing": "tition proposed according to the norm of can. ",
+        "registered": "ofar as possible, collects the proofs in a s"
+      },
+      {
+        "operation": "replace",
+        "existing": "proposed according to the norm of can. 16",
+        "registered": "as possible, collects the proofs in a sin"
+      },
+      {
+        "operation": "replace",
+        "existing": "ed according to the norm of can. 1677, th",
+        "registered": "sible, collects the proofs in a single ses"
+      },
+      {
+        "operation": "delete",
+        "existing": " according to the norm of can. 1677, the ju",
+        "registered": "le, collects the proofs in a single sess"
+      },
+      {
+        "operation": "insert",
+        "existing": "rding to the norm of can. 1677, the judi",
+        "registered": ", collects the proofs in a single session"
+      },
+      {
+        "operation": "replace",
+        "existing": "ding to the norm of can. 1677, the judicia",
+        "registered": "collects the proofs in a single session a"
+      },
+      {
+        "operation": "delete",
+        "existing": "g to the norm of can. 1677, the judicial vicar or a judge designated ",
+        "registered": "llects the proofs in a single session an"
+      },
+      {
+        "operation": "delete",
+        "existing": "judicial vicar or a judge designated by him can ",
+        "registered": "cts the proofs in a single session and e"
+      },
+      {
+        "operation": "insert",
+        "existing": "icar or a judge designated by him can de",
+        "registered": "s the proofs in a single session and esta"
+      },
+      {
+        "operation": "replace",
+        "existing": "car or a judge designated by him can declar",
+        "registered": "the proofs in a single session and establ"
+      },
+      {
+        "operation": "delete",
+        "existing": "or a judge designated by him can declare the nullity of a marriage by sentence if a docum",
+        "registered": "e proofs in a single session and establi"
+      },
+      {
+        "operation": "delete",
+        "existing": " of a marriage by sentence if a document subject to no contra",
+        "registered": "roofs in a single session and establishe"
+      },
+      {
+        "operation": "replace",
+        "existing": "ence if a document subject to no contradiction or exception cle",
+        "registered": "oofs in a single session and establishes "
+      },
+      {
+        "operation": "replace",
+        "existing": "to no contradiction or exception clearly establishe",
+        "registered": "in a single session and establishes a tim"
+      },
+      {
+        "operation": "replace",
+        "existing": "diction or exception clearly establishes the exi",
+        "registered": " a single session and establishes a time "
+      },
+      {
+        "operation": "delete",
+        "existing": "clearly establishes the existence of a diriment impedimen",
+        "registered": "ion and establishes a time limit of fift"
+      },
+      {
+        "operation": "replace",
+        "existing": " the existence of a diriment impediment or ",
+        "registered": "n and establishes a time limit of fifteen"
+      },
+      {
+        "operation": "delete",
+        "existing": "xistence of a diriment impediment or a def",
+        "registered": "d establishes a time limit of fifteen da"
+      },
+      {
+        "operation": "insert",
+        "existing": "tence of a diriment impediment or a defe",
+        "registered": " establishes a time limit of fifteen days"
+      },
+      {
+        "operation": "delete",
+        "existing": "nce of a diriment impediment or a defect of",
+        "registered": "tablishes a time limit of fifteen days t"
+      },
+      {
+        "operation": "delete",
+        "existing": "of a diriment impediment or a defect of legitimate form",
+        "registered": "ablishes a time limit of fifteen days to"
+      },
+      {
+        "operation": "replace",
+        "existing": "ment or a defect of legitimate form, provid",
+        "registered": "hes a time limit of fifteen days to prese"
+      },
+      {
+        "operation": "replace",
+        "existing": " or a defect of legitimate form, provided th",
+        "registered": "s a time limit of fifteen days to present"
+      },
+      {
+        "operation": "insert",
+        "existing": "defect of legitimate form, provided that",
+        "registered": " time limit of fifteen days to present the"
+      },
+      {
+        "operation": "replace",
+        "existing": "efect of legitimate form, provided that i",
+        "registered": "me limit of fifteen days to present the observ"
+      },
+      {
+        "operation": "delete",
+        "existing": "ect of legitimate form, provided that it is",
+        "registered": "t of fifteen days to present the observa"
+      },
+      {
+        "operation": "delete",
+        "existing": " legitimate form, provided that it is equall",
+        "registered": "f fifteen days to present the observatio"
+      },
+      {
+        "operation": "replace",
+        "existing": "timate form, provided that it is equally ",
+        "registered": " fifteen days to present the observations in"
+      },
+      {
+        "operation": "replace",
+        "existing": "te form, provided that it is equally certa",
+        "registered": "n days to present the observations in fav"
+      },
+      {
+        "operation": "replace",
+        "existing": "form, provided that it is equally certain th",
+        "registered": "days to present the observations in favor "
+      },
+      {
+        "operation": "delete",
+        "existing": " provided that it is equally certain that no dispe",
+        "registered": "s to present the observations in favor o"
+      },
+      {
+        "operation": "replace",
+        "existing": "at it is equally certain that no dispensation was given, or ",
+        "registered": "to present the observations in favor of t"
+      },
+      {
+        "operation": "delete",
+        "existing": "that no dispensation was given, or establis",
+        "registered": "sent the observations in favor of the bo"
+      },
+      {
+        "operation": "delete",
+        "existing": "no dispensation was given, or establishes",
+        "registered": "nt the observations in favor of the bond"
+      },
+      {
+        "operation": "insert",
+        "existing": " dispensation was given, or establishes ",
+        "registered": "t the observations in favor of the bond and "
+      },
+      {
+        "operation": "delete",
+        "existing": "dispensation was given, or establishes the l",
+        "registered": " observations in favor of the bond and t"
+      },
+      {
+        "operation": "delete",
+        "existing": "sation was given, or establishes the lack of a valid mandate of a proxy. In these cases, the formalities of the ordinary pro",
+        "registered": "bservations in favor of the bond and the"
+      },
+      {
+        "operation": "insert",
+        "existing": " formalities of the ordinary process are",
+        "registered": "ons in favor of the bond and the defense "
+      },
+      {
+        "operation": "replace",
+        "existing": "formalities of the ordinary process are o",
+        "registered": "s in favor of the bond and the defense br"
+      },
+      {
+        "operation": "delete",
+        "existing": "rmalities of the ordinary process are omitted except ",
+        "registered": "in favor of the bond and the defense bri"
+      },
+      {
+        "operation": "replace",
+        "existing": "e ordinary process are omitted except for the cit",
+        "registered": " favor of the bond and the defense briefs"
+      },
+      {
+        "operation": "delete",
+        "existing": " process are omitted except for the citation of the",
+        "registered": "avor of the bond and the defense briefs "
+      },
+      {
+        "operation": "replace",
+        "existing": "tted except for the citation of the parti",
+        "registered": "of the bond and the defense briefs of the parties,"
+      },
+      {
+        "operation": "replace",
+        "existing": "ed except for the citation of the parties and ",
+        "registered": " and the defense briefs of the parties, if "
+      },
+      {
+        "operation": "replace",
+        "existing": "ation of the parties and the intervention of the",
+        "registered": "riefs of the parties, if there are any."
+      },
+      {
+        "operation": "delete",
+        "existing": "he parties and the intervention of the defender of th",
+        "registered": "fs of the parties, if there are any."
+      },
+      {
+        "operation": "delete",
+        "existing": " intervention of the defender of the bond.",
+        "registered": " the parties, if there are any."
+      },
+      {
+        "operation": "delete",
+        "existing": "tion of the defender of the bond.",
+        "registered": "the parties, if there are any."
+      },
+      {
+        "operation": "replace",
+        "existing": "the defender of the bond.",
+        "registered": "e parties, if there are any."
+      },
+      {
+        "operation": "replace",
+        "existing": " defender of the bond.",
+        "registered": "ies, if there are any."
+      }
+    ],
+    "existing_text": "After receiving a petition proposed according to the norm of can. 1677, the judicial vicar or a judge designated by him can declare the nullity of a marriage by sentence if a document subject to no contradiction or exception clearly establishes the existence of a diriment impediment or a defect of legitimate form, provided that it is equally certain that no dispensation was given, or establishes the lack of a valid mandate of a proxy. In these cases, the formalities of the ordinary process are omitted except for the citation of the parties and the intervention of the defender of the bond.",
+    "registered_text": "The instructor, insofar as possible, collects the proofs in a single session and establishes a time limit of fifteen days to present the observations in favor of the bond and the defense briefs of the parties, if there are any.",
+    "legally_certified": false
+  }
+]

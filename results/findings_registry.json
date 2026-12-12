@@ -305,6 +305,142 @@
         ],
         "legal_inconsistency_verified": false
       }
+    },
+    {
+      "id": "edition:CIC:1008:whole:omnium_in_mentem_2009:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1008:whole:omnium_in_mentem_2009",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1009:p3:omnium_in_mentem_2009:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1009:p3:omnium_in_mentem_2009",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1086:p1:omnium_in_mentem_2009:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1086:p1:omnium_in_mentem_2009",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1108:p3:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1108:p3:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1109:whole:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1109:whole:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1111:p1:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1111:p1:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1112:p1:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1112:p1:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1116:p3:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1116:p3:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1117:whole:omnium_in_mentem_2009:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1117:whole:omnium_in_mentem_2009",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:111:whole:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:111:whole:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1124:whole:omnium_in_mentem_2009:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1124:whole:omnium_in_mentem_2009",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:1127:p1:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:1127:p1:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:112:whole:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:112:whole:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:535:p2:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:535:p2:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:750:whole:ad_tuendam_fidem_1998:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:750:whole:ad_tuendam_fidem_1998",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:868:p1i2:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:868:p1i2:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
+    },
+    {
+      "id": "edition:CIC:868:p3:de_concordia_2016:unknown-effective-date",
+      "category": "unresolved_effective_date",
+      "version_id": "CIC:868:p3:de_concordia_2016",
+      "status": "requires_publication_evidence",
+      "evidence_kind": "primary_instrument_publication_condition",
+      "legal_inconsistency_verified": false
     }
   ],
   "archived_reviews": {

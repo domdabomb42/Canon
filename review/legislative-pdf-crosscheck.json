@@ -1,0 +1,1468 @@
+{
+  "schema_version": 1,
+  "extraction_engine": "PyMuPDF",
+  "records": [
+    {
+      "canon": 1311,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1311:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        0
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1312,
+      "provision": "p1i1",
+      "language": "la",
+      "version_id": "CIC:1312:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        0
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1314,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1314:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        0
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1315,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1315:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        0
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1317,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1317:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        1
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1318,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1318:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        1
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1319,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1319:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        1
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1319,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1319:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        1
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1323,
+      "provision": "maini5",
+      "language": "en",
+      "version_id": "CIC:1323:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        2
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1324,
+      "provision": "p1i2",
+      "language": "en",
+      "version_id": "CIC:1324:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        2,
+        3
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1324,
+      "provision": "p1i6",
+      "language": "la",
+      "version_id": "CIC:1324:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        1,
+        2
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1324,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1324:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        2,
+        3
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1325,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1325:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        2
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1326,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1326:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        3
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1327,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1327:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        2
+      ],
+      "candidate_matches": [],
+      "registered_matches": [],
+      "result": "requires_visual_review",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1327,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1327:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        4
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1329,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1329:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        4
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1331,
+      "provision": "p2i1",
+      "language": "la",
+      "version_id": "CIC:1331:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        3
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1331,
+      "provision": "p2i1",
+      "language": "en",
+      "version_id": "CIC:1331:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        4,
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1331,
+      "provision": "p2i5",
+      "language": "en",
+      "version_id": "CIC:1331:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        4,
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1332,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1332:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        3
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1332,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1332:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1333,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1333:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        5,
+        6
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1333,
+      "provision": "p3i3",
+      "language": "en",
+      "version_id": "CIC:1333:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        5,
+        6
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1334,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1334:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        6
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1335,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1335:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        4
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1335,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1335:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        6
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1336,
+      "provision": "p3i6",
+      "language": "la",
+      "version_id": "CIC:1336:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        4,
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1337,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1337:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1337,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1337:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        7
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1338,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1338:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        5
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1338,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1338:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        7
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1342,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1342:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        8,
+        9
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1343,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1343:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        6
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1347,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1347:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        9
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1350,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1350:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        10
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1354,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1354:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        7,
+        8
+      ],
+      "candidate_matches": [],
+      "registered_matches": [],
+      "result": "requires_visual_review",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1355,
+      "provision": "p1i2",
+      "language": "la",
+      "version_id": "CIC:1355:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        8
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1356,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1356:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        8
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1357,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1357:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        8
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1357,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1357:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        11
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1362,
+      "provision": "p1i1",
+      "language": "la",
+      "version_id": "CIC:1362:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        9
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1362,
+      "provision": "p1i1",
+      "language": "en",
+      "version_id": "CIC:1362:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        12,
+        13
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1362,
+      "provision": "p3",
+      "language": "la",
+      "version_id": "CIC:1362:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        9
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1363,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1363:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1364,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1364:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1367,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1367:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1368,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1368:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        10
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1371,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1371:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        10
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1371,
+      "provision": "p6",
+      "language": "en",
+      "version_id": "CIC:1371:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        14
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1372,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1372:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        14
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1376,
+      "provision": "p1i2",
+      "language": "la",
+      "version_id": "CIC:1376:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1376,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1376:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1377,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1377:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1377,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1377:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        15
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1379,
+      "provision": "p1i2",
+      "language": "la",
+      "version_id": "CIC:1379:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11,
+        12
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1379,
+      "provision": "p1i2",
+      "language": "en",
+      "version_id": "CIC:1379:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        16
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1379,
+      "provision": "p4",
+      "language": "la",
+      "version_id": "CIC:1379:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11,
+        12
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1379,
+      "provision": "p5",
+      "language": "la",
+      "version_id": "CIC:1379:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        11,
+        12
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1379,
+      "provision": "p5",
+      "language": "en",
+      "version_id": "CIC:1379:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        16
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1383,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1383:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        17
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1385,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1385:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        17
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1389,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1389:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1389,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1389:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        17
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1390,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1390:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        17,
+        18
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1390,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1390:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1390,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1390:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        17,
+        18
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1392,
+      "provision": "main",
+      "language": "en",
+      "version_id": "CIC:1392:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        18
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1393,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1393:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        18
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1393,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1393:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        13
+      ],
+      "candidate_matches": [],
+      "registered_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "result": "registered_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1393,
+      "provision": "p2",
+      "language": "en",
+      "version_id": "CIC:1393:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        18
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1395,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1395:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        18,
+        19
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1395,
+      "provision": "p3",
+      "language": "la",
+      "version_id": "CIC:1395:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        13,
+        14
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1398,
+      "provision": "p1",
+      "language": "en",
+      "version_id": "CIC:1398:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        19
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1398,
+      "provision": "p1i2",
+      "language": "en",
+      "version_id": "CIC:1398:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_en",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "pdf_page_indices": [
+        19
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    },
+    {
+      "canon": 1398,
+      "provision": "p2",
+      "language": "la",
+      "version_id": "CIC:1398:whole:pascite_gregem_dei_2021",
+      "source_id": "pascite_2021_la",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "pdf_page_indices": [
+        14
+      ],
+      "candidate_matches": [
+        "document_order",
+        "sorted_order"
+      ],
+      "registered_matches": [],
+      "result": "candidate_extraction_corroborated",
+      "visual_collation_completed": false,
+      "legally_certified": false
+    }
+  ],
+  "counts": {
+    "candidate_extraction_corroborated": 64,
+    "registered_extraction_corroborated": 10,
+    "requires_visual_review": 2
+  },
+  "visual_collation_completed": false
+}

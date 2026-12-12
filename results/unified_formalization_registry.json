@@ -12,7 +12,7 @@
     "audited_project_theorems": 3251,
     "legacy_fragments": 10,
     "provisions_with_registered_amendment_selection": 15,
-    "provisions_with_registered_version_comparison": 340,
+    "provisions_with_registered_version_comparison": 341,
     "fully_certified_provisions": 0,
     "fully_certified_canons": 0
   },
@@ -21213,7 +21213,16 @@
         "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
         "alignment_status": "unreviewed_same_id",
         "registered_version_id": null,
-        "registered_version_comparison": null,
+        "registered_version_comparison": {
+          "version_id": "CIC:296:whole:prelatures_2023",
+          "languages": {
+            "la": {
+              "registered_text_sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031",
+              "candidate_matches_after_normalization": true
+            }
+          },
+          "legal_or_semantic_certification": false
+        },
         "known_amendment_instruments": [
           "prelatures_2023"
         ],
@@ -98426,7 +98435,7 @@
       "provision": "p3",
       "source": {
         "latin_sha256": "4db1be4eb475e328f0752294f37c5ecce39e3a76a0cac1455cfb3f2aaba81f18",
-        "english_sha256": "c772cdd274315f7ed152354b4b1f2eb791d2c780c90ed8b613691ca2f79e1410",
+        "english_sha256": "7aab6dc3f0cd8ba95c68965c62e4c3583dbccf05702378be7e4e53e5df8ad69a",
         "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
         "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
         "alignment_status": "unreviewed_same_id",
@@ -98440,7 +98449,7 @@
             },
             "en": {
               "registered_text_sha256": "7aab6dc3f0cd8ba95c68965c62e4c3583dbccf05702378be7e4e53e5df8ad69a",
-              "candidate_matches_after_normalization": false
+              "candidate_matches_after_normalization": true
             }
           },
           "legal_or_semantic_certification": false
@@ -98476,10 +98485,10 @@
       "provision": "p4",
       "source": {
         "latin_sha256": "ae2908c95cd0f0e12ecab3a69417ca10166ec2347d61a964261b8cd55d48f15b",
-        "english_sha256": null,
+        "english_sha256": "b625fbf99b4ed9ed3eae9ac5a709d2109559b9a0b6d4954462b60ba768972dcd",
         "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
-        "english_url": null,
-        "alignment_status": "latin_only",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
+        "alignment_status": "unreviewed_same_id",
         "registered_version_id": null,
         "registered_version_comparison": {
           "version_id": "CIC:1339:whole:pascite_gregem_dei_2021",
@@ -98490,7 +98499,7 @@
             },
             "en": {
               "registered_text_sha256": "b625fbf99b4ed9ed3eae9ac5a709d2109559b9a0b6d4954462b60ba768972dcd",
-              "candidate_matches_after_normalization": false
+              "candidate_matches_after_normalization": true
             }
           },
           "legal_or_semantic_certification": false

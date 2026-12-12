@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "canon": 1327,
+      "provision": "main",
+      "language": "la",
+      "version_id": "CIC:1327:whole:pascite_gregem_dei_2021",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "printed_page": 3,
+      "pdf_page_index": 2,
+      "visually_confirmed_reference": "1323-1326",
+      "classification": "numeric_range_typography_only",
+      "candidate_sha256": "f37c327b75cfff7aaacfe71b4e18ec1b9e715e25ecb9a48cf373eb5f5a2fadb1",
+      "registered_sha256": "88f6b2b6598e84d3dd1d4a7e62f98a876122ed3842f152e304eda00e60b74426",
+      "visual_review_scope": "disputed_numeric_reference",
+      "visual_reference_review_completed": true,
+      "legally_certified": false
+    },
+    {
+      "canon": 1354,
+      "provision": "p1",
+      "language": "la",
+      "version_id": "CIC:1354:whole:pascite_gregem_dei_2021",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "printed_page": 8,
+      "pdf_page_index": 7,
+      "visually_confirmed_reference": "1355-1356",
+      "classification": "numeric_range_typography_only",
+      "candidate_sha256": "4d3645b5bcf97aa87ee66ffceaed92722fd596a69e9616817f471e5025ee85ae",
+      "registered_sha256": "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+      "visual_review_scope": "disputed_numeric_reference",
+      "visual_reference_review_completed": true,
+      "legally_certified": false
+    }
+  ],
+  "full_pdf_collation_completed": false,
+  "legally_certified": false
+}

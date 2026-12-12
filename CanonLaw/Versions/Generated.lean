@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "42f0e87dd31c4e1ca69fd4854610cec56248c8812bdaf478655568d7b64c2a4b"
+def registrySha256 : String := "7e169e7d46d0ac840089e44e412a16cf9a51a8f3bad99c7f6ffb8517445f3d27"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },
@@ -134,7 +134,28 @@ def history : List Version := [
   { key := "CIC:1399:whole:pascite_gregem_dei_2021", provision := "CIC:1399:whole:all", effectiveDay := some 738132, supersedes := [] },
   { key := "CIC:694:whole:communis_vita_2019", provision := "CIC:694:whole:all", effectiveDay := some 737159, supersedes := [] },
   { key := "CIC:729:whole:communis_vita_2019", provision := "CIC:729:whole:all", effectiveDay := some 737159, supersedes := [] },
-  { key := "CIC:579:whole:authenticum_charismatis_2020", provision := "CIC:579:whole:all", effectiveDay := some 737739, supersedes := [] }
+  { key := "CIC:579:whole:authenticum_charismatis_2020", provision := "CIC:579:whole:all", effectiveDay := some 737739, supersedes := [] },
+  { key := "CIC:750:whole:ad_tuendam_fidem_1998", provision := "CIC:750:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1008:whole:omnium_in_mentem_2009", provision := "CIC:1008:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1009:p3:omnium_in_mentem_2009", provision := "CIC:1009:p3:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1086:p1:omnium_in_mentem_2009", provision := "CIC:1086:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1117:whole:omnium_in_mentem_2009", provision := "CIC:1117:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1124:whole:omnium_in_mentem_2009", provision := "CIC:1124:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:111:whole:de_concordia_2016", provision := "CIC:111:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:112:whole:de_concordia_2016", provision := "CIC:112:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:535:p2:de_concordia_2016", provision := "CIC:535:p2:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:868:p1i2:de_concordia_2016", provision := "CIC:868:p1:i2", effectiveDay := none, supersedes := [] },
+  { key := "CIC:868:p3:de_concordia_2016", provision := "CIC:868:p3:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1108:p3:de_concordia_2016", provision := "CIC:1108:p3:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1109:whole:de_concordia_2016", provision := "CIC:1109:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1111:p1:de_concordia_2016", provision := "CIC:1111:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1112:p1:de_concordia_2016", provision := "CIC:1112:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1116:p3:de_concordia_2016", provision := "CIC:1116:p3:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1127:p1:de_concordia_2016", provision := "CIC:1127:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:230:p1:spiritus_domini_2021", provision := "CIC:230:p1:all", effectiveDay := some 737801, supersedes := [] },
+  { key := "CIC:295:p1:prelatures_2023", provision := "CIC:295:p1:all", effectiveDay := some 738740, supersedes := [] },
+  { key := "CIC:295:p2:prelatures_2023", provision := "CIC:295:p2:all", effectiveDay := some 738740, supersedes := [] },
+  { key := "CIC:296:whole:prelatures_2023", provision := "CIC:296:whole:all", effectiveDay := some 738740, supersedes := [] }
 ]
 
 theorem canon700_before_recorded_history :

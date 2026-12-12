@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import hashlib
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -19,6 +21,50 @@ def comparable(value: str | None) -> str | None:
     return normalize(value).lstrip('. ') if value is not None else None
 
 
+
+def formatting_diagnostic(a, b):
+    if a is None or b is None:
+        return 'missing_witness'
+
+    if a == b:
+        return 'exact_match'
+
+    def normalized(value):
+        return normalize(
+            unicodedata.normalize('NFC', value)
+        )
+
+    x = normalized(a)
+    y = normalized(b)
+
+    if x == y:
+        return 'unicode_or_whitespace_difference'
+
+    if x.lstrip('. ') == y.lstrip('. '):
+        return 'leading_punctuation_difference'
+
+    if x.removesuffix('.') == y.removesuffix('.'):
+        return 'terminal_period_difference'
+
+    def compact(value):
+        return re.sub(r'\s+', '', value)
+
+    if compact(x) == compact(y):
+        return 'spacing_only_pending_visual_collation'
+
+    def dash_normalized(value):
+        return value.translate(str.maketrans({
+            '\u2010': '-',
+            '\u2011': '-',
+            '\u2013': '-'
+        }))
+
+    if compact(dash_normalized(x)) == compact(dash_normalized(y)):
+        return 'dash_typography_pending_collation'
+
+    return 'wording_difference'
+
+
 MARRIAGE_DISCREPANCIES = {
     (1672, 'main'): 'leading_parser_punctuation',
     (1679, 'main'): 'historical_english_page_wording',
@@ -33,6 +79,143 @@ MARRIAGE_DISCREPANCIES = {
 }
 
 
+
+
+
+def formatting_category(diagnostics):
+    values = set(diagnostics.values())
+
+    allowed = {
+        'exact_match',
+        'unicode_or_whitespace_difference',
+        'leading_punctuation_difference',
+        'terminal_period_difference',
+        'spacing_only_pending_visual_collation',
+        'dash_typography_pending_collation'
+    }
+
+    if not values or not values <= allowed:
+        return None
+
+    if values & {
+        'spacing_only_pending_visual_collation',
+        'dash_typography_pending_collation'
+    }:
+        return 'formatting_only_pending_visual_collation'
+
+    return 'punctuation_or_unicode_only_difference'
+
+
+def target_covers_provision(target, provision):
+    """Determine the textual scope of a recorded replacement."""
+    para = target.get('paragraph')
+    item = target.get('item')
+
+    if para is None and item is None:
+        return True
+
+    prefix = 'main' if para is None else f'p{para}'
+
+    if item is not None:
+        return provision == f'{prefix}i{item}'
+
+    return (
+        provision == prefix
+        or provision.startswith(prefix + 'i')
+    )
+
+
+def version_provisions(version):
+    """Extract only the subdivisions covered by this witness."""
+    from subdivisions import split_clauses
+
+    target = version['target']
+    canon = target['canon']
+    para = target.get('paragraph')
+    item = target.get('item')
+
+    output = {}
+
+    for witness in version['witnesses']:
+        lang = witness['language']
+        text = witness['text']
+
+        if para is None and item is None:
+            parts = split_registered_witness(text, canon, lang)
+
+        elif item is not None:
+            prefix = 'main' if para is None else f'p{para}'
+            parts = [{'id': f'{prefix}i{item}', 'text': text}]
+
+        else:
+            prefix = f'p{para}'
+
+            # Registry paragraph witnesses generally omit the
+            # paragraph marker. Supply it only for parsing.
+            marker = rf'^\s*\u00a7\s*{para}\s*[.:]\s*'
+            body = re.sub(marker, '', text, count=1)
+
+            parts = split_clauses(
+                f'\u00a7 {para}. ' + body
+            )
+
+            if not all(
+                q['id'] == prefix or
+                q['id'].startswith(prefix + 'i')
+                for q in parts
+            ):
+                raise ValueError(
+                    'Unexpected paragraph boundary: ' + version['id']
+                )
+
+        for q in parts:
+            languages = output.setdefault(q['id'], {})
+
+            if lang in languages:
+                raise ValueError(
+                    'Duplicate provision witness: ' + version['id']
+                )
+
+            languages[lang] = q['text']
+
+    return output
+
+
+def comparison_versions(versions, queries):
+    """Compare recorded witnesses without inventing applicability."""
+    grouped = defaultdict(list)
+
+    for v in versions:
+        t = v['target']
+        key = (
+            t['code'], t['canon'],
+            t.get('paragraph'), t.get('item')
+        )
+        grouped[key].append(v)
+
+    output = []
+
+    for key, records in grouped.items():
+        query = queries.get(key, {})
+        status = query.get('status', 'unresolved')
+
+        selected = [
+            v for v in records
+            if v['id'] == query.get('selected_version')
+        ]
+
+        if status == 'unique_recorded_version' and len(selected) == 1:
+            output.append((selected[0], status))
+        elif len(records) == 1:
+            # Text comparison is possible even with an unknown date.
+            output.append((records[0], status))
+        else:
+            # Do not select between ambiguous replacement histories.
+            continue
+
+    return output
+
+
 def build() -> dict:
     inventory = {int(c['id']): c for c in load('data/processed/reconciled-candidate-inventory.json')['canons']}
     mappings = {(r['canon'], r['provision']): r for r in load('review/provision-ledger.json')}
@@ -45,42 +228,118 @@ def build() -> dict:
     versions = defaultdict(list)
     for version in load('data/processed/provision_versions.json'):
         versions[version['target']['canon']].append(version)
+    queries = {}
+    for q in load('results/provision_versions.json')['queries']:
+        t = q['target']
+        key = (
+            t['code'], t['canon'],
+            t.get('paragraph'), t.get('item')
+        )
+        queries[key] = q
+
     rows = []
     backlog = []
     discrepancies = []
     for canon in sorted(affected):
         candidate = {p['id']: p for p in inventory[canon]['clauses']}
-        whole = [v for v in versions[canon] if v['target']['paragraph'] is None]
-        registered = {}
-        if whole:
-            # Multiple whole-canon instruments require explicit chronology; a date
-            # alone cannot choose between them.
-            selected = whole[0] if len(whole) == 1 else None
-            if selected:
-                for witness in selected['witnesses']:
-                    for provision in split_registered_witness(witness['text'], canon, witness['language']):
-                        registered.setdefault(provision['id'], {})[witness['language']] = provision['text']
+        registered = defaultdict(list)
+
+        for version, status in comparison_versions(
+            versions[canon], queries
+        ):
+            for provision, texts in version_provisions(version).items():
+                registered[provision].append(
+                    (version, status, texts)
+                )
+
         for provision in sorted(set(candidate) | set(registered)):
             old = candidate.get(provision)
-            new = registered.get(provision)
+            options = registered.get(provision, [])
+            new = None
+            version_id = None
+            selection_status = 'no_registered_witness_for_provision'
+            matches = {}
+            diagnostics = {}
+
+            if len(options) == 1:
+                version, selection_status, new = options[0]
+                version_id = version['id']
+            elif len(options) > 1:
+                selection_status = 'overlapping_registered_versions'
+
             if old is None:
                 category = 'missing_candidate_mapping'
+
             elif new is None:
-                category = ('requires_revision_or_deletion' if whole and len(whole) == 1
-                            else 'unresolved_source_or_version_identity')
+                covering_records = [
+                    v for v in versions[canon]
+                    if target_covers_provision(
+                        v['target'], provision
+                    )
+                ]
+
+                if not covering_records:
+                    category = 'outside_registered_textual_amendment_scope'
+                else:
+                    category = 'unresolved_source_or_version_identity'
+
             else:
-                matches = {language: comparable(old.get('latin_text' if language == 'la' else 'english_text'))
-                           == comparable(new.get(language)) for language in ('la', 'en') if new.get(language)}
+                matches = {
+                    language: comparable(
+                        old.get(
+                            'latin_text' if language == 'la'
+                            else 'english_text'
+                        )
+                    ) == comparable(new.get(language))
+                    for language in ('la', 'en')
+                    if new.get(language)
+                }
+
+                diagnostics = {
+                    language: formatting_diagnostic(
+                        old.get(
+                            'latin_text' if language == 'la'
+                            else 'english_text'
+                        ),
+                        new.get(language)
+                    )
+                    for language in ('la', 'en')
+                    if new.get(language)
+                }
+
                 if matches and all(matches.values()):
-                    category = 'corresponds_to_registered_replacement_text'
+                    category = (
+                        'corresponds_to_registered_replacement_text'
+                        if selection_status == 'unique_recorded_version'
+                        else 'registered_text_match_applicability_unresolved'
+                    )
+                elif formatting_category(diagnostics):
+                    category = formatting_category(diagnostics)
                 elif any(matches.values()):
                     category = 'language_or_extraction_discrepancy'
                 else:
                     category = 'unresolved_source_or_version_identity'
+
             mapping = mappings.get((canon, provision))
             row = {'canon': canon, 'provision': provision, 'category': category,
                    'instrument_ids': affected[canon],
-                   'registered_version_id': whole[0]['id'] if len(whole) == 1 else None,
+                   'registered_version_id': version_id,
+                   'version_selection_status': selection_status,
+                   'within_registered_textual_amendment_scope': any(
+                       target_covers_provision(v['target'], provision)
+                       for v in versions[canon]
+                   ),
+                   'legislative_history_complete': False,
+                   'language_match_results': matches,
+                   'language_formatting_diagnostics': diagnostics,
+                   'visual_collation_completed': False,
+                   'available_registered_languages': sorted(new or {}),
+                   'missing_registered_languages': sorted(
+                       {'la', 'en'} - set(new or {})
+                   ),
+                   'overlapping_version_ids': [
+                       v['id'] for v, status, texts in options
+                   ] if len(options) > 1 else [],
                    'candidate_rule_names': mapping['candidate_rules'] if mapping else [],
                    'candidate_text_present': old is not None,
                    'registered_text_present': new is not None,
@@ -105,6 +364,10 @@ def build() -> dict:
                         'canon': canon, 'provision': provision, 'language': language,
                         'registered_version_id': row['registered_version_id'],
                         'classification': classification,
+                        'formatting_diagnostic': formatting_diagnostic(
+                            candidate_text, legislative_text
+                        ),
+                        'visual_collation_completed': False,
                         'candidate_sha256': hashlib.sha256((candidate_text or '').encode()).hexdigest(),
                         'registered_sha256': hashlib.sha256(legislative_text.encode()).hexdigest(),
                         'candidate_excerpt': (candidate_text or '')[:240],
