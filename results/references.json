@@ -18555,6 +18555,51 @@
     "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html"
   },
   {
+    "source": "1423",
+    "target": "1419",
+    "paragraph": null,
+    "item": null,
+    "parse_status": "parsed",
+    "source_span": {
+      "start": 195,
+      "end": 210
+    },
+    "language": "english",
+    "surface": "cann. 1419-1421",
+    "status": "exists",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html"
+  },
+  {
+    "source": "1423",
+    "target": "1420",
+    "paragraph": null,
+    "item": null,
+    "parse_status": "parsed",
+    "source_span": {
+      "start": 195,
+      "end": 210
+    },
+    "language": "english",
+    "surface": "cann. 1419-1421",
+    "status": "exists",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html"
+  },
+  {
+    "source": "1423",
+    "target": "1421",
+    "paragraph": null,
+    "item": null,
+    "parse_status": "parsed",
+    "source_span": {
+      "start": 195,
+      "end": 210
+    },
+    "language": "english",
+    "surface": "cann. 1419-1421",
+    "status": "exists",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html"
+  },
+  {
     "source": "1425",
     "target": "1686",
     "paragraph": null,
@@ -18688,6 +18733,21 @@
     "surface": "can. 1423,",
     "status": "exists",
     "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html"
+  },
+  {
+    "source": "1439",
+    "target": "1423",
+    "paragraph": null,
+    "item": null,
+    "parse_status": "parsed",
+    "source_span": {
+      "start": 110,
+      "end": 120
+    },
+    "language": "english",
+    "surface": "Can. 1423,",
+    "status": "exists",
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html"
   },
   {
     "source": "1440",
@@ -19776,8 +19836,8 @@
     "item": null,
     "parse_status": "parsed",
     "source_span": {
-      "start": 385,
-      "end": 408
+      "start": 390,
+      "end": 413
     },
     "language": "latin",
     "surface": "cann. 1418 et 1469, § 2",
@@ -19791,8 +19851,8 @@
     "item": null,
     "parse_status": "parsed",
     "source_span": {
-      "start": 385,
-      "end": 408
+      "start": 390,
+      "end": 413
     },
     "language": "latin",
     "surface": "cann. 1418 et 1469, § 2",

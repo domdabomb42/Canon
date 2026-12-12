@@ -1,0 +1,38 @@
+857|p2|ordinaryBaptismParishGate|adultOwnParish infantParentsParish justCause|adultOwnParish or infantParentsParish or justCause|Ordinary parish location or justified departure, not sacramental validity.
+858|p2|additionalFontAuthorizationGate|localOrdinary pastorHeard faithfulConvenience|localOrdinary and pastorHeard and faithfulConvenience|Permission or order for additional font.
+860|p2|hospitalBaptismException|necessity compellingPastoralCause diocesanProvision|necessity or compellingPastoralCause or diocesanProvision|Hospital baptism exception to ordinary location rule.
+861|p1|ordinaryBaptismMinister|bishop priest deacon|bishop or priest or deacon|Ordinary minister classification.
+868|p1|ordinaryInfantBaptismLiceityConditions|parentOrSubstituteConsent foundedHope|parentOrSubstituteConsent and foundedHope|Ordinary route only, with special provisions separately.
+868|p1i2|infantDeferralSubjectToExceptions|infant whollyLackingFoundedHope deathDanger nonCatholicChristianException|infant and whollyLackingFoundedHope and not deathDanger and not nonCatholicChristianException|Deferral rule does not override exceptional routes.
+930|p2|infirmPriestApprovedTextGate|blindOrInfirm approvedMassText neededAssistanceProvided|blindOrInfirm and approvedMassText and neededAssistanceProvided|Accommodation for infirm priest, assistance when needed.
+932|p2|outsideSacredPlaceTableGate|outsideSacredPlace suitableTable cloth corporal|outsideSacredPlace and suitableTable and cloth and corporal|Local conditions for table in place of altar.
+934|p1i1|mandatoryReservationPlace|cathedralOrEquivalent parishChurch religiousHouseChurchOrOratory|cathedralOrEquivalent or parishChurch or religiousHouseChurchOrOratory|Places where reservation is required.
+934|p1i2|optionalReservationPlace|bishopChapel otherChurchOrOratory ordinaryPermission|bishopChapel or (otherChurchOrOratory and ordinaryPermission)|Permitted locations for reservation.
+934|p2|reservedEucharistCaretakerDuty|eucharistReserved|eucharistReserved|Duty to have responsible caretaker.
+934|p2|twiceMonthlyMassDuty|eucharistReserved possible|eucharistReserved and possible|Mass at least twice monthly where possible.
+958|p1|massOfferingRegisterDuty|pastorOrRector regularlyReceivesMassOfferings|pastorOrRector and regularlyReceivesMassOfferings|Special register of obligations, offerings and fulfillment.
+968|p2|religiousSuperiorConfessionFaculty|clericalPontificalInstituteOrSociety executiveGovernance subjectOrResident exception630p4|clericalPontificalInstituteOrSociety and executiveGovernance and subjectOrResident and not exception630p4|Office faculty with specified persons and exception.
+969|p2|religiousSuperiorGrantFaculty|competentSuperior968p2 priestRecipient subjectOrResident|competentSuperior968p2 and priestRecipient and subjectOrResident|Grant route for confession faculty.
+974|p2|grantingOrdinaryRevocationGlobal|grantingLocalOrdinary revokesHabitualFaculty|grantingLocalOrdinary and revokesHabitualFaculty|Revocation of granting ordinary's habitual faculty everywhere.
+974|p2|otherOrdinaryRevocationLocal|otherLocalOrdinary revokesFaculty|otherLocalOrdinary and revokesFaculty|Revocation limited to territory.
+974|p3|revocationNotificationDuty|localOrdinaryRevokes|localOrdinaryRevokes|Notify incardination ordinary or competent superior.
+974|p4|properMajorSuperiorRevocationGlobal|properMajorSuperior revokesFaculty|properMajorSuperior and revokesFaculty|Loss of faculty for members of institute everywhere.
+974|p4|otherSuperiorRevocationRestricted|otherCompetentSuperior revokesFaculty ownSubjects|otherCompetentSuperior and revokesFaculty and ownSubjects|Loss only regarding superior's subjects.
+983|p2|otherConfessionSecrecyDuty|interpreterOrOtherPerson knowledgeOfSinsFromConfession|interpreterOrOtherPerson and knowledgeOfSinsFromConfession|Independent secrecy obligation.
+984|p1|detrimentalKnowledgeUseBar|confessor usesConfessionKnowledge toPenitentDetriment|confessor and usesConfessionKnowledge and toPenitentDetriment|Prohibition irrespective of revelation risk.
+986|p1|reasonableConfessionProvisionDuty|pastoralOffice faithfulReasonablyRequest|pastoralOffice and faithfulReasonablyRequest|Provide opportunity for confession on reasonable request.
+988|p2|venialConfessionRecommendation|venialSins|venialSins|Recommendation not obligation.
+995|p1|indulgenceGrantCompetence|supremeAuthority competenceByLaw papalGrant|supremeAuthority or competenceByLaw or papalGrant|Source of competence to grant indulgences.
+1015|p2|ownSubjectOrdinationDuty|properBishop ownSubject justCause|properBishop and ownSubject and not justCause|Ordinarily ordain own subject personally.
+1015|p2|easternSubjectLiceityIndult|easternSubject apostolicIndult|easternSubject and apostolicIndult|Required indult route for Latin bishop ordaining Eastern subject; not sufficiency.
+1015|p3|letterGrantCompetentBishopOrdination|canGrantDimissorialLetters episcopalCharacter|canGrantDimissorialLetters and episcopalCharacter|Ordination competence route.
+1018|p1i1|properBishopLetterCompetence|properBishop|properBishop|Authority to give dimissorial letters.
+1018|p1i2|administratorLetterCompetence|apostolicAdministrator diocesanAdministrator consultorConsent proVicarOrPrefect relevantCouncilConsent|apostolicAdministrator or (diocesanAdministrator and consultorConsent) or (proVicarOrPrefect and relevantCouncilConsent)|Alternative competences.
+1018|p2|administratorDeniedCandidateBar|administrator predecessorDeniedAdmission|administrator and predecessorDeniedAdmission|Do not grant letters to candidate refused admission by predecessor.
+1019|p2|otherInstituteSecularNorms|otherInstituteOrSocietyCandidate|otherInstituteOrSocietyCandidate|Secular cleric norms for dimissorial letters.
+1031|p3|conferenceHigherAgeCompetence|bishopsConference higherAge|bishopsConference and higherAge|Conference may set higher minimum age.
+1031|p4|ageDispensationReserved|dispensationExceedsOneYear|dispensationExceedsOneYear|Reserved to Apostolic See.
+1032|p2|diaconalPastoralPeriodGate|studiesComplete suitablePastoralPeriodAsFixed|studiesComplete and suitablePastoralPeriodAsFixed|Prior to priestly ordination.
+1032|p3|permanentDeaconFormationGate|permanentDeaconCandidate formationComplete|permanentDeaconCandidate and formationComplete|Required formation before ordination.
+1034|p1|admissionCandidacyGate|notExempt candidateHandwrittenSignedPetition authorityWrittenAcceptance admissionRite|notExempt and candidateHandwrittenSignedPetition and authorityWrittenAcceptance and admissionRite|Admission route subject to exemption in paragraph 2.
+1035|p1|institutedMinistriesExerciseGate|lectorReceived acolyteReceived suitableExercisePeriod|lectorReceived and acolyteReceived and suitableExercisePeriod|Both ministries and suitable exercise before diaconate.

@@ -8450,6 +8450,56 @@
     "added_vectors": 0
   },
   {
+    "canon": 344,
+    "rule": "synodConvocationAndLocationCompetence",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionCompetence",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "assignments": 8,
+    "original_vectors": 8,
+    "killed_by_original": 9,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 344,
+    "rule": "synodPresidingCompetence",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 344,
+    "rule": "synodTerminationAndTransferCompetence",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
     "canon": 345,
     "rule": "specialSessionSubject",
     "assignments": 4,
@@ -23410,6 +23460,16 @@
     "added_vectors": 0
   },
   {
+    "canon": 1009,
+    "rule": "diaconalServiceMissionGrade",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
     "canon": 1010,
     "rule": "weekdayOrdinationException",
     "assignments": 2,
@@ -36410,6 +36470,16 @@
     "added_vectors": 0
   },
   {
+    "canon": 1558,
+    "rule": "impededWitnessVenueDeterminationDuty",
+    "assignments": 4,
+    "original_vectors": 4,
+    "killed_by_original": 5,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
     "canon": 1559,
     "rule": "partyPresenceGate",
     "assignments": 2,
@@ -39590,11 +39660,71 @@
     "added_vectors": 1
   },
   {
+    "canon": 1683,
+    "rule": "brieferJointConsentGate",
+    "assignments": 4,
+    "original_vectors": 4,
+    "killed_by_original": 5,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "assignments": 8,
+    "original_vectors": 8,
+    "killed_by_original": 9,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "assignments": 64,
+    "original_vectors": 14,
+    "killed_by_original": 20,
+    "surviving_original": 1,
+    "no_difference_on_grid": 0,
+    "added_vectors": 1
+  },
+  {
     "canon": 1684,
     "rule": "brieferPetitionContentsGate",
     "assignments": 16,
     "original_vectors": 10,
     "killed_by_original": 13,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "assignments": 8,
+    "original_vectors": 8,
+    "killed_by_original": 9,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionProofIndicationRequirementMet",
+    "assignments": 4,
+    "original_vectors": 4,
+    "killed_by_original": 5,
+    "surviving_original": 0,
+    "no_difference_on_grid": 0,
+    "added_vectors": 0
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionDocumentAttachmentRequirementMet",
+    "assignments": 2,
+    "original_vectors": 2,
+    "killed_by_original": 1,
     "surviving_original": 0,
     "no_difference_on_grid": 0,
     "added_vectors": 0

@@ -21,11 +21,11 @@
   },
   "book_coverage": {
     "2": {
-      "provisions": 1098,
-      "explicit_links": 1098,
+      "provisions": 1104,
+      "explicit_links": 1104,
       "automatic_hints": 0,
       "unmapped": 0,
-      "candidate_only_links": 112,
+      "candidate_only_links": 118,
       "certified": 0
     },
     "6": {

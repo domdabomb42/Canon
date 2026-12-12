@@ -1,0 +1,19 @@
+{
+  "original_unmapped_records": 84,
+  "genuine_unmapped_provisions_addressed": 82,
+  "spurious_records_replaced": 2,
+  "original_automatic_records_reviewed": 404,
+  "assessment_counts": {
+    "ok": 212,
+    "expand": 172,
+    "revise": 20
+  },
+  "legacy_candidates_excluded_from_reviewed_links": 25,
+  "new_independent_scenario_checks": 80,
+  "ledger_provisions": 3429,
+  "all_explicitly_mapped": true,
+  "fully_certified_provisions": 0,
+  "new_kernel_verified": 0,
+  "locked_bilingual_corpus_available": false,
+  "complete_semantics_certified": false
+}

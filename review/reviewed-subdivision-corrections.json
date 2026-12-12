@@ -1308,5 +1308,86 @@
       "maini3"
     ],
     "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "721": {
+    "historical": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2",
+      "p4"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2",
+      "p3"
+    ],
+    "basis": "Recorded source correction WEB-721-P3; maturity requirement numbered paragraph 3."
+  },
+  "344": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6"
+    ],
+    "basis": "Reconciled subdivision boundaries against local bilingual witnesses; candidate semantics only."
+  },
+  "1009": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "Reconciled subdivision boundaries against local bilingual witnesses; candidate semantics only."
+  },
+  "1558": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "Reconciled subdivision boundaries against local bilingual witnesses; candidate semantics only."
+  },
+  "1683": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Reconciled subdivision boundaries against local bilingual witnesses; candidate semantics only."
+  },
+  "1684": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Mitis Iudex Dominus Iesus, effective 2015-12-08."
   }
 }

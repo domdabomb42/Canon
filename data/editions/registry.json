@@ -53,6 +53,13 @@
       "encoding": "utf-8",
       "page_language": "it",
       "block_selector": "div.date"
+    },
+    "mitis_iudex_2015": {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+      "cache_path": "data/raw/instruments/mitis_iudex_2015.html",
+      "sha256": "fbfd24ba2b4e9f0895867e469af5aa38604640ba55492aa48675934e8e0b1421",
+      "page_language": "en",
+      "encoding": "utf-8"
     }
   },
   "instruments": {
@@ -146,6 +153,22 @@
           }
         }
       ]
+    },
+    "mitis_iudex_2015": {
+      "effective_date": "2015-12-08",
+      "date_basis": "explicit_calendar_date_in_instrument",
+      "date_evidence": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "slice": {
+            "paragraph_index": 41,
+            "start": 0,
+            "end": 295,
+            "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+          }
+        }
+      ],
+      "promulgation_date": null
     }
   },
   "versions": [
@@ -807,6 +830,126 @@
             }
           ],
           "text_sha256": "6c04670a35b787405b09d2fbf54b98287d082f6af20da6640cc75c68902537ea"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1675:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1675,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 72,
+              "start": 11,
+              "end": 152,
+              "sha256": "9996b11f2505d6bbefd5fc6c40b267e14e2617ce6671333ce2d05cc3fcb8021a"
+            }
+          ],
+          "text_sha256": "9996b11f2505d6bbefd5fc6c40b267e14e2617ce6671333ce2d05cc3fcb8021a"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1677:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1677,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 84,
+              "start": 10,
+              "end": 421,
+              "sha256": "f198c84529478e10582f280dbd7ad17c813d14ee47b45c287eb0a63581e5b018"
+            },
+            {
+              "paragraph_index": 86,
+              "start": 0,
+              "end": 76,
+              "sha256": "4bc5a73a1ba6eefb340f82c833e89e7eb5fd3582052fce10cb6142c0f098b2c7"
+            }
+          ],
+          "text_sha256": "adebe0e6aec1e8863c9995c2291445c3f4af15f71b806fa43e9be46ab3ec20f6"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1684:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1684,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "5",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 120,
+              "start": 11,
+              "end": 349,
+              "sha256": "70fca45eaca2585bbd063ba9b6b5dcdbe1cd8f8e5a30394448ba8383c3da0e4f"
+            }
+          ],
+          "text_sha256": "70fca45eaca2585bbd063ba9b6b5dcdbe1cd8f8e5a30394448ba8383c3da0e4f"
         }
       ]
     }

@@ -24,8 +24,8 @@ class EditionTests(unittest.TestCase):
         cls.cases = json.loads((ROOT/'tests/fixtures/version_cases.json').read_text(encoding='utf-8'))['cases']
 
     def test_primary_witnesses_and_no_invented_translation(self):
-        self.assertEqual(len(self.records), 14)
-        self.assertEqual(sum(len(v['witnesses']) for v in self.records), 26)
+        self.assertEqual(len(self.records), 17)
+        self.assertEqual(sum(len(v['witnesses']) for v in self.records), 29)
         by_id = {v['id']: v for v in self.local}
         old = by_id['CIC:700:whole:competentias_2022']
         new = by_id['CIC:700:whole:expedit_2023']
@@ -35,6 +35,28 @@ class EditionTests(unittest.TestCase):
         self.assertEqual([w['language'] for w in new['witnesses']], ['la'])
         self.assertEqual(new['supersedes'], [old['id']])
         self.assertEqual(by_id['CIC:695:p1:recognitum_2022']['effective_date'], '2022-04-26')
+
+    def test_mitis_iudex_registered_replacements(self):
+        by_id = {v['id']: v for v in self.local}
+        expected = {
+            1675: 'irreparably failed',
+            1677: 'defender of the bond',
+            1684: 'libellus introducing the briefer process'
+        }
+        for n, phrase in expected.items():
+            identifier = f'CIC:{n}:whole:mitis_iudex_2015'
+            record = by_id[identifier]
+            self.assertEqual(record['effective_date'], '2015-12-08')
+            self.assertEqual(
+                [w['language'] for w in record['witnesses']], ['en']
+            )
+            self.assertIn(phrase, record['witnesses'][0]['text'])
+            self.assertFalse(record['earlier_history_complete'])
+            before = resolve(self.records, record['target'], date(2015,12,7))
+            after = resolve(self.records, record['target'], date(2015,12,8))
+            self.assertIsNone(before['selected_version'])
+            self.assertEqual(after['selected_version'], identifier)
+            self.assertFalse(after['law_in_force_certified'])
 
     def test_magnum_principium_source_and_effective_date(self):
         record = next(v for v in self.local if v['id']=='CIC:838:whole:magnum_principium_2017')

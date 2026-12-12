@@ -1,0 +1,267 @@
+{
+  "inventory_canons": 1752,
+  "semantic_fragment_canons": 1752,
+  "pending_empty_canons": 0,
+  "lean_files_including_fixtures": 1772,
+  "independently_selected_scenarios": 38,
+  "static_import_and_forbidden_token_checks": "passed",
+  "named_theorems_in_production_candidate_modules_and_baseline": 3198,
+  "kernel_verified_new": 0,
+  "legal_certification": false
+}
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3429,
+  "explicitly_mapped_provisions": 3429,
+  "explicitly_mapped_canons": 1752,
+  "automatic_hints": 0,
+  "unmapped": 0,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}
+{
+  "rules_checked": 4122,
+  "independent_translation_assignments": 94566,
+  "original_vectors_checked": 20374,
+  "syntactic_mutants": 25459,
+  "killed_by_existing_vectors": 24930,
+  "survived_original_vectors": 525,
+  "killed_after_augmentation": 525,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 345,
+  "rules_with_weak_original_vectors": 228
+}
+{
+  "universal_boolean_instances_checked": 14038,
+  "named_generated_statements_checked": 2993,
+  "actual_fixture_statements_checked": 20719
+}
+{
+  "books": {
+    "2": {
+      "provisions": 1098,
+      "explicit": 1098,
+      "canons": 543,
+      "rules": 1285,
+      "explicit_rule_links": 1255,
+      "canons_with_explicit_links": 543
+    },
+    "3": {
+      "provisions": 153,
+      "explicit": 153,
+      "canons": 87,
+      "rules": 202,
+      "explicit_rule_links": 202,
+      "canons_with_explicit_links": 87
+    },
+    "4": {
+      "provisions": 723,
+      "explicit": 723,
+      "canons": 420,
+      "rules": 849,
+      "explicit_rule_links": 822,
+      "canons_with_explicit_links": 420
+    },
+    "5": {
+      "provisions": 112,
+      "explicit": 112,
+      "canons": 57,
+      "rules": 143,
+      "explicit_rule_links": 139,
+      "canons_with_explicit_links": 57
+    },
+    "6": {
+      "provisions": 261,
+      "explicit": 261,
+      "canons": 89,
+      "rules": 282,
+      "explicit_rule_links": 282,
+      "canons_with_explicit_links": 89
+    },
+    "7": {
+      "provisions": 715,
+      "explicit": 715,
+      "canons": 353,
+      "rules": 860,
+      "explicit_rule_links": 837,
+      "canons_with_explicit_links": 353
+    }
+  },
+  "totals": {
+    "provisions": 3062,
+    "explicit": 3062,
+    "canons": 1549,
+    "rules": 3621,
+    "explicit_rule_links": 3537,
+    "canons_with_explicit_links": 1549
+  },
+  "fully_certified_provisions": 0,
+  "scope": "Exhaustive inventory triage only, not exhaustive semantic/source review."
+}
+{
+  "independent_case_checks": 860,
+  "by_canon": {
+    "1323": 24,
+    "1324": 24,
+    "844": 608,
+    "1102": 8,
+    "1292": 72,
+    "1308": 8,
+    "1405": 64,
+    "1421": 8,
+    "1673": 4,
+    "1734": 8,
+    "1737": 8,
+    "1736": 24
+  },
+  "scope": "Finite checks of emitted generated expressions; not legal completeness or Lean kernel verification."
+}
+{
+  "independent_case_checks": 93,
+  "by_canon": {
+    "230": 2,
+    "296": 2,
+    "378": 5,
+    "399": 2,
+    "400": 2,
+    "401": 1,
+    "418": 5,
+    "450": 2,
+    "455": 4,
+    "463": 5,
+    "487": 3,
+    "490": 3,
+    "501": 4,
+    "508": 2,
+    "616": 2,
+    "638": 2,
+    "656": 4,
+    "658": 4,
+    "690": 1,
+    "694": 3,
+    "738": 2,
+    "749": 1,
+    "751": 1,
+    "766": 2,
+    "767": 3,
+    "775": 2,
+    "777": 2,
+    "785": 2,
+    "787": 1,
+    "803": 2,
+    "805": 1,
+    "808": 1,
+    "817": 2,
+    "818": 2,
+    "825": 2,
+    "826": 1,
+    "827": 1,
+    "829": 1,
+    "830": 2,
+    "831": 1,
+    "833": 3
+  },
+  "book_coverage": {
+    "2": {
+      "provisions": 1098,
+      "explicit_links": 1098,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "certified": 0
+    },
+    "3": {
+      "provisions": 153,
+      "explicit_links": 153,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "certified": 0
+    }
+  },
+  "new_kernel_verified": 0,
+  "exhaustive_semantic_certification": false
+}
+{
+  "independent_case_checks": 53,
+  "by_canon": {
+    "525": 4,
+    "695": 5,
+    "1323": 2,
+    "1324": 4,
+    "1321": 2,
+    "1331": 5,
+    "1333": 4,
+    "1335": 4,
+    "1336": 3,
+    "1338": 1,
+    "1342": 2,
+    "1344": 2,
+    "1347": 1,
+    "1358": 1,
+    "1355": 2,
+    "1362": 9,
+    "1398": 2
+  },
+  "book_coverage": {
+    "2": {
+      "provisions": 1098,
+      "explicit_links": 1098,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "candidate_only_links": 112,
+      "certified": 0
+    },
+    "6": {
+      "provisions": 261,
+      "explicit_links": 261,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "candidate_only_links": 0,
+      "certified": 0
+    }
+  },
+  "new_kernel_verified": 0,
+  "exhaustive_semantic_certification": false
+}
+{
+  "independent_case_checks": 47,
+  "book_coverage": {
+    "4": {
+      "provisions": 723,
+      "explicit_links": 723,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "certified": 0
+    },
+    "7": {
+      "provisions": 715,
+      "explicit_links": 715,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "certified": 0
+    }
+  },
+  "new_kernel_verified": 0,
+  "exhaustive_semantic_certification": false
+}
+{
+  "original_unmapped_records": 84,
+  "genuine_unmapped_provisions_addressed": 82,
+  "spurious_records_replaced": 2,
+  "original_automatic_records_reviewed": 404,
+  "assessment_counts": {
+    "ok": 212,
+    "expand": 172,
+    "revise": 20
+  },
+  "legacy_candidates_excluded_from_reviewed_links": 25,
+  "new_independent_scenario_checks": 80,
+  "ledger_provisions": 3429,
+  "all_explicitly_mapped": true,
+  "fully_certified_provisions": 0,
+  "new_kernel_verified": 0,
+  "locked_bilingual_corpus_available": false,
+  "complete_semantics_certified": false
+}
+Lean/Lake unavailable: [Errno 2] No such file or directory: 'lake'

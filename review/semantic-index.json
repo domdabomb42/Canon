@@ -23137,9 +23137,16 @@
     "definitions": [
       "agendaCompetence",
       "synodMemberElectionRatificationCompetence",
-      "synodLifecycleCompetence"
+      "synodLifecycleCompetence",
+      "synodConvocationAndLocationCompetence",
+      "synodQuestionSelectionCompetence",
+      "synodQuestionSelectionProcedureGate",
+      "synodPresidingCompetence",
+      "synodTerminationAndTransferCompetence"
     ],
-    "theorems": [],
+    "theorems": [
+      "synodQuestionSelectionProcedureGate_blocked"
+    ],
     "rules": [
       {
         "name": "agendaCompetence",
@@ -23182,6 +23189,89 @@
         "expression": "romanPontiff",
         "lean": "romanPontiff",
         "meaning": "[main] Convoke, locate, preside, conclude, transfer, suspend or dissolve.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
+      },
+      {
+        "name": "synodConvocationAndLocationCompetence",
+        "args": [
+          [
+            "romanPontiff",
+            "Bool"
+          ]
+        ],
+        "expression": "romanPontiff",
+        "lean": "romanPontiff",
+        "meaning": "[maini1] Papal competence to convoke the synod and designate its location.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
+      },
+      {
+        "name": "synodQuestionSelectionCompetence",
+        "args": [
+          [
+            "romanPontiff",
+            "Bool"
+          ]
+        ],
+        "expression": "romanPontiff",
+        "lean": "romanPontiff",
+        "meaning": "[maini3] Papal competence to determine questions for treatment.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
+      },
+      {
+        "name": "synodQuestionSelectionProcedureGate",
+        "args": [
+          [
+            "timely",
+            "Bool"
+          ],
+          [
+            "beforeCelebration",
+            "Bool"
+          ],
+          [
+            "specialLawObserved",
+            "Bool"
+          ]
+        ],
+        "expression": "timely and beforeCelebration and specialLawObserved",
+        "lean": "(timely && beforeCelebration && specialLawObserved)",
+        "meaning": "[maini3] Procedural requirements for determining questions.",
+        "grid_assignments": 8,
+        "positive_assignments": 1,
+        "fixture_cases": 8
+      },
+      {
+        "name": "synodPresidingCompetence",
+        "args": [
+          [
+            "romanPontiff",
+            "Bool"
+          ]
+        ],
+        "expression": "romanPontiff",
+        "lean": "romanPontiff",
+        "meaning": "[maini5] Papal competence to preside personally or through others.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
+      },
+      {
+        "name": "synodTerminationAndTransferCompetence",
+        "args": [
+          [
+            "romanPontiff",
+            "Bool"
+          ]
+        ],
+        "expression": "romanPontiff",
+        "lean": "romanPontiff",
+        "meaning": "[maini6] Papal competence to conclude transfer suspend or dissolve the synod.",
         "grid_assignments": 2,
         "positive_assignments": 1,
         "fixture_cases": 2
@@ -64429,7 +64519,8 @@
     "definitions": [
       "headMissionGrade",
       "recognizedOrdersGrade",
-      "ordinationRiteRequirements"
+      "ordinationRiteRequirements",
+      "diaconalServiceMissionGrade"
     ],
     "theorems": [
       "headMissionGrade_sufficient",
@@ -64497,6 +64588,21 @@
         "grid_assignments": 4,
         "positive_assignments": 1,
         "fixture_cases": 4
+      },
+      {
+        "name": "diaconalServiceMissionGrade",
+        "args": [
+          [
+            "diaconate",
+            "Bool"
+          ]
+        ],
+        "expression": "diaconate",
+        "lean": "diaconate",
+        "meaning": "[p3] Diaconal ministry in liturgy word and charity.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
       }
     ]
   },
@@ -100211,10 +100317,12 @@
     "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
     "definitions": [
       "privilegedWitnessPlaceChoice",
-      "ordinaryExaminationVenueDuty"
+      "ordinaryExaminationVenueDuty",
+      "impededWitnessVenueDeterminationDuty"
     ],
     "theorems": [
-      "ordinaryExaminationVenueDuty_blocked"
+      "ordinaryExaminationVenueDuty_blocked",
+      "impededWitnessVenueDeterminationDuty_blocked"
     ],
     "rules": [
       {
@@ -100247,6 +100355,25 @@
         "expression": "witnessExamined and not judgeDeterminesOtherwise",
         "lean": "(witnessExamined && (!judgeDeterminesOtherwise))",
         "meaning": "p1: Ordinary tribunal venue; other venue rules separately.",
+        "grid_assignments": 4,
+        "positive_assignments": 1,
+        "fixture_cases": 4
+      },
+      {
+        "name": "impededWitnessVenueDeterminationDuty",
+        "args": [
+          [
+            "distanceIllnessOrOtherImpediment",
+            "Bool"
+          ],
+          [
+            "attendanceImpossibleOrDifficult",
+            "Bool"
+          ]
+        ],
+        "expression": "distanceIllnessOrOtherImpediment and attendanceImpossibleOrDifficult",
+        "lean": "(distanceIllnessOrOtherImpediment && attendanceImpossibleOrDifficult)",
+        "meaning": "[p3] Judicial determination of examination venue; canons 1418 and 1469 paragraph 2 remain applicable.",
         "grid_assignments": 4,
         "positive_assignments": 1,
         "fixture_cases": 4
@@ -108368,11 +108495,17 @@
     "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
     "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
     "definitions": [
-      "brieferProcessGate"
+      "brieferProcessGate",
+      "brieferJointConsentGate",
+      "brieferManifestEvidenceGate",
+      "brieferDiocesanBishopCompetenceGate"
     ],
     "theorems": [
       "brieferProcessGate_blocked",
-      "brieferProcessGate_sufficient"
+      "brieferProcessGate_sufficient",
+      "brieferJointConsentGate_sufficient",
+      "brieferManifestEvidenceGate_blocked",
+      "brieferDiocesanBishopCompetenceGate_blocked"
     ],
     "rules": [
       {
@@ -108401,6 +108534,83 @@
         "grid_assignments": 16,
         "positive_assignments": 3,
         "fixture_cases": 10
+      },
+      {
+        "name": "brieferJointConsentGate",
+        "args": [
+          [
+            "jointPetition",
+            "Bool"
+          ],
+          [
+            "onePetitionOtherConsents",
+            "Bool"
+          ]
+        ],
+        "expression": "jointPetition or onePetitionOtherConsents",
+        "lean": "(jointPetition || onePetitionOtherConsents)",
+        "meaning": "[maini1] Joint petition or consent of the other spouse.",
+        "grid_assignments": 4,
+        "positive_assignments": 3,
+        "fixture_cases": 4
+      },
+      {
+        "name": "brieferManifestEvidenceGate",
+        "args": [
+          [
+            "supportedByTestimonyOrDocuments",
+            "Bool"
+          ],
+          [
+            "manifestNullity",
+            "Bool"
+          ],
+          [
+            "evidenceNeedsNoFurtherInquiry",
+            "Bool"
+          ]
+        ],
+        "expression": "supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry",
+        "lean": "(supportedByTestimonyOrDocuments && manifestNullity && evidenceNeedsNoFurtherInquiry)",
+        "meaning": "[maini2] Evidentiary conditions for briefer procedure.",
+        "grid_assignments": 8,
+        "positive_assignments": 1,
+        "fixture_cases": 8
+      },
+      {
+        "name": "brieferDiocesanBishopCompetenceGate",
+        "args": [
+          [
+            "diocesanBishop",
+            "Bool"
+          ],
+          [
+            "jointPetition",
+            "Bool"
+          ],
+          [
+            "onePetitionOtherConsents",
+            "Bool"
+          ],
+          [
+            "supportedByTestimonyOrDocuments",
+            "Bool"
+          ],
+          [
+            "manifestNullity",
+            "Bool"
+          ],
+          [
+            "evidenceNeedsNoFurtherInquiry",
+            "Bool"
+          ]
+        ],
+        "expression": "diocesanBishop and (jointPetition or onePetitionOtherConsents) and supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry",
+        "lean": "(diocesanBishop && (jointPetition || onePetitionOtherConsents) && supportedByTestimonyOrDocuments && manifestNullity && evidenceNeedsNoFurtherInquiry)",
+        "meaning": "[main] Competence of diocesan bishop under the specified briefer procedure conditions.",
+        "grid_assignments": 64,
+        "positive_assignments": 3,
+        "fixture_cases": 14
       }
     ],
     "amendment_instrument": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
@@ -108413,10 +108623,15 @@
     "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
     "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
     "definitions": [
-      "brieferPetitionContentsGate"
+      "brieferPetitionContentsGate",
+      "brieferPetitionFactsRequirementMet",
+      "brieferPetitionProofIndicationRequirementMet",
+      "brieferPetitionDocumentAttachmentRequirementMet"
     ],
     "theorems": [
-      "brieferPetitionContentsGate_blocked"
+      "brieferPetitionContentsGate_blocked",
+      "brieferPetitionFactsRequirementMet_blocked",
+      "brieferPetitionProofIndicationRequirementMet_blocked"
     ],
     "rules": [
       {
@@ -108445,6 +108660,63 @@
         "grid_assignments": 16,
         "positive_assignments": 1,
         "fixture_cases": 10
+      },
+      {
+        "name": "brieferPetitionFactsRequirementMet",
+        "args": [
+          [
+            "briefFacts",
+            "Bool"
+          ],
+          [
+            "completeFacts",
+            "Bool"
+          ],
+          [
+            "clearFacts",
+            "Bool"
+          ]
+        ],
+        "expression": "briefFacts and completeFacts and clearFacts",
+        "lean": "(briefFacts && completeFacts && clearFacts)",
+        "meaning": "[maini1] Petition facts must be brief complete and clear.",
+        "grid_assignments": 8,
+        "positive_assignments": 1,
+        "fixture_cases": 8
+      },
+      {
+        "name": "brieferPetitionProofIndicationRequirementMet",
+        "args": [
+          [
+            "proofsIndicated",
+            "Bool"
+          ],
+          [
+            "immediatelyCollectable",
+            "Bool"
+          ]
+        ],
+        "expression": "proofsIndicated and immediatelyCollectable",
+        "lean": "(proofsIndicated && immediatelyCollectable)",
+        "meaning": "[maini2] Indication of proofs immediately collectable by the judge.",
+        "grid_assignments": 4,
+        "positive_assignments": 1,
+        "fixture_cases": 4
+      },
+      {
+        "name": "brieferPetitionDocumentAttachmentRequirementMet",
+        "args": [
+          [
+            "supportingDocumentsAttached",
+            "Bool"
+          ]
+        ],
+        "expression": "supportingDocumentsAttached",
+        "lean": "supportingDocumentsAttached",
+        "meaning": "[maini3] Supporting documents attached to petition.",
+        "grid_assignments": 2,
+        "positive_assignments": 1,
+        "fixture_cases": 2
       }
     ],
     "amendment_instrument": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"

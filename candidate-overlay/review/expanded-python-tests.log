@@ -1,0 +1,8 @@
+test_mutation_counts (test_expanded_review.ExpandedReviewTests.test_mutation_counts) ... ok
+test_review_scope (test_expanded_review.ExpandedReviewTests.test_review_scope) ... ok
+test_statement_check_counts (test_expanded_review.ExpandedReviewTests.test_statement_check_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.024s
+
+OK

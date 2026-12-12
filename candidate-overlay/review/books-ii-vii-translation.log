@@ -1,0 +1,12 @@
+{
+  "rules_checked": 2356,
+  "independent_translation_assignments": 77579,
+  "original_vectors_checked": 12004,
+  "syntactic_mutants": 15159,
+  "killed_by_existing_vectors": 14824,
+  "survived_original_vectors": 331,
+  "killed_after_augmentation": 331,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 214,
+  "rules_with_weak_original_vectors": 136
+}

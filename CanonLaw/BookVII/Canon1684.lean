@@ -21,4 +21,30 @@ theorem brieferPetitionContentsGate_blocked (ordinaryContents : Bool) (clearComp
     brieferPetitionContentsGate ordinaryContents clearCompleteConciseFacts promptlyCollectableProofs false = false := by
   cases ordinaryContents <;> cases clearCompleteConciseFacts <;> cases promptlyCollectableProofs <;> decide
 
+/-- [maini1] Petition facts must be brief complete and clear. -/
+def brieferPetitionFactsRequirementMet (briefFacts : Bool) (completeFacts : Bool) (clearFacts : Bool) : Bool :=
+  (briefFacts && completeFacts && clearFacts)
+
+/- Sufficient local test: fixing clearFacts = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem brieferPetitionFactsRequirementMet_blocked (briefFacts : Bool) (completeFacts : Bool) :
+    brieferPetitionFactsRequirementMet briefFacts completeFacts false = false := by
+  cases briefFacts <;> cases completeFacts <;> decide
+
+/-- [maini2] Indication of proofs immediately collectable by the judge. -/
+def brieferPetitionProofIndicationRequirementMet (proofsIndicated : Bool) (immediatelyCollectable : Bool) : Bool :=
+  (proofsIndicated && immediatelyCollectable)
+
+/- Sufficient local test: fixing immediatelyCollectable = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem brieferPetitionProofIndicationRequirementMet_blocked (proofsIndicated : Bool) :
+    brieferPetitionProofIndicationRequirementMet proofsIndicated false = false := by
+  cases proofsIndicated <;> decide
+
+/-- [maini3] Supporting documents attached to petition. -/
+def brieferPetitionDocumentAttachmentRequirementMet (supportingDocumentsAttached : Bool) : Bool :=
+  supportingDocumentsAttached
+
 end CanonLaw.BookVII.Canon1684

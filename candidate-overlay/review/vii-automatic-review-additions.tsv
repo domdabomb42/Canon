@@ -1,0 +1,123 @@
+1422|main|definiteJudicialTermDuty|judicialVicar adjutantVicar otherJudge|judicialVicar or adjutantVicar or otherJudge|Appointment for definite period, subject to 1420 §5.
+1424|main|twoAssessorPermission|singleJudge twoAssessors uprightLife|singleJudge and twoAssessors and uprightLife|Clerics or laypersons can serve as assessors, not additional judges.
+1425|p4|continuingSingleClericalJudgePermission|firstInstance collegeImpossible conferencePermission bishopEntrusts clericalJudge|firstInstance and collegeImpossible and conferencePermission and bishopEntrusts and clericalJudge|Permission only while impossibility lasts.
+1425|p4|assessorAuditorProvisionDuty|exceptionalSingleJudge feasible|exceptionalSingleJudge and feasible|Use assessor and auditor where possible.
+1426|p1|collegialConductDuty|collegiateTribunal|collegiateTribunal|Collegial proceedings, not merely majority voting.
+1429|main|relatorDesignationDuty|collegePresident|collegePresident|Designate a judge of college to report and write sentence.
+1430|main|promoterPublicGoodDuty|promoterOfJustice|promoterOfJustice|Official obligation to protect public good.
+1432|main|bondDefenseArgumentDuty|defenderOfBond reasonableAgainstNullityOrDissolution|defenderOfBond and reasonableAgainstNullityOrDissolution|Propose and explain reasonable contrary arguments.
+1433|main|uncitedOfficialActsNull|officialRequired notCited actuallyParticipated inspectedActs ableBeforeSentence|officialRequired and notCited and not actuallyParticipated and not (inspectedActs and ableBeforeSentence)|Cure requires participation or inspection plus opportunity before judgment.
+1434|maini1|officialHearingDuty|partyHearingRequired officialParticipates expressException|partyHearingRequired and officialParticipates and not expressException|Hear participating promoter and defender if law requires hearing parties.
+1435|main|bishopOfficialAppointmentGate|bishop clericOrLay goodReputation doctorateOrLicentiate prudent zealousForJustice|bishop and clericOrLay and goodReputation and doctorateOrLicentiate and prudent and zealousForJustice|Qualification and competent appointment for promoter and defender.
+1436|p1|dualOfficePermittedInDifferentCases|samePerson bothOffices sameCase|samePerson and bothOffices and not sameCase|Dual office permitted; same-case prohibition retained.
+1437|p1|notaryParticipationDuty|judicialProcess|judicialProcess|Participation independently of signature validity.
+1438|maini2|metropolitanFirstInstanceAppeal|metropolitanFirstInstance stableDesignation seeApproval noRotaException|metropolitanFirstInstance and stableDesignation and seeApproval and noRotaException|Appeal to designated tribunal approved by See.
+1438|maini3|religiousAppealRoute|provincialSuperior supremeModeratorForum localAbbot congregationAbbotForum noRotaException|noRotaException and ((provincialSuperior and supremeModeratorForum) or (localAbbot and congregationAbbotForum))|Two distinct religious second-instance forums.
+1439|p1|approvedCommonSecondInstance|interdiocesanFirstInstance differentArchdioceses seeApproval|interdiocesanFirstInstance and differentArchdioceses and seeApproval|Conference erection of common second instance with approval; broader §2 separate.
+1441|main|sameFormationSecondInstanceDuty|secondInstance|secondInstance|Same method of constitution as first instance, subject to collegial exception.
+1442|main|papalJudicialRoute|romanPontiff personal ordinaryApostolicTribunal delegatedJudge|romanPontiff and (personal or ordinaryApostolicTribunal or delegatedJudge)|Personal, ordinary or delegated judgment.
+1444|p1i1|rotaSecondInstanceRoute|ordinaryFirstInstanceJudgment legitimateAppealToSee|ordinaryFirstInstanceJudgment and legitimateAppealToSee|Second-instance route independently of higher-instance route.
+1445|p2|signaturaOtherAdministrativeCompetence|administrativeControversy papalReferral dicasteryReferral curialCompetenceConflict|(administrativeControversy and (papalReferral or dicasteryReferral)) or curialCompetenceConflict|Other administrative referrals and interdicastery competence conflicts.
+1446|p2|equitableResolutionAssistanceDuty|hopeOfFavorableOutcome judge|hopeOfFavorableOutcome and judge|Assist parties and suggest suitable means, including mediation.
+1447|main|priorParticipantLaterRoleInvalid|judge promoter defender procurator advocate witness expert sameCase otherInstance decidingJudgeOrAssessor|(judge or promoter or defender or procurator or advocate or witness or expert) and sameCase and otherInstance and decidingJudgeOrAssessor|Enumerated prior roles, same case and later instance.
+1448|p1|kinshipRecusalDuty|consanguinityOrAffinity directLine collateralLine degree:n|consanguinityOrAffinity and (directLine or (collateralLine and degree <= 4))|Any direct degree or collateral through fourth degree.
+1448|p1|otherInterestRecusalDuty|trusteeship guardianship closeAcquaintance greatAnimosity profit lossAvoidance|trusteeship or guardianship or closeAcquaintance or greatAnimosity or profit or lossAvoidance|Nonkinship statutory conflicts.
+1450|main|gradePreservationDuty|objectionAccepted|objectionAccepted|Replace persons without changing instance grade.
+1451|p2|priorActValidityFromObjection|actBeforeObjection|actBeforeObjection|Objection itself does not invalidate prior acts.
+1452|p1|privateProceedingRequestRequired|privatePersonsAlone|privatePersonsAlone|Private-only case may proceed only at party request.
+1453|main|secondInstanceTimeTarget|months:n|months <= 6|Six-month target, subject to justice; not nullity threshold.
+1453|main|promptAdjudicationDuty|judgeOrTribunal|judgeOrTribunal|Expedite without prejudice to justice.
+1457|p1|additionalJudicialSanctionGround|unsupportedCompetenceAndDecision secrecyBreach harmToLitigants malice grossNegligence|unsupportedCompetenceAndDecision or secrecyBreach or (harmToLitigants and (malice or grossNegligence))|Competent authority may penalize including deprivation of office.
+1458|main|defaultRegistrationOrderDuty|noExpeditedDecree|noExpeditedDecree|Default order of presentation and registration.
+1459|p1|exOfficioNullityDeclarationPermission|nullityProducingDefect|nullityProducingDefect|Judge can raise defect independently.
+1460|p3|injuredPartyIncompetenceAppeal|judgeFoundIncompetent injuredParty appellateTribunal usefulDays:n|judgeFoundIncompetent and injuredParty and appellateTribunal and usefulDays <= 15|Forum and standing plus deadline.
+1462|p1|latePeremptoryExceptionStillAdmissible|litisFinitaException lateProposal|litisFinitaException and lateProposal|Cannot reject merely because late; expenses separately mandatory.
+1462|p1|latePeremptoryExpensesDuty|litisFinitaException lateProposal provedNoMaliciousDelay|litisFinitaException and lateProposal and not provedNoMaliciousDelay|Expenses owed unless absence of malicious delay proved.
+1471|main|originalLanguageTranslationDuty|languageUnknown|languageUnknown|Record original statements and add translation.
+1471|main|accessibilityInterpreterDuty|speechOrHearingImpediment judgePrefersWrittenAnswer|speechOrHearingImpediment and not judgePrefersWrittenAnswer|Interpreter required unless judge chooses written answers.
+1473|main|verbatimReadingAttestationDuty|signatureRequired unableOrUnwilling|signatureRequired and unableOrUnwilling|Judge and notary attest verbatim reading and refusal/inability.
+1475|p1|retainPrivateDocumentCopyDuty|completedTrial privateDocument|completedTrial and privateDocument|Retain copy while returning original.
+1476|main|universalTrialStandingPrinciple|person|person|Baptism not necessary for right to bring action; representation rules separate.
+1478|p3|youngerMinorCuratorRoute|spiritualOrConnectedCase useOfReason completedYears:n|spiritualOrConnectedCase and useOfReason and completedYears < 14|Judicial curator for rational minor under fourteen, no parental consent needed.
+1478|p3|minorNoParentalConsentRule|minor spiritualOrConnectedCase useOfReason|minor and spiritualOrConnectedCase and useOfReason|Both personal and judicial curator routes exclude parental consent condition.
+1479|main|civilCuratorAdmissionPermission|civilCurator admissible bishopHeardIfPossible|civilCurator and admissible and bishopHeardIfPossible|Possible bishop consultation precedes discretionary admission.
+1482|p1|singleProcuratorDefault|oneProcurator|oneProcurator|Default one, just cause for multiple in §2.
+1483|main|procuratorBasicQualification|major goodReputation|major and goodReputation|Separate procurator from advocate requirements.
+1483|main|advocateDegreeOrExpertiseGate|major goodReputation catholicOrBishopException doctorate trulyExpert bishopApproved|major and goodReputation and catholicOrBishopException and (doctorate or trulyExpert) and bishopApproved|Doctorate or actual expertise alternatives.
+1484|p2|lateMandateActNoForce|procuratorAdmittedBeforeMandate authenticMandateWithinPeremptoryTime|procuratorAdmittedBeforeMandate and not authenticMandateWithinPeremptoryTime|No force of act if authentic mandate not duly presented in time.
+1485|main|listedSpecialMandateRequired|renounceAction renounceInstance renounceActs settlement bargain arbitration otherLegalRequirement|renounceAction or renounceInstance or renounceActs or settlement or bargain or arbitration or otherLegalRequirement|Concrete statutory categories.
+1488|p1|feeMisconductFinePermission|briberySettlement excessiveProfitAgreement shareInDisputedObject|briberySettlement or excessiveProfitAgreement or shareInDisputedObject|Judge may fine; bishop may suspend advocate.
+1488|p1|repeatedFeeMisconductRemovalPermission|advocate repeatedMisconduct presidingBishop|advocate and repeatedMisconduct and presidingBishop|Removal from list possible on recurrence.
+1489|main|officeBetrayalAdditionalPenaltyDuty|advocateOrProcurator betraysOffice|advocateOrProcurator and betraysOffice|Fine or other suitable penalty in addition to suspension.
+1490|main|stableRepresentativeStipendDuty|stableTribunalRepresentative|stableTribunalRepresentative|Tribunal pays stipend; serves electing parties especially marriage matters.
+1492|p1|ordinaryActionExtinction|statusAction prescriptionComplete otherLegitimateExtinction|not statusAction and (prescriptionComplete or otherLegitimateExtinction)|Status actions excluded from extinction.
+1494|p1|counterclaimForumGate|respondentAgainstPetitioner sameJudge sameTrial connectedOrDiminishesClaim|respondentAgainstPetitioner and sameJudge and sameTrial and connectedOrDiminishesClaim|Forum and parties, subject to time rule 1463 and no recursive counterclaim.
+1495|main|counterclaimOriginalJudgeDespiteRelativeDefect|counterclaim originalJudge absoluteCompetence|counterclaim and originalJudge and absoluteCompetence|Relative incompetence or limited delegation no bar; 1406 absolute bar retained.
+1496|p1|sequestrationWith1498Exception|probableRight heldByOther threatOfDamage alternativeRepair suitableSecurity|probableRight and heldByOther and threatOfDamage and not (alternativeRepair and suitableSecurity)|Entitlement with express 1498 limitation.
+1497|p1|loanSecurityWith1498Exception|loanSecurity clearCreditorRight alternativeRepair suitableSecurity|loanSecurity and clearCreditorRight and not (alternativeRepair and suitableSecurity)|Permission with 1498 limitation.
+1499|main|conditionalDamageSecurityPermission|sequestrationOrRestraint proposedAdvanceCondition|sequestrationOrRestraint and proposedAdvanceCondition|Judge may impose advance obligation to compensate if claim ultimately not proved; actual duty depends on order and outcome.
+1500|main|possessorySitusLawDuty|possessoryAction localSitusLaw|possessoryAction and localSitusLaw|Nature and force of action governed by object location's civil law.
+1507|p3|appearanceRecordDuty|partiesActuallyAppearToPursueCase|partiesActuallyAppearToPursueCase|Notary records actual appearance despite no citation.
+1508|p2|petitionAttachmentDuty|citation graveCause judicialWithholding untilDeposition|citation and not (graveCause and judicialWithholding and untilDeposition)|Only delay up to deposition is exceptional.
+1521|main|abatementByLaw|statutoryAbatementConditions|statutoryAbatementConditions|Operates against all persons including minors; declaration not constitutive.
+1521|main|abatementNegligentRepresentativeIndemnity|abatement representativeFailedProveNonnegligence|abatement and representativeFailedProveNonnegligence|Right to seek indemnity, not automatic award.
+1522|main|proceduralActsExtinguished|abatement proceduralAct|abatement and proceduralAct|Merits reuse distinct from extinguished procedural acts.
+1522|main|extraneousMeritsDocumentOnly|abatement extraneousParty meritsAct|abatement and extraneousParty and meritsAct|For outsiders only documentary force.
+1525|main|acceptedRenunciationAbatementEffects|judgeAcceptedRenunciation actRenounced|judgeAcceptedRenunciation and actRenounced|Abatement effects for renounced acts.
+1528|main|alternativeTestimonyModeGate|refusesAppearance judgeDesignatedLayperson publicNotary otherLegitimateMode|refusesAppearance and (judgeDesignatedLayperson or publicNotary or otherLegitimateMode)|Different authorized declaration routes.
+1530|main|partyQuestioningPermission|judge party|judge and party|General discretionary power distinct from mandatory interrogation.
+1548|p2|respondingWitnessExemption|protectedMinistryOrProfessionalSecrecy specifiedGraveHarm|protectedMinistryOrProfessionalSecrecy or specifiedGraveHarm|Two item grounds subject to 1550, not universal witness incapacity.
+1550|p2|participantWitnessIncapacity|party representative judge assistant advocate otherCaseAssistant|party or representative or judge or assistant or advocate or otherCaseAssistant|Process participants excluded; case-specific role assumed.
+1550|p2|confessionOccasionNoIndicium|heardOnOccasionOfConfession|heardOnOccasionOfConfession|Such knowledge cannot even serve as indication of truth.
+1554|main|ordinaryWitnessNameDisclosureDuty|noGraveDifficulty|noGraveDifficulty|Names communicated before examination; delayed rule separate.
+1557|main|citedWitnessResponseCompliance|properlyCited appears informsJudgeReasonForAbsence|not properlyCited or appears or informsJudgeReasonForAbsence|Alternative obligations, not automatic sanction.
+1559|main|representativeWitnessAttendance|advocateOrProcurator secretExaminationRequired|advocateOrProcurator and not secretExaminationRequired|Representatives normally attend unless judge decrees secrecy.
+1559|main|partyWitnessAttendanceWithSpecialLaw|judgeAdmitsParty noSpecialExclusion|judgeAdmitsParty and noSpecialExclusion|Subject to marriage-party exclusion 1677 §2.
+1561|main|examinerRoleGate|judge delegate auditor|judge or delegate or auditor|Questioning by judge, delegate or auditor.
+1561|main|questionsThroughExaminerDuty|additionalQuestion noDifferentParticularLaw|additionalQuestion and noDifferentParticularLaw|Parties/officials submit questions through examiner, not direct questioning.
+1563|main|witnessKnowledgeInquiryDuty|caseSpecificQuestion|caseSpecificQuestion|Ask precise source and time of acquired knowledge.
+1567|p2|recordedResponseSignatureDuty|recordingUsed signaturePossible|recordingUsed and signaturePossible|Sign transcribed responses if possible.
+1569|p1|transcriptCorrectionOpportunityDuty|examinationConcluded|examinationConcluded|Read or replay record and allow additions, deletions, corrections, changes.
+1578|p2|expertIdentityMethodBasisReportGate|identityEvidence method argumentsForConclusion|identityEvidence and method and argumentsForConclusion|All three report contents needed.
+1584|main|humanPresumptionClassification|probableConjecture judgeFormulates|probableConjecture and judgeFormulates|Human presumption differs from presumption established by law.
+1587|main|incidentalQuestionScope|trialBegunByCitation relatedQuestion materialToPrincipalIssue|trialBegunByCitation and relatedQuestion and materialToPrincipalIssue|Even if not expressly in initiating libellus; relates to principal disposition.
+1588|main|incidentalSubmissionMode|competentPrincipalJudge connectionIndicated written oral|competentPrincipalJudge and connectionIndicated and (written or oral)|Either oral or written submission.
+1589|p1|promptIncidentalDecisionDuty|incidentalPetitionReceived partiesHeard|incidentalPetitionReceived and partiesHeard|Decide promptly foundation and connection; if admitted choose sentence or decree.
+1590|p1|incidentalOralProcessDefault|incidentalQuestionBySentence judgeChoosesOtherwiseForGravity|incidentalQuestionBySentence and not judgeChoosesOtherwiseForGravity|Oral, not ordinary contentious process default.
+1591|main|interlocutoryReformScope|beforePrincipalCaseEnds decreeOrInterlocutory justReason partiesHeard|beforePrincipalCaseEnds and decreeOrInterlocutory and justReason and partiesHeard|Party request or ex officio; definitive force interactions separately assessed.
+1593|p2|absentRespondentChallengePermission|respondentAbsentBeforeDecision|respondentAbsentBeforeDecision|Challenge generally possible, subject to appeal rules; special nullity grounds separate.
+1595|p1|absenceIndemnificationDuty|absent noProvedJustImpediment indemnityNecessary|absent and noProvedJustImpediment and indemnityNecessary|Compensate other party if necessary, in addition to expenses caused by absence.
+1596|p1|interventionInterestRoleGate|interest principalRightsDefense accessoryHelp|interest and (principalRightsDefense or accessoryHelp)|Any instance, distinct from §2 libellus timing and 1729 first-grade restriction.
+1598|p1|actDisclosureDuty|proofsCollected unknownAct publicGoodCase mostGraveDanger defenseRightIntact judicialRestriction|proofsCollected and unknownAct and not (publicGoodCase and mostGraveDanger and defenseRightIntact and judicialRestriction)|Ordinary disclosure under nullity sanction; limited exception by decree.
+1598|p1|advocateCopyPermission|advocateRequestsCopy|advocateRequestsCopy|Copy discretionary, restricted-act exception remains.
+1603|p2|equalSecondReplyBenefit|secondReplyGrantedToOtherParty|secondReplyGrantedToOtherParty|Automatically equivalent grant to both parties.
+1605|main|oralDebateNotaryRecordDuty|oralDebate judgeOrders partyRequests judgeConsents|oralDebate and (judgeOrders or (partyRequests and judgeConsents))|Record discussion and conclusions under statutory trigger.
+1608|p1|moralCertaintyRequirement|sentenceToBePronounced|sentenceToBePronounced|Moral certainty needed; §4 lack-of-proof disposition distinct from affirmative merits finding.
+1612|p4|sentenceClosingContentsGate|date place judgeOrAllJudgesSigned notarySigned|date and place and judgeOrAllJudgesSigned and notarySigned|Required final contents; do not equate every omission with irremediable nullity.
+1616|p1|correctionDecreeAppendDuty|correctionOrCompletionOrdered partiesHeard|correctionOrCompletionOrdered and partiesHeard|Append decree to sentence; party request or ex officio.
+1630|p1|appealIntroductionForumDeadlineGate|beforeSentencingJudge usefulDaysFromPublicationNotice:n|beforeSentencingJudge and usefulDaysFromPublicationNotice <= 15|Peremptory fifteen useful days before original judge.
+1631|main|appealDisputeOralProcessDuty|appealRightDisputed appellateTribunal|appealRightDisputed and appellateTribunal|Prompt determination through oral contentious norms.
+1633|main|appealPursuitLongerTimeException|originalJudgeExtended withinExtendedTime|originalJudgeExtended and withinExtendedTime|Longer term is specific exception to one-month default.
+1634|p2|sentenceCopyImpedimentNoticeDuty|unableObtainCopyWithinUsefulTime|unableObtainCopyWithinUsefulTime|Notify appellate judge, who orders production promptly.
+1637|p3|incidentalAppealExceptionToOrdinaryDeadline|otherGrounds noticeDays:n|otherGrounds and noticeDays <= 15|Incidental appeal allowed despite ordinary time elapsed.
+1639|p1|appellateJoinderSubjectGate|confirmation totalRevision partialRevision|confirmation or totalRevision or partialRevision|Ordinary appellate issue scope; marriage special rule under 1680 §4.
+1644|p1|newPresentationDecisionDeadline|newGraveProofsSubmitted months:n|newGraveProofsSubmitted and months <= 1|Appellate tribunal decides admission by decree within month.
+1646|p1|firstThreeRestitutioForumGate|firstThreeGrounds originalJudge monthsFromAwareness:n|firstThreeGrounds and originalJudge and monthsFromAwareness <= 3|First three grounds and correct forum/time anchor, minor suspension §3.
+1647|p1|restitutioInitialExecutionSuspension|restitutioPetition executionAlreadyBegun|restitutioPetition and not executionAlreadyBegun|Suspension only before execution starts; §2 anti-delay exception.
+1649|p2|sameJudgeExpenseRecourseGate|sameJudge days:n|sameJudge and days <= 15|No separate appeal; adjustment by same judge.
+1650|p2|provisionalExecutionAuthorityGate|sentencingJudge appellateJudge appealProposed justCauseOrSupport guaranteesIfWarranted|(sentencingJudge or (appellateJudge and appealProposed)) and justCauseOrSupport and guaranteesIfWarranted|Ex officio or party request; not automatic enforcement.
+1655|p2|personalExecutionTimeSettingDuty|personalPerformanceOrdered|personalPerformanceOrdered|Judge considers nature and difficulty within statutory range.
+1661|p1|oralHearingCitationDuty|responsePeriodsElapsed|responsePeriodsElapsed|Examine acts, establish doubt, cite for hearing within thirty days.
+1677|p1i1|marriageExaminationAttendanceRight|bondDefender representative involvedPromoter permittedUnder1559|(bondDefender or representative or involvedPromoter) and permittedUnder1559|2015 attendance at parties/witnesses/experts examinations.
+1677|p1i2|marriageUnpublishedActsInspectionRight|bondDefender representative involvedPromoter|bondDefender or representative or involvedPromoter|2015 access to acts even unpublished and submitted documents.
+1685|main|brieferVicarDesignationCitationDuty|brieferProcess|brieferProcess|Vicar sets doubt, names instructor/assessor and cites required participants.
+1686|main|singleSessionEvidenceDuty|brieferInstruction feasible|brieferInstruction and feasible|Collect evidence in one session insofar as possible.
+1699|p1|competentNonconsummationPetitionRecipient|bishopOfPetitionerDomicileOrQuasi|bishopOfPetitionerDomicileOrQuasi|Competent to accept petition, duty to instruct if well founded.
+1701|p2|legalRepresentativeNotAdmitted|nonconsummationProcess legalRepresentative|nonconsummationProcess and legalRepresentative|Expert assistance exception not general representation.
+1702|main|compatibleEvidenceRulesDuty|nonconsummationInstruction ordinaryOrNullityEvidenceRule compatiblePossible|nonconsummationInstruction and ordinaryOrNullityEvidenceRule and compatiblePossible|Evidence rules apply as far as compatible with nature.
+1703|p1|nonconsummationPublicationBar|nonconsummationProcess publicationOfActs|nonconsummationProcess and publicationOfActs|No general publication, specific prudent notice retained.
+1704|p1|instructorReportTransmissionDuty|instructionComplete|instructionComplete|Instructor sends all acts and appropriate report to bishop.
+1706|main|dispensationRescriptNoticeDuty|bishopReceivesRescript|bishopReceivesRescript|Notify parties and order pastors of marriage and baptism places to record promptly.
+1723|p2|appointedDefenseContinues|courtAppointedAdvocate accusedAppointsOwn|courtAppointedAdvocate and not accusedAppointsOwn|Remains until accused appoints own.
+1728|p2|accusedOathAdministrationBar|accusedInPenalTrial|accusedInPenalTrial|Independent prohibition of oath administration.
+1730|p2|deferredDamagesAdjudicationDuty|deferredDamages penalSentenceRendered acquittal removesReparationDuty|deferredDamages and penalSentenceRendered and not (acquittal and removesReparationDuty)|Proceed despite challenge or acquittal not eliminating damages duty.

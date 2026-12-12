@@ -43,4 +43,8 @@ theorem ordinationRiteRequirements_blocked (impositionOfHands : Bool) :
     ordinationRiteRequirements impositionOfHands false = false := by
   cases impositionOfHands <;> decide
 
+/-- [p3] Diaconal ministry in liturgy word and charity. -/
+def diaconalServiceMissionGrade (diaconate : Bool) : Bool :=
+  diaconate
+
 end CanonLaw.BookIV.Canon1009

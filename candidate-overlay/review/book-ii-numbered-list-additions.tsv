@@ -1,0 +1,33 @@
+364|maini1|legateReportingDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Report local church circumstances and pastoral matters to Apostolic See.
+364|maini2|legateBishopAssistanceDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Assist bishops while respecting legitimate episcopal power.
+364|maini3|legateConferenceCooperationDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Maintain relations and assist conference.
+364|maini5|legatePeoplesCooperationDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Foster development and cooperation of peoples.
+364|maini6|legateInterreligiousCooperationDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Collaborate with bishops in ecumenical and interreligious relations.
+364|maini7|legateCivilMissionDefenseDuty|papalLegate withinJurisdiction|papalLegate and withinJurisdiction|Protect mission before civil authorities in cooperation with bishops.
+364|maini8|legateMandateExecutionDuty|papalLegate apostolicMandate|papalLegate and apostolicMandate|Exercise additional faculties and mandates.
+441|maini1|plenaryCouncilConvocationCompetence|conference plenaryCouncil|conference and plenaryCouncil|Conference convokes plenary council.
+441|maini2|plenaryCouncilVenueGate|conference venueWithinTerritory|conference and venueWithinTerritory|Conference selects venue within territory.
+441|maini4|plenaryCouncilAgendaCompetence|conference plenaryCouncil|conference and plenaryCouncil|Set agenda, dates and duration; postpone, extend and conclude.
+458|maini2|secretariatNeighborDocumentDuty|generalSecretariat transmissionDeterminedByPlenaryOrPermanentCouncil|generalSecretariat and transmissionDeterminedByPlenaryOrPermanentCouncil|Communicate designated documents to neighboring conferences.
+484|maini1|notaryActsDraftingDuty|notary matterRequiresNotary|notary and matterRequiresNotary|Prepare acts and instruments concerning relevant juridical business.
+484|maini2|notaryRecordFormalitiesDuty|notary recordsProceedings|notary and recordsProceedings|Faithful record signed with place and date.
+497|maini1|presbyteralCouncilElectedComponent|presbyteralCouncil freeElectionAccordingToLawStatutes|presbyteralCouncil and freeElectionAccordingToLawStatutes|Approximately half freely elected by priests; no exact fraction inferred.
+497|maini2|presbyteralCouncilExOfficioComponent|priest officeSpecifiedByStatutes|priest and officeSpecifiedByStatutes|Statutory ex officio membership.
+542|maini1|jointParishPriestQualification|priest qualifications521|priest and qualifications521|Apply pastor qualification requirements to each joint priest.
+542|maini2|jointParishPriestAppointmentGate|appointmentOrInstitution cc522524Observed|appointmentOrInstitution and cc522524Observed|Observe appointment norms; possession separately required.
+542|maini3|jointParishModeratorPossessionGate|moderator possession527Observed|moderator and possession527Observed|Moderator follows c.527 §2 possession route.
+656|maini1|temporaryProfessionAgeGate|age:n|age >= 18|Age minimum for validity.
+656|maini2|temporaryProfessionNovitiateGate|validNovitiate|validNovitiate|Validly completed novitiate.
+656|maini3|temporaryProfessionAdmissionGate|competentSuperiorAdmission freeAdmission councilVote|competentSuperiorAdmission and freeAdmission and councilVote|Free admission by competent superior with council vote.
+656|maini4|temporaryProfessionFreeExpressionGate|expressProfession force graveFear fraud|expressProfession and not (force or graveFear or fraud)|Express profession free from listed defects.
+656|maini5|temporaryProfessionReceptionGate|legitimateSuperiorOrDelegate reception|legitimateSuperiorOrDelegate and reception|Reception by legitimate superior or delegate.
+658|maini1|perpetualProfessionAgeGate|age:n|age >= 21|Age minimum for validity.
+658|maini2|perpetualProfessionPriorDurationGate|temporaryYears:n anticipationLawful|temporaryYears >= 3 or anticipationLawful|At least three years temporary profession unless lawful anticipation under c.657 §3.
+697|maini1|dismissalEvidenceCollectionDuty|majorSuperior dismissalProceedings|majorSuperior and dismissalProceedings|Gather or supplement evidence after council consultation.
+706|maini1|religiousBishopAfterRenunciationUse|religiousBishop lostOwnershipByProfession|religiousBishop and lostOwnershipByProfession|Use, usufruct and administration of newly received goods; title belongs to specified entity.
+706|maini1|religiousBishopParticularChurchOwnership|religiousBishop lostOwnershipByProfession diocesanOrEquivalent|religiousBishop and lostOwnershipByProfession and diocesanOrEquivalent|Property acquired for particular church under specified route.
+706|maini2|religiousBishopRetainedOwnershipRecovery|religiousBishop retainedOwnershipByProfession|religiousBishop and retainedOwnershipByProfession|Recovers use, usufruct and administration of former goods; later acquisitions his own.
+236|maini1|youngDeaconResidentialFormationGate|youngCandidate formationHouse bishopGraveException|youngCandidate and (formationHouse or bishopGraveException)|Formation house route unless bishop grave reason; duration distinct.
+269|maini1|incardinationChurchNeedSupportGate|needOrAdvantage decentSupport|needOrAdvantage and decentSupport|Church need or advantage and provision for decent support.
+269|maini2|incardinationDocumentGate|lawfulExcardinationProof suitableTestimonials|lawfulExcardinationProof and suitableTestimonials|Documents and testimonials, secrecy if necessary.
+269|maini3|incardinationWrittenIntentGate|clericWrittenDeclaration serviceNewChurch|clericWrittenDeclaration and serviceNewChurch|Written intention to serve new church under law.

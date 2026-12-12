@@ -1,0 +1,13 @@
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3255,
+  "explicitly_mapped_provisions": 1725,
+  "explicitly_mapped_canons": 764,
+  "automatic_hints": 985,
+  "unmapped": 545,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}
+Completion gate failed: authoritative subdivision, semantic, kernel and legal-review certifications remain incomplete.

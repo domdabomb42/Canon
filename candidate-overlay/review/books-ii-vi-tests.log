@@ -1,0 +1,19 @@
+test_every_provisional_record_has_candidate (test_books_ii_iii_review.BookIIIIIReviewTests.test_every_provisional_record_has_candidate) ... ok
+test_lean (test_books_ii_iii_review.BookIIIIIReviewTests.test_lean) ... skipped 'Lean/Lake unavailable'
+test_source_status_not_certified (test_books_ii_iii_review.BookIIIIIReviewTests.test_source_status_not_certified) ... ok
+test_explicit_candidate_coverage (test_books_ii_vi_review.BookIIVIReviewTests.test_explicit_candidate_coverage) ... ok
+test_lean (test_books_ii_vi_review.BookIIVIReviewTests.test_lean) ... skipped 'Lean/Lake unavailable'
+test_uncertainty (test_books_ii_vi_review.BookIIVIReviewTests.test_uncertainty) ... ok
+test_rule_triage (test_books_ii_vii_review.BooksReviewTests.test_rule_triage) ... ok
+test_scenarios (test_books_ii_vii_review.BooksReviewTests.test_scenarios) ... ok
+test_triage (test_books_ii_vii_review.BooksReviewTests.test_triage) ... ok
+test_fixtures (test_canon_candidate_batch.CandidateBatchTests.test_fixtures) ... skipped 'Lean/Lake unavailable; full verifier remains fail-closed'
+test_inventory (test_canon_candidate_batch.CandidateBatchTests.test_inventory) ... ok
+test_mutation_counts (test_expanded_review.ExpandedReviewTests.test_mutation_counts) ... ok
+test_review_scope (test_expanded_review.ExpandedReviewTests.test_review_scope) ... ok
+test_statement_check_counts (test_expanded_review.ExpandedReviewTests.test_statement_check_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.086s
+
+OK (skipped=3)

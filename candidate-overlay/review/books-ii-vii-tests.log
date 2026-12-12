@@ -1,0 +1,16 @@
+test_mutation_counts (test_expanded_review.ExpandedReviewTests.test_mutation_counts) ... ok
+test_review_scope (test_expanded_review.ExpandedReviewTests.test_review_scope) ... ok
+test_statement_check_counts (test_expanded_review.ExpandedReviewTests.test_statement_check_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+OK
+test_rule_triage (test_books_ii_vii_review.BooksReviewTests.test_rule_triage) ... ok
+test_scenarios (test_books_ii_vii_review.BooksReviewTests.test_scenarios) ... ok
+test_triage (test_books_ii_vii_review.BooksReviewTests.test_triage) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.032s
+
+OK

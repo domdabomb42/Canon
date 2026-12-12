@@ -4120,3 +4120,16 @@
 899|eucharisticOfferingAndSubstantialPresenceDescription|eucharisticSacrifice|eucharisticSacrifice|Doctrinal claim: Christ present substantially under species and offers himself to Father through priestly ministry.
 899|eucharisticNourishmentDescription|eucharisticCelebration|eucharisticCelebration|Doctrinal purpose: Christ gives himself as spiritual food to faithful associated with offering.
 1145|privateInterrogationLiceityGate|privateInterrogationByConvert ordinaryFormCannotBeObserved|privateInterrogationByConvert and ordinaryFormCannotBeObserved|Separate licitness from validity of private form.
+344|synodConvocationAndLocationCompetence|romanPontiff|romanPontiff|[maini1] Papal competence to convoke the synod and designate its location.
+344|synodQuestionSelectionCompetence|romanPontiff|romanPontiff|[maini3] Papal competence to determine questions for treatment.
+344|synodQuestionSelectionProcedureGate|timely beforeCelebration specialLawObserved|timely and beforeCelebration and specialLawObserved|[maini3] Procedural requirements for determining questions.
+344|synodPresidingCompetence|romanPontiff|romanPontiff|[maini5] Papal competence to preside personally or through others.
+344|synodTerminationAndTransferCompetence|romanPontiff|romanPontiff|[maini6] Papal competence to conclude transfer suspend or dissolve the synod.
+1009|diaconalServiceMissionGrade|diaconate|diaconate|[p3] Diaconal ministry in liturgy word and charity.
+1558|impededWitnessVenueDeterminationDuty|distanceIllnessOrOtherImpediment attendanceImpossibleOrDifficult|distanceIllnessOrOtherImpediment and attendanceImpossibleOrDifficult|[p3] Judicial determination of examination venue; canons 1418 and 1469 paragraph 2 remain applicable.
+1683|brieferJointConsentGate|jointPetition onePetitionOtherConsents|jointPetition or onePetitionOtherConsents|[maini1] Joint petition or consent of the other spouse.
+1683|brieferManifestEvidenceGate|supportedByTestimonyOrDocuments manifestNullity evidenceNeedsNoFurtherInquiry|supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry|[maini2] Evidentiary conditions for briefer procedure.
+1683|brieferDiocesanBishopCompetenceGate|diocesanBishop jointPetition onePetitionOtherConsents supportedByTestimonyOrDocuments manifestNullity evidenceNeedsNoFurtherInquiry|diocesanBishop and (jointPetition or onePetitionOtherConsents) and supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry|[main] Competence of diocesan bishop under the specified briefer procedure conditions.
+1684|brieferPetitionFactsRequirementMet|briefFacts completeFacts clearFacts|briefFacts and completeFacts and clearFacts|[maini1] Petition facts must be brief complete and clear.
+1684|brieferPetitionProofIndicationRequirementMet|proofsIndicated immediatelyCollectable|proofsIndicated and immediatelyCollectable|[maini2] Indication of proofs immediately collectable by the judge.
+1684|brieferPetitionDocumentAttachmentRequirementMet|supportingDocumentsAttached|supportingDocumentsAttached|[maini3] Supporting documents attached to petition.

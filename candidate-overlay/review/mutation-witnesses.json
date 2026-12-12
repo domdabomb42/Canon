@@ -1,0 +1,4265 @@
+[
+  {
+    "canon": 5,
+    "rule": "eligibleForTolerance",
+    "module": "CanonLaw.BookI.Canon5",
+    "inputs": {
+      "prior": true,
+      "contrary": true,
+      "reprobated": false,
+      "expressOther": false,
+      "centenary": true,
+      "immemorial": false,
+      "cannotRemove": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 5,
+    "rule": "ordinarySuppressionExceptTolerable",
+    "module": "CanonLaw.BookI.Canon5",
+    "inputs": {
+      "prior": true,
+      "contrary": true,
+      "reprobated": false,
+      "expressOther": false,
+      "centenary": false,
+      "immemorial": true,
+      "ordinaryFindsCannotRemove": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 5,
+    "rule": "ordinarySuppressionExceptTolerable",
+    "module": "CanonLaw.BookI.Canon5",
+    "inputs": {
+      "prior": true,
+      "contrary": true,
+      "reprobated": false,
+      "expressOther": false,
+      "centenary": true,
+      "immemorial": false,
+      "ordinaryFindsCannotRemove": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 6,
+    "rule": "abrogatesContrary",
+    "module": "CanonLaw.BookI.Canon6",
+    "inputs": {
+      "atTransition": true,
+      "contrary": true,
+      "particular": true,
+      "expressException": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 8,
+    "rule": "universalPromulgation",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "publishedAAS": true,
+      "prescribedAlternative": true,
+      "alternativeFollowed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 8,
+    "rule": "universalForce",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "promulgated": true,
+      "immediate": false,
+      "expressPeriod": true,
+      "elapsed": 0,
+      "specialPeriodElapsed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 8,
+    "rule": "universalForce",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "promulgated": true,
+      "immediate": true,
+      "expressPeriod": false,
+      "elapsed": 0,
+      "specialPeriodElapsed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 8,
+    "rule": "universalForce",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "promulgated": true,
+      "immediate": false,
+      "expressPeriod": false,
+      "elapsed": 0,
+      "specialPeriodElapsed": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 8,
+    "rule": "particularForce",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "promulgated": true,
+      "specialTerm": true,
+      "elapsed": 0,
+      "specialTermElapsed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 8,
+    "rule": "particularForce",
+    "module": "CanonLaw.BookI.Canon8",
+    "inputs": {
+      "promulgated": true,
+      "specialTerm": false,
+      "elapsed": 0,
+      "specialTermElapsed": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 11,
+    "rule": "personalBindingGate",
+    "module": "CanonLaw.BookI.Canon11",
+    "inputs": {
+      "baptizedCatholic": true,
+      "received": false,
+      "sufficientReason": true,
+      "completedYears": 0,
+      "expressAgeRule": true,
+      "overrideSatisfied": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 11,
+    "rule": "personalBindingGate",
+    "module": "CanonLaw.BookI.Canon11",
+    "inputs": {
+      "baptizedCatholic": false,
+      "received": true,
+      "sufficientReason": true,
+      "completedYears": 7,
+      "expressAgeRule": false,
+      "overrideSatisfied": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 11,
+    "rule": "personalBindingGate",
+    "module": "CanonLaw.BookI.Canon11",
+    "inputs": {
+      "baptizedCatholic": false,
+      "received": true,
+      "sufficientReason": true,
+      "completedYears": 7,
+      "expressAgeRule": true,
+      "overrideSatisfied": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 11,
+    "rule": "personalBindingGate",
+    "module": "CanonLaw.BookI.Canon11",
+    "inputs": {
+      "baptizedCatholic": false,
+      "received": true,
+      "sufficientReason": true,
+      "completedYears": 8,
+      "expressAgeRule": false,
+      "overrideSatisfied": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 11,
+    "rule": "personalBindingGate",
+    "module": "CanonLaw.BookI.Canon11",
+    "inputs": {
+      "baptizedCatholic": false,
+      "received": true,
+      "sufficientReason": true,
+      "completedYears": 6,
+      "expressAgeRule": false,
+      "overrideSatisfied": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 12,
+    "rule": "territorialBindingGate",
+    "module": "CanonLaw.BookI.Canon12",
+    "inputs": {
+      "addressee": true,
+      "domicile": true,
+      "quasiDomicile": false,
+      "present": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 14,
+    "rule": "ordinaryMayDispense",
+    "module": "CanonLaw.BookI.Canon14",
+    "inputs": {
+      "factDoubt": true,
+      "ordinary": true,
+      "reserved": true,
+      "usuallyGranted": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 16,
+    "rule": "innovativeNotRetroactive",
+    "module": "CanonLaw.BookI.Canon16",
+    "inputs": {
+      "authentic": true,
+      "legislativeForm": true,
+      "restricts": false,
+      "extendsLaw": true,
+      "doubtfulExplained": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 16,
+    "rule": "innovativeNotRetroactive",
+    "module": "CanonLaw.BookI.Canon16",
+    "inputs": {
+      "authentic": true,
+      "legislativeForm": true,
+      "restricts": true,
+      "extendsLaw": false,
+      "doubtfulExplained": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 20,
+    "rule": "repealGround",
+    "module": "CanonLaw.BookI.Canon20",
+    "inputs": {
+      "later": true,
+      "expressRepeal": false,
+      "directlyContrary": true,
+      "whollyReorders": false,
+      "universalOverSpecial": false,
+      "expressOverride": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 20,
+    "rule": "repealGround",
+    "module": "CanonLaw.BookI.Canon20",
+    "inputs": {
+      "later": true,
+      "expressRepeal": true,
+      "directlyContrary": false,
+      "whollyReorders": false,
+      "universalOverSpecial": false,
+      "expressOverride": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 20,
+    "rule": "repealGround",
+    "module": "CanonLaw.BookI.Canon20",
+    "inputs": {
+      "later": true,
+      "expressRepeal": false,
+      "directlyContrary": false,
+      "whollyReorders": true,
+      "universalOverSpecial": true,
+      "expressOverride": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 24,
+    "rule": "customBlocked",
+    "module": "CanonLaw.BookI.Canon24",
+    "inputs": {
+      "contraryDivine": false,
+      "contraryOrBeyond": true,
+      "reasonable": true,
+      "expresslyRejected": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 26,
+    "rule": "durationGate",
+    "module": "CanonLaw.BookI.Canon26",
+    "inputs": {
+      "specialApproval": false,
+      "legitimate": true,
+      "continuous": true,
+      "completedYears": 30,
+      "futureCustomProhibited": true,
+      "centenary": false,
+      "immemorial": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 26,
+    "rule": "durationGate",
+    "module": "CanonLaw.BookI.Canon26",
+    "inputs": {
+      "specialApproval": false,
+      "legitimate": true,
+      "continuous": true,
+      "completedYears": 30,
+      "futureCustomProhibited": true,
+      "centenary": true,
+      "immemorial": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 28,
+    "rule": "revocationByLaw",
+    "module": "CanonLaw.BookI.Canon28",
+    "inputs": {
+      "contrary": true,
+      "priorContraryOrBeyond": true,
+      "expressMention": true,
+      "centenary": false,
+      "immemorial": false,
+      "universalLaw": true,
+      "particularCustom": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 28,
+    "rule": "revocationByLaw",
+    "module": "CanonLaw.BookI.Canon28",
+    "inputs": {
+      "contrary": true,
+      "priorContraryOrBeyond": true,
+      "expressMention": false,
+      "centenary": false,
+      "immemorial": false,
+      "universalLaw": true,
+      "particularCustom": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": true,
+      "competentGrant": true,
+      "expressGrant": true,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": true,
+      "competentGrant": true,
+      "expressGrant": true,
+      "lawful": true,
+      "grantConditions": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": false,
+      "competentGrant": false,
+      "expressGrant": false,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": true,
+      "competentGrant": true,
+      "expressGrant": true,
+      "lawful": false,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": false,
+      "competentGrant": false,
+      "expressGrant": true,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": true,
+      "competentGrant": true,
+      "expressGrant": false,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": false,
+      "competentGrant": true,
+      "expressGrant": true,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 30,
+    "rule": "executiveDecreeBar",
+    "module": "CanonLaw.BookI.Canon30",
+    "inputs": {
+      "executiveOnly": true,
+      "particularCase": true,
+      "competentGrant": false,
+      "expressGrant": true,
+      "lawful": true,
+      "grantConditions": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 35,
+    "rule": "privilegeRouteReservation",
+    "module": "CanonLaw.BookI.Canon35",
+    "inputs": {
+      "particularFavor": true,
+      "legislativeAuthority": true,
+      "executiveGrantedPower": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 36,
+    "rule": "strictInDoubt",
+    "module": "CanonLaw.BookI.Canon36",
+    "inputs": {
+      "doubt": true,
+      "litigation": false,
+      "penalThreatOrImposition": false,
+      "restrictsPersonalRights": false,
+      "harmsAcquiredRights": true,
+      "contraryPrivateBenefit": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 36,
+    "rule": "strictInDoubt",
+    "module": "CanonLaw.BookI.Canon36",
+    "inputs": {
+      "doubt": true,
+      "litigation": false,
+      "penalThreatOrImposition": false,
+      "restrictsPersonalRights": true,
+      "harmsAcquiredRights": false,
+      "contraryPrivateBenefit": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 36,
+    "rule": "strictInDoubt",
+    "module": "CanonLaw.BookI.Canon36",
+    "inputs": {
+      "doubt": true,
+      "litigation": false,
+      "penalThreatOrImposition": true,
+      "restrictsPersonalRights": false,
+      "harmsAcquiredRights": false,
+      "contraryPrivateBenefit": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 36,
+    "rule": "strictInDoubt",
+    "module": "CanonLaw.BookI.Canon36",
+    "inputs": {
+      "doubt": true,
+      "litigation": true,
+      "penalThreatOrImposition": false,
+      "restrictsPersonalRights": false,
+      "harmsAcquiredRights": false,
+      "contraryPrivateBenefit": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 38,
+    "rule": "lackOfEffect",
+    "module": "CanonLaw.BookI.Canon38",
+    "inputs": {
+      "injuresAcquiredRight": false,
+      "contraryLaw": false,
+      "contraryApprovedCustom": true,
+      "competent": true,
+      "expressDerogation": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 40,
+    "rule": "executionInvalidOnNoticeGround",
+    "module": "CanonLaw.BookI.Canon40",
+    "inputs": {
+      "received": true,
+      "authenticChecked": true,
+      "integrityChecked": true,
+      "authorizedPriorNotice": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 40,
+    "rule": "executionInvalidOnNoticeGround",
+    "module": "CanonLaw.BookI.Canon40",
+    "inputs": {
+      "received": true,
+      "authenticChecked": true,
+      "integrityChecked": false,
+      "authorizedPriorNotice": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 40,
+    "rule": "executionInvalidOnNoticeGround",
+    "module": "CanonLaw.BookI.Canon40",
+    "inputs": {
+      "received": false,
+      "authenticChecked": true,
+      "integrityChecked": true,
+      "authorizedPriorNotice": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 40,
+    "rule": "executionInvalidOnNoticeGround",
+    "module": "CanonLaw.BookI.Canon40",
+    "inputs": {
+      "received": true,
+      "authenticChecked": false,
+      "integrityChecked": true,
+      "authorizedPriorNotice": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 41,
+    "rule": "refusalException",
+    "module": "CanonLaw.BookI.Canon41",
+    "inputs": {
+      "mereExecutor": true,
+      "manifestNullity": false,
+      "graveUnsustainable": true,
+      "unfulfilledCondition": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 41,
+    "rule": "refusalException",
+    "module": "CanonLaw.BookI.Canon41",
+    "inputs": {
+      "mereExecutor": true,
+      "manifestNullity": true,
+      "graveUnsustainable": false,
+      "unfulfilledCondition": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 50,
+    "rule": "procedureSatisfied",
+    "module": "CanonLaw.BookI.Canon50",
+    "inputs": {
+      "necessaryEvidenceSought": true,
+      "affectedRights": true,
+      "hearingPossible": true,
+      "heard": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 50,
+    "rule": "procedureSatisfied",
+    "module": "CanonLaw.BookI.Canon50",
+    "inputs": {
+      "necessaryEvidenceSought": true,
+      "affectedRights": true,
+      "hearingPossible": true,
+      "heard": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 51,
+    "rule": "formSatisfied",
+    "module": "CanonLaw.BookI.Canon51",
+    "inputs": {
+      "written": true,
+      "decision": true,
+      "reasonsSummarized": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 52,
+    "rule": "forceScope",
+    "module": "CanonLaw.BookI.Canon52",
+    "inputs": {
+      "decidedMatter": true,
+      "intendedPerson": true,
+      "contraryTerritorialLimit": true,
+      "presentInAllowedPlace": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 54,
+    "rule": "effectiveTrigger",
+    "module": "CanonLaw.BookI.Canon54",
+    "inputs": {
+      "executorAppointed": true,
+      "executed": true,
+      "issuerNotified": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 55,
+    "rule": "deemedNotice",
+    "module": "CanonLaw.BookI.Canon55",
+    "inputs": {
+      "veryGraveObstacle": true,
+      "readToAddressee": true,
+      "notary": true,
+      "witnesses": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 57,
+    "rule": "deadlineReached",
+    "module": "CanonLaw.BookI.Canon57",
+    "inputs": {
+      "trigger": true,
+      "elapsed": 3,
+      "specialTerm": false,
+      "specialTermElapsed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 57,
+    "rule": "deadlineReached",
+    "module": "CanonLaw.BookI.Canon57",
+    "inputs": {
+      "trigger": true,
+      "elapsed": 3,
+      "specialTerm": true,
+      "specialTermElapsed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 57,
+    "rule": "deadlineReached",
+    "module": "CanonLaw.BookI.Canon57",
+    "inputs": {
+      "trigger": true,
+      "elapsed": 4,
+      "specialTerm": false,
+      "specialTermElapsed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 57,
+    "rule": "deadlineReached",
+    "module": "CanonLaw.BookI.Canon57",
+    "inputs": {
+      "trigger": true,
+      "elapsed": 2,
+      "specialTerm": false,
+      "specialTermElapsed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 62,
+    "rule": "effectTrigger",
+    "module": "CanonLaw.BookI.Canon62",
+    "inputs": {
+      "executorGiven": true,
+      "letterGiven": false,
+      "executed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 63,
+    "rule": "truthAtRelevantTime",
+    "module": "CanonLaw.BookI.Canon63",
+    "inputs": {
+      "executorGiven": true,
+      "trueAtGrant": false,
+      "trueAtExecution": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 68,
+    "rule": "mustPresentToOrdinary",
+    "module": "CanonLaw.BookI.Canon68",
+    "inputs": {
+      "apostolic": true,
+      "noExecutor": true,
+      "letterRequires": false,
+      "publicMatter": true,
+      "verifyConditions": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 68,
+    "rule": "mustPresentToOrdinary",
+    "module": "CanonLaw.BookI.Canon68",
+    "inputs": {
+      "apostolic": true,
+      "noExecutor": true,
+      "letterRequires": true,
+      "publicMatter": false,
+      "verifyConditions": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 80,
+    "rule": "individualRenunciationBar",
+    "module": "CanonLaw.BookI.Canon80",
+    "inputs": {
+      "individual": true,
+      "juridicPersonPrivilege": true,
+      "dignityOfPlaceOrThing": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 80,
+    "rule": "juridicRenunciationBar",
+    "module": "CanonLaw.BookI.Canon80",
+    "inputs": {
+      "juridicHolder": true,
+      "detrimentChurch": true,
+      "detrimentOthers": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 85,
+    "rule": "issuerAuthorized",
+    "module": "CanonLaw.BookI.Canon85",
+    "inputs": {
+      "executive": true,
+      "competent": true,
+      "powerByLaw": false,
+      "powerByDelegation": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 88,
+    "rule": "localOrdinaryMayDispense",
+    "module": "CanonLaw.BookI.Canon88",
+    "inputs": {
+      "localOrdinary": true,
+      "diocesanLaw": true,
+      "councilOrConferenceLaw": false,
+      "faithfulGood": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 91,
+    "rule": "exercisePermitted",
+    "module": "CanonLaw.BookI.Canon91",
+    "inputs": {
+      "hasPower": true,
+      "subject": false,
+      "travelerPresent": true,
+      "expressContrary": false,
+      "isSelf": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 91,
+    "rule": "exercisePermitted",
+    "module": "CanonLaw.BookI.Canon91",
+    "inputs": {
+      "hasPower": true,
+      "subject": true,
+      "travelerPresent": false,
+      "expressContrary": false,
+      "isSelf": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 91,
+    "rule": "exercisePermitted",
+    "module": "CanonLaw.BookI.Canon91",
+    "inputs": {
+      "hasPower": true,
+      "subject": false,
+      "travelerPresent": true,
+      "expressContrary": true,
+      "isSelf": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 93,
+    "rule": "successiveCessation",
+    "module": "CanonLaw.BookI.Canon93",
+    "inputs": {
+      "successive": true,
+      "privilegeCessation": true,
+      "certainTotalCauseCessation": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 102,
+    "rule": "domicileAcquired",
+    "module": "CanonLaw.BookI.Canon102",
+    "inputs": {
+      "residence": true,
+      "inParishOrDiocese": true,
+      "intentPermanent": true,
+      "completeYears": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 102,
+    "rule": "quasiAcquired",
+    "module": "CanonLaw.BookI.Canon102",
+    "inputs": {
+      "residence": true,
+      "inParishOrDiocese": true,
+      "intentThreeMonths": true,
+      "completeMonths": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 104,
+    "rule": "separateHomePermission",
+    "module": "CanonLaw.BookI.Canon104",
+    "inputs": {
+      "spouses": true,
+      "legitimateSeparation": true,
+      "otherJustCause": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 111,
+    "rule": "latinEnrollmentParents",
+    "module": "CanonLaw.BookI.Canon111",
+    "inputs": {
+      "baptized": true,
+      "bothLatin": true,
+      "oneLatin": false,
+      "otherCatholic": false,
+      "mutualLatinChoice": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 112,
+    "rule": "transferFormGate",
+    "module": "CanonLaw.BookI.Canon112",
+    "inputs": {
+      "ordinaryAuthorizedMinister": true,
+      "witnesses": 2,
+      "alternativeRescript": false,
+      "alternativeRequirementsMet": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 112,
+    "rule": "transferFormGate",
+    "module": "CanonLaw.BookI.Canon112",
+    "inputs": {
+      "ordinaryAuthorizedMinister": true,
+      "witnesses": 2,
+      "alternativeRescript": true,
+      "alternativeRequirementsMet": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 112,
+    "rule": "transferFormGate",
+    "module": "CanonLaw.BookI.Canon112",
+    "inputs": {
+      "ordinaryAuthorizedMinister": true,
+      "witnesses": 3,
+      "alternativeRescript": false,
+      "alternativeRequirementsMet": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 112,
+    "rule": "transferFormGate",
+    "module": "CanonLaw.BookI.Canon112",
+    "inputs": {
+      "ordinaryAuthorizedMinister": true,
+      "witnesses": 1,
+      "alternativeRescript": false,
+      "alternativeRequirementsMet": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 114,
+    "rule": "ecclesialPurposeGate",
+    "module": "CanonLaw.BookI.Canon114",
+    "inputs": {
+      "aggregate": true,
+      "ecclesialMission": true,
+      "transcendsIndividuals": true,
+      "piety": false,
+      "apostolate": true,
+      "charity": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 114,
+    "rule": "ecclesialPurposeGate",
+    "module": "CanonLaw.BookI.Canon114",
+    "inputs": {
+      "aggregate": true,
+      "ecclesialMission": true,
+      "transcendsIndividuals": true,
+      "piety": true,
+      "apostolate": false,
+      "charity": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 118,
+    "rule": "representativeAuthority",
+    "module": "CanonLaw.BookI.Canon118",
+    "inputs": {
+      "publicPerson": true,
+      "lawCompetence": true,
+      "statuteCompetence": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 119,
+    "rule": "runoffCandidateGate",
+    "module": "CanonLaw.BookI.Canon119",
+    "inputs": {
+      "defaultRule": true,
+      "twoIndecisiveBallots": true,
+      "amongTopTwo": true,
+      "topTieAtCutoff": false,
+      "amongOldestAtTie": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 119,
+    "rule": "runoffCandidateGate",
+    "module": "CanonLaw.BookI.Canon119",
+    "inputs": {
+      "defaultRule": true,
+      "twoIndecisiveBallots": true,
+      "amongTopTwo": true,
+      "topTieAtCutoff": true,
+      "amongOldestAtTie": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 120,
+    "rule": "extinctionGround",
+    "module": "CanonLaw.BookI.Canon120",
+    "inputs": {
+      "lawfulSuppression": false,
+      "inactiveYears": 0,
+      "privatePerson": true,
+      "statuteDissolution": true,
+      "foundationCeasedAdjudicated": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 125,
+    "rule": "judicialRescissionInitiation",
+    "module": "CanonLaw.BookI.Canon125",
+    "inputs": {
+      "fearOrMalice": true,
+      "injuredPartyRequest": false,
+      "successorRequest": true,
+      "judgeExOfficio": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 125,
+    "rule": "judicialRescissionInitiation",
+    "module": "CanonLaw.BookI.Canon125",
+    "inputs": {
+      "fearOrMalice": true,
+      "injuredPartyRequest": true,
+      "successorRequest": false,
+      "judgeExOfficio": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 127,
+    "rule": "individualConsentInvalidity",
+    "module": "CanonLaw.BookI.Canon127",
+    "inputs": {
+      "consentRequired": true,
+      "soughtAll": true,
+      "allConsent": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 127,
+    "rule": "groupConvocationRequired",
+    "module": "CanonLaw.BookI.Canon127",
+    "inputs": {
+      "groupConsentOrCounselRequired": true,
+      "counselOnly": true,
+      "properLawOtherwise": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 128,
+    "rule": "repairDuty",
+    "module": "CanonLaw.BookI.Canon128",
+    "inputs": {
+      "unlawfulDamage": true,
+      "juridicAct": true,
+      "maliceOrNegligence": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 144,
+    "rule": "specifiedFacultySupplied",
+    "module": "CanonLaw.BookI.Canon144",
+    "inputs": {
+      "listedFaculty": true,
+      "commonError": true,
+      "factOrLaw": true,
+      "positiveProbableDoubt": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 145,
+    "rule": "officeRightsDutiesSource",
+    "module": "CanonLaw.BookI.Canon145",
+    "inputs": {
+      "office": true,
+      "constitutingLaw": true,
+      "competentConstitutingConferringDecree": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 158,
+    "rule": "presentationDeadlineGate",
+    "module": "CanonLaw.BookI.Canon158",
+    "inputs": {
+      "alternativeLawfulDeadline": true,
+      "withinAlternative": true,
+      "monthsFromNotice": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 166,
+    "rule": "personalConvocationPlaceGate",
+    "module": "CanonLaw.BookI.Canon166",
+    "inputs": {
+      "personalNoticeRequired": true,
+      "domicile": false,
+      "quasiDomicile": true,
+      "residence": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 166,
+    "rule": "personalConvocationPlaceGate",
+    "module": "CanonLaw.BookI.Canon166",
+    "inputs": {
+      "personalNoticeRequired": true,
+      "domicile": true,
+      "quasiDomicile": false,
+      "residence": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 180,
+    "rule": "postulationGate",
+    "module": "CanonLaw.BookI.Canon180",
+    "inputs": {
+      "dispensableCustomarilyGranted": true,
+      "impediment": true,
+      "preferredMoreSuitable": true,
+      "lawOtherwise": false,
+      "compromiseDelegate": true,
+      "expresslyAllowed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 181,
+    "rule": "twoThirdsGate",
+    "module": "CanonLaw.BookI.Canon181",
+    "inputs": {
+      "votes": 2,
+      "total": 3
+    },
+    "expected": true
+  },
+  {
+    "canon": 182,
+    "rule": "postulationRecipientGate",
+    "module": "CanonLaw.BookI.Canon182",
+    "inputs": {
+      "confirmationRequired": true,
+      "confirmationAuthority": true,
+      "competentDispensationAuthority": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 189,
+    "rule": "resignationFormGate",
+    "module": "CanonLaw.BookI.Canon189",
+    "inputs": {
+      "competentRecipient": true,
+      "written": true,
+      "oralTwoWitnesses": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 190,
+    "rule": "unwillingTransferGate",
+    "module": "CanonLaw.BookI.Canon190",
+    "inputs": {
+      "unwilling": true,
+      "graveCause": true,
+      "procedureObserved": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 236,
+    "rule": "youngerDeaconFormationGate",
+    "module": "CanonLaw.BookII.Canon236",
+    "inputs": {
+      "youngCandidate": true,
+      "years": 3,
+      "bishopGraveException": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 236,
+    "rule": "youngerDeaconFormationGate",
+    "module": "CanonLaw.BookII.Canon236",
+    "inputs": {
+      "youngCandidate": true,
+      "years": 4,
+      "bishopGraveException": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 236,
+    "rule": "youngerDeaconFormationGate",
+    "module": "CanonLaw.BookII.Canon236",
+    "inputs": {
+      "youngCandidate": true,
+      "years": 2,
+      "bishopGraveException": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 236,
+    "rule": "youngDeaconResidentialFormationGate",
+    "module": "CanonLaw.BookII.Canon236",
+    "inputs": {
+      "youngCandidate": true,
+      "formationHouse": true,
+      "bishopGraveException": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 259,
+    "rule": "seminaryGovernanceCompetence",
+    "module": "CanonLaw.BookII.Canon259",
+    "inputs": {
+      "diocesanSeminary": true,
+      "diocesanBishop": true,
+      "interdiocesanSeminary": false,
+      "bishopsConcerned": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 266,
+    "rule": "instituteIncardinationRoute",
+    "module": "CanonLaw.BookII.Canon266",
+    "inputs": {
+      "receivesDiaconate": true,
+      "perpetuallyProfessedReligious": true,
+      "definitiveClericalSocietyMember": false,
+      "societyConstitutionOtherwise": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 278,
+    "rule": "associationRestriction",
+    "module": "CanonLaw.BookII.Canon278",
+    "inputs": {
+      "cleric": true,
+      "incompatiblePurposeOrActivity": true,
+      "preventsDiligentFunction": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 290,
+    "rule": "rescriptLossRoute",
+    "module": "CanonLaw.BookII.Canon290",
+    "inputs": {
+      "apostolicRescript": true,
+      "deacon": true,
+      "priest": false,
+      "graveCause": true,
+      "mostGraveCause": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 290,
+    "rule": "rescriptLossRoute",
+    "module": "CanonLaw.BookII.Canon290",
+    "inputs": {
+      "apostolicRescript": true,
+      "deacon": false,
+      "priest": false,
+      "graveCause": true,
+      "mostGraveCause": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 290,
+    "rule": "rescriptLossRoute",
+    "module": "CanonLaw.BookII.Canon290",
+    "inputs": {
+      "apostolicRescript": true,
+      "deacon": true,
+      "priest": false,
+      "graveCause": false,
+      "mostGraveCause": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 308,
+    "rule": "dismissalBar",
+    "module": "CanonLaw.BookII.Canon308",
+    "inputs": {
+      "legitimatelyEnrolled": true,
+      "justCause": true,
+      "accordingToLawAndStatutes": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 316,
+    "rule": "receptionInvalidity",
+    "module": "CanonLaw.BookII.Canon316",
+    "inputs": {
+      "publicAssociation": true,
+      "publicFaithRejection": false,
+      "communionDefection": true,
+      "imposedOrDeclaredExcommunication": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 316,
+    "rule": "receptionInvalidity",
+    "module": "CanonLaw.BookII.Canon316",
+    "inputs": {
+      "publicAssociation": true,
+      "publicFaithRejection": true,
+      "communionDefection": false,
+      "imposedOrDeclaredExcommunication": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 317,
+    "rule": "publicChaplainAppointmentGate",
+    "module": "CanonLaw.BookII.Canon317",
+    "inputs": {
+      "competentErectingAuthority": true,
+      "hearingExpedient": true,
+      "officialsHeard": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 320,
+    "rule": "bishopSuppressionGate",
+    "module": "CanonLaw.BookII.Canon320",
+    "inputs": {
+      "diocesanBishop": true,
+      "graveCause": true,
+      "bishopErected": true,
+      "instituteApostolicIndult": false,
+      "bishopConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 326,
+    "rule": "suppressionGround",
+    "module": "CanonLaw.BookII.Canon326",
+    "inputs": {
+      "competentAuthority": true,
+      "graveDoctrineOrDisciplineHarm": true,
+      "scandalToFaithful": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 335,
+    "rule": "innovationProhibited",
+    "module": "CanonLaw.BookII.Canon335",
+    "inputs": {
+      "romanSeeVacant": true,
+      "entirelyImpeded": false,
+      "governanceInnovation": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 337,
+    "rule": "dispersedCollegialAct",
+    "module": "CanonLaw.BookII.Canon337",
+    "inputs": {
+      "unitedEpiscopalAction": true,
+      "publiclyDeclared": true,
+      "freelyAccepted": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 346,
+    "rule": "ordinaryAssemblyElectedMajority",
+    "module": "CanonLaw.BookII.Canon346",
+    "inputs": {
+      "conferenceElectedBishops": 2,
+      "total": 3
+    },
+    "expected": true
+  },
+  {
+    "canon": 350,
+    "rule": "episcopalCardinalOrderRoute",
+    "module": "CanonLaw.BookII.Canon350",
+    "inputs": {
+      "cardinal": true,
+      "suburbicarianTitle": true,
+      "easternPatriarch": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 366,
+    "rule": "legateLiturgicalPermission",
+    "module": "CanonLaw.BookII.Canon366",
+    "inputs": {
+      "papalLegate": true,
+      "churchInLegation": true,
+      "notificationPossible": true,
+      "ordinariesNotified": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 382,
+    "rule": "possessionOverdue",
+    "module": "CanonLaw.BookII.Canon382",
+    "inputs": {
+      "promotedBishop": true,
+      "months": 5,
+      "alreadyConsecrated": false,
+      "legitimateImpediment": false,
+      "possessed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 382,
+    "rule": "possessionOverdue",
+    "module": "CanonLaw.BookII.Canon382",
+    "inputs": {
+      "promotedBishop": true,
+      "months": 4,
+      "alreadyConsecrated": false,
+      "legitimateImpediment": false,
+      "possessed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 388,
+    "rule": "massDelegationAlternative",
+    "module": "CanonLaw.BookII.Canon388",
+    "inputs": {
+      "bishop": true,
+      "massForPeopleDue": true,
+      "legitimateImpediment": true,
+      "sameDayThroughOther": true,
+      "orOtherDayPersonally": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 390,
+    "rule": "pontificalFunctionGate",
+    "module": "CanonLaw.BookII.Canon390",
+    "inputs": {
+      "diocesanBishop": true,
+      "ownDiocese": false,
+      "expressConsent": true,
+      "reasonablyPresumedConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 390,
+    "rule": "pontificalFunctionGate",
+    "module": "CanonLaw.BookII.Canon390",
+    "inputs": {
+      "diocesanBishop": true,
+      "ownDiocese": true,
+      "expressConsent": false,
+      "reasonablyPresumedConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 400,
+    "rule": "adLiminaProxyRoute",
+    "module": "CanonLaw.BookII.Canon400",
+    "inputs": {
+      "legitimateImpediment": true,
+      "coadjutor": false,
+      "auxiliary": true,
+      "suitableResidentDiocesanPriest": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 400,
+    "rule": "adLiminaProxyRoute",
+    "module": "CanonLaw.BookII.Canon400",
+    "inputs": {
+      "legitimateImpediment": true,
+      "coadjutor": true,
+      "auxiliary": false,
+      "suitableResidentDiocesanPriest": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 404,
+    "rule": "coadjutorPossessionGate",
+    "module": "CanonLaw.BookII.Canon404",
+    "inputs": {
+      "letterShownToBishop": true,
+      "letterShownToConsultors": true,
+      "chancellorPresent": true,
+      "bishopCompletelyImpeded": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 436,
+    "rule": "metropolitanSacredFunctionGate",
+    "module": "CanonLaw.BookII.Canon436",
+    "inputs": {
+      "metropolitan": true,
+      "suffraganChurch": true,
+      "cathedral": true,
+      "bishopInformed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 438,
+    "rule": "governanceFromTitleException",
+    "module": "CanonLaw.BookII.Canon438",
+    "inputs": {
+      "patriarchOrPrimate": true,
+      "apostolicPrivilege": true,
+      "approvedCustom": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 442,
+    "rule": "provincialCouncilPresidingRoute",
+    "module": "CanonLaw.BookII.Canon442",
+    "inputs": {
+      "metropolitan": true,
+      "metropolitanImpeded": true,
+      "suffraganElected": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 450,
+    "rule": "membershipByLaw",
+    "module": "CanonLaw.BookII.Canon450",
+    "inputs": {
+      "withinTerritory": true,
+      "diocesanOrEquivalent": false,
+      "coadjutor": false,
+      "auxiliary": true,
+      "entrustedTitular": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 450,
+    "rule": "membershipByLaw",
+    "module": "CanonLaw.BookII.Canon450",
+    "inputs": {
+      "withinTerritory": true,
+      "diocesanOrEquivalent": false,
+      "coadjutor": true,
+      "auxiliary": false,
+      "entrustedTitular": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 450,
+    "rule": "membershipByLaw",
+    "module": "CanonLaw.BookII.Canon450",
+    "inputs": {
+      "withinTerritory": true,
+      "diocesanOrEquivalent": true,
+      "coadjutor": false,
+      "auxiliary": false,
+      "entrustedTitular": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 455,
+    "rule": "decreeVotingGate",
+    "module": "CanonLaw.BookII.Canon455",
+    "inputs": {
+      "universalLawAuthorization": true,
+      "specialMandate": false,
+      "affirmative": 1,
+      "eligible": 1
+    },
+    "expected": true
+  },
+  {
+    "canon": 455,
+    "rule": "decreeVotingGate",
+    "module": "CanonLaw.BookII.Canon455",
+    "inputs": {
+      "universalLawAuthorization": false,
+      "specialMandate": true,
+      "affirmative": 2,
+      "eligible": 3
+    },
+    "expected": true
+  },
+  {
+    "canon": 463,
+    "rule": "synodLaySelectionRoute",
+    "module": "CanonLaw.BookII.Canon463",
+    "inputs": {
+      "layFaithful": true,
+      "pastoralCouncilExists": true,
+      "councilSelection": true,
+      "bishopAlternativeSelection": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 463,
+    "rule": "synodLaySelectionRoute",
+    "module": "CanonLaw.BookII.Canon463",
+    "inputs": {
+      "layFaithful": true,
+      "pastoralCouncilExists": false,
+      "councilSelection": true,
+      "bishopAlternativeSelection": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 479,
+    "rule": "habitualFacultyExtension",
+    "module": "CanonLaw.BookII.Canon479",
+    "inputs": {
+      "vicar": true,
+      "habitualFacultyGrantedToBishop": true,
+      "executionOfApostolicRescript": false,
+      "exceptionExpressOrPersonal": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 488,
+    "rule": "archiveRemovalGate",
+    "module": "CanonLaw.BookII.Canon488",
+    "inputs": {
+      "briefRemoval": true,
+      "bishopConsent": true,
+      "moderatorConsent": false,
+      "chancellorConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 489,
+    "rule": "retentionRuleTrigger",
+    "module": "CanonLaw.BookII.Canon489",
+    "inputs": {
+      "moralsCriminalCase": true,
+      "accusedDied": true,
+      "yearsSinceCondemnation": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 501,
+    "rule": "presbyteralCouncilDissolutionGate",
+    "module": "CanonLaw.BookII.Canon501",
+    "inputs": {
+      "diocesanBishop": true,
+      "failsFunction": true,
+      "graveAbuse": false,
+      "competentOtherBishopConsulted": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 502,
+    "rule": "consultorPresidingFallback",
+    "module": "CanonLaw.BookII.Canon502",
+    "inputs": {
+      "seeVacantOrImpeded": true,
+      "temporaryGovernorExists": true,
+      "governorPresides": true,
+      "seniorPriestOrdination": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 502,
+    "rule": "consultorPresidingFallback",
+    "module": "CanonLaw.BookII.Canon502",
+    "inputs": {
+      "seeVacantOrImpeded": false,
+      "temporaryGovernorExists": true,
+      "governorPresides": true,
+      "seniorPriestOrdination": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 502,
+    "rule": "consultorPresidingFallback",
+    "module": "CanonLaw.BookII.Canon502",
+    "inputs": {
+      "seeVacantOrImpeded": true,
+      "temporaryGovernorExists": false,
+      "governorPresides": true,
+      "seniorPriestOrdination": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 508,
+    "rule": "penitentiaryAbsolutionGate",
+    "module": "CanonLaw.BookII.Canon508",
+    "inputs": {
+      "canonPenitentiary": true,
+      "sacramentalForum": true,
+      "undeclaredAutomaticCensure": true,
+      "reservedToSee": false,
+      "personInDiocese": true,
+      "diocesanMember": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 531,
+    "rule": "parochialAccountDuty",
+    "module": "CanonLaw.BookII.Canon531",
+    "inputs": {
+      "parochialFunction": true,
+      "offering": true,
+      "voluntaryOffering": true,
+      "contraryDonorIntentCertain": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 534,
+    "rule": "pastorImpededMassAlternative",
+    "module": "CanonLaw.BookII.Canon534",
+    "inputs": {
+      "pastor": true,
+      "massDue": true,
+      "legitimateImpediment": true,
+      "sameDayAnother": true,
+      "otherDayPersonally": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 540,
+    "rule": "administratorHarmProhibited",
+    "module": "CanonLaw.BookII.Canon540",
+    "inputs": {
+      "parochialAdministrator": true,
+      "harmsPastorRights": true,
+      "harmsParishGoods": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 595,
+    "rule": "majorMatterGate",
+    "module": "CanonLaw.BookII.Canon595",
+    "inputs": {
+      "principalSeatBishop": true,
+      "exceedsInternalAuthority": true,
+      "reservedToSee": false,
+      "multipleDioceses": true,
+      "otherBishopsConsulted": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 609,
+    "rule": "houseErectionGate",
+    "module": "CanonLaw.BookII.Canon609",
+    "inputs": {
+      "competentAuthority": true,
+      "priorWrittenBishopConsent": true,
+      "nunsMonastery": true,
+      "apostolicPermission": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 638,
+    "rule": "alienationGate",
+    "module": "CanonLaw.BookII.Canon638",
+    "inputs": {
+      "coveredTransaction": true,
+      "superiorWrittenPermission": true,
+      "councilConsent": true,
+      "specialGoodsOrAboveLimit": true,
+      "holySeePermission": true,
+      "diocesanRightOr615": false,
+      "localOrdinaryWrittenConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 638,
+    "rule": "alienationGate",
+    "module": "CanonLaw.BookII.Canon638",
+    "inputs": {
+      "coveredTransaction": true,
+      "superiorWrittenPermission": true,
+      "councilConsent": true,
+      "specialGoodsOrAboveLimit": false,
+      "holySeePermission": false,
+      "diocesanRightOr615": true,
+      "localOrdinaryWrittenConsent": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 643,
+    "rule": "novitiateExplicitImpediment",
+    "module": "CanonLaw.BookII.Canon643",
+    "inputs": {
+      "age": 17,
+      "subsistingMarriage": false,
+      "otherBondOrIncorporation": true,
+      "transferException": true,
+      "coercionOrFraud": false,
+      "concealedPriorIncorporation": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 644,
+    "rule": "admissionProhibited",
+    "module": "CanonLaw.BookII.Canon644",
+    "inputs": {
+      "secularCleric": true,
+      "ordinaryConsulted": true,
+      "unpayableDebts": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 665,
+    "rule": "extendedAbsenceGate",
+    "module": "CanonLaw.BookII.Canon665",
+    "inputs": {
+      "majorSuperior": true,
+      "councilConsent": true,
+      "justCause": true,
+      "months": 13,
+      "healthStudyOrInstituteApostolate": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 678,
+    "rule": "bishopAuthorityDomain",
+    "module": "CanonLaw.BookII.Canon678",
+    "inputs": {
+      "religious": true,
+      "careOfSouls": false,
+      "publicWorship": true,
+      "apostolicWork": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 678,
+    "rule": "bishopAuthorityDomain",
+    "module": "CanonLaw.BookII.Canon678",
+    "inputs": {
+      "religious": true,
+      "careOfSouls": true,
+      "publicWorship": false,
+      "apostolicWork": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 682,
+    "rule": "religiousOfficeAppointmentGate",
+    "module": "CanonLaw.BookII.Canon682",
+    "inputs": {
+      "diocesanBishop": true,
+      "religiousCandidate": true,
+      "superiorPresentation": true,
+      "superiorAssent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 682,
+    "rule": "removalGate",
+    "module": "CanonLaw.BookII.Canon682",
+    "inputs": {
+      "religiousOffice": true,
+      "entrustingAuthority": true,
+      "superiorInformed": true,
+      "religiousSuperior": false,
+      "entrustingAuthorityInformed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 682,
+    "rule": "removalGate",
+    "module": "CanonLaw.BookII.Canon682",
+    "inputs": {
+      "religiousOffice": true,
+      "entrustingAuthority": false,
+      "superiorInformed": true,
+      "religiousSuperior": false,
+      "entrustingAuthorityInformed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 682,
+    "rule": "removalGate",
+    "module": "CanonLaw.BookII.Canon682",
+    "inputs": {
+      "religiousOffice": true,
+      "entrustingAuthority": true,
+      "superiorInformed": false,
+      "religiousSuperior": false,
+      "entrustingAuthorityInformed": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 686,
+    "rule": "ordinaryExclaustrationGate",
+    "module": "CanonLaw.BookII.Canon686",
+    "inputs": {
+      "perpetuallyProfessed": true,
+      "supremeModerator": true,
+      "councilConsent": true,
+      "graveCause": true,
+      "years": 0,
+      "isNun": false,
+      "cleric": true,
+      "localOrdinaryPriorConsent": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 688,
+    "rule": "temporaryDepartureGate",
+    "module": "CanonLaw.BookII.Canon688",
+    "inputs": {
+      "temporarilyProfessed": true,
+      "graveCause": true,
+      "supremeModerator": true,
+      "councilConsent": true,
+      "autonomousMonastery615": true,
+      "bishopConfirmation": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 695,
+    "rule": "dismissalDutyGate",
+    "module": "CanonLaw.BookII.Canon695",
+    "inputs": {
+      "specifiedDelict": true,
+      "exceptionEligible": true,
+      "superiorJudgesNotNecessary": true,
+      "adequateAlternativeCorrectionJusticeScandal": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 695,
+    "rule": "dismissalDutyGate",
+    "module": "CanonLaw.BookII.Canon695",
+    "inputs": {
+      "specifiedDelict": true,
+      "exceptionEligible": true,
+      "superiorJudgesNotNecessary": true,
+      "adequateAlternativeCorrectionJusticeScandal": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 695,
+    "rule": "dismissalDutyGate",
+    "module": "CanonLaw.BookII.Canon695",
+    "inputs": {
+      "specifiedDelict": true,
+      "exceptionEligible": false,
+      "superiorJudgesNotNecessary": true,
+      "adequateAlternativeCorrectionJusticeScandal": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 695,
+    "rule": "dismissalDutyGate",
+    "module": "CanonLaw.BookII.Canon695",
+    "inputs": {
+      "specifiedDelict": true,
+      "exceptionEligible": true,
+      "superiorJudgesNotNecessary": false,
+      "adequateAlternativeCorrectionJusticeScandal": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 695,
+    "rule": "revisedMandatoryDismissalGround",
+    "module": "CanonLaw.BookII.Canon695",
+    "inputs": {
+      "offence1395": false,
+      "offence1397": false,
+      "offence1398": true,
+      "exceptionCategory": true,
+      "majorSuperiorJudgesAlternativeSufficient": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 703,
+    "rule": "immediateExpulsionGate",
+    "module": "CanonLaw.BookII.Canon703",
+    "inputs": {
+      "graveExternalScandal": true,
+      "mostGraveImminentHarm": false,
+      "majorSuperior": false,
+      "dangerInDelay": true,
+      "localSuperior": true,
+      "councilConsent": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 703,
+    "rule": "immediateExpulsionGate",
+    "module": "CanonLaw.BookII.Canon703",
+    "inputs": {
+      "graveExternalScandal": false,
+      "mostGraveImminentHarm": true,
+      "majorSuperior": true,
+      "dangerInDelay": false,
+      "localSuperior": false,
+      "councilConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 738,
+    "rule": "bishopAuthorityDomain",
+    "module": "CanonLaw.BookII.Canon738",
+    "inputs": {
+      "societyMember": true,
+      "publicWorship": false,
+      "careOfSouls": true,
+      "apostolicWork": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 738,
+    "rule": "bishopAuthorityDomain",
+    "module": "CanonLaw.BookII.Canon738",
+    "inputs": {
+      "societyMember": true,
+      "publicWorship": true,
+      "careOfSouls": false,
+      "apostolicWork": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 745,
+    "rule": "outsideResidenceGate",
+    "module": "CanonLaw.BookII.Canon745",
+    "inputs": {
+      "definitivelyIncorporated": true,
+      "supremeModerator": true,
+      "councilConsent": true,
+      "years": 0,
+      "cleric": true,
+      "ordinaryConsent": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 764,
+    "rule": "ordinaryPreachingGate",
+    "module": "CanonLaw.BookIII.Canon764",
+    "inputs": {
+      "priestOrDeacon": true,
+      "rectorAtLeastPresumedConsent": true,
+      "ordinaryRestrictedOrRemoved": false,
+      "particularLawRequiresExpress": true,
+      "expressPermission": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 785,
+    "rule": "catechistFormationRoute",
+    "module": "CanonLaw.BookIII.Canon785",
+    "inputs": {
+      "catechist": true,
+      "schoolAvailable": true,
+      "missionaryDirection": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 786,
+    "rule": "missionImplantationContinuing",
+    "module": "CanonLaw.BookIII.Canon786",
+    "inputs": {
+      "youngChurch": true,
+      "fullyConstituted": true,
+      "ownPersonnel": true,
+      "sufficientMeans": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 786,
+    "rule": "missionImplantationContinuing",
+    "module": "CanonLaw.BookIII.Canon786",
+    "inputs": {
+      "youngChurch": true,
+      "fullyConstituted": true,
+      "ownPersonnel": true,
+      "sufficientMeans": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 786,
+    "rule": "missionImplantationContinuing",
+    "module": "CanonLaw.BookIII.Canon786",
+    "inputs": {
+      "youngChurch": true,
+      "fullyConstituted": false,
+      "ownPersonnel": true,
+      "sufficientMeans": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 786,
+    "rule": "missionImplantationContinuing",
+    "module": "CanonLaw.BookIII.Canon786",
+    "inputs": {
+      "youngChurch": true,
+      "fullyConstituted": true,
+      "ownPersonnel": false,
+      "sufficientMeans": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 827,
+    "rule": "catecheticalPublicationGate",
+    "module": "CanonLaw.BookIII.Canon827",
+    "inputs": {
+      "catecheticalWritingOrTranslation": true,
+      "localOrdinaryApproval": true,
+      "conferenceCatechism": false,
+      "conferenceConfirmation": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 827,
+    "rule": "catecheticalPublicationGate",
+    "module": "CanonLaw.BookIII.Canon827",
+    "inputs": {
+      "catecheticalWritingOrTranslation": true,
+      "localOrdinaryApproval": true,
+      "conferenceCatechism": true,
+      "conferenceConfirmation": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 827,
+    "rule": "nonTextSubmissionRecommended",
+    "module": "CanonLaw.BookIII.Canon827",
+    "inputs": {
+      "coveredDiscipline": true,
+      "notInstructionText": true,
+      "specialReligionOrMoralsInterest": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 827,
+    "rule": "churchDistributionGate",
+    "module": "CanonLaw.BookIII.Canon827",
+    "inputs": {
+      "religionOrMoralsWriting": true,
+      "churchOrOratory": true,
+      "priorPermission": true,
+      "laterApproval": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 831,
+    "rule": "hostilePeriodicalWritingGate",
+    "module": "CanonLaw.BookIII.Canon831",
+    "inputs": {
+      "faithful": true,
+      "justReasonableCause": true,
+      "clericOrReligious": true,
+      "localOrdinaryPermission": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 833,
+    "rule": "councilParticipantProfessionDuty",
+    "module": "CanonLaw.BookIII.Canon833",
+    "inputs": {
+      "specifiedCouncilOrSynod": true,
+      "deliberativeVote": true,
+      "consultativeVote": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 833,
+    "rule": "parishSeminaryProfessionDuty",
+    "module": "CanonLaw.BookIII.Canon833",
+    "inputs": {
+      "pastor": false,
+      "seminaryRector": true,
+      "seminaryTheologyOrPhilosophyTeacher": false,
+      "functionBegins": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 833,
+    "rule": "parishSeminaryProfessionDuty",
+    "module": "CanonLaw.BookIII.Canon833",
+    "inputs": {
+      "pastor": true,
+      "seminaryRector": false,
+      "seminaryTheologyOrPhilosophyTeacher": false,
+      "functionBegins": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 844,
+    "rule": "easternOrAssimilatedExchangeGate",
+    "module": "CanonLaw.BookIV.Canon844",
+    "inputs": {
+      "specifiedSacrament": true,
+      "catholicMinister": true,
+      "easternNonFullCommunion": true,
+      "assimilatedByApostolicSee": false,
+      "ownRequest": true,
+      "properlyDisposed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 844,
+    "rule": "otherChristianExchangeGate",
+    "module": "CanonLaw.BookIV.Canon844",
+    "inputs": {
+      "specifiedSacrament": true,
+      "catholicMinister": true,
+      "otherNonFullCommunionChristian": true,
+      "deathDanger": true,
+      "graveNeedJudgedByBishopOrConference": false,
+      "ownMinisterUnavailable": true,
+      "ownRequest": true,
+      "catholicFaithOnSacrament": true,
+      "properlyDisposed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 854,
+    "rule": "baptismMethodCompliance",
+    "module": "CanonLaw.BookIV.Canon854",
+    "inputs": {
+      "immersion": true,
+      "pouring": false,
+      "conferenceNormsObserved": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 859,
+    "rule": "alternativeBaptismLocationDuty",
+    "module": "CanonLaw.BookIV.Canon859",
+    "inputs": {
+      "graveInconvenience": true,
+      "nearerChurchOrOratory": true,
+      "suitableOtherPlace": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 874,
+    "rule": "sponsorAgeGate",
+    "module": "CanonLaw.BookIV.Canon874",
+    "inputs": {
+      "age": 16,
+      "defaultAgeApplies": true,
+      "bishopAlternativeAgeSatisfied": false,
+      "pastorOrMinisterException": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 874,
+    "rule": "sponsorAgeGate",
+    "module": "CanonLaw.BookIV.Canon874",
+    "inputs": {
+      "age": 17,
+      "defaultAgeApplies": true,
+      "bishopAlternativeAgeSatisfied": false,
+      "pastorOrMinisterException": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 874,
+    "rule": "sponsorAgeGate",
+    "module": "CanonLaw.BookIV.Canon874",
+    "inputs": {
+      "age": 15,
+      "defaultAgeApplies": true,
+      "bishopAlternativeAgeSatisfied": false,
+      "pastorOrMinisterException": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 876,
+    "rule": "ordinaryProofGate",
+    "module": "CanonLaw.BookIV.Canon876",
+    "inputs": {
+      "noPrejudice": true,
+      "oneCredibleWitness": true,
+      "adultOwnOath": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 886,
+    "rule": "otherDioceseBishopLiceityGate",
+    "module": "CanonLaw.BookIV.Canon886",
+    "inputs": {
+      "bishop": true,
+      "otherDiocese": true,
+      "ownSubject": true,
+      "permissionAtLeastPresumed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 887,
+    "rule": "externalPriestValidityGate",
+    "module": "CanonLaw.BookIV.Canon887",
+    "inputs": {
+      "priest": true,
+      "outsideAssignedTerritory": true,
+      "dangerOfDeath": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 889,
+    "rule": "reasonUsingRecipientLiceityBar",
+    "module": "CanonLaw.BookIV.Canon889",
+    "inputs": {
+      "useOfReason": true,
+      "deathDanger": false,
+      "instructed": true,
+      "disposed": true,
+      "renewPromises": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 889,
+    "rule": "reasonUsingRecipientLiceityBar",
+    "module": "CanonLaw.BookIV.Canon889",
+    "inputs": {
+      "useOfReason": true,
+      "deathDanger": false,
+      "instructed": true,
+      "disposed": true,
+      "renewPromises": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 889,
+    "rule": "reasonUsingRecipientLiceityBar",
+    "module": "CanonLaw.BookIV.Canon889",
+    "inputs": {
+      "useOfReason": true,
+      "deathDanger": false,
+      "instructed": false,
+      "disposed": true,
+      "renewPromises": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 889,
+    "rule": "reasonUsingRecipientLiceityBar",
+    "module": "CanonLaw.BookIV.Canon889",
+    "inputs": {
+      "useOfReason": true,
+      "deathDanger": false,
+      "instructed": true,
+      "disposed": false,
+      "renewPromises": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 911,
+    "rule": "otherMinisterViaticumDuty",
+    "module": "CanonLaw.BookIV.Canon911",
+    "inputs": {
+      "communionMinister": true,
+      "necessity": true,
+      "permissionPresumed": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 925,
+    "rule": "communionSpeciesPermission",
+    "module": "CanonLaw.BookIV.Canon925",
+    "inputs": {
+      "breadAlone": false,
+      "bothSpecies": true,
+      "liturgicalNormsObserved": true,
+      "wineAlone": false,
+      "necessity": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 930,
+    "rule": "publicSeatedCelebrationGate",
+    "module": "CanonLaw.BookIV.Canon930",
+    "inputs": {
+      "infirmOrElderly": true,
+      "cannotStand": true,
+      "liturgicalNormsObserved": true,
+      "beforePeople": true,
+      "ordinaryPermission": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 952,
+    "rule": "voluntaryDifferentOfferingPermission",
+    "module": "CanonLaw.BookIV.Canon952",
+    "inputs": {
+      "voluntary": true,
+      "aboveDefinedAmount": true,
+      "belowDefinedAmount": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 961,
+    "rule": "generalAbsolutionExceptionGate",
+    "module": "CanonLaw.BookIV.Canon961",
+    "inputs": {
+      "imminentDeath": true,
+      "insufficientTime": true,
+      "insufficientConfessors": false,
+      "prolongedDeprivationWithoutFault": false,
+      "mereLargeGathering": false,
+      "bishopJudgment": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 967,
+    "rule": "religiousHouseConfessionUseGate",
+    "module": "CanonLaw.BookIV.Canon967",
+    "inputs": {
+      "facultyByOfficeOrCompetentSuperior": true,
+      "memberOrResident": true,
+      "subjectOfDenyingSuperior": true,
+      "particularDenial": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 968,
+    "rule": "officeBasedFacultyGate",
+    "module": "CanonLaw.BookIV.Canon968",
+    "inputs": {
+      "localOrdinary": false,
+      "canonPenitentiary": false,
+      "pastor": true,
+      "pastorSubstitute": false,
+      "withinJurisdiction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 968,
+    "rule": "officeBasedFacultyGate",
+    "module": "CanonLaw.BookIV.Canon968",
+    "inputs": {
+      "localOrdinary": false,
+      "canonPenitentiary": true,
+      "pastor": false,
+      "pastorSubstitute": false,
+      "withinJurisdiction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 968,
+    "rule": "officeBasedFacultyGate",
+    "module": "CanonLaw.BookIV.Canon968",
+    "inputs": {
+      "localOrdinary": true,
+      "canonPenitentiary": false,
+      "pastor": false,
+      "pastorSubstitute": false,
+      "withinJurisdiction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1010,
+    "rule": "ordinationTimePrescription",
+    "module": "CanonLaw.BookIV.Canon1010",
+    "inputs": {
+      "withinMass": true,
+      "sundayOrHolyDay": true,
+      "pastoralReason": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1018,
+    "rule": "administratorLetterCompetence",
+    "module": "CanonLaw.BookIV.Canon1018",
+    "inputs": {
+      "apostolicAdministrator": false,
+      "diocesanAdministrator": true,
+      "consultorConsent": true,
+      "proVicarOrPrefect": false,
+      "relevantCouncilConsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1021,
+    "rule": "otherRiteLetterGate",
+    "module": "CanonLaw.BookIV.Canon1021",
+    "inputs": {
+      "bishopInCommunion": true,
+      "sameRite": true,
+      "apostolicIndult": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1041,
+    "rule": "reservedActIrregularity",
+    "module": "CanonLaw.BookIV.Canon1041",
+    "inputs": {
+      "reservedAct": true,
+      "lacksOrder": true,
+      "prohibitedByImposedOrDeclaredPenalty": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1041,
+    "rule": "attemptedMarriageIrregularity",
+    "module": "CanonLaw.BookIV.Canon1041",
+    "inputs": {
+      "attemptedMarriage": true,
+      "personallyImpededByBondOrdersOrPerpetualVow": true,
+      "otherPartyBoundByMarriageOrVow": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1042,
+    "rule": "forbiddenOfficeOrdersImpediment",
+    "module": "CanonLaw.BookIV.Canon1042",
+    "inputs": {
+      "forbiddenAccountableOffice": true,
+      "relinquishedOffice": true,
+      "renderedAccount": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1047,
+    "rule": "exerciseOrdersDispensationReserved",
+    "module": "CanonLaw.BookIV.Canon1047",
+    "inputs": {
+      "exerciseOrder": true,
+      "publicDelict1041n3": true,
+      "delict1041n4": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1052,
+    "rule": "externalSubjectOrdinationEvidenceGate",
+    "module": "CanonLaw.BookIV.Canon1052",
+    "inputs": {
+      "lettersAttestDocumentsInvestigationSuitability": true,
+      "religiousOrSocietyMember": true,
+      "definitiveReceptionAndSubjectionAttested": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1090,
+    "rule": "crimeImpediment",
+    "module": "CanonLaw.BookIV.Canon1090",
+    "inputs": {
+      "spouseKilledForMarriage": true,
+      "mutualCooperationInSpouseKilling": false,
+      "noDispensation": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1091,
+    "rule": "bloodRelationshipBarrier",
+    "module": "CanonLaw.BookIV.Canon1091",
+    "inputs": {
+      "directLine": true,
+      "collateral": false,
+      "collateralDegree": 0,
+      "notDispensed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1093,
+    "rule": "publicProprietyBarrier",
+    "module": "CanonLaw.BookIV.Canon1093",
+    "inputs": {
+      "invalidMarriageWithCommonLife": true,
+      "notoriousOrPublicConcubinage": false,
+      "firstDegreeDirectRelative": true,
+      "notDispensed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1094,
+    "rule": "adoptionBarrier",
+    "module": "CanonLaw.BookIV.Canon1094",
+    "inputs": {
+      "legalAdoption": true,
+      "directLine": true,
+      "secondDegreeCollateral": false,
+      "notDispensed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1097,
+    "rule": "mereQualityErrorNoInvalidityGround",
+    "module": "CanonLaw.BookIV.Canon1097",
+    "inputs": {
+      "errorAboutQuality": true,
+      "directlyIntended": true,
+      "principallyIntended": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1105,
+    "rule": "proxyMandateAuthenticationGate",
+    "module": "CanonLaw.BookIV.Canon1105",
+    "inputs": {
+      "mandatorSigns": true,
+      "authorizedClericSigns": false,
+      "twoWitnessesSign": true,
+      "authenticCivilDocument": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1105,
+    "rule": "proxyMandateAuthenticationGate",
+    "module": "CanonLaw.BookIV.Canon1105",
+    "inputs": {
+      "mandatorSigns": true,
+      "authorizedClericSigns": true,
+      "twoWitnessesSign": false,
+      "authenticCivilDocument": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1105,
+    "rule": "unableToWriteMandateInvalidity",
+    "module": "CanonLaw.BookIV.Canon1105",
+    "inputs": {
+      "mandatorCannotWrite": true,
+      "incapacityNoted": true,
+      "additionalWitnessSigns": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1109,
+    "rule": "territorialOfficeSubjectOrLatinGate",
+    "module": "CanonLaw.BookIV.Canon1109",
+    "inputs": {
+      "ordinaryOrPastor": true,
+      "withinTerritory": true,
+      "notDisqualifiedBySentenceOrDecree": true,
+      "ownSubjects": true,
+      "atLeastOneLatinEnrolled": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1114,
+    "rule": "assistantLiceityGate",
+    "module": "CanonLaw.BookIV.Canon1114",
+    "inputs": {
+      "freeStatusEstablished": true,
+      "generalDelegation": true,
+      "pastorPermissionPossible": true,
+      "pastorPermission": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1114,
+    "rule": "assistantLiceityGate",
+    "module": "CanonLaw.BookIV.Canon1114",
+    "inputs": {
+      "freeStatusEstablished": true,
+      "generalDelegation": true,
+      "pastorPermissionPossible": true,
+      "pastorPermission": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1116,
+    "rule": "witnessOnlyException",
+    "module": "CanonLaw.BookIV.Canon1116",
+    "inputs": {
+      "competentAssistantInaccessibleWithoutGraveInconvenience": true,
+      "trueMarriageIntent": true,
+      "dangerDeath": true,
+      "prudentMonthForecast": false,
+      "witnesses": 2
+    },
+    "expected": true
+  },
+  {
+    "canon": 1118,
+    "rule": "unbaptizedPartyMarriagePlace",
+    "module": "CanonLaw.BookIV.Canon1118",
+    "inputs": {
+      "catholicAndUnbaptized": true,
+      "church": true,
+      "suitableOtherPlace": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1118,
+    "rule": "parishMarriageVenuePrescription",
+    "module": "CanonLaw.BookIV.Canon1118",
+    "inputs": {
+      "catholicAndBaptizedParties": true,
+      "parishChurch": true,
+      "otherChurchOrOratory": false,
+      "ordinaryOrPastorPermission": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1143,
+    "rule": "paulineDepartureClassification",
+    "module": "CanonLaw.BookIV.Canon1143",
+    "inputs": {
+      "otherUnbaptized": true,
+      "refusesCohabitation": true,
+      "refusesPeaceWithoutOffense": false,
+      "convertGaveJustCauseAfterBaptism": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1146,
+    "rule": "newCatholicMarriageGate",
+    "module": "CanonLaw.BookIV.Canon1146",
+    "inputs": {
+      "baptizedParty": true,
+      "negativeAnswerOrLegitimateOmission": true,
+      "laterUnjustDeparture": false,
+      "otherRequirements": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1146,
+    "rule": "paulineNegativeOrOmittedRoute",
+    "module": "CanonLaw.BookIV.Canon1146",
+    "inputs": {
+      "baptizedParty": true,
+      "negativeAnswer": true,
+      "legitimatelyOmitted": false,
+      "otherRequirementsMet": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1153,
+    "rule": "separationByOrdinaryDecreeGate",
+    "module": "CanonLaw.BookIV.Canon1153",
+    "inputs": {
+      "graveSpiritualOrBodilyDanger": true,
+      "spouseOrChildren": true,
+      "commonLifeTooDifficult": false,
+      "ordinaryDecree": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1153,
+    "rule": "separationByOrdinaryDecreeGate",
+    "module": "CanonLaw.BookIV.Canon1153",
+    "inputs": {
+      "graveSpiritualOrBodilyDanger": false,
+      "spouseOrChildren": true,
+      "commonLifeTooDifficult": false,
+      "ordinaryDecree": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1153,
+    "rule": "separationByOrdinaryDecreeGate",
+    "module": "CanonLaw.BookIV.Canon1153",
+    "inputs": {
+      "graveSpiritualOrBodilyDanger": true,
+      "spouseOrChildren": false,
+      "commonLifeTooDifficult": false,
+      "ordinaryDecree": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1158,
+    "rule": "occultImpedimentPrivateRenewalGate",
+    "module": "CanonLaw.BookIV.Canon1158",
+    "inputs": {
+      "impedimentUnprovable": true,
+      "knowledgeablePartyRenews": true,
+      "otherConsentPersists": true,
+      "bothKnow": true,
+      "bothRenew": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1184,
+    "rule": "funeralExclusionGate",
+    "module": "CanonLaw.BookIV.Canon1184",
+    "inputs": {
+      "notoriousApostateHereticSchismatic": false,
+      "antiChristianCremation": true,
+      "manifestSinnerPublicScandal": false,
+      "noSignsRepentance": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1184,
+    "rule": "funeralExclusionGate",
+    "module": "CanonLaw.BookIV.Canon1184",
+    "inputs": {
+      "notoriousApostateHereticSchismatic": true,
+      "antiChristianCremation": false,
+      "manifestSinnerPublicScandal": false,
+      "noSignsRepentance": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1242,
+    "rule": "churchBurialException",
+    "module": "CanonLaw.BookIV.Canon1242",
+    "inputs": {
+      "ownChurch": true,
+      "pope": false,
+      "cardinal": true,
+      "diocesanBishopIncludingRetired": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1242,
+    "rule": "churchBurialException",
+    "module": "CanonLaw.BookIV.Canon1242",
+    "inputs": {
+      "ownChurch": true,
+      "pope": true,
+      "cardinal": false,
+      "diocesanBishopIncludingRetired": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1248,
+    "rule": "attendanceSatisfies",
+    "module": "CanonLaw.BookIV.Canon1248",
+    "inputs": {
+      "massInCatholicRite": true,
+      "feastDay": true,
+      "precedingEvening": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1265,
+    "rule": "privateAlmsProhibition",
+    "module": "CanonLaw.BookV.Canon1265",
+    "inputs": {
+      "privatePerson": true,
+      "piousOrEcclesialPurpose": true,
+      "collectsAlms": true,
+      "mendicantRight": false,
+      "ownOrdinaryWrittenPermission": true,
+      "localOrdinaryWrittenPermission": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1267,
+    "rule": "refusalBar",
+    "module": "CanonLaw.BookV.Canon1267",
+    "inputs": {
+      "offeringUnderParagraph1": true,
+      "justCause": true,
+      "greaterImportance": true,
+      "publicJuridicPerson": true,
+      "ordinaryPermission": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1267,
+    "rule": "refusalBar",
+    "module": "CanonLaw.BookV.Canon1267",
+    "inputs": {
+      "offeringUnderParagraph1": true,
+      "justCause": true,
+      "greaterImportance": true,
+      "publicJuridicPerson": true,
+      "ordinaryPermission": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1267,
+    "rule": "refusalBar",
+    "module": "CanonLaw.BookV.Canon1267",
+    "inputs": {
+      "offeringUnderParagraph1": true,
+      "justCause": true,
+      "greaterImportance": false,
+      "publicJuridicPerson": true,
+      "ordinaryPermission": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1267,
+    "rule": "refusalBar",
+    "module": "CanonLaw.BookV.Canon1267",
+    "inputs": {
+      "offeringUnderParagraph1": true,
+      "justCause": true,
+      "greaterImportance": true,
+      "publicJuridicPerson": false,
+      "ordinaryPermission": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1270,
+    "rule": "specialPrescriptionPeriodGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "holySeeOwner": true,
+      "years": 100
+    },
+    "expected": true
+  },
+  {
+    "canon": 1270,
+    "rule": "specialPrescriptionPeriodGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "holySeeOwner": true,
+      "years": 101
+    },
+    "expected": true
+  },
+  {
+    "canon": 1270,
+    "rule": "specialPrescriptionPeriodGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "holySeeOwner": true,
+      "years": 99
+    },
+    "expected": false
+  },
+  {
+    "canon": 1270,
+    "rule": "coveredPropertyPrescriptionGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "coveredProperty": true,
+      "holySeeOwner": true,
+      "otherPublicEcclesialOwner": false,
+      "years": 100
+    },
+    "expected": true
+  },
+  {
+    "canon": 1270,
+    "rule": "coveredPropertyPrescriptionGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "coveredProperty": true,
+      "holySeeOwner": false,
+      "otherPublicEcclesialOwner": false,
+      "years": 100
+    },
+    "expected": false
+  },
+  {
+    "canon": 1270,
+    "rule": "coveredPropertyPrescriptionGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "coveredProperty": true,
+      "holySeeOwner": true,
+      "otherPublicEcclesialOwner": false,
+      "years": 0
+    },
+    "expected": false
+  },
+  {
+    "canon": 1270,
+    "rule": "coveredPropertyPrescriptionGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "coveredProperty": true,
+      "holySeeOwner": true,
+      "otherPublicEcclesialOwner": false,
+      "years": 101
+    },
+    "expected": true
+  },
+  {
+    "canon": 1270,
+    "rule": "coveredPropertyPrescriptionGate",
+    "module": "CanonLaw.BookV.Canon1270",
+    "inputs": {
+      "coveredProperty": true,
+      "holySeeOwner": true,
+      "otherPublicEcclesialOwner": false,
+      "years": 99
+    },
+    "expected": false
+  },
+  {
+    "canon": 1292,
+    "rule": "uninformedAdviceConsentBar",
+    "module": "CanonLaw.BookV.Canon1292",
+    "inputs": {
+      "participantInAdviceOrConsent": true,
+      "informedFinancialState": true,
+      "informedPriorAlienations": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1294,
+    "rule": "ordinaryPriceGate",
+    "module": "CanonLaw.BookV.Canon1294",
+    "inputs": {
+      "price": 1,
+      "appraisal": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 1308,
+    "rule": "reductionReservedAuthorityGate",
+    "module": "CanonLaw.BookV.Canon1308",
+    "inputs": {
+      "justNecessaryCause": true,
+      "diocesanBishop": true,
+      "competentSupremeModerator": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1323,
+    "rule": "forceOrAccidentExemption",
+    "module": "CanonLaw.BookVI.Canon1323",
+    "inputs": {
+      "physicalForce": false,
+      "accident": true,
+      "unforeseeable": true,
+      "unavoidableIfForeseen": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1324,
+    "rule": "fearNecessityMitigation",
+    "module": "CanonLaw.BookVI.Canon1324",
+    "inputs": {
+      "graveFearOrNecessityOrGraveInconvenience": true,
+      "intrinsicallyEvil": true,
+      "harmfulToSouls": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1329,
+    "rule": "unnamedAccompliceAlternativeImposedRoute",
+    "module": "CanonLaw.BookVI.Canon1329",
+    "inputs": {
+      "unnamedAccomplice": true,
+      "principalAutomaticPenalty": true,
+      "indispensableAssistance": true,
+      "penaltyApplicableToAccomplice": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1339,
+    "rule": "penalPreceptDuty",
+    "module": "CanonLaw.BookVI.Canon1339",
+    "inputs": {
+      "ordinary": true,
+      "previousMeasuresIneffective": true,
+      "noEffectReasonablyExpected": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1344,
+    "rule": "abstentionOrSubstitutionGate",
+    "module": "CanonLaw.BookVI.Canon1344",
+    "inputs": {
+      "repentance": true,
+      "scandalAndHarmRepaired": true,
+      "sufficientlyCivillyPunishedOrExpected": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1347,
+    "rule": "contemptPurgedGate",
+    "module": "CanonLaw.BookVI.Canon1347",
+    "inputs": {
+      "trueRepentance": true,
+      "suitableReparation": true,
+      "seriousPromiseOfReparation": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1355,
+    "rule": "imposedDeclaredLawPenaltyRemissionLocal",
+    "module": "CanonLaw.BookVI.Canon1355",
+    "inputs": {
+      "lawPenalty": true,
+      "imposedOrDeclared": true,
+      "notReserved": true,
+      "localOrdinaryOfActualLocation": true,
+      "consultedOrigin": true,
+      "extraordinaryImpossibility": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1355,
+    "rule": "undeclaredPenaltyTerritorialOrdinary",
+    "module": "CanonLaw.BookVI.Canon1355",
+    "inputs": {
+      "lawPenalty": true,
+      "undeclaredAutomatic": true,
+      "notReserved": true,
+      "actualPresenceInTerritory": true,
+      "offenceInTerritory": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1361,
+    "rule": "absentOrConditionalRemissionRoute",
+    "module": "CanonLaw.BookVI.Canon1361",
+    "inputs": {
+      "competentRemitter": true,
+      "recipientAbsent": true,
+      "conditionalRemission": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1362,
+    "rule": "prescriptionSuspensionTrigger",
+    "module": "CanonLaw.BookVI.Canon1362",
+    "inputs": {
+      "summons1723": false,
+      "notice1507p3": true,
+      "accusation1721p1": true,
+      "extraJudicial1720n1": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1362,
+    "rule": "prescriptionResumeGate",
+    "module": "CanonLaw.BookVI.Canon1362",
+    "inputs": {
+      "suspensionTriggered": true,
+      "threeYearsElapsed": true,
+      "processCeased": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1386,
+    "rule": "confessionRecordingDisclosureGround",
+    "module": "CanonLaw.BookVI.Canon1386",
+    "inputs": {
+      "realOrSimulatedSacramentalConfession": true,
+      "technicalRecording": true,
+      "maliciousSocialDisclosure": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1393,
+    "rule": "residualFinancialOffenceGround",
+    "module": "CanonLaw.BookVI.Canon1393",
+    "inputs": {
+      "clericOrReligious": true,
+      "notOtherwiseProvided": true,
+      "financialOffence": true,
+      "graveViolation285p4": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1395,
+    "rule": "concubinageOrPersistentScandalGround",
+    "module": "CanonLaw.BookVI.Canon1395",
+    "inputs": {
+      "cleric": true,
+      "concubinageNot1394": true,
+      "persistentExternalSexualSinCausingScandal": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1398,
+    "rule": "nonClericOrOtherCoveredSubjectGround",
+    "module": "CanonLaw.BookVI.Canon1398",
+    "inputs": {
+      "instituteOrSocietyMember": true,
+      "faithfulWithDignityOfficeOrFunction": false,
+      "offence1398p1Or1395p3": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1405,
+    "rule": "papalReservedForum",
+    "module": "CanonLaw.BookVII.Canon1405",
+    "inputs": {
+      "highestStateOffice": false,
+      "cardinal": false,
+      "apostolicLegate": false,
+      "bishop": true,
+      "penalCase": true,
+      "popeCalledCase": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1405,
+    "rule": "rotaReservedForum",
+    "module": "CanonLaw.BookVII.Canon1405",
+    "inputs": {
+      "bishop": true,
+      "contentiousCase": true,
+      "exception1419p2": false,
+      "abbotPrimateOrCongregationSuperior": false,
+      "pontificalInstituteSupremeModerator": false,
+      "ecclesialPersonWithoutLowerSuperior": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1405,
+    "rule": "rotaReservedForum",
+    "module": "CanonLaw.BookVII.Canon1405",
+    "inputs": {
+      "bishop": true,
+      "contentiousCase": true,
+      "exception1419p2": true,
+      "abbotPrimateOrCongregationSuperior": false,
+      "pontificalInstituteSupremeModerator": false,
+      "ecclesialPersonWithoutLowerSuperior": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1407,
+    "rule": "firstInstanceForumBar",
+    "module": "CanonLaw.BookVII.Canon1407",
+    "inputs": {
+      "firstInstance": true,
+      "ecclesiasticalJudge": true,
+      "hasForumTitle": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1411,
+    "rule": "nonContractualObligationForum",
+    "module": "CanonLaw.BookVII.Canon1411",
+    "inputs": {
+      "otherObligation": true,
+      "originatedInTerritory": true,
+      "performableInTerritory": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1426,
+    "rule": "majorityDecisionGate",
+    "module": "CanonLaw.BookVII.Canon1426",
+    "inputs": {
+      "votesFor": 2,
+      "totalVotes": 3
+    },
+    "expected": true
+  },
+  {
+    "canon": 1433,
+    "rule": "uncitedOfficialActsNull",
+    "module": "CanonLaw.BookVII.Canon1433",
+    "inputs": {
+      "officialRequired": true,
+      "notCited": true,
+      "actuallyParticipated": false,
+      "inspectedActs": true,
+      "ableBeforeSentence": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1438,
+    "rule": "religiousAppealRoute",
+    "module": "CanonLaw.BookVII.Canon1438",
+    "inputs": {
+      "provincialSuperior": true,
+      "supremeModeratorForum": true,
+      "localAbbot": false,
+      "congregationAbbotForum": false,
+      "noRotaException": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1438,
+    "rule": "religiousAppealRoute",
+    "module": "CanonLaw.BookVII.Canon1438",
+    "inputs": {
+      "provincialSuperior": false,
+      "supremeModeratorForum": true,
+      "localAbbot": false,
+      "congregationAbbotForum": false,
+      "noRotaException": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1438,
+    "rule": "religiousAppealRoute",
+    "module": "CanonLaw.BookVII.Canon1438",
+    "inputs": {
+      "provincialSuperior": true,
+      "supremeModeratorForum": false,
+      "localAbbot": false,
+      "congregationAbbotForum": false,
+      "noRotaException": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1442,
+    "rule": "papalJudicialRoute",
+    "module": "CanonLaw.BookVII.Canon1442",
+    "inputs": {
+      "romanPontiff": true,
+      "personal": false,
+      "ordinaryApostolicTribunal": true,
+      "delegatedJudge": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1442,
+    "rule": "papalJudicialRoute",
+    "module": "CanonLaw.BookVII.Canon1442",
+    "inputs": {
+      "romanPontiff": true,
+      "personal": true,
+      "ordinaryApostolicTribunal": false,
+      "delegatedJudge": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1445,
+    "rule": "signaturaOtherAdministrativeCompetence",
+    "module": "CanonLaw.BookVII.Canon1445",
+    "inputs": {
+      "administrativeControversy": true,
+      "papalReferral": false,
+      "dicasteryReferral": true,
+      "curialCompetenceConflict": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1445,
+    "rule": "signaturaOtherAdministrativeCompetence",
+    "module": "CanonLaw.BookVII.Canon1445",
+    "inputs": {
+      "administrativeControversy": true,
+      "papalReferral": true,
+      "dicasteryReferral": false,
+      "curialCompetenceConflict": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": false,
+      "promoter": false,
+      "defender": false,
+      "procurator": false,
+      "advocate": false,
+      "witness": true,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": false,
+      "promoter": false,
+      "defender": false,
+      "procurator": false,
+      "advocate": true,
+      "witness": false,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": false,
+      "promoter": false,
+      "defender": false,
+      "procurator": true,
+      "advocate": false,
+      "witness": false,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": false,
+      "promoter": false,
+      "defender": true,
+      "procurator": false,
+      "advocate": false,
+      "witness": false,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": false,
+      "promoter": true,
+      "defender": false,
+      "procurator": false,
+      "advocate": false,
+      "witness": false,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1447,
+    "rule": "priorParticipantLaterRoleInvalid",
+    "module": "CanonLaw.BookVII.Canon1447",
+    "inputs": {
+      "judge": true,
+      "promoter": false,
+      "defender": false,
+      "procurator": false,
+      "advocate": false,
+      "witness": false,
+      "expert": false,
+      "sameCase": true,
+      "otherInstance": true,
+      "decidingJudgeOrAssessor": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1448,
+    "rule": "kinshipRecusalDuty",
+    "module": "CanonLaw.BookVII.Canon1448",
+    "inputs": {
+      "consanguinityOrAffinity": true,
+      "directLine": true,
+      "collateralLine": false,
+      "degree": 0
+    },
+    "expected": true
+  },
+  {
+    "canon": 1457,
+    "rule": "additionalJudicialSanctionGround",
+    "module": "CanonLaw.BookVII.Canon1457",
+    "inputs": {
+      "unsupportedCompetenceAndDecision": false,
+      "secrecyBreach": false,
+      "harmToLitigants": true,
+      "malice": true,
+      "grossNegligence": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1478,
+    "rule": "diminishedCapacityPersonalTrialGate",
+    "module": "CanonLaw.BookVII.Canon1478",
+    "inputs": {
+      "deprivedAdministrationOrDiminishedCapacity": true,
+      "answersOwnDelict": true,
+      "judgeOrders": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1483,
+    "rule": "advocateDegreeOrExpertiseGate",
+    "module": "CanonLaw.BookVII.Canon1483",
+    "inputs": {
+      "major": true,
+      "goodReputation": true,
+      "catholicOrBishopException": true,
+      "doctorate": true,
+      "trulyExpert": false,
+      "bishopApproved": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1486,
+    "rule": "removalEffectGate",
+    "module": "CanonLaw.BookVII.Canon1486",
+    "inputs": {
+      "representativeInformed": true,
+      "issueJoined": true,
+      "judgeAndOtherPartyInformed": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1494,
+    "rule": "counterclaimConnectionGate",
+    "module": "CanonLaw.BookVII.Canon1494",
+    "inputs": {
+      "connectedToPrincipal": true,
+      "removesOrDiminishesClaim": false,
+      "notCounterclaimToCounterclaim": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1496,
+    "rule": "sequestrationWith1498Exception",
+    "module": "CanonLaw.BookVII.Canon1496",
+    "inputs": {
+      "probableRight": true,
+      "heldByOther": true,
+      "threatOfDamage": true,
+      "alternativeRepair": true,
+      "suitableSecurity": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1497,
+    "rule": "loanSecurityWith1498Exception",
+    "module": "CanonLaw.BookVII.Canon1497",
+    "inputs": {
+      "loanSecurity": true,
+      "clearCreditorRight": true,
+      "alternativeRepair": true,
+      "suitableSecurity": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1508,
+    "rule": "petitionAttachmentDuty",
+    "module": "CanonLaw.BookVII.Canon1508",
+    "inputs": {
+      "citation": true,
+      "graveCause": true,
+      "judicialWithholding": true,
+      "untilDeposition": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1508,
+    "rule": "petitionAttachmentDuty",
+    "module": "CanonLaw.BookVII.Canon1508",
+    "inputs": {
+      "citation": true,
+      "graveCause": true,
+      "judicialWithholding": true,
+      "untilDeposition": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1508,
+    "rule": "petitionAttachmentDuty",
+    "module": "CanonLaw.BookVII.Canon1508",
+    "inputs": {
+      "citation": true,
+      "graveCause": false,
+      "judicialWithholding": true,
+      "untilDeposition": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1508,
+    "rule": "petitionAttachmentDuty",
+    "module": "CanonLaw.BookVII.Canon1508",
+    "inputs": {
+      "citation": true,
+      "graveCause": true,
+      "judicialWithholding": false,
+      "untilDeposition": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1512,
+    "rule": "citationFixesForum",
+    "module": "CanonLaw.BookVII.Canon1512",
+    "inputs": {
+      "legitimateCitation": true,
+      "partiesAppear": false,
+      "otherwiseCompetentForum": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1512,
+    "rule": "citationFixesDelegatedJurisdiction",
+    "module": "CanonLaw.BookVII.Canon1512",
+    "inputs": {
+      "legitimateCitation": true,
+      "partiesAppear": false,
+      "delegatedJudge": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1524,
+    "rule": "renunciationStanding",
+    "module": "CanonLaw.BookVII.Canon1524",
+    "inputs": {
+      "petitioner": true,
+      "renouncesTrial": true,
+      "partyRenouncesProcessActs": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1528,
+    "rule": "alternativeTestimonyModeGate",
+    "module": "CanonLaw.BookVII.Canon1528",
+    "inputs": {
+      "refusesAppearance": true,
+      "judgeDesignatedLayperson": false,
+      "publicNotary": true,
+      "otherLegitimateMode": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1528,
+    "rule": "alternativeTestimonyModeGate",
+    "module": "CanonLaw.BookVII.Canon1528",
+    "inputs": {
+      "refusesAppearance": true,
+      "judgeDesignatedLayperson": true,
+      "publicNotary": false,
+      "otherLegitimateMode": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1548,
+    "rule": "ministerialOrProfessionalExemption",
+    "module": "CanonLaw.BookVII.Canon1548",
+    "inputs": {
+      "cleric": true,
+      "sacredMinistryDisclosure": true,
+      "professionalSecrecy": false,
+      "matterCovered": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1548,
+    "rule": "graveHarmResponseExemption",
+    "module": "CanonLaw.BookVII.Canon1548",
+    "inputs": {
+      "fearIllRepute": false,
+      "fearDangerousHardship": true,
+      "fearOtherGraveHarm": false,
+      "selfOrSpouseOrCloseKin": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1548,
+    "rule": "graveHarmResponseExemption",
+    "module": "CanonLaw.BookVII.Canon1548",
+    "inputs": {
+      "fearIllRepute": true,
+      "fearDangerousHardship": false,
+      "fearOtherGraveHarm": false,
+      "selfOrSpouseOrCloseKin": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1588,
+    "rule": "incidentalSubmissionMode",
+    "module": "CanonLaw.BookVII.Canon1588",
+    "inputs": {
+      "competentPrincipalJudge": true,
+      "connectionIndicated": true,
+      "written": true,
+      "oral": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1596,
+    "rule": "interventionInterestRoleGate",
+    "module": "CanonLaw.BookVII.Canon1596",
+    "inputs": {
+      "interest": true,
+      "principalRightsDefense": true,
+      "accessoryHelp": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": true,
+      "mostGraveDanger": true,
+      "defenseRightIntact": true,
+      "judicialRestriction": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": true,
+      "mostGraveDanger": true,
+      "defenseRightIntact": true,
+      "judicialRestriction": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": false,
+      "mostGraveDanger": false,
+      "defenseRightIntact": true,
+      "judicialRestriction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": true,
+      "mostGraveDanger": true,
+      "defenseRightIntact": false,
+      "judicialRestriction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": false,
+      "mostGraveDanger": true,
+      "defenseRightIntact": true,
+      "judicialRestriction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1598,
+    "rule": "actDisclosureDuty",
+    "module": "CanonLaw.BookVII.Canon1598",
+    "inputs": {
+      "proofsCollected": true,
+      "unknownAct": true,
+      "publicGoodCase": true,
+      "mostGraveDanger": false,
+      "defenseRightIntact": true,
+      "judicialRestriction": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1603,
+    "rule": "publicOfficialsSecondReplyRight",
+    "module": "CanonLaw.BookVII.Canon1603",
+    "inputs": {
+      "promoterOfJustice": true,
+      "defenderOfBond": false,
+      "responseFromParties": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1605,
+    "rule": "oralDebateNotaryRecordDuty",
+    "module": "CanonLaw.BookVII.Canon1605",
+    "inputs": {
+      "oralDebate": true,
+      "judgeOrders": true,
+      "partyRequests": false,
+      "judgeConsents": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1609,
+    "rule": "decisionDeferralGate",
+    "module": "CanonLaw.BookVII.Canon1609",
+    "inputs": {
+      "firstDiscussionNoDecision": true,
+      "days": 8,
+      "instructionMustComplete": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1637,
+    "rule": "jointAppealExtension",
+    "module": "CanonLaw.BookVII.Canon1637",
+    "inputs": {
+      "multipleParties": true,
+      "oneChallenge": true,
+      "indivisibleMatter": true,
+      "jointObligation": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1650,
+    "rule": "provisionalExecutionAuthorityGate",
+    "module": "CanonLaw.BookVII.Canon1650",
+    "inputs": {
+      "sentencingJudge": true,
+      "appellateJudge": false,
+      "appealProposed": false,
+      "justCauseOrSupport": true,
+      "guaranteesIfWarranted": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1673,
+    "rule": "diocesanMarriageTribunalProvision",
+    "module": "CanonLaw.BookVII.Canon1673",
+    "inputs": {
+      "diocesanBishop": true,
+      "ownTribunal": true,
+      "nearbyTribunalChosen": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1677,
+    "rule": "marriageExaminationAttendanceRight",
+    "module": "CanonLaw.BookVII.Canon1677",
+    "inputs": {
+      "bondDefender": false,
+      "representative": true,
+      "involvedPromoter": false,
+      "permittedUnder1559": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1677,
+    "rule": "marriageExaminationAttendanceRight",
+    "module": "CanonLaw.BookVII.Canon1677",
+    "inputs": {
+      "bondDefender": true,
+      "representative": false,
+      "involvedPromoter": false,
+      "permittedUnder1559": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferProcessGate",
+    "module": "CanonLaw.BookVII.Canon1683",
+    "inputs": {
+      "jointPetition": true,
+      "onePetitionOtherConsents": false,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1688,
+    "rule": "documentaryEvidenceGate",
+    "module": "CanonLaw.BookVII.Canon1688",
+    "inputs": {
+      "documentUncontested": true,
+      "impedimentOrFormDefect": true,
+      "noDispensationCertain": true,
+      "invalidProxyMandate": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1688,
+    "rule": "documentaryEvidenceGate",
+    "module": "CanonLaw.BookVII.Canon1688",
+    "inputs": {
+      "documentUncontested": true,
+      "impedimentOrFormDefect": false,
+      "noDispensationCertain": true,
+      "invalidProxyMandate": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1688,
+    "rule": "documentaryEvidenceGate",
+    "module": "CanonLaw.BookVII.Canon1688",
+    "inputs": {
+      "documentUncontested": true,
+      "impedimentOrFormDefect": true,
+      "noDispensationCertain": false,
+      "invalidProxyMandate": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1692,
+    "rule": "civilSeparationPermissionGate",
+    "module": "CanonLaw.BookVII.Canon1692",
+    "inputs": {
+      "bishopOfResidence": true,
+      "circumstancesWeighed": true,
+      "noCivilEffects": true,
+      "civilSentenceNotAgainstDivineLaw": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1720,
+    "rule": "extrajudicialDecreeGate",
+    "module": "CanonLaw.BookVII.Canon1720",
+    "inputs": {
+      "defenseOpportunity": true,
+      "properSummonsNeglected": false,
+      "proofsAndArgumentsWeighedWithTwoAssessors": true,
+      "delictCertain": true,
+      "actionNotExtinguished": true,
+      "reasonsStated": true,
+      "applicablePenalNormsObserved": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1720,
+    "rule": "extrajudicialDefenseGate",
+    "module": "CanonLaw.BookVII.Canon1720",
+    "inputs": {
+      "accusationAndProofsDisclosed": true,
+      "defenseOpportunity": true,
+      "properlySummonedNeglectedAppearance": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1724,
+    "rule": "renunciationValidityGate",
+    "module": "CanonLaw.BookVII.Canon1724",
+    "inputs": {
+      "ordinaryCommandOrConsent": true,
+      "accusedAcceptance": true,
+      "accusedDeclaredAbsent": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1730,
+    "rule": "deferredDamagesAdjudicationDuty",
+    "module": "CanonLaw.BookVII.Canon1730",
+    "inputs": {
+      "deferredDamages": true,
+      "penalSentenceRendered": true,
+      "acquittal": true,
+      "removesReparationDuty": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1744,
+    "rule": "removalAfterInvitationGate",
+    "module": "CanonLaw.BookVII.Canon1744",
+    "inputs": {
+      "secondInvitationReceived": true,
+      "noResponse": true,
+      "noImpediment": true,
+      "refusalWithoutReasons": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1744,
+    "rule": "removalAfterInvitationGate",
+    "module": "CanonLaw.BookVII.Canon1744",
+    "inputs": {
+      "secondInvitationReceived": true,
+      "noResponse": true,
+      "noImpediment": false,
+      "refusalWithoutReasons": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1744,
+    "rule": "removalAfterInvitationGate",
+    "module": "CanonLaw.BookVII.Canon1744",
+    "inputs": {
+      "secondInvitationReceived": false,
+      "noResponse": true,
+      "noImpediment": true,
+      "refusalWithoutReasons": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1744,
+    "rule": "removalAfterInvitationGate",
+    "module": "CanonLaw.BookVII.Canon1744",
+    "inputs": {
+      "secondInvitationReceived": true,
+      "noResponse": false,
+      "noImpediment": true,
+      "refusalWithoutReasons": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1748,
+    "rule": "transferProposalGround",
+    "module": "CanonLaw.BookVII.Canon1748",
+    "inputs": {
+      "usefulCurrentMinistry": true,
+      "goodOfSoulsRequires": true,
+      "churchNecessityOrAdvantageRequires": false
+    },
+    "expected": true
+  }
+]

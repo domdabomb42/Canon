@@ -1,0 +1,103 @@
+[
+  {
+    "canon": 1308,
+    "selected_version": "CIC:1308:whole:competentias_2022",
+    "original_provision_ids": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "replacement_provision_ids": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "excluded_historical_ids": [
+      "p5"
+    ],
+    "law_in_force_certified": false
+  },
+  {
+    "canon": 1310,
+    "selected_version": "CIC:1310:whole:competentias_2022",
+    "original_provision_ids": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "replacement_provision_ids": [
+      "p1",
+      "p2"
+    ],
+    "excluded_historical_ids": [
+      "p3"
+    ],
+    "law_in_force_certified": false
+  },
+  {
+    "canon": 1675,
+    "selected_version": "CIC:1675:whole:mitis_iudex_2015",
+    "original_provision_ids": [
+      "main",
+      "p1",
+      "p2"
+    ],
+    "replacement_provision_ids": [
+      "main"
+    ],
+    "excluded_historical_ids": [
+      "p1",
+      "p2"
+    ],
+    "law_in_force_certified": false
+  },
+  {
+    "canon": 1677,
+    "selected_version": "CIC:1677:whole:mitis_iudex_2015",
+    "original_provision_ids": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "replacement_provision_ids": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2"
+    ],
+    "excluded_historical_ids": [
+      "p3",
+      "p4"
+    ],
+    "law_in_force_certified": false
+  },
+  {
+    "canon": 1684,
+    "selected_version": "CIC:1684:whole:mitis_iudex_2015",
+    "original_provision_ids": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "p1",
+      "p2"
+    ],
+    "replacement_provision_ids": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "excluded_historical_ids": [
+      "p1",
+      "p2"
+    ],
+    "law_in_force_certified": false
+  }
+]

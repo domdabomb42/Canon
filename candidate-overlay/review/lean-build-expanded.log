@@ -1,0 +1,41 @@
+{
+  "inventory_canons": 1752,
+  "semantic_fragment_canons": 1752,
+  "pending_empty_canons": 0,
+  "lean_files_including_fixtures": 1762,
+  "independently_selected_scenarios": 38,
+  "static_import_and_forbidden_token_checks": "passed",
+  "named_theorems_in_production_candidate_modules_and_baseline": 1601,
+  "kernel_verified_new": 0,
+  "legal_certification": false
+}
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3147,
+  "explicitly_mapped_provisions": 367,
+  "explicitly_mapped_canons": 203,
+  "automatic_hints": 1582,
+  "unmapped": 1198,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}
+{
+  "rules_checked": 2102,
+  "independent_translation_assignments": 74617,
+  "original_vectors_checked": 10611,
+  "syntactic_mutants": 13371,
+  "killed_by_existing_vectors": 13072,
+  "survived_original_vectors": 295,
+  "killed_after_augmentation": 295,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 191,
+  "rules_with_weak_original_vectors": 121
+}
+{
+  "universal_boolean_instances_checked": 6984,
+  "named_generated_statements_checked": 1499,
+  "actual_fixture_statements_checked": 10802
+}
+Lean/Lake unavailable: [Errno 2] No such file or directory: 'lake'

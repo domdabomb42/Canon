@@ -1053,7 +1053,7 @@
 721|p1i2|secularProbationPriorBondInvalidity|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
 721|p1i3|secularProbationMarriageInvalidity|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
 721|p2|secularAdditionalInvalidatingCondition|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
-721|p4|secularMaturitySuitabilityGate|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
+721|p3|secularMaturitySuitabilityGate|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
 722|p1|secularVocationProbationPurpose|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
 722|p2|secularCounselsApostolateFormationDuty|Explicit candidate clause-to-rule link from reviewed Vatican witness; source/version and semantic completeness not certified.
 722|p3|initialProbationMinimum|Existing local fragment linked to specific provision; no completeness or current-law certification.
@@ -2923,7 +2923,7 @@
 1681|main|newPropositionDeadlineGate|New grave evidence within thirty days of challenge; 1644 and third-instance requirements.
 1682|p1|priorBondProceduralBarLifted|Executive judgment, no prohibition; not complete marriage capacity.
 1682|p2|nullityNotificationDuty,registerEntryDuty|Vicar notification and ordinary's registration duty.
-1683|main|brieferProcessGate|[candidate_review_only] Manual web-witness comparison: 2015 joint petition or consent plus circumstances/evidence making nullity manifest without fuller inquiry; bishop's actual adjudication not inferred. Original candidate excluded where superseded; no completeness, version or kernel certification.
+1683|main|brieferProcessGate,brieferDiocesanBishopCompetenceGate|[candidate_review_only] Manual web-witness comparison: 2015 joint petition or consent plus circumstances/evidence making nullity manifest without fuller inquiry; bishop's actual adjudication not inferred. Original candidate excluded where superseded; no completeness, version or kernel certification.
 1684|main|brieferPetitionContentsGate|[candidate_review_only] Manual web-witness comparison: Ordinary contents plus clear concise full facts, immediately collectable proofs, attached documents; requirements separate from admissibility decision. Original candidate excluded where superseded; no completeness, version or kernel certification.
 1685|main|brieferSessionDeadline,brieferVicarDesignationCitationDuty|[candidate_review_only] Manual web-witness comparison: Judicial vicar sets formula, appoints instructor and assessor and cites all participants to session within 30 days. Original candidate excluded where superseded; no completeness, version or kernel certification.
 1686|main|briefObservationPeriod,singleSessionEvidenceDuty|[candidate_review_only] Manual web-witness comparison: Instructor as far as possible collects proofs in single session; fifteen-day period for observations and briefs if any. Original candidate excluded where superseded; no completeness, version or kernel certification.
@@ -3060,3 +3060,16 @@
 1751|p1|transferDecreeDuty|Prior procedures, refusal and bishop's judgment; vacancy term specified.
 1751|p2|vacancyDeclarationDuty|Declaration following ineffective expiry.
 1752|main|transferReviewGate|1747 applies; equity and salvation principle not numerical or arbitrary override.
+344|maini1|synodConvocationAndLocationCompetence|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+344|maini2|synodMemberElectionRatificationCompetence|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+344|maini3|synodQuestionSelectionCompetence,synodQuestionSelectionProcedureGate|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+344|maini4|agendaCompetence|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+344|maini5|synodPresidingCompetence|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+344|maini6|synodTerminationAndTransferCompetence|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+1009|p3|headMissionGrade,diaconalServiceMissionGrade|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+1558|p3|impededWitnessVenueDeterminationDuty|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+1683|maini1|brieferJointConsentGate|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+1683|maini2|brieferManifestEvidenceGate|[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.
+1684|maini1|brieferPetitionFactsRequirementMet|[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.
+1684|maini2|brieferPetitionProofIndicationRequirementMet|[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.
+1684|maini3|brieferPetitionDocumentAttachmentRequirementMet|[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.

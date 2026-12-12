@@ -16092,6 +16092,151 @@
     "legal_review_approved": false
   },
   {
+    "canon": 344,
+    "provision": "maini1",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "synodConvocationAndLocationCompetence"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 344,
+    "provision": "maini2",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "synodMemberElectionRatificationCompetence"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 344,
+    "provision": "maini3",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "synodQuestionSelectionCompetence",
+      "synodQuestionSelectionProcedureGate"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 344,
+    "provision": "maini4",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "agendaCompetence"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 344,
+    "provision": "maini5",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "synodPresidingCompetence"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 344,
+    "provision": "maini6",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookII/Canon344.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "synodTerminationAndTransferCompetence"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
     "canon": 345,
     "provision": "main",
     "historical_ids": [
@@ -36824,7 +36969,7 @@
   },
   {
     "canon": 721,
-    "provision": "p4",
+    "provision": "p3",
     "historical_ids": [
       "p1",
       "p1i1",
@@ -49040,6 +49185,32 @@
       "ordinationRiteRequirements"
     ],
     "review_note": "[candidate_review_only] Individually checked Vatican English witness; Prescribed hands and consecratory prayer for the grade; not an exhaustive validity gate. Full source-version and kernel review outstanding.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1009,
+    "provision": "p3",
+    "historical_ids": [
+      "p1",
+      "p2"
+    ],
+    "historical_parser_flag": false,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookIV/Canon1009.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "headMissionGrade",
+      "diaconalServiceMissionGrade"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
     "source_and_version_certified": false,
     "all_consequences_formalized": false,
     "kernel_verified": false,
@@ -77987,6 +78158,31 @@
     "legal_review_approved": false
   },
   {
+    "canon": 1558,
+    "provision": "p3",
+    "historical_ids": [
+      "p1",
+      "p2"
+    ],
+    "historical_parser_flag": false,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1558.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "impededWitnessVenueDeterminationDuty"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
     "canon": 1559,
     "provision": "main",
     "historical_ids": [
@@ -85013,9 +85209,58 @@
     "semantic_module": "CanonLaw/BookVII/Canon1683.lean",
     "source_linkage_status": "explicit_provision_mapping_candidate_review",
     "candidate_rules": [
-      "brieferProcessGate"
+      "brieferProcessGate",
+      "brieferDiocesanBishopCompetenceGate"
     ],
     "review_note": "[candidate_review_only] Manual web-witness comparison: 2015 joint petition or consent plus circumstances/evidence making nullity manifest without fuller inquiry; bishop's actual adjudication not inferred. Original candidate excluded where superseded; no completeness, version or kernel certification.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1683,
+    "provision": "maini1",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1683.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "brieferJointConsentGate"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1683,
+    "provision": "maini2",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1683.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "brieferManifestEvidenceGate"
+    ],
+    "review_note": "[candidate_review_only] Explicit provision mapping following local source reconciliation. Legal completeness and version certification pending.",
     "source_and_version_certified": false,
     "all_consequences_formalized": false,
     "kernel_verified": false,
@@ -85040,6 +85285,78 @@
       "brieferPetitionContentsGate"
     ],
     "review_note": "[candidate_review_only] Manual web-witness comparison: Ordinary contents plus clear concise full facts, immediately collectable proofs, attached documents; requirements separate from admissibility decision. Original candidate excluded where superseded; no completeness, version or kernel certification.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1684,
+    "provision": "maini1",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1684.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "brieferPetitionFactsRequirementMet"
+    ],
+    "review_note": "[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1684,
+    "provision": "maini2",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1684.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "brieferPetitionProofIndicationRequirementMet"
+    ],
+    "review_note": "[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.",
+    "source_and_version_certified": false,
+    "all_consequences_formalized": false,
+    "kernel_verified": false,
+    "legal_review_approved": false
+  },
+  {
+    "canon": 1684,
+    "provision": "maini3",
+    "historical_ids": [
+      "main"
+    ],
+    "historical_parser_flag": true,
+    "inventory_basis": "historical_audit_with_reviewed_corrections",
+    "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "latin_sha256": null,
+    "english_sha256": null,
+    "source_alignment": null,
+    "semantic_module": "CanonLaw/BookVII/Canon1684.lean",
+    "source_linkage_status": "explicit_provision_mapping_candidate_review",
+    "candidate_rules": [
+      "brieferPetitionDocumentAttachmentRequirementMet"
+    ],
+    "review_note": "[candidate_review_only] Mapped against Mitis Iudex Dominus Iesus, 2015 replacement. Candidate semantics; no legal certification.",
     "source_and_version_certified": false,
     "all_consequences_formalized": false,
     "kernel_verified": false,

@@ -1,0 +1,11 @@
+{
+  "inventory_canons": 1752,
+  "semantic_fragment_canons": 1752,
+  "pending_empty_canons": 0,
+  "lean_files_including_fixtures": 1768,
+  "independently_selected_scenarios": 38,
+  "static_import_and_forbidden_token_checks": "passed",
+  "named_theorems_in_production_candidate_modules_and_baseline": 2568,
+  "kernel_verified_new": 0,
+  "legal_certification": false
+}

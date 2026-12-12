@@ -1,0 +1,12 @@
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3328,
+  "explicitly_mapped_provisions": 2164,
+  "explicitly_mapped_canons": 1054,
+  "automatic_hints": 694,
+  "unmapped": 470,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}

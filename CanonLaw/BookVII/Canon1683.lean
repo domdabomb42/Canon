@@ -28,4 +28,37 @@ theorem brieferProcessGate_sufficient (jointPetition : Bool) :
     brieferProcessGate jointPetition true true true = true := by
   cases jointPetition <;> decide
 
+/-- [maini1] Joint petition or consent of the other spouse. -/
+def brieferJointConsentGate (jointPetition : Bool) (onePetitionOtherConsents : Bool) : Bool :=
+  (jointPetition || onePetitionOtherConsents)
+
+/- Sufficient local test: fixing onePetitionOtherConsents = true forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem brieferJointConsentGate_sufficient (jointPetition : Bool) :
+    brieferJointConsentGate jointPetition true = true := by
+  cases jointPetition <;> decide
+
+/-- [maini2] Evidentiary conditions for briefer procedure. -/
+def brieferManifestEvidenceGate (supportedByTestimonyOrDocuments : Bool) (manifestNullity : Bool) (evidenceNeedsNoFurtherInquiry : Bool) : Bool :=
+  (supportedByTestimonyOrDocuments && manifestNullity && evidenceNeedsNoFurtherInquiry)
+
+/- Sufficient local test: fixing evidenceNeedsNoFurtherInquiry = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem brieferManifestEvidenceGate_blocked (supportedByTestimonyOrDocuments : Bool) (manifestNullity : Bool) :
+    brieferManifestEvidenceGate supportedByTestimonyOrDocuments manifestNullity false = false := by
+  cases supportedByTestimonyOrDocuments <;> cases manifestNullity <;> decide
+
+/-- [main] Competence of diocesan bishop under the specified briefer procedure conditions. -/
+def brieferDiocesanBishopCompetenceGate (diocesanBishop : Bool) (jointPetition : Bool) (onePetitionOtherConsents : Bool) (supportedByTestimonyOrDocuments : Bool) (manifestNullity : Bool) (evidenceNeedsNoFurtherInquiry : Bool) : Bool :=
+  (diocesanBishop && (jointPetition || onePetitionOtherConsents) && supportedByTestimonyOrDocuments && manifestNullity && evidenceNeedsNoFurtherInquiry)
+
+/- Sufficient local test: fixing evidenceNeedsNoFurtherInquiry = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem brieferDiocesanBishopCompetenceGate_blocked (diocesanBishop : Bool) (jointPetition : Bool) (onePetitionOtherConsents : Bool) (supportedByTestimonyOrDocuments : Bool) (manifestNullity : Bool) :
+    brieferDiocesanBishopCompetenceGate diocesanBishop jointPetition onePetitionOtherConsents supportedByTestimonyOrDocuments manifestNullity false = false := by
+  cases diocesanBishop <;> cases jointPetition <;> cases onePetitionOtherConsents <;> cases supportedByTestimonyOrDocuments <;> cases manifestNullity <;> decide
+
 end CanonLaw.BookVII.Canon1683

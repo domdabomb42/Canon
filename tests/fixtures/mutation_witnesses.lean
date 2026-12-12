@@ -536,6 +536,7 @@ example : CanonLaw.BookVII.Canon1673.diocesanMarriageTribunalProvision true true
 example : CanonLaw.BookVII.Canon1677.marriageExaminationAttendanceRight false true false true = true := by decide
 example : CanonLaw.BookVII.Canon1677.marriageExaminationAttendanceRight true false false true = true := by decide
 example : CanonLaw.BookVII.Canon1683.brieferProcessGate true false true true = true := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true true false true true true = true := by decide
 example : CanonLaw.BookVII.Canon1688.documentaryEvidenceGate true true true false = true := by decide
 example : CanonLaw.BookVII.Canon1688.documentaryEvidenceGate true false true false = false := by decide
 example : CanonLaw.BookVII.Canon1688.documentaryEvidenceGate true true false false = false := by decide

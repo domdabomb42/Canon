@@ -1,0 +1,15 @@
+> Historical candidate-package snapshot. For the expanded package, see `EXPANDED_REVIEW.md` and the new verification reports.
+
+# Verification status
+
+Lean toolchain requested by upstream: `leanprover/lean4:v4.35.0`. Actual `lake build` attempt exited 127 (`lake: command not found`); neither Lean nor Lake is installed in the environment. Network DNS resolution for Vatican and GitHub is unavailable to the shell. Therefore **none of the new Lean proofs is kernel-verified here**, and the earlier upstream proofs are not independently rebuilt. No production registry entry or handoff item has been marked complete.
+
+The generator evaluates all Boolean assignments for Boolean-only local rules and a finite boundary grid for natural-number inputs. Its finite checks validate consistency of the encoded executable rules and produce positive/negative/boundary fixture propositions. They are not independent canonical validation and do not prove universal natural-number theorems. Generated named Boolean lemmas are finite case-split proof scripts, not independent discoveries or legal inconsistency proofs. The earlier Canon 4 module is included separately from those counts.
+
+`review/enumeration.json` gives actual generation and evaluation counts. `review/lean-build.log` records the failed build attempt. `tools/verify_candidate_batch.py` runs a standalone build, fixtures and named declaration dependency checks when Lean is installed. The upstream `tools/verify.py` remains the authoritative repository integration gate and uses the pinned corpus and its own audit.
+
+The standalone package contains only the needed existing baseline Lean files (reconstructed from inspected repository content), candidate modules and tests, not the entire upstream generated source corpus. It is intentionally not a substitute for a clone of the repository. Do not overwrite the existing root or baseline core files when applying it. The overlay tool copies only candidates/review files and appends a root import; it refuses conflicting files, and does not mark semantic tasks complete. An approved reviewer must verify fingerprints and scope before editing the production registry.
+
+## Final continuation checks
+
+`tools/check_continuation.py` passed: all 1,752 canon rows identify existing semantic modules, all local import paths resolve, the aggregate imports all generated canon modules, no forbidden placeholder/declaration tokens were found in the scanned non-comment code, and 38 separately selected expected local scenarios matched the executable rules. The inventory unittest passed. The generator evaluated 40,710 assignments and emitted 9,735 fixture propositions and 1,380 generated named Boolean lemmas. There are 1,439 named theorems in the included production candidate and baseline Lean modules, counted syntactically, not proven to elaborate. The standalone verifier stopped at its first command with a missing `lake` executable. No Lean fixture, kernel proof or dependency audit has passed in this session. The previous baseline was not recompiled. Full legal fidelity, version applicability and global consistency remain uncertified.

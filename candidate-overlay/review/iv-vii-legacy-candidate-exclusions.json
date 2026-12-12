@@ -1,0 +1,263 @@
+[
+  {
+    "canon": 849,
+    "provision": "main",
+    "legacy_rule": "baptismMatterFormGate",
+    "preferred_rules": [
+      "baptismWashingMatterFormGate",
+      "baptismCharacterConsequence",
+      "baptismRemissionConsequence",
+      "baptismRebirthAndIncorporationConsequence",
+      "baptismSalvificNecessityDescription"
+    ],
+    "reason": "Existing matter/form gate omits washing, baptism as prerequisite for other sacraments, necessity including desire, and theological effects. Add independent consequence model; do not infer salvation from baptism alone.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 852,
+    "provision": "p2",
+    "legacy_rule": "infantRuleExtension",
+    "preferred_rules": [
+      "nonSuiComposInfantTreatment"
+    ],
+    "reason": "Non sui compos is a juridically relevant inability to be responsible for oneself, not a mere age or broad mental-status label. Use explicit classification.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 919,
+    "provision": "p1",
+    "legacy_rule": "fastException",
+    "preferred_rules": [
+      "communionFastViolation"
+    ],
+    "reason": "Current gate mixes §3 exceptions with §1 and omits actual one-hour threshold. Keep aggregate only as historical helper; add scoped abstinence norm and exemption for water/medicine.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 924,
+    "provision": "p2",
+    "legacy_rule": "matterGate",
+    "preferred_rules": [
+      "eucharisticBreadPrescription"
+    ],
+    "reason": "Current matterGate combines bread and wine, omits recently made bread and no spoilage risk. Add proper bread-specific condition; wine under §3.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 934,
+    "provision": "p1",
+    "legacy_rule": "cathedralReservationDuty",
+    "preferred_rules": [
+      "mandatoryReservationPlace",
+      "optionalReservationPlace"
+    ],
+    "reason": "Cathedral-only rule insufficient; explicit item mappings already include parish/institute houses and optional episcopal chapel/other venues. Parent link must cover both items.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 944,
+    "provision": "p1",
+    "legacy_rule": "processionRecommendation",
+    "preferred_rules": [
+      "publicProcessionDuty"
+    ],
+    "reason": "When bishop judges feasible, public procession is to take place; public witness is purpose, not a second antecedent. Especially Corpus Christi.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 961,
+    "provision": "p1",
+    "legacy_rule": "deathGeneralAbsolutionGate",
+    "preferred_rules": [
+      "generalAbsolutionExceptionGate"
+    ],
+    "reason": "Two exceptions only; grave necessity excludes shortage merely due to major feast/pilgrimage and requires prolonged deprivation without fault; add explicit permission combination.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 961,
+    "provision": "p1",
+    "legacy_rule": "graveNecessityGate",
+    "preferred_rules": [
+      "generalAbsolutionExceptionGate"
+    ],
+    "reason": "Two exceptions only; grave necessity excludes shortage merely due to major feast/pilgrimage and requires prolonged deprivation without fault; add explicit permission combination.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 961,
+    "provision": "p2",
+    "legacy_rule": "graveNecessityGate",
+    "preferred_rules": [
+      "graveNecessityDeterminationCompetence"
+    ],
+    "reason": "Existing graveNecessityGate encodes §1 facts, not diocesan bishop competence and conference criteria; add distinct judgment obligation.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 967,
+    "provision": "p2",
+    "legacy_rule": "habitualFacultyExternalGate",
+    "preferred_rules": [
+      "portableHabitualFacultyGate"
+    ],
+    "reason": "Habitual faculty must derive from office or ordinary of incardination/domicile; local denial and 974 revocation must be respected.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 971,
+    "provision": "main",
+    "legacy_rule": "consultationDuty",
+    "preferred_rules": [
+      "habitualGrantConsultationDuty"
+    ],
+    "reason": "Must consult own ordinary as far as possible for habitual grant even with domicile/quasi-domicile locally; existing priestOtherOrdinary gate too narrow.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 981,
+    "provision": "main",
+    "legacy_rule": "penanceImpositionDuty",
+    "preferred_rules": [
+      "suitablePenanceDuty",
+      "personalPenanceFulfillmentDuty"
+    ],
+    "reason": "Penance duty not dependent on already absolved; suitable salutary penance proportional to sins and penitent condition, personal fulfillment duty.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1000,
+    "provision": "p1",
+    "legacy_rule": "singleAnointingException",
+    "preferred_rules": [
+      "anointingRiteCompliance"
+    ],
+    "reason": "Single-anointing exception belongs to §1, must preserve normal words/order/manner, single forehead or other part in necessity and entire formula.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1018,
+    "provision": "p1",
+    "legacy_rule": "administratorLetterGate",
+    "preferred_rules": [
+      "properBishopLetterCompetence",
+      "administratorLetterCompetence"
+    ],
+    "reason": "Administrator branch insufficient; item mappings already distinguish proper bishop, apostolic administrator, consultors and mission council consent; parent includes both items.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1025,
+    "provision": "p1",
+    "legacy_rule": "ordinationLiceityGate",
+    "preferred_rules": [
+      "ordinationParagraphOneLiceityGate"
+    ],
+    "reason": "Current gate includes §2 usefulness. §1 distinct probation, superior's quality judgment, no impediment/irregularity, prerequisites, documents and investigation.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1044,
+    "provision": "p2",
+    "legacy_rule": "exerciseImpeded",
+    "preferred_rules": [
+      "illegitimatelyReceivedSimpleExerciseImpediment",
+      "psychicIllnessExerciseImpediment"
+    ],
+    "reason": "Illegitimate reception with impediment only first item; second psychic illness until competent ordinary permits exercise after expert consultation. Map both existing item rules.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1080,
+    "provision": "p1",
+    "legacy_rule": "preparedWeddingDispensationGate",
+    "preferred_rules": [
+      "preparedWeddingOrdinaryDispensationGate",
+      "preparedWeddingOtherDispensationGate"
+    ],
+    "reason": "All wedding preparations and probable grave harm if delayed; nonordinary dispensers only occult cases and 1079 §§2–3 conditions. Exception 1078 §2 n1.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1090,
+    "provision": "p1",
+    "legacy_rule": "crimeImpediment",
+    "preferred_rules": [
+      "marriagePurposeSpouseDeathImpediment"
+    ],
+    "reason": "Existing aggregate includes §2 cooperation; §1 death of own/intended spouse's spouse with marriage purpose is separate diriment ground.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1091,
+    "provision": "p1",
+    "legacy_rule": "bloodRelationshipBarrier",
+    "preferred_rules": [
+      "directConsanguinityInvalidity"
+    ],
+    "reason": "Existing aggregate includes collateral and notDispensed condition; direct consanguinity every degree is non-dispensable under 1078 §3.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1145,
+    "provision": "p2",
+    "legacy_rule": "privateInterrogationGate",
+    "preferred_rules": [
+      "privateInterrogationValidityGate",
+      "privateInterrogationLiceityGate"
+    ],
+    "reason": "Private interrogation by converted party valid; licit when regular form cannot be observed. Existing gate collapses validity and liceity, add distinction.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1433,
+    "provision": "main",
+    "legacy_rule": "requiredOfficialCitationInvalidity",
+    "preferred_rules": [
+      "uncitedOfficialActsNull"
+    ],
+    "reason": "Cure requires actual participation or inspection plus ability to perform role before judgment; old generic ability flag insufficient without inspection.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1462,
+    "provision": "p1",
+    "legacy_rule": "latePeremptoryExpenseLiability",
+    "preferred_rules": [
+      "latePeremptoryExceptionStillAdmissible",
+      "latePeremptoryExpensesDuty"
+    ],
+    "reason": "Late exception admissible; expense liability absent proof of no malicious delay is mandatory, not merely possible.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1596,
+    "provision": "p1",
+    "legacy_rule": "thirdPartyInterventionGate",
+    "preferred_rules": [
+      "interventionInterestRoleGate"
+    ],
+    "reason": "Anyone interested may intervene as principal claimant or accessory; libellus/deadline belongs to §2; add role scope and do not conflate with damage intervention.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1608,
+    "provision": "p1",
+    "legacy_rule": "affirmativeJudgmentCertaintyGate",
+    "preferred_rules": [
+      "moralCertaintyRequirement"
+    ],
+    "reason": "Moral certainty requirement applies to every sentence; source in acts/proofs is §2. Distinguish lack of certainty disposition under §4.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  },
+  {
+    "canon": 1647,
+    "provision": "p1",
+    "legacy_rule": "restitutioExecutionSuspension",
+    "preferred_rules": [
+      "restitutioInitialExecutionSuspension"
+    ],
+    "reason": "Automatic suspension applies only if execution has not begun; anti-delay permission in §2 distinct.",
+    "status": "legacy_partial_or_superseded_not_current_provision_link"
+  }
+]

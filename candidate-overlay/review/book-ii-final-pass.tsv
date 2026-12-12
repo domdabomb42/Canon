@@ -1,0 +1,19 @@
+276|p2|clericSpecialSanctificationMeans|cleric|cleric|Scope of special means enumerated in items 1–5.
+363|p1|legateStableRepresentationDuty|papalLegate sentToChurchOrState|papalLegate and sentToChurchOrState|Stable representation of Roman Pontiff at assigned churches or civil authorities.
+391|p1|diocesanThreefoldGovernance|diocesanBishop entrustedParticularChurch|diocesanBishop and entrustedParticularChurch|Legislative, executive and judicial power under law.
+436|p1|metropolitanSuffraganCompetenceScope|metropolitan suffraganDiocese|metropolitan and suffraganDiocese|Enumerated competence, not general ordinary governance.
+443|p1|particularCouncilDeliberativeSummonsDuty|diocesanBishop coadjutorOrAuxiliary entrustedTitularBishop|diocesanBishop or coadjutorOrAuxiliary or entrustedTitularBishop|Listed bishops summoned with deliberative vote; scope supplied.
+443|p3|particularCouncilConsultativeSummonsDuty|qualifyingVicar selectedMajorSuperior qualifiedAcademicOfficer selectedSeminaryRector|qualifyingVicar or selectedMajorSuperior or qualifiedAcademicOfficer or selectedSeminaryRector|Listed non-deliberative participants must be summoned.
+463|p1|mandatorySynodMemberParticipationDuty|mandatorySynodMember legitimateImpediment|mandatorySynodMember and not legitimateImpediment|Listed members must be summoned and participate, subject to c.464 impediment.
+463|p1i1|synodAuxiliaryCoadjutorSummonsDuty|coadjutorOrAuxiliary|coadjutorOrAuxiliary|Required synod members.
+463|p1i2|synodVicarsSummonsDuty|vicarGeneral episcopalVicar judicialVicar|vicarGeneral or episcopalVicar or judicialVicar|Required synod members.
+463|p1i3|synodCathedralCanonsSummonsDuty|cathedralCanon|cathedralCanon|Required synod members.
+463|p1i4|synodPresbyteralCouncilSummonsDuty|presbyteralCouncilMember|presbyteralCouncilMember|Required synod members.
+463|p1i5|synodLaySelectionRoute|layFaithful pastoralCouncilExists councilSelection bishopAlternativeSelection|layFaithful and ((pastoralCouncilExists and councilSelection) or (not pastoralCouncilExists and bishopAlternativeSelection))|Selection by council or bishop-defined process when no council; number and mode set by bishop.
+463|p1i6|synodMajorSeminaryRectorSummonsDuty|diocesanMajorSeminaryRector|diocesanMajorSeminaryRector|Required synod member.
+463|p1i7|synodVicarsForaneSummonsDuty|vicarForane|vicarForane|Required synod members.
+463|p1i8|synodDeaneryPriestSelectionGate|selectedPriests:n substituteSelected electoratePastoralCareInDeanery|selectedPriests >= 1 and substituteSelected and electoratePastoralCareInDeanery|At least one priest and substitute for each deanery selected by those exercising pastoral care there.
+463|p1i9|synodInstituteSuperiorSelectionGate|instituteOrSocietySuperior houseInDiocese selectedUnderBishopNorms|instituteOrSocietySuperior and houseInDiocese and selectedUnderBishopNorms|Some superiors selected in number and manner set by bishop.
+483|p2|notaryReputationQualification|notaryOrChancellor goodReputation aboveSuspicion|notaryOrChancellor and goodReputation and aboveSuspicion|Qualification for chancellor and notaries; priesthood required for priest reputation cases.
+543|p2|jointPriestGroupDuties|memberOfInSolidumGroup|memberOfInSolidumGroup|Residence, arranged Mass for people, and moderator representation distinguished below.
+694|p1|automaticReligiousDismissalGround|notoriousDefection marriageOrAttempt illegitimateAbsence665 months:n|notoriousDefection or marriageOrAttempt or (illegitimateAbsence665 and months >= 12)|Listed grounds for ipso facto dismissal; absence route requires legal establishment and attention to untraceability; no substitution for §§2–3.

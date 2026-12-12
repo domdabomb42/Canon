@@ -1,0 +1,8 @@
+{
+  "prior_overlay_upgrade_passed": true,
+  "registry_sentinel_unchanged": true,
+  "conflicting_edit_refused": true,
+  "scope": "Temporary prior overlay copy, mock registry sentinel; no live Git checkout changed.",
+  "installer_output": "1861 files checked; root import already exists\nInstalled unverified candidates; source registry and task state unchanged.\n",
+  "conflict_output": "Refusing to overwrite conflicting file: CanonLaw/BookIV/Canon849.lean\n"
+}

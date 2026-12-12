@@ -1,0 +1,133 @@
+{
+  "inventory_canons": 1752,
+  "semantic_fragment_canons": 1752,
+  "pending_empty_canons": 0,
+  "lean_files_including_fixtures": 1764,
+  "independently_selected_scenarios": 38,
+  "static_import_and_forbidden_token_checks": "passed",
+  "named_theorems_in_production_candidate_modules_and_baseline": 1851,
+  "kernel_verified_new": 0,
+  "legal_certification": false
+}
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3191,
+  "explicitly_mapped_provisions": 751,
+  "explicitly_mapped_canons": 381,
+  "automatic_hints": 1395,
+  "unmapped": 1045,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}
+{
+  "rules_checked": 2356,
+  "independent_translation_assignments": 77579,
+  "original_vectors_checked": 12004,
+  "syntactic_mutants": 15159,
+  "killed_by_existing_vectors": 14824,
+  "survived_original_vectors": 331,
+  "killed_after_augmentation": 331,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 214,
+  "rules_with_weak_original_vectors": 136
+}
+{
+  "universal_boolean_instances_checked": 8300,
+  "named_generated_statements_checked": 1712,
+  "actual_fixture_statements_checked": 12218
+}
+{
+  "books": {
+    "2": {
+      "provisions": 1038,
+      "explicit": 36,
+      "unmapped": 457,
+      "hint": 545,
+      "canons": 543,
+      "rules": 591,
+      "explicit_rule_links": 47,
+      "canons_with_explicit_links": 24
+    },
+    "3": {
+      "provisions": 137,
+      "explicit": 15,
+      "unmapped": 43,
+      "hint": 79,
+      "canons": 87,
+      "rules": 102,
+      "explicit_rule_links": 22,
+      "canons_with_explicit_links": 9
+    },
+    "4": {
+      "provisions": 677,
+      "explicit": 47,
+      "unmapped": 235,
+      "hint": 395,
+      "canons": 420,
+      "rules": 454,
+      "explicit_rule_links": 49,
+      "canons_with_explicit_links": 22
+    },
+    "5": {
+      "provisions": 112,
+      "explicit": 112,
+      "canons": 57,
+      "rules": 143,
+      "explicit_rule_links": 139,
+      "canons_with_explicit_links": 57
+    },
+    "6": {
+      "provisions": 200,
+      "hint": 77,
+      "unmapped": 75,
+      "explicit": 48,
+      "canons": 89,
+      "rules": 127,
+      "explicit_rule_links": 51,
+      "canons_with_explicit_links": 13
+    },
+    "7": {
+      "provisions": 660,
+      "explicit": 126,
+      "hint": 299,
+      "unmapped": 235,
+      "canons": 353,
+      "rules": 438,
+      "explicit_rule_links": 131,
+      "canons_with_explicit_links": 53
+    }
+  },
+  "totals": {
+    "provisions": 2824,
+    "explicit": 384,
+    "unmapped": 1045,
+    "hint": 1395,
+    "canons": 1549,
+    "rules": 1855,
+    "explicit_rule_links": 439,
+    "canons_with_explicit_links": 178
+  },
+  "fully_certified_provisions": 0,
+  "scope": "Exhaustive inventory triage only, not exhaustive semantic/source review."
+}
+{
+  "independent_case_checks": 860,
+  "by_canon": {
+    "1323": 24,
+    "1324": 24,
+    "844": 608,
+    "1102": 8,
+    "1292": 72,
+    "1308": 8,
+    "1405": 64,
+    "1421": 8,
+    "1673": 4,
+    "1734": 8,
+    "1737": 8,
+    "1736": 24
+  },
+  "scope": "Finite checks of emitted generated expressions; not legal completeness or Lean kernel verification."
+}
+Lean/Lake unavailable: [Errno 2] No such file or directory: 'lake'

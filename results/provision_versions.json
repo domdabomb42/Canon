@@ -721,6 +721,138 @@
       "effective_day": 736603,
       "target_key": "CIC:838:whole:all",
       "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1675:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1675,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 72,
+              "start": 11,
+              "end": 152,
+              "sha256": "9996b11f2505d6bbefd5fc6c40b267e14e2617ce6671333ce2d05cc3fcb8021a"
+            }
+          ],
+          "text_sha256": "9996b11f2505d6bbefd5fc6c40b267e14e2617ce6671333ce2d05cc3fcb8021a"
+        }
+      ],
+      "effective_date": "2015-12-08",
+      "effective_day": 735940,
+      "target_key": "CIC:1675:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1677:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1677,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "3",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 84,
+              "start": 10,
+              "end": 421,
+              "sha256": "f198c84529478e10582f280dbd7ad17c813d14ee47b45c287eb0a63581e5b018"
+            },
+            {
+              "paragraph_index": 86,
+              "start": 0,
+              "end": 76,
+              "sha256": "4bc5a73a1ba6eefb340f82c833e89e7eb5fd3582052fce10cb6142c0f098b2c7"
+            }
+          ],
+          "text_sha256": "adebe0e6aec1e8863c9995c2291445c3f4af15f71b806fa43e9be46ab3ec20f6"
+        }
+      ],
+      "effective_date": "2015-12-08",
+      "effective_day": 735940,
+      "target_key": "CIC:1677:whole:all",
+      "supersedes_closure": []
+    },
+    {
+      "id": "CIC:1684:whole:mitis_iudex_2015",
+      "target": {
+        "code": "CIC",
+        "canon": 1684,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "mitis_iudex_2015",
+      "article": "5",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "mitis_iudex_2015",
+        "slice": {
+          "paragraph_index": 41,
+          "start": 0,
+          "end": 295,
+          "sha256": "d632cd40716138ac8071f815eb953806c184f8988e7309ec8dde02f920fd3458"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "mitis_iudex_2015",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 120,
+              "start": 11,
+              "end": 349,
+              "sha256": "70fca45eaca2585bbd063ba9b6b5dcdbe1cd8f8e5a30394448ba8383c3da0e4f"
+            }
+          ],
+          "text_sha256": "70fca45eaca2585bbd063ba9b6b5dcdbe1cd8f8e5a30394448ba8383c3da0e4f"
+        }
+      ],
+      "effective_date": "2015-12-08",
+      "effective_day": 735940,
+      "target_key": "CIC:1684:whole:all",
+      "supersedes_closure": []
     }
   ],
   "queries": [
@@ -759,6 +891,66 @@
       ],
       "candidate_versions": [
         "CIC:1310:whole:competentias_2022"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1675,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-10",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:1675:whole:mitis_iudex_2015",
+      "eligible_versions": [
+        "CIC:1675:whole:mitis_iudex_2015"
+      ],
+      "candidate_versions": [
+        "CIC:1675:whole:mitis_iudex_2015"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1677,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-10",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:1677:whole:mitis_iudex_2015",
+      "eligible_versions": [
+        "CIC:1677:whole:mitis_iudex_2015"
+      ],
+      "candidate_versions": [
+        "CIC:1677:whole:mitis_iudex_2015"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 1684,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-10",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:1684:whole:mitis_iudex_2015",
+      "eligible_versions": [
+        "CIC:1684:whole:mitis_iudex_2015"
+      ],
+      "candidate_versions": [
+        "CIC:1684:whole:mitis_iudex_2015"
       ],
       "unknown_date_versions": [],
       "history_complete": false,
@@ -1016,6 +1208,48 @@
       "matches": []
     },
     {
+      "target_key": "CIC:1675:whole:all",
+      "page_language": "latin",
+      "text_sha256": "933b2ae7c40c3b53c318ae6e705ec4c88aaa0c21d50814a1bde19e23cbbf916c",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1675:whole:all",
+      "page_language": "english",
+      "text_sha256": "9e02778fabe641b7e659ecc230d255d767f9ba748bde80f0e5a21eb02e9e112a",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1677:whole:all",
+      "page_language": "latin",
+      "text_sha256": "ee5256e3823a39b28bb823ce63a8d5eec1e4af57664a0b3f964947bf897dc473",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1677:whole:all",
+      "page_language": "english",
+      "text_sha256": "191bc77fa97f76f7dd3c52dbb7819fb9e2828ccc8c0e2ebc082d5136e996feb2",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1684:whole:all",
+      "page_language": "latin",
+      "text_sha256": "3bb5fa6ad7f6f4f1dc9153086dbf5f936d545a06a7cedc0645dc5a2f46953af0",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
+      "target_key": "CIC:1684:whole:all",
+      "page_language": "english",
+      "text_sha256": "71abb1d395b6dfe35b9ab9fdf24aed2b73aa22adf66ebad65b2f89663f819cab",
+      "status": "no_exact_match",
+      "matches": []
+    },
+    {
       "target_key": "CIC:237:p2:all",
       "page_language": "latin",
       "text_sha256": "534b3940737553d793e5e3bb68bcec242b7bc01937487624a98be7207923a159",
@@ -1236,12 +1470,12 @@
     }
   ],
   "metrics": {
-    "provision_versions": 14,
-    "provision_witnesses": 26,
-    "provision_targets": 13,
-    "canons_with_version_records": 13,
+    "provision_versions": 17,
+    "provision_witnesses": 29,
+    "provision_targets": 16,
+    "canons_with_version_records": 16,
     "explicit_replacement_links": 1,
-    "unique_recorded_selections": 13,
+    "unique_recorded_selections": 16,
     "unknown_date_targets": 0,
     "certified_current_provisions": 0
   }

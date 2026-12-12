@@ -43738,6 +43738,150 @@
     "expected": true
   },
   {
+    "canon": 344,
+    "rule": "synodConvocationAndLocationCompetence",
+    "inputs": {
+      "romanPontiff": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodConvocationAndLocationCompetence",
+    "inputs": {
+      "romanPontiff": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionCompetence",
+    "inputs": {
+      "romanPontiff": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionCompetence",
+    "inputs": {
+      "romanPontiff": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": false,
+      "beforeCelebration": false,
+      "specialLawObserved": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": false,
+      "beforeCelebration": false,
+      "specialLawObserved": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": false,
+      "beforeCelebration": true,
+      "specialLawObserved": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": false,
+      "beforeCelebration": true,
+      "specialLawObserved": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": true,
+      "beforeCelebration": false,
+      "specialLawObserved": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": true,
+      "beforeCelebration": false,
+      "specialLawObserved": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": true,
+      "beforeCelebration": true,
+      "specialLawObserved": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodQuestionSelectionProcedureGate",
+    "inputs": {
+      "timely": true,
+      "beforeCelebration": true,
+      "specialLawObserved": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 344,
+    "rule": "synodPresidingCompetence",
+    "inputs": {
+      "romanPontiff": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodPresidingCompetence",
+    "inputs": {
+      "romanPontiff": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 344,
+    "rule": "synodTerminationAndTransferCompetence",
+    "inputs": {
+      "romanPontiff": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 344,
+    "rule": "synodTerminationAndTransferCompetence",
+    "inputs": {
+      "romanPontiff": true
+    },
+    "expected": true
+  },
+  {
     "canon": 345,
     "rule": "specialSessionSubject",
     "inputs": {
@@ -116794,6 +116938,22 @@
     "expected": true
   },
   {
+    "canon": 1009,
+    "rule": "diaconalServiceMissionGrade",
+    "inputs": {
+      "diaconate": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1009,
+    "rule": "diaconalServiceMissionGrade",
+    "inputs": {
+      "diaconate": true
+    },
+    "expected": true
+  },
+  {
     "canon": 1010,
     "rule": "weekdayOrdinationException",
     "inputs": {
@@ -180413,6 +180573,42 @@
     "expected": false
   },
   {
+    "canon": 1558,
+    "rule": "impededWitnessVenueDeterminationDuty",
+    "inputs": {
+      "distanceIllnessOrOtherImpediment": false,
+      "attendanceImpossibleOrDifficult": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1558,
+    "rule": "impededWitnessVenueDeterminationDuty",
+    "inputs": {
+      "distanceIllnessOrOtherImpediment": false,
+      "attendanceImpossibleOrDifficult": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1558,
+    "rule": "impededWitnessVenueDeterminationDuty",
+    "inputs": {
+      "distanceIllnessOrOtherImpediment": true,
+      "attendanceImpossibleOrDifficult": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1558,
+    "rule": "impededWitnessVenueDeterminationDuty",
+    "inputs": {
+      "distanceIllnessOrOtherImpediment": true,
+      "attendanceImpossibleOrDifficult": true
+    },
+    "expected": true
+  },
+  {
     "canon": 1559,
     "rule": "partyPresenceGate",
     "inputs": {
@@ -193459,6 +193655,304 @@
     "expected": true
   },
   {
+    "canon": 1683,
+    "rule": "brieferJointConsentGate",
+    "inputs": {
+      "jointPetition": false,
+      "onePetitionOtherConsents": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferJointConsentGate",
+    "inputs": {
+      "jointPetition": false,
+      "onePetitionOtherConsents": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferJointConsentGate",
+    "inputs": {
+      "jointPetition": true,
+      "onePetitionOtherConsents": false
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferJointConsentGate",
+    "inputs": {
+      "jointPetition": true,
+      "onePetitionOtherConsents": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferManifestEvidenceGate",
+    "inputs": {
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": false,
+      "jointPetition": true,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": false,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": false,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": false,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": true,
+      "onePetitionOtherConsents": true,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": true
+  },
+  {
     "canon": 1684,
     "rule": "brieferPetitionContentsGate",
     "inputs": {
@@ -193565,6 +194059,138 @@
       "clearCompleteConciseFacts": true,
       "promptlyCollectableProofs": true,
       "attachedSupportingDocuments": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": false,
+      "completeFacts": false,
+      "clearFacts": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": false,
+      "completeFacts": false,
+      "clearFacts": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": false,
+      "completeFacts": true,
+      "clearFacts": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": false,
+      "completeFacts": true,
+      "clearFacts": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": true,
+      "completeFacts": false,
+      "clearFacts": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": true,
+      "completeFacts": false,
+      "clearFacts": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": true,
+      "completeFacts": true,
+      "clearFacts": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionFactsRequirementMet",
+    "inputs": {
+      "briefFacts": true,
+      "completeFacts": true,
+      "clearFacts": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionProofIndicationRequirementMet",
+    "inputs": {
+      "proofsIndicated": false,
+      "immediatelyCollectable": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionProofIndicationRequirementMet",
+    "inputs": {
+      "proofsIndicated": false,
+      "immediatelyCollectable": true
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionProofIndicationRequirementMet",
+    "inputs": {
+      "proofsIndicated": true,
+      "immediatelyCollectable": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionProofIndicationRequirementMet",
+    "inputs": {
+      "proofsIndicated": true,
+      "immediatelyCollectable": true
+    },
+    "expected": true
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionDocumentAttachmentRequirementMet",
+    "inputs": {
+      "supportingDocumentsAttached": false
+    },
+    "expected": false
+  },
+  {
+    "canon": 1684,
+    "rule": "brieferPetitionDocumentAttachmentRequirementMet",
+    "inputs": {
+      "supportingDocumentsAttached": true
     },
     "expected": true
   },

@@ -4107,6 +4107,20 @@
     "expected": true
   },
   {
+    "canon": 1683,
+    "rule": "brieferDiocesanBishopCompetenceGate",
+    "module": "CanonLaw.BookVII.Canon1683",
+    "inputs": {
+      "diocesanBishop": true,
+      "jointPetition": true,
+      "onePetitionOtherConsents": false,
+      "supportedByTestimonyOrDocuments": true,
+      "manifestNullity": true,
+      "evidenceNeedsNoFurtherInquiry": true
+    },
+    "expected": true
+  },
+  {
     "canon": 1688,
     "rule": "documentaryEvidenceGate",
     "module": "CanonLaw.BookVII.Canon1688",

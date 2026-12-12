@@ -340,9 +340,14 @@ book,canon,rule,explicit_provisions,triage_flags,candidate_meaning,expression,le
 2,341,dispersedDecreeForceGate,p2,,[p2] Force of dispersed collegial decrees subject to promulgation and confirmation.,collegialAct and papalConfirmation and promulgatedByOrder,CanonLaw/BookII/Canon341.lean,False,False,False
 2,342,advisoryFunction,main,classified_fact_identity,"Counsel is a function of the synod, not itself a decision power.",synodOfBishops,CanonLaw/BookII/Canon342.lean,False,False,False
 2,343,deliberativeDecisionGate,main,,Exception to consultative function.,papalDeliberativeGrant and papalRatification,CanonLaw/BookII/Canon343.lean,False,False,False
-2,344,agendaCompetence,,classified_fact_identity;no_explicit_provision_link,Papal competence to determine synod agenda.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
-2,344,synodMemberElectionRatificationCompetence,main,classified_fact_identity,"[main] Ratify elections, designate and appoint other members.",romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,agendaCompetence,maini4,classified_fact_identity,Papal competence to determine synod agenda.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodMemberElectionRatificationCompetence,main;maini2,classified_fact_identity,"[main] Ratify elections, designate and appoint other members.",romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
 2,344,synodLifecycleCompetence,main,classified_fact_identity,"[main] Convoke, locate, preside, conclude, transfer, suspend or dissolve.",romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodConvocationAndLocationCompetence,maini1,classified_fact_identity,[maini1] Papal competence to convoke the synod and designate its location.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodQuestionSelectionCompetence,maini3,classified_fact_identity,[maini3] Papal competence to determine questions for treatment.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodQuestionSelectionProcedureGate,maini3,,[maini3] Procedural requirements for determining questions.,timely and beforeCelebration and specialLawObserved,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodPresidingCompetence,maini5,classified_fact_identity,[maini5] Papal competence to preside personally or through others.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
+2,344,synodTerminationAndTransferCompetence,maini6,classified_fact_identity,[maini6] Papal competence to conclude transfer suspend or dissolve the synod.,romanPontiff,CanonLaw/BookII/Canon344.lean,False,False,False
 2,345,specialSessionSubject,main,,Subject classification for special assembly.,synodSession and concernsDeterminateRegion,CanonLaw/BookII/Canon345.lean,False,False,False
 2,345,generalSessionClassification,main,,General session may be ordinary or extraordinary; distinction from regional special session.,synodSession and concernsUniversalChurch,CanonLaw/BookII/Canon345.lean,False,False,False
 2,346,ordinaryAssemblyElectedMajority,p1,numeric_boundary_review,§1: historical statutory composition fragment; special legislation requires review.,conferenceElectedBishops <= total and 2 * conferenceElectedBishops > total,CanonLaw/BookII/Canon346.lean,False,False,False
@@ -1234,7 +1239,7 @@ book,canon,rule,explicit_provisions,triage_flags,candidate_meaning,expression,le
 2,721,secularProbationPriorBondInvalidity,p1i2,classified_fact_identity,[p1i2] Existing bond/institution ground.,existingSacredBondOrSocietyIncorporation,CanonLaw/BookII/Canon721.lean,False,False,False
 2,721,secularProbationMarriageInvalidity,p1i3,classified_fact_identity,[p1i3] Spouse while marriage subsists.,subsistingMarriage,CanonLaw/BookII/Canon721.lean,False,False,False
 2,721,secularAdditionalInvalidatingCondition,p2,,[p2] Additional invalidating conditions if constitution specifies.,constitutionInvalidatingCondition and breached,CanonLaw/BookII/Canon721.lean,False,False,False
-2,721,secularMaturitySuitabilityGate,p4,classified_fact_identity,[p4] Suitability condition; English §3 / Latin page §4 discrepancy; not automatically express invalidity.,necessaryMaturity,CanonLaw/BookII/Canon721.lean,False,False,False
+2,721,secularMaturitySuitabilityGate,p3,classified_fact_identity,[p4] Suitability condition; English §3 / Latin page §4 discrepancy; not automatically express invalidity.,necessaryMaturity,CanonLaw/BookII/Canon721.lean,False,False,False
 2,722,initialProbationMinimum,p3,numeric_boundary_review,§3: minimum duration.,years >= 2,CanonLaw/BookII/Canon722.lean,False,False,False
 2,722,secularVocationProbationPurpose,p1,classified_fact_identity,[p1] Formation in vocation and institute way of life.,candidateInProbation,CanonLaw/BookII/Canon722.lean,False,False,False
 2,722,secularCounselsApostolateFormationDuty,p2,classified_fact_identity,[p2] Counsels and evangelization adapted to institute.,candidateInProbation,CanonLaw/BookII/Canon722.lean,False,False,False
@@ -1836,9 +1841,10 @@ book,canon,rule,explicit_provisions,triage_flags,candidate_meaning,expression,le
 4,1007,nonAnointingDuty,main,classified_fact_identity,Prohibition on anointing in stated circumstances.,obstinateManifestGraveSin,CanonLaw/BookIV/Canon1007.lean,False,False,False
 4,1008,ordersCharacter,main,classified_fact_identity,Indelible character and ministerial status under amended canon.,validSacredOrders,CanonLaw/BookIV/Canon1008.lean,False,False,False
 4,1008,sacredMinisterConstitution,main,classified_fact_identity,Ordination constitutes sacred minister with indelible character and mission of service; actual office not inferred.,validSacredOrders,CanonLaw/BookIV/Canon1008.lean,False,False,False
-4,1009,headMissionGrade,,no_explicit_provision_link,§3 as amended 2009: distinct mission of bishops and priests.,bishop or priest,CanonLaw/BookIV/Canon1009.lean,False,False,False
+4,1009,headMissionGrade,p3,,§3 as amended 2009: distinct mission of bishops and priests.,bishop or priest,CanonLaw/BookIV/Canon1009.lean,False,False,False
 4,1009,recognizedOrdersGrade,p1,,"p1: Classification of the three grades, not a validity decision.",episcopate or presbyterate or diaconate,CanonLaw/BookIV/Canon1009.lean,False,False,False
 4,1009,ordinationRiteRequirements,p2,,p2: Prescribed hands and consecratory prayer for the grade; not an exhaustive validity gate.,impositionOfHands and gradeSpecificPrayer,CanonLaw/BookIV/Canon1009.lean,False,False,False
+4,1009,diaconalServiceMissionGrade,p3,classified_fact_identity,[p3] Diaconal ministry in liturgy word and charity.,diaconate,CanonLaw/BookIV/Canon1009.lean,False,False,False
 4,1010,weekdayOrdinationException,main,classified_fact_identity,Other days permitted for pastoral reasons.,pastoralReason,CanonLaw/BookIV/Canon1010.lean,False,False,False
 4,1010,ordinationTimePrescription,main,,Normal timing and other-day pastoral exception.,withinMass and (sundayOrHolyDay or pastoralReason),CanonLaw/BookIV/Canon1010.lean,False,False,False
 4,1011,otherOrdinationLocation,p1,,§1: exception to cathedral location.,pastoralReason and otherChurchOrOratory,CanonLaw/BookIV/Canon1011.lean,False,False,False
@@ -3139,6 +3145,7 @@ book,canon,rule,explicit_provisions,triage_flags,candidate_meaning,expression,le
 7,1557,citedWitnessResponseCompliance,main,negative_fact_evidence_review,"Alternative obligations, not automatic sanction.",not properlyCited or appears or informsJudgeReasonForAbsence,CanonLaw/BookVII/Canon1557.lean,False,False,False
 7,1558,privilegedWitnessPlaceChoice,p2,classified_fact_identity,§2: witness chooses place.,cardinalPatriarchBishopOrCivilEquivalent,CanonLaw/BookVII/Canon1558.lean,False,False,False
 7,1558,ordinaryExaminationVenueDuty,p1,negative_fact_evidence_review,p1: Ordinary tribunal venue; other venue rules separately.,witnessExamined and not judgeDeterminesOtherwise,CanonLaw/BookVII/Canon1558.lean,False,False,False
+7,1558,impededWitnessVenueDeterminationDuty,p3,,[p3] Judicial determination of examination venue; canons 1418 and 1469 paragraph 2 remain applicable.,distanceIllnessOrOtherImpediment and attendanceImpossibleOrDifficult,CanonLaw/BookVII/Canon1558.lean,False,False,False
 7,1559,partyPresenceGate,main,classified_fact_identity,Party ordinarily excluded from witness examination unless admitted.,judgeAdmitsParty,CanonLaw/BookVII/Canon1559.lean,False,False,False
 7,1559,representativeWitnessAttendance,main,negative_fact_evidence_review,Representatives normally attend unless judge decrees secrecy.,advocateOrProcurator and not secretExaminationRequired,CanonLaw/BookVII/Canon1559.lean,False,False,False
 7,1559,partyWitnessAttendanceWithSpecialLaw,main,,Subject to marriage-party exclusion 1677 §2.,judgeAdmitsParty and noSpecialExclusion,CanonLaw/BookVII/Canon1559.lean,False,False,False
@@ -3457,7 +3464,13 @@ book,canon,rule,explicit_provisions,triage_flags,candidate_meaning,expression,le
 7,1682,nullityNotificationDuty,p2,classified_fact_identity,§2: judicial vicar notifies ordinary of celebration place; marriage and baptism register update duty follows.,sentenceExecutive,CanonLaw/BookVII/Canon1682.lean,False,False,False
 7,1682,registerEntryDuty,p2,classified_fact_identity,§2: record nullity and any prohibitions in relevant registers.,ordinaryReceivedExecutiveNullityNotification,CanonLaw/BookVII/Canon1682.lean,False,False,False
 7,1683,brieferProcessGate,main,,2015: joint consent and manifest evidentiary grounds for briefer process.,(jointPetition or onePetitionOtherConsents) and manifestNullity and evidenceNeedsNoFurtherInquiry,CanonLaw/BookVII/Canon1683.lean,False,False,False
+7,1683,brieferJointConsentGate,maini1,,[maini1] Joint petition or consent of the other spouse.,jointPetition or onePetitionOtherConsents,CanonLaw/BookVII/Canon1683.lean,False,False,False
+7,1683,brieferManifestEvidenceGate,maini2,,[maini2] Evidentiary conditions for briefer procedure.,supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry,CanonLaw/BookVII/Canon1683.lean,False,False,False
+7,1683,brieferDiocesanBishopCompetenceGate,main,,[main] Competence of diocesan bishop under the specified briefer procedure conditions.,diocesanBishop and (jointPetition or onePetitionOtherConsents) and supportedByTestimonyOrDocuments and manifestNullity and evidenceNeedsNoFurtherInquiry,CanonLaw/BookVII/Canon1683.lean,False,False,False
 7,1684,brieferPetitionContentsGate,main,,Additional petition contents for briefer procedure.,ordinaryContents and clearCompleteConciseFacts and promptlyCollectableProofs and attachedSupportingDocuments,CanonLaw/BookVII/Canon1684.lean,False,False,False
+7,1684,brieferPetitionFactsRequirementMet,maini1,,[maini1] Petition facts must be brief complete and clear.,briefFacts and completeFacts and clearFacts,CanonLaw/BookVII/Canon1684.lean,False,False,False
+7,1684,brieferPetitionProofIndicationRequirementMet,maini2,,[maini2] Indication of proofs immediately collectable by the judge.,proofsIndicated and immediatelyCollectable,CanonLaw/BookVII/Canon1684.lean,False,False,False
+7,1684,brieferPetitionDocumentAttachmentRequirementMet,maini3,classified_fact_identity,[maini3] Supporting documents attached to petition.,supportingDocumentsAttached,CanonLaw/BookVII/Canon1684.lean,False,False,False
 7,1685,brieferSessionDeadline,main,numeric_boundary_review,Session scheduling upper limit.,days <= 30,CanonLaw/BookVII/Canon1685.lean,False,False,False
 7,1685,brieferVicarDesignationCitationDuty,main,classified_fact_identity,"Vicar sets doubt, names instructor/assessor and cites required participants.",brieferProcess,CanonLaw/BookVII/Canon1685.lean,False,False,False
 7,1686,briefObservationPeriod,main,numeric_boundary_review,Period allocated to bond observations and briefs.,days == 15,CanonLaw/BookVII/Canon1686.lean,False,False,False

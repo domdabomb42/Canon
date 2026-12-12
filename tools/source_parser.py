@@ -56,6 +56,13 @@ def candidates(data: bytes, lower: int, upper: int, language: str) -> dict[str, 
             continue
         after = body[m.end():m.end()+75].lstrip()
         before = body[max(0,m.start()-25):m.start()]
+        # Canon 1439 contains a capitalized inline reference
+        # to Canon 1423, not a new canon heading.
+        if (language == "en" and m[1] == "1423"
+                and re.search(r"\bof\s*$", before, re.I)
+                and after.startswith(",")):
+            continue
+
         # A note such as "For Can. 111 and Can. 112" is not a canon header.
         if re.match(r"\s*(?:and\b|et\b|: Cf\.|: cf:)", after, re.I) or re.search(r"\b(?:For|pro)\s*$", before, re.I):
             continue

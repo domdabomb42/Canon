@@ -1,0 +1,1312 @@
+{
+  "35": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Vatican Latin and English pages; c.35 citation mistaken for paragraph; others omitted numbered items in historical parser."
+  },
+  "119": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Vatican Latin and English pages; c.35 citation mistaken for paragraph; others omitted numbered items in historical parser."
+  },
+  "122": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Vatican Latin and English pages; c.35 citation mistaken for paragraph; others omitted numbered items in historical parser."
+  },
+  "175": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Vatican Latin and English pages; c.35 citation mistaken for paragraph; others omitted numbered items in historical parser."
+  },
+  "199": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7"
+    ],
+    "basis": "Vatican Latin and English pages; c.35 citation mistaken for paragraph; others omitted numbered items in historical parser."
+  },
+  "1095": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1264": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1308": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "basis": "Competentias quasdam decernere (2022), arts.9–10; replacement structure, not source-parser correction"
+  },
+  "1310": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p2"
+    ],
+    "basis": "Competentias quasdam decernere (2022), arts.9–10; replacement structure, not source-parser correction"
+  },
+  "1315": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3",
+      "p3"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1323": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1324": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p1i5",
+      "p1i6",
+      "p1i7",
+      "p1i8",
+      "p1i9",
+      "p1i10",
+      "p2",
+      "p3"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1326": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p2",
+      "p3"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1401": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1413": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1741": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1745": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Vatican Latin numbered-list boundaries compared with historical audit; candidate inventory only"
+  },
+  "1283": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Latin numbered items; candidate correction of historical subdivision omission."
+  },
+  "1286": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Latin numbered items; candidate correction of historical subdivision omission."
+  },
+  "604": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "2022 Competentias quasdam decernere adds §3; Latin Code webpage omits it."
+  },
+  "694": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2",
+      "p3"
+    ],
+    "basis": "2019 Communis vita, numbered grounds in §1."
+  },
+  "766": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "§1 is a reference to c.767, not a subdivision of c.766."
+  },
+  "777": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5"
+    ],
+    "basis": "Five numbered items in Latin and English."
+  },
+  "791": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Four numbered items in Latin and English."
+  },
+  "833": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7",
+      "maini8"
+    ],
+    "basis": "Eight numbered items in Latin and English."
+  },
+  "314": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Terminal citation to other canon misparsed as paragraph; corrected single unnumbered provision."
+  },
+  "315": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Terminal citation to other canon misparsed as paragraph; corrected single unnumbered provision."
+  },
+  "547": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Terminal citation to other canon misparsed as paragraph; corrected single unnumbered provision."
+  },
+  "704": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Terminal citation to other canon misparsed as paragraph; corrected single unnumbered provision."
+  },
+  "236": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "269": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "290": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "364": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7",
+      "maini8"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "366": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "441": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "458": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "471": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "484": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "497": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "542": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "656": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "658": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "697": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "706": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Enumerated items in Vatican Code witness; prior historical parser omitted them."
+  },
+  "525": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "530": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "611": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1312": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2",
+      "p3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1331": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p1i5",
+      "p1i6",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3",
+      "p2i4",
+      "p2i5"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1333": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2",
+      "p3",
+      "p3i1",
+      "p3i2",
+      "p3i3",
+      "p4"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1336": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p3",
+      "p3i1",
+      "p3i2",
+      "p3i3",
+      "p3i4",
+      "p3i5",
+      "p3i6",
+      "p3i7",
+      "p4",
+      "p4i1",
+      "p4i2",
+      "p4i3",
+      "p4i4",
+      "p4i5",
+      "p5"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1344": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1355": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1356": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1362": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2",
+      "p3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1372": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1376": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2",
+      "p2i1",
+      "p2i2"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1379": {
+    "historical": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1391": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1398": {
+    "historical": [
+      "p1",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p2"
+    ],
+    "basis": "Numbered subdivisions observed in Vatican English and/or Latin web witness; source-version certification pending."
+  },
+  "1607": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1672": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1611": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1041": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1042": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1620": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6",
+      "maini7",
+      "maini8"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1622": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5",
+      "maini6"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1047": {
+    "historical": [
+      "p1",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p3",
+      "p4"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3",
+      "p3",
+      "p4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1176": {
+    "historical": [
+      "p1"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1177": {
+    "historical": [
+      "p1"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1050": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1051": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1629": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1183": {
+    "historical": [
+      "p1"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1504": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1572": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1125": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "999": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1512": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4",
+      "maini5"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1641": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "874": {
+    "historical": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p1i5",
+      "p2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1196": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1645": {
+    "historical": [
+      "preamble",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3",
+      "p2i4",
+      "p2i5"
+    ],
+    "reviewed": [
+      "p1",
+      "p2",
+      "p2i1",
+      "p2i2",
+      "p2i3",
+      "p2i4",
+      "p2i5"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1518": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1071": {
+    "historical": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p1i5",
+      "p1i6",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p1i1",
+      "p1i2",
+      "p1i3",
+      "p1i4",
+      "p1i5",
+      "p1i6",
+      "p1i7",
+      "p2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "878": {
+    "historical": [
+      "preamble",
+      "p1"
+    ],
+    "reviewed": [
+      "main"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1202": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "883": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1720": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1594": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1663": {
+    "historical": [
+      "preamble",
+      "p2"
+    ],
+    "reviewed": [
+      "p1",
+      "p2"
+    ],
+    "basis": "Subdivision observed in Vatican English witness or 2016 Latin instrument; full version/fingerprint reconciliation pending."
+  },
+  "1129": {
+    "reviewed": [
+      "main"
+    ],
+    "reason": "The paragraph marker at the end is the cross-reference to 1086 §1, not a subdivision of 1129. English and Latin web witnesses agree."
+  },
+  "851": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "1063": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3",
+      "maini4"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "1131": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "1146": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "1434": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  },
+  "1438": {
+    "historical": [
+      "main"
+    ],
+    "reviewed": [
+      "main",
+      "maini1",
+      "maini2",
+      "maini3"
+    ],
+    "basis": "Individual Vatican English web-witness review; explicit numbered list; authoritative locked Latin corpus reconciliation still pending."
+  }
+}

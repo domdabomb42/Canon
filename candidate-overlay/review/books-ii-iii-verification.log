@@ -1,0 +1,194 @@
+{
+  "inventory_canons": 1752,
+  "semantic_fragment_canons": 1752,
+  "pending_empty_canons": 0,
+  "lean_files_including_fixtures": 1766,
+  "independently_selected_scenarios": 38,
+  "static_import_and_forbidden_token_checks": "passed",
+  "named_theorems_in_production_candidate_modules_and_baseline": 2381,
+  "kernel_verified_new": 0,
+  "legal_certification": false
+}
+{
+  "historical_records": 3133,
+  "historical_parser_flagged_canons": 89,
+  "ledger_rows": 3255,
+  "explicitly_mapped_provisions": 1725,
+  "explicitly_mapped_canons": 764,
+  "automatic_hints": 985,
+  "unmapped": 545,
+  "local_corpus_loaded": false,
+  "local_mapping_discrepancies": [],
+  "fully_certified_provisions": 0
+}
+{
+  "rules_checked": 3091,
+  "independent_translation_assignments": 83705,
+  "original_vectors_checked": 15394,
+  "syntactic_mutants": 19247,
+  "killed_by_existing_vectors": 18861,
+  "survived_original_vectors": 382,
+  "killed_after_augmentation": 382,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 248,
+  "rules_with_weak_original_vectors": 159
+}
+{
+  "universal_boolean_instances_checked": 10214,
+  "named_generated_statements_checked": 2224,
+  "actual_fixture_statements_checked": 15642
+}
+{
+  "books": {
+    "2": {
+      "provisions": 1086,
+      "explicit": 872,
+      "hint": 214,
+      "canons": 543,
+      "rules": 1226,
+      "explicit_rule_links": 981,
+      "canons_with_explicit_links": 329
+    },
+    "3": {
+      "provisions": 153,
+      "explicit": 153,
+      "canons": 87,
+      "rules": 202,
+      "explicit_rule_links": 202,
+      "canons_with_explicit_links": 87
+    },
+    "4": {
+      "provisions": 677,
+      "explicit": 47,
+      "unmapped": 235,
+      "hint": 395,
+      "canons": 420,
+      "rules": 454,
+      "explicit_rule_links": 49,
+      "canons_with_explicit_links": 22
+    },
+    "5": {
+      "provisions": 112,
+      "explicit": 112,
+      "canons": 57,
+      "rules": 143,
+      "explicit_rule_links": 139,
+      "canons_with_explicit_links": 57
+    },
+    "6": {
+      "provisions": 200,
+      "hint": 77,
+      "unmapped": 75,
+      "explicit": 48,
+      "canons": 89,
+      "rules": 127,
+      "explicit_rule_links": 51,
+      "canons_with_explicit_links": 13
+    },
+    "7": {
+      "provisions": 660,
+      "explicit": 126,
+      "hint": 299,
+      "unmapped": 235,
+      "canons": 353,
+      "rules": 438,
+      "explicit_rule_links": 131,
+      "canons_with_explicit_links": 53
+    }
+  },
+  "totals": {
+    "provisions": 2888,
+    "explicit": 1358,
+    "hint": 985,
+    "canons": 1549,
+    "rules": 2590,
+    "explicit_rule_links": 1553,
+    "canons_with_explicit_links": 561,
+    "unmapped": 545
+  },
+  "fully_certified_provisions": 0,
+  "scope": "Exhaustive inventory triage only, not exhaustive semantic/source review."
+}
+{
+  "independent_case_checks": 860,
+  "by_canon": {
+    "1323": 24,
+    "1324": 24,
+    "844": 608,
+    "1102": 8,
+    "1292": 72,
+    "1308": 8,
+    "1405": 64,
+    "1421": 8,
+    "1673": 4,
+    "1734": 8,
+    "1737": 8,
+    "1736": 24
+  },
+  "scope": "Finite checks of emitted generated expressions; not legal completeness or Lean kernel verification."
+}
+{
+  "independent_case_checks": 93,
+  "by_canon": {
+    "230": 2,
+    "296": 2,
+    "378": 5,
+    "399": 2,
+    "400": 2,
+    "401": 1,
+    "418": 5,
+    "450": 2,
+    "455": 4,
+    "463": 5,
+    "487": 3,
+    "490": 3,
+    "501": 4,
+    "508": 2,
+    "616": 2,
+    "638": 2,
+    "656": 4,
+    "658": 4,
+    "690": 1,
+    "694": 3,
+    "738": 2,
+    "749": 1,
+    "751": 1,
+    "766": 2,
+    "767": 3,
+    "775": 2,
+    "777": 2,
+    "785": 2,
+    "787": 1,
+    "803": 2,
+    "805": 1,
+    "808": 1,
+    "817": 2,
+    "818": 2,
+    "825": 2,
+    "826": 1,
+    "827": 1,
+    "829": 1,
+    "830": 2,
+    "831": 1,
+    "833": 3
+  },
+  "book_coverage": {
+    "2": {
+      "provisions": 1086,
+      "explicit_links": 872,
+      "automatic_hints": 214,
+      "unmapped": 0,
+      "certified": 0
+    },
+    "3": {
+      "provisions": 153,
+      "explicit_links": 153,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "certified": 0
+    }
+  },
+  "new_kernel_verified": 0,
+  "exhaustive_semantic_certification": false
+}
+Lean/Lake unavailable: [Errno 2] No such file or directory: 'lake'

@@ -1,0 +1,56 @@
+1257|publicGoodsGovernanceScope|ecclesiasticalGoods|ecclesiasticalGoods|§1: governed by Book V rules and own statutes; special applicability external.
+1270|coveredPropertyPrescriptionGate|coveredProperty holySeeOwner otherPublicEcclesialOwner years:n|coveredProperty and ((holySeeOwner and years >= 100) or (otherPublicEcclesialOwner and years >= 30))|Explicit owner and property category scope; 197–199 conditions separate.
+1277|extraordinaryConsentRequired|extraordinaryAdministration specialUniversalLawOrFoundationCase|extraordinaryAdministration and not specialUniversalLawOrFoundationCase|Both consents normally required; special cases excluded from ordinary rule.
+1277|conferenceExtraordinaryClassificationCompetence|bishopsConference|bishopsConference|Conference defines acts of extraordinary administration.
+1279|immediateGovernorAdministrationGate|immediateGovernor goodsOfGovernedPerson contraryParticularStatuteOrCustom|immediateGovernor and goodsOfGovernedPerson and not contraryParticularStatuteOrCustom|§1: default administrator designation; other laws and Ordinary intervention preserved.
+1279|ordinaryInterventionGate|ordinary administratorNegligence|ordinary and administratorNegligence|§1: Ordinary intervention in case of negligent administrator.
+1279|threeYearAdministratorTerm|appointedUnderParagraph2 years:n|appointedUnderParagraph2 and years == 3|§2: statutory term; may be appointed again.
+1281|bishopExtraordinaryClassificationGate|statutesSilent personSubjectToBishop financeCouncilHeard|statutesSilent and personSubjectToBishop and financeCouncilHeard|§2: residual competence to specify extraordinary acts.
+1281|invalidActResponsibilityException|invalidAdministratorAct juridicPersonBenefited|invalidAdministratorAct and juridicPersonBenefited|§3: responsibility only to extent of benefit, not blanket ratification.
+1281|validIllegitimateActResponsibility|validAdministratorAct illegitimateAct|validAdministratorAct and illegitimateAct|§3: juridic person answers; action against damaging administrator remains.
+1281|recourseAgainstDamagingAdministrator|administratorCausedDamage validIllegitimateAct|administratorCausedDamage and validIllegitimateAct|§3: preserve recourse against damaging administrator; actual remedy separate.
+1283|priorOathDuty|administratorBeforeFunction|administratorBeforeFunction|n.1: oath before Ordinary or delegate.
+1283|inventoryPreparationDuty|administratorBeforeFunction|administratorBeforeFunction|n.2: signed, detailed, valued inventory; existing inventory reviewed.
+1283|inventoryArchivingDuty|inventoryPreparedOrReviewed|inventoryPreparedOrReviewed|n.3: copies in administration and curia; note changes in both.
+1284|diligentAdministrationDuty|administrator|administrator|§1: due diligence standard not reduced to numerical threshold.
+1284|preservePropertyDuty|administrator entrustedProperty|administrator and entrustedProperty|§2 n.1: prevent loss/damage.
+1284|insuranceDuty|administrator entrustedProperty insuranceNecessary|administrator and entrustedProperty and insuranceNecessary|§2 n.1: insurance conditional on necessity.
+1284|civilTitleProtectionDuty|administrator ecclesiasticalProperty|administrator and ecclesiasticalProperty|§2 n.2: protect title by civilly valid means.
+1284|applicableNormObservanceDuty|administrator applicableCanonCivilOrLegitimateInstrumentNorm|administrator and applicableCanonCivilOrLegitimateInstrumentNorm|§2 n.3: obey relevant canonical/civil/legitimate terms; prevent loss from civil noncompliance.
+1284|incomeCollectionAndUseDuty|administrator incomeDueOrCollected|administrator and incomeDueOrCollected|§2 n.4: timely collection, safe custody, legitimate use.
+1284|debtServiceDuty|administrator loanOrMortgageDebt|administrator and loanOrMortgageDebt|§2 n.5: timely interest and capital repayment.
+1284|surplusInvestmentGate|surplusAfterExpenses usefulInvestment ordinaryConsent juridicPersonPurpose|surplusAfterExpenses and usefulInvestment and ordinaryConsent and juridicPersonPurpose|§2 n.6: consent and purpose, not free investment power.
+1284|accountingBooksDuty|administrator|administrator|§2 n.7: organized receipts and expenditure books.
+1284|titleRecordCustodyDuty|administrator titleDocuments|administrator and titleDocuments|§2 n.9: orderly, secure document custody.
+1284|curiaAuthenticCopiesDuty|administrator titleDocuments convenient|administrator and titleDocuments and convenient|§2 n.9: authentic copies in curia where practicable.
+1284|annualBudgetRecommendation|administrator|administrator|§3: recommendation; no universal strict annual budget obligation from this paragraph alone.
+1284|particularBudgetMandateGate|validParticularLaw requiresBudget applicableAdministrator|validParticularLaw and requiresBudget and applicableAdministrator|§3: particular law may mandate budget and presentation methods.
+1286|civilLaborLawDuty|administrator employsWorkers|administrator and employsWorkers|n.1: labor/social legislation in accordance with Church principles.
+1287|financeCouncilExaminationDuty|ordinaryReceivedAnnualAccount|ordinaryReceivedAnnualAccount|§1: submit received report to finance council examination.
+1287|faithfulDonationAccountDuty|administrator faithfulOfferedGoods particularNormApplies|administrator and faithfulOfferedGoods and particularNormApplies|§2: accounting to faithful under particular law.
+1289|arbitraryWithdrawalProhibited|administrator acceptedFunction arbitraryWithdrawal|administrator and acceptedFunction and arbitraryWithdrawal|No arbitrary resignation even without office title.
+1293|justCauseRequired|aboveMinimum|aboveMinimum|§1 n.1: just cause necessary above minimum.
+1293|expertWrittenAppraisalRequired|aboveMinimum|aboveMinimum|§1 n.2: written expert appraisal needed.
+1293|additionalPrecautionDuty|alienation precautionPrescribedByLegitimateAuthority|alienation and precautionPrescribedByLegitimateAuthority|§2: additional safeguards against harm.
+1294|proceedsDispositionDuty|alienationProceeds|alienationProceeds|§2: prudent investment for Church or expenditure for alienation purposes.
+1295|statuteConformityDuty|juridicPersonStatutes patrimonialRiskNormsApplicable|juridicPersonStatutes and patrimonialRiskNormsApplicable|Statutes conform to 1291–1294; applicability to worsening transactions.
+1299|civilTestamentFormalitiesDuty|mortisCausa churchBeneficiary civilFormalitiesPossible|mortisCausa and churchBeneficiary and civilFormalitiesPossible|§2: civil formalities where possible.
+1299|heirAdmonitionDuty|mortisCausa churchBeneficiary civilFormalitiesOmitted|mortisCausa and churchBeneficiary and civilFormalitiesOmitted|§2: remind heirs of duty to fulfill will; not civil enforceability finding.
+1301|ordinaryExecutorCompetence|ordinary piousDisposition|ordinary and piousDisposition|§1: ordinary executor of both inter vivos and testamentary dispositions.
+1301|ordinaryExecutionOversightDuty|ordinary piousDisposition|ordinary and piousDisposition|§2: oversight including visitation.
+1301|otherExecutorAccountDuty|otherExecutor functionCompleted|otherExecutor and functionCompleted|§2: accounting to Ordinary.
+1302|trustDisclosureDuty|acceptedPiousTrust|acceptedPiousTrust|§1: disclose all assets and burdens to competent Ordinary.
+1302|ordinaryTrustSafeguardDuty|ordinary piousTrust|ordinary and piousTrust|§2: safe placement and oversight of execution.
+1302|localOrdinaryTrustRoute|religiousOrSocietyMember entrustedTrust designatedLocalOrPiousPurpose|religiousOrSocietyMember and entrustedTrust and designatedLocalOrPiousPurpose|§3: competent Ordinary local when qualifying designation.
+1302|majorSuperiorTrustRoute|religiousOrSocietyMember entrustedTrust designatedLocalOrPiousPurpose clericalPontificalInstituteOrSociety|religiousOrSocietyMember and entrustedTrust and not designatedLocalOrPiousPurpose and clericalPontificalInstituteOrSociety|§3: otherwise major superior in specified clerical pontifical contexts.
+1302|properOrdinaryTrustRoute|memberOtherReligiousInstitute entrustedTrust designatedLocalOrPiousPurpose|memberOtherReligiousInstitute and entrustedTrust and not designatedLocalOrPiousPurpose|§3: other religious institute, proper Ordinary; remaining society cases require review.
+1303|autonomousFoundationClass|aggregateOfThings purposeUnder114p2 competentErectionAsJuridicPerson|aggregateOfThings and purposeUnder114p2 and competentErectionAsJuridicPerson|§1 n.1: autonomous foundation.
+1303|nonAutonomousToClergyInstitute|nonAutonomousFoundation subjectToDiocesanBishop termCompleted contraryFounderIntentExpressed|nonAutonomousFoundation and subjectToDiocesanBishop and termCompleted and not contraryFounderIntentExpressed|§2: default transfer to c.1274 §1 institute.
+1303|nonAutonomousToJuridicPerson|nonAutonomousFoundation notSubjectToDiocesanBishop termCompleted|nonAutonomousFoundation and notSubjectToDiocesanBishop and termCompleted|§2: otherwise accrues to juridic person; founder contrary intent scope separately reviewed.
+1304|ordinaryGrantFoundationPermissionGate|canMeetNewBurden canMeetExistingBurdens revenuesMatchBurdens|canMeetNewBurden and canMeetExistingBurdens and revenuesMatchBurdens|§1: Ordinary must ascertain capacity and adequate revenue; validity of acceptance separately.
+1304|particularFoundationConditionsCompetence|particularLaw|particularLaw|§2: additional formation/acceptance conditions.
+1305|endowmentDepositDuty|assignedMoneyOrMovables|assignedMoneyOrMovables|Immediate safe deposit at place approved by Ordinary.
+1305|endowmentInvestmentGate|prudentOrdinaryJudgment concernedPersonsHeard financeCouncilHeard foundationBenefit obligationIdentified|prudentOrdinaryJudgment and concernedPersonsHeard and financeCouncilHeard and foundationBenefit and obligationIdentified|Safeguards for prudent useful investment; actual asset transfer separate.
+1306|foundationCharterArchiveDuty|foundationCharter|foundationCharter|§2: safe copies in curia and juridic person archives.
+1307|accessibleObligationListDuty|piousFoundationObligations|piousFoundationObligations|§1: accessible list of obligations, cross-canons preserved.
+1307|separateObligationRecordDuty|pastorOrRector piousFoundationObligations|pastorOrRector and piousFoundationObligations|§2: separate records of obligation, fulfillment and offering.

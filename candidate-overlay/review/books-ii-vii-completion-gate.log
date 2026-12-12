@@ -1,0 +1,75 @@
+{
+  "books": {
+    "2": {
+      "provisions": 1038,
+      "explicit": 36,
+      "unmapped": 457,
+      "hint": 545,
+      "canons": 543,
+      "rules": 591,
+      "explicit_rule_links": 47,
+      "canons_with_explicit_links": 24
+    },
+    "3": {
+      "provisions": 137,
+      "explicit": 15,
+      "unmapped": 43,
+      "hint": 79,
+      "canons": 87,
+      "rules": 102,
+      "explicit_rule_links": 22,
+      "canons_with_explicit_links": 9
+    },
+    "4": {
+      "provisions": 677,
+      "explicit": 47,
+      "unmapped": 235,
+      "hint": 395,
+      "canons": 420,
+      "rules": 454,
+      "explicit_rule_links": 49,
+      "canons_with_explicit_links": 22
+    },
+    "5": {
+      "provisions": 112,
+      "explicit": 112,
+      "canons": 57,
+      "rules": 143,
+      "explicit_rule_links": 139,
+      "canons_with_explicit_links": 57
+    },
+    "6": {
+      "provisions": 200,
+      "hint": 77,
+      "unmapped": 75,
+      "explicit": 48,
+      "canons": 89,
+      "rules": 127,
+      "explicit_rule_links": 51,
+      "canons_with_explicit_links": 13
+    },
+    "7": {
+      "provisions": 660,
+      "explicit": 126,
+      "hint": 299,
+      "unmapped": 235,
+      "canons": 353,
+      "rules": 438,
+      "explicit_rule_links": 131,
+      "canons_with_explicit_links": 53
+    }
+  },
+  "totals": {
+    "provisions": 2824,
+    "explicit": 384,
+    "unmapped": 1045,
+    "hint": 1395,
+    "canons": 1549,
+    "rules": 1855,
+    "explicit_rule_links": 439,
+    "canons_with_explicit_links": 178
+  },
+  "fully_certified_provisions": 0,
+  "scope": "Exhaustive inventory triage only, not exhaustive semantic/source review."
+}
+Incomplete legal/source/kernel review; completion gate closed.

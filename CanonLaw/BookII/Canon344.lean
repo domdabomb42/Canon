@@ -22,4 +22,31 @@ def synodMemberElectionRatificationCompetence (romanPontiff : Bool) : Bool :=
 def synodLifecycleCompetence (romanPontiff : Bool) : Bool :=
   romanPontiff
 
+/-- [maini1] Papal competence to convoke the synod and designate its location. -/
+def synodConvocationAndLocationCompetence (romanPontiff : Bool) : Bool :=
+  romanPontiff
+
+/-- [maini3] Papal competence to determine questions for treatment. -/
+def synodQuestionSelectionCompetence (romanPontiff : Bool) : Bool :=
+  romanPontiff
+
+/-- [maini3] Procedural requirements for determining questions. -/
+def synodQuestionSelectionProcedureGate (timely : Bool) (beforeCelebration : Bool) (specialLawObserved : Bool) : Bool :=
+  (timely && beforeCelebration && specialLawObserved)
+
+/- Sufficient local test: fixing specialLawObserved = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem synodQuestionSelectionProcedureGate_blocked (timely : Bool) (beforeCelebration : Bool) :
+    synodQuestionSelectionProcedureGate timely beforeCelebration false = false := by
+  cases timely <;> cases beforeCelebration <;> decide
+
+/-- [maini5] Papal competence to preside personally or through others. -/
+def synodPresidingCompetence (romanPontiff : Bool) : Bool :=
+  romanPontiff
+
+/-- [maini6] Papal competence to conclude transfer suspend or dissolve the synod. -/
+def synodTerminationAndTransferCompetence (romanPontiff : Bool) : Bool :=
+  romanPontiff
+
 end CanonLaw.BookII.Canon344

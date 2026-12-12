@@ -47,6 +47,8 @@ def _items(text: str, prefix: str):
     return out
 
 def split_clauses(text: str) -> list[dict]:
+    # Normalize malformed initial paragraph markers.
+    text = re.sub(r"^\s*\u00a7\s*(?:1\s*,|\.\s*1\s*\.?)\s*", "\u00a7 1. ", text)
     boundaries=_paragraphs(text)
     if not boundaries:
         return _items(text,'main')

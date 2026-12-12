@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "937bf6eb24491bcaab549f9b4cf75168074c43da6b642880308254588ec8b18b"
+def registrySha256 : String := "c81cc2ee2612a64bde888a01b58fe99041da539f88fb73265e37d3e800906f63"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },
@@ -21,7 +21,10 @@ def history : List Version := [
   { key := "CIC:1310:whole:competentias_2022", provision := "CIC:1310:whole:all", effectiveDay := some 738201, supersedes := [] },
   { key := "CIC:700:whole:expedit_2023", provision := "CIC:700:whole:all", effectiveDay := some 738647, supersedes := ["CIC:700:whole:competentias_2022"] },
   { key := "CIC:695:p1:recognitum_2022", provision := "CIC:695:p1:all", effectiveDay := some 738271, supersedes := [] },
-  { key := "CIC:838:whole:magnum_principium_2017", provision := "CIC:838:whole:all", effectiveDay := some 736603, supersedes := [] }
+  { key := "CIC:838:whole:magnum_principium_2017", provision := "CIC:838:whole:all", effectiveDay := some 736603, supersedes := [] },
+  { key := "CIC:1675:whole:mitis_iudex_2015", provision := "CIC:1675:whole:all", effectiveDay := some 735940, supersedes := [] },
+  { key := "CIC:1677:whole:mitis_iudex_2015", provision := "CIC:1677:whole:all", effectiveDay := some 735940, supersedes := [] },
+  { key := "CIC:1684:whole:mitis_iudex_2015", provision := "CIC:1684:whole:all", effectiveDay := some 735940, supersedes := [] }
 ]
 
 theorem canon700_before_recorded_history :

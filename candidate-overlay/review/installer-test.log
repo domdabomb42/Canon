@@ -1,0 +1,11 @@
+Upgrade dry run:
+1789 files checked; root import already exists
+Dry run only; pass --apply to install.
+Upgrade apply:
+1789 files checked; root import already exists
+Installed unverified candidates; source registry and task state unchanged.
+Idempotence dry run:
+1789 files checked; root import already exists
+Dry run only; pass --apply to install.
+Conflict refusal:
+PASS conflicting content rejected

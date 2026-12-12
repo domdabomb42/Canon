@@ -1,0 +1,3671 @@
+[
+  {
+    "canon": 205,
+    "provision": "main",
+    "rules": [
+      "fullCommunionGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 243,
+    "provision": "main",
+    "rules": [
+      "ownRuleDuty",
+      "seminaryRuleApprovalDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 244,
+    "provision": "main",
+    "rules": [
+      "integratedFormationDuty",
+      "formationIntegrationDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 248,
+    "provision": "main",
+    "rules": [
+      "doctrinalFormationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 249,
+    "provision": "main",
+    "rules": [
+      "languageFormationDuty",
+      "nativeLatinAndUsefulLanguageDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 250,
+    "provision": "main",
+    "rules": [
+      "studyDurationGate",
+      "conjointStudiesRoute"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 251,
+    "provision": "main",
+    "rules": [
+      "philosophyInstructionDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 255,
+    "provision": "main",
+    "rules": [
+      "pastoralInstructionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 258,
+    "provision": "main",
+    "rules": [
+      "pastoralPracticeDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 260,
+    "provision": "main",
+    "rules": [
+      "rectorObedienceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 263,
+    "provision": "main",
+    "rules": [
+      "seminaryProvisionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 272,
+    "provision": "main",
+    "rules": [
+      "administratorTransferGate",
+      "administratorTransferPermission"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 273,
+    "provision": "main",
+    "rules": [
+      "clericObedienceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 284,
+    "provision": "main",
+    "rules": [
+      "garbDuty",
+      "garbNormsDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 286,
+    "provision": "main",
+    "rules": [
+      "businessBar"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 288,
+    "provision": "main",
+    "rules": [
+      "listedRulesBind"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 293,
+    "provision": "main",
+    "rules": [
+      "reenrollmentGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 294,
+    "provision": "main",
+    "rules": [
+      "erectionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 300,
+    "provision": "main",
+    "rules": [
+      "catholicNameBar"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 302,
+    "provision": "main",
+    "rules": [
+      "clericalAssociation"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 303,
+    "provision": "main",
+    "rules": [
+      "thirdOrderClassification"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 306,
+    "provision": "main",
+    "rules": [
+      "associationBenefits"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 308,
+    "provision": "main",
+    "rules": [
+      "dismissalBar"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 309,
+    "provision": "main",
+    "rules": [
+      "internalGovernanceRights",
+      "associationMeetingAndOfficerRights"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 311,
+    "provision": "main",
+    "rules": [
+      "apostolicCooperationDuty",
+      "linkedAssociationDiocesanCooperationDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 314,
+    "provision": "main",
+    "rules": [
+      "statutesApprovalDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 315,
+    "provision": "main",
+    "rules": [
+      "initiativeGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 321,
+    "provision": "main",
+    "rules": [
+      "privateDirection"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 327,
+    "provision": "main",
+    "rules": [
+      "associationEsteemDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 328,
+    "provision": "main",
+    "rules": [
+      "cooperationDuty",
+      "christianWorksAssistanceDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 329,
+    "provision": "main",
+    "rules": [
+      "formationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 330,
+    "provision": "main",
+    "rules": [
+      "collegeUnity"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 331,
+    "provision": "main",
+    "rules": [
+      "ordinaryUniversalPower",
+      "papalCollegeHeadClassification"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 334,
+    "provision": "main",
+    "rules": [
+      "assistanceMandate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 335,
+    "provision": "main",
+    "rules": [
+      "innovationProhibited",
+      "vacancySpecialLawDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 336,
+    "provision": "main",
+    "rules": [
+      "collegialMembership",
+      "headRequired"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 340,
+    "provision": "main",
+    "rules": [
+      "councilInterrupted",
+      "councilResumptionCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 342,
+    "provision": "main",
+    "rules": [
+      "advisoryFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 343,
+    "provision": "main",
+    "rules": [
+      "deliberativeDecisionGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 345,
+    "provision": "main",
+    "rules": [
+      "specialSessionSubject",
+      "generalSessionClassification"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 349,
+    "provision": "main",
+    "rules": [
+      "electoralCollegeFunction",
+      "cardinalAssistanceFunction"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 354,
+    "provision": "main",
+    "rules": [
+      "resignationRequested"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 356,
+    "provision": "main",
+    "rules": [
+      "romeResidenceDuty",
+      "cardinalRomeSummonsDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 358,
+    "provision": "main",
+    "rules": [
+      "envoyCompetenceGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 359,
+    "provision": "main",
+    "rules": [
+      "vacantSeePowerGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 360,
+    "provision": "main",
+    "rules": [
+      "curialAuthorityGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 361,
+    "provision": "main",
+    "rules": [
+      "holySeeIncludesCuria"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 362,
+    "provision": "main",
+    "rules": [
+      "legateAppointmentCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 368,
+    "provision": "main",
+    "rules": [
+      "particularChurchAnalogue"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 369,
+    "provision": "main",
+    "rules": [
+      "diocesanConstitutionGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 370,
+    "provision": "main",
+    "rules": [
+      "properPastoralGovernance"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 373,
+    "provision": "main",
+    "rules": [
+      "personalityByLaw",
+      "particularChurchErectionReserved"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 376,
+    "provision": "main",
+    "rules": [
+      "diocesanClassification",
+      "titularBishopClassification"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 379,
+    "provision": "main",
+    "rules": [
+      "consecrationDuty",
+      "consecrationTimingDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 380,
+    "provision": "main",
+    "rules": [
+      "professionAndOathDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 384,
+    "provision": "main",
+    "rules": [
+      "presbyterSupportDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 385,
+    "provision": "main",
+    "rules": [
+      "vocationPromotionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 387,
+    "provision": "main",
+    "rules": [
+      "holinessPromotionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 389,
+    "provision": "main",
+    "rules": [
+      "eucharisticPresidingDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 390,
+    "provision": "main",
+    "rules": [
+      "pontificalFunctionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 393,
+    "provision": "main",
+    "rules": [
+      "diocesanRepresentation"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 398,
+    "provision": "main",
+    "rules": [
+      "avoidUnnecessaryExpenseDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 410,
+    "provision": "main",
+    "rules": [
+      "vacationGate",
+      "coadjutorResidenceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 411,
+    "provision": "main",
+    "rules": [
+      "resignationRequest",
+      "auxiliaryIllHealthResignationRequest"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 412,
+    "provision": "main",
+    "rules": [
+      "seeImpeded"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 414,
+    "provision": "main",
+    "rules": [
+      "temporaryAdministratorPowers"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 415,
+    "provision": "main",
+    "rules": [
+      "recourseDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 416,
+    "provision": "main",
+    "rules": [
+      "vacancyTrigger"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 417,
+    "provision": "main",
+    "rules": [
+      "priorActsForceProtection"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 419,
+    "provision": "main",
+    "rules": [
+      "consultorsFallback"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 420,
+    "provision": "main",
+    "rules": [
+      "proVicarOrPrefectSucceeds"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 422,
+    "provision": "main",
+    "rules": [
+      "electionNoticeDuty",
+      "deathNoticeDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 424,
+    "provision": "main",
+    "rules": [
+      "electionProcedureGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 426,
+    "provision": "main",
+    "rules": [
+      "interimVicarGeneralPower"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 434,
+    "provision": "main",
+    "rules": [
+      "regionConferencePowersGate",
+      "regionalPastoralCooperationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 435,
+    "provision": "main",
+    "rules": [
+      "metropolitanOfficeGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 438,
+    "provision": "main",
+    "rules": [
+      "governanceFromTitleException"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 445,
+    "provision": "main",
+    "rules": [
+      "legislativeCompetenceGate",
+      "particularCouncilPastoralDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 446,
+    "provision": "main",
+    "rules": [
+      "promulgationGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 447,
+    "provision": "main",
+    "rules": [
+      "jointPastoralFunction"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 451,
+    "provision": "main",
+    "rules": [
+      "statuteReviewDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 453,
+    "provision": "main",
+    "rules": [
+      "annualPlenaryRequirement",
+      "additionalPlenaryDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 456,
+    "provision": "main",
+    "rules": [
+      "reportDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 457,
+    "provision": "main",
+    "rules": [
+      "agendaPreparationDuty",
+      "conferenceDecisionExecutionDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 460,
+    "provision": "main",
+    "rules": [
+      "diocesanSynodAssistance"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 465,
+    "provision": "main",
+    "rules": [
+      "freeDiscussionRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 467,
+    "provision": "main",
+    "rules": [
+      "decreeCommunicationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 469,
+    "provision": "main",
+    "rules": [
+      "curiaAssistanceFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 470,
+    "provision": "main",
+    "rules": [
+      "curialAppointmentCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 472,
+    "provision": "main",
+    "rules": [
+      "proceduralBookApplies",
+      "administrativeNormsApply"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 476,
+    "provision": "main",
+    "rules": [
+      "episcopalVicarAppointmentGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 480,
+    "provision": "main",
+    "rules": [
+      "reportDuty",
+      "vicarOppositionBar"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 485,
+    "provision": "main",
+    "rules": [
+      "administratorRemovalGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 488,
+    "provision": "main",
+    "rules": [
+      "archiveRemovalGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 493,
+    "provision": "main",
+    "rules": [
+      "annualBudgetDuty",
+      "financeCouncilAccountsDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 496,
+    "provision": "main",
+    "rules": [
+      "statutesApprovalGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 499,
+    "provision": "main",
+    "rules": [
+      "representationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 503,
+    "provision": "main",
+    "rules": [
+      "solemnLiturgicalFunction"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 504,
+    "provision": "main",
+    "rules": [
+      "chapterAlterationCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 505,
+    "provision": "main",
+    "rules": [
+      "statuteChangeGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 511,
+    "provision": "main",
+    "rules": [
+      "pastoralCouncilDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 518,
+    "provision": "main",
+    "rules": [
+      "personalParishGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 519,
+    "provision": "main",
+    "rules": [
+      "pastoralFunction"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 522,
+    "provision": "main",
+    "rules": [
+      "fixedTermPermission"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 523,
+    "provision": "main",
+    "rules": [
+      "freeConferralGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 524,
+    "provision": "main",
+    "rules": [
+      "suitabilityInquiryDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 525,
+    "provision": "main",
+    "rules": [
+      "temporaryGovernorAppointmentGate",
+      "temporaryGovernorInstitutionGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 525,
+    "provision": "maini1",
+    "rules": [
+      "temporaryGovernorInstitutionGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 525,
+    "provision": "maini2",
+    "rules": [
+      "temporaryGovernorAppointmentGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "main",
+    "rules": [
+      "baptismEntrustedFunction",
+      "deathDangerConfirmationEntrustedFunction",
+      "viaticumAnointingBlessingEntrustedFunction",
+      "marriageAssistanceEntrustedFunction",
+      "funeralEntrustedFunction",
+      "fontProcessionBlessingsEntrustedFunction",
+      "eucharisticSundayEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini1",
+    "rules": [
+      "baptismEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini2",
+    "rules": [
+      "deathDangerConfirmationEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini3",
+    "rules": [
+      "viaticumAnointingBlessingEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini4",
+    "rules": [
+      "marriageAssistanceEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini5",
+    "rules": [
+      "funeralEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini6",
+    "rules": [
+      "fontProcessionBlessingsEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 530,
+    "provision": "maini7",
+    "rules": [
+      "eucharisticSundayEntrustedFunction"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 531,
+    "provision": "main",
+    "rules": [
+      "parochialAccountDuty",
+      "offeringsAllocationLegislationGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 532,
+    "provision": "main",
+    "rules": [
+      "parishRepresentation",
+      "parishGoodsAdministrationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 537,
+    "provision": "main",
+    "rules": [
+      "financeCouncilDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 539,
+    "provision": "main",
+    "rules": [
+      "administratorAppointmentDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 544,
+    "provision": "main",
+    "rules": [
+      "groupContinuity"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 546,
+    "provision": "main",
+    "rules": [
+      "vicarOrderValidityGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 547,
+    "provision": "main",
+    "rules": [
+      "vicarAppointmentCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 549,
+    "provision": "main",
+    "rules": [
+      "absentPastorSubstitutionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 551,
+    "provision": "main",
+    "rules": [
+      "vicarOfferingRuleApplies"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 552,
+    "provision": "main",
+    "rules": [
+      "vicarRemovalGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 556,
+    "provision": "main",
+    "rules": [
+      "rectorCategory"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 558,
+    "provision": "main",
+    "rules": [
+      "parochialFunctionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 559,
+    "provision": "main",
+    "rules": [
+      "rectorCelebrationGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 560,
+    "provision": "main",
+    "rules": [
+      "ordinaryDirectiveGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 561,
+    "provision": "main",
+    "rules": [
+      "sacredFunctionPermissionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 562,
+    "provision": "main",
+    "rules": [
+      "churchCareDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 563,
+    "provision": "main",
+    "rules": [
+      "rectorRemovalGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 564,
+    "provision": "main",
+    "rules": [
+      "chaplainClassification"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 565,
+    "provision": "main",
+    "rules": [
+      "defaultChaplainAppointment"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 568,
+    "provision": "main",
+    "rules": [
+      "chaplainProvisionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 569,
+    "provision": "main",
+    "rules": [
+      "militarySpecialLawApplies"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 570,
+    "provision": "main",
+    "rules": [
+      "chaplainRectorDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 571,
+    "provision": "main",
+    "rules": [
+      "relationshipDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 572,
+    "provision": "main",
+    "rules": [
+      "rectorRemovalRuleApplies"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 575,
+    "provision": "main",
+    "rules": [
+      "counselsDivineGift"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 576,
+    "provision": "main",
+    "rules": [
+      "canonicalApprovalCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 577,
+    "provision": "main",
+    "rules": [
+      "diversityRecognized"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 578,
+    "provision": "main",
+    "rules": [
+      "patrimonyObservanceDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 579,
+    "provision": "main",
+    "rules": [
+      "erectionValidityGate"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 580,
+    "provision": "main",
+    "rules": [
+      "aggregationCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 581,
+    "provision": "main",
+    "rules": [
+      "divisionCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 582,
+    "provision": "main",
+    "rules": [
+      "mergerCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 583,
+    "provision": "main",
+    "rules": [
+      "changePermissionRequired"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 584,
+    "provision": "main",
+    "rules": [
+      "instituteSuppressionCompetence",
+      "suppressedInstituteGoodsDecisionReserved"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 585,
+    "provision": "main",
+    "rules": [
+      "partSuppressionCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 589,
+    "provision": "main",
+    "rules": [
+      "pontificalRight"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 591,
+    "provision": "main",
+    "rules": [
+      "exemptionCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 593,
+    "provision": "main",
+    "rules": [
+      "internalGovernanceReservation"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 594,
+    "provision": "main",
+    "rules": [
+      "specialEpiscopalCare"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 599,
+    "provision": "main",
+    "rules": [
+      "continenceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 600,
+    "provision": "main",
+    "rules": [
+      "povertyUseConstraint"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 601,
+    "provision": "main",
+    "rules": [
+      "obedienceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 602,
+    "provision": "main",
+    "rules": [
+      "mutualSupportDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 605,
+    "provision": "main",
+    "rules": [
+      "newFormApprovalCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 606,
+    "provision": "main",
+    "rules": [
+      "equalApplication"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 608,
+    "provision": "main",
+    "rules": [
+      "houseResidenceDuty",
+      "houseOratoryDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 611,
+    "provision": "main",
+    "rules": [
+      "properWorksRight",
+      "properLifeRight",
+      "clericalInstituteChurchMinistryRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 611,
+    "provision": "maini1",
+    "rules": [
+      "properLifeRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 611,
+    "provision": "maini2",
+    "rules": [
+      "properWorksRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 611,
+    "provision": "maini3",
+    "rules": [
+      "clericalInstituteChurchMinistryRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 612,
+    "provision": "main",
+    "rules": [
+      "changeConsentRequired",
+      "internalChangeNoConsentUnder612"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 614,
+    "provision": "main",
+    "rules": [
+      "ownGovernancePreserved",
+      "associatedMonasteriesMutualRightsDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 615,
+    "provision": "main",
+    "rules": [
+      "specialVigilance"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 617,
+    "provision": "main",
+    "rules": [
+      "superiorLawConstraint"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 618,
+    "provision": "main",
+    "rules": [
+      "serviceGovernanceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 619,
+    "provision": "main",
+    "rules": [
+      "sickMemberCareDuty",
+      "superiorSpiritualCareDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 620,
+    "provision": "main",
+    "rules": [
+      "majorSuperiorCategory"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 621,
+    "provision": "main",
+    "rules": [
+      "provinceGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 622,
+    "provision": "main",
+    "rules": [
+      "otherSuperiorScopeGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 623,
+    "provision": "main",
+    "rules": [
+      "superiorValidityGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 626,
+    "provision": "main",
+    "rules": [
+      "voteProcurementProhibited"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 629,
+    "provision": "main",
+    "rules": [
+      "superiorAbsenceGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 632,
+    "provision": "main",
+    "rules": [
+      "otherChapterLawDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 637,
+    "provision": "main",
+    "rules": [
+      "annualAccountDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 640,
+    "provision": "main",
+    "rules": [
+      "charitableContributionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 641,
+    "provision": "main",
+    "rules": [
+      "novitiateAdmissionCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 642,
+    "provision": "main",
+    "rules": [
+      "candidateSuitabilityGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 644,
+    "provision": "main",
+    "rules": [
+      "admissionProhibited"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 646,
+    "provision": "main",
+    "rules": [
+      "formationPurpose"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 654,
+    "provision": "main",
+    "rules": [
+      "incorporationEffect"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 655,
+    "provision": "main",
+    "rules": [
+      "initialTemporaryTermGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 661,
+    "provision": "main",
+    "rules": [
+      "lifelongFormationDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 662,
+    "provision": "main",
+    "rules": [
+      "ruleOfLifeApplies"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 664,
+    "provision": "main",
+    "rules": [
+      "frequentPenanceDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 666,
+    "provision": "main",
+    "rules": [
+      "communicationDiscretionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 670,
+    "provision": "main",
+    "rules": [
+      "instituteProvisionDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 671,
+    "provision": "main",
+    "rules": [
+      "outsideOfficePermissionGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 672,
+    "provision": "main",
+    "rules": [
+      "clericFormationRuleApplies",
+      "religiousCommonClericNormsApply"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 673,
+    "provision": "main",
+    "rules": [
+      "witnessDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 674,
+    "provision": "main",
+    "rules": [
+      "pastoralSummonsProhibited"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 676,
+    "provision": "main",
+    "rules": [
+      "layInstituteApostolate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 679,
+    "provision": "main",
+    "rules": [
+      "residenceProhibitionGate",
+      "residenceProhibitionReportDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 680,
+    "provision": "main",
+    "rules": [
+      "apostolateCoordinationDuty"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 692,
+    "provision": "main",
+    "rules": [
+      "vowsDispensed"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 693,
+    "provision": "main",
+    "rules": [
+      "experimentalIncardination",
+      "clericDepartureIndultBar"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 695,
+    "provision": "p1",
+    "rules": [
+      "dismissalDutyGate",
+      "revisedMandatoryDismissalGround",
+      "revisedDismissalExceptionCategory"
+    ],
+    "note": "Existing local fragment linked to specific provision; no completeness or current-law certification. Additional candidate rule links reviewed; completeness remains open."
+  },
+  {
+    "canon": 698,
+    "provision": "main",
+    "rules": [
+      "directDefenseRight"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 703,
+    "provision": "main",
+    "rules": [
+      "immediateExpulsionGate",
+      "expulsionFollowupDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 704,
+    "provision": "main",
+    "rules": [
+      "separationReportDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 705,
+    "provision": "main",
+    "rules": [
+      "membershipContinues",
+      "religiousBishopObedienceException"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 708,
+    "provision": "main",
+    "rules": [
+      "superiorConferencePermission",
+      "superiorConferenceCoordinationPurpose"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 709,
+    "provision": "main",
+    "rules": [
+      "conferenceErectionCompetence"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 710,
+    "provision": "main",
+    "rules": [
+      "secularInstituteClassification"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 711,
+    "provision": "main",
+    "rules": [
+      "canonicalConditionUnchanged"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 712,
+    "provision": "main",
+    "rules": [
+      "constitutionBondDuty",
+      "secularityPreservationDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 714,
+    "provision": "main",
+    "rules": [
+      "ordinaryWorldLifeDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 718,
+    "provision": "main",
+    "rules": [
+      "goodsLawApplies",
+      "financialObligationsDefinitionDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 720,
+    "provision": "main",
+    "rules": [
+      "admissionCompetence"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 725,
+    "provision": "main",
+    "rules": [
+      "associationGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 728,
+    "provision": "main",
+    "rules": [
+      "incorporationEffectsCease"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 730,
+    "provision": "main",
+    "rules": [
+      "crossTypeTransferGate"
+    ],
+    "note": "[candidate_review_only] Existing local declaration inspected for this single subdivision; explicit assignment, not individual bilingual source confirmation; other consequences remain open."
+  },
+  {
+    "canon": 732,
+    "provision": "main",
+    "rules": [
+      "additionalCounselsRulesApply",
+      "societyCommonInstituteRulesApply"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 734,
+    "provision": "main",
+    "rules": [
+      "governanceLawApplies"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 737,
+    "provision": "main",
+    "rules": [
+      "incorporationDuty",
+      "societyVocationalCareDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 739,
+    "provision": "main",
+    "rules": [
+      "clericalObligationsApply"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 740,
+    "provision": "main",
+    "rules": [
+      "commonResidenceDuty"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 742,
+    "provision": "main",
+    "rules": [
+      "constitutionDepartureRules"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 743,
+    "provision": "main",
+    "rules": [
+      "departureIndultGate",
+      "societyIncorporationRightsEnd"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 745,
+    "provision": "main",
+    "rules": [
+      "outsideResidenceGate",
+      "outsideResidenceIncompatibleDutiesSuspended",
+      "outsideResidenceModeratorCareContinues"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 746,
+    "provision": "main",
+    "rules": [
+      "dismissalRulesApply"
+    ],
+    "note": "Vatican web-witness local candidate link reviewed; no full semantic or legislative-version certification."
+  },
+  {
+    "canon": 1311,
+    "provision": "p1",
+    "rules": [
+      "penalAuthorityScope"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1311,
+    "provision": "p2",
+    "rules": [
+      "pastoralEquityDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1312,
+    "provision": "p1",
+    "rules": [
+      "penalSanctionClass",
+      "medicinalPenaltyClassification",
+      "expiatoryPenaltyClassification"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1312,
+    "provision": "p1i1",
+    "rules": [
+      "medicinalPenaltyClassification"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1312,
+    "provision": "p1i2",
+    "rules": [
+      "expiatoryPenaltyClassification"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1312,
+    "provision": "p2",
+    "rules": [
+      "additionalExpiatoryLegislationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1312,
+    "provision": "p3",
+    "rules": [
+      "preventiveRemedyPurpose",
+      "penanceReplacementOrAugmentationPurpose"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1315,
+    "provision": "p3",
+    "rules": [
+      "judicialPenaltyDeterminationRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1316,
+    "provision": "main",
+    "rules": [
+      "regionalUniformityDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1318,
+    "provision": "main",
+    "rules": [
+      "automaticPenaltyLegislationGate",
+      "censureLegislationRestriction"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1319,
+    "provision": "p1",
+    "rules": [
+      "perpetualPenaltyPreceptBar",
+      "penalPreceptCompetenceGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1319,
+    "provision": "p2",
+    "rules": [
+      "penalPreceptConsiderationDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1320,
+    "provision": "main",
+    "rules": [
+      "localOrdinaryReligiousPenalCompetence"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1321,
+    "provision": "p3",
+    "rules": [
+      "negligencePunishmentBar",
+      "deliberateViolationStatutoryGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1330,
+    "provision": "main",
+    "rules": [
+      "manifestationOffenceNotCompleted"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1",
+    "rules": [
+      "eucharistOtherSacramentCelebrationBar",
+      "sacramentReceptionBar",
+      "sacramentalOtherWorshipBar",
+      "activeLiturgicalParticipationBar",
+      "ecclesiasticalFunctionExerciseBar",
+      "governanceExerciseBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i1",
+    "rules": [
+      "eucharistOtherSacramentCelebrationBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i2",
+    "rules": [
+      "sacramentReceptionBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i3",
+    "rules": [
+      "sacramentalOtherWorshipBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i4",
+    "rules": [
+      "activeLiturgicalParticipationBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i5",
+    "rules": [
+      "ecclesiasticalFunctionExerciseBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p1i6",
+    "rules": [
+      "governanceExerciseBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2",
+    "rules": [
+      "governanceInvalidity",
+      "removeOrSuspendLiturgicalActionDuty",
+      "benefitFromExistingPrivilegeBar",
+      "ecclesiasticalRemunerationNotAcquired",
+      "acquisitionIncapacity"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i1",
+    "rules": [
+      "removeOrSuspendLiturgicalActionDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i2",
+    "rules": [
+      "governanceInvalidity"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i3",
+    "rules": [
+      "benefitFromExistingPrivilegeBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i4",
+    "rules": [
+      "ecclesiasticalRemunerationNotAcquired"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1331,
+    "provision": "p2i5",
+    "rules": [
+      "acquisitionIncapacity"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1332,
+    "provision": "p1",
+    "rules": [
+      "interdictRestrictedActsGate",
+      "ordinaryInterdictLiturgicalBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1332,
+    "provision": "p2",
+    "rules": [
+      "specificInterdictRestriction"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1332,
+    "provision": "p3",
+    "rules": [
+      "interdictLiturgicalRemovalDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p1",
+    "rules": [
+      "orderExerciseSuspensionBar",
+      "governanceSuspensionBar",
+      "officeFunctionSuspensionBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p1i1",
+    "rules": [
+      "orderExerciseSuspensionBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p1i2",
+    "rules": [
+      "governanceSuspensionBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p1i3",
+    "rules": [
+      "officeFunctionSuspensionBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p2",
+    "rules": [
+      "suspensionGovernanceInvalidityGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p3",
+    "rules": [
+      "outsideSuperiorControlExclusion",
+      "residenceRightExclusion",
+      "automaticSuspensionGoodsExclusion"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p3i1",
+    "rules": [
+      "outsideSuperiorControlExclusion"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p3i2",
+    "rules": [
+      "residenceRightExclusion"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p3i3",
+    "rules": [
+      "automaticSuspensionGoodsExclusion"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1333,
+    "provision": "p4",
+    "rules": [
+      "unlawfulBenefitRestitutionDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1334,
+    "provision": "p1",
+    "rules": [
+      "definedSuspensionScope"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1334,
+    "provision": "p2",
+    "rules": [
+      "unlimitedAutomaticSuspensionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1335,
+    "provision": "p1",
+    "rules": [
+      "additionalExpiatoryPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1335,
+    "provision": "p2",
+    "rules": [
+      "deathCensureException",
+      "undeclaredCensureRequestException",
+      "requestLawfulness"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p1",
+    "rules": [
+      "expiatoryDurationClass"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p2",
+    "rules": [
+      "residenceOrderCategory",
+      "monetaryOrderCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p2i1",
+    "rules": [
+      "residenceOrderCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p2i2",
+    "rules": [
+      "monetaryOrderCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3",
+    "rules": [
+      "residenceProhibitionCategory",
+      "officeExerciseProhibitionCategory",
+      "orderExerciseProhibitionCategory",
+      "governanceProhibitionCategory",
+      "rightPrivilegeInsigniaProhibitionCategory",
+      "voteProhibitionCategory",
+      "dressProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i1",
+    "rules": [
+      "residenceProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i2",
+    "rules": [
+      "officeExerciseProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i3",
+    "rules": [
+      "orderExerciseProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i4",
+    "rules": [
+      "governanceProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i5",
+    "rules": [
+      "rightPrivilegeInsigniaProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i6",
+    "rules": [
+      "voteProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p3i7",
+    "rules": [
+      "dressProhibitionCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4",
+    "rules": [
+      "officeDeprivationCategory",
+      "facultyDeprivationCategory",
+      "delegatedGovernanceDeprivationCategory",
+      "rightPrivilegeDeprivationCategory",
+      "remunerationDeprivationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4i1",
+    "rules": [
+      "officeDeprivationCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4i2",
+    "rules": [
+      "facultyDeprivationCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4i3",
+    "rules": [
+      "delegatedGovernanceDeprivationCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4i4",
+    "rules": [
+      "rightPrivilegeDeprivationCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p4i5",
+    "rules": [
+      "remunerationDeprivationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1336,
+    "provision": "p5",
+    "rules": [
+      "dismissalPenaltyCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1337,
+    "provision": "p1",
+    "rules": [
+      "residenceProhibitionSubject",
+      "residenceOrderSubject"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1337,
+    "provision": "p2",
+    "rules": [
+      "residenceOrderConsentGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1338,
+    "provision": "p1",
+    "rules": [
+      "expiatoryOutsideControlBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1338,
+    "provision": "p2",
+    "rules": [
+      "deprivationBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1338,
+    "provision": "p3",
+    "rules": [
+      "prohibitionExceptionExtension"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1338,
+    "provision": "p4",
+    "rules": [
+      "automaticExpiatoryCategoryGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1338,
+    "provision": "p5",
+    "rules": [
+      "prohibitionDoesNotNullifyBy1338"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1339,
+    "provision": "p1",
+    "rules": [
+      "warningGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1339,
+    "provision": "p2",
+    "rules": [
+      "correctionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1339,
+    "provision": "p3",
+    "rules": [
+      "warningCorrectionRecordDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1339,
+    "provision": "p4",
+    "rules": [
+      "penalPreceptDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1339,
+    "provision": "p5",
+    "rules": [
+      "vigilanceDecreeDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1340,
+    "provision": "p1",
+    "rules": [
+      "externalPenanceWorkCategory"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1340,
+    "provision": "p2",
+    "rules": [
+      "publicPenanceBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1340,
+    "provision": "p3",
+    "rules": [
+      "penanceAddedToRemedyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1341,
+    "provision": "main",
+    "rules": [
+      "penalProcessDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1342,
+    "provision": "p1",
+    "rules": [
+      "extraJudicialPenaltyNecessaryGate",
+      "remedyPenanceDecreeRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1342,
+    "provision": "p2",
+    "rules": [
+      "decreePenaltyBar"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1342,
+    "provision": "p3",
+    "rules": [
+      "judicialSubstantiveNormExtends"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1343,
+    "provision": "main",
+    "rules": [
+      "discretionaryDecisionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1344,
+    "provision": "main",
+    "rules": [
+      "deferPenaltyGate",
+      "abstentionOrSubstitutionGate",
+      "expiatorySuspensionGate",
+      "bothPenaltiesDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1344,
+    "provision": "maini1",
+    "rules": [
+      "deferPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1344,
+    "provision": "maini2",
+    "rules": [
+      "abstentionOrSubstitutionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1344,
+    "provision": "maini3",
+    "rules": [
+      "expiatorySuspensionGate",
+      "bothPenaltiesDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1345,
+    "provision": "main",
+    "rules": [
+      "alternativeReformGate",
+      "punishmentNecessaryDespiteAlternative"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1346,
+    "provision": "p1",
+    "rules": [
+      "ordinarySeparatePenaltyRule"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1346,
+    "provision": "p2",
+    "rules": [
+      "multiplePenaltyModerationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1347,
+    "provision": "p1",
+    "rules": [
+      "censureImpositionValidityGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1347,
+    "provision": "p2",
+    "rules": [
+      "contemptPurgedGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1348,
+    "provision": "main",
+    "rules": [
+      "postAcquittalPastoralMeasure"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1349,
+    "provision": "main",
+    "rules": [
+      "indeterminatePenaltyPerpetualBar",
+      "indeterminateGraverPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1350,
+    "provision": "p1",
+    "rules": [
+      "clericSupportDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1350,
+    "provision": "p2",
+    "rules": [
+      "dismissedClericSupportDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1351,
+    "provision": "main",
+    "rules": [
+      "penaltySurvivesAuthority"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1352,
+    "provision": "p1",
+    "rules": [
+      "deathReceptionException"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1352,
+    "provision": "p2",
+    "rules": [
+      "nonNotoriousPenaltyObservationException"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1353,
+    "provision": "main",
+    "rules": [
+      "penalRecourseSuspensiveEffect"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1354,
+    "provision": "p1",
+    "rules": [
+      "remissionPowerRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1354,
+    "provision": "p2",
+    "rules": [
+      "additionalRemissionGrantRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1354,
+    "provision": "p3",
+    "rules": [
+      "reservationStrictInterpretationDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p1",
+    "rules": [
+      "imposedDeclaredLawPenaltyRemissionOrigin",
+      "imposedDeclaredLawPenaltyRemissionLocal"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p1i1",
+    "rules": [
+      "imposedDeclaredLawPenaltyRemissionOrigin"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p1i2",
+    "rules": [
+      "imposedDeclaredLawPenaltyRemissionLocal"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p2",
+    "rules": [
+      "bishopConfessionRemissionGate",
+      "undeclaredPenaltySubjectOrdinary",
+      "undeclaredPenaltyTerritorialOrdinary"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p2i1",
+    "rules": [
+      "undeclaredPenaltySubjectOrdinary"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p2i2",
+    "rules": [
+      "undeclaredPenaltyTerritorialOrdinary"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1355,
+    "provision": "p2i3",
+    "rules": [
+      "bishopConfessionRemissionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1356,
+    "provision": "p1",
+    "rules": [
+      "preceptAuthorRemissionGate",
+      "preceptOriginOrdinaryRemissionRoute",
+      "preceptLocalOrdinaryRemissionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1356,
+    "provision": "p1i1",
+    "rules": [
+      "preceptAuthorRemissionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1356,
+    "provision": "p1i2",
+    "rules": [
+      "preceptOriginOrdinaryRemissionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1356,
+    "provision": "p1i3",
+    "rules": [
+      "preceptLocalOrdinaryRemissionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1356,
+    "provision": "p2",
+    "rules": [
+      "preceptRemissionConsultationDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1357,
+    "provision": "p1",
+    "rules": [
+      "confessorExceptionalRemissionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1357,
+    "provision": "p2",
+    "rules": [
+      "exceptionalRecourseDuty",
+      "recourseDeadlineMissed"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1357,
+    "provision": "p3",
+    "rules": [
+      "postDangerRecourseDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1358,
+    "provision": "p1",
+    "rules": [
+      "censureRemissionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1358,
+    "provision": "p2",
+    "rules": [
+      "remitterPastoralProvisionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1359,
+    "provision": "main",
+    "rules": [
+      "generalRemissionCoverage",
+      "specificRemissionCoverage"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1360,
+    "provision": "main",
+    "rules": [
+      "remissionInvalidity"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1361,
+    "provision": "p1",
+    "rules": [
+      "absentOrConditionalRemissionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1361,
+    "provision": "p2",
+    "rules": [
+      "externalRemissionWritingDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1361,
+    "provision": "p3",
+    "rules": [
+      "remissionPublicationException"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1361,
+    "provision": "p4",
+    "rules": [
+      "unrepairedHarmRemissionBar",
+      "restitutionEncouragementGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p1",
+    "rules": [
+      "ordinaryActionPrescriptionGate",
+      "reservedPrescriptionSpecialNorm",
+      "sevenYearActionPrescription",
+      "twentyYearActionPrescription",
+      "particularPrescriptionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p1i1",
+    "rules": [
+      "reservedPrescriptionSpecialNorm"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p1i2",
+    "rules": [
+      "sevenYearActionPrescription",
+      "twentyYearActionPrescription"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p1i3",
+    "rules": [
+      "particularPrescriptionRoute"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p2",
+    "rules": [
+      "cessationClockStart",
+      "commissionClockStart"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1362,
+    "provision": "p3",
+    "rules": [
+      "prescriptionSuspensionTrigger",
+      "prescriptionResumeGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1363,
+    "provision": "p1",
+    "rules": [
+      "executionPrescriptionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1363,
+    "provision": "p2",
+    "rules": [
+      "extraJudicialExecutionPrescriptionExtension"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1364,
+    "provision": "p1",
+    "rules": [
+      "automaticExcommunicationGround",
+      "apostasyAdditionalExpiatoryGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1364,
+    "provision": "p2",
+    "rules": [
+      "additionalApostasySanctionsGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1365,
+    "provision": "main",
+    "rules": [
+      "nonRetractionOffenceGround",
+      "doctrinalAdditionalExpiatoryGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1366,
+    "provision": "main",
+    "rules": [
+      "papalActAppealOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1367,
+    "provision": "main",
+    "rules": [
+      "nonCatholicUpbringingOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1368,
+    "provision": "main",
+    "rules": [
+      "publicBlasphemyOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1369,
+    "provision": "main",
+    "rules": [
+      "profanationOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1370,
+    "provision": "p1",
+    "rules": [
+      "papalForceAutomaticExcommunicationGround",
+      "papalForceClericalAdditionalPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1370,
+    "provision": "p2",
+    "rules": [
+      "bishopForceInterdictGround",
+      "bishopForceClericalSuspensionGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1370,
+    "provision": "p3",
+    "rules": [
+      "contemptForceOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p1",
+    "rules": [
+      "persistentDisobedienceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p2",
+    "rules": [
+      "penaltyObligationViolationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p3",
+    "rules": [
+      "ecclesiasticalPerjuryGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p4",
+    "rules": [
+      "pontificalSecretViolationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p5",
+    "rules": [
+      "executiveSentenceNeglectGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1371,
+    "provision": "p6",
+    "rules": [
+      "reportingOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1372,
+    "provision": "main",
+    "rules": [
+      "electionInterferenceOffenceGround",
+      "ministryOrGoodsInterferenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1372,
+    "provision": "maini1",
+    "rules": [
+      "ministryOrGoodsInterferenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1372,
+    "provision": "maini2",
+    "rules": [
+      "electionInterferenceOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1373,
+    "provision": "main",
+    "rules": [
+      "incitementOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1374,
+    "provision": "main",
+    "rules": [
+      "antiChurchAssociationInterdictGround",
+      "antiChurchAssociationMembershipGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1375,
+    "provision": "p1",
+    "rules": [
+      "officeUsurpationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1375,
+    "provision": "p2",
+    "rules": [
+      "officeUsurpationEquivalence"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p1",
+    "rules": [
+      "goodsAdministrationOffenceGround",
+      "goodsTheftOrRevenueObstructionGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p1i1",
+    "rules": [
+      "goodsTheftOrRevenueObstructionGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p1i2",
+    "rules": [
+      "goodsAdministrationOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p2",
+    "rules": [
+      "graveCulpabilityAdministrationGround",
+      "otherGraveAdministrationNegligenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p2i1",
+    "rules": [
+      "graveCulpabilityAdministrationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1376,
+    "provision": "p2i2",
+    "rules": [
+      "otherGraveAdministrationNegligenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1377,
+    "provision": "p1",
+    "rules": [
+      "briberyOffenceGround",
+      "bribeAcceptanceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1377,
+    "provision": "p2",
+    "rules": [
+      "improperOfferingRequestGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1378,
+    "provision": "p1",
+    "rules": [
+      "residualOfficeAbuseGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1378,
+    "provision": "p2",
+    "rules": [
+      "negligentOfficeOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p1",
+    "rules": [
+      "nonPriestEucharistOffenceGround",
+      "clericAdditionalSuspensionGround",
+      "invalidAbsolutionOrHearingGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p1i1",
+    "rules": [
+      "nonPriestEucharistOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p1i2",
+    "rules": [
+      "invalidAbsolutionOrHearingGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p2",
+    "rules": [
+      "additionalSacramentOffenceSanctionGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p3",
+    "rules": [
+      "attemptedSacredOrderReservedGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p4",
+    "rules": [
+      "deliberateProhibitedAdministrationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1379,
+    "provision": "p5",
+    "rules": [
+      "residualSacramentSimulationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1380,
+    "provision": "main",
+    "rules": [
+      "simonySacramentOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1381,
+    "provision": "main",
+    "rules": [
+      "prohibitedWorshipOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1382,
+    "provision": "p1",
+    "rules": [
+      "speciesOffenceGround",
+      "speciesClericalAdditionalPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1382,
+    "provision": "p2",
+    "rules": [
+      "sacrilegiousConsecrationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1383,
+    "provision": "main",
+    "rules": [
+      "massOfferingTrafficOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1384,
+    "provision": "main",
+    "rules": [
+      "accompliceAbsolutionOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1385,
+    "provision": "main",
+    "rules": [
+      "solicitationOffenceGround",
+      "solicitationSeriousDismissalDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1386,
+    "provision": "p1",
+    "rules": [
+      "directSealViolationGround",
+      "indirectSealViolationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1386,
+    "provision": "p2",
+    "rules": [
+      "confessionSecretViolationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1386,
+    "provision": "p3",
+    "rules": [
+      "confessionRecordingDisclosureGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1387,
+    "provision": "main",
+    "rules": [
+      "mandateOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1388,
+    "provision": "p1",
+    "rules": [
+      "unlawfulOrdinationBishopOneYearBar",
+      "unlawfulOrdinationRecipientSuspensionGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1388,
+    "provision": "p2",
+    "rules": [
+      "concealedIrregularitySuspensionGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1389,
+    "provision": "main",
+    "rules": [
+      "residualSacredMinistryOffence"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1390,
+    "provision": "p1",
+    "rules": [
+      "falseDenunciationInterdictGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1390,
+    "provision": "p2",
+    "rules": [
+      "calumnyOrReputationInjuryGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1390,
+    "provision": "p3",
+    "rules": [
+      "calumniatorAmendsDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1391,
+    "provision": "main",
+    "rules": [
+      "falsePublicDocumentOffenceGround",
+      "falseOrMutilatedPublicDocumentGround",
+      "otherFalseDocumentUseGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1391,
+    "provision": "maini1",
+    "rules": [
+      "falseOrMutilatedPublicDocumentGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1391,
+    "provision": "maini2",
+    "rules": [
+      "otherFalseDocumentUseGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1391,
+    "provision": "maini3",
+    "rules": [
+      "falsePublicDocumentOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1392,
+    "provision": "main",
+    "rules": [
+      "ministryAbandonmentOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1393,
+    "provision": "p1",
+    "rules": [
+      "unlawfulCommerceOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1393,
+    "provision": "p2",
+    "rules": [
+      "residualFinancialOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1394,
+    "provision": "p1",
+    "rules": [
+      "clericAttemptedMarriageSuspensionGround",
+      "marriageAttemptEscalationDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1394,
+    "provision": "p2",
+    "rules": [
+      "nonClericalReligiousMarriageInterdictGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1395,
+    "provision": "p1",
+    "rules": [
+      "concubinageOrPersistentScandalGround",
+      "continuedOffenceEscalationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1395,
+    "provision": "p2",
+    "rules": [
+      "otherPublicSexualOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1395,
+    "provision": "p3",
+    "rules": [
+      "coerciveSexualOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1396,
+    "provision": "main",
+    "rules": [
+      "residenceViolationOffenceGround",
+      "residenceDeprivationGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1397,
+    "provision": "p1",
+    "rules": [
+      "homicideOrViolentDeprivationGround",
+      "protectedOfficeHomicideSpecialRule"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1397,
+    "provision": "p2",
+    "rules": [
+      "abortionAutomaticExcommunicationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1397,
+    "provision": "p3",
+    "rules": [
+      "seriousClericDismissalDuty"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1398,
+    "provision": "p1",
+    "rules": [
+      "protectedPersonOffenceGround",
+      "protectedOffenceDismissalGate",
+      "protectedPersonSexualOffenceGround",
+      "protectedPersonExploitationGround",
+      "prohibitedImageOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1398,
+    "provision": "p1i1",
+    "rules": [
+      "protectedPersonSexualOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1398,
+    "provision": "p1i2",
+    "rules": [
+      "protectedPersonExploitationGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1398,
+    "provision": "p1i3",
+    "rules": [
+      "prohibitedImageOffenceGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1398,
+    "provision": "p2",
+    "rules": [
+      "nonClericOrOtherCoveredSubjectGround"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  },
+  {
+    "canon": 1399,
+    "provision": "main",
+    "rules": [
+      "residualPenaltyGate"
+    ],
+    "note": "Revised Book VI Vatican web-witness local candidate link; offence grounds, sanction choice, competence, liability and execution must remain distinct. Not exhaustive."
+  }
+]

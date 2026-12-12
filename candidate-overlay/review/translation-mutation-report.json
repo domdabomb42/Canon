@@ -1,0 +1,1383 @@
+{
+  "rules_checked": 4122,
+  "independent_translation_assignments": 94566,
+  "original_vectors_checked": 20374,
+  "syntactic_mutants": 25459,
+  "killed_by_existing_vectors": 24930,
+  "survived_original_vectors": 525,
+  "killed_after_augmentation": 525,
+  "no_difference_on_test_grid": 4,
+  "additional_witnesses": 345,
+  "rules_with_weak_original_vectors": 228,
+  "scope": "Restricted expression parser comparison and finite mutation tests only; no kernel or legal proof. No-difference mutants are not certified equivalent on unbounded Nat inputs.",
+  "weak_rules": [
+    {
+      "canon": 5,
+      "rule": "eligibleForTolerance",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 5,
+      "rule": "ordinarySuppressionExceptTolerable",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 6,
+      "rule": "abrogatesContrary",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 8,
+      "rule": "universalPromulgation",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 8,
+      "rule": "universalForce",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 8,
+      "rule": "particularForce",
+      "surviving_mutants": 3,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 11,
+      "rule": "personalBindingGate",
+      "surviving_mutants": 9,
+      "new_witnesses": 5
+    },
+    {
+      "canon": 12,
+      "rule": "territorialBindingGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 14,
+      "rule": "ordinaryMayDispense",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 16,
+      "rule": "innovativeNotRetroactive",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 20,
+      "rule": "repealGround",
+      "surviving_mutants": 5,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 24,
+      "rule": "customBlocked",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 26,
+      "rule": "durationGate",
+      "surviving_mutants": 2,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 28,
+      "rule": "revocationByLaw",
+      "surviving_mutants": 2,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 30,
+      "rule": "executiveDecreeBar",
+      "surviving_mutants": 16,
+      "new_witnesses": 8
+    },
+    {
+      "canon": 35,
+      "rule": "privilegeRouteReservation",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 36,
+      "rule": "strictInDoubt",
+      "surviving_mutants": 10,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 38,
+      "rule": "lackOfEffect",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 40,
+      "rule": "executionInvalidOnNoticeGround",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 41,
+      "rule": "refusalException",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 50,
+      "rule": "procedureSatisfied",
+      "surviving_mutants": 3,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 51,
+      "rule": "formSatisfied",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 52,
+      "rule": "forceScope",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 54,
+      "rule": "effectiveTrigger",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 55,
+      "rule": "deemedNotice",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 57,
+      "rule": "deadlineReached",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 62,
+      "rule": "effectTrigger",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 63,
+      "rule": "truthAtRelevantTime",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 68,
+      "rule": "mustPresentToOrdinary",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 80,
+      "rule": "individualRenunciationBar",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 80,
+      "rule": "juridicRenunciationBar",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 85,
+      "rule": "issuerAuthorized",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 88,
+      "rule": "localOrdinaryMayDispense",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 91,
+      "rule": "exercisePermitted",
+      "surviving_mutants": 5,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 93,
+      "rule": "successiveCessation",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 102,
+      "rule": "domicileAcquired",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 102,
+      "rule": "quasiAcquired",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 104,
+      "rule": "separateHomePermission",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 111,
+      "rule": "latinEnrollmentParents",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 112,
+      "rule": "transferFormGate",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 114,
+      "rule": "ecclesialPurposeGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 118,
+      "rule": "representativeAuthority",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 119,
+      "rule": "runoffCandidateGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 120,
+      "rule": "extinctionGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 125,
+      "rule": "judicialRescissionInitiation",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 127,
+      "rule": "individualConsentInvalidity",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 127,
+      "rule": "groupConvocationRequired",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 128,
+      "rule": "repairDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 144,
+      "rule": "specifiedFacultySupplied",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 145,
+      "rule": "officeRightsDutiesSource",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 158,
+      "rule": "presentationDeadlineGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 166,
+      "rule": "personalConvocationPlaceGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 180,
+      "rule": "postulationGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 181,
+      "rule": "twoThirdsGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 182,
+      "rule": "postulationRecipientGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 189,
+      "rule": "resignationFormGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 190,
+      "rule": "unwillingTransferGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 236,
+      "rule": "youngerDeaconFormationGate",
+      "surviving_mutants": 5,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 236,
+      "rule": "youngDeaconResidentialFormationGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 259,
+      "rule": "seminaryGovernanceCompetence",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 266,
+      "rule": "instituteIncardinationRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 278,
+      "rule": "associationRestriction",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 290,
+      "rule": "rescriptLossRoute",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 308,
+      "rule": "dismissalBar",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 316,
+      "rule": "receptionInvalidity",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 317,
+      "rule": "publicChaplainAppointmentGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 320,
+      "rule": "bishopSuppressionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 326,
+      "rule": "suppressionGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 335,
+      "rule": "innovationProhibited",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 337,
+      "rule": "dispersedCollegialAct",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 346,
+      "rule": "ordinaryAssemblyElectedMajority",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 350,
+      "rule": "episcopalCardinalOrderRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 366,
+      "rule": "legateLiturgicalPermission",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 382,
+      "rule": "possessionOverdue",
+      "surviving_mutants": 7,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 388,
+      "rule": "massDelegationAlternative",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 390,
+      "rule": "pontificalFunctionGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 400,
+      "rule": "adLiminaProxyRoute",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 404,
+      "rule": "coadjutorPossessionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 436,
+      "rule": "metropolitanSacredFunctionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 438,
+      "rule": "governanceFromTitleException",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 442,
+      "rule": "provincialCouncilPresidingRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 450,
+      "rule": "membershipByLaw",
+      "surviving_mutants": 7,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 455,
+      "rule": "decreeVotingGate",
+      "surviving_mutants": 5,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 463,
+      "rule": "synodLaySelectionRoute",
+      "surviving_mutants": 3,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 479,
+      "rule": "habitualFacultyExtension",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 488,
+      "rule": "archiveRemovalGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 489,
+      "rule": "retentionRuleTrigger",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 501,
+      "rule": "presbyteralCouncilDissolutionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 502,
+      "rule": "consultorPresidingFallback",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 508,
+      "rule": "penitentiaryAbsolutionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 531,
+      "rule": "parochialAccountDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 534,
+      "rule": "pastorImpededMassAlternative",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 540,
+      "rule": "administratorHarmProhibited",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 595,
+      "rule": "majorMatterGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 609,
+      "rule": "houseErectionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 638,
+      "rule": "alienationGate",
+      "surviving_mutants": 2,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 643,
+      "rule": "novitiateExplicitImpediment",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 644,
+      "rule": "admissionProhibited",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 665,
+      "rule": "extendedAbsenceGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 678,
+      "rule": "bishopAuthorityDomain",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 682,
+      "rule": "religiousOfficeAppointmentGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 682,
+      "rule": "removalGate",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 686,
+      "rule": "ordinaryExclaustrationGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 688,
+      "rule": "temporaryDepartureGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 695,
+      "rule": "dismissalDutyGate",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 695,
+      "rule": "revisedMandatoryDismissalGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 703,
+      "rule": "immediateExpulsionGate",
+      "surviving_mutants": 2,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 738,
+      "rule": "bishopAuthorityDomain",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 745,
+      "rule": "outsideResidenceGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 764,
+      "rule": "ordinaryPreachingGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 785,
+      "rule": "catechistFormationRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 786,
+      "rule": "missionImplantationContinuing",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 827,
+      "rule": "catecheticalPublicationGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 827,
+      "rule": "nonTextSubmissionRecommended",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 827,
+      "rule": "churchDistributionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 831,
+      "rule": "hostilePeriodicalWritingGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 833,
+      "rule": "councilParticipantProfessionDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 833,
+      "rule": "parishSeminaryProfessionDuty",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 844,
+      "rule": "easternOrAssimilatedExchangeGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 844,
+      "rule": "otherChristianExchangeGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 854,
+      "rule": "baptismMethodCompliance",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 859,
+      "rule": "alternativeBaptismLocationDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 874,
+      "rule": "sponsorAgeGate",
+      "surviving_mutants": 5,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 876,
+      "rule": "ordinaryProofGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 886,
+      "rule": "otherDioceseBishopLiceityGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 887,
+      "rule": "externalPriestValidityGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 889,
+      "rule": "reasonUsingRecipientLiceityBar",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 911,
+      "rule": "otherMinisterViaticumDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 925,
+      "rule": "communionSpeciesPermission",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 930,
+      "rule": "publicSeatedCelebrationGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 952,
+      "rule": "voluntaryDifferentOfferingPermission",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 961,
+      "rule": "generalAbsolutionExceptionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 967,
+      "rule": "religiousHouseConfessionUseGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 968,
+      "rule": "officeBasedFacultyGate",
+      "surviving_mutants": 7,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 1010,
+      "rule": "ordinationTimePrescription",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1018,
+      "rule": "administratorLetterCompetence",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1021,
+      "rule": "otherRiteLetterGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1041,
+      "rule": "reservedActIrregularity",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1041,
+      "rule": "attemptedMarriageIrregularity",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1042,
+      "rule": "forbiddenOfficeOrdersImpediment",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1047,
+      "rule": "exerciseOrdersDispensationReserved",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1052,
+      "rule": "externalSubjectOrdinationEvidenceGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1090,
+      "rule": "crimeImpediment",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1091,
+      "rule": "bloodRelationshipBarrier",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1093,
+      "rule": "publicProprietyBarrier",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1094,
+      "rule": "adoptionBarrier",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1097,
+      "rule": "mereQualityErrorNoInvalidityGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1105,
+      "rule": "proxyMandateAuthenticationGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1105,
+      "rule": "unableToWriteMandateInvalidity",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1109,
+      "rule": "territorialOfficeSubjectOrLatinGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1114,
+      "rule": "assistantLiceityGate",
+      "surviving_mutants": 3,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1116,
+      "rule": "witnessOnlyException",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1118,
+      "rule": "unbaptizedPartyMarriagePlace",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1118,
+      "rule": "parishMarriageVenuePrescription",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1143,
+      "rule": "paulineDepartureClassification",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1146,
+      "rule": "newCatholicMarriageGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1146,
+      "rule": "paulineNegativeOrOmittedRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1153,
+      "rule": "separationByOrdinaryDecreeGate",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 1158,
+      "rule": "occultImpedimentPrivateRenewalGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1184,
+      "rule": "funeralExclusionGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1242,
+      "rule": "churchBurialException",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1248,
+      "rule": "attendanceSatisfies",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1265,
+      "rule": "privateAlmsProhibition",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1267,
+      "rule": "refusalBar",
+      "surviving_mutants": 9,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 1270,
+      "rule": "specialPrescriptionPeriodGate",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 1270,
+      "rule": "coveredPropertyPrescriptionGate",
+      "surviving_mutants": 11,
+      "new_witnesses": 5
+    },
+    {
+      "canon": 1292,
+      "rule": "uninformedAdviceConsentBar",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1294,
+      "rule": "ordinaryPriceGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1308,
+      "rule": "reductionReservedAuthorityGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1323,
+      "rule": "forceOrAccidentExemption",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1324,
+      "rule": "fearNecessityMitigation",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1329,
+      "rule": "unnamedAccompliceAlternativeImposedRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1339,
+      "rule": "penalPreceptDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1344,
+      "rule": "abstentionOrSubstitutionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1347,
+      "rule": "contemptPurgedGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1355,
+      "rule": "imposedDeclaredLawPenaltyRemissionLocal",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1355,
+      "rule": "undeclaredPenaltyTerritorialOrdinary",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1361,
+      "rule": "absentOrConditionalRemissionRoute",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1362,
+      "rule": "prescriptionSuspensionTrigger",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1362,
+      "rule": "prescriptionResumeGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1386,
+      "rule": "confessionRecordingDisclosureGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1393,
+      "rule": "residualFinancialOffenceGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1395,
+      "rule": "concubinageOrPersistentScandalGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1398,
+      "rule": "nonClericOrOtherCoveredSubjectGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1405,
+      "rule": "papalReservedForum",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1405,
+      "rule": "rotaReservedForum",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1407,
+      "rule": "firstInstanceForumBar",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1411,
+      "rule": "nonContractualObligationForum",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1426,
+      "rule": "majorityDecisionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1433,
+      "rule": "uncitedOfficialActsNull",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1438,
+      "rule": "religiousAppealRoute",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 1442,
+      "rule": "papalJudicialRoute",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1445,
+      "rule": "signaturaOtherAdministrativeCompetence",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1447,
+      "rule": "priorParticipantLaterRoleInvalid",
+      "surviving_mutants": 16,
+      "new_witnesses": 6
+    },
+    {
+      "canon": 1448,
+      "rule": "kinshipRecusalDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1457,
+      "rule": "additionalJudicialSanctionGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1478,
+      "rule": "diminishedCapacityPersonalTrialGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1483,
+      "rule": "advocateDegreeOrExpertiseGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1486,
+      "rule": "removalEffectGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1494,
+      "rule": "counterclaimConnectionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1496,
+      "rule": "sequestrationWith1498Exception",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1497,
+      "rule": "loanSecurityWith1498Exception",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1508,
+      "rule": "petitionAttachmentDuty",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 1512,
+      "rule": "citationFixesForum",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1512,
+      "rule": "citationFixesDelegatedJurisdiction",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1524,
+      "rule": "renunciationStanding",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1528,
+      "rule": "alternativeTestimonyModeGate",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1548,
+      "rule": "ministerialOrProfessionalExemption",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1548,
+      "rule": "graveHarmResponseExemption",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1588,
+      "rule": "incidentalSubmissionMode",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1596,
+      "rule": "interventionInterestRoleGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1598,
+      "rule": "actDisclosureDuty",
+      "surviving_mutants": 12,
+      "new_witnesses": 6
+    },
+    {
+      "canon": 1603,
+      "rule": "publicOfficialsSecondReplyRight",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1605,
+      "rule": "oralDebateNotaryRecordDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1609,
+      "rule": "decisionDeferralGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1637,
+      "rule": "jointAppealExtension",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1650,
+      "rule": "provisionalExecutionAuthorityGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1673,
+      "rule": "diocesanMarriageTribunalProvision",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1677,
+      "rule": "marriageExaminationAttendanceRight",
+      "surviving_mutants": 4,
+      "new_witnesses": 2
+    },
+    {
+      "canon": 1683,
+      "rule": "brieferProcessGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1688,
+      "rule": "documentaryEvidenceGate",
+      "surviving_mutants": 6,
+      "new_witnesses": 3
+    },
+    {
+      "canon": 1692,
+      "rule": "civilSeparationPermissionGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1720,
+      "rule": "extrajudicialDecreeGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1720,
+      "rule": "extrajudicialDefenseGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1724,
+      "rule": "renunciationValidityGate",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1730,
+      "rule": "deferredDamagesAdjudicationDuty",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    },
+    {
+      "canon": 1744,
+      "rule": "removalAfterInvitationGate",
+      "surviving_mutants": 8,
+      "new_witnesses": 4
+    },
+    {
+      "canon": 1748,
+      "rule": "transferProposalGround",
+      "surviving_mutants": 1,
+      "new_witnesses": 1
+    }
+  ]
+}

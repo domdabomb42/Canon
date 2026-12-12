@@ -25,4 +25,15 @@ theorem ordinaryExaminationVenueDuty_blocked (witnessExamined : Bool) :
     ordinaryExaminationVenueDuty witnessExamined true = false := by
   cases witnessExamined <;> decide
 
+/-- [p3] Judicial determination of examination venue; canons 1418 and 1469 paragraph 2 remain applicable. -/
+def impededWitnessVenueDeterminationDuty (distanceIllnessOrOtherImpediment : Bool) (attendanceImpossibleOrDifficult : Bool) : Bool :=
+  (distanceIllnessOrOtherImpediment && attendanceImpossibleOrDifficult)
+
+/- Sufficient local test: fixing attendanceImpossibleOrDifficult = false forces the stated result,
+    regardless of the other classified inputs. -/
+set_option maxHeartbeats 1000000 in
+theorem impededWitnessVenueDeterminationDuty_blocked (distanceIllnessOrOtherImpediment : Bool) :
+    impededWitnessVenueDeterminationDuty distanceIllnessOrOtherImpediment false = false := by
+  cases distanceIllnessOrOtherImpediment <;> decide
+
 end CanonLaw.BookVII.Canon1558

@@ -6944,6 +6944,27 @@ example : CanonLaw.BookII.Canon344.synodMemberElectionRatificationCompetence tru
 -- Canon 344, synodLifecycleCompetence: explicit positive/negative and boundary cases.
 example : CanonLaw.BookII.Canon344.synodLifecycleCompetence false = false := by decide
 example : CanonLaw.BookII.Canon344.synodLifecycleCompetence true = true := by decide
+-- Canon 344, synodConvocationAndLocationCompetence: explicit positive/negative and boundary cases.
+example : CanonLaw.BookII.Canon344.synodConvocationAndLocationCompetence false = false := by decide
+example : CanonLaw.BookII.Canon344.synodConvocationAndLocationCompetence true = true := by decide
+-- Canon 344, synodQuestionSelectionCompetence: explicit positive/negative and boundary cases.
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionCompetence false = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionCompetence true = true := by decide
+-- Canon 344, synodQuestionSelectionProcedureGate: explicit positive/negative and boundary cases.
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate false false false = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate false false true = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate false true false = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate false true true = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate true false false = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate true false true = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate true true false = false := by decide
+example : CanonLaw.BookII.Canon344.synodQuestionSelectionProcedureGate true true true = true := by decide
+-- Canon 344, synodPresidingCompetence: explicit positive/negative and boundary cases.
+example : CanonLaw.BookII.Canon344.synodPresidingCompetence false = false := by decide
+example : CanonLaw.BookII.Canon344.synodPresidingCompetence true = true := by decide
+-- Canon 344, synodTerminationAndTransferCompetence: explicit positive/negative and boundary cases.
+example : CanonLaw.BookII.Canon344.synodTerminationAndTransferCompetence false = false := by decide
+example : CanonLaw.BookII.Canon344.synodTerminationAndTransferCompetence true = true := by decide
 -- Canon 345, specialSessionSubject: explicit positive/negative and boundary cases.
 example : CanonLaw.BookII.Canon345.specialSessionSubject false false = false := by decide
 example : CanonLaw.BookII.Canon345.specialSessionSubject false true = false := by decide
@@ -15883,6 +15904,9 @@ example : CanonLaw.BookIV.Canon1009.ordinationRiteRequirements false false = fal
 example : CanonLaw.BookIV.Canon1009.ordinationRiteRequirements false true = false := by decide
 example : CanonLaw.BookIV.Canon1009.ordinationRiteRequirements true false = false := by decide
 example : CanonLaw.BookIV.Canon1009.ordinationRiteRequirements true true = true := by decide
+-- Canon 1009, diaconalServiceMissionGrade: explicit positive/negative and boundary cases.
+example : CanonLaw.BookIV.Canon1009.diaconalServiceMissionGrade false = false := by decide
+example : CanonLaw.BookIV.Canon1009.diaconalServiceMissionGrade true = true := by decide
 -- Canon 1010, weekdayOrdinationException: explicit positive/negative and boundary cases.
 example : CanonLaw.BookIV.Canon1010.weekdayOrdinationException false = false := by decide
 example : CanonLaw.BookIV.Canon1010.weekdayOrdinationException true = true := by decide
@@ -23645,6 +23669,11 @@ example : CanonLaw.BookVII.Canon1558.ordinaryExaminationVenueDuty false false = 
 example : CanonLaw.BookVII.Canon1558.ordinaryExaminationVenueDuty false true = false := by decide
 example : CanonLaw.BookVII.Canon1558.ordinaryExaminationVenueDuty true false = true := by decide
 example : CanonLaw.BookVII.Canon1558.ordinaryExaminationVenueDuty true true = false := by decide
+-- Canon 1558, impededWitnessVenueDeterminationDuty: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1558.impededWitnessVenueDeterminationDuty false false = false := by decide
+example : CanonLaw.BookVII.Canon1558.impededWitnessVenueDeterminationDuty false true = false := by decide
+example : CanonLaw.BookVII.Canon1558.impededWitnessVenueDeterminationDuty true false = false := by decide
+example : CanonLaw.BookVII.Canon1558.impededWitnessVenueDeterminationDuty true true = true := by decide
 -- Canon 1559, partyPresenceGate: explicit positive/negative and boundary cases.
 example : CanonLaw.BookVII.Canon1559.partyPresenceGate false = false := by decide
 example : CanonLaw.BookVII.Canon1559.partyPresenceGate true = true := by decide
@@ -25339,6 +25368,35 @@ example : CanonLaw.BookVII.Canon1683.brieferProcessGate false true true false = 
 example : CanonLaw.BookVII.Canon1683.brieferProcessGate false true true true = true := by decide
 example : CanonLaw.BookVII.Canon1683.brieferProcessGate true false false false = false := by decide
 example : CanonLaw.BookVII.Canon1683.brieferProcessGate true true true true = true := by decide
+-- Canon 1683, brieferJointConsentGate: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1683.brieferJointConsentGate false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferJointConsentGate false true = true := by decide
+example : CanonLaw.BookVII.Canon1683.brieferJointConsentGate true false = true := by decide
+example : CanonLaw.BookVII.Canon1683.brieferJointConsentGate true true = true := by decide
+-- Canon 1683, brieferManifestEvidenceGate: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate false false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate false false true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate false true false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate false true true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate true false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate true false true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate true true false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferManifestEvidenceGate true true true = true := by decide
+-- Canon 1683, brieferDiocesanBishopCompetenceGate: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false false false false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false false false false true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false false false true false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false false true false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false true false false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false false true true true true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate false true false false false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false false false false false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false false true true true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false true false true true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false true true false true = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false true true true false = false := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true false true true true true = true := by decide
+example : CanonLaw.BookVII.Canon1683.brieferDiocesanBishopCompetenceGate true true true true true true = true := by decide
 -- Canon 1684, brieferPetitionContentsGate: explicit positive/negative and boundary cases.
 example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate false false false false = false := by decide
 example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate false false false true = false := by decide
@@ -25350,6 +25408,23 @@ example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate true false true
 example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate true true false true = false := by decide
 example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate true true true false = false := by decide
 example : CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate true true true true = true := by decide
+-- Canon 1684, brieferPetitionFactsRequirementMet: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet false false false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet false false true = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet false true false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet false true true = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet true false false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet true false true = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet true true false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionFactsRequirementMet true true true = true := by decide
+-- Canon 1684, brieferPetitionProofIndicationRequirementMet: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1684.brieferPetitionProofIndicationRequirementMet false false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionProofIndicationRequirementMet false true = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionProofIndicationRequirementMet true false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionProofIndicationRequirementMet true true = true := by decide
+-- Canon 1684, brieferPetitionDocumentAttachmentRequirementMet: explicit positive/negative and boundary cases.
+example : CanonLaw.BookVII.Canon1684.brieferPetitionDocumentAttachmentRequirementMet false = false := by decide
+example : CanonLaw.BookVII.Canon1684.brieferPetitionDocumentAttachmentRequirementMet true = true := by decide
 -- Canon 1685, brieferSessionDeadline: explicit positive/negative and boundary cases.
 example : CanonLaw.BookVII.Canon1685.brieferSessionDeadline 0 = true := by decide
 example : CanonLaw.BookVII.Canon1685.brieferSessionDeadline 29 = true := by decide

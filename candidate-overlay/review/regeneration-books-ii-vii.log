@@ -1,0 +1,9 @@
+{
+  "canons": 1746,
+  "definitions": 2356,
+  "named_boolean_lemmas": 1712,
+  "fixture_examples": 12004,
+  "evaluated_assignments": 45650,
+  "status": "Python specification evaluated; Lean proof elaboration not run"
+}
+
