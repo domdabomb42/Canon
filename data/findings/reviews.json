@@ -17,5 +17,15 @@
       "data/editions/registry.json"
     ],
     "legal_inconsistency_verified": false
+  },
+  "ledger:magnum_principium_2017:missing-instrument": {
+    "disposition": "resolved_catalogue_omission",
+    "prior_checkpoint": "d1dd6f4",
+    "review_basis": "The Code index discovery list did not exhaust the amendment instruments. The official Latin and English Magnum Principium texts restate canon 838 and explicitly give 1 October 2017 as the effective date.",
+    "evidence": [
+      "data/amendments/ledger.json",
+      "data/editions/registry.json"
+    ],
+    "legal_inconsistency_verified": false
   }
 }

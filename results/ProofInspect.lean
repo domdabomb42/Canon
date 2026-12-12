@@ -109,3 +109,5 @@ import CanonLaw
 #print axioms CanonLaw.VersionData.canon695_unknown_publication_date
 #print axioms CanonLaw.VersionData.code_identity_is_distinct
 #print axioms CanonLaw.VersionData.canon604_added_paragraph
+#print axioms CanonLaw.VersionData.canon838_before_recorded_effect
+#print axioms CanonLaw.VersionData.canon838_2017_boundary

@@ -1,7 +1,7 @@
 {
-  "next_dependency_ready_task": "ASTRA-001.3",
+  "next_dependency_ready_task": "ASTRA-001.3.2",
   "ready_tasks": [
-    "ASTRA-001.3"
+    "ASTRA-001.3.2"
   ],
   "tasks": [
     {
@@ -24,6 +24,18 @@
     },
     {
       "id": "ASTRA-001.3",
+      "status": "in_progress",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-001.3.1",
+      "status": "complete",
+      "unmet_dependencies": [],
+      "ready": false
+    },
+    {
+      "id": "ASTRA-001.3.2",
       "status": "pending",
       "unmet_dependencies": [],
       "ready": true
@@ -72,5 +84,5 @@
       "ready": false
     }
   ],
-  "completed_work_items": 2
+  "completed_work_items": 3
 }

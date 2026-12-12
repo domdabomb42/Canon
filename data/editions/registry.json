@@ -31,6 +31,20 @@
       "cache_path": "data/raw/instruments/recognitum_2022.html",
       "page_language": "la",
       "encoding": "utf-8"
+    },
+    "magnum_principium_2017": {
+      "url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20170903_magnum-principium.html",
+      "sha256": "28680ab6e88344dee8202a7b0d274a2fe3a5c0821ab9ad369d46fda25c658909",
+      "cache_path": "data/raw/instruments/magnum_principium_2017.html",
+      "page_language": "la",
+      "encoding": "utf-8"
+    },
+    "magnum_principium_2017_en": {
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170903_magnum-principium.html",
+      "sha256": "c9e7e93499fde3a5e7aef9833fba5c10ac0c885c3a20c4305009e6a7f3963f4b",
+      "cache_path": "data/raw/instruments/magnum_principium_2017_en.html",
+      "page_language": "en",
+      "encoding": "utf-8"
     }
   },
   "instruments": {
@@ -90,6 +104,31 @@
         }
       ],
       "promulgation_date": null
+    },
+    "magnum_principium_2017": {
+      "effective_date": "2017-10-01",
+      "date_basis": "explicit_calendar_date_in_instrument",
+      "promulgation_date": null,
+      "date_evidence": [
+        {
+          "source_id": "magnum_principium_2017",
+          "slice": {
+            "paragraph_index": 20,
+            "start": 0,
+            "end": 363,
+            "sha256": "b157c28e154077196ebd8f4379efca70f9ea65e6f43e54ab2134727602597744"
+          }
+        },
+        {
+          "source_id": "magnum_principium_2017_en",
+          "slice": {
+            "paragraph_index": 19,
+            "start": 0,
+            "end": 417,
+            "sha256": "b9f9bac963bf791f150d8f1099b423824050f8d2ac557fef8bb8da19125888f4"
+          }
+        }
+      ]
     }
   },
   "versions": [
@@ -669,6 +708,88 @@
             }
           ],
           "text_sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a"
+        }
+      ]
+    },
+    {
+      "id": "CIC:838:whole:magnum_principium_2017",
+      "target": {
+        "code": "CIC",
+        "canon": 838,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "magnum_principium_2017",
+      "article": "canon 838 restatement",
+      "operation": "replace",
+      "changed_subdivisions": [
+        "p2",
+        "p3"
+      ],
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "magnum_principium_2017",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 15,
+              "start": 11,
+              "end": 171,
+              "sha256": "f06c3113b586aedf0ffa3c2895889b323cbd25c4b96c4231eb862c868f300089"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 253,
+              "sha256": "2c170068e5ba813a544cfba4d31172b8d2210ca2a2d396b85557d26b790cab0f"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 282,
+              "sha256": "4da91523eaab4ca79ae3f269ec477bb87d17c9c47646e6a19f863f6fa4c014f3"
+            },
+            {
+              "paragraph_index": 18,
+              "start": 0,
+              "end": 150,
+              "sha256": "9012498a2def60285ee44eea0882f79a720e21be580173ad2111a5a6b4ebe7bb"
+            }
+          ],
+          "text_sha256": "a9f44ca24513d69a1b4086048749089e9bebf88f51168e2887540a81e4ea9526"
+        },
+        {
+          "source_id": "magnum_principium_2017_en",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 14,
+              "start": 67,
+              "end": 255,
+              "sha256": "39efae193f218306362e1098ccaa80e5c84c6033f688c79eb20806dc84deb59c"
+            },
+            {
+              "paragraph_index": 15,
+              "start": 0,
+              "end": 287,
+              "sha256": "4420d6175d8a2b8a801cc61ebb9bca0c0ed0935aa6779fe3a306fd1622b73693"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 310,
+              "sha256": "74f98b8bd9d80293753eaf26bed5c1750184bea37d8d2fae18289dcfe70c8d9f"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 172,
+              "sha256": "806d076858613c2bcd33cff30b3898cdb962e0e87b070412cc9ca2d08656fcd3"
+            }
+          ],
+          "text_sha256": "6c04670a35b787405b09d2fbf54b98287d082f6af20da6640cc75c68902537ea"
         }
       ]
     }

@@ -24,8 +24,8 @@ class EditionTests(unittest.TestCase):
         cls.cases = json.loads((ROOT/'tests/fixtures/version_cases.json').read_text(encoding='utf-8'))['cases']
 
     def test_primary_witnesses_and_no_invented_translation(self):
-        self.assertEqual(len(self.records), 13)
-        self.assertEqual(sum(len(v['witnesses']) for v in self.records), 24)
+        self.assertEqual(len(self.records), 14)
+        self.assertEqual(sum(len(v['witnesses']) for v in self.records), 26)
         by_id = {v['id']: v for v in self.local}
         old = by_id['CIC:700:whole:competentias_2022']
         new = by_id['CIC:700:whole:expedit_2023']
@@ -35,6 +35,15 @@ class EditionTests(unittest.TestCase):
         self.assertEqual([w['language'] for w in new['witnesses']], ['la'])
         self.assertEqual(new['supersedes'], [old['id']])
         self.assertIsNone(by_id['CIC:695:p1:recognitum_2022']['effective_date'])
+
+    def test_magnum_principium_source_and_effective_date(self):
+        record = next(v for v in self.local if v['id']=='CIC:838:whole:magnum_principium_2017')
+        self.assertEqual(record['effective_date'],'2017-10-01')
+        self.assertEqual([w['language'] for w in record['witnesses']],['la','en'])
+        self.assertIn('recognoscere',record['witnesses'][0]['text'])
+        self.assertIn('post confirmationem',record['witnesses'][0]['text'])
+        self.assertIn('confirmation of the Apostolic See',record['witnesses'][1]['text'])
+        self.assertFalse(record['earlier_history_complete'])
 
     def test_independent_recorded_date_boundaries(self):
         for case in self.cases:
@@ -86,7 +95,7 @@ class EditionTests(unittest.TestCase):
         registry['instruments']['recognitum_2022']['effective_date'] = '2022-04-26'
         with self.assertRaisesRegex(ValueError, 'disagree'): reconstruct(registry)
         registry = copy.deepcopy(self.registry)
-        registry['versions'][-2].pop('replacement_evidence')
+        next(v for v in registry['versions'] if v['id']=='CIC:700:whole:expedit_2023').pop('replacement_evidence')
         with self.assertRaisesRegex(ValueError, 'lacks primary evidence'): reconstruct(registry)
 
     def test_selected_web_witnesses_match_different_recorded_versions(self):

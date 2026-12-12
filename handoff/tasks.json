@@ -29,7 +29,7 @@
       "data/processed/corpus.json",
       "tools/ingest.py"
     ],
-    "existing_implementation": "Thirteen provision versions and 24 pinned source witnesses across 12 canons; recorded-history selector and generic Lean proofs. Full legislative snapshot remains unverified.",
+    "existing_implementation": "Fourteen provision versions and 26 pinned source witnesses across 13 canons; recorded-history selector and generic Lean proofs. Full legislative snapshot remains unverified.",
     "unresolved_question": "What exact Latin wording and effective date apply to each canon on 2026-12-10, including external legislation and authentic interpretations?",
     "required_assumptions": [
       "Identify promulgation and entry-into-force evidence for each instrument"
@@ -130,8 +130,8 @@
     "parent": "ASTRA-001",
     "priority": "critical",
     "category": "remaining_edition_evidence",
-    "work_item_kind": "work_item",
-    "status": "pending",
+    "work_item_kind": "aggregate",
+    "status": "in_progress",
     "dependencies": [
       "ASTRA-001.1",
       "ASTRA-001.2"
@@ -150,6 +150,68 @@
       "Map remaining reviewed instruments at provision level",
       "Preserve unknown history and distinguish source replacement from jurisdictional applicability",
       "Do not certify a complete snapshot until the instrument inventory and scope have been reviewed"
+    ],
+    "milestone_ids": [
+      "ASTRA-001.3.1",
+      "ASTRA-001.3.2"
+    ]
+  },
+  {
+    "id": "ASTRA-001.3.1",
+    "parent": "ASTRA-001.3",
+    "priority": "critical",
+    "category": "missing_instrument_evidence",
+    "work_item_kind": "work_item",
+    "status": "complete",
+    "dependencies": [
+      "ASTRA-001.1",
+      "ASTRA-001.2"
+    ],
+    "canons": [
+      "838"
+    ],
+    "unresolved_question": "Add the missing Magnum Principium instrument, Latin and English provision witnesses and explicit effective-date evidence.",
+    "acceptance_criteria": [
+      "Pin both official source witnesses",
+      "Reconstruct all four paragraphs of the canon restatement with source hashes",
+      "Check both sides of the 1 October 2017 effective-date boundary"
+    ],
+    "completion_evidence": {
+      "files": [
+        "data/amendments/ledger.json",
+        "data/editions/registry.json"
+      ],
+      "declarations": [
+        "CanonLaw.VersionData.canon838_2017_boundary"
+      ]
+    },
+    "verification": "results/verification.json: complete offline pipeline, 23 passing tests, 111 inspected declarations, 45 theorems, zero unapproved dependencies",
+    "completed_milestone": "milestones/ASTRA-001-MAGNUM-PRINCIPIUM.md"
+  },
+  {
+    "id": "ASTRA-001.3.2",
+    "parent": "ASTRA-001.3",
+    "priority": "critical",
+    "category": "remaining_edition_evidence",
+    "work_item_kind": "work_item",
+    "status": "pending",
+    "dependencies": [
+      "ASTRA-001.3.1"
+    ],
+    "canons": [
+      "1-1752"
+    ],
+    "unresolved_question": "Continue systematic instrument discovery and provision mapping; establish missing publication dates, predecessor witnesses and scoped applicability.",
+    "next_evidence_targets": [
+      "Recognitum Librum VI publication date",
+      "2026 canon 699 rescript scope",
+      "Unmapped provisions of already catalogued instruments",
+      "1983 promulgated predecessor witnesses"
+    ],
+    "acceptance_criteria": [
+      "Use primary sources for each temporal or scope assertion",
+      "Leave incomplete historical coverage explicit",
+      "Do not infer force from source-page wording or signature dates"
     ]
   },
   {

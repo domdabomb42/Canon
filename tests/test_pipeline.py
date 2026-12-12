@@ -122,10 +122,11 @@ class PipelineTests(unittest.TestCase):
 
     def test_amendment_dates_are_candidates_only(self):
         ledger=json.loads((ROOT/'data/amendments/ledger.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(ledger['reviewed_instruments']),12)
+        self.assertEqual(len(ledger['reviewed_instruments']),13)
         self.assertEqual(len(ledger['mapped_index_links']),ledger['discovered_links'])
         self.assertEqual(ledger['unreviewed_index_links'],[])
         self.assertIn('pascite_gregem_dei_2021',[r['id'] for r in ledger['reviewed_instruments']])
+        self.assertIn('magnum_principium_2017',[r['id'] for r in ledger['reviewed_instruments']])
         before=candidate_instruments(700,as_of=__import__('datetime').date(2023,5,6))
         after=candidate_instruments(700,as_of=__import__('datetime').date(2023,5,7))
         self.assertIn('not_yet_effective_by_recorded_date',[r['temporal_status'] for r in before])

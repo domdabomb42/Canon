@@ -52,6 +52,14 @@
     "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html": {
       "sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
       "cache_path": "data/raw/instruments/competentias_2022_la.html"
+    },
+    "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20170903_magnum-principium.html": {
+      "sha256": "28680ab6e88344dee8202a7b0d274a2fe3a5c0821ab9ad369d46fda25c658909",
+      "cache_path": "data/raw/instruments/magnum_principium_2017.html"
+    },
+    "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170903_magnum-principium.html": {
+      "sha256": "c9e7e93499fde3a5e7aef9833fba5c10ac0c885c3a20c4305009e6a7f3963f4b",
+      "cache_path": "data/raw/instruments/magnum_principium_2017_en.html"
     }
   }
 }

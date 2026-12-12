@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "799612b7c6a72cc4ea404ebeb5a229453639714e20c7db25e81c453e4af928bd"
+def registrySha256 : String := "e4af500d30b542fd0e4c30270382b4b6d21d1c6cceed4de389b1ebe6aa91a15f"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },
@@ -20,7 +20,8 @@ def history : List Version := [
   { key := "CIC:1308:whole:competentias_2022", provision := "CIC:1308:whole:all", effectiveDay := some 738201, supersedes := [] },
   { key := "CIC:1310:whole:competentias_2022", provision := "CIC:1310:whole:all", effectiveDay := some 738201, supersedes := [] },
   { key := "CIC:700:whole:expedit_2023", provision := "CIC:700:whole:all", effectiveDay := some 738647, supersedes := ["CIC:700:whole:competentias_2022"] },
-  { key := "CIC:695:p1:recognitum_2022", provision := "CIC:695:p1:all", effectiveDay := none, supersedes := [] }
+  { key := "CIC:695:p1:recognitum_2022", provision := "CIC:695:p1:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:838:whole:magnum_principium_2017", provision := "CIC:838:whole:all", effectiveDay := some 736603, supersedes := [] }
 ]
 
 theorem canon700_before_recorded_history :
@@ -53,6 +54,14 @@ theorem code_identity_is_distinct :
 
 theorem canon604_added_paragraph :
     ((select history "CIC:604:p3:all" 738201).map (·.key)) = some "CIC:604:p3:competentias_2022" := by
+  decide
+
+theorem canon838_before_recorded_effect :
+    ((select history "CIC:838:whole:all" 736602).map (·.key)) = none := by
+  decide
+
+theorem canon838_2017_boundary :
+    ((select history "CIC:838:whole:all" 736603).map (·.key)) = some "CIC:838:whole:magnum_principium_2017" := by
   decide
 
 end CanonLaw.VersionData

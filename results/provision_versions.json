@@ -635,6 +635,92 @@
       "effective_day": null,
       "target_key": "CIC:695:p1:all",
       "supersedes_closure": []
+    },
+    {
+      "id": "CIC:838:whole:magnum_principium_2017",
+      "target": {
+        "code": "CIC",
+        "canon": 838,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "magnum_principium_2017",
+      "article": "canon 838 restatement",
+      "operation": "replace",
+      "changed_subdivisions": [
+        "p2",
+        "p3"
+      ],
+      "supersedes": [],
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "magnum_principium_2017",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 15,
+              "start": 11,
+              "end": 171,
+              "sha256": "f06c3113b586aedf0ffa3c2895889b323cbd25c4b96c4231eb862c868f300089"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 253,
+              "sha256": "2c170068e5ba813a544cfba4d31172b8d2210ca2a2d396b85557d26b790cab0f"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 282,
+              "sha256": "4da91523eaab4ca79ae3f269ec477bb87d17c9c47646e6a19f863f6fa4c014f3"
+            },
+            {
+              "paragraph_index": 18,
+              "start": 0,
+              "end": 150,
+              "sha256": "9012498a2def60285ee44eea0882f79a720e21be580173ad2111a5a6b4ebe7bb"
+            }
+          ],
+          "text_sha256": "a9f44ca24513d69a1b4086048749089e9bebf88f51168e2887540a81e4ea9526"
+        },
+        {
+          "source_id": "magnum_principium_2017_en",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 14,
+              "start": 67,
+              "end": 255,
+              "sha256": "39efae193f218306362e1098ccaa80e5c84c6033f688c79eb20806dc84deb59c"
+            },
+            {
+              "paragraph_index": 15,
+              "start": 0,
+              "end": 287,
+              "sha256": "4420d6175d8a2b8a801cc61ebb9bca0c0ed0935aa6779fe3a306fd1622b73693"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 310,
+              "sha256": "74f98b8bd9d80293753eaf26bed5c1750184bea37d8d2fae18289dcfe70c8d9f"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 172,
+              "sha256": "806d076858613c2bcd33cff30b3898cdb962e0e87b070412cc9ca2d08656fcd3"
+            }
+          ],
+          "text_sha256": "6c04670a35b787405b09d2fbf54b98287d082f6af20da6640cc75c68902537ea"
+        }
+      ],
+      "effective_date": "2017-10-01",
+      "effective_day": 736603,
+      "target_key": "CIC:838:whole:all",
+      "supersedes_closure": []
     }
   ],
   "queries": [
@@ -876,6 +962,26 @@
       "unknown_date_versions": [],
       "history_complete": false,
       "law_in_force_certified": false
+    },
+    {
+      "target": {
+        "code": "CIC",
+        "canon": 838,
+        "paragraph": null,
+        "item": null
+      },
+      "as_of": "2026-12-10",
+      "status": "unique_recorded_version",
+      "selected_version": "CIC:838:whole:magnum_principium_2017",
+      "eligible_versions": [
+        "CIC:838:whole:magnum_principium_2017"
+      ],
+      "candidate_versions": [
+        "CIC:838:whole:magnum_principium_2017"
+      ],
+      "unknown_date_versions": [],
+      "history_complete": false,
+      "law_in_force_certified": false
     }
   ],
   "selected_page_alignments": [
@@ -1101,15 +1207,39 @@
           "witness_language": "en"
         }
       ]
+    },
+    {
+      "target_key": "CIC:838:whole:all",
+      "page_language": "latin",
+      "text_sha256": "a9f44ca24513d69a1b4086048749089e9bebf88f51168e2887540a81e4ea9526",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:838:whole:magnum_principium_2017",
+          "witness_language": "la"
+        }
+      ]
+    },
+    {
+      "target_key": "CIC:838:whole:all",
+      "page_language": "english",
+      "text_sha256": "6c04670a35b787405b09d2fbf54b98287d082f6af20da6640cc75c68902537ea",
+      "status": "exact_normalized_match",
+      "matches": [
+        {
+          "version_id": "CIC:838:whole:magnum_principium_2017",
+          "witness_language": "en"
+        }
+      ]
     }
   ],
   "metrics": {
-    "provision_versions": 13,
-    "provision_witnesses": 24,
-    "provision_targets": 12,
-    "canons_with_version_records": 12,
+    "provision_versions": 14,
+    "provision_witnesses": 26,
+    "provision_targets": 13,
+    "canons_with_version_records": 13,
     "explicit_replacement_links": 1,
-    "unique_recorded_selections": 11,
+    "unique_recorded_selections": 12,
     "unknown_date_targets": 1,
     "certified_current_provisions": 0
   }
