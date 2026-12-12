@@ -1,0 +1,42 @@
+{
+  "independent_case_checks": 53,
+  "by_canon": {
+    "525": 4,
+    "695": 5,
+    "1323": 2,
+    "1324": 4,
+    "1321": 2,
+    "1331": 5,
+    "1333": 4,
+    "1335": 4,
+    "1336": 3,
+    "1338": 1,
+    "1342": 2,
+    "1344": 2,
+    "1347": 1,
+    "1358": 1,
+    "1355": 2,
+    "1362": 9,
+    "1398": 2
+  },
+  "book_coverage": {
+    "2": {
+      "provisions": 1098,
+      "explicit_links": 1098,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "candidate_only_links": 112,
+      "certified": 0
+    },
+    "6": {
+      "provisions": 261,
+      "explicit_links": 261,
+      "automatic_hints": 0,
+      "unmapped": 0,
+      "candidate_only_links": 0,
+      "certified": 0
+    }
+  },
+  "new_kernel_verified": 0,
+  "exhaustive_semantic_certification": false
+}

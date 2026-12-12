@@ -1,0 +1,95 @@
+899|p1|eucharisticActionClassification|eucharisticCelebration|eucharisticCelebration|Classifies the celebration as action of Christ and Church; theological offering and substantial presence require the typed doctrinal model.
+899|p3|fruitfulOrganizationDuty|eucharisticCelebration|eucharisticCelebration|Obligation to arrange celebration toward participants receiving its instituted fruits; not a claim that organization ensures grace.
+978|p1|confessorJusticeMercyDuty|priestHearingConfession|priestHearingConfession|Confessor must attend to judicial and healing roles, divine honor and salvation of souls.
+978|p2|confessorDoctrineNormDuty|administeringPenance|administeringPenance|Duty to adhere to magisterial doctrine and competent norms.
+996|p2|indulgenceAcquisitionGate|capable generalIntention enjoinedWorks timely properManner tenorOfGrant|capable and generalIntention and enjoinedWorks and timely and properManner and tenorOfGrant|Acquisition gate in addition to capacity under §1; other special laws under 997.
+1009|p1|recognizedOrdersGrade|episcopate presbyterate diaconate|episcopate or presbyterate or diaconate|Classification of the three grades, not a validity decision.
+1009|p2|ordinationRiteRequirements|impositionOfHands gradeSpecificPrayer|impositionOfHands and gradeSpecificPrayer|Prescribed hands and consecratory prayer for the grade; not an exhaustive validity gate.
+1011|p2|ordinationInvitationDuty|ordinationCelebration|ordinationCelebration|Invite clerics and other faithful to maximize participation.
+1025|p2|ministryUsefulnessGate|legitimateSuperiorJudgesUseful|legitimateSuperiorJudgesUseful|Separate necessary liceity condition in addition to §1.
+1025|p3|otherDioceseAttachmentAssuranceDuty|bishopOrdainsOwnSubject destinedForOtherDiocese|bishopOrdainsOwnSubject and destinedForOtherDiocese|Bishop must be assured of attachment to receiving diocese.
+1055|p1|matrimonialCovenantClassification|manAndWoman wholeLifePartnership orderedSpousalGood orderedProcreationEducation|manAndWoman and wholeLifePartnership and orderedSpousalGood and orderedProcreationEducation|Descriptive account of covenant and its ends; nature is not measured by actual fertility; not sufficient for validity.
+1055|p1|sacramentalDignityConsequence|validMarriage bothBaptized|validMarriage and bothBaptized|Sacramental status of valid marriage of baptized persons, read with §2.
+1057|p2|matrimonialConsentClassification|actOfWill mutualGivingAcceptance irrevocableCovenant purposeEstablishMarriage|actOfWill and mutualGivingAcceptance and irrevocableCovenant and purposeEstablishMarriage|Consent is a mutual act of will; not a test for hidden simulation.
+1061|p1|ratumTantumClassification|validMarriage bothBaptized notConsummated|validMarriage and bothBaptized and notConsummated|Classifies valid baptized marriage lacking consummation.
+1061|p1|ratumConsummatumClassification|validMarriage bothBaptized humanConjugalAct intrinsicallyProcreative|validMarriage and bothBaptized and humanConjugalAct and intrinsicallyProcreative|Classifies consummated marriage of baptized persons; procreative suitability not actual conception.
+1061|p3|putativeMarriageClassification|invalidMarriage oneCelebratedGoodFaith bothCertainOfNullity|invalidMarriage and oneCelebratedGoodFaith and not bothCertainOfNullity|Putative marriage until both know nullity.
+1062|p1|engagementParticularLawScope|unilateralPromise bilateralPromise|unilateralPromise or bilateralPromise|Engagement governed by conference particular law with customs and civil law considered.
+1062|p1|engagementLegislatorConsiderationDuty|conferenceEstablishesEngagementLaw|conferenceEstablishesEngagementLaw|Conference must consider local custom and civil law.
+1065|p2|fruitfulMarriageSacramentRecommendation|spousesPreparingForMarriage|spousesPreparingForMarriage|Encouragement to approach penance and Eucharist, not a validity condition.
+1075|p1|divineMarriageLawDeclarationCompetence|supremeChurchAuthority|supremeChurchAuthority|Exclusive competence to declare divine-law prohibitions and invalidity authentically.
+1090|p2|mutualSpouseKillingImpediment|mutualPhysicalOrMoralCooperation causedSpouseDeath noValidDispensation|mutualPhysicalOrMoralCooperation and causedSpouseDeath and noValidDispensation|Diriment impediment for cooperating parties, subject to reserved dispensation.
+1091|p2|collateralConsanguinityImpediment|collateral degree:n noValidDispensation|collateral and degree >= 2 and degree <= 4 and noValidDispensation|Collateral impediment through fourth degree; degree two cannot be dispensed.
+1091|p3|consanguinityNonmultiplication|multipleLinesOfConsanguinity|multipleLinesOfConsanguinity|Impediment does not multiply by multiple lines.
+1091|p4|consanguinityDoubtMarriageBar|doubtDirectLine doubtSecondCollateral|doubtDirectLine or doubtSecondCollateral|Absolute permission bar during specified doubt, not a declaration of nullity.
+1138|p1|paternityPresumption|lawfulMarriageIndicatesFather clearContraryProof|lawfulMarriageIndicatesFather and not clearContraryProof|Rebuttable presumption of paternity, not biological fact.
+1138|p2|postDissolutionLegitimacyPresumption|bornAfterDissolution days:n|bornAfterDissolution and days <= 300|Timing branch after dissolution of conjugal life; days supplied under canonical time computation.
+1143|p2|paulineDepartureClassification|otherUnbaptized refusesCohabitation refusesPeaceWithoutOffense convertGaveJustCauseAfterBaptism|otherUnbaptized and (refusesCohabitation or refusesPeaceWithoutOffense) and not convertGaveJustCauseAfterBaptism|Juridical departure for Pauline privilege; exception when convert gave just cause after baptism.
+1144|p1|paulineInterrogationRequirement|newMarriageUnderPaulinePrivilege validDispensation|newMarriageUnderPaulinePrivilege and not validDispensation|Interrogation generally necessary for valid new marriage, subject to §2.
+1144|p1i1|interrogationBaptismQuestionDuty|interrogationRequired|interrogationRequired|Ask unbaptized spouse whether willing to receive baptism.
+1144|p1i2|interrogationPeaceQuestionDuty|interrogationRequired|interrogationRequired|Ask whether willing to cohabit peacefully without offense to Creator.
+1145|p1|ordinaryInterrogationAuthorityNorm|paulineInterrogation regularFormAvailable|paulineInterrogation and regularFormAvailable|Regular interrogation under converted party's local ordinary.
+1145|p1|responsePeriodGrantDuty|otherSpouseRequestsTime|otherSpouseRequestsTime|Ordinary must allow requested response time and warn of silence consequence.
+1145|p1|silenceNegativeResponse|responsePeriodExpired warningGiven noResponse|responsePeriodExpired and warningGiven and noResponse|Silence treated as negative only after warned time expires.
+1145|p3|interrogationExternalForumProofDuty|interrogationPerformed|interrogationPerformed|Legitimate external-forum proof of performance and outcome, public or private.
+1148|p2|convertMarriageFormDuty|caseUnder1148 baptismReceived|caseUnder1148 and baptismReceived|New marriage in legitimate form; observe applicable mixed-marriage and other legal requirements.
+1148|p3|dismissedSpouseSupportDuty|caseUnder1148 dismissedSpouses|caseUnder1148 and dismissedSpouses|Local ordinary must ensure sufficient support considering moral, social and economic circumstances and justice, charity and equity.
+1165|p1|apostolicSeeSanationCompetence|apostolicSee|apostolicSee|Holy See competence, not unconditional grant or validity.
+1492|p2|exceptionPerpetuity|proceduralException subjectTo1462Restriction|proceduralException and not subjectTo1462Restriction|Exception remains available subject to 1462; distinguish timing and cost rules.
+1494|p2|counterclaimToCounterclaimBar|claimAgainstCounterclaim|claimAgainstCounterclaim|Prohibition on counterclaim against a counterclaim.
+1496|p2|restraintEntitlement|probableRight threatOfHarm restraintNeeded|probableRight and threatOfHarm and restraintNeeded|Entitlement to seek restraint in circumstances analogous to §1, subject to 1498.
+1497|p2|extendedSequestrationScope|debtorGoodsHeldByOthers debtorLoans|debtorGoodsHeldByOthers or debtorLoans|Eligible asset categories for extension, not unconditional authority to seize.
+1507|p1|citationDecreeDuty|libellusAcceptedByDecree partiesActuallyAppear|libellusAcceptedByDecree and not partiesActuallyAppear|Judge or president must cite other parties for joinder, subject to §3.
+1507|p1|writtenOrAppearanceChoiceDuty|citationDecreeIssued|citationDecreeIssued|Determine written response versus appearance for joinder.
+1507|p1|furtherAppearanceDecreePermission|writtenResponses judgeFindsMeetingNecessary|writtenResponses and judgeFindsMeetingNecessary|Judge may order meeting by new decree.
+1507|p2|deemedAcceptanceCitationDeadline|deemedAccepted daysAfterRequest:n|deemedAccepted and daysAfterRequest <= 20|Timeliness of citation decree following deemed acceptance, measured from 1506 request, not acceptance date.
+1508|p1|immediateCitationCommunicationDuty|citationDecreeIssued|citationDecreeIssued|Immediate communication to respondent and others required to appear.
+1508|p3|representativeCitationDuty|lacksFreeExerciseRights lacksFreeAdministration|lacksFreeExerciseRights or lacksFreeAdministration|Citation to appropriate guardian, curator or special procurator.
+1548|p1|witnessTruthDuty|witness legitimatelyQuestioned|witness and legitimatelyQuestioned|Duty of truthful response where testimony is lawfully given; not an override of secrecy or incapacity.
+1548|p2i1|ministerialOrProfessionalExemption|cleric sacredMinistryDisclosure professionalSecrecy matterCovered| (cleric and sacredMinistryDisclosure) or (professionalSecrecy and matterCovered)|Exemption from response; distinct from absolute confessional bar in 1550.
+1548|p2i2|graveHarmResponseExemption|fearIllRepute fearDangerousHardship fearOtherGraveHarm selfOrSpouseOrCloseKin|selfOrSpouseOrCloseKin and (fearIllRepute or fearDangerousHardship or fearOtherGraveHarm)|Exemption from response, with close blood or affinity kinship adjudicated.
+1550|p1|ordinaryWitnessExclusion|age:n limitedMentalCapacity|age < 14 or limitedMentalCapacity|Ordinary bar to testimony; judicial expediency decree allows hearing, not automatically full probative capacity.
+1550|p1|exceptionalHearingPermission|ordinarilyExcluded decreeDeclaresExpedient|ordinarilyExcluded and decreeDeclaresExpedient|Permission to hear under §1; no override of §2.
+1550|p2i1|caseParticipantWitnessIncapacity|party representative judge judicialAssistant advocate assistedPartyInSameCase|party or representative or judge or judicialAssistant or advocate or assistedPartyInSameCase|Statutory incapacity in same case.
+1550|p2i2|priestConfessionalTestimonyBar|priest knowledgeFromConfession|priest and knowledgeFromConfession|Absolute incapacity even if penitent requests disclosure.
+1550|p2i2|confessionInformationEvidenceBar|learnedOnOccasionOfConfession|learnedOnOccasionOfConfession|Information acquired on occasion of confession inadmissible even as indication, regardless of recipient.
+1552|p1|witnessIdentificationDuty|witnessProofRequested|witnessProofRequested|Communicate names and domiciles to tribunal.
+1558|p1|ordinaryExaminationVenueDuty|witnessExamined judgeDeterminesOtherwise|witnessExamined and not judgeDeterminesOtherwise|Ordinary tribunal venue; other venue rules separately.
+1560|p2|witnessConfrontationPermission|graveDisagreement discordScandalRemovedAsPossible|graveDisagreement and discordScandalRemovedAsPossible|Judge may arrange comparison after addressing discord and scandal insofar possible.
+1562|p1|truthReminderDuty|judgeExaminesWitness|judgeExaminesWitness|Judge must recall grave obligation of whole truth only.
+1565|p1|advanceQuestionDisclosureBar|questionsBeforeExamination applicable1565Exception|questionsBeforeExamination and not applicable1565Exception|Default prohibition subject to §2 memory exception.
+1600|p3|newProofPublicationDuty|newProofCollected|newProofCollected|Publication under 1598 §1 with its defense safeguards.
+1602|p2|briefPrintingPermissionRequired|printingBriefsWithPrincipalDocuments|printingBriefsWithPrincipalDocuments|Prior judicial permission, with secrecy obligations unaffected.
+1602|p3|briefFormatComplianceDuty|defenseBriefSubmitted|defenseBriefSubmitted|Observe tribunal length, copy and related requirements.
+1603|p1|firstReplyPermission|briefsCommunicated withinJudgeBriefPeriod|briefsCommunicated and withinJudgeBriefPeriod|Either party may respond within assigned brief period.
+1603|p3|publicOfficialsSecondReplyRight|promoterOfJustice defenderOfBond responseFromParties| (promoterOfJustice or defenderOfBond) and responseFromParties|Special right of second reply to parties' responses.
+1604|p2|supplementalOralDebatePermission|writtenDiscussion|writtenDiscussion|Judge may order limited oral debate to clarify points.
+1608|p2|recordBasisDuty|judgePronouncingSentence|judgePronouncingSentence|Required basis for moral certainty is acts and proofs, not extraneous information.
+1608|p3|conscientiousAppraisalDuty|judgeAppraisingProof|judgeAppraisingProof|Appraise conscientiously while respecting statutory probative efficacy.
+1608|p4|unprovenClaimDismissalDuty|moralCertainty caseHasFavorOfLaw|not moralCertainty and not caseHasFavorOfLaw|Declare claimant right unestablished and dismiss respondent; favor-of-law case excepted.
+1608|p4|favorOfLawJudgmentDuty|moralCertainty caseHasFavorOfLaw|not moralCertainty and caseHasFavorOfLaw|Rule for uncertainty in favor-of-law cases, not positive proof of underlying facts.
+1630|p2|oralAppealRecordingDuty|oralAppeal|oralAppeal|Notary reduces oral appeal to writing in appellant's presence.
+1632|p2|higherAppealForumPriority|otherPartyAppealedDifferentTribunal higherGrade subjectTo1415|otherPartyAppealedDifferentTribunal and higherGrade and not subjectTo1415|Higher appellate tribunal handles matter, subject to prevention under 1415.
+1634|p1|appealPursuitRequirements|higherJudgeRequested challengedSentenceCopy reasonsIndicated|higherJudgeRequested and challengedSentenceCopy and reasonsIndicated|Requirements sufficient for pursuit as such, distinct from introduction and timeliness.
+1634|p3|appealActsTransmissionDuty|appealPending|appealPending|Judge a quo transmits acts under 1474 during appeal.
+1636|p1|appellantRenunciationPermission|appellant|appellant|Appeal renunciation with 1525 effects, procedural validity rules separately.
+1637|p1|appealBenefitBothParties|petitionerAppeals respondentAppeals|petitionerAppeals or respondentAppeals|Appeal by either benefits the other, not automatic merits success.
+1637|p2|jointAppealExtension|multipleParties oneChallenge indivisibleMatter jointObligation|multipleParties and oneChallenge and (indivisibleMatter or jointObligation)|Extension to and against all in indivisible or solidary matter.
+1642|p1|resIudicataDirectChallengeBar|resIudicata restitutioRoute|resIudicata and not restitutioRoute|Stability and direct challenge bar, subject to 1645 §1 and 1643.
+1700|p1|instructionEntrustmentDuty|dispensationProcess exception1681 pendingNullityPetition|dispensationProcess and not exception1681 and not pendingNullityPetition|Ordinary entrustment to own/other diocesan tribunal or suitable priest, subject to §2 and 1681 reference.
+1700|p1|eligibleInstructionRecipient|ownTribunal otherDiocesanTribunal suitablePriest|ownTribunal or otherDiocesanTribunal or suitablePriest|Recipient categories for ordinary entrustment, not actual appointment.
+1703|p2|requestedProofDisclosurePermission|partyRequests documentOrTestimony|partyRequests and documentOrTestimony|Judge may show requested document or testimony and set observations period.
+1704|p2|otherTribunalBondObservationsDuty|instructionEntrustedElsewhere|instructionEntrustedElsewhere|Bond observations in same forum; report and acts to entrusting bishop, who prepares votum.
+1705|p1|apostolicTransmissionDuty|instructionCompleted|instructionCompleted|Bishop transmits acts, votum and bond defender observations to Apostolic See.
+1705|p2|supplementalInstructionNoticeDuty|apostolicSeeRequiresSupplement|apostolicSeeRequiresSupplement|Communicate required supplemental points to bishop.
+1707|p1|noDocumentNoFreedomPresumption|authenticDeathDocument bishopPresumedDeathDeclaration|not authenticDeathDocument and not bishopPresumedDeathDeclaration|No recognition of freedom from bond without document or declaration; not proof of actual survival.
+1707|p3|presumedDeathConsultationDuty|uncertainCase complicatedCase|uncertainCase and complicatedCase|Consult Apostolic See in doubtful and complicated cases; conjunction reflects Latin dubiis et implexis.
+1709|p1|ordinationNullityReferralDuty|ordinationNullityLibellus|ordinationNullityLibellus|Send to competent curial authority to decide forum; current dicastery allocation separate.
+1715|p2|settlementAlienationFormalitiesDuty|ecclesiasticalTemporalGoods matterRequiresFormalities|ecclesiasticalTemporalGoods and matterRequiresFormalities|Observe alienation formalities when required.
+1716|p2|arbitratedJudgmentChallengePermission|civilLawAllowsChallenge|civilLawAllowsChallenge|Canonical challenge before competent first-grade judge.
+1728|p1|ordinaryRulesPenalApplication|penalTrial naturePermits noSpecialContraryRule|penalTrial and naturePermits and noSpecialContraryRule|Apply general and ordinary contentious rules subject to special title and nature; public-good norms also apply.
+1728|p1|penalPublicGoodNormDuty|penalTrial|penalTrial|Observe special rules for public-good cases.
+1729|p2|lateDamagesInterventionBar|laterGrade notIntervenedFirstGrade|laterGrade and notIntervenedFirstGrade|No admission of injured party after first grade if absent then.
+1729|p3|damagesAppealIndependence|damagesAppealOrdinarilyAvailable|damagesAppealOrdinarilyAvailable|Damages appeal may lie even if penal appeal unavailable.
+1729|p3|unifiedAppealTrialDuty|penalAppeal damagesAppeal|penalAppeal and damagesAppeal|Single appellate trial even if different appellants, subject to 1730.
+1730|p1|damagesJudgmentDeferralPermission|avoidExcessivePenalDelay damagesIssuePending|avoidExcessivePenalDelay and damagesIssuePending|Judge may defer damages judgment until definitive penal sentence.

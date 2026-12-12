@@ -16,3 +16,4 @@ import CanonLaw.BookVII.Generated
 import CanonLaw.References.Generated
 import CanonLaw.Proofs.Structural
 import CanonLaw.Proofs.Scenarios
+import CanonLaw.CandidateBatch

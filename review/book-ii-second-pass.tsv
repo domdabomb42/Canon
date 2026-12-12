@@ -1,0 +1,75 @@
+351|p1|cardinalSelectionQualifications|presbyter outstandingDoctrineMoralsPietyPrudence papalSelection|presbyter and outstandingDoctrineMoralsPietyPrudence and papalSelection|Local selection qualifications; bishop consecration required if not already bishop.
+351|p1|cardinalEpiscopalConsecrationDuty|promotedCardinal alreadyBishop|promotedCardinal and not alreadyBishop|Consecration duty; dispensations not resolved.
+351|p3|reservedNamePrecedence|cardinalCreatedInPectore nameLaterPublished|cardinalCreatedInPectore and nameLaterPublished|Precedence from reservation date after publication; no interim rights or duties.
+352|p1|collegeDeanNoGovernance|deanOrSubdean purportedPowerOverCardinals|deanOrSubdean and purportedPowerOverCardinals|No governance power over other cardinals from dean status alone.
+378|p1i1|episcopalVirtuesQualification|firmFaith goodMorals piety zeal wisdomPrudence humanVirtues officeAptitude|firmFaith and goodMorals and piety and zeal and wisdomPrudence and humanVirtues and officeAptitude|Personal qualities for candidacy.
+378|p1i2|episcopalReputationQualification|goodReputation|goodReputation|Good reputation qualification.
+378|p1i3|episcopalAgeQualification|age:n|age >= 35|Minimum age, not appointment.
+378|p1i4|episcopalPriestlyServiceQualification|presbyterYears:n|presbyterYears >= 5|Minimum presbyteral service.
+378|p1i5|episcopalEducationQualification|approvedInstitutionDegree genuineExpertise|approvedInstitutionDegree or genuineExpertise|Doctorate or licentiate in Scripture, theology or canon law from approved institute, or real expertise.
+378|p2|episcopalFinalSuitabilityCompetence|apostolicSee|apostolicSee|Definitive suitability judgment reserved to Apostolic See.
+399|p1|quinquennialReportDuty|diocesanBishop dueReportYear firstBienniumException|diocesanBishop and dueReportYear and not firstBienniumException|Report to pope at specified interval and form, subject to §2.
+400|p2|adLiminaProxyRoute|legitimateImpediment coadjutor auxiliary suitableResidentDiocesanPriest|legitimateImpediment and (coadjutor or auxiliary or suitableResidentDiocesanPriest)|Ordinary personal fulfillment unless impeded; listed proxies.
+400|p3|apostolicVicarProxyPermission|apostolicVicar proxy|apostolicVicar and proxy|Proxy may reside in Rome.
+400|p3|apostolicPrefectVisitExemption|apostolicPrefect|apostolicPrefect|Not bound by the stated visit obligation.
+401|p2|graveCauseResignationRequest|diocesanBishop illnessOrOtherGraveCause lessAbleToFulfillOffice|diocesanBishop and illnessOrOtherGraveCause and lessAbleToFulfillOffice|Urgent request to resign, not automatic cessation.
+402|p1|emeritusResidencePermission|resignationAccepted desiresResidence specialApostolicProvisionOtherwise|resignationAccepted and desiresResidence and not specialApostolicProvisionOtherwise|May remain in diocese, special provision excepted.
+402|p2|retiredBishopSupportDuty|conferenceOfBishops formerDiocese|conferenceOfBishops and formerDiocese|Conference ensures suitable support; former diocese has primary obligation.
+407|p2|auxiliaryPriorityConsultationDuty|diocesanBishop majorMatter auxiliaryAvailable|diocesanBishop and majorMatter and auxiliaryAvailable|Auxiliaries especially consulted in important pastoral matters.
+407|p3|auxiliaryHarmonyDuty|coadjutorOrAuxiliary|coadjutorOrAuxiliary|Exercise functions in harmonious cooperation with bishop.
+418|p2|transitionalBishopPeriod|certainTransferNotice newDiocesePossessed|certainTransferNotice and not newDiocesePossessed|Period after transfer notice until canonical possession of new diocese.
+418|p2i1|transferredBishopAdministratorPowers|certainTransferNotice newDiocesePossessed|certainTransferNotice and not newDiocesePossessed|Administrator powers and duties in former diocese.
+418|p2i1|formerVicarPowerCeases|certainTransferNotice newDiocesePossessed exception409|certainTransferNotice and not newDiocesePossessed and not exception409|Vicar powers cease subject to c.409 §2.
+418|p2i2|transferredBishopFullRemuneration|certainTransferNotice newDiocesePossessed|certainTransferNotice and not newDiocesePossessed|Full office remuneration during transition.
+450|p1|otherRiteConferenceInvitationRoute|otherRiteOrdinary invited|otherRiteOrdinary and invited|Invitation possible, consultative vote default subject to statutes.
+450|p1|otherRiteDeliberativeVoteRoute|otherRiteOrdinary invited statuteAllows|otherRiteOrdinary and invited and statuteAllows|Statutes can vary consultative default.
+479|p3|habitualFacultyExtension|vicar habitualFacultyGrantedToBishop executionOfApostolicRescript exceptionExpressOrPersonal|vicar and (habitualFacultyGrantedToBishop or executionOfApostolicRescript) and not exceptionExpressOrPersonal|Scope of habitual faculties and rescript execution; exceptions for express reservation or personal qualification.
+482|p2|viceChancellorAppointmentRoute|curia needAssistant|curia and needAssistant|Optional vice-chancellor where needed.
+482|p3|chancellorNotaryByOffice|chancellorOrViceChancellor|chancellorOrViceChancellor|Notary and curial secretary by office.
+483|p1|otherNotaryPublicFaith|appointedNotary actWithinAssignedScope|appointedNotary and actWithinAssignedScope|Public faith of writing or signature within appointment scope.
+486|p1|diocesanDocumentProtectionDuty|dioceseOrParishDocument|dioceseOrParishDocument|Careful preservation requirement.
+487|p1|ordinaryArchiveEntryRoute|bishopPermission moderatorPermission chancellorPermission|bishopPermission or (moderatorPermission and chancellorPermission)|Entry permission route; keys restricted to bishop and chancellor.
+487|p2|authenticPersonalDocumentCopyRight|interestedPerson publicByNature concernsOwnPersonalStatus|interestedPerson and publicByNature and concernsOwnPersonalStatus|Right to authentic copy personally or by proxy.
+489|p1|secretArchiveProvisionDuty|diocesanCuria|diocesanCuria|Secure separate archive or fixed locked container.
+490|p2|vacantSecretArchiveAccess|seeVacant realNecessity diocesanAdministrator|seeVacant and realNecessity and diocesanAdministrator|Exceptional access during vacancy by administrator himself.
+491|p1|churchArchiveDuplicateInventoryDuty|diocesanBishop churchArchiveInTerritory|diocesanBishop and churchArchiveInTerritory|Preserve archive and inventories in local and diocesan archives.
+500|p1|presbyteralCouncilConvocationCompetence|diocesanBishop|diocesanBishop|Bishop convokes, presides and controls agenda.
+500|p2|majorMatterConsultationDuty|diocesanBishop majorMatter|diocesanBishop and majorMatter|Hear presbyteral council; consent only where expressly required.
+500|p3|presbyteralCouncilIndependentActBar|presbyteralCouncil withoutDiocesanBishop|presbyteralCouncil and withoutDiocesanBishop|Cannot act independently; publication reserved to bishop.
+501|p1|presbyteralCouncilRenewalDeadline|yearsSinceRenewal:n|yearsSinceRenewal >= 5|Renew whole or part within five years under statutes.
+501|p2|presbyteralCouncilReconstitutionDuty|newBishopPossessed yearElapsed|newBishopPossessed and yearElapsed|One-year deadline after possession; consultors act during vacancy.
+501|p3|presbyteralCouncilDissolutionGate|diocesanBishop failsFunction graveAbuse competentOtherBishopConsulted|diocesanBishop and (failsFunction or graveAbuse) and competentOtherBishopConsulted|Dissolution after appropriate consultation; reconstitute within year.
+506|p2|chapterRemunerationInsigniaNormDuty|chapterStatutes|chapterStatutes|Set stable and function-related compensation and insignia under Holy See norms.
+507|p1|chapterPresiderOfficeDuty|chapter|chapter|Provide presiding canon and statutory offices.
+508|p2|noChapterPenitentiaryAppointmentDuty|diocesanBishop noChapter|diocesanBishop and noChapter|Appoint priest for same function where no chapter.
+509|p2|canonryCandidateQualification|priest soundDoctrine uprightLife laudableMinistry|priest and soundDoctrine and uprightLife and laudableMinistry|Candidate qualification, distinct from conferral competence.
+510|p1|newChapterParishUnionBar|newParishUnionWithChapter|newParishUnionWithChapter|No new unions; bishop separates existing ones.
+510|p2|dualChurchPastorAppointmentDuty|churchBothParochialAndCapitular|churchBothParochialAndCapitular|Pastor required, may be nonmember; ordinary pastoral rights and duties.
+510|p3|dualChurchConflictResolutionDuty|diocesanBishop parochialCapitularConflict|diocesanBishop and parochialCapitularConflict|Set coordination rules and resolve conflicts prioritizing pastoral needs.
+553|p1|vicarForaneClassification|priest headsVicariateForane|priest and headsVicariateForane|Office classification also called dean or archpriest.
+555|p1|vicarForaneDistrictDuty|vicarForane|vicarForane|General district responsibility in addition to particular law.
+555|p2|vicarForaneClergySupportDuty|vicarForane clergyInDistrict|vicarForane and clergyInDistrict|Specific clergy support responsibilities.
+555|p2i1|deanContinuingEducationDuty|vicarForane clergyInDistrict|vicarForane and clergyInDistrict|Promote attendance at prescribed formation programs.
+555|p2i2|deanSpiritualSupportDuty|vicarForane priestsInDistrict|vicarForane and priestsInDistrict|Provide spiritual support, especially for priests in difficulties.
+616|p3|autonomousHouseSuppressionGate|autonomousHouse613 generalChapter constitutionsOtherwise|autonomousHouse613 and generalChapter and not constitutionsOtherwise|Default general chapter competence, constitution exception.
+616|p4|autonomousNunsMonasterySuppressionReserved|autonomousNunsMonastery apostolicSee|autonomousNunsMonastery and apostolicSee|Suppression reserved to Apostolic See, goods governed by constitutions.
+625|p1|supremeModeratorDesignationGate|canonicalElection constitutionsObserved|canonicalElection and constitutionsObserved|Supreme moderator designated by canonical election.
+625|p2|principalSeeBishopPresides|principalSeeBishop election615OrDiocesanSupremeModerator|principalSeeBishop and election615OrDiocesanSupremeModerator|Principal see bishop presides at specified elections.
+631|p2|generalChapterRepresentationDuty|generalChapter|generalChapter|Composition and competence defined in constitutions; representation of entire institute.
+638|p4|localOrdinaryWrittenConsentDuty|coveredAlienation diocesanRightOr615|coveredAlienation and diocesanRightOr615|Additional written consent for specified institute or autonomous monastery.
+651|p3|noviceFormatorPreparationGate|formator prepared freeOfImpedingDuties|formator and prepared and freeOfImpedingDuties|Adequate preparation and freedom from impeding duties.
+652|p1|noviceDirectorDiscernmentDuty|noviceDirectorOrAssistant|noviceDirectorOrAssistant|Discern and test vocation and form novices.
+652|p2|noviceFormationContentDuty|noviceFormation|noviceFormation|Cultivate virtue, prayer, Scripture, liturgy, vows and institute character.
+652|p5|novitiateTimeProtected|novitiateFormationPeriod unrelatedStudyOrFunction|novitiateFormationPeriod and unrelatedStudyOrFunction|No unrelated studies/functions during formation time.
+667|p2|contemplativeStricterCloisterDuty|contemplativeMonastery|contemplativeMonastery|Stricter cloister in contemplative monasteries.
+690|p1|readmissionProbationDeterminationDuty|supremeModerator lawfulReadmission|supremeModerator and lawfulReadmission|Set probation and temporary profession period according to cc.655 and 657.
+690|p2|autonomousMonasteryReadmissionRoute|autonomousMonasterySuperior councilConsent lawfulPriorDeparture|autonomousMonasterySuperior and councilConsent and lawfulPriorDeparture|Same readmission power for autonomous monastery superior with council consent.
+699|p2|autonomousMonasteryDismissalHistoricalRoute|monastery615 diocesanBishop actsReviewedByCouncil|monastery615 and diocesanBishop and actsReviewedByCouncil|Webpage route; linked 2026 rescript unavailable, current effect not certified.
+707|p2|emeritusReligiousSupportFormerDiocese|retiredReligiousBishop servedDiocese instituteProvidesSupport|retiredReligiousBishop and servedDiocese and not instituteProvidesSupport|Apply c.402 §2 unless institute elects support; other cases Holy See provision.
+715|p2|instituteIncardinatedClericDependence|clericalMember incardinatedInInstitute assignedProperWorksOrGovernance|clericalMember and incardinatedInInstitute and assignedProperWorksOrGovernance|Dependence on bishop analogous to religious when assigned to proper works/governance.
+716|p2|secularInstituteFraternalCommunionDuty|instituteMember|instituteMember|Maintain communion, unity of spirit and fraternity.
+717|p1|secularInstituteGovernanceConstitutionDuty|secularInstitute|secularInstitute|Set governance, terms and designation in constitutions.
+717|p3|secularInstituteModeratorUnityDuty|governingModerator|governingModerator|Preserve unity and promote active participation.
+723|p1|initialProbationCompletionRoute|initialProbationCompleted judgedSuitable sacredCounselsBondAssumed|initialProbationCompleted and judgedSuitable and sacredCounselsBondAssumed|Suitable candidate assumes three counsels with sacred bond or leaves.
+738|p1|societyInternalGovernanceDuty|societyMember internalLifeOrDiscipline|societyMember and internalLifeOrDiscipline|Subject to own moderators under constitutions.
+738|p3|diocesanIncardinatedSocietyRelationsDuty|societyMember incardinatedInDiocese|societyMember and incardinatedInDiocese|Define relationship with bishop by constitutions or agreements.

@@ -1,0 +1,508 @@
+204|p2|visibleGovernanceDescription|popeGovernance bishopsInCommunion|popeGovernance and bishopsInCommunion|Two linked components of visible governance of the Catholic Church; not a test of ecclesial identity.
+207|p1|clericClassification|faithful sacredMinister|faithful and sacredMinister|Classification in the hierarchical order; no test for valid ordination.
+207|p2|consecrationNotHierarchicalOffice|consecratedState claimedOfficeSolelyFromState|consecratedState and claimedOfficeSolelyFromState|No hierarchical office follows solely from this status; existing clerical office unaffected.
+208|main|cooperationDuty|faithful roleAppropriateWork|faithful and roleAppropriateWork|Equality is compatible with differentiated functions.
+211|main|missionRight|faithful|faithful|Right distinguished from obligation.
+211|main|missionDuty|faithful|faithful|Independent obligation to further the mission.
+215|main|qualifyingMeetingRight|faithful qualifyingCommonPurpose|faithful and qualifyingCommonPurpose|Freedom of assembly for eligible purposes.
+225|p1|layApostolateRight|layFaithful|layFaithful|Independent right; associated and individual exercise possible.
+226|p2|parentEducationRight|parent|parent|Parental right not reducible to obligation.
+229|p1|doctrineFormationDuty|layFaithful|layFaithful|Doctrine appropriate to condition and ability.
+229|p1|doctrineFormationRight|layFaithful|layFaithful|Separate right to formation.
+229|p2|advancedSacredStudiesRight|layFaithful|layFaithful|Access to advanced sacred studies; not automatic award of a degree.
+230|p1|institutionAloneNoPayTitle|institutedLectorOrAcolyte claimedPaySolelyFromInstitution|institutedLectorOrAcolyte and claimedPaySolelyFromInstitution|Institution alone does not generate entitlement to remuneration or maintenance; c.231 independent route.
+230|p2|temporaryLectorGate|layPerson temporaryDesignation|layPerson and temporaryDesignation|Temporary designation independent of stable institution.
+230|p2|otherLiturgicalFunctionGate|layPerson legallyPermittedFunction|layPerson and legallyPermittedFunction|Distinct from supply under necessity in §3.
+231|p1|conscientiousServiceDuty|layPerson specialChurchService|layPerson and specialChurchService|Diligent fulfillment separate from acquiring training.
+231|p2|servicePayRightGate|layPerson specialChurchService civilLawObserved soleClaimInstitution|layPerson and specialChurchService and civilLawObserved and not soleClaimInstitution|Remuneration based on special service; c.230 alone insufficient.
+231|p2|serviceSocialProtectionRight|layPerson specialChurchService civilLawObserved|layPerson and specialChurchService and civilLawObserved|Social security and health provision distinct from wages.
+232|main|formationDuty|churchAuthority|churchAuthority|Duty to form candidates, distinct from exclusive institutional right.
+233|p1|bishopVocationPromotionDuty|diocesanBishop|diocesanBishop|Teaching and supporting vocations.
+233|p2|matureVocationAssistanceDuty|priest matureCandidate|priest and matureCandidate|Pastoral support and preparation for mature candidates.
+234|p1|minorSeminaryPreservationDuty|existingMinorSeminary|existingMinorSeminary|Existing institution to be maintained and fostered.
+234|p2|regionalPreparationDuty|youngPriestCandidate particularCircumstancesOtherwise|youngPriestCandidate and not particularCircumstancesOtherwise|Default preparation comparable to local higher-study entry education.
+235|p2|outsideSeminaryMentorDuty|diocesanBishop legitimateOutsideResidence|diocesanBishop and legitimateOutsideResidence|Entrust formation oversight to suitable priest.
+236|main|matureDeaconFormationGate|matureCandidate years:n conferenceProgram|matureCandidate and years >= 3 and conferenceProgram|Second formation route; marital status does not alter this duration.
+237|p1|alternativeSeminaryProvisionDuty|diocese majorSeminaryPossibleAndExpedient|diocese and not majorSeminaryPossibleAndExpedient|Other seminary or interdiocesan alternative.
+237|p2|interdiocesanErectionGate|competentConferenceOrBishops confirmationErection confirmationStatutes|competentConferenceOrBishops and confirmationErection and confirmationStatutes|2022 confirmation wording; both confirmations required.
+238|p2|rectorRepresentationDefault|rector contraryCompetentProvisionForMatter|rector and not contraryCompetentProvisionForMatter|Default representative subject to specific exception.
+239|p1|seminaryStaffDuty|seminary|seminary|Rector and finance officer; vice-rector and faculty under separate conditions.
+239|p1|viceRectorDuty|seminary needsViceRector|seminary and needsViceRector|Conditional appointment.
+239|p1|teachersProvisionDuty|seminary studentsStudyThere|seminary and studentsStudyThere|Conditional faculty provision.
+239|p2|otherSpiritualDirectorFreedom|seminarian bishopDesignatedPriest|seminarian and bishopDesignatedPriest|Freedom to approach other designated priests.
+239|p3|participatoryStatutesDuty|seminary|seminary|Statutes specify participation in rector's responsibility.
+240|p1|additionalConfessorsDuty|seminary|seminary|Regular additional confessors.
+240|p1|choiceConfessorRight|seminarian disciplineObserved|seminarian and disciplineObserved|Inside and outside seminary.
+241|p2|admissionDocumentsGate|baptismDocument confirmationDocument otherProgramDocuments|baptismDocument and confirmationDocument and otherProgramDocuments|Required before admission; distinct from substantive suitability.
+241|p3|priorDismissalTestimonyDuty|priorSeminaryOrInstituteDismissal|priorSeminaryOrInstituteDismissal|Testimony of respective superior, especially grounds.
+242|p1|formationProgramConfirmationGate|conferenceEstablished supremeNormsObserved holySeeConfirmation|conferenceEstablished and supremeNormsObserved and holySeeConfirmation|2022 version; adaptation also needs confirmation.
+242|p1|formationProgramAdaptationGate|newCircumstances holySeeConfirmation|newCircumstances and holySeeConfirmation|Confirmation of changed program.
+242|p2|seminaryProgramComplianceDuty|diocesanOrInterdiocesanSeminary|diocesanOrInterdiocesanSeminary|All seminaries in relevant scope observe program.
+245|p2|ecclesialFraternityFormationDuty|seminarian|seminarian|Formation toward communion, cooperation and presbyteral fraternity; no test of inner virtue.
+246|p1|eucharisticFormationDuty|seminary|seminary|Eucharistic center of formation.
+246|p2|hoursFormationDuty|seminarian|seminarian|Formation in liturgy of hours; distinguish ordained person's obligation.
+246|p3|prayerFormationDuty|seminarian|seminarian|Marian devotion, meditation and other practices.
+246|p4|frequentPenanceFormationDuty|seminarian|seminarian|Formation in frequent penance.
+246|p4|freelyChosenDirectorRecommended|seminarian|seminarian|Recommendation, not legal obligation to appoint director.
+247|p2|ministerialBurdenDisclosureDuty|seminarian|seminarian|Inform candidate of all ministerial burdens and difficulties.
+252|p2|scriptureFormationDuty|seminarian|seminarian|Distinct Scripture instruction.
+252|p3|theologicalCurriculumDuty|seminary|seminary|Curriculum includes dogmatic, moral, pastoral, law, liturgy, history and ancillary disciplines.
+253|p2|specialistTeachersDuty|seminary|seminary|Separate instructors appropriate to disciplinary methodology.
+254|p1|curriculumCoordinationDuty|seminary|seminary|Unity of instruction and designated coordinator.
+256|p2|universalChurchNeedsFormationDuty|seminarian|seminarian|Vocations, missions, ecumenism and urgent social concerns.
+257|p1|universalServiceReadinessDuty|seminarian|seminarian|Formation for universal Church and churches in serious need.
+259|p1|seminaryGovernanceCompetence|diocesanSeminary diocesanBishop interdiocesanSeminary bishopsConcerned|(diocesanSeminary and diocesanBishop) or (interdiocesanSeminary and bishopsConcerned)|Governance allocated to relevant bishops; classify seminary consistently.
+261|p2|teacherOversightDuty|rectorOrStudyDirector|rectorOrStudyDirector|Monitor performance under formation program and seminary rule.
+262|main|seminaryParochialExemption|seminary|seminary|Institution exempt from parochial governance; rector's functions qualified separately.
+264|p1|seminaryTaxCompetence|bishop ownDiocese seminaryNeeds|bishop and ownDiocese and seminaryNeeds|Power to impose tax distinct from actual enactment.
+264|p2|seminaryTaxFormGate|general proportionalToRevenue basedOnSeminaryNeeds|general and proportionalToRevenue and basedOnSeminaryNeeds|All three constraints on assessment.
+265|main|publicClericalAssociationIncardinationGate|cleric publicClericalAssociation apostolicFaculty|cleric and publicClericalAssociation and apostolicFaculty|2022 added eligible institution; no automatic incardination from membership alone.
+266|p1|particularChurchIncardinationRoute|receivesDiaconate advancedForParticularChurchOrPrelature|receivesDiaconate and advancedForParticularChurchOrPrelature|Ordination-linked route, subject to special routes.
+266|p2|instituteIncardinationRoute|receivesDiaconate perpetuallyProfessedReligious definitiveClericalSocietyMember societyConstitutionOtherwise|receivesDiaconate and (perpetuallyProfessedReligious or (definitiveClericalSocietyMember and not societyConstitutionOtherwise))|Society-specific exception not extended to religious.
+266|p3|secularInstituteIncardinationRoute|receivesDiaconate secularInstituteMember apostolicGrant|receivesDiaconate and secularInstituteMember and apostolicGrant|Special grant route.
+266|p3|secularMemberParticularChurchRoute|receivesDiaconate secularInstituteMember apostolicGrant advancedForChurch|receivesDiaconate and secularInstituteMember and not apostolicGrant and advancedForChurch|Default route for secular-institute member.
+268|p2|instituteExcardinationEffect|perpetualOrDefinitiveAdmission incardinatedUnder266p2|perpetualOrDefinitiveAdmission and incardinatedUnder266p2|Loss of previous particular-church incardination.
+270|main|excardinationRecourseGate|cleric considersWronged acceptingBishop|cleric and considersWronged and acceptingBishop|Permission to seek recourse; no automatic success.
+271|p1|relocationWrittenAgreementDuty|bishop qualifyingRelocation|bishop and qualifyingRelocation|Determine rights and duties with receiving bishop in writing.
+271|p2|temporaryRelocationGate|bishop ownCleric fixedTerm retainsOriginalIncardination|bishop and ownCleric and fixedTerm and retainsOriginalIncardination|Renewable limited relocation distinct from transfer of incardination.
+271|p2|returnRightsPreserved|temporaryRelocation returnsToOrigin|temporaryRelocation and returnsToOrigin|Rights as if ministry remained in originating church.
+271|p3|recallOrResidenceDenialGate|competentSendingOrReceivingBishop justCause agreementObserved naturalEquityObserved|competentSendingOrReceivingBishop and justCause and agreementObserved and naturalEquityObserved|Both recall and denial routes share procedural safeguards.
+275|p1|clericalFraternityDuty|cleric|cleric|Prayer and cooperation under particular law.
+276|p1|clericHolinessDuty|cleric|cleric|Special holiness obligation grounded in orders.
+276|p2i1|pastoralFidelityDuty|cleric entrustedPastoralDuty|cleric and entrustedPastoralDuty|Faithful discharge of ministry.
+276|p2i2|dailyEucharisticParticipationRecommended|priestOrDeacon|priestOrDeacon|Daily celebration or participation urged, not unconditional obligation.
+276|p2i3|permanentDeaconHoursDuty|permanentDeacon conferenceRequiredHours|permanentDeacon and conferenceRequiredHours|Conference-specific extent.
+276|p2i4|retreatDuty|cleric particularLawRetreatDue|cleric and particularLawRetreatDue|Retreat under particular law.
+276|p2i5|otherSanctificationRecommended|cleric|cleric|Prayer, penance and devotion urged.
+277|p2|prudentAssociationDuty|cleric riskContinenceOrScandal|cleric and riskContinenceOrScandal|Prudence duty without automatic ban on persons.
+277|p3|bishopContinenceNormCompetence|diocesanBishop ownJurisdiction|diocesanBishop and ownJurisdiction|More specific norms and particular judgments.
+278|p1|secularClericAssociationRight|secularCleric purposeCompatible|secularCleric and purposeCompatible|Not unrestricted association right.
+278|p2|approvedClericAssociationsEsteemDuty|secularCleric recognizedStatutes approvedLifeRule promotesUnity|secularCleric and recognizedStatutes and approvedLifeRule and promotesUnity|Specific favored associations.
+279|p2|pastoralContinuingEducationDuty|priest particularLawSessionDue|priest and particularLawSessionDue|Post-ordination sessions under particular law.
+279|p3|ancillaryStudyDuty|cleric scienceContributesToMinistry|cleric and scienceContributesToMinistry|Acquire relevant ancillary knowledge.
+280|main|commonLifeRecommended|cleric|cleric|Recommendation separate from preserving existing common life.
+281|p2|clericSocialSupportRight|cleric illnessIncapacityOrOldAge|cleric and illnessIncapacityOrOldAge|Social assistance distinct from remuneration.
+281|p3|marriedDeaconSupportRight|marriedDeacon fullTimeMinistry civilProfessionIncome|marriedDeacon and fullTimeMinistry and not civilProfessionIncome|Special family support route; civil-profession income exception.
+281|p3|civilIncomeFamilySupportDuty|marriedDeacon civilProfessionIncome|marriedDeacon and civilProfessionIncome|Support from income from current or former civil profession.
+282|p2|surplusGoodsCharityOrientation|cleric surplusOfficeDerivedGoods|cleric and surplusOfficeDerivedGoods|Only surplus after support and state obligations; intention directed to Church and charity.
+283|p2|annualVacationRight|cleric|cleric|Duration set by law; separate from absence permission.
+285|p1|unbecomingConductBar|cleric conductUnbecoming|cleric and conductUnbecoming|Particular law classification.
+285|p2|foreignConductAvoidanceDuty|cleric conductForeignToState|cleric and conductForeignToState|Avoidance not identical to §1.
+285|p4|layGoodsManagementBar|cleric managedLayGoodsOrAccountableSecularOffice ordinaryPermission|cleric and managedLayGoodsOrAccountableSecularOffice and not ordinaryPermission|Subject to c.288.
+285|p4|suretyBar|cleric givesSurety ordinaryConsulted|cleric and givesSurety and not ordinaryConsulted|Consultation, not same as permission; c.288 applies.
+285|p4|demandNoteAvoidanceDuty|cleric signsDemandPromissoryNote|cleric and signsDemandPromissoryNote|Separate rule, c.288 applies.
+287|p1|justPeacePromotionDuty|cleric|cleric|Not displaced by permanent-diaconate exemption in c.288.
+289|p2|civilExemptionUseDuty|cleric grantedExemption ordinaryDecidesOtherwise|cleric and grantedExemption and not ordinaryDecidesOtherwise|Use available exemption unless ordinary directs otherwise.
+290|main|ordinationPermanence|validlyOrdained|validlyOrdained|No subsequent invalidation of valid ordination; declaration of original invalidity is distinct.
+290|main|invalidityDeclarationLossRoute|judicialSentenceOrAdministrativeDecree declaresOrdersInvalid|judicialSentenceOrAdministrativeDecree and declaresOrdersInvalid|First loss route, not retroactive invalidation of valid orders.
+290|main|dismissalLossRoute|dismissalPenalty legitimatelyImposed|dismissalPenalty and legitimatelyImposed|Second loss route.
+290|main|rescriptLossRoute|apostolicRescript deacon priest graveCause mostGraveCause|apostolicRescript and ((deacon and graveCause) or (priest and mostGraveCause))|Third route; classify rank consistently; most grave entails grave if comparing.
+291|main|celibacyDispensationCompetence|romanPontiff|romanPontiff|Exclusive competence; not proof of actual dispensation.
+292|main|clericalRightsLoss|lawfulStateLoss|lawfulStateLoss|Loss of state-specific rights.
+292|main|clericalDutyRelease|lawfulStateLoss clericalDuty celibacyDuty|lawfulStateLoss and clericalDuty and not celibacyDuty|Celibacy handled by c.291.
+292|main|officeAndDelegationLoss|lawfulStateLoss|lawfulStateLoss|Loss of offices, functions and delegated power.
+295|p1|prelatureStatuteGate2023|apostolicApprovedOrIssuedStatutes|apostolicApprovedOrIssuedStatutes|2023 amended witness: governing statutes approved or issued by Holy See.
+295|p1|prelateModeratorFaculties2023|prelateOfPersonalPrelature|prelateOfPersonalPrelature|Moderator endowed with faculties of ordinary; do not infer old proper-ordinary formulation.
+295|p1|prelateSeminaryAndOrdersRights2023|prelateOfPersonalPrelature|prelateOfPersonalPrelature|Seminary, incardination and promotion rights tied to service title; other ordination conditions remain.
+296|main|cooperationAgreementGate2023|layPerson agreement canon107Observed|layPerson and agreement and canon107Observed|2023 added explicit c.107 qualification; older gate insufficient alone.
+296|main|cooperationStatutesDuty|personalPrelature layCooperation|personalPrelature and layCooperation|Specify cooperation mode and principal obligations and rights.
+297|main|localRelationsStatuteDuty|personalPrelature|personalPrelature|Statutes specify relations with local ordinaries, distinct from prior consent.
+298|p2|associationCommendationDuty|faithful associationErectedPraisedOrCommended|faithful and associationErectedPraisedOrCommended|Special encouragement, not exclusive membership requirement.
+299|p1|privateFoundingFreedom|faithful privateAgreement eligiblePurpose reservedPurpose|faithful and privateAgreement and eligiblePurpose and not reservedPurpose|Reserved purposes under c.301 excluded.
+299|p2|privateClassificationDespitePraise|privatelyFounded praisedOrCommended|privatelyFounded and praisedOrCommended|Praise does not convert to public association.
+301|p2|otherSpiritualPurposeErectionGate|competentAuthority otherSpiritualPurpose privateInitiativesInsufficient expedient|competentAuthority and otherSpiritualPurpose and privateInitiativesInsufficient and expedient|Discretionary public erection.
+304|p2|associationNameSuitabilityDuty|association|association|Name appropriate to purpose and circumstances.
+305|p1|associationInspectionRightAndDuty|competentAuthority association|competentAuthority and association|Vigilance and inspection, scope per law and statutes.
+305|p2|holySeeVigilance|association|association|Universal Holy See vigilance.
+307|p1|associationAdmissionGate|lawObserved statutesObserved|lawObserved and statutesObserved|Reception procedure.
+307|p2|multipleAssociationMembershipAllowed|person|person|No general exclusivity imposed here.
+310|main|membersJointRightsRoute|privateAssociation noJuridicPerson membersActJointly|privateAssociation and noJuridicPerson and membersActJointly|Members may hold rights, goods and obligations jointly; proxy route distinct.
+312|p1i1|holySeeErectionCompetence|holySee universalOrInternational|holySee and universalOrInternational|Authority for universal or international association.
+312|p1i2|conferenceErectionCompetence|conferenceOfBishops nationalAssociation ownTerritory|conferenceOfBishops and nationalAssociation and ownTerritory|Authority for national association.
+312|p1i3|diocesanDefaultCompetence|diocesanBishop ownTerritory diocesanAssociation apostolicReservation|diocesanBishop and ownTerritory and diocesanAssociation and not apostolicReservation|Administrator excluded; reservation to others not ignored.
+312|p2|houseConsentEquivalent|bishopHouseErectionConsent sameHouseOrAttachedChurch properToInstitute|bishopHouseErectionConsent and sameHouseOrAttachedChurch and properToInstitute|Specific substitute for association erection consent.
+313|main|publicAssociationMissionRoute|competentErection publicAssociationOrConfederation missionNeeded|competentErection and publicAssociationOrConfederation and missionNeeded|Mission to act in Church's name as needed; not unbounded agency.
+316|p2|dismissalRecourseRight|publicAssociationMember dismissedUnder316|publicAssociationMember and dismissedUnder316|Separate remedy before competent authority.
+317|p1|publicModeratorAppointmentDefault|competentErectingAuthority contraryStatute|competentErectingAuthority and not contraryStatute|Confirmation, installation or appointment; not election by authority in every case.
+317|p1|publicChaplainAppointmentGate|competentErectingAuthority hearingExpedient officialsHeard|competentErectingAuthority and (not hearingExpedient or officialsHeard)|Consultation when expedient.
+317|p2|ownHouseSuperiorCompetence|instituteAssociation inOwnHouseOrChurch superiorOfInstitute statutesObserved|instituteAssociation and inOwnHouseOrChurch and superiorOfInstitute and statutesObserved|Special internal appointment route; outside house default §1.
+317|p3|layModeratorEligibility|layPerson nonClericalAssociation|layPerson and nonClericalAssociation|Eligibility, not appointment.
+317|p3|chaplainModeratorBar|chaplainOrAssistant contraryStatute|chaplainOrAssistant and not contraryStatute|Exception in statutes.
+318|p2|chaplainRemovalGate|appointingAuthority canon192To195Observed|appointingAuthority and canon192To195Observed|Separate from moderator removal.
+319|p1|publicGoodsAdministrationGate|publicAssociation noAlternativeProvision statutesObserved higherDirectionObserved|publicAssociation and noAlternativeProvision and statutesObserved and higherDirectionObserved|Default governance of property.
+319|p2|offeringsAccountDuty|publicAssociation collectedOfferingsOrAlms|publicAssociation and collectedOfferingsOrAlms|Accounting of expenditure distinct from annual administration report.
+320|p2|conferenceSuppressionGate|conferenceErected sameConference graveCause|conferenceErected and sameConference and graveCause|Conference route distinct from Holy See.
+320|p2|bishopSuppressionGate|diocesanBishop graveCause bishopErected instituteApostolicIndult bishopConsent|diocesanBishop and graveCause and (bishopErected or (instituteApostolicIndult and bishopConsent))|Working reading: grave cause applies to both §2 routes; competent bishop identity supplied.
+322|p2|approvalDoesNotPublicize|privateAssociation statutesApproved|privateAssociation and statutesApproved|Statutory approval leaves private character unchanged.
+323|p2|privateApostolateOversightDuty|competentAuthority privateAssociation|competentAuthority and privateAssociation|Respect autonomy while directing toward common good.
+324|p1|privateModeratorChoiceGate|privateAssociation statutesObserved|privateAssociation and statutesObserved|Free designation of moderator and officers.
+325|p2|piousGoodsOrdinaryOversight|privateAssociation piousDonationOrLegacy|privateAssociation and piousDonationOrLegacy|Special c.1301 oversight.
+326|p1|privateStatutoryCessation|privateAssociation statutoryCessationCondition|privateAssociation and statutoryCessationCondition|Cessation by statutes distinct from suppression.
+326|p2|privateGoodsAllocationGate|privateAssociation ceased statutesObserved acquiredRightsRespected donorIntentRespected|privateAssociation and ceased and statutesObserved and acquiredRightsRespected and donorIntentRespected|Protect rights and donor intent, not just statutes.
+332|p1|unconsecratedElectOrdinationDuty|legitimateElection accepted episcopalCharacter|legitimateElection and accepted and not episcopalCharacter|Immediate episcopal ordination; election alone does not confer full power.
+333|p1|particularChurchPrimacy|romanPontiff|romanPontiff|Ordinary primacy in particular churches; does not eliminate bishops' own competence.
+333|p2|papalExerciseFreedom|romanPontiff|romanPontiff|Communion with bishops; determines whether personal or collegial mode of exercise.
+337|p1|ecumenicalCouncilExerciseRoute|collegeWithHead ecumenicalCouncil|collegeWithHead and ecumenicalCouncil|Solemn exercise; c.338 and c.341 remain applicable.
+337|p3|collegialModeSelectionCompetence|romanPontiff|romanPontiff|Choice of modes of collegial exercise.
+338|p2|councilQuestionAdditionGate|councilFather papalApproval|councilFather and papalApproval|Approval of added questions; pope sets order.
+339|p2|nonBishopCouncilParticipationGate|nonBishop supremeAuthorityCalled roleDefined|nonBishop and supremeAuthorityCalled and roleDefined|Participation only in role determined by supreme authority; not necessarily deliberative vote.
+341|p2|dispersedDecreeForceGate|collegialAct papalConfirmation promulgatedByOrder|collegialAct and papalConfirmation and promulgatedByOrder|Force of dispersed collegial decrees subject to promulgation and confirmation.
+344|main|synodMemberElectionRatificationCompetence|romanPontiff|romanPontiff|Ratify elections, designate and appoint other members.
+344|main|synodLifecycleCompetence|romanPontiff|romanPontiff|Convoke, locate, preside, conclude, transfer, suspend or dissolve.
+346|p2|extraordinaryAssemblyCompositionGate|extraordinaryGeneralSession majorityByOffice remainderAppointedAsRequired religiousMembersAsRequired|extraordinaryGeneralSession and majorityByOffice and remainderAppointedAsRequired and religiousMembersAsRequired|Special law classifies composition; urgency is not a voting threshold.
+346|p3|specialAssemblyRegionGate|specialSession membersFromConcernedRegions specialLawObserved|specialSession and membersFromConcernedRegions and specialLawObserved|Regional composition under special law.
+347|p1|assemblyMemberFunctionEnds|assemblyConcludedByPope|assemblyConcludedByPope|End of assembly functions.
+348|p1|secretariatCouncilTermEnds|newGeneralSessionBegins|newGeneralSessionBegins|End of council members' functions; not general secretary's own office.
+350|p1|episcopalCardinalOrderRoute|cardinal suburbicarianTitle easternPatriarch|cardinal and (suburbicarianTitle or easternPatriarch)|Canonical text classification; special papal derogations may govern other members.
+350|p2|romanTitleAssignmentDuty|presbyteralOrDiaconalCardinal|presbyteralOrDiaconalCardinal|Own Roman title or diaconia assigned by pope.
+350|p3|patriarchalTitleRoute|easternPatriarchCardinal|easternPatriarchCardinal|Own patriarchal see as title.
+350|p4|deanOstiaAdditionalTitle|cardinalDean|cardinalDean|Ostia in addition to prior title.
+350|p5|sameOrderTransferGate|presbyteralOrDiaconalCardinal consistoryChoice papalApproval priorityObserved|presbyteralOrDiaconalCardinal and consistoryChoice and papalApproval and priorityObserved|Transfer of title or diaconia distinct from change of order.
+350|p6|transferredPresbyteralPrecedence|diaconalCardinalTransferred earlierPromotionDate|diaconalCardinalTransferred and earlierPromotionDate|Precedence over cardinals raised to presbyteral order after original promotion; ordering date supplied.
+352|p3|subdeanElectionGate|eligibleElectors eligibleCandidate elected deanPresides papalApproval|eligibleElectors and eligibleCandidate and elected and deanPresides and papalApproval|Same elector/candidate rules as dean, with dean presiding; exceptional law external.
+352|p4|romeDomicileDuty|deanOrSubdean hasRomeDomicile|deanOrSubdean and not hasRomeDomicile|Duty to acquire domicile.
+353|p1|consistoryConvocationGate|papalConvocation popePresides|papalConvocation and popePresides|Both categories of consistory.
+353|p2|ordinaryConsistoryConsultationGate|ordinaryConsistory cardinalPresentInRome|ordinaryConsistory and cardinalPresentInRome|Minimum convocation category, not exclusion of other cardinals.
+353|p3|extraordinaryConsistoryConvocationDuty|extraordinaryConsistory cardinal|extraordinaryConsistory and cardinal|All cardinals called.
+355|p2|protodeaconAnnouncementFunction|cardinalProtodeacon popeElected|cardinalProtodeacon and popeElected|Announcement of elected pontiff; pallium function separately applicable.
+357|p1|titularChurchGovernanceBar|cardinal assignedTitle claimGovernanceByTitle|cardinal and assignedTitle and claimGovernanceByTitle|Title confers no governance, administrative or disciplinary intervention.
+357|p1|titularChurchPatronageDuty|cardinal titlePossessed|cardinal and titlePossessed|Promote welfare through counsel and patronage.
+365|p1i1|legateStateRelationsDuty|papalLegate alsoAccreditedToState|papalLegate and alsoAccreditedToState|Diplomatic relations under international law.
+365|p1i2|legateConcordatFunction|papalLegate alsoAccreditedToState|papalLegate and alsoAccreditedToState|Negotiate and implement agreements in Church-state remit.
+365|p2|legateBishopConsultationDuty|papalLegate stateRelationsBusiness circumstancesSuggest|papalLegate and stateRelationsBusiness and circumstancesSuggest|Seek counsel and inform bishops.
+366|main|legateLiturgicalPermission|papalLegate churchInLegation notificationPossible ordinariesNotified|papalLegate and churchInLegation and (not notificationPossible or ordinariesNotified)|Advance notice insofar as possible; no blanket sacramental exception.
+367|main|legateVacancyContinuation|apostolicSeeVacant papalLetterOtherwise mandateFulfilled recallNotified resignationAccepted|apostolicSeeVacant and not papalLetterOtherwise and not mandateFulfilled and not recallNotified and not resignationAccepted|Vacancy alone insufficient for cessation, independent termination grounds preserved.
+371|p1|vicariatePrefectureGovernance|apostolicVicarOrPrefect entrustedPortion|apostolicVicarOrPrefect and entrustedPortion|Govern in name of pope, not as diocesan bishop by own title.
+372|p1|territorialDioceseDefault|particularChurch noSpecialArrangement|particularChurch and noSpecialArrangement|Ordinary territorial definition; §2 personal arrangements external.
+374|p1|parishSubdivisionDuty|particularChurch|particularChurch|Division into distinct parts/parishes.
+375|p1|episcopalFunctions|episcopalConsecration|episcopalConsecration|Receipt of sanctifying, teaching and governing functions; lawful exercise separate.
+377|p1|bishopAppointmentCompetence|romanPontiff|romanPontiff|Free appointment or confirmation of legitimate election.
+377|p2|triennialCandidateListDuty|provinceOrConference bishops elapsedYears:n|provinceOrConference and bishops and elapsedYears >= 3|Common secret list at least every three years; individual submission unaffected.
+377|p2|individualCandidateSubmissionRight|bishop|bishop|Independent right to submit names.
+377|p3|legateCandidateConsultationDuty|diocesanOrCoadjutorAppointment noLegitimateAlternative|diocesanOrCoadjutorAppointment and noLegitimateAlternative|Consult prescribed participants and send proposals with own view.
+377|p3|optionalWiderConsultationGate|legate judgesExpedient|legate and judgesExpedient|Individual and secret consultations beyond obligatory ones.
+377|p4|auxiliaryProposalGate|diocesanBishop judgesAuxiliaryNeeded noAlternativeProvision proposedPriests:n|diocesanBishop and judgesAuxiliaryNeeded and noAlternativeProvision and proposedPriests >= 3|At least three candidates in default procedure.
+381|p2|equivalentBishopAuthorityGate|governsCommunityUnder368 lawOrNatureOtherwise|governsCommunityUnder368 and not lawOrNatureOtherwise|Legal equivalence conditional, not episcopal sacramental character.
+382|p1|previousOfficeExercisePreserved|promotedBishop priorOfficeSameDiocese canon409p2Observed|promotedBishop and priorOfficeSameDiocese and canon409p2Observed|Preexisting office exception; not exercise of newly entrusted episcopal office.
+382|p3|establishedDiocesePossessionGate|apostolicLetterShown consultors chancellorPresent eventRecorded|apostolicLetterShown and consultors and chancellorPresent and eventRecorded|Ordinary canonical possession route; presentation by proxy permitted.
+382|p3|newDiocesePossessionGate|newDiocese letterCommunicated cathedralClergyAndPeople seniorPresbyterRecords|newDiocese and letterCommunicated and cathedralClergyAndPeople and seniorPresbyterRecords|Special newly erected diocese route.
+382|p4|liturgicalPossessionRecommended|canonicalPossession|canonicalPossession|Liturgical act recommended, not validity condition.
+383|p1|allEntrustedPastoralCareDuty|diocesanBishop entrustedFaithful|diocesanBishop and entrustedFaithful|Residence status, nationality and age not exclusions; extraordinary needs recognized.
+383|p3|ecumenicalCareDuty|diocesanBishop separatedChristians|diocesanBishop and separatedChristians|Courtesy, charity and ecumenism according to Church norms.
+383|p4|unbaptizedWitnessDuty|diocesanBishop unbaptizedPersons|diocesanBishop and unbaptizedPersons|Witness charity; not same canonical membership as baptized.
+386|p2|faithIntegrityDuty|diocesanBishop|diocesanBishop|Protect faith and unity with legitimate inquiry freedom.
+388|p2|massDelegationAlternative|bishop massForPeopleDue legitimateImpediment sameDayThroughOther orOtherDayPersonally|bishop and massForPeopleDue and legitimateImpediment and (sameDayThroughOther or orOtherDayPersonally)|Impediment alternative; mere convenience insufficient.
+388|p3|singleMassMultipleDioceses|bishop multipleDioceses entrustedAllPeople oneMassForAll|bishop and multipleDioceses and entrustedAllPeople and oneMassForAll|One Mass satisfies obligation for all entrusted peoples.
+388|p4|omittedMassReparationDuty|bishop omittedRequiredMasses:n|bishop and omittedRequiredMasses > 0|Apply as many Masses as missed as soon as possible.
+391|p2|executiveExerciseRoute|diocesanBishop personallyOrVicar|diocesanBishop and personallyOrVicar|Executive exercise personally or through vicars; legislative personal exercise separate.
+391|p2|judicialExerciseRoute|diocesanBishop personallyOrJudicialVicarAndJudges|diocesanBishop and personallyOrJudicialVicarAndJudges|Judicial exercise via judicial personnel under procedural law.
+392|p2|specificAbuseVigilanceDuty|diocesanBishop|diocesanBishop|Monitor word, sacramental worship and administration of goods.
+394|p2|faithfulApostolatePromotionDuty|diocesanBishop|diocesanBishop|Urge faithful to apostolate appropriate to condition and capacity.
+395|p1|diocesanResidenceDuty|diocesanBishop|diocesanBishop|Even with coadjutor or auxiliary.
+395|p3|solemnityAbsenceBar|bishop majorListedSolemnity graveUrgentCause|bishop and majorListedSolemnity and not graveUrgentCause|Separate temporal restriction from ordinary absence limits.
+396|p2|visitationAssistantChoice|bishop visitation|bishop and visitation|Free choice of clerical assistants; contrary privilege/custom rejected.
+397|p1|ordinaryVisitationSubject|withinDiocese personOrCatholicInstitutionOrSacredObject|withinDiocese and personOrCatholicInstitutionOrSacredObject|Subject to §2 special pontifical-institute rule.
+403|p1|auxiliaryAppointmentRoute|diocesanBishop requestsAuxiliary pastoralNeed|diocesanBishop and requestsAuxiliary and pastoralNeed|Need-based appointment; no succession right follows.
+403|p2|specialAuxiliaryRoute|seriousCircumstances|seriousCircumstances|Possibility of auxiliary with special faculties; actual grant separate.
+404|p2|auxiliaryPossessionGate|letterShownToDiocesanBishop chancellorPresent eventRecorded|letterShownToDiocesanBishop and chancellorPresent and eventRecorded|Ordinary auxiliary possession procedure.
+404|p3|impededBishopPossessionAlternative|coadjutorOrAuxiliary bishopCompletelyImpeded letterShownConsultors chancellorPresent|coadjutorOrAuxiliary and bishopCompletelyImpeded and letterShownConsultors and chancellorPresent|Alternative when bishop entirely impeded.
+405|p1|appointmentLetterRightsDuties|coadjutorOrAuxiliary|coadjutorOrAuxiliary|Rights and duties from canons and appointment letter, not identical across offices.
+406|p1|specialMandatePriority|coadjutorOrSpecialAuxiliary taskRequiresSpecialMandate|coadjutorOrSpecialAuxiliary and taskRequiresSpecialMandate|Priority for special mandates.
+406|p2|ordinaryAuxiliaryVicarAppointmentDuty|auxiliary noSpecialLetterProvision|auxiliary and noSpecialLetterProvision|Vicar general or at least episcopal vicar, subject to §1.
+408|p2|exclusiveAuxiliaryFunctionsPriority|diocesanBishop functionCoadjutorOrAuxiliaryCanPerform|diocesanBishop and functionCoadjutorOrAuxiliaryCanPerform|Do not habitually entrust such functions to others.
+409|p2|vacantSeeAuxiliaryPowerContinuation|auxiliary seeVacant noContraryCompetentProvision|auxiliary and seeVacant and noContraryCompetentProvision|Retain previous vicar powers under administrator authority if not administrator.
+413|p1|impededCoadjutorGovernance|seeImpeded availableCoadjutor holySeeOtherwise|seeImpeded and availableCoadjutor and not holySeeOtherwise|First priority, subject to Holy See provision.
+413|p1|impededListSuccessorGate|seeImpeded noAvailableCoadjutor listAvailable nextEligibleUnderList holySeeOtherwise|seeImpeded and noAvailableCoadjutor and listAvailable and nextEligibleUnderList and not holySeeOtherwise|Priority list route distinct from consultor selection.
+413|p1|impededListRenewalDuty|diocesanBishop yearsSinceRenewal:n|diocesanBishop and yearsSinceRenewal >= 3|List renewed at least every three years; secrecy and metropolitan communication separately required.
+413|p3|impededSeeNoticeDuty|assumedGovernanceUnder413|assumedGovernanceUnder413|Advise Holy See promptly of office and impediment.
+421|p1|administratorElectionDeadlineDuty|consultors receivedVacancyNotice noSpecial502Provision|consultors and receivedVacancyNotice and noSpecial502Provision|Eight days from receipt, not from death; lawful election required.
+421|p2|seniorSuffraganDesignationGate|noTimelyLegitimateElection metropolitanSeeVacant seniorSuffraganByPromotion|noTimelyLegitimateElection and metropolitanSeeVacant and seniorSuffraganByPromotion|Fallback if metropolitan church vacant.
+423|p2|financeOfficerReplacementDuty|financeOfficerElectedAdministrator|financeOfficerElectedAdministrator|Finance council elects temporary finance officer; no concurrent holding.
+425|p2|administratorQualityDuty|administratorSelection|administratorSelection|Selection of priest outstanding in doctrine and prudence; distinguish validity criteria.
+425|p3|invalidAdministratorActs|administratorInvalidlyElectedUnder425p1 actsPerformed|administratorInvalidlyElectedUnder425p1 and actsPerformed|Acts of person elected contrary to §1 invalid by law; other invalidity grounds not automatically inferred.
+427|p1|administratorPowerLimit|diocesanAdministrator powerExcludedByNatureOrLaw|diocesanAdministrator and powerExcludedByNatureOrLaw|Administrator lacks powers excluded by nature or law.
+428|p1|vacantSeeInnovationBar|seeVacant innovation|seeVacant and innovation|No innovations while vacant.
+429|main|administratorMassDuty|diocesanAdministrator massForPeopleDueUnder388|diocesanAdministrator and massForPeopleDueUnder388|Incorporates c.388, distinct from residency.
+430|p2|administratorRemovalCompetence|holySee|holySee|Removal reserved to Holy See.
+430|p2|administratorResignationGate|authenticForm presentedToElectingCollege|authenticForm and presentedToElectingCollege|No acceptance needed.
+430|p2|administratorReplacementDuty|administratorRemovedOrResignedOrDied|administratorRemovedOrResignedOrDied|New election under c.421.
+431|p1|provinceGroupingDuty|neighboringParticularChurches|neighboringParticularChurches|Group into territorial ecclesiastical provinces to promote common action.
+431|p2|provinceMembershipDefault|particularChurch withinProvince noExceptionalExemption|particularChurch and withinProvince and noExceptionalExemption|General rule against exempt dioceses, not absolute abolition of every exception.
+432|p1|provinceGovernanceRoute|provincialCouncilOrMetropolitan powerGivenByLaw|provincialCouncilOrMetropolitan and powerGivenByLaw|Limited statutory authority.
+433|p2|regionPersonalityPossible|region competentErectionAsJuridicPerson|region and competentErectionAsJuridicPerson|Not automatic personality from regional union.
+436|p1i1|metropolitanVigilanceDuty|metropolitan suffraganDiocese|metropolitan and suffraganDiocese|Monitor faith and discipline; notify pope of abuses.
+436|p1i3|metropolitanAdministratorDesignation|metropolitan designationConditions421Or425|metropolitan and designationConditions421Or425|Cross-reference to default designation competence.
+436|p2|additionalMetropolitanPowerGate|metropolitan apostolicGrant particularLawDefinesPower|metropolitan and apostolicGrant and particularLawDefinesPower|Specific grant, not general superior jurisdiction.
+436|p3|metropolitanSacredFunctionGate|metropolitan suffraganChurch cathedral bishopInformed|metropolitan and suffraganChurch and (not cathedral or bishopInformed)|No other governance powers from metropolitan title alone.
+437|p1|palliumRequestDuty|metropolitan consecrationOrProvisionOccurred|metropolitan and consecrationOrProvisionOccurred|Request within three months from applicable event.
+437|p3|newPalliumDuty|metropolitan transferredToAnotherMetropolitanSee|metropolitan and transferredToAnotherMetropolitanSee|Old pallium does not carry to new see.
+439|p2|nationalProvinceCouncilApprovalGate|provinceCoincidesNation conferenceJudgesNecessaryOrUseful apostolicApproval|provinceCoincidesNation and conferenceJudgesNecessaryOrUseful and apostolicApproval|Special provincial council route.
+440|p2|vacantMetropolitanConvocationBar|provincialCouncil metropolitanSeeVacant|provincialCouncil and metropolitanSeeVacant|Prohibition regardless of majority opinion.
+442|p1i1|provincialCouncilConvocationPower|metropolitan majoritySuffragansConsent|metropolitan and majoritySuffragansConsent|Default competence; c.440 restrictions remain.
+442|p1i2|provincialCouncilVenuePower|metropolitan majoritySuffragansConsent venueWithinProvince|metropolitan and majoritySuffragansConsent and venueWithinProvince|Venue within province.
+442|p1i3|provincialCouncilAgendaPower|metropolitan majoritySuffragansConsent|metropolitan and majoritySuffragansConsent|Agenda and lifecycle decisions.
+442|p2|provincialCouncilPresidingRoute|metropolitan metropolitanImpeded suffraganElected|(metropolitan and not metropolitanImpeded) or (metropolitanImpeded and suffraganElected)|Alternative elected suffragan if legitimately impeded.
+443|p1i1|diocesanCouncilDeliberativeVote|diocesanBishop withinCouncilTerritory|diocesanBishop and withinCouncilTerritory|Mandatory invitation and deliberative vote.
+443|p1i2|coadjutorAuxiliaryCouncilVote|coadjutorOrAuxiliary withinCouncilTerritory|coadjutorOrAuxiliary and withinCouncilTerritory|Mandatory invitation and deliberative vote.
+443|p1i3|specialTitularCouncilVote|titularBishop specialFunctionEntrusted withinCouncilTerritory|titularBishop and specialFunctionEntrusted and withinCouncilTerritory|Mandatory invitation and deliberative vote for special function.
+443|p2|residentTitularCouncilVote|titularBishop residesInTerritory called|titularBishop and residesInTerritory and called|Optional invitation, deliberative vote if called.
+443|p3i1|vicarCouncilConsultativeVote|vicarGeneralOrEpiscopal withinTerritory|vicarGeneralOrEpiscopal and withinTerritory|Mandatory invitation with consultative vote only.
+443|p3i2|majorSuperiorCouncilConsultativeVote|majorSuperior electedByPeers quotaObserved|majorSuperior and electedByPeers and quotaObserved|Mandatory category; number fixed under law.
+443|p3i3|academicCouncilConsultativeVote|qualifyingRectorOrDean institutionWithinTerritory|qualifyingRectorOrDean and institutionWithinTerritory|Mandatory consultative category.
+443|p3i4|seminaryRectorCouncilConsultativeVote|majorSeminaryRector electedByRectors quotaObserved|majorSeminaryRector and electedByRectors and quotaObserved|Elected rectors, quota under law.
+443|p5|provincialDelegatesGate|provincialCouncil qualifyingChapterOrCouncil twoMembersCollegiallySelected|provincialCouncil and qualifyingChapterOrCouncil and twoMembersCollegiallySelected|Two members per listed body, consultative only.
+443|p6|councilGuestInvitationGate|competentCouncilAuthority expedient|competentCouncilAuthority and expedient|Guests not necessarily voting members.
+444|p1|councilAttendanceDuty|calledToParticularCouncil justImpediment|calledToParticularCouncil and not justImpediment|Notify president if impeded.
+448|p1|nationalConferenceDefault|conference noSpecialTerritorialArrangement|conference and noSpecialTerritorialArrangement|Default territorial configuration.
+449|p1|conferenceErectionSuppressionPower|supremeAuthority bishopsHeard|supremeAuthority and bishopsHeard|Exclusive competence also for alteration.
+450|p2|conferenceMembershipNotByLaw|otherTitularBishopOrPapalLegate|otherTitularBishopOrPapalLegate|No membership by law, not necessarily ban on invitations.
+452|p1|conferenceOfficerSelectionDuty|conference|conference|Elect president and designate pro-president and secretary under statutes.
+454|p1|conferenceOrdinaryDeliberativeVote|diocesanOrEquivalentOrCoadjutorBishop|diocesanOrEquivalentOrCoadjutorBishop|Deliberative vote by law; other voting members depend on statutes.
+455|p1|conferenceGeneralDecreeCompetence|universalLawPrescribes specialApostolicMandate|universalLawPrescribes or specialApostolicMandate|Either source of competence; distinct from vote validity.
+455|p3|conferencePromulgationModeCompetence|conferenceGeneralDecree|conferenceGeneralDecree|Conference determines mode and effective time.
+455|p4|conferenceActionForAllGate|noGeneralDecreeCompetence allBishopsConsent|noGeneralDecreeCompetence and allBishopsConsent|Unanimous consent required to act in name of all; individual competence intact.
+459|p1|conferenceCooperationDuty|neighboringConferences|neighboringConferences|Promote relations; not the international-program consultation rule.
+461|p2|jointDiocesanSynodGate|bishop multipleDiocesesEntrusted|bishop and multipleDiocesesEntrusted|One synod for multiple dioceses is permissible.
+462|p2|synodSessionDelegationGate|diocesanBishop delegatedVicarGeneralOrEpiscopal individualSession|diocesanBishop and delegatedVicarGeneralOrEpiscopal and individualSession|Session presiding delegation, not authority to convoke synod.
+463|p2|additionalSynodMemberInvitation|diocesanBishop eligibleClericConsecratedOrLay|diocesanBishop and eligibleClericConsecratedOrLay|Discretionary membership, distinct from observers.
+464|main|impededSynodMemberNoticeDuty|synodMember legitimateImpediment|synodMember and legitimateImpediment|Notify diocesan bishop; no proxy allowed.
+466|main|synodDeclarationPublicationGate|bishopSigned bishopAuthority|bishopSigned and bishopAuthority|Only bishop signs and authorizes publication.
+468|p1|synodSuspensionDissolutionPower|diocesanBishop prudentJudgment|diocesanBishop and prudentJudgment|Distinct from automatic interruption.
+471|main|curiaFaithfulPerformancePromiseDuty|admittedCurialOffice|admittedCurialOffice|Promise according to law or bishop; separate from secrecy duty.
+473|p1|diocesanAdministrationCoordinationDuty|diocesanBishop|diocesanBishop|Coordinate administrative affairs for diocesan good.
+473|p2|vicarsPastoralCoordinationDuty|diocesanBishop|diocesanBishop|Coordination by bishop personally.
+473|p4|episcopalCouncilErectionGate|bishop judgesExpedient|bishop and judgesExpedient|Council of vicars general and episcopal vicars.
+474|main|curialActInformModeratorDuty|chancellor curialJuridicalAct|chancellor and curialJuridicalAct|Information duty separate from validity signatures.
+475|p2|multipleVicarsGeneralGate|diocesanBishop sizePopulationOrPastoralReason|diocesanBishop and sizePopulationOrPastoralReason|Default one vicar general; qualified exception.
+477|p2|substituteVicarGate|diocesanBishop vicarAbsentOrImpeded|diocesanBishop and vicarAbsentOrImpeded|Temporary replacement allowed.
+478|p2|penitentiaryVicarIncompatibility|vicarGeneralOrEpiscopal canonPenitentiary|vicarGeneralOrEpiscopal and canonPenitentiary|Incompatible offices; not based on kinship.
+479|p2|episcopalVicarExecutiveGate|episcopalVicar withinAssignedScope reservedToBishop reservedToVicarGeneral specialMandateRequired|episcopalVicar and withinAssignedScope and not reservedToBishop and not reservedToVicarGeneral and not specialMandateRequired|Ordinary executive competence alone; actual special mandate external.
+481|p1|vicarTermExpiryOrLoss|termExpired resignationEffective removalNotified seeVacant exception406409|termExpired or resignationEffective or removalNotified or (seeVacant and not exception406409)|Listed cessation routes; exception pertains to vacancy.
+482|p2|viceChancellorAppointmentGate|curia needAssistant|curia and needAssistant|Conditional appointment.
+482|p3|chancellorNotarySecretaryByOffice|chancellorOrViceChancellor|chancellorOrViceChancellor|Both legal functions by office.
+483|p1|additionalNotaryAppointmentGate|competentCurialAuthority specifiedNotarialScope|competentCurialAuthority and specifiedNotarialScope|Scope of authentication may be limited.
+486|p2|diocesanArchiveDuty|curia|curia|Secure archival repository; file diocesan spiritual and temporal records.
+486|p3|archiveInventoryDuty|diocesanArchive|diocesanArchive|Inventory and summaries.
+489|p2|penalSummaryRetentionDuty|criminalMoralsDocumentsDestroyedUnder489|criminalMoralsDocumentsDestroyedUnder489|Retain summary and definitive sentence even when file destroyed.
+490|p1|secretArchiveKeyReserved|bishop|bishop|Key reserved to bishop.
+490|p3|secretArchiveRemovalBar|secretArchiveDocument removal|secretArchiveDocument and removal|No removal from secret archive.
+491|p1|localChurchArchiveDuplicateInventoryDuty|diocesanBishop churchArchiveInTerritory|diocesanBishop and churchArchiveInTerritory|Preserve documents and duplicate inventory in local and diocesan archives.
+491|p3|localArchiveInspectionNormsDuty|inspectOrRemoveChurchArchiveDocument|inspectOrRemoveChurchArchiveDocument|Observe bishop's norms.
+492|p2|financeCouncilTermRenewalGate|financeCouncilMember completedFiveYearTerm|financeCouncilMember and completedFiveYearTerm|Renewable five-year terms, no fixed renewal cap here.
+494|p1|financeOfficerAppointmentGate|bishop consultorsHeard financeCouncilHeard financialExpert honest|bishop and consultorsHeard and financeCouncilHeard and financialExpert and honest|Consultation and suitability; not council election.
+494|p3|financeOfficerExpenseGate|financeOfficer bishopAuthority withinBudget legitimateExpenseAuthorization|financeOfficer and bishopAuthority and withinBudget and legitimateExpenseAuthorization|Authority to pay authorized diocesan expenses.
+494|p4|financeOfficerAnnualAccountDuty|financeOfficer yearEnd|financeOfficer and yearEnd|Report receipts and expenses to finance council.
+495|p2|missionCouncilGate|apostolicVicarOrPrefect missionaryPriests:n|apostolicVicarOrPrefect and missionaryPriests >= 3|At least three priests; consult on serious matters even by letter.
+498|p1i1|incardinatedPriestElectoralRight|secularPriest incardinatedInDiocese|secularPriest and incardinatedInDiocese|Active and passive election rights.
+498|p1i2|nonIncardinatedPriestElectoralRight|qualifyingPriest residesInDiocese officeForDioceseGood|qualifyingPriest and residesInDiocese and officeForDioceseGood|Resident nonincardinated or institute/society priest in diocesan service.
+498|p2|additionalPriestElectoralRight|priest domicileOrQuasiDomicile statutesGrant|priest and domicileOrQuasiDomicile and statutesGrant|Additional right via statutes.
+502|p2|consultorPresidingFallback|seeVacantOrImpeded temporaryGovernorExists governorPresides seniorPriestOrdination|(seeVacantOrImpeded and temporaryGovernorExists and governorPresides) or (seeVacantOrImpeded and not temporaryGovernorExists and seniorPriestOrdination)|Priority of temporary governor, then senior in ordination.
+502|p3|cathedralChapterConsultorSubstitution|conferenceAssignsFunctions cathedralChapter|conferenceAssignsFunctions and cathedralChapter|Optional statutory substitution.
+502|p4|missionCouncilConsultorSubstitution|apostolicVicariateOrPrefecture missionCouncil lawOtherwise|apostolicVicariateOrPrefecture and missionCouncil and not lawOtherwise|Default mission council takes functions.
+512|p1|pastoralCouncilMemberCommunionGate|faithful fullCommunion bishopDesignationMethod|faithful and fullCommunion and bishopDesignationMethod|Membership across clergy, consecrated and especially laity.
+512|p2|pastoralCouncilRepresentativenessDuty|pastoralCouncilSelection|pastoralCouncilSelection|Reflect geography, conditions, occupations and apostolic roles.
+513|p1|pastoralCouncilTermDuty|diocesanPastoralCouncil|diocesanPastoralCouncil|Term under bishop-issued statutes.
+514|p1|pastoralCouncilBishopCompetence|diocesanBishop|diocesanBishop|Exclusive convocation, presidency and publication; council is consultative.
+515|p1|parishClassificationGate|stableFaithfulCommunity particularChurch pastorEntrusted underDiocesanBishop|stableFaithfulCommunity and particularChurch and pastorEntrusted and underDiocesanBishop|Classification of community; valid erection separate.
+515|p2|parishNotableChangeGate|diocesanBishop presbyteralCouncilHeard|diocesanBishop and presbyteralCouncilHeard|Erection, suppression and notable alteration; consultation not consent.
+516|p2|alternativePastoralCareDuty|diocesanBishop communityCannotBeParishOrQuasi|diocesanBishop and communityCannotBeParishOrQuasi|Care in another form.
+517|p1|jointPriestPastoralCareGate|circumstancesRequire priestsInSolidum moderatorDesignated|circumstancesRequire and priestsInSolidum and moderatorDesignated|One moderator directs and answers to bishop; not multiple independent pastors.
+520|p1|juridicPersonPastorBar|juridicPerson proposedAsPastor|juridicPerson and proposedAsPastor|Institute entrustment does not constitute juridic person as pastor.
+520|p2|instituteParishAgreementDuty|parishEntrustedToInstituteOrSociety|parishEntrustedToInstituteOrSociety|Written agreement for permanent or fixed term, including work, staffing and finance.
+521|p2|pastorQualitiesGate|soundDoctrine goodMorals zeal requiredOtherQualities|soundDoctrine and goodMorals and zeal and requiredOtherQualities|Suitability separate from priestly-order validity.
+521|p3|pastorSuitabilityEvidenceGate|suitabilityClearlyEvident bishopDeterminedMethod|suitabilityClearlyEvident and bishopDeterminedMethod|May include exam; no universal exam requirement.
+527|p1|pastoralCareAcquisition|pastorPromoted possessionTaken|pastorPromoted and possessionTaken|Care acquired and exercise obligatory from possession.
+527|p3|parishVacancyDeclarationGate|prescribedPossessionTimeElapsed possessionNotTaken justImpediment|prescribedPossessionTimeElapsed and possessionNotTaken and not justImpediment|Discretionary declaration, not automatic vacancy.
+528|p2|parishSacramentalCareDuty|pastor|pastor|Eucharist centered parish, sacraments, prayer and vigilance over liturgy.
+529|p2|layApostolateRecognitionDuty|pastor|pastor|Recognize and foster lay mission and associations; communion with bishop and presbyterium.
+533|p2|pastorVacationNoticeDuty|pastor absenceLongerThanWeek|pastor and absenceLongerThanWeek|Notify ordinary; not necessarily obtain permission under this provision.
+533|p2|pastorVacationLimitGate|pastor vacationMonthsAtMostOne graveContraryReason|pastor and vacationMonthsAtMostOne and not graveContraryReason|Annual retreat not counted; completed period adjudicated.
+533|p3|absentPastorProvisionDuty|diocesanBishop pastorAbsent|diocesanBishop and pastorAbsent|Ensure priest with necessary faculties provides care under norms.
+534|p1|pastorImpededMassAlternative|pastor massDue legitimateImpediment sameDayAnother otherDayPersonally|pastor and massDue and legitimateImpediment and (sameDayAnother or otherDayPersonally)|Alternative fulfillment, not blanket dispensation.
+534|p2|pastorMultiParishMassSuffices|pastor multipleParishes oneMassForAllPeople|pastor and multipleParishes and oneMassForAllPeople|One Mass for entire entrusted people on required day.
+534|p3|pastorMissedMassDuty|pastor omittedMasses:n|pastor and omittedMasses > 0|Make up all omitted Masses promptly.
+535|p1|parishRegisterDuty|parish|parish|Baptism, marriage, death and other mandated records; accurate preservation.
+535|p2|baptismRecordEnrollmentTransferDuty|baptismRegister enrollmentOrTransferOccurred|baptismRegister and enrollmentOrTransferOccurred|2016 amendment: record sui iuris enrollment or transfer, and reflect on certificate.
+535|p2|baptismRecordOtherStatusDuty|baptismRegister recordableCanonicalStatusEvent|baptismRegister and recordableCanonicalStatusEvent|Confirmation, marriage subject to c.1133, adoption, orders, perpetual profession; reflect on certificate.
+535|p4|parishArchiveDuty|parish|parish|Protect registers and bishop letters; inspection and exclusion of outsiders.
+535|p5|oldRegisterPreservationDuty|parish olderRegisters|parish and olderRegisters|Particular law governs preservation.
+536|p2|parishCouncilConsultativeOnly|parishPastoralCouncil|parishPastoralCouncil|No deliberative power by this provision.
+538|p1|pastorResignationValidityGate|pastor resignationJustCause bishopAccepted|pastor and resignationJustCause and bishopAccepted|Acceptance by bishop required for validity; distinguish papal resignation.
+538|p1|pastorFixedTermExpiry|pastor validFixedTerm elapsedTerm|pastor and validFixedTerm and elapsedTerm|Termination by lapse for valid fixed appointment.
+538|p2|religiousPastorRemovalRule|pastor religiousInstituteOrSocietyCleric|pastor and religiousInstituteOrSocietyCleric|c.682 §2 applicable to removal.
+538|p3|retiredPastorSupportDuty|diocesanBishop retiredPastor|diocesanBishop and retiredPastor|Support and housing under conference norms.
+540|p1|parochialAdministratorDefaultPowers|parochialAdministrator bishopOtherwise|parochialAdministrator and not bishopOtherwise|Same duties and rights as pastor, subject to bishop's provision.
+540|p3|administratorAccountDuty|parochialAdministrator termEnded|parochialAdministrator and termEnded|Render account to pastor.
+541|p2|interimParishVacancyNotice|assumedGovernanceUnder541 parishVacant|assumedGovernanceUnder541 and parishVacant|Immediate notice to ordinary.
+543|p1|jointPriestMarriageDispensationFaculty|priestInSolidum underModeratorDirection|priestInSolidum and underModeratorDirection|Common faculties for marriage assistance and pastor's dispensations; other conditions remain.
+543|p2i1|jointPriestResidenceDuty|priestInSolidum|priestInSolidum|Each priest subject to residence duty.
+543|p2i2|jointPriestCommonMassArrangement|priestsInSolidum|priestsInSolidum|Common arrangement for one to apply Mass under c.534.
+545|p2|vicarAssignmentScopeGate|parochialVicar wholeOrPartOrGroupOrSpecificMultiParishMinistry|parochialVicar and wholeOrPartOrGroupOrSpecificMultiParishMinistry|Alternative territorial, personal or functional scopes.
+548|p1|vicarMandateScope|parochialVicar mandateConsistentWithHigherNorms|parochialVicar and mandateConsistentWithHigherNorms|Mandate specifies duties within canons, statutes, bishop letter.
+548|p3|vicarReportingDuty|parochialVicar|parochialVicar|Regular reporting to pastor for joint care.
+550|p2|vicarCommonLifePromotion|localOrdinary feasibleCommonLife|localOrdinary and feasibleCommonLife|Foster common life where possible.
+550|p3|vicarVacationParity|parochialVicar|parochialVicar|Same vacation right as pastor.
+554|p1|deanSelectionGate|bishop priest judgedSuitable|bishop and priest and judgedSuitable|Dean office not automatically tied to pastor of particular parish.
+554|p2|deanFixedTermDuty|vicarForane|vicarForane|Term determined by particular law.
+555|p1i1|deanPastoralCoordinationDuty|vicarForane|vicarForane|Common pastoral activity.
+555|p1i2|deanClericalVigilanceDuty|vicarForane|vicarForane|Diligence and clerical life.
+555|p1i3|deanLiturgyRecordsGoodsVigilance|vicarForane|vicarForane|Liturgy, furnishings, registers, goods and rectory care.
+555|p3|deanDeathRecordsProtectionDuty|vicarForane pastorIllOrDead|vicarForane and pastorIllOrDead|Preserve records, furnishings and other church goods.
+555|p4|deanParishVisitationDuty|vicarForane|vicarForane|Visit under diocesan bishop's determination.
+557|p1|rectorAppointmentRoute|diocesanBishop electionOrPresentationRight|diocesanBishop and not electionOrPresentationRight|Default free appointment; otherwise confirmation or installation.
+557|p2|instituteRectorInstallationRoute|bishop rectorPresentedByCompetentSuperior|bishop and rectorPresentedByCompetentSuperior|Even pontifical clerical institute church.
+566|p1|chaplainEntrustedConfessionFaculty|chaplain faithfulEntrusted|chaplain and faithfulEntrusted|Faculty by office, separate from other sacramental requirements.
+566|p1|chaplainEntrustedPreachingFaculty|chaplain faithfulEntrusted|chaplain and faithfulEntrusted|Faculty to preach to those entrusted.
+566|p1|chaplainViaticumAnointingFaculty|chaplain faithfulEntrusted|chaplain and faithfulEntrusted|Faculty by office; recipient eligibility separate.
+566|p2|chaplainCensureAbsolutionGate|chaplain hospitalPrisonOrSeaJourney samePlace lataeSententiae censureReserved censureDeclared|chaplain and hospitalPrisonOrSeaJourney and samePlace and lataeSententiae and not censureReserved and not censureDeclared|Local faculty for undeclared unreserved automatic censures; c.976 exception remains.
+567|p2|chaplainInternalGovernanceBar|chaplain internalInstituteGovernance|chaplain and internalInstituteGovernance|No participation in internal governance by this appointment.
+573|p1|stableConsecratedLifeClassification|stableLife professionCounsels specialDedication|stableLife and professionCounsels and specialDedication|Descriptive classification of stable consecrated life; theological ends not decision predicates.
+574|p2|specialVocationalContribution|faithful speciallyCalled|faithful and speciallyCalled|Theological vocation supplied rather than inferred.
+586|p1|instituteAutonomyRecognition|instituteOfConsecratedLife|instituteOfConsecratedLife|Legitimate autonomy of life/governance and patrimony, not immunity from universal law.
+587|p1|fundamentalCodeContentDuty|institute|institute|Governance, discipline, incorporation, formation, sacred bonds and patrimony.
+587|p3|fundamentalCodeIntegrationDuty|fundamentalCode|fundamentalCode|Join spiritual and juridic elements and avoid unnecessary norms.
+587|p4|secondaryNormsAdaptationGate|competentInstituteAuthority secondaryNorms|competentInstituteAuthority and secondaryNorms|Review/adapt secondary codes, not constitutional change without consent.
+588|p1|consecratedStateNotRank|consecratedState claimClericalStatusSolelyFromState|consecratedState and claimClericalStatusSolelyFromState|Consecration itself neither clerical nor lay classification.
+588|p2|clericalInstituteClassificationGate|clericsGovern exerciseSacredOrders recognizedByChurchAuthority|clericsGovern and exerciseSacredOrders and recognizedByChurchAuthority|Default definition; special permission for lay superiors under 2022 rescript separate.
+590|p1|instituteSupremeAuthoritySubjection|instituteOfConsecratedLife|instituteOfConsecratedLife|Institute subject to supreme ecclesial authority; member obedience distinct.
+592|p2|holySeeDocumentObservanceDuty|instituteModerator relevantHolySeeDocument|instituteModerator and relevantHolySeeDocument|Promote knowledge and observance by members.
+595|p2|diocesanConstitutionDispensationGate|diocesanBishop instituteDiocesanRight particularCase|diocesanBishop and instituteDiocesanRight and particularCase|Local dispensation competence, not constitutional amendment.
+596|p1|internalInstitutePowerScope|instituteSuperiorOrChapter powerDefinedByLawAndConstitutions|instituteSuperiorOrChapter and powerDefinedByLawAndConstitutions|Internal authority distinct from ecclesiastical governance power.
+596|p3|governanceNormsExtension|institutePowerUnder596p1|institutePowerUnder596p1|Specified canons 131,133,137–144 apply to §1 power.
+597|p2|admissionPreparationBar|candidate suitablePreparation|candidate and not suitablePreparation|No admission without suitable preparation; separate from enumerated impediments.
+598|p1|instituteCounselsSpecificationDuty|institute|institute|Constitutions define way of observing counsels according to character/purpose.
+603|p1|eremiticLifeRecognition|faithful eremiticWayOfLife|faithful and eremiticWayOfLife|Recognition of eremitic life; juridic consecration under §2 is separate.
+604|p1|virginConsecrationRoute|holyResolution consecratedByDiocesanBishop approvedLiturgicalRite|holyResolution and consecratedByDiocesanBishop and approvedLiturgicalRite|Classification under approved rite; detailed eligibility elsewhere.
+604|p2|virginsAssociationRight|consecratedVirgin|consecratedVirgin|May associate for mutual assistance and service.
+604|p3|nationalAssociationCompetence|conferenceOfBishops ownTerritory nationalVirginsAssociation|conferenceOfBishops and ownTerritory and nationalVirginsAssociation|2022 addition; national recognition/erection route distinct from diocesan competence.
+607|p1|religiousLifeConsecrationClassification|religiousLife|religiousLife|Descriptive theological meaning of consecration, not validity conditions.
+607|p3|religiousSeparationDuty|religiousMember|religiousMember|Separation according to institute character; not universal physical isolation.
+609|p2|nunMonasteryErectionExtraGate|nunMonastery apostolicPermission|nunMonastery and apostolicPermission|Additional authorization distinct from ordinary house erection.
+610|p1|religiousHousePastoralBenefitGate|erectingHouse churchBenefit instituteBenefit conditionsForLife|erectingHouse and churchBenefit and instituteBenefit and conditionsForLife|Prudent assessment of conditions for institute life.
+613|p2|autonomousHouseModeratorMajorSuperior|autonomousHouseModerator|autonomousHouseModerator|Major superior by law.
+616|p2|soleHouseSuppressionReserved|soleInstituteHouse holySee|soleInstituteHouse and holySee|Exclusive suppression and disposition of goods; no ordinary moderator route.
+624|p2|fixedTermRotationNormDuty|institute fixedTermSuperior|institute and fixedTermSuperior|Proper law prevents unduly prolonged uninterrupted governance.
+624|p3|superiorRemovalTransferGate|superior groundsEstablishedByProperLaw properLawObserved|superior and groundsEstablishedByProperLaw and properLawObserved|Removal or transfer during term under proper law.
+627|p1|superiorCouncilAssistanceDuty|instituteSuperior|instituteSuperior|Have council and use assistance according to constitutions.
+628|p1|internalVisitationDuty|designatedSuperior visitationDueUnderProperLaw|designatedSuperior and visitationDueUnderProperLaw|Visit houses and members at required times.
+628|p2i1|autonomousMonasteryBishopVisitation|diocesanBishop autonomousMonastery615 withinTerritory|diocesanBishop and autonomousMonastery615 and withinTerritory|Visitation includes discipline.
+628|p2i2|diocesanRightHouseBishopVisitation|diocesanBishop diocesanRightHouse withinTerritory|diocesanBishop and diocesanRightHouse and withinTerritory|Visitation includes discipline.
+628|p3|visitationTruthDuty|member legitimateVisitorQuestion|member and legitimateVisitorQuestion|Truthful response in charity; obstruction prohibited.
+628|p3|visitationObstructionBar|impedesLegitimateVisitation|impedesLegitimateVisitation|Independent prohibition.
+630|p1|conscienceAndPenanceFreedom|religiousMember|religiousMember|Due freedom subject to institute discipline.
+630|p2|confessorAvailabilityDuty|religiousSuperior|religiousSuperior|Suitable confessors under proper law.
+630|p3|ordinaryConfessorProvisionGate|coveredCommunity localOrdinaryApproval communityConsulted|coveredCommunity and localOrdinaryApproval and communityConsulted|Required ordinary confessor, no obligation to use.
+630|p3|ordinaryConfessorNotMandatory|religiousMember ordinaryConfessorAvailable|religiousMember and ordinaryConfessorAvailable|Availability does not compel member to confess to that priest.
+630|p5|coercedConscienceDisclosureBar|religiousSuperior inducesManifestationOfConscience|religiousSuperior and inducesManifestationOfConscience|Prohibition distinct from voluntary disclosure.
+631|p1|generalChapterSupremeAuthority|generalChapter authorityUnderConstitutions|generalChapter and authorityUnderConstitutions|Preserve patrimony, elect moderator, handle major matters, issue norms.
+633|p2|consultationOrganProcedureDuty|instituteConsultationOrgan|instituteConsultationOrgan|Prudent procedures consistent with institute character and purpose.
+634|p2|excessiveWealthAvoidanceDuty|religiousInstituteOrPart|religiousInstituteOrPart|Avoid excessive wealth and accumulation.
+635|p2|institutePovertyGoodsNormDuty|religiousInstitute|religiousInstitute|Proper norms express and protect poverty.
+636|p2|instituteFinanceAccountDuty|financeOfficerOrAdministrator accountDueUnderProperLaw|financeOfficerOrAdministrator and accountDueUnderProperLaw|Account to competent authority in required manner/time.
+638|p1|extraordinaryAdministrationNormCompetence|properLaw withinUniversalLaw|properLaw and withinUniversalLaw|Define extraordinary acts and validity conditions.
+638|p2|ordinaryExpenseValidityGate|superiorOrDesignatedOfficial withinFunction ordinaryAdministration|superiorOrDesignatedOfficial and withinFunction and ordinaryAdministration|Ordinary transactions under role scope; not extraordinary alienation.
+639|p1|juridicPersonDebtLiability|juridicPerson contractedDebt|juridicPerson and contractedDebt|Permission does not shift liability away from debtor juridic person.
+639|p2|religiousOwnGoodsLiability|member ownGoodsContract superiorPermission|member and ownGoodsContract and superiorPermission|Member liable for own goods even with superior permission.
+639|p3|unpermittedContractMemberLiability|religious contractedWithoutPermission|religious and contractedWithoutPermission|Member liable, not juridic person under this ground; profit action separate.
+639|p4|beneficiaryActionRoute|person profitedFromContract|person and profitedFromContract|Action against beneficiary remains available independently of original debtor.
+639|p5|debtPermissionGate|ordinaryIncomeCoversInterest amortizationFeasibleReasonableTerm|ordinaryIncomeCoversInterest and amortizationFeasibleReasonableTerm|Both servicing and amortization needed before permission.
+643|p1i1|novitiateAgeInvalidity|age:n|age < 17|Explicit invalidity ground.
+643|p1i2|novitiateMarriageInvalidity|subsistingMarriage|subsistingMarriage|Marriage must no longer subsist.
+643|p1i3|novitiateExistingBondInvalidity|existingBondOrIncorporation transfer684Exception|existingBondOrIncorporation and not transfer684Exception|Preserve c.684 transfer exception.
+643|p1i4|novitiateCoercionFraudInvalidity|candidateInducedForceFearFraud superiorInducedForceFearFraud|candidateInducedForceFearFraud or superiorInducedForceFearFraud|Either side affected.
+643|p1i5|novitiateConcealmentInvalidity|concealedPriorIncorporation|concealedPriorIncorporation|Specific concealment ground.
+643|p2|novitiateAdditionalInvalidatingCondition|properLawInvalidatingCondition breached|properLawInvalidatingCondition and breached|Additional expressly invalidating impediments possible; do not equate every condition to invalidity.
+645|p2|novitiatePriorStatusTestimonyDuty|candidateClericOrPreviouslyAdmitted|candidateClericOrPreviouslyAdmitted|Testimony from relevant ordinary, superior or rector.
+645|p3|novitiateAdditionalProofDuty|properLawRequiresProof|properLawRequiresProof|Additional suitability/freedom evidence.
+645|p4|novitiateFurtherInquiryGate|superior deemsNecessary|superior and deemsNecessary|Discretionary inquiry including confidentiality; c.220 applies.
+647|p1|novitiateHouseChangeGate|supremeModerator writtenDecree councilConsent|supremeModerator and writtenDecree and councilConsent|Erection, transfer and suppression of novitiate house.
+647|p3|novitiateGroupResidenceGate|majorSuperior designatedOtherInstituteHouse limitedPeriod|majorSuperior and designatedOtherInstituteHouse and limitedPeriod|Group temporary residence distinct from individual alternative.
+648|p2|novitiateApostolicPeriodGate|constitutionsProvide outsideCommunityExercises additionalToRequiredPeriod|constitutionsProvide and outsideCommunityExercises and additionalToRequiredPeriod|Additional apostolic exercise periods.
+648|p3|novitiateMaximumDurationGate|years:n|years <= 2|Maximum duration requirement; distinction from express validity minimum.
+649|p2|firstProfessionAnticipationGate|majorSuperiorPermission daysEarly:n|majorSuperiorPermission and daysEarly <= 15|Maximum 15-day anticipation.
+650|p1|noviceFormationDirectorDuty|novice|novice|Formation under director and proper-law program.
+651|p2|noviceDirectorAssistantGate|needAssistant subjectToDirector|needAssistant and subjectToDirector|Assistants under director's authority.
+652|p3|noviceActiveCooperationDuty|novice|novice|Personal cooperation in formation.
+652|p4|memberNoviceFormationSupportDuty|instituteMember|instituteMember|Cooperate through example and prayer.
+653|p1|noviceFreedomToDepart|novice|novice|May leave freely, distinct from post-profession departure.
+653|p1|noviceDismissalCompetence|novice competentInstituteAuthority|novice and competentInstituteAuthority|Competent authority may dismiss; other law applies.
+653|p2|novitiateCompletionAdmissionDuty|novitiateEnded suitable|novitiateEnded and suitable|Admission to temporary profession; separate validity conditions under c.656.
+657|p1|renewalOrPerpetualAdmissionDuty|temporaryTermEnded freePetition suitable|temporaryTermEnded and freePetition and suitable|If conditions met admit; otherwise departure subject to c.689 exceptions.
+657|p3|perpetualProfessionAnticipationGate|justCause monthsEarly:n|justCause and monthsEarly <= 3|Anticipation not more than three months.
+659|p2|instituteFormationProgramDuty|institute|institute|Proper law defines program and duration after first profession.
+659|p3|holyOrdersFormationLawDuty|religiousMember preparesForOrders|religiousMember and preparesForOrders|Universal and institute study law both apply.
+660|p1|systematicFormationDuty|religiousInFormation|religiousInFormation|Adapted spiritual, apostolic, doctrinal, practical formation; degrees when appropriate.
+663|p1|religiousPrayerPriorityDuty|religiousMember|religiousMember|Contemplation and union with God first duty.
+663|p2|dailyEucharistEffortDuty|religiousMember|religiousMember|Every effort to participate, receive and adore; not categorical impossibility-blind attendance.
+663|p3|religiousHoursProperLawDuty|religiousMember hoursRequiredByProperLaw|religiousMember and hoursRequiredByProperLaw|Does not supersede clerical hours obligation.
+663|p4|religiousMarianDevotionDuty|religiousMember|religiousMember|Distinct devotional obligation.
+665|p2|returnOfAbsentReligiousDuty|superior memberIllegitimatelyAbsent|superior and memberIllegitimatelyAbsent|Seek out and assist return; dismissal separate.
+667|p1|religiousHouseCloisterDuty|religiousHouse|religiousHouse|Cloister adapted to institute, part reserved to members.
+667|p4|bishopCloisterEntryGate|diocesanBishop nunsMonasteryInDiocese justCause|diocesanBishop and nunsMonasteryInDiocese and justCause|Bishop entry distinct from admitting others or allowing departure.
+667|p4|cloisterOtherEntryExitGate|diocesanBishop nunsMonasteryInDiocese graveCause superiorConsent trulyNecessaryPeriod|diocesanBishop and nunsMonasteryInDiocese and graveCause and superiorConsent and trulyNecessaryPeriod|Admission of others or departure of nuns; stricter route.
+668|p1|preProfessionGoodsAdministrationDuty|beforeFirstProfession|beforeFirstProfession|Cede administration, disposition of use and revenue subject to constitutions.
+668|p1|prePerpetualProfessionWillDuty|beforePerpetualProfession|beforePerpetualProfession|Will valid also under civil law.
+668|p2|religiousGoodsDispositionChangeGate|justCause competentSuperiorPermission|justCause and competentSuperiorPermission|Change dispositions; permission for other temporal acts distinct.
+668|p3|religiousEarningsInstituteAcquisition|religiousMember personalEffortOrInstituteReason|religiousMember and personalEffortOrInstituteReason|Acquired for institute.
+668|p3|religiousPensionInstituteAcquisition|religiousMember pensionSubsidyOrInsurance properLawOtherwise|religiousMember and pensionSubsidyOrInsurance and not properLawOtherwise|Default rule with proper-law exception.
+668|p4|requiredRenunciationEffect|renunciationRequiredByInstitute madeBeforePerpetualProfession perpetualProfessionOccurred|renunciationRequiredByInstitute and madeBeforePerpetualProfession and perpetualProfessionOccurred|Renunciation effective from profession; civil-law form insofar possible.
+668|p5|fullRenunciationCapacityLoss|professedReligious fullRenunciationByNatureOfInstitute|professedReligious and fullRenunciationByNatureOfInstitute|Loss of capacity to acquire/possess; contrary acts invalid.
+669|p1|religiousHabitDuty|religiousMember instituteHabit|religiousMember and instituteHabit|Proper-law habit.
+675|p1|apostolicInstituteReligiousSpiritDuty|apostolicInstituteMember|apostolicInstituteMember|Apostolate permeates life; religious spirit informs action.
+675|p2|apostolateUnionWithGodDuty|religiousApostolicAction|religiousApostolicAction|Spiritual source/aim, not mechanical validity test.
+677|p1|missionAdaptationDuty|religiousSuperiorOrMember|religiousSuperiorOrMember|Preserve mission while prudently adapting works.
+678|p2|externalApostolateSuperiorAuthority|religiousMember externalApostolate|religiousMember and externalApostolate|Proper superior authority and discipline remain alongside bishop.
+678|p3|bishopSuperiorMutualConsultationDuty|organizingReligiousApostolicWorks|organizingReligiousApostolicWorks|Mutual consultation, not general replacement of one authority by other.
+681|p1|entrustedWorkBishopAuthority|religiousWorkEntrustedByBishop|religiousWorkEntrustedByBishop|Authority and direction of bishop, preserving religious superior rights.
+683|p1|bishopApostolicWorkVisitationGate|bishop visitationOrNecessity publicChurchOrSchoolOrCharitableWork instituteStudentsOnlySchool|bishop and visitationOrNecessity and publicChurchOrSchoolOrCharitableWork and not instituteStudentsOnlySchool|Schools exclusively for institute students excluded.
+684|p2|transferReturnDuty|probationCompleted professionRefusedOrDenied secularizationIndult|probationCompleted and professionRefusedOrDenied and not secularizationIndult|Return to originating institute unless indult obtained.
+684|p3|autonomousMonasteryTransferGate|sameInstituteFederationOrConfederation bothMajorSuperiorsConsent receivingChapterConsent otherProperLawObserved|sameInstituteFederationOrConfederation and bothMajorSuperiorsConsent and receivingChapterConsent and otherProperLawObserved|No new profession required.
+684|p4|transferProbationProperLawDuty|interInstituteTransfer|interInstituteTransfer|Proper law sets probation manner and duration subject to minimum.
+684|p5|crossTypeReligiousTransferGate|religiousToSecularOrSocietyOrReverse apostolicPermission mandatesObserved|religiousToSecularOrSocietyOrReverse and apostolicPermission and mandatesObserved|Holy See permission and directives.
+685|p2|newProfessionPriorBondCessation|professionInNewInstitute|professionInNewInstitute|New incorporation and prior vows/rights/obligations cease.
+686|p2|nunExclaustrationReserved|nun apostolicSeeGrant|nun and apostolicSeeGrant|Reserved to Holy See.
+686|p3|imposedExclaustrationGate|supremeModeratorPetition councilConsent graveCause equityCharity competentAuthority|supremeModeratorPetition and councilConsent and graveCause and equityCharity and competentAuthority|Competent authority depends on institute right; not same as voluntary route.
+687|main|exclaustrationIncompatibleDutyRelease|exclaustrated dutyIncompatibleWithNewLife|exclaustrated and dutyIncompatibleWithNewLife|Release only incompatible obligations.
+687|main|exclaustratedHabitPermission|exclaustrated indultOtherwise|exclaustrated and not indultOtherwise|Habit allowed unless indult otherwise.
+688|p1|completedTermDepartureRight|temporaryProfessionTermCompleted wishesLeave|temporaryProfessionTermCompleted and wishesLeave|Free departure at term expiration.
+689|p1|subsequentProfessionExclusionGate|temporaryTermEnded justCause competentMajorSuperior councilHeard|temporaryTermEnded and justCause and competentMajorSuperior and councilHeard|General exclusion rule; illness-specific protections separate.
+689|p3|mentalIllnessDismissalBar|religious temporaryVows mentalIllnessDuringTerm|religious and temporaryVows and mentalIllnessDuringTerm|No dismissal under this provision even if new profession impossible.
+691|p1|perpetualDeparturePetitionGate|perpetuallyProfessed mostGraveCauses petitionViaSupremeModerator|perpetuallyProfessed and mostGraveCauses and petitionViaSupremeModerator|Petition includes superior and council opinions to competent authority.
+694|p1i1|notoriousDefectionDismissalGround|religious notoriousDefectionCatholicFaith|religious and notoriousDefectionCatholicFaith|Ipso facto ground; juridical establishment separate.
+694|p1i2|marriageAttemptDismissalGround|religious contractedOrAttemptedMarriage|religious and contractedOrAttemptedMarriage|Includes civil-only attempt.
+694|p2|ipsoFactoDeclarationDuty|groundEstablished majorSuperiorWithCouncil evidenceGathered|groundEstablished and majorSuperiorWithCouncil and evidenceGathered|Declaration for juridical establishment.
+694|p3|absenceConfirmationGate|absenceGround declarationConfirmedByHolySeeOrPrincipalSeeBishop|absenceGround and declarationConfirmedByHolySeeOrPrincipalSeeBishop|Confirmation required for absence route; authority depends on institute right.
+695|p2|mandatoryDismissalDefenseProcessGate|factsAndImputabilityProofs accusationAndProofsCommunicated defenseOpportunity signedActsAndResponses transmittedToSupremeModerator|factsAndImputabilityProofs and accusationAndProofsCommunicated and defenseOpportunity and signedActsAndResponses and transmittedToSupremeModerator|Procedural safeguards even on mandatory ground.
+696|p2|temporaryVowOtherDismissalGround|temporaryVows properLawLesserCause|temporaryVows and properLawLesserCause|Lower gravity allowed by proper law; process still required.
+697|main|firstDismissalWarningGate|majorSuperior councilHeard proofsCollected writtenOrTwoWitnesses explicitThreat groundsStated defenseOpportunity|majorSuperior and councilHeard and proofsCollected and writtenOrTwoWitnesses and explicitThreat and groundsStated and defenseOpportunity|First warning after decision to commence process.
+697|main|dismissalActsTransmissionGate|secondWarningIneffective councilFindsIncorrigibility defensesInsufficient elapsedDays:n signedActsAndResponses|secondWarningIneffective and councilFindsIncorrigibility and defensesInsufficient and elapsedDays >= 15 and signedActsAndResponses|Transmission only after final warning interval and required assessments.
+700|main|dismissalNoticeForceGate|decreeValid notificationReceived recoursePending|decreeValid and notificationReceived and not recoursePending|2023 rule: force upon notice, suspensive recourse distinguished from underlying validity.
+700|main|dismissalDecreeRecourseContentGate|statesRecourseRight statesThirtyDays statesNoPrior1734Petition|statesRecourseRight and statesThirtyDays and statesNoPrior1734Petition|2023 recourse information needed for validity; interpretation of exact notice content external.
+701|main|dismissalVowAndMembershipEffect|legitimateDismissal effective|legitimateDismissal and effective|Vows and profession-derived rights/duties cease by law; orders remain distinct.
+702|p1|departurePastWorkClaimBar|legitimatelyDepartedOrDismissed claimForWorkAsMember|legitimatelyDepartedOrDismissed and claimForWorkAsMember|No claim under this canon for prior work; equity/charity duty and other applicable law separate.
+713|p1|secularMemberApostolicDuty|secularInstituteMember|secularInstituteMember|Consecration expressed in apostolate.
+713|p3|secularClericApostolicDuty|secularInstituteCleric|secularInstituteCleric|Witness in presbyterium and sacred ministry.
+719|p2|secularDailyEucharistIfPossible|secularInstituteMember dailyCelebrationPossible|secularInstituteMember and dailyCelebrationPossible|Daily if possible, source of consecrated life.
+719|p3|secularPenanceFreedomDuty|secularInstituteMember|secularInstituteMember|Free approach and frequent reception.
+719|p4|secularConscienceDirectionFreedom|secularInstituteMember|secularInstituteMember|Freely seek necessary direction, even from moderators if desired.
+721|p1i1|secularProbationAgeInvalidity|age:n|age < 18|Age of majority under c.97.
+721|p1i2|secularProbationPriorBondInvalidity|existingSacredBondOrSocietyIncorporation|existingSacredBondOrSocietyIncorporation|Existing bond/institution ground.
+721|p1i3|secularProbationMarriageInvalidity|subsistingMarriage|subsistingMarriage|Spouse while marriage subsists.
+721|p2|secularAdditionalInvalidatingCondition|constitutionInvalidatingCondition breached|constitutionInvalidatingCondition and breached|Additional invalidating conditions if constitution specifies.
+721|p4|secularMaturitySuitabilityGate|necessaryMaturity|necessaryMaturity|Suitability condition; English §3 / Latin page §4 discrepancy; not automatically express invalidity.
+722|p1|secularVocationProbationPurpose|candidateInProbation|candidateInProbation|Formation in vocation and institute way of life.
+722|p2|secularCounselsApostolateFormationDuty|candidateInProbation|candidateInProbation|Counsels and evangelization adapted to institute.
+723|p3|secularPerpetualDefinitiveAdmissionDuty|temporaryIncorporationTermEnded suitable|temporaryIncorporationTermEnded and suitable|Perpetual or definitive admission; definitive temporary bonds renewed.
+723|p4|definitivePerpetualEquivalence|definitiveIncorporation juridicEffectSpecifiedInConstitutions|definitiveIncorporation and juridicEffectSpecifiedInConstitutions|Equivalent only for specified juridic effects.
+724|p2|secularDivineHumanFormationDuty|secularInstituteMember|secularInstituteMember|Simultaneous divine and human formation; moderator care.
+726|p1|secularDepartureAtTerm|temporaryIncorporationTermEnded memberWishesLeave|temporaryIncorporationTermEnded and memberWishesLeave|Free departure when term ends.
+726|p1|secularRenewalExclusionGate|temporaryIncorporationTermEnded majorModerator councilHeard justCause|temporaryIncorporationTermEnded and majorModerator and councilHeard and justCause|Distinct from midterm indult.
+727|p2|secularClericDeparture693Gate|clericIncardinatedInInstitute canon693Observed|clericIncardinatedInInstitute and canon693Observed|c.693 restriction preserved.
+729|main|secularAutomaticDismissalGround2019|notoriousFaithDefection marriageAttempt|notoriousFaithDefection or marriageAttempt|2019 c.694 §1 nn.1–2 only; twelve-month absence not automatically imported.
+731|p2|societyCounselsBondRoute|societyOfApostolicLife constitutionalCounselsBond|societyOfApostolicLife and constitutionalCounselsBond|Some societies assume counsels; not religious vows by definition.
+733|p2|societyOratoryRight|bishopConsentToHouseErection|bishopConsentToHouseErection|Right to at least an oratory for Eucharist celebration/reservation.
+735|p1|societyProperLawAdmissionNormDuty|societyOfApostolicLife|societyOfApostolicLife|Admission, probation, incorporation and formation under proper law.
+735|p3|societyFormationAdaptationDuty|societyOfApostolicLife|societyOfApostolicLife|Proper law sets doctrinal, spiritual and apostolic formation suited to mission.
+736|p2|societyHolyOrdersFormationLawDuty|societyClericInFormation|societyClericInFormation|Observe norms for secular clergy while respecting society's nature.
+741|p1|societyPropertyCapacityGate|societyOrPartOrHouse constitutionalExclusion|societyOrPartOrHouse and not constitutionalExclusion|Society is juridic person; parts/houses conditional; Book V and specified norms apply.
+744|p2|societyInstituteCrossTransferGate|transferBetweenSocietyAndInstitute holySeePermission mandatesObserved|transferBetweenSocietyAndInstitute and holySeePermission and mandatesObserved|Permission reserved to Holy See.
