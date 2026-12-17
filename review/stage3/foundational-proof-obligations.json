@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "obligations": [
+    {
+      "id": "P1",
+      "statement": "physical and juridic SubjectId constructors are disjoint",
+      "stage": "3E"
+    },
+    {
+      "id": "P2",
+      "statement": "legacy identity adapter round trip on supported keys",
+      "stage": "3E"
+    },
+    {
+      "id": "P3",
+      "statement": "well-formed intervals have ordered endpoints",
+      "stage": "3E"
+    },
+    {
+      "id": "P4",
+      "statement": "evidence support and refutation can coexist without deriving an arbitrary objective proposition",
+      "stage": "3E"
+    },
+    {
+      "id": "P5",
+      "statement": "officeholder and delegation evidence never implies competence without scope premises",
+      "stage": "4"
+    },
+    {
+      "id": "P6",
+      "statement": "validity does not imply liceity and liceity does not imply validity by type construction",
+      "stage": "4"
+    },
+    {
+      "id": "P7",
+      "statement": "each migrated Bool adapter agrees with its old rule on its explicitly finite domain",
+      "stage": "migration"
+    },
+    {
+      "id": "P8",
+      "statement": "version selection requires explicit source and applicability evidence",
+      "stage": "5"
+    }
+  ],
+  "policy": "No sorry, admit, or local axioms in production proofs.",
+  "stage3e_status": "implemented_foundational_subset",
+  "implementation_namespace": "CanonLaw.Ontology",
+  "implementation_modules": [
+    "Core.Identity",
+    "Core.Time",
+    "Core.Subjects",
+    "Core.Acts",
+    "Core.Relations",
+    "Core.Evidence",
+    "Core.Standards",
+    "Sources.Identity"
+  ]
+}

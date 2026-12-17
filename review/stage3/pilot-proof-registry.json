@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "stage": "3G",
+  "module": "CanonLaw.Review.Stage3GPilots",
+  "pilots": [
+    {
+      "domain": "age_and_capacity",
+      "context": "AgeCase",
+      "provisions": ["CIC 1983 c.97", "c.98", "c.99", "c.1322", "c.1323 n.1", "c.1324 §1 n.4"],
+      "theorems": ["adult_age_feeds_97_98", "age_brackets_do_not_overlap", "adult_assimilation_without_infant_age", "penal_age_thresholds_partition_minor"],
+      "interaction": "One supplied completed-year age feeds majority, capacity fragment, penal exemption and mitigation; adult assimilation remains separate from infant age.",
+      "deferred": "Birth-to-age calendar reckoning and full capacity judgment."
+    },
+    {
+      "domain": "kinship_and_affinity",
+      "context": "KinshipCase",
+      "provisions": ["CIC 1983 cc.108-109", "c.1078 §3"],
+      "theorems": ["raw_collateral_measure_and_boolean_example", "collateral_degree_symmetric"],
+      "interaction": "The same supplied genealogical line determines degree; a classified second-degree case enters the existing local nondispensability and dispensation fragments.",
+      "deferred": "Genealogy verification, line-kind correspondence to FactualModel, and legal impediment applicability."
+    },
+    {
+      "domain": "marriage",
+      "context": "MarriageCase",
+      "provisions": ["CIC 1983 cc.1057, 1073, 1078, 1083, 1108"],
+      "theorems": ["marriage_age_and_form_independent", "marriage_shared_case", "marriage_unknown_dispensation_not_negative", "marriage_conflicting_claims_without_finding"],
+      "interaction": "Two parties, one act and consent event carry independent age, consent, form, impediment and dispensation inputs; conflict does not establish a finding.",
+      "deferred": "Consent adjudication, impediment scope, competent dispensation, validity and source-version selection."
+    },
+    {
+      "domain": "office_and_authority",
+      "context": "OfficeCase",
+      "provisions": ["CIC 1983 cc.129, 131, 145"],
+      "theorems": ["officeholder_and_delegation_are_distinct", "officeholding_does_not_supply_legal_qualification", "officeholding_is_time_specific", "office_shared_case"],
+      "interaction": "One person, office, jurisdiction and instant index officeholding, ordination and delegation facts; legal qualification still requires a separate classified premise.",
+      "deferred": "Territorial/personal scope, title to office, delegation chain, burden and competence judgment."
+    },
+    {
+      "domain": "penal_responsibility",
+      "context": "PenalCase",
+      "provisions": ["CIC 1983 cc.1322, 1323 nn.1,4, 1324 §1 nn.4,5"],
+      "theorems": ["penal_age_thresholds_partition_minor", "penal_fear_routes_separate", "penal_shared_case", "unknown_imputability_stays_unknown"],
+      "interaction": "One accused person, alleged act and instant carry age, fear, imputability and evidence inputs into distinct exemption and mitigation fragments.",
+      "deferred": "Offence definition, imputation standard, exemptions/mitigation adjudication, sanctions and legislative applicability."
+    }
+  ]
+}

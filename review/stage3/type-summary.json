@@ -1,0 +1,20 @@
+{
+  "project_constants": 9425,
+  "declaration_kinds": {
+    "abbrev": 904,
+    "theorem": 3711,
+    "definition": 4523,
+    "constructor": 161,
+    "recursor": 63,
+    "structure": 31,
+    "inductive": 32
+  },
+  "structures": 31,
+  "non_structure_inductives": 32,
+  "potential_type_aliases": 94,
+  "prop_valued_definitions": 11,
+  "core_namespace_declarations": 0,
+  "boundary_constants_examined": 253,
+  "boundary_constants_resolved": 253,
+  "semantic_review_complete": false
+}

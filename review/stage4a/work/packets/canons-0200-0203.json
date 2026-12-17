@@ -1,0 +1,1160 @@
+{
+  "scope": "private local research; witness-specific; not law in force",
+  "contract_sha256": "0cc1e69c75db648b3fa77a6df56679e6873d7df56af7d88ccb5d74112d883bad",
+  "inventory_sha256": "7f3a924e45980df30b69389034885a26b996d8d7497a1bf5ab6fa3402ad79f36",
+  "canons": [
+    200,
+    201,
+    202,
+    203
+  ],
+  "candidates": [
+    {
+      "name": "CanonLaw.BookI.Canon200.defaultTimeRules",
+      "canon": 200,
+      "short_name": "defaultTimeRules",
+      "lean_file": "CanonLaw/BookI/Canon200.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "expressDifferentLaw",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "not expressDifferentLaw",
+      "lean_expression": "(!expressDifferentLaw)",
+      "intended_meaning": "Default computation rules, express contrary law reserved.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:200:main",
+          "canon": 200,
+          "provision": "main",
+          "source": {
+            "latin_sha256": "3c345ad32563e89b57839d07cd7068cb6cf24976fadac9eef08b7497af1a005b",
+            "english_sha256": "d912bb5d707b76d62278e7db8ae7ed7eab30394aba07d8f3d1b0ff7888f5f9d5",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Reviewed source-linked local rules. Specific facts, scope and exceptions in declaration comments; complete legal consequences and cross-canon precedence not established.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "af9092fecf01e65b6d84413b59e2c58e1d53a9a04899577121c3d1518fdc14f1",
+      "identity_proxy": false,
+      "negated_identity_proxy": true,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon201.usefulTimeRuns",
+      "canon": 201,
+      "short_name": "usefulTimeRuns",
+      "lean_file": "CanonLaw/BookI/Canon201.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "aware",
+          "type": "Bool"
+        },
+        {
+          "name": "ableToAct",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "aware and ableToAct",
+      "lean_expression": "(aware && ableToAct)",
+      "intended_meaning": "§2: useful time does not run in ignorance or inability; classified intervals.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:201:p2",
+          "canon": 201,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9",
+            "english_sha256": "b38b2a5fee9c8f1557364804ae60838d0b2e5393673dd163a7d24da18d9a0100",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Ignorance or inability stops useful time; classified interval.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon201.usefulTimeRuns_blocked",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon201.lean",
+          "line": 20,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 1,
+      "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon201.continuousTimeClassification",
+      "canon": 201,
+      "short_name": "continuousTimeClassification",
+      "lean_file": "CanonLaw/BookI/Canon201.lean",
+      "line": 25,
+      "inputs": [
+        {
+          "name": "uninterrupted",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "uninterrupted",
+      "lean_expression": "uninterrupted",
+      "intended_meaning": "§1: continuous time has no interruption.",
+      "category_hints": [
+        "temporal",
+        "status"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:201:p1",
+          "canon": 201,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "28d4933dc8cf994ccd08408133a7da3fa347a3886a56dabb3c4c5287ad14ac9e",
+            "english_sha256": "ff94932e9c20af16d58d5f8d6fdc48727702799454269ca91a3e01242cf526dc",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Uninterrupted time.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+      "identity_proxy": true,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.calendarRequired",
+      "canon": 202,
+      "short_name": "calendarRequired",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "continuous",
+          "type": "Bool"
+        },
+        {
+          "name": "expresslyCalendar",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "continuous or expresslyCalendar",
+      "lean_expression": "(continuous || expresslyCalendar)",
+      "intended_meaning": "§1–2: month/year calendar computation where continuous or stipulated.",
+      "category_hints": [
+        "obligation"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        },
+        {
+          "id": "CIC:202:p2",
+          "canon": 202,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "ef62d2c5d382217c1abc67d5eac1e482de9210a5f3d030c53ad0b78e5ef378d9",
+            "english_sha256": "cf4c8e6311ff54bedbc6d3e52c66bf35546609ade10eed8b99653c71f0395316",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Continuous months/years always calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon202.calendarRequired_sufficient",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon202.lean",
+          "line": 20,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 3,
+      "shape_id": "eee6f5c47830dea95207443885407beaa3d0b554da7cdd6f1f710062f4a499a3",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.ordinaryDayHours",
+      "canon": 202,
+      "short_name": "ordinaryDayHours",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 25,
+      "inputs": [
+        {
+          "name": "hours",
+          "type": "Nat"
+        },
+        {
+          "name": "expressDifferent",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "hours == 24 and not expressDifferent",
+      "lean_expression": "((decide (hours = 24)) && (!expressDifferent))",
+      "intended_meaning": "§1: default day 24 continuous hours; ordinary midnight start separate.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 6,
+      "grid_assignments": 42,
+      "positive_assignments": 1,
+      "shape_id": "ec5ba248f02b00a49a7199517b2a603a68c1d9c71cd25d109d41cba0cc517a06",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.ordinaryWeekDays",
+      "canon": 202,
+      "short_name": "ordinaryWeekDays",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 29,
+      "inputs": [
+        {
+          "name": "days",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "days == 7",
+      "lean_expression": "(decide (days = 7))",
+      "intended_meaning": "§1: week seven days.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 1,
+      "shape_id": "4e17092cdc620fcc7ff8b8f5af63b155d9814dda3474f172a36aef45098952a8",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.ordinaryNoncalendarMonthDays",
+      "canon": 202,
+      "short_name": "ordinaryNoncalendarMonthDays",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 33,
+      "inputs": [
+        {
+          "name": "days",
+          "type": "Nat"
+        },
+        {
+          "name": "continuous",
+          "type": "Bool"
+        },
+        {
+          "name": "calendarSpecified",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "days == 30 and not (continuous or calendarSpecified)",
+      "lean_expression": "((decide (days = 30)) && (!(continuous || calendarSpecified)))",
+      "intended_meaning": "§1–2: non-calendar month 30 days; continuous month always calendar.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 8,
+      "grid_assignments": 76,
+      "positive_assignments": 1,
+      "shape_id": "7a3b40f5e9c2474eda8e631cec58cb4253b30d703e785b9c8a5ffa5a23f081a1",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.ordinaryNoncalendarYearDays",
+      "canon": 202,
+      "short_name": "ordinaryNoncalendarYearDays",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 37,
+      "inputs": [
+        {
+          "name": "days",
+          "type": "Nat"
+        },
+        {
+          "name": "continuous",
+          "type": "Bool"
+        },
+        {
+          "name": "calendarSpecified",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "days == 365 and not (continuous or calendarSpecified)",
+      "lean_expression": "((decide (days = 365)) && (!(continuous || calendarSpecified)))",
+      "intended_meaning": "§1–2: non-calendar year 365 days; continuous year always calendar.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 8,
+      "grid_assignments": 84,
+      "positive_assignments": 1,
+      "shape_id": "cae01159a2d51903409a122ae90ae4dc79b4ad9d451528be0e45809d574ca791",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon202.midnightStartDefault",
+      "canon": 202,
+      "short_name": "midnightStartDefault",
+      "lean_file": "CanonLaw/BookI/Canon202.lean",
+      "line": 41,
+      "inputs": [
+        {
+          "name": "expressOtherStart",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "not expressOtherStart",
+      "lean_expression": "(!expressOtherStart)",
+      "intended_meaning": "§1: day begins midnight absent express alternative.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:202:p1",
+          "canon": 202,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+            "english_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "24 hours midnight default, 7 days week, 30/365 default unless calendar.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "af9092fecf01e65b6d84413b59e2c58e1d53a9a04899577121c3d1518fdc14f1",
+      "identity_proxy": false,
+      "negated_identity_proxy": true,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon203.includeInitialDay",
+      "canon": 203,
+      "short_name": "includeInitialDay",
+      "lean_file": "CanonLaw/BookI/Canon203.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "beginsAtStartOfDay",
+          "type": "Bool"
+        },
+        {
+          "name": "expressOtherwise",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "beginsAtStartOfDay or expressOtherwise",
+      "lean_expression": "(beginsAtStartOfDay || expressOtherwise)",
+      "intended_meaning": "§1: default exclusion of first day; express inclusion classified.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:203:p1",
+          "canon": 203,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a",
+            "english_sha256": "4862f7c80191c0e6b6ee96f6bb9ec6cf98b22b49091f1b4c8996191067f3ba86",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "First day excluded unless coincides with day start or express contrary.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon203.includeInitialDay_sufficient",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon203.lean",
+          "line": 20,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 3,
+      "shape_id": "eee6f5c47830dea95207443885407beaa3d0b554da7cdd6f1f710062f4a499a3",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon203.includeFinalDay",
+      "canon": 203,
+      "short_name": "includeFinalDay",
+      "lean_file": "CanonLaw/BookI/Canon203.lean",
+      "line": 25,
+      "inputs": [
+        {
+          "name": "contraryEstablished",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "not contraryEstablished",
+      "lean_expression": "(!contraryEstablished)",
+      "intended_meaning": "§2: default inclusion of final day; calendar endpoint computation separate.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:203:p2",
+          "canon": 203,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+            "english_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Final day included default, corresponding number/month-end; actual calendar model pending.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "af9092fecf01e65b6d84413b59e2c58e1d53a9a04899577121c3d1518fdc14f1",
+      "identity_proxy": false,
+      "negated_identity_proxy": true,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon203.missingCorrespondingDayMonthEnd",
+      "canon": 203,
+      "short_name": "missingCorrespondingDayMonthEnd",
+      "lean_file": "CanonLaw/BookI/Canon203.lean",
+      "line": 29,
+      "inputs": [
+        {
+          "name": "monthsOrYears",
+          "type": "Bool"
+        },
+        {
+          "name": "correspondingDayMissing",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "monthsOrYears and correspondingDayMissing",
+      "lean_expression": "(monthsOrYears && correspondingDayMissing)",
+      "intended_meaning": "§2: final day end of month when corresponding day missing; actual calendar arithmetic separate.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:203:p2",
+          "canon": 203,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+            "english_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Final day included default, corresponding number/month-end; actual calendar model pending.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon203.missingCorrespondingDayMonthEnd_blocked",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon203.lean",
+          "line": 35,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 1,
+      "shape_id": "21b4f0b73aac1723ac6b7f6fc3f162a77128654d9ac80e3b649ca09ed63e2a13",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    }
+  ],
+  "witnesses": [
+    {
+      "provision_id": "CIC:200:main",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "3c345ad32563e89b57839d07cd7068cb6cf24976fadac9eef08b7497af1a005b",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 85,
+      "span_sha256": "3c345ad32563e89b57839d07cd7068cb6cf24976fadac9eef08b7497af1a005b",
+      "anchor": {
+        "provision_id": "CIC:200:main",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "3c345ad32563e89b57839d07cd7068cb6cf24976fadac9eef08b7497af1a005b",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 85,
+        "span_sha256": "3c345ad32563e89b57839d07cd7068cb6cf24976fadac9eef08b7497af1a005b"
+      },
+      "text": "Nisi aliud expresse iure caveatur, tempus supputetur ad normam canonum qui sequuntur.",
+      "original_span": {
+        "start": 64017,
+        "end": 64114,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:200:main",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "d912bb5d707b76d62278e7db8ae7ed7eab30394aba07d8f3d1b0ff7888f5f9d5",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 114,
+      "span_sha256": "d912bb5d707b76d62278e7db8ae7ed7eab30394aba07d8f3d1b0ff7888f5f9d5",
+      "anchor": {
+        "provision_id": "CIC:200:main",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "d912bb5d707b76d62278e7db8ae7ed7eab30394aba07d8f3d1b0ff7888f5f9d5",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 114,
+        "span_sha256": "d912bb5d707b76d62278e7db8ae7ed7eab30394aba07d8f3d1b0ff7888f5f9d5"
+      },
+      "text": "Unless the law expressly provides otherwise, time is to be computed according to the norm of the following canons.",
+      "original_span": {
+        "start": 155,
+        "end": 279,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:201:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "28d4933dc8cf994ccd08408133a7da3fa347a3886a56dabb3c4c5287ad14ac9e",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 65,
+      "span_sha256": "28d4933dc8cf994ccd08408133a7da3fa347a3886a56dabb3c4c5287ad14ac9e",
+      "anchor": {
+        "provision_id": "CIC:201:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "28d4933dc8cf994ccd08408133a7da3fa347a3886a56dabb3c4c5287ad14ac9e",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 65,
+        "span_sha256": "28d4933dc8cf994ccd08408133a7da3fa347a3886a56dabb3c4c5287ad14ac9e"
+      },
+      "text": "Tempus continuum intellegitur quod nullam patitur interruptionem.",
+      "original_span": {
+        "start": 64114,
+        "end": 64328,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:201:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "ff94932e9c20af16d58d5f8d6fdc48727702799454269ca91a3e01242cf526dc",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 70,
+      "span_sha256": "ff94932e9c20af16d58d5f8d6fdc48727702799454269ca91a3e01242cf526dc",
+      "anchor": {
+        "provision_id": "CIC:201:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "ff94932e9c20af16d58d5f8d6fdc48727702799454269ca91a3e01242cf526dc",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 70,
+        "span_sha256": "ff94932e9c20af16d58d5f8d6fdc48727702799454269ca91a3e01242cf526dc"
+      },
+      "text": "Continuous time is understood as that which undergoes no interruption.",
+      "original_span": {
+        "start": 279,
+        "end": 524,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:201:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 126,
+      "span_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9",
+      "anchor": {
+        "provision_id": "CIC:201:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 126,
+        "span_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9"
+      },
+      "text": "Tempus utile intellegitur quod ita ius suum exercenti aut per sequenti competit, ut ignoranti aut agere non valenti noncurrat.",
+      "original_span": {
+        "start": 64114,
+        "end": 64328,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:201:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "b38b2a5fee9c8f1557364804ae60838d0b2e5393673dd163a7d24da18d9a0100",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 156,
+      "span_sha256": "b38b2a5fee9c8f1557364804ae60838d0b2e5393673dd163a7d24da18d9a0100",
+      "anchor": {
+        "provision_id": "CIC:201:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "b38b2a5fee9c8f1557364804ae60838d0b2e5393673dd163a7d24da18d9a0100",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 156,
+        "span_sha256": "b38b2a5fee9c8f1557364804ae60838d0b2e5393673dd163a7d24da18d9a0100"
+      },
+      "text": "Useful time is understood as that which a person has to exercise or to pursue a right, so that it does not run for a person who is unaware or unable to act.",
+      "original_span": {
+        "start": 279,
+        "end": 524,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:202:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 269,
+      "span_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+      "anchor": {
+        "provision_id": "CIC:202:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 269,
+        "span_sha256": "f0561d95ad6f4d0fd2f366a9a2c689371013e5907f38aceec6e14cb26a60e7ba"
+      },
+      "text": "In iure, dies intellegitur spatium constans 24 horis continuo supputandis, et incipit a media nocte, nisi aliud expresse caveatur; hebdomada spatium 7 dierum; mensis spatium 30 et annus spatium 365 dierum, nisi mensis et annus dicantur sumendi prout sunt in calendario.",
+      "original_span": {
+        "start": 64328,
+        "end": 64706,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:202:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 311,
+      "span_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+      "anchor": {
+        "provision_id": "CIC:202:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 311,
+        "span_sha256": "5a117cf27a0b63e13fe45d76ac9a0b9cbfe58cd1ea000b6fb6a42bb8ce42fada"
+      },
+      "text": "In law, a day is understood as a period consisting of 24 continuous hours and begins at midnight unless other provision is expressly made; a week is a period of 7 days; a month is a period of 30 days, and a year is a period of 365 days unless a month and a year are said to be taken as they are in the calendar.",
+      "original_span": {
+        "start": 524,
+        "end": 945,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:202:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "ef62d2c5d382217c1abc67d5eac1e482de9210a5f3d030c53ad0b78e5ef378d9",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 86,
+      "span_sha256": "ef62d2c5d382217c1abc67d5eac1e482de9210a5f3d030c53ad0b78e5ef378d9",
+      "anchor": {
+        "provision_id": "CIC:202:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "ef62d2c5d382217c1abc67d5eac1e482de9210a5f3d030c53ad0b78e5ef378d9",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 86,
+        "span_sha256": "ef62d2c5d382217c1abc67d5eac1e482de9210a5f3d030c53ad0b78e5ef378d9"
+      },
+      "text": "Prout sunt in calendario semper sumendi sunt mensis et annus, si tempus est continuum.",
+      "original_span": {
+        "start": 64328,
+        "end": 64706,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:202:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "cf4c8e6311ff54bedbc6d3e52c66bf35546609ade10eed8b99653c71f0395316",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 91,
+      "span_sha256": "cf4c8e6311ff54bedbc6d3e52c66bf35546609ade10eed8b99653c71f0395316",
+      "anchor": {
+        "provision_id": "CIC:202:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "cf4c8e6311ff54bedbc6d3e52c66bf35546609ade10eed8b99653c71f0395316",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 91,
+        "span_sha256": "cf4c8e6311ff54bedbc6d3e52c66bf35546609ade10eed8b99653c71f0395316"
+      },
+      "text": "If time is continuous, a month and a year must always be taken as they are in the calendar.",
+      "original_span": {
+        "start": 524,
+        "end": 945,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:203:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 118,
+      "span_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a",
+      "anchor": {
+        "provision_id": "CIC:203:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 118,
+        "span_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a"
+      },
+      "text": "Dies a quo non computatur in termino, nisi huius initium coincidat cum inito diei aut aliud expresse in iure caveatur.",
+      "original_span": {
+        "start": 64706,
+        "end": 65108,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:203:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "4862f7c80191c0e6b6ee96f6bb9ec6cf98b22b49091f1b4c8996191067f3ba86",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 156,
+      "span_sha256": "4862f7c80191c0e6b6ee96f6bb9ec6cf98b22b49091f1b4c8996191067f3ba86",
+      "anchor": {
+        "provision_id": "CIC:203:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "4862f7c80191c0e6b6ee96f6bb9ec6cf98b22b49091f1b4c8996191067f3ba86",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 156,
+        "span_sha256": "4862f7c80191c0e6b6ee96f6bb9ec6cf98b22b49091f1b4c8996191067f3ba86"
+      },
+      "text": "The initial day ( a quo ) is not computed in the total unless its beginning coincides with the beginning of the day or the law expressly provides otherwise.",
+      "original_span": {
+        "start": 945,
+        "end": 1432,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:203:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 262,
+      "span_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+      "anchor": {
+        "provision_id": "CIC:203:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 262,
+        "span_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad"
+      },
+      "text": "Nisi contrarium statuatur, dies ad quem computatur in termino, qui, si tempus constet uno vel pluribus mensibus aut annis, una vel pluribus hebdomadis, finitur expleto ultimo die eiusdem numeri aut, si mensis die eiusdem numeri careat, expleto ultimo die mensis.",
+      "original_span": {
+        "start": 64706,
+        "end": 65108,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:203:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "start": 0,
+      "end": 313,
+      "span_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f",
+      "anchor": {
+        "provision_id": "CIC:203:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "start": 0,
+        "end": 313,
+        "span_sha256": "92a43b2bb0ea1f2dc3da2e2fe592de91ba598d68756c14cf009866ca739be71f"
+      },
+      "text": "Unless the contrary is established, the final day ( ad quem ) is computed in the total which, if the time consists of one or more months or years, or one or more weeks, is reached at the end of the last day of the same number or, if a month lacks a day of the same number, at the end of the last day of the month.",
+      "original_span": {
+        "start": 945,
+        "end": 1432,
+        "coordinate": "normalized_page_text"
+      }
+    }
+  ],
+  "missing_candidate_witness_hashes": [],
+  "dependency_hints": []
+}

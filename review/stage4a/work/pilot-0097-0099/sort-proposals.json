@@ -1,0 +1,8 @@
+{
+  "Case": "Proposed shared coherent case context indexing model and instant, not a raw case identifier. Exact Lean representation must be bound to Stage 3; adapter must align all consumed facts and judgments.",
+  "Person": "Coherent person identity, not a string alone.",
+  "RightMatter": "Typed matter concerning a specific right/exercise and scope, not an arbitrary Boolean.",
+  "GuardianMatter": "Typed guardian appointment or powers matter, including specific subject and scope; distinguish appointment and authority, with overlap explicitly reviewed.",
+  "Jurisdiction": "Reviewed relevant jurisdiction and legal scope.",
+  "LegalAct": "Coherent legal decision/act identity and participants; not a raw Act."
+}

@@ -1,0 +1,525 @@
+[
+  {
+    "constructors": [
+      "CanonLaw.Versions.Version.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Versions.Version",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key",
+      "provision",
+      "effectiveDay",
+      "supersedes"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Amendment.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Amendment",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "instrument",
+      "promulgated",
+      "effective",
+      "affected",
+      "sourceUrl"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "ageAtOffence",
+      "expressAutomatic",
+      "offenceGround",
+      "externalViolation",
+      "graveImputability",
+      "culpableOrMalicious",
+      "habitualLackOfReason",
+      "negligenceOnlyWithoutProvision",
+      "otherExemptionEstablished",
+      "otherMandatoryMitigationEstablished",
+      "particularLawExcludesAutomatic"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.Foundations.PersonalStatus.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.Foundations.PersonalStatus",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "adult",
+      "actualInfant",
+      "deemedNonSelfResponsible",
+      "assimilatedToInfant"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Jurisdiction.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Jurisdiction",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.LocalJudgments.ActJudgment.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.LocalJudgments.ActJudgment",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "validity",
+      "liceity"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Condition.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Condition",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "description"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.BooksIIVII.AlienationCase.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "covered",
+      "competentPermissionRequired",
+      "competentPermissionGranted",
+      "aboveMaximum",
+      "votiveGift",
+      "preciousForArtOrHistory",
+      "apostolicPermissionGranted",
+      "divisible",
+      "priorPartsOmitted"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Canon.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Canon",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "number",
+      "book",
+      "latin",
+      "english",
+      "latinUrl",
+      "englishUrl",
+      "clauses",
+      "sourceEditionCurrentVerified",
+      "latinWitnesses",
+      "englishWitnesses",
+      "latinVersionStatus",
+      "englishVersionStatus",
+      "versionAssessment",
+      "hierarchy",
+      "candidateAmendments"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Exception.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Exception",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "description"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.BooksIVVII.SentenceDefects.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "absoluteIncompetence",
+      "defenseDenied",
+      "missingReasons",
+      "wrongNumberJudges"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.Foundations.DecreeResponse.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.Foundations.DecreeResponse",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "negativeForRecourse",
+      "issueStillDue",
+      "repairDue"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.BookI.Canon3.CodeEffect.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.BookI.Canon3.CodeEffect",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "abrogates",
+      "derogates",
+      "continuesAsBefore"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.RoleAssignment.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.RoleAssignment",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "person",
+      "role"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Citation.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Citation",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "sourceCanon",
+      "target",
+      "surface",
+      "sourceUrl",
+      "language",
+      "structuralCheck",
+      "parseStatus"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.CanonRef.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.CanonRef",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "canon",
+      "paragraph",
+      "item"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.Foundations.CustomTransitionFacts.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "priorInForce",
+      "relation",
+      "reprobated",
+      "expressOther",
+      "centenary",
+      "immemorial",
+      "ordinaryJudgesCannotRemove"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.BooksIIVII.SharingFacts.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "sacrament",
+      "recipient",
+      "catholicMinister",
+      "necessityOrBenefit",
+      "dangerAvoided",
+      "catholicMinisterUnavailable",
+      "otherChurchSacramentValid",
+      "ownRequest",
+      "properlyDisposed",
+      "deathDanger",
+      "graveNeedJudged",
+      "ownMinisterUnavailable",
+      "catholicFaithOnSacrament",
+      "baptism861ExceptionEstablished"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.WitnessMeta.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.WitnessMeta",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key",
+      "versionHint",
+      "sourceUrl",
+      "textSha256",
+      "spanStart",
+      "spanEnd",
+      "languageStatus",
+      "editorial"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Clause.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Clause",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "identifier",
+      "latin",
+      "english",
+      "status",
+      "alignmentStatus",
+      "englishLanguageStatus"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Person.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Person",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.BookI.Canon4.Facts.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.BookI.Canon4.Facts",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "title",
+      "acquiredRight",
+      "privilege",
+      "beforeTransition",
+      "validBefore",
+      "apostolicGrant",
+      "inUse",
+      "revokedBefore",
+      "expressRevocation",
+      "contrary"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.Foundations.CustomFormationFacts.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "faithfulCommunity",
+      "capable",
+      "observedWithIntent",
+      "approvalAccordingToLaw",
+      "contraryDivine",
+      "contraryOrBeyond",
+      "reasonable",
+      "rejected",
+      "specialApproval",
+      "legitimate",
+      "continuous",
+      "years",
+      "futureProhibition",
+      "centenary",
+      "immemorial"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Penalty.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Penalty",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Review.Foundations.DispensationAssessment.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "authorityAndObjectGate",
+      "invalidOnCauseGround",
+      "illicitOnCauseGround"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.TimeInterval.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.TimeInterval",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "starts",
+      "ends"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Dispensation.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Dispensation",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key",
+      "issuer"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.JuridicPerson.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.JuridicPerson",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.BookI.Canon4.Title.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.BookI.Canon4.Title",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key",
+      "holder",
+      "origin",
+      "terms"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.JuridicAct.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.JuridicAct",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  },
+  {
+    "constructors": [
+      "CanonLaw.Office.mk"
+    ],
+    "kind": "structure",
+    "name": "CanonLaw.Office",
+    "result_kind": "Type_or_Sort",
+    "signature": "Type",
+    "structure_fields": [
+      "key"
+    ],
+    "type_dependencies": []
+  }
+]

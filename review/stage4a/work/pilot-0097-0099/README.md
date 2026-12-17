@@ -1,0 +1,3 @@
+# Canon 97 draft binding test
+
+Five symbol names mapped to the compiled adapter source; status remains bound_pending_review. The remaining symbols stay unbound. Original IR and review flags are unchanged. BindingProbe.lean uses the uploaded renderer's render_record function for three draft age propositions in a separate engineering probe, not the official reviewed-generation path. It checks their mathematical proofs plus five exact symbol signatures. Packet-only validation passed using the uploaded validator with its repository input loaders replaced by the packet data; this is not a full local validation. Lean compilation of the probe has not been performed here. No source or legal approval is asserted.

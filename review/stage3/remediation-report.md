@@ -1,0 +1,23 @@
+# Stage 3I remediation report
+
+This is a targeted response to the six Major findings and H07–H10 of the independent Stage 3H audit. It does not change the audit's FAIL decision or grant independent approval. `remediation-registry.json` gives a finding-by-finding account of each defect, correction, theorem, countermodel and limit. The independent reviewer must reassess it.
+
+## Changes
+
+`Core.Coherence` adds `CoherentFacts`, with a functional optional age assignment and event-time assignment. `occurrence_iff` ties event occurrence in the supplied `FactualModel` to the functional event assignment. Theorems `age_unique`, `event_unique` and `coherent_event_records_agree` establish same-model coherence. `actCoherent` checks the supplied act-to-celebration mapping; `relatedEvent` supplies a separate act-to-consent association checked by `MarriageCase`. No date-to-instant conversion or canonical age reckoning is supplied.
+
+`Core.ValidatedKinship` leaves `BookI.Kinship.measure` untouched. `ValidatedLine` adds a supplied irreflexive parent relation, checked parent paths from a common root, and distinct collateral endpoints. `self_collateral_rejected` blocks the audit's self-kin countermodel. `concreteSiblingLine` supplies a satisfiable parent model. `nonDispensableClassification` passes the validated line's measured kind and degree to the existing c.1078 local gate. This does not prove a real genealogy or decide an impediment.
+
+`Core.Evidence` adds typed `FactualClaim` content interpreted in a supplied factual model, polarized `FactualReport` and `FactualFinding`, and `TypedEvidenceModel`. `positive_finding_to_fact` requires an explicit soundness premise for accepted positive findings; reports alone do not supply it. `conflicting_reports_do_not_make_office_fact` supplies a constructive conflicting-evidence counterexample with an objective fact absent.
+
+`Core.Standards` adds explicit scope categories, evaluative standards and a separate competence assessment. `StandardAssessment` stores an outcome; `AssessmentRecord` separates occurrence from acceptance and requires an accepted assessment to have occurred; `StandardsInterface` keeps eventual legal satisfaction separately supplied. The original generic standards type remains available for compatibility, but the corrected interface is the one intended for future work. `supported_outcome_need_not_be_satisfied` demonstrates the separation without specifying substantive legal thresholds.
+
+`Stage3GPilots` now requires coherent age, marriage, office and penal case models. Marriage links the act to its celebration event and separately to its consent event, both parties as participants, both ages at the case instant and case time to the celebration event. Consent and celebration may differ in time. Penal cases similarly link the accused, act, event, participation, time and age. `KinshipCase` holds a `ValidatedLine`. `Stage3IRemediation` provides positive witnesses and rejection theorems. Earlier Stage 3G Boolean truth-table examples remain local illustrations; the new same-model and validated-line theorems are the integration results.
+
+The proof audit now inventories structure and inductive declaration heads, in addition to theorem, lemma, def, abbrev and opaque heads. It checks named source heads, not compiler-generated constructors, recursors, projections or derived instances as separate declarations. H08's lossy version-key projection is kept one-way. For H09, the new standards interface disallows an unspecified scope, while `Duration` remains distinct from an instant and `ActCircumstance` remains a label carrier with no inferred fact. H10's source, calendar, and legal-review tasks remain deferred.
+
+## Verification and limits
+
+`lake build` passed (1,792 jobs). The expanded `tools/audit.py` passed with 7,767 named source declarations, 3,333 theorems, zero violations and Lean inspection exit 0. The full regression suite passed all 58 existing tests and one new countermodel test (59 total). `results/Stage3ICountermodelRegression.lean` compiled; it reproduces raw countermodels and verifies corrected rejections and positive witnesses. `review/semantic-index.json` is JSON-equivalent to `HEAD` with 1,746 records and 4,135 candidate rules. No `CanonLaw/Book*` file changed. Logs are in `verification-logs/stage3i-*.log`.
+
+The corrected interfaces establish mathematical coherence for supplied models. They do not determine whether a factual report is admissible, whether a finding is legally sound, whether a standard is satisfied, or which legislative version applies. No Stage 4 or Stage 5 engine was implemented, and no law-in-force claim is made.

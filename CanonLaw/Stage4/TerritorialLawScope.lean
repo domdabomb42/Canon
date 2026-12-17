@@ -1,0 +1,149 @@
+import CanonLaw.Stage4.PersonsAndDomicile
+import CanonLaw.Stage4.LawPromulgationAndForce
+
+/-! Cc.12–13, local witnesses in
+`data/processed/reconciled-candidate-inventory.json`. Binding routes are
+conditional on an identified version's force at a place and time. A
+person's actual place, home, sustained residence, and traveler or transient
+status are kept distinct. No version is certified currently in force. -/
+namespace CanonLaw.Stage4.TerritorialLawScope
+
+open CanonLaw.Ontology
+open CanonLaw.Stage4.PersonsAndDomicile
+open CanonLaw.Stage4.LawPromulgationAndForce
+
+structure TerritorialLawCase where
+  law : VersionId
+  reach : LawReach
+  person : PhysicalPersonId
+  time : Instant
+  place : TerritoryId
+  presentPlace : PhysicalPersonId → Instant → TerritoryId
+  actuallyPresent : presentPlace person time = place
+  home : PlaceFacts
+  lawTerritory : TerritoryId
+  issuedFor : VersionId → PhysicalPersonId → Prop
+  inForceAt : VersionId → TerritoryId → Instant → Prop
+  actualResidence : PhysicalPersonId → TerritoryId → Instant → Prop
+  residenceImpliesPresence : ∀ p territory t,
+    actualResidence p territory t → presentPlace p t = territory
+  residenceMatchesHomeFacts : ∀ p territory t,
+    actualResidence p territory t ↔ home.resides p territory t
+  personallyDirected : VersionId → Prop
+  evidentPersonal : Option VersionId
+  identifiesPersonalException : VersionId → VersionId → Prop
+  personalRequiresEvidence : personallyDirected law →
+    ∃ witness, evidentPersonal = some witness ∧
+      identifiesPersonalException witness law
+  evidenceEstablishesPersonal : ∀ witness,
+    evidentPersonal = some witness →
+    identifiesPersonalException witness law → personallyDirected law
+  exceptionSurveyComplete : Prop
+  harmInHomeTerritory : VersionId → PhysicalPersonId → TerritoryId → Prop
+  publicOrder : VersionId → Prop
+  actFormalities : VersionId → Prop
+  immovableIn : VersionId → TerritoryId → Prop
+
+def BoundByCanon12p1 (c : TerritorialLawCase) : Prop :=
+  c.reach = .universal ∧ c.issuedFor c.law c.person ∧
+  c.inForceAt c.law c.place c.time
+
+def ExemptByCanon12p2 (c : TerritorialLawCase) : Prop :=
+  c.reach = .universal ∧
+  ¬ c.inForceAt c.law c.place c.time
+
+def BoundByCanon12p3 (c : TerritorialLawCase) : Prop :=
+  c.reach = .particular ∧ c.issuedFor c.law c.person ∧
+  (c.home.domicile c.person c.lawTerritory c.time ∨
+    c.home.quasiDomicile c.person c.lawTerritory c.time) ∧
+  c.actualResidence c.person c.lawTerritory c.time ∧
+  c.inForceAt c.law c.lawTerritory c.time
+
+def TerritorialPresumptionByCanon13p1
+    (c : TerritorialLawCase) : Prop :=
+  c.reach = .particular ∧ c.exceptionSurveyComplete ∧
+  ¬ (∃ witness, c.evidentPersonal = some witness ∧
+    c.identifiesPersonalException witness c.law)
+
+theorem presumed_territorial_law_is_not_established_personal
+    (c : TerritorialLawCase)
+    (territorial : TerritorialPresumptionByCanon13p1 c) :
+    ¬ c.personallyDirected c.law :=
+  fun personal => territorial.2.2 (c.personalRequiresEvidence personal)
+
+def TravelerAtDestination (c : TerritorialLawCase) : Prop :=
+  travelerAt c.home c.person c.place c.time
+
+def TravelerOwnLawExceptionByCanon13n1
+    (c : TerritorialLawCase) : Prop :=
+  c.reach = .particular ∧
+  c.place ≠ c.lawTerritory ∧
+  TravelerAtDestination c ∧
+  (c.harmInHomeTerritory c.law c.person c.lawTerritory ∨
+    c.personallyDirected c.law)
+
+def TravelerDestinationLawExceptionByCanon13n2
+    (c : TerritorialLawCase) : Prop :=
+  c.reach = .particular ∧ c.place = c.lawTerritory ∧
+  TravelerAtDestination c ∧
+  (c.publicOrder c.law ∨ c.actFormalities c.law ∨
+    c.immovableIn c.law c.place)
+
+def BoundTravelerByCanon13n1 (c : TerritorialLawCase) : Prop :=
+  TravelerOwnLawExceptionByCanon13n1 c ∧
+  c.issuedFor c.law c.person ∧
+  c.inForceAt c.law c.lawTerritory c.time
+
+def BoundTravelerByCanon13n2 (c : TerritorialLawCase) : Prop :=
+  TravelerDestinationLawExceptionByCanon13n2 c ∧
+  c.issuedFor c.law c.person ∧
+  c.inForceAt c.law c.place c.time
+
+def BoundTransientByCanon13p3 (c : TerritorialLawCase) : Prop :=
+  transientAt c.home c.person c.time ∧
+  c.inForceAt c.law c.place c.time ∧
+  c.issuedFor c.law c.person
+
+theorem universal_law_without_local_force_does_not_bind_by_canon12
+    (c : TerritorialLawCase)
+    (noLocalForce : ¬ c.inForceAt c.law c.place c.time) :
+    ¬ BoundByCanon12p1 c :=
+  fun bound => noLocalForce bound.2.2
+
+theorem canon12_particular_binding_requires_presence_in_law_territory
+    (c : TerritorialLawCase) (bound : BoundByCanon12p3 c) :
+    c.place = c.lawTerritory := by
+  have present := c.residenceImpliesPresence c.person c.lawTerritory
+    c.time bound.2.2.2.1
+  exact c.actuallyPresent.symm.trans present
+
+theorem traveler_absent_from_home_needs_harm_or_personal_law
+    (c : TerritorialLawCase)
+    (noHarm : ¬ c.harmInHomeTerritory c.law c.person c.lawTerritory)
+    (notPersonal : ¬ c.personallyDirected c.law) :
+    ¬ BoundTravelerByCanon13n1 c := by
+  intro bound
+  rcases bound.1.2.2.2 with harm | personal
+  · exact noHarm harm
+  · exact notPersonal personal
+
+theorem ordinary_destination_law_does_not_bind_traveler_by_canon13
+    (c : TerritorialLawCase)
+    (noOrder : ¬ c.publicOrder c.law)
+    (noFormality : ¬ c.actFormalities c.law)
+    (noImmovable : ¬ c.immovableIn c.law c.place) :
+    ¬ BoundTravelerByCanon13n2 c := by
+  intro bound
+  rcases bound.1.2.2.2 with order | formality | immovable
+  · exact noOrder order
+  · exact noFormality formality
+  · exact noImmovable immovable
+
+theorem transient_with_local_force_and_subject_scope_is_bound
+    (c : TerritorialLawCase)
+    (transient : transientAt c.home c.person c.time)
+    (force : c.inForceAt c.law c.place c.time)
+    (subject : c.issuedFor c.law c.person) :
+    BoundTransientByCanon13p3 c := ⟨transient, force, subject⟩
+
+end CanonLaw.Stage4.TerritorialLawScope

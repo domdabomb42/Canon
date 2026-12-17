@@ -1,0 +1,9 @@
+# Stage 3I countermodel regression
+
+The independent Stage 3H probe in `results/Stage3HAuditProbe.lean` demonstrated defects in unrestricted raw carriers. `results/Stage3ICountermodelRegression.lean` reproduces its three central mathematical shapes: two raw age records for one person and instant with ages five and thirty; two raw `Event` records with one ID and two times; and a self-collateral `Kinship.Line` of measured degree two. These raw objects remain representable for compatibility. The original probe's `AgeCase` constructor is superseded by a `RawAgeCase` in the regression file because `AgeCase` now requires a coherence proof.
+
+The corrected interfaces reject the same inputs. `incompatible_ages_rejected` rules out different ages under one `CoherentFacts`, person and instant. `same_event_id_two_times_rejected` rules out two occurrences for one ID in a coherent model. `self_collateral_rejected` rules out the raw self-collateral line as a `ValidatedLine`. `unrelated_celebration_rejected` and `unrelated_consent_rejected` make the separate act/event links mandatory. A typed positive and negative report pair can coexist while its office fact is false and no finding is accepted. A standards assessment can occur without accepted finding or legal satisfaction.
+
+Positive witnesses show the contracts are satisfiable: `positiveAgeCase`, `positiveMarriageCase`, `positiveOfficeCase`, and `positivePenalCase` share a concrete coherent model where relevant; `concreteSiblingLine` supplies a concrete irreflexive parent relation, common ancestor and two distinct children. Consent and celebration in the marriage witness occur at different instants. The targeted Lean regression compiles through `tests/test_stage3i_countermodels.py`.
+
+The version-key collision from H08 remains intentionally possible and is deferred to Stage 5 source correspondence. No test treats a raw carrier or an evidentiary report as a legal finding.

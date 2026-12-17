@@ -1,0 +1,1067 @@
+[
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.TransitionalCustomOutcome → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Jurisdiction.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Jurisdiction → CanonLaw.Jurisdiction → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Jurisdiction"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.ClauseStatus.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.ClauseStatus → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.ClauseStatus",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Canon.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Canon → CanonLaw.Canon → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Canon"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVI.DismissalOffence → CanonLaw.Review.BooksIIVI.DismissalOffence → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.DismissalOffence"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.LocalJudgments.ActJudgment.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.LocalJudgments.ActJudgment → CanonLaw.LocalJudgments.ActJudgment → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.LocalJudgments.ActJudgment"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BacklogIVVII.CertaintyDisposition → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Role.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Role → CanonLaw.Role → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Role"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIIVII.SharingFacts → CanonLaw.Review.BooksIIVII.SharingFacts → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.SharingFacts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Citation.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Citation → CanonLaw.Citation → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Citation"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Office.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Office → CanonLaw.Office → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Office"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVII.ForumScreen → CanonLaw.Review.BooksIIVII.ForumScreen → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.ForumScreen"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.WitnessMeta.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.WitnessMeta → CanonLaw.WitnessMeta → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.WitnessMeta"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Kinship.LineKind.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.BookI.Kinship.LineKind → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Kinship.LineKind",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.LocalJudgments.Evidence.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.LocalJudgments.Evidence → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.LocalJudgments.Evidence",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.TimeInterval.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.TimeInterval → CanonLaw.TimeInterval → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.TimeInterval"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.IgnoranceObject.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.IgnoranceObject → CanonLaw.Review.Foundations.IgnoranceObject → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.IgnoranceObject"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.LocalJudgments.Evidence.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.LocalJudgments.Evidence → CanonLaw.LocalJudgments.Evidence → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.LocalJudgments.Evidence"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.EvidenceKind.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.EvidenceKind → CanonLaw.EvidenceKind → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.EvidenceKind"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.Foundations.CustomTransitionFacts → CanonLaw.Review.Foundations.CustomTransitionFacts → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.CustomTransitionFacts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.InterpretationKind → CanonLaw.Review.Foundations.InterpretationKind → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.InterpretationKind"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Reading.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.BookI.Canon4.Reading → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Kinship.Line.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{Person : Type} → {motive : CanonLaw.BookI.Kinship.Line Person → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Kinship.Line",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIIVII.AlienationCase → CanonLaw.Review.BooksIIVII.AlienationCase → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.AlienationCase"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.RoleAssignment.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.RoleAssignment → CanonLaw.RoleAssignment → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.RoleAssignment"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Clause.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Clause → CanonLaw.Clause → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Clause"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Modality.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Modality → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Modality",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.CanonRef.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.CanonRef → CanonLaw.CanonRef → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.CanonRef"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon2.Conclusion.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.BookI.Canon2.Conclusion → CanonLaw.BookI.Canon2.Conclusion → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon2.Conclusion"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.MarriageCondition.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIIVII.MarriageCondition → CanonLaw.Review.BooksIIVII.MarriageCondition → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.MarriageCondition"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.RecipientClass.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVII.RecipientClass → CanonLaw.Review.BooksIIVII.RecipientClass → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.RecipientClass"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.RelationToLaw.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.RelationToLaw → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.RelationToLaw",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIVVII.SentenceDefects → CanonLaw.Review.BooksIVVII.SentenceDefects → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIVVII.SentenceDefects"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Reading.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.BookI.Canon4.Reading → CanonLaw.BookI.Canon4.Reading → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.IgnoranceObject.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.IgnoranceObject → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.IgnoranceObject",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Person.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Person → CanonLaw.Person → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Person"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.RepealJudgment.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.RepealJudgment → CanonLaw.Review.Foundations.RepealJudgment → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.RepealJudgment"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Modality.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Modality → CanonLaw.Modality → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Modality"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Title.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.BookI.Canon4.Title → CanonLaw.BookI.Canon4.Title → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Title"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Exception.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Exception → CanonLaw.Exception → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Exception"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.OfficeAndCapacity.RemovalGround → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ →\n  CanonLaw.Review.BacklogIVVII.CertaintyDisposition → CanonLaw.Review.BacklogIVVII.CertaintyDisposition → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.CertaintyDisposition"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Kinship.Line.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u →\n  {Person : Type} → CanonLaw.BookI.Kinship.Line Person → {Person' : Type} → CanonLaw.BookI.Kinship.Line Person' → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Kinship.Line"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Versions.Version.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Versions.Version → CanonLaw.Versions.Version → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Versions.Version"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVI.PrescriptionClass → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.BooksIIVI.PrescriptionClass → CanonLaw.Review.BooksIIVI.PrescriptionClass → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.PrescriptionClass"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.JuridicPerson.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.JuridicPerson → CanonLaw.JuridicPerson → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.JuridicPerson"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.RepealJudgment.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.RepealJudgment → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.RepealJudgment",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.DecreeResponse.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.Foundations.DecreeResponse → CanonLaw.Review.Foundations.DecreeResponse → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.DecreeResponse"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.JuridicAct.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.JuridicAct → CanonLaw.JuridicAct → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.JuridicAct"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Dispensation.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Dispensation → CanonLaw.Dispensation → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Dispensation"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVI.CensureStatus → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Facts.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.BookI.Canon4.Facts → CanonLaw.BookI.Canon4.Facts → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Facts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.OfficeAndCapacity.OfficeTitle → CanonLaw.Review.OfficeAndCapacity.OfficeTitle → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Amendment.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Amendment → CanonLaw.Amendment → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Amendment"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVI.DismissalOffence → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVII.RecourseStart → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Condition.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Condition → CanonLaw.Condition → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Condition"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.OfficeAndCapacity.OfficeTitle → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.InstrumentPriority → CanonLaw.Review.Foundations.InstrumentPriority → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.InstrumentPriority"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Penalty.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Penalty → CanonLaw.Penalty → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Penalty"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.BaptismEffect.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BacklogIVVII.BaptismEffect → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVII.PetitionDisposition → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Kinship.LineKind.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.BookI.Kinship.LineKind → CanonLaw.BookI.Kinship.LineKind → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Kinship.LineKind"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ →\n  CanonLaw.Review.BacklogIVVII.EucharisticDescription → CanonLaw.Review.BacklogIVVII.EucharisticDescription → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.EucharisticDescription"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.MarriageCondition.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVII.MarriageCondition → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.MarriageCondition",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Sacrament.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Sacrament → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Sacrament",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.RelationToLaw.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.RelationToLaw → CanonLaw.Review.Foundations.RelationToLaw → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.RelationToLaw"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.InstrumentPriority → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.InstrumentPriority",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Role.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Role → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Role",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.Foundations.CustomFormationFacts → CanonLaw.Review.Foundations.CustomFormationFacts → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.CustomFormationFacts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVI.CensureStatus → CanonLaw.Review.BooksIIVI.CensureStatus → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVI.CensureStatus"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u →\n  CanonLaw.Review.Foundations.DispensationAssessment → CanonLaw.Review.Foundations.DispensationAssessment → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.DispensationAssessment"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Sacrament.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Sacrament → CanonLaw.Sacrament → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Sacrament"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BacklogIVVII.EucharisticDescription → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVII.PetitionDisposition → CanonLaw.Review.BooksIIVII.PetitionDisposition → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.PetitionDisposition"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon3.CodeEffect.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.BookI.Canon3.CodeEffect → CanonLaw.BookI.Canon3.CodeEffect → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon3.CodeEffect"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.InterpretationKind → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.InterpretationKind",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.ActStatus.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.ActStatus → CanonLaw.ActStatus → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.ActStatus"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Holder.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.BookI.Canon4.Holder → CanonLaw.BookI.Canon4.Holder → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Holder"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.Foundations.IgnorancePresumption → CanonLaw.Review.Foundations.IgnorancePresumption → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.IgnorancePresumption"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.OfficeAndCapacity.RemovalGround → CanonLaw.Review.OfficeAndCapacity.RemovalGround → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.ActStatus.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.ActStatus → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.ActStatus",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.BookI.Canon4.Holder.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.BookI.Canon4.Holder → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Holder",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.EvidenceKind.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.EvidenceKind → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.EvidenceKind",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.Foundations.IgnorancePresumption → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.PersonalStatus.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort u → CanonLaw.Review.Foundations.PersonalStatus → CanonLaw.Review.Foundations.PersonalStatus → Sort u",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.PersonalStatus"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.ClauseStatus.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.ClauseStatus → CanonLaw.ClauseStatus → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.ClauseStatus"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ →\n  CanonLaw.Review.Foundations.TransitionalCustomOutcome →\n    CanonLaw.Review.Foundations.TransitionalCustomOutcome → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BacklogIVVII.BaptismEffect.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BacklogIVVII.BaptismEffect → CanonLaw.Review.BacklogIVVII.BaptismEffect → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BacklogIVVII.BaptismEffect"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVII.ForumScreen → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.RecipientClass.ctorElimType",
+    "result_kind": "Type_or_Sort",
+    "signature": "{motive : CanonLaw.Review.BooksIIVII.RecipientClass → Sort u} → Nat → Sort (max 1 u)",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.RecipientClass",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "abbrev",
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.noConfusionType",
+    "result_kind": "Type_or_Sort",
+    "signature": "Sort v✝ → CanonLaw.Review.BooksIIVII.RecourseStart → CanonLaw.Review.BooksIIVII.RecourseStart → Sort v✝",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.BooksIIVII.RecourseStart"
+    ]
+  }
+]

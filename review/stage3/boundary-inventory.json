@@ -1,0 +1,4517 @@
+[
+  {
+    "name": "CanonLaw.Canon",
+    "references": 59,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Canon.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Canon",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "number",
+        "book",
+        "latin",
+        "english",
+        "latinUrl",
+        "englishUrl",
+        "clauses",
+        "sourceEditionCurrentVerified",
+        "latinWitnesses",
+        "englishWitnesses",
+        "latinVersionStatus",
+        "englishVersionStatus",
+        "versionAssessment",
+        "hierarchy",
+        "candidateAmendments"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Canon.mk",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Canon.mk",
+      "result_kind": "other",
+      "signature": "Nat →\n  Nat →\n    String →\n      Option String →\n        String →\n          String →\n            Array CanonLaw.Clause →\n              Bool →\n                Array CanonLaw.WitnessMeta →\n                  Array CanonLaw.WitnessMeta → String → String → String → List String → List String → CanonLaw.Canon",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Nat",
+        "String",
+        "Option",
+        "Array",
+        "CanonLaw.Clause",
+        "Bool",
+        "CanonLaw.WitnessMeta",
+        "List",
+        "CanonLaw.Canon"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Clause",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Clause.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Clause",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "identifier",
+        "latin",
+        "english",
+        "status",
+        "alignmentStatus",
+        "englishLanguageStatus"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Clause.mk",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Clause.mk",
+      "result_kind": "other",
+      "signature": "String → Option String → Option String → CanonLaw.ClauseStatus → String → String → CanonLaw.Clause",
+      "structure_fields": [],
+      "type_dependencies": [
+        "String",
+        "Option",
+        "CanonLaw.ClauseStatus",
+        "CanonLaw.Clause"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.ClauseStatus.structuralOnly",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.ClauseStatus.structuralOnly",
+      "result_kind": "other",
+      "signature": "CanonLaw.ClauseStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.ClauseStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.WitnessMeta",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.WitnessMeta.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.WitnessMeta",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "key",
+        "versionHint",
+        "sourceUrl",
+        "textSha256",
+        "spanStart",
+        "spanEnd",
+        "languageStatus",
+        "editorial"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.WitnessMeta.mk",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.WitnessMeta.mk",
+      "result_kind": "other",
+      "signature": "String → String → String → String → Nat → Nat → String → Bool → CanonLaw.WitnessMeta",
+      "structure_fields": [],
+      "type_dependencies": [
+        "String",
+        "Nat",
+        "Bool",
+        "CanonLaw.WitnessMeta"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Canon.number",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Canon.number",
+      "result_kind": "other",
+      "signature": "CanonLaw.Canon → Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Canon",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version",
+    "references": 26,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Versions.Version.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Versions.Version",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "key",
+        "provision",
+        "effectiveDay",
+        "supersedes"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts",
+    "references": 24,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Canon4.Facts.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.BookI.Canon4.Facts",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "title",
+        "acquiredRight",
+        "privilege",
+        "beforeTransition",
+        "validBefore",
+        "apostolicGrant",
+        "inUse",
+        "revokedBefore",
+        "expressRevocation",
+        "contrary"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.CanonRef.mk",
+    "references": 24,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.CanonRef.mk",
+      "result_kind": "other",
+      "signature": "Nat → Option Nat → Option Nat → CanonLaw.CanonRef",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Nat",
+        "Option",
+        "CanonLaw.CanonRef"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Citation",
+    "references": 22,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Citation.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Citation",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "sourceCanon",
+        "target",
+        "surface",
+        "sourceUrl",
+        "language",
+        "structuralCheck",
+        "parseStatus"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Citation.mk",
+    "references": 21,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Citation.mk",
+      "result_kind": "other",
+      "signature": "Nat → CanonLaw.CanonRef → String → String → String → String → String → CanonLaw.Citation",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Nat",
+        "CanonLaw.CanonRef",
+        "String",
+        "CanonLaw.Citation"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Reading",
+    "references": 19,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Canon4.Reading.independentRights",
+        "CanonLaw.BookI.Canon4.Reading.sharedConditions"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.BookI.Canon4.Reading",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.title",
+    "references": 17,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.title",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Facts → CanonLaw.BookI.Canon4.Title",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "CanonLaw.BookI.Canon4.Title"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Title",
+    "references": 14,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Canon4.Title.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.BookI.Canon4.Title",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "key",
+        "holder",
+        "origin",
+        "terms"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+    "references": 12,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.apostolicGrant",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.inUse",
+    "references": 12,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.inUse",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version.key",
+    "references": 12,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.Version.key",
+      "result_kind": "other",
+      "signature": "CanonLaw.Versions.Version → String",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Versions.Version",
+        "String"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+    "references": 11,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.acquiredRight",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+    "references": 11,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.beforeTransition",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+    "references": 11,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.revokedBefore",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.validBefore",
+    "references": 11,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.validBefore",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.CanonRef",
+    "references": 10,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.CanonRef.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.CanonRef",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "canon",
+        "paragraph",
+        "item"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.privilege",
+    "references": 9,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.privilege",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.mk",
+    "references": 8,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Canon4.Facts.mk",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Title →\n  Bool → Bool → Bool → Bool → Bool → Bool → Bool → Option CanonLaw.CanonRef → Bool → CanonLaw.BookI.Canon4.Facts",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Title",
+        "Bool",
+        "Option",
+        "CanonLaw.CanonRef",
+        "CanonLaw.BookI.Canon4.Facts"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+    "references": 8,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.expressRevocation",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Option CanonLaw.CanonRef",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Option",
+        "CanonLaw.CanonRef"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.LineKind",
+    "references": 8,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Kinship.LineKind.direct",
+        "CanonLaw.BookI.Kinship.LineKind.collateral"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.BookI.Kinship.LineKind",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence",
+    "references": 8,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+        "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+        "CanonLaw.LocalJudgments.Evidence.unknown"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.LocalJudgments.Evidence",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Facts.contrary",
+    "references": 7,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Facts.contrary",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.BookI.Canon4.Facts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Facts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+    "references": 7,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.BookI.Canon4.isProtectedDecidable",
+      "result_kind": "other",
+      "signature": "(r : CanonLaw.BookI.Canon4.Reading) →\n  (f : CanonLaw.BookI.Canon4.Facts) → Decidable (CanonLaw.BookI.Canon4.isProtected r f)",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Reading",
+        "CanonLaw.BookI.Canon4.Facts",
+        "Decidable",
+        "CanonLaw.BookI.Canon4.isProtected"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon3.CodeEffect",
+    "references": 6,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Canon3.CodeEffect.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.BookI.Canon3.CodeEffect",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "abrogates",
+        "derogates",
+        "continuesAsBefore"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+    "references": 6,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+      "result_kind": "other",
+      "signature": "CanonLaw.LocalJudgments.Evidence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+    "references": 6,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+      "result_kind": "other",
+      "signature": "CanonLaw.LocalJudgments.Evidence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence.unknown",
+    "references": 6,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.LocalJudgments.Evidence.unknown",
+      "result_kind": "other",
+      "signature": "CanonLaw.LocalJudgments.Evidence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon2.Conclusion",
+    "references": 5,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Canon2.Conclusion.retainsForce"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.BookI.Canon2.Conclusion",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen",
+    "references": 5,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+        "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+        "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+        "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+        "CanonLaw.Review.BooksIIVII.ForumScreen.ordinaryTitlePresent",
+        "CanonLaw.Review.BooksIIVII.ForumScreen.noOrdinaryTitle"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+    "references": 5,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version.provision",
+    "references": 5,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.Version.provision",
+      "result_kind": "other",
+      "signature": "CanonLaw.Versions.Version → String",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Versions.Version",
+        "String"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.LineKind.collateral",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Kinship.LineKind.collateral",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Kinship.LineKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Kinship.LineKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence.casesOn",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.LocalJudgments.Evidence.casesOn",
+      "result_kind": "other",
+      "signature": "{motive : CanonLaw.LocalJudgments.Evidence → Sort u} →\n  (t : CanonLaw.LocalJudgments.Evidence) →\n    motive CanonLaw.LocalJudgments.Evidence.establishedTrue →\n      motive CanonLaw.LocalJudgments.Evidence.establishedFalse →\n        motive CanonLaw.LocalJudgments.Evidence.unknown → motive t",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence",
+        "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+        "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+        "CanonLaw.LocalJudgments.Evidence.unknown"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.meritsAssessment",
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p3",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p2",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.other"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "ageAtOffence",
+        "expressAutomatic",
+        "offenceGround",
+        "externalViolation",
+        "graveImputability",
+        "culpableOrMalicious",
+        "habitualLackOfReason",
+        "negligenceOnlyWithoutProvision",
+        "otherExemptionEstablished",
+        "otherMandatoryMitigationEstablished",
+        "particularLawExcludesAutomatic"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.ageAtOffence",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.culpableOrMalicious",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.expressAutomatic",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.externalViolation",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.graveImputability",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.habitualLackOfReason",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.negligenceOnlyWithoutProvision",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.offenceGround",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherExemptionEstablished",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.otherMandatoryMitigationEstablished",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.particularLawExcludesAutomatic",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+        "CanonLaw.Review.BooksIIVII.RecourseStart.newDecreeNotification",
+        "CanonLaw.Review.BooksIIVII.RecourseStart.thirtiethDay",
+        "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.BooksIIVII.instDecidableEqForumScreen",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "priorInForce",
+        "relation",
+        "reprobated",
+        "expressOther",
+        "centenary",
+        "immemorial",
+        "ordinaryJudgesCannotRemove"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.centenary",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.expressOther",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.immemorial",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.ordinaryJudgesCannotRemove",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.eligibleForTolerance",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "faithfulCommunity",
+        "capable",
+        "observedWithIntent",
+        "approvalAccordingToLaw",
+        "contraryDivine",
+        "contraryOrBeyond",
+        "reasonable",
+        "rejected",
+        "specialApproval",
+        "legitimate",
+        "continuous",
+        "years",
+        "futureProhibition",
+        "centenary",
+        "immemorial"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.approvalAccordingToLaw",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.capable",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.centenary",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.continuous",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryDivine",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.contraryOrBeyond",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.faithfulCommunity",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.futureProhibition",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.immemorial",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.legitimate",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.observedWithIntent",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.reasonable",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.rejected",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.years",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.InstrumentPriority.earlier",
+        "CanonLaw.Review.Foundations.InstrumentPriority.later",
+        "CanonLaw.Review.Foundations.InstrumentPriority.unresolved"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+    "references": 4,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.none",
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.governedByOtherLaw"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Canon2.Conclusion.retainsForce",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon2.Conclusion",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon2.Conclusion"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Canon3.CodeEffect.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → CanonLaw.BookI.Canon3.CodeEffect",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.BookI.Canon3.CodeEffect"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Reading.independentRights",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Canon4.Reading.independentRights",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Reading",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Reading"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Canon4.Reading.sharedConditions",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Reading",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Reading"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.Line.collateral",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Kinship.Line.collateral",
+      "result_kind": "other",
+      "signature": "{Person : Type} → Person → List Person → Person → List Person → CanonLaw.BookI.Kinship.Line Person",
+      "structure_fields": [],
+      "type_dependencies": [
+        "List",
+        "CanonLaw.BookI.Kinship.Line"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.LocalJudgments.instDecidableEqEvidence",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.LocalJudgments.Evidence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.LocalJudgments.Evidence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.favorOfLaw",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.BooksIIVII.instDecidableEqRecourseStart",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.BooksIIVII.RecourseStart",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.BooksIIVII.RecourseStart"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → CanonLaw.Review.BooksIIVII.AlienationCase",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.BooksIIVII.AlienationCase"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent",
+      "result_kind": "other",
+      "signature": "Bool → Bool → CanonLaw.Review.BooksIIVII.MarriageCondition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → Bool → CanonLaw.Review.BooksIVVII.SentenceDefects",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.BooksIVVII.SentenceDefects"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.mk",
+      "result_kind": "other",
+      "signature": "Bool →\n  CanonLaw.Review.Foundations.RelationToLaw →\n    Bool → Bool → Bool → Bool → Bool → CanonLaw.Review.Foundations.CustomTransitionFacts",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.Foundations.RelationToLaw",
+        "CanonLaw.Review.Foundations.CustomTransitionFacts"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.priorInForce",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.relation",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → CanonLaw.Review.Foundations.RelationToLaw",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "CanonLaw.Review.Foundations.RelationToLaw"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomTransitionFacts.reprobated",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomTransitionFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomTransitionFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RelationToLaw",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+        "CanonLaw.Review.Foundations.RelationToLaw.beyond",
+        "CanonLaw.Review.Foundations.RelationToLaw.accordingTo",
+        "CanonLaw.Review.Foundations.RelationToLaw.unclassified"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.RelationToLaw",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.RelationToLaw",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.RelationToLaw"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.governedByExpressProvision",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.TransitionalCustomOutcome.undetermined",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.customTransition.match_1",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.customTransition.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.Foundations.RelationToLaw → Sort u_1) →\n  (x : CanonLaw.Review.Foundations.RelationToLaw) →\n    (Unit → motive CanonLaw.Review.Foundations.RelationToLaw.contrary) →\n      (Unit → motive CanonLaw.Review.Foundations.RelationToLaw.beyond) →\n        ((x : CanonLaw.Review.Foundations.RelationToLaw) → motive x) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.RelationToLaw",
+        "Unit",
+        "CanonLaw.Review.Foundations.RelationToLaw.contrary",
+        "CanonLaw.Review.Foundations.RelationToLaw.beyond"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.specialApproval",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.CustomFormationFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.CustomFormationFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.CustomFormationFacts.mk",
+      "result_kind": "other",
+      "signature": "Bool →\n  Bool →\n    Bool →\n      Bool →\n        Bool →\n          Bool →\n            Bool →\n              Bool → Bool → Bool → Bool → Nat → Bool → Bool → Bool → CanonLaw.Review.Foundations.CustomFormationFacts",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "Nat",
+        "CanonLaw.Review.Foundations.CustomFormationFacts"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RepealJudgment",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.RepealJudgment.groundsEstablished",
+        "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+        "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.RepealJudgment",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.unresolved",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InstrumentPriority",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InstrumentPriority"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+        "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+        "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.rightToOffice",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version.effectiveDay",
+    "references": 3,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.Version.effectiveDay",
+      "result_kind": "other",
+      "signature": "CanonLaw.Versions.Version → Option Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Versions.Version",
+        "Option",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.LineKind.direct",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Kinship.LineKind.direct",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Kinship.LineKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Kinship.LineKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BacklogIVVII.BaptismEffect.liberationFromSin",
+        "CanonLaw.Review.BacklogIVVII.BaptismEffect.rebirth",
+        "CanonLaw.Review.BacklogIVVII.BaptismEffect.configurationToChrist",
+        "CanonLaw.Review.BacklogIVVII.BaptismEffect.incorporationInChurch",
+        "CanonLaw.Review.BacklogIVVII.BaptismEffect.indelibleCharacter"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BacklogIVVII.BaptismEffect",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.claimUnestablished",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus.none",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.imposed"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.MarriageCondition",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.none",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.future",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVII.MarriageCondition",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.instReprMarriageCondition.repr.match_1",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.instReprMarriageCondition.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVII.MarriageCondition → Sort u_1) →\n  (x : CanonLaw.Review.BooksIIVII.MarriageCondition) →\n    (Unit → motive CanonLaw.Review.BooksIIVII.MarriageCondition.none) →\n      (Unit → motive CanonLaw.Review.BooksIIVII.MarriageCondition.future) →\n        ((a a_1 : Bool) → motive (CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent a a_1)) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.MarriageCondition",
+        "Unit",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.none",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.future",
+        "Bool",
+        "CanonLaw.Review.BooksIIVII.MarriageCondition.pastOrPresent"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.originalNotification",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.RecourseStart"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.firstSeeBar",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.overlappingReservation",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.papalReservation",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.rotaReservation",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.undetermined",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.RecourseStart"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Sacrament",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Sacrament.baptism",
+        "CanonLaw.Sacrament.confirmation",
+        "CanonLaw.Sacrament.eucharist",
+        "CanonLaw.Sacrament.penance",
+        "CanonLaw.Sacrament.anointing",
+        "CanonLaw.Sacrament.orders",
+        "CanonLaw.Sacrament.matrimony"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Sacrament",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIVVII.SentenceDefects.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "absoluteIncompetence",
+        "defenseDenied",
+        "missingReasons",
+        "wrongNumberJudges"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.customTransitionCompliant.match_1",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.customTransitionCompliant.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.Foundations.TransitionalCustomOutcome → Sort u_1) →\n  (outcome : CanonLaw.Review.Foundations.TransitionalCustomOutcome) →\n    (Unit → motive CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar) →\n      (Unit → motive CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed) →\n        (Unit → motive CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw) →\n          ((x : CanonLaw.Review.Foundations.TransitionalCustomOutcome) → motive x) → motive outcome",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+        "Unit",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressedWithRevivalBar",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.suppressed",
+        "CanonLaw.Review.Foundations.TransitionalCustomOutcome.preservedBeyondLaw"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.PersonalStatus",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.PersonalStatus.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.Foundations.PersonalStatus",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "adult",
+        "actualInfant",
+        "deemedNonSelfResponsible",
+        "assimilatedToInfant"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.PersonalStatus.mk",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.PersonalStatus.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → Bool → CanonLaw.Review.Foundations.PersonalStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.Foundations.PersonalStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment.authorityAndObjectGate",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.authorityAndObjectGate",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DispensationAssessment → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DispensationAssessment",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment.invalidOnCauseGround",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.invalidOnCauseGround",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DispensationAssessment → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DispensationAssessment",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.notPresumed",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.RepealJudgment",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.RepealJudgment"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.ignorancePresumed",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnorancePresumption"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.notPresumed",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnorancePresumption"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.IgnorancePresumption.rebutted",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.IgnorancePresumption",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnorancePresumption"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.noGroundEstablished",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.RepealJudgment",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.RepealJudgment"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.fullOffice",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqRemovalGround",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqRemovalGround",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.eligible.match_1",
+    "references": 2,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.eligible.match_1",
+      "result_kind": "other",
+      "signature": "(motive : Option Nat → Sort u_1) →\n  (x : Option Nat) → (Unit → motive none) → ((start : Nat) → motive (some start)) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Option",
+        "Nat",
+        "Unit",
+        "Option.none",
+        "Option.some"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Title.terms",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Title.terms",
+      "result_kind": "other",
+      "signature": "CanonLaw.BookI.Canon4.Title → String",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Title",
+        "String"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.Reading.casesOn",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.Reading.casesOn",
+      "result_kind": "other",
+      "signature": "{motive : CanonLaw.BookI.Canon4.Reading → Sort u} →\n  (t : CanonLaw.BookI.Canon4.Reading) →\n    motive CanonLaw.BookI.Canon4.Reading.independentRights →\n      motive CanonLaw.BookI.Canon4.Reading.sharedConditions → motive t",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Reading",
+        "CanonLaw.BookI.Canon4.Reading.independentRights",
+        "CanonLaw.BookI.Canon4.Reading.sharedConditions"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Canon4.instReprReading.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Canon4.instReprReading.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.BookI.Canon4.Reading → Sort u_1) →\n  (x : CanonLaw.BookI.Canon4.Reading) →\n    (Unit → motive CanonLaw.BookI.Canon4.Reading.independentRights) →\n      (Unit → motive CanonLaw.BookI.Canon4.Reading.sharedConditions) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Canon4.Reading",
+        "Unit",
+        "CanonLaw.BookI.Canon4.Reading.independentRights",
+        "CanonLaw.BookI.Canon4.Reading.sharedConditions"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.Line.direct",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.BookI.Kinship.Line.direct",
+      "result_kind": "other",
+      "signature": "{Person : Type} → Person → List Person → CanonLaw.BookI.Kinship.Line Person",
+      "structure_fields": [],
+      "type_dependencies": [
+        "List",
+        "CanonLaw.BookI.Kinship.Line"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.Line",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.BookI.Kinship.Line.direct",
+        "CanonLaw.BookI.Kinship.Line.collateral"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.BookI.Kinship.Line",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type → Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.BookI.Kinship.measure.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.BookI.Kinship.measure.match_1",
+      "result_kind": "other",
+      "signature": "{P : Type} →\n  (motive : CanonLaw.BookI.Kinship.Line P → Sort u_1) →\n    (x : CanonLaw.BookI.Kinship.Line P) →\n      ((first : P) → (tail : List P) → motive (CanonLaw.BookI.Kinship.Line.direct first tail)) →\n        ((leftFirst : P) →\n            (left : List P) →\n              (rightFirst : P) →\n                (right : List P) → motive (CanonLaw.BookI.Kinship.Line.collateral leftFirst left rightFirst right)) →\n          motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.BookI.Kinship.Line",
+        "List",
+        "CanonLaw.BookI.Kinship.Line.direct",
+        "CanonLaw.BookI.Kinship.Line.collateral"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.both.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.LocalJudgments.both.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.LocalJudgments.Evidence → CanonLaw.LocalJudgments.Evidence → Sort u_1) →\n  (x x_1 : CanonLaw.LocalJudgments.Evidence) →\n    ((x : CanonLaw.LocalJudgments.Evidence) → motive CanonLaw.LocalJudgments.Evidence.establishedFalse x) →\n      ((x : CanonLaw.LocalJudgments.Evidence) → motive x CanonLaw.LocalJudgments.Evidence.establishedFalse) →\n        (Unit →\n            motive CanonLaw.LocalJudgments.Evidence.establishedTrue CanonLaw.LocalJudgments.Evidence.establishedTrue) →\n          ((x x_2 : CanonLaw.LocalJudgments.Evidence) → motive x x_2) → motive x x_1",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence",
+        "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+        "Unit",
+        "CanonLaw.LocalJudgments.Evidence.establishedTrue"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.Evidence.ctorIdx",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.LocalJudgments.Evidence.ctorIdx",
+      "result_kind": "other",
+      "signature": "CanonLaw.LocalJudgments.Evidence → Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.LocalJudgments.instReprEvidence.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.LocalJudgments.instReprEvidence.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.LocalJudgments.Evidence → Sort u_1) →\n  (x : CanonLaw.LocalJudgments.Evidence) →\n    (Unit → motive CanonLaw.LocalJudgments.Evidence.establishedTrue) →\n      (Unit → motive CanonLaw.LocalJudgments.Evidence.establishedFalse) →\n        (Unit → motive CanonLaw.LocalJudgments.Evidence.unknown) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.LocalJudgments.Evidence",
+        "Unit",
+        "CanonLaw.LocalJudgments.Evidence.establishedTrue",
+        "CanonLaw.LocalJudgments.Evidence.establishedFalse",
+        "CanonLaw.LocalJudgments.Evidence.unknown"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.meritsAssessment",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition.meritsAssessment",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.instDecidableEqCertaintyDisposition",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.BacklogIVVII.instDecidableEqCertaintyDisposition",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.BacklogIVVII.CertaintyDisposition",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.BacklogIVVII.CertaintyDisposition"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BacklogIVVII.EucharisticDescription.christAndChurchAction",
+        "CanonLaw.Review.BacklogIVVII.EucharisticDescription.substantialPresence",
+        "CanonLaw.Review.BacklogIVVII.EucharisticDescription.offeringToFather",
+        "CanonLaw.Review.BacklogIVVII.EucharisticDescription.spiritualFood"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.offeringToFather",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BacklogIVVII.EucharisticDescription.offeringToFather",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BacklogIVVII.EucharisticDescription",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BacklogIVVII.EucharisticDescription"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.DismissalOffence",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.dismissalDutyFor.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVI.dismissalDutyFor.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVI.DismissalOffence → Sort u_1) →\n  (o : CanonLaw.Review.BooksIIVI.DismissalOffence) →\n    (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1) →\n      (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1397) →\n        (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p2) →\n          (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2) →\n            (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p3) →\n              (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1) →\n                (Unit → motive CanonLaw.Review.BooksIIVI.DismissalOffence.other) → motive o",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.DismissalOffence",
+        "Unit",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p1",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1397",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p2",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p2",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1395p3",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.c1398p1",
+        "CanonLaw.Review.BooksIIVI.DismissalOffence.other"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.imposedOrDeclared.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVI.imposedOrDeclared.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVI.CensureStatus → Sort u_1) →\n  (s : CanonLaw.Review.BooksIIVI.CensureStatus) →\n    (Unit → motive CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared) →\n      (Unit → motive CanonLaw.Review.BooksIIVI.CensureStatus.imposed) →\n        ((x : CanonLaw.Review.BooksIIVI.CensureStatus) → motive x) → motive s",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus",
+        "Unit",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.automaticDeclared",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.imposed"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus.imposed",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.imposed",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.ordinary",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.particular"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.instReprPrescriptionClass.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVI.instReprPrescriptionClass.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVI.PrescriptionClass → Sort u_1) →\n  (x : CanonLaw.Review.BooksIIVI.PrescriptionClass) →\n    (Unit → motive CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved) →\n      (Unit → motive CanonLaw.Review.BooksIIVI.PrescriptionClass.ordinary) →\n        (Unit → motive CanonLaw.Review.BooksIIVI.PrescriptionClass.seven) →\n          (Unit → motive CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty) →\n            ((a : Nat) → motive (CanonLaw.Review.BooksIIVI.PrescriptionClass.particular a)) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+        "Unit",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.ordinary",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.seven",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+        "Nat",
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass.particular"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.prohibitionSuspended.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVI.prohibitionSuspended.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVI.CensureStatus → Sort u_1) →\n  (s : CanonLaw.Review.BooksIIVI.CensureStatus) →\n    (Unit → motive CanonLaw.Review.BooksIIVI.CensureStatus.none) →\n      (Unit → motive CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared) →\n        ((x : CanonLaw.Review.BooksIIVI.CensureStatus) → motive x) → motive s",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus",
+        "Unit",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.none",
+        "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.reserved",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.PrescriptionClass.twenty",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.PrescriptionClass",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.PrescriptionClass"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVI.CensureStatus.automaticUndeclared",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVI.CensureStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVI.CensureStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase.mk",
+      "result_kind": "other",
+      "signature": "Nat →\n  Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Nat",
+        "Bool",
+        "CanonLaw.Review.BooksIIVII.AutomaticPenaltyCase"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "covered",
+        "competentPermissionRequired",
+        "competentPermissionGranted",
+        "aboveMaximum",
+        "votiveGift",
+        "preciousForArtOrHistory",
+        "apostolicPermissionGranted",
+        "divisible",
+        "priorPartsOmitted"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.aboveMaximum",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.aboveMaximum",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.apostolicPermissionGranted",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.apostolicPermissionGranted",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionGranted",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionGranted",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionRequired",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.competentPermissionRequired",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.covered",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.covered",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.divisible",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.divisible",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.preciousForArtOrHistory",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.preciousForArtOrHistory",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.priorPartsOmitted",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.priorPartsOmitted",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.AlienationCase.votiveGift",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.AlienationCase.votiveGift",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.AlienationCase → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.AlienationCase",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Sacrament.confirmation",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Sacrament.confirmation",
+      "result_kind": "other",
+      "signature": "CanonLaw.Sacrament",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Sacrament"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.casesOn",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.PetitionDisposition.casesOn",
+      "result_kind": "other",
+      "signature": "{motive : CanonLaw.Review.BooksIIVII.PetitionDisposition → Sort u} →\n  (t : CanonLaw.Review.BooksIIVII.PetitionDisposition) →\n    motive CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty →\n      motive CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty →\n        motive CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved → motive t",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.noOrdinaryTitle",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.noOrdinaryTitle",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.ForumScreen.ordinaryTitlePresent",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.ForumScreen.ordinaryTitlePresent",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.ForumScreen",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.ForumScreen"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.newDecreeNotification",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.newDecreeNotification",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.RecourseStart"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecourseStart.thirtiethDay",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.BooksIIVII.RecourseStart.thirtiethDay",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.RecourseStart",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.RecourseStart"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.instReprPetitionDisposition.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.instReprPetitionDisposition.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVII.PetitionDisposition → Sort u_1) →\n  (x : CanonLaw.Review.BooksIIVII.PetitionDisposition) →\n    (Unit → motive CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty) →\n      (Unit → motive CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty) →\n        (Unit → motive CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition",
+        "Unit",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.newDecreeCommunicatedWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.noDecisionWithinThirty",
+        "CanonLaw.Review.BooksIIVII.PetitionDisposition.unresolved"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.RecipientClass",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.RecipientClass.catholic",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.easternNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.assimilatedNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.otherNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.other"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.BooksIIVII.RecipientClass",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "sacrament",
+        "recipient",
+        "catholicMinister",
+        "necessityOrBenefit",
+        "dangerAvoided",
+        "catholicMinisterUnavailable",
+        "otherChurchSacramentValid",
+        "ownRequest",
+        "properlyDisposed",
+        "deathDanger",
+        "graveNeedJudged",
+        "ownMinisterUnavailable",
+        "catholicFaithOnSacrament",
+        "baptism861ExceptionEstablished"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.baptism861ExceptionEstablished",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.baptism861ExceptionEstablished",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicFaithOnSacrament",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicFaithOnSacrament",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinister",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinister",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinisterUnavailable",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.catholicMinisterUnavailable",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.dangerAvoided",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.dangerAvoided",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.deathDanger",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.deathDanger",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.graveNeedJudged",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.graveNeedJudged",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.necessityOrBenefit",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.necessityOrBenefit",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.otherChurchSacramentValid",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.otherChurchSacramentValid",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownMinisterUnavailable",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownMinisterUnavailable",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownRequest",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.ownRequest",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.properlyDisposed",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.properlyDisposed",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.recipient",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.recipient",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → CanonLaw.Review.BooksIIVII.RecipientClass",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "CanonLaw.Review.BooksIIVII.RecipientClass"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.SharingFacts.sacrament",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.SharingFacts.sacrament",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.BooksIIVII.SharingFacts → CanonLaw.Sacrament",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.SharingFacts",
+        "CanonLaw.Sacrament"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.instReprRecipientClass.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.instReprRecipientClass.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.BooksIIVII.RecipientClass → Sort u_1) →\n  (x : CanonLaw.Review.BooksIIVII.RecipientClass) →\n    (Unit → motive CanonLaw.Review.BooksIIVII.RecipientClass.catholic) →\n      (Unit → motive CanonLaw.Review.BooksIIVII.RecipientClass.easternNonFull) →\n        (Unit → motive CanonLaw.Review.BooksIIVII.RecipientClass.assimilatedNonFull) →\n          (Unit → motive CanonLaw.Review.BooksIIVII.RecipientClass.otherNonFull) →\n            (Unit → motive CanonLaw.Review.BooksIIVII.RecipientClass.other) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIIVII.RecipientClass",
+        "Unit",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.catholic",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.easternNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.assimilatedNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.otherNonFull",
+        "CanonLaw.Review.BooksIIVII.RecipientClass.other"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Sacrament.baptism",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Sacrament.baptism",
+      "result_kind": "other",
+      "signature": "CanonLaw.Sacrament",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Sacrament"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.instDecidableEqSacrament",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.instDecidableEqSacrament",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Sacrament",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Sacrament"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIIVII.sharingSacrament.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIIVII.sharingSacrament.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Sacrament → Sort u_1) →\n  (x : CanonLaw.Sacrament) →\n    (Unit → motive CanonLaw.Sacrament.penance) →\n      (Unit → motive CanonLaw.Sacrament.eucharist) →\n        (Unit → motive CanonLaw.Sacrament.anointing) → ((x : CanonLaw.Sacrament) → motive x) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Sacrament",
+        "Unit",
+        "CanonLaw.Sacrament.penance",
+        "CanonLaw.Sacrament.eucharist",
+        "CanonLaw.Sacrament.anointing"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.absoluteIncompetence",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.absoluteIncompetence",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIVVII.SentenceDefects → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIVVII.SentenceDefects",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.defenseDenied",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.defenseDenied",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIVVII.SentenceDefects → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIVVII.SentenceDefects",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.missingReasons",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.missingReasons",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIVVII.SentenceDefects → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIVVII.SentenceDefects",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.wrongNumberJudges",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.BooksIVVII.SentenceDefects.wrongNumberJudges",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.BooksIVVII.SentenceDefects → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.BooksIVVII.SentenceDefects",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.instDecidableEqPersonalStatus",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.Foundations.instDecidableEqPersonalStatus",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.Foundations.PersonalStatus",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.Foundations.PersonalStatus"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.DispensationAssessment.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "authorityAndObjectGate",
+        "invalidOnCauseGround",
+        "illicitOnCauseGround"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment.mk",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → CanonLaw.Review.Foundations.DispensationAssessment",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.Foundations.DispensationAssessment"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.instDecidableEqInstrumentPriority",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.Foundations.instDecidableEqInstrumentPriority",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.Foundations.InstrumentPriority",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.Foundations.InstrumentPriority"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority.later",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.later",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InstrumentPriority",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InstrumentPriority"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InstrumentPriority.earlier",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InstrumentPriority.earlier",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InstrumentPriority",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InstrumentPriority"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnoranceObject",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.IgnoranceObject.law",
+        "CanonLaw.Review.Foundations.IgnoranceObject.penalty",
+        "CanonLaw.Review.Foundations.IgnoranceObject.ownFact",
+        "CanonLaw.Review.Foundations.IgnoranceObject.notoriousOtherFact",
+        "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.ignorancePresumption.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.ignorancePresumption.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.Foundations.IgnoranceObject → Sort u_1) →\n  (o : CanonLaw.Review.Foundations.IgnoranceObject) →\n    (Unit → motive CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact) →\n      ((x : CanonLaw.Review.Foundations.IgnoranceObject) → motive x) → motive o",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnoranceObject",
+        "Unit",
+        "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnoranceObject.law",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject.law",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.IgnoranceObject",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnoranceObject"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.IgnoranceObject.nonNotoriousOtherFact",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.IgnoranceObject",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.IgnoranceObject"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.instDecidableEqIgnorancePresumption",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.Foundations.instDecidableEqIgnorancePresumption",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.Foundations.IgnorancePresumption",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.Foundations.IgnorancePresumption"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DispensationAssessment.illicitOnCauseGround",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DispensationAssessment.illicitOnCauseGround",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DispensationAssessment → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DispensationAssessment",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.expands",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.expands",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InterpretationKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InterpretationKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.explainsDoubt",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.explainsDoubt",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InterpretationKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InterpretationKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.restricts",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.restricts",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InterpretationKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InterpretationKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InterpretationKind",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.InterpretationKind.declaratoryCertain",
+        "CanonLaw.Review.Foundations.InterpretationKind.restricts",
+        "CanonLaw.Review.Foundations.InterpretationKind.expands",
+        "CanonLaw.Review.Foundations.InterpretationKind.explainsDoubt"
+      ],
+      "kind": "inductive",
+      "name": "CanonLaw.Review.Foundations.InterpretationKind",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.InterpretationKind.declaratoryCertain",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.InterpretationKind.declaratoryCertain",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.InterpretationKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.InterpretationKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.instDecidableEqInterpretationKind",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.Foundations.instDecidableEqInterpretationKind",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.Foundations.InterpretationKind",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.Foundations.InterpretationKind"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DecreeResponse.repairDue",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.repairDue",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DecreeResponse → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DecreeResponse",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DecreeResponse.issueStillDue",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.issueStillDue",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DecreeResponse → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DecreeResponse",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DecreeResponse.negativeForRecourse",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.negativeForRecourse",
+      "result_kind": "Bool",
+      "signature": "CanonLaw.Review.Foundations.DecreeResponse → Bool",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.DecreeResponse",
+        "Bool"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.RepealJudgment.groundsEstablished",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.RepealJudgment.groundsEstablished",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.Foundations.RepealJudgment",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.Foundations.RepealJudgment"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DecreeResponse",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [
+        "CanonLaw.Review.Foundations.DecreeResponse.mk"
+      ],
+      "kind": "structure",
+      "name": "CanonLaw.Review.Foundations.DecreeResponse",
+      "result_kind": "Type_or_Sort",
+      "signature": "Type",
+      "structure_fields": [
+        "negativeForRecourse",
+        "issueStillDue",
+        "repairDue"
+      ],
+      "type_dependencies": []
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.DecreeResponse.mk",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.Foundations.DecreeResponse.mk",
+      "result_kind": "other",
+      "signature": "Bool → Bool → Bool → CanonLaw.Review.Foundations.DecreeResponse",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Bool",
+        "CanonLaw.Review.Foundations.DecreeResponse"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.Foundations.instDecidableEqRepealJudgment",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.Foundations.instDecidableEqRepealJudgment",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.Foundations.RepealJudgment",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.Foundations.RepealJudgment"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.governedByOtherLaw",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.governedByOtherLaw",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.none",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle.none",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.casesOn",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.casesOn",
+      "result_kind": "other",
+      "signature": "{motive : CanonLaw.Review.OfficeAndCapacity.RemovalGround → Sort u} →\n  (t : CanonLaw.Review.OfficeAndCapacity.RemovalGround) →\n    motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss →\n      motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection →\n        motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage →\n          motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround → motive t",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.ctorIdx",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.OfficeAndCapacity.RemovalGround.ctorIdx",
+      "result_kind": "other",
+      "signature": "CanonLaw.Review.OfficeAndCapacity.RemovalGround → Nat",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+        "Nat"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.instReprRemovalGround.repr.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Review.OfficeAndCapacity.instReprRemovalGround.repr.match_1",
+      "result_kind": "other",
+      "signature": "(motive : CanonLaw.Review.OfficeAndCapacity.RemovalGround → Sort u_1) →\n  (x : CanonLaw.Review.OfficeAndCapacity.RemovalGround) →\n    (Unit → motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss) →\n      (Unit → motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection) →\n        (Unit → motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage) →\n          (Unit → motive CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround) → motive x",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround",
+        "Unit",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.clericalStateLoss",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.publicDefection",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.attemptedMarriage",
+        "CanonLaw.Review.OfficeAndCapacity.RemovalGround.noEstablishedGround"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqOfficeTitle",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "definition",
+      "name": "CanonLaw.Review.OfficeAndCapacity.instDecidableEqOfficeTitle",
+      "result_kind": "other",
+      "signature": "DecidableEq CanonLaw.Review.OfficeAndCapacity.OfficeTitle",
+      "structure_fields": [],
+      "type_dependencies": [
+        "DecidableEq",
+        "CanonLaw.Review.OfficeAndCapacity.OfficeTitle"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version.mk",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "constructor",
+      "name": "CanonLaw.Versions.Version.mk",
+      "result_kind": "other",
+      "signature": "String → String → Option Nat → List String → CanonLaw.Versions.Version",
+      "structure_fields": [],
+      "type_dependencies": [
+        "String",
+        "Option",
+        "Nat",
+        "List",
+        "CanonLaw.Versions.Version"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.competing_candidates_abstain._simp_1_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "theorem",
+      "name": "CanonLaw.Versions.competing_candidates_abstain._simp_1_1",
+      "result_kind": "other",
+      "signature": "∀ {α : Type u_1} {a b : α}, (a ∈ [b]) = (a = b)",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Eq",
+        "Membership.mem",
+        "List",
+        "List.instMembership",
+        "List.cons",
+        "List.nil"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.selected_sound._simp_1_2",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "theorem",
+      "name": "CanonLaw.Versions.selected_sound._simp_1_2",
+      "result_kind": "other",
+      "signature": "∀ {a b c : Prop}, ((a ∧ b) ∧ c) = (a ∧ b ∧ c)",
+      "structure_fields": [],
+      "type_dependencies": [
+        "Eq",
+        "And"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.selection_spec._simp_1_2",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "theorem",
+      "name": "CanonLaw.Versions.selection_spec._simp_1_2",
+      "result_kind": "other",
+      "signature": "∀ (values : List CanonLaw.Versions.Version) (version : CanonLaw.Versions.Version),\n  (CanonLaw.Versions.unique? values = some version) = (values = [version])",
+      "structure_fields": [],
+      "type_dependencies": [
+        "List",
+        "CanonLaw.Versions.Version",
+        "Eq",
+        "Option",
+        "CanonLaw.Versions.unique?",
+        "Option.some",
+        "List.cons",
+        "List.nil"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.Version.supersedes",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.Version.supersedes",
+      "result_kind": "other",
+      "signature": "CanonLaw.Versions.Version → List String",
+      "structure_fields": [],
+      "type_dependencies": [
+        "CanonLaw.Versions.Version",
+        "List",
+        "String"
+      ]
+    }
+  },
+  {
+    "name": "CanonLaw.Versions.unique?.match_1",
+    "references": 1,
+    "found_in_environment": true,
+    "declaration": {
+      "constructors": [],
+      "kind": "abbrev",
+      "name": "CanonLaw.Versions.unique?.match_1",
+      "result_kind": "other",
+      "signature": "(motive : List CanonLaw.Versions.Version → Sort u_1) →\n  (values : List CanonLaw.Versions.Version) →\n    ((version : CanonLaw.Versions.Version) → motive [version]) →\n      ((x : List CanonLaw.Versions.Version) → motive x) → motive values",
+      "structure_fields": [],
+      "type_dependencies": [
+        "List",
+        "CanonLaw.Versions.Version",
+        "List.cons",
+        "List.nil"
+      ]
+    }
+  }
+]

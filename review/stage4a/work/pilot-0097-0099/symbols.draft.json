@@ -1,0 +1,324 @@
+{
+  "contract_sha256": "0cc1e69c75db648b3fa77a6df56679e6873d7df56af7d88ccb5d74112d883bad",
+  "imports": [],
+  "sorts": [
+    "Nat",
+    "Prop",
+    "Person",
+    "Case",
+    "LegalAct",
+    "Day",
+    "Jurisdiction",
+    "RightMatter",
+    "GuardianMatter"
+  ],
+  "lean_sorts": {
+    "Nat": "Nat",
+    "Prop": "Prop"
+  },
+  "symbols": [
+    {
+      "id": "ageYears",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Nat",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "validatedCompletedYears",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Nat"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "majorAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "minorAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "infantByAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "deemedNonSelfResponsible",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "reasonPresumptionTriggered",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "fullExerciseOfOwnRights",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "establishedHabitualLackOfReason",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "legallyAssimilatedToInfant",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "exerciseOfOwnRightInMatter",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "divineGuardianExemption",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "canonicalGuardianExemption",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "guardianAuthorityExemptionApplies",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "recognizedParentOrGuardian",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "subjectToGuardianAuthority",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Person",
+        "RightMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "guardianAppointmentMatter",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "guardianAuthorityMatter",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "applicableCivilJurisdiction",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "canonicalGuardianRuleOtherwise",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "bishopAlternativeGuardianDecisionApplies",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "mustObserveCivilGuardianAppointmentPrescripts",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "mustObserveCivilGuardianAuthorityPrescripts",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "particularGuardianCase",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "establishedCompetentDiocesanBishop",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Person",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "reviewedJustCauseForGuardianDecision",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Person",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    },
+    {
+      "id": "coherentAlternativeGuardianDecision",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Person",
+        "Person",
+        "LegalAct",
+        "GuardianMatter",
+        "Jurisdiction"
+      ],
+      "return_sort": "Prop",
+      "status": "unbound",
+      "lean_name": null
+    }
+  ]
+}

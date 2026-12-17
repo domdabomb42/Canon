@@ -1,0 +1,108 @@
+[
+  {
+    "provision_id": "CIC:97:p1",
+    "version_id": null,
+    "witness_kind": "locked_web",
+    "source_anchor_ids": [
+      "CIC:97:p1|locked_web|null|la",
+      "CIC:97:p1|locked_web|null|en"
+    ],
+    "disposition": "draft",
+    "rule_ids": [
+      "C97_1_major",
+      "C97_1_minor"
+    ],
+    "blocked_rule_ids": [],
+    "completeness_claim": false,
+    "version_status": "unknown_not_certified",
+    "latin_english_comparison": "Latin explevit and English completed agree on the completed eighteenth-year threshold and classification below it.",
+    "rationale": "Both supplied locked witnesses represented; no registered legislative version supplied or inferred."
+  },
+  {
+    "provision_id": "CIC:97:p2",
+    "version_id": null,
+    "witness_kind": "locked_web",
+    "source_anchor_ids": [
+      "CIC:97:p2|locked_web|null|la",
+      "CIC:97:p2|locked_web|null|en"
+    ],
+    "disposition": "draft",
+    "rule_ids": [
+      "C97_2_infant",
+      "C97_2_nonself",
+      "C97_2_reason_presumption"
+    ],
+    "blocked_rule_ids": [],
+    "completeness_claim": false,
+    "version_status": "unknown_not_certified",
+    "latin_english_comparison": "Latin dicitur, censetur, praesumitur distinguish naming, deeming and presumption; English preserves these distinctions. The Latin subject minor remains in context.",
+    "rationale": "Both supplied locked witnesses represented; no registered legislative version supplied or inferred."
+  },
+  {
+    "provision_id": "CIC:98:p1",
+    "version_id": null,
+    "witness_kind": "locked_web",
+    "source_anchor_ids": [
+      "CIC:98:p1|locked_web|null|la",
+      "CIC:98:p1|locked_web|null|en"
+    ],
+    "disposition": "blocked",
+    "rule_ids": [
+      "C98_1_rights"
+    ],
+    "blocked_rule_ids": [
+      "C98_1_rights"
+    ],
+    "completeness_claim": false,
+    "version_status": "unknown_not_certified",
+    "latin_english_comparison": "Both texts state full exercise of one’s own rights. The treatment as a general default, and interaction with c.99, need semantic review.",
+    "rationale": "Both supplied locked witnesses represented; no registered legislative version supplied or inferred."
+  },
+  {
+    "provision_id": "CIC:98:p2",
+    "version_id": null,
+    "witness_kind": "locked_web",
+    "source_anchor_ids": [
+      "CIC:98:p2|locked_web|null|la",
+      "CIC:98:p2|locked_web|null|en"
+    ],
+    "disposition": "blocked",
+    "rule_ids": [
+      "C98_2_guardian_authority",
+      "C98_2_exemption",
+      "C98_2_civil_appointment",
+      "C98_2_civil_authority",
+      "C98_2_bishop_decision"
+    ],
+    "blocked_rule_ids": [
+      "C98_2_guardian_authority",
+      "C98_2_exemption",
+      "C98_2_civil_appointment",
+      "C98_2_civil_authority",
+      "C98_2_bishop_decision"
+    ],
+    "completeness_claim": false,
+    "version_status": "unknown_not_certified",
+    "latin_english_comparison": "Both texts distinguish specific exemptions from parental/guardian authority and civil-law prescripts for guardian appointment/powers. Latin aestimaverit and English has decided support distinguishing the decision to provide through another guardian from a completed appointment. Precise effect on guardian powers is unresolved.",
+    "rationale": "Both supplied locked witnesses represented; no registered legislative version supplied or inferred."
+  },
+  {
+    "provision_id": "CIC:99:main",
+    "version_id": null,
+    "witness_kind": "locked_web",
+    "source_anchor_ids": [
+      "CIC:99:main|locked_web|null|la",
+      "CIC:99:main|locked_web|null|en"
+    ],
+    "disposition": "draft",
+    "rule_ids": [
+      "C99_nonself",
+      "C99_assimilation"
+    ],
+    "blocked_rule_ids": [],
+    "completeness_claim": false,
+    "version_status": "unknown_not_certified",
+    "latin_english_comparison": "Latin habitu, censetur, assimilatur and English habitually, considered, equated support a factual habitual trigger and two distinct legal consequences. Neither text explicitly changes chronological age.",
+    "rationale": "Both supplied locked witnesses represented; no registered legislative version supplied or inferred."
+  }
+]

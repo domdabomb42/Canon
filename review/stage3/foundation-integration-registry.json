@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "stage": "3F",
+  "module": "CanonLaw.Core.FoundationAdapters",
+  "entries": [
+    {"component": "physical persons", "status": "fully_integrated", "adapter": "Ontology.fromLegacyPerson / toLegacyPerson", "reason": "lossless key wrapper with both round trips, proved in Stage 3E"},
+    {"component": "juridic persons and Canon 4 holders", "status": "fully_integrated", "adapter": "juridicPersonId / legacyJuridicPerson; canon4Holder / legacyCanon4Holder", "reason": "lossless constructors and disjoint subject kinds; title and entitlement facts stay separate"},
+    {"component": "age thresholds", "status": "fully_integrated", "adapter": "major / minor / infant", "reason": "reuse Preliminary definitions on supplied completed-year Age; Foundations adult and actual-infant fields agree"},
+    {"component": "capacity and assimilation", "status": "partially_integrated", "adapter": "status_adult_compatible / status_infant_compatible", "reason": "habitual lack of reason and deemed responsibility remain independent adjudicated inputs"},
+    {"component": "kinship degree", "status": "fully_integrated", "adapter": "kinshipMeasure", "reason": "direct reuse of existing measure for an explicitly supplied genealogical line"},
+    {"component": "blood relationship and affinity", "status": "conditionally_integrated", "adapter": "blood_degree_conditional / affinity_conditional", "reason": "FactualModel has degree only; line kind and time require supplied correspondence and marriage facts"},
+    {"component": "roles and officeholding", "status": "partially_integrated", "adapter": "roleAt / holdsLegacyOffice", "reason": "cleric, religious, and lay labels can be read from supplied time-indexed model; other role labels and competence require legal premises"},
+    {"component": "jurisdiction and authority", "status": "partially_integrated", "adapter": "jurisdictionId / legacyJurisdiction", "reason": "identity is lossless; authority, scope, and delegation do not follow from a key"},
+    {"component": "juridic acts", "status": "partially_integrated", "adapter": "actId / legacyAct", "reason": "identity is lossless; event, participants, validity, and liceity require independent inputs"},
+    {"component": "local evidence", "status": "fully_integrated", "adapter": "evidenceValue / valueEvidence", "reason": "bijection with Option Bool preserves unknown as none; objective claims and findings remain separate"},
+    {"component": "evidence provenance and findings", "status": "partially_integrated", "adapter": "EvidenceModel retained", "reason": "LocalJudgments.Evidence has no provenance, support/refutation pair, or finder identity"},
+    {"component": "Canon 4 acquired rights and privileges", "status": "conditionally_integrated", "adapter": "canon4Holder / canon4Protected", "reason": "holder identity is exact; protection is reused only on fully adjudicated Canon4.Facts and a selected Reading"},
+    {"component": "office election and removal review models", "status": "deferred", "adapter": null, "reason": "Review.OfficeAndCapacity Boolean exercises encode legal effects, not raw officeholding facts"},
+    {"component": "stable provision identity", "status": "fully_integrated", "adapter": "fromLegacyCanon / legacyCanonRef", "reason": "round trip and injectivity for a supplied code identity"},
+    {"component": "legislative version identity", "status": "partially_integrated", "adapter": "versionWithRecordedKey", "reason": "recorded key projects exactly; legacy provision strings, effective days, and supersession have no canonical identity conversion"},
+    {"component": "instrument and textual witness identity", "status": "deferred", "adapter": null, "reason": "legacy amendment and witness metadata do not supply verified identity correspondence"},
+    {"component": "legacy string time interval", "status": "deferred", "adapter": null, "reason": "no approved calendar parser or ordering correspondence from string endpoints to instants"}
+  ]
+}

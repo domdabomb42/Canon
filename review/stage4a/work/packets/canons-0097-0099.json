@@ -1,0 +1,1003 @@
+{
+  "scope": "private local research; witness-specific; not law in force",
+  "contract_sha256": "0cc1e69c75db648b3fa77a6df56679e6873d7df56af7d88ccb5d74112d883bad",
+  "inventory_sha256": "7f3a924e45980df30b69389034885a26b996d8d7497a1bf5ab6fa3402ad79f36",
+  "canons": [
+    97,
+    98,
+    99
+  ],
+  "candidates": [
+    {
+      "name": "CanonLaw.BookI.Canon97.major",
+      "canon": 97,
+      "short_name": "major",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "years",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "years >= 18",
+      "lean_expression": "(decide (years ≥ 18))",
+      "intended_meaning": "§1: completed years, not chronological calculation.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p1",
+          "canon": 97,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb",
+            "english_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Completed years and c.202 canonical time supplied.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 10,
+      "shape_id": "d434019860f893c813f273d78ba00bf8c71fa5bc52f63ae1069460fc76abb824",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon97.minor",
+      "canon": 97,
+      "short_name": "minor",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 18,
+      "inputs": [
+        {
+          "name": "years",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "years < 18",
+      "lean_expression": "(decide (years < 18))",
+      "intended_meaning": "§1: below majority.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p1",
+          "canon": 97,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb",
+            "english_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Completed years and c.202 canonical time supplied.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 9,
+      "shape_id": "0b2b9e7b8a8f98b5818346f2fa23918683fd4b217e118cf4eda024cd46404e7a",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon97.infant",
+      "canon": 97,
+      "short_name": "infant",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 22,
+      "inputs": [
+        {
+          "name": "years",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "years < 7",
+      "lean_expression": "(decide (years < 7))",
+      "intended_meaning": "§2: infant age category; c.99 assimilation is not actual age.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p2",
+          "canon": 97,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+            "english_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Deemed lack of self-responsibility distinct from presumption of reason after age seven; c.99 separate.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 7,
+      "shape_id": "2e8992a65b7a8de95701ec0717c97cd247026e88be21971220b747dd0c969a85",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon97.presumeNonSelfResponsible",
+      "canon": 97,
+      "short_name": "presumeNonSelfResponsible",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 26,
+      "inputs": [
+        {
+          "name": "years",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "years < 7",
+      "lean_expression": "(decide (years < 7))",
+      "intended_meaning": "§2: legal deemed status of infant, not empirical lack of reason.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p2",
+          "canon": 97,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+            "english_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Deemed lack of self-responsibility distinct from presumption of reason after age seven; c.99 separate.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 7,
+      "shape_id": "2e8992a65b7a8de95701ec0717c97cd247026e88be21971220b747dd0c969a85",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon97.reasonPresumedForMinor",
+      "canon": 97,
+      "short_name": "reasonPresumedForMinor",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 30,
+      "inputs": [
+        {
+          "name": "years",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "years >= 7 and years < 18",
+      "lean_expression": "((decide (years ≥ 7)) && (decide (years < 18)))",
+      "intended_meaning": "§2: presumption within minor context; extension to adults not decided here.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p2",
+          "canon": 97,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+            "english_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Deemed lack of self-responsibility distinct from presumption of reason after age seven; c.99 separate.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 7,
+      "grid_assignments": 20,
+      "positive_assignments": 3,
+      "shape_id": "b036c2933020ea62ee38a66460bb159f8f3e8ca5f34fefc12f875f8fc2557dc7",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon97.nonSelfResponsibleByAge",
+      "canon": 97,
+      "short_name": "nonSelfResponsibleByAge",
+      "lean_file": "CanonLaw/BookI/Canon97.lean",
+      "line": 34,
+      "inputs": [
+        {
+          "name": "completedYears",
+          "type": "Nat"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "completedYears < 7",
+      "lean_expression": "(decide (completedYears < 7))",
+      "intended_meaning": "§2: infant status deemed not self-responsible, not a mere rebuttable empirical presumption.",
+      "category_hints": [
+        "temporal"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:97:p2",
+          "canon": 97,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+            "english_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Deemed lack of self-responsibility distinct from presumption of reason after age seven; c.99 separate.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 4,
+      "grid_assignments": 19,
+      "positive_assignments": 7,
+      "shape_id": "2e8992a65b7a8de95701ec0717c97cd247026e88be21971220b747dd0c969a85",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon98.majorFullExerciseRule",
+      "canon": 98,
+      "short_name": "majorFullExerciseRule",
+      "lean_file": "CanonLaw/BookI/Canon98.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "major",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "major",
+      "lean_expression": "major",
+      "intended_meaning": "§1: age-based rule, subject to other legal limitations including c.99; not absolute capacity.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:98:p1",
+          "canon": 98,
+          "provision": "p1",
+          "source": {
+            "latin_sha256": "da1a1bc3d96df9895ab4b38b9bd38a1f86c69367d77e7e832ca918ef8513f492",
+            "english_sha256": "6d42a8b9a4382b9ce7f2dce268832ac913598685aecbc266e0185a3bcbbaa59e",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Full exercise subject to other provisions, not absolute capacity.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+      "identity_proxy": true,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon98.minorSubjectToGuardian",
+      "canon": 98,
+      "short_name": "minorSubjectToGuardian",
+      "lean_file": "CanonLaw/BookI/Canon98.lean",
+      "line": 18,
+      "inputs": [
+        {
+          "name": "minor",
+          "type": "Bool"
+        },
+        {
+          "name": "divineOrCanonExemption",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "minor and not divineOrCanonExemption",
+      "lean_expression": "(minor && (!divineOrCanonExemption))",
+      "intended_meaning": "§2: parental/guardian authority unless exempt on specific matter.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:98:p2",
+          "canon": 98,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+            "english_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Divine/canonical exemption; civil law reception and bishop's just-cause appointment exception.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon98.minorSubjectToGuardian_blocked",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon98.lean",
+          "line": 24,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 1,
+      "shape_id": "46fa7a96238080e38485c209c7e3fa91801fdea2190e218ea33531d9e296efae",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon98.civilGuardianRules",
+      "canon": 98,
+      "short_name": "civilGuardianRules",
+      "lean_file": "CanonLaw/BookI/Canon98.lean",
+      "line": 29,
+      "inputs": [
+        {
+          "name": "canonOtherwise",
+          "type": "Bool"
+        },
+        {
+          "name": "bishopAppointsOtherJustCause",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "not canonOtherwise and not bishopAppointsOtherJustCause",
+      "lean_expression": "((!canonOtherwise) && (!bishopAppointsOtherJustCause))",
+      "intended_meaning": "§2: civil norms for guardian appointment/power subject to stated overrides.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:98:p2",
+          "canon": 98,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+            "english_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Divine/canonical exemption; civil law reception and bishop's just-cause appointment exception.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon98.civilGuardianRules_blocked",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon98.lean",
+          "line": 35,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 4,
+      "grid_assignments": 4,
+      "positive_assignments": 1,
+      "shape_id": "78e21ad1d8ea678ecfa11c152b1075db60a4248977ca0aa77cee919f4bd8f1e0",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon98.bishopGuardianException",
+      "canon": 98,
+      "short_name": "bishopGuardianException",
+      "lean_file": "CanonLaw/BookI/Canon98.lean",
+      "line": 40,
+      "inputs": [
+        {
+          "name": "diocesanBishop",
+          "type": "Bool"
+        },
+        {
+          "name": "particularCase",
+          "type": "Bool"
+        },
+        {
+          "name": "justCause",
+          "type": "Bool"
+        },
+        {
+          "name": "otherGuardianAppointed",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "diocesanBishop and particularCase and justCause and otherGuardianAppointed",
+      "lean_expression": "(diocesanBishop && particularCase && justCause && otherGuardianAppointed)",
+      "intended_meaning": "§2: bishop's appointment of another guardian under stated conditions.",
+      "category_hints": [
+        "dispensation_or_exception"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:98:p2",
+          "canon": 98,
+          "provision": "p2",
+          "source": {
+            "latin_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+            "english_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Divine/canonical exemption; civil law reception and bishop's just-cause appointment exception.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [
+        {
+          "name": "CanonLaw.BookI.Canon98.bishopGuardianException_blocked",
+          "kind": "theorem",
+          "file": "CanonLaw/BookI/Canon98.lean",
+          "line": 46,
+          "axiom_dependencies": [],
+          "mechanically_audited": true
+        }
+      ],
+      "fixture_cases": 10,
+      "grid_assignments": 16,
+      "positive_assignments": 1,
+      "shape_id": "de7ab22f23bde4abeca6690b98f22d87a785d2dd6922658a3a623b42d6aa3832",
+      "identity_proxy": false,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon99.deemedNonSelfResponsible",
+      "canon": 99,
+      "short_name": "deemedNonSelfResponsible",
+      "lean_file": "CanonLaw/BookI/Canon99.lean",
+      "line": 14,
+      "inputs": [
+        {
+          "name": "habitualLackReason",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "habitualLackReason",
+      "lean_expression": "habitualLackReason",
+      "intended_meaning": "Legal deemed status; no age restriction.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:99:main",
+          "canon": 99,
+          "provision": "main",
+          "source": {
+            "latin_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d",
+            "english_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Habitual lack of reason; legal assimilation does not alter age.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+      "identity_proxy": true,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    },
+    {
+      "name": "CanonLaw.BookI.Canon99.assimilatedToInfant",
+      "canon": 99,
+      "short_name": "assimilatedToInfant",
+      "lean_file": "CanonLaw/BookI/Canon99.lean",
+      "line": 18,
+      "inputs": [
+        {
+          "name": "habitualLackReason",
+          "type": "Bool"
+        }
+      ],
+      "output_type": "Bool",
+      "expression": "habitualLackReason",
+      "lean_expression": "habitualLackReason",
+      "intended_meaning": "Legal assimilation, not equation of age or all legal effects.",
+      "category_hints": [
+        "unclassified"
+      ],
+      "source_provisions": [
+        {
+          "id": "CIC:99:main",
+          "canon": 99,
+          "provision": "main",
+          "source": {
+            "latin_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d",
+            "english_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1",
+            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+            "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+            "alignment_status": "unreviewed_same_id",
+            "registered_version_id": null,
+            "registered_version_comparison": null,
+            "known_amendment_instruments": [],
+            "version_certified": false
+          },
+          "review_note": "Habitual lack of reason; legal assimilation does not alter age.",
+          "legislative_comparison": null
+        }
+      ],
+      "source_mapping_present": true,
+      "axiom_dependencies": [],
+      "named_theorems": [],
+      "fixture_cases": 2,
+      "grid_assignments": 2,
+      "positive_assignments": 1,
+      "shape_id": "6a49861f2982f5193b8934b2c59146024bfd5873eae30604175a288689122c2d",
+      "identity_proxy": true,
+      "negated_identity_proxy": false,
+      "identifier_canon_hints": [],
+      "review_status": "candidate",
+      "mechanically_audited": true,
+      "semantic_verification_complete": false,
+      "legal_review_complete": false,
+      "cross_canon_integration_complete": false
+    }
+  ],
+  "witnesses": [
+    {
+      "provision_id": "CIC:97:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 89,
+      "span_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb",
+      "anchor": {
+        "provision_id": "CIC:97:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 89,
+        "span_sha256": "050f0d1fa1da6636a5fd504c819a78cb80fd01f70514ea3690e3002a3507c3eb"
+      },
+      "text": "Persona quae duodevigesimum aetatis annum explevit, maior est; infra hanc aetatem, minor.",
+      "original_span": {
+        "start": 25949,
+        "end": 26192,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:97:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "start": 0,
+      "end": 112,
+      "span_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b",
+      "anchor": {
+        "provision_id": "CIC:97:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "start": 0,
+        "end": 112,
+        "span_sha256": "9de570ec6dcf59eba82af9d1938674ea18dbf5d2550209755070a2bbd9f7b95b"
+      },
+      "text": "A person who has completed the eighteenth year of age has reached majority; below this age, a person is a minor.",
+      "original_span": {
+        "start": 664,
+        "end": 1026,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:97:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 132,
+      "span_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+      "anchor": {
+        "provision_id": "CIC:97:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 132,
+        "span_sha256": "128f4a634b713db07fee0e52e45b5978bfeaf24a882e0fcc38956a539b82d996"
+      },
+      "text": "Minor, ante plenum septennium, dicitur infans et censetur non sui compos, expleto autem septennio, usum rationis habere praesumitur.",
+      "original_span": {
+        "start": 25949,
+        "end": 26192,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:97:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "start": 0,
+      "end": 232,
+      "span_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+      "anchor": {
+        "provision_id": "CIC:97:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "start": 0,
+        "end": 232,
+        "span_sha256": "65ed4279b64f130edb2fa155b0f6020f41603929a4652490f4223f137b4a5322"
+      },
+      "text": "A minor before the completion of the seventh year is called an infant and is considered not responsible for oneself ( non sui compos ). With the completion of the seventh year, however, a minor is presumed to have the use of reason.",
+      "original_span": {
+        "start": 664,
+        "end": 1026,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:98:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "da1a1bc3d96df9895ab4b38b9bd38a1f86c69367d77e7e832ca918ef8513f492",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 52,
+      "span_sha256": "da1a1bc3d96df9895ab4b38b9bd38a1f86c69367d77e7e832ca918ef8513f492",
+      "anchor": {
+        "provision_id": "CIC:98:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "da1a1bc3d96df9895ab4b38b9bd38a1f86c69367d77e7e832ca918ef8513f492",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 52,
+        "span_sha256": "da1a1bc3d96df9895ab4b38b9bd38a1f86c69367d77e7e832ca918ef8513f492"
+      },
+      "text": "Persona maior plenum habet suorum iurium exercitium.",
+      "original_span": {
+        "start": 26192,
+        "end": 26696,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:98:p1",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "6d42a8b9a4382b9ce7f2dce268832ac913598685aecbc266e0185a3bcbbaa59e",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "start": 0,
+      "end": 77,
+      "span_sha256": "6d42a8b9a4382b9ce7f2dce268832ac913598685aecbc266e0185a3bcbbaa59e",
+      "anchor": {
+        "provision_id": "CIC:98:p1",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "6d42a8b9a4382b9ce7f2dce268832ac913598685aecbc266e0185a3bcbbaa59e",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "start": 0,
+        "end": 77,
+        "span_sha256": "6d42a8b9a4382b9ce7f2dce268832ac913598685aecbc266e0185a3bcbbaa59e"
+      },
+      "text": "A person who has reached majority has the full exercise of his or her rights.",
+      "original_span": {
+        "start": 1026,
+        "end": 1628,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:98:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 430,
+      "span_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+      "anchor": {
+        "provision_id": "CIC:98:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 430,
+        "span_sha256": "11450c08df19e82f0ff5f1d2224258fbcc75509fa78459e01ff357a613291627"
+      },
+      "text": "Persona minor in exercitio suorum iurium potestati obnoxia manet parentum vel tutorum, iis exceptis in quibus minores lege divina aut iure canonico ab eorum potestate exempti sunt; ad constitutionem tutorum eorumque potestatem quod attinet, serventur praescripta iuris civilis, nisi iure canonico aliud caveatur, aut Episcopus dioecesanus in certibus casibus iusta de causa per nominationem alius tutoris providendum aestimaverit.",
+      "original_span": {
+        "start": 26192,
+        "end": 26696,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:98:p2",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "start": 0,
+      "end": 507,
+      "span_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+      "anchor": {
+        "provision_id": "CIC:98:p2",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "start": 0,
+        "end": 507,
+        "span_sha256": "f1a525cc32e8ccf42e5957e584c133d40b48f0964276657a11d525f78069113c"
+      },
+      "text": "A minor, in the exercise of his or her rights, remains subject to the authority of parents or guardians except in those matters in which minors are exempted from their authority by divine law or canon law. In what pertains to the appointment of guardians and their authority, the prescripts of civil law are to be observed unless canon law provides otherwise or unless in certain cases the diocesan bishop, for a just cause, has decided to provide for the matter through the appointment of another guardian.",
+      "original_span": {
+        "start": 1026,
+        "end": 1628,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:99:main",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "la",
+      "text_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "start": 0,
+      "end": 87,
+      "span_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d",
+      "anchor": {
+        "provision_id": "CIC:99:main",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "la",
+        "text_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "start": 0,
+        "end": 87,
+        "span_sha256": "28e12bafc0ef8b451f5dbea53c1b22dbb298fd0bcbc5b7ed8ea90b74b8e09d6d"
+      },
+      "text": "Quicumque usu rationis habitu caret, censetur non sui compos et infantibus assimilatur.",
+      "original_span": {
+        "start": 26696,
+        "end": 26794,
+        "coordinate": "normalized_page_text"
+      }
+    },
+    {
+      "provision_id": "CIC:99:main",
+      "witness_kind": "locked_web",
+      "version_id": null,
+      "language": "en",
+      "text_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "start": 0,
+      "end": 132,
+      "span_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1",
+      "anchor": {
+        "provision_id": "CIC:99:main",
+        "witness_kind": "locked_web",
+        "version_id": null,
+        "language": "en",
+        "text_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "start": 0,
+        "end": 132,
+        "span_sha256": "600da283825e0b28dead18fca6ff822755c63b20c78049f560721329d4d13bb1"
+      },
+      "text": "Whoever habitually lacks the use of reason is considered not responsible for oneself ( non sui compos ) and is equated with infants.",
+      "original_span": {
+        "start": 1628,
+        "end": 1769,
+        "coordinate": "normalized_page_text"
+      }
+    }
+  ],
+  "missing_candidate_witness_hashes": [],
+  "dependency_hints": []
+}

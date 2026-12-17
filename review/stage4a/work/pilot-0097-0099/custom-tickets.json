@@ -1,0 +1,126 @@
+[
+  {
+    "ticket_id": "T97_presumption",
+    "rule_ids": [
+      "C97_2_reason_presumption"
+    ],
+    "problem": "Trigger is express; rebuttal, evidentiary effects and standard are not specified by these three canons.",
+    "proposed_mathematical_objects": [
+      "Presumption trigger indexed by coherent case and person",
+      "Separate rebuttal assessment and accepted-finding soundness",
+      "Source-specific legal inference relation"
+    ],
+    "required_proof_or_counterexample": [
+      "A 7-year-old minor triggers presumption; a 6-year-old does not trigger it under c.97 §2",
+      "Trigger can coexist with established habitual lack of reason; no proof of objective use of reason from trigger alone",
+      "Unknown age establishes no trigger"
+    ],
+    "blockers": [
+      "Exact typed interfaces and later legal presumption/rebuttal rules not supplied."
+    ]
+  },
+  {
+    "ticket_id": "T98_rights",
+    "rule_ids": [
+      "C98_1_rights"
+    ],
+    "problem": "Need scope of rights and exercise, default legal force and interaction with c.99 or specific law.",
+    "proposed_mathematical_objects": [
+      "Typed right holder/content and exercise matter",
+      "General default with source-specific qualifications",
+      "Separate act validity and capacity judgments"
+    ],
+    "required_proof_or_counterexample": [
+      "Adult can be legally assimilated to infant without contradictory age classification",
+      "Majority alone does not derive unlimited capacity or every right or validity of any act"
+    ],
+    "blockers": [
+      "No Stage 4 rights/default system; scope of qualifications requires review."
+    ]
+  },
+  {
+    "ticket_id": "T98_guardian",
+    "rule_ids": [
+      "C98_2_guardian_authority",
+      "C98_2_exemption"
+    ],
+    "problem": "Default authority and exception must be scoped to the right matter, subject, recognized authority and applicable divine/canonical law.",
+    "proposed_mathematical_objects": [
+      "RightMatter and recognized parent/guardian relation",
+      "Reviewed exemption judgment and named-rule exception effect",
+      "Explicit positive resolution of default applicability, without negation-as-failure"
+    ],
+    "required_proof_or_counterexample": [
+      "Exemption for one matter does not remove authority for unrelated matter",
+      "Unknown exemption cannot be treated as established absence",
+      "Minority alone does not establish any named guardian or invalid act"
+    ],
+    "blockers": [
+      "Domain types, recognition, applicability, exception semantics and legal evidence bindings unresolved."
+    ]
+  },
+  {
+    "ticket_id": "T98_civil",
+    "rule_ids": [
+      "C98_2_civil_appointment",
+      "C98_2_civil_authority"
+    ],
+    "problem": "Civil prescripts are to be observed for appointment and powers, but relevant jurisdiction, prescriptions, duty bearer, and overrides must be determined.",
+    "proposed_mathematical_objects": [
+      "GuardianMatter and jurisdiction-specific civil-law reference",
+      "Scoped obligation bearer and content",
+      "Defeasible canonical rule and exception relations"
+    ],
+    "required_proof_or_counterexample": [
+      "Contrary canonical provision prevents applying the default within its scope only",
+      "Missing civil-law witness does not create a duty with invented content",
+      "Do not infer all civil law governs or all appointments valid"
+    ],
+    "blockers": [
+      "Civil-law source and reception rules, source applicability, duty bearer and exact episcopal-exception reach unresolved."
+    ]
+  },
+  {
+    "ticket_id": "T98_bishop",
+    "rule_ids": [
+      "C98_2_bishop_decision",
+      "C98_2_civil_appointment",
+      "C98_2_civil_authority"
+    ],
+    "problem": "Text identifies a particular diocesan bishop’s just-cause decision; exact competence and exception reach require review. Decision not equal to completed appointment.",
+    "proposed_mathematical_objects": [
+      "Coherent decision act with bishop, subject and proposed alternate guardian",
+      "Separate competence and just-cause review",
+      "Scoped override relation"
+    ],
+    "required_proof_or_counterexample": [
+      "Unsupported bishop label cannot establish competence",
+      "No inference of completed appointment or its validity from qualifying decision",
+      "An unrelated case or jurisdiction does not inherit exception"
+    ],
+    "blockers": [
+      "Stage 3 roleAtPartial returns none for bishop; competent authority needs reviewed binding. Scope as to appointment versus powers remains unresolved."
+    ]
+  },
+  {
+    "ticket_id": "T99_habitual",
+    "rule_ids": [
+      "C99_nonself",
+      "C99_assimilation"
+    ],
+    "problem": "Habitual lack of reason needs a coherent temporal factual interpretation and typed support; downstream assimilation effects need separate source review.",
+    "proposed_mathematical_objects": [
+      "Time-indexed habitual lack factual claim or coherent domain fact",
+      "Explicit positive finding soundness bridge if evidentiary route",
+      "Separate legal non sui compos and assimilation judgments"
+    ],
+    "required_proof_or_counterexample": [
+      "Adult habitual lack can imply legal assimilation while majority remains",
+      "Temporary lack or conflicting reports alone do not establish habitual lack",
+      "Assimilation does not derive infant age category"
+    ],
+    "blockers": [
+      "Habitual temporal semantics, typed claim adapter, source-scoped legal judgment bindings unresolved."
+    ]
+  }
+]

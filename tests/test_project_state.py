@@ -11,6 +11,8 @@ class ProjectStateTests(unittest.TestCase):
     def test_proof_inventory_retains_lean_identifier_suffixes(self):
         self.assertEqual(DECL.match('def unique? (xs : List Nat) := xs').group(2),'unique?')
         self.assertEqual(DECL.match("theorem lemma' : True := by trivial").group(2),"lemma'")
+        self.assertEqual(DECL.match('structure Model where').group(1),'structure')
+        self.assertEqual(DECL.match('inductive Claim where').group(1),'inductive')
 
     def test_resume_earliest_unfinished_dependency_ready_leaf(self):
         tasks=[{'id':'parent','status':'in_progress','dependencies':[],'work_item_kind':'aggregate'},

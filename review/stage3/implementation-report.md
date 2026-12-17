@@ -1,0 +1,11 @@
+# Stage 3E implementation report
+
+Implemented `Core/Identity`, `Time`, `Subjects`, `Acts`, `Relations`, `Evidence`, `Standards`, and `Sources/Identity` under the collision-free `CanonLaw.Ontology` namespace. `CanonLaw.lean` imports the ontology; existing production definitions and generated candidate rules were not edited.
+
+Identity types distinguish physical and juridic persons, subjects, institutions, offices, territories, and jurisdictions. Time types distinguish calendar dates, instants, durations, completed-year ages, intervals, and deadlines. Acts and events have separate identities. `FactualModel` supplies time-indexed membership, status, officeholding, ordination, delegation, residence, blood relationship, marriage, participation, and event occurrence relations. `EvidenceModel` supplies support, refutation, and accepted findings independently. `StandardsModel` takes a contextual standard kind and provision, act, decision maker, time, and scope. Source identities distinguish code, canon, provision, instrument, version, and witness.
+
+Proved: legacy `Person` round trips, physical/juridic subject disjointness, interval and deadline ordering projections, coexistence of conflicting claims, and non-explosion from conflicting claims. The original P4 was refined from an informal claim about all evidence to a constructive counterexample: the explicit model contains both claims yet does not prove arbitrary propositions. P3 is a projection from a well-formed interval constructor, not a claim about calendar reckoning. P5–P8 remain assigned to later stages in the design obligations.
+
+Existing `Core.Types`, `LocalJudgments`, `Versions.Basic`, preliminary canons, kinship, Foundations, and cross-canon proofs remain intact. The `Person` wrapper provides backward compatibility. Canonical calendar conversion, legal identity across succession, evidentiary burdens, legal competence, and contextual thresholds remain unresolved. No Stage 4 inference or Stage 5 applicability machinery was added.
+
+Verification: `lake build` passed (1,787 jobs). `tools/audit.py` passed with 7,532 audited declarations, 3,259 theorems, and zero violations. The full regression suite passed 58 tests. The generated semantic index still contains 4,135 candidate rules, and Git reports no changes under any `CanonLaw/Book*` directory. No legal certification is claimed.

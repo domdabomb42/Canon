@@ -1,0 +1,160 @@
+[
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.major",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C97_1_major"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p1|locked_web|null|la",
+      "CIC:97:p1|locked_web|null|en"
+    ],
+    "rationale": "Replace standalone age input with coherent validated completed-age relation; keep majority threshold.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.minor",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C97_1_minor"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p1|locked_web|null|la",
+      "CIC:97:p1|locked_web|null|en"
+    ],
+    "rationale": "Replace standalone age input with coherent validated completed-age relation; keep minority threshold.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.infant",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C97_2_infant"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p2|locked_web|null|la",
+      "CIC:97:p2|locked_web|null|en"
+    ],
+    "rationale": "Age-based infant classification distinct from c.99 legal assimilation.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.presumeNonSelfResponsible",
+    "disposition": "merged",
+    "mapped_rule_ids": [
+      "C97_2_nonself"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p2|locked_web|null|la",
+      "CIC:97:p2|locked_web|null|en"
+    ],
+    "rationale": "Same age-based legal deeming as nonSelfResponsibleByAge; name misleading if read as a rebuttable presumption.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.reasonPresumedForMinor",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C97_2_reason_presumption"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p2|locked_web|null|la",
+      "CIC:97:p2|locked_web|null|en"
+    ],
+    "rationale": "Keep minor context and seven-year threshold; conclusion is a presumption trigger, not actual reason. Rebuttal model deferred.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon97.nonSelfResponsibleByAge",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C97_2_nonself"
+    ],
+    "source_anchor_ids": [
+      "CIC:97:p2|locked_web|null|la",
+      "CIC:97:p2|locked_web|null|en"
+    ],
+    "rationale": "Canonical deeming follows infant classification; no factual incapacity inference.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon98.majorFullExerciseRule",
+    "disposition": "blocked",
+    "mapped_rule_ids": [
+      "C98_1_rights"
+    ],
+    "source_anchor_ids": [
+      "CIC:98:p1|locked_web|null|la",
+      "CIC:98:p1|locked_web|null|en"
+    ],
+    "rationale": "Identity proxy replaced with scoped, defeasible rights-exercise rule; no absolute capacity inference.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon98.minorSubjectToGuardian",
+    "disposition": "split",
+    "mapped_rule_ids": [
+      "C98_2_guardian_authority",
+      "C98_2_exemption"
+    ],
+    "source_anchor_ids": [
+      "CIC:98:p2|locked_web|null|la",
+      "CIC:98:p2|locked_web|null|en"
+    ],
+    "rationale": "Separate default subjection and matter-specific divine/canonical exception; both blocked pending scoped guardianship and legal inference model.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon98.civilGuardianRules",
+    "disposition": "split",
+    "mapped_rule_ids": [
+      "C98_2_civil_appointment",
+      "C98_2_civil_authority"
+    ],
+    "source_anchor_ids": [
+      "CIC:98:p2|locked_web|null|la",
+      "CIC:98:p2|locked_web|null|en"
+    ],
+    "rationale": "Separate appointment and authority duties; explicit contrary-canonical and bishop-decision exceptions; both blocked pending civil-law model.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon98.bishopGuardianException",
+    "disposition": "blocked",
+    "mapped_rule_ids": [
+      "C98_2_bishop_decision"
+    ],
+    "source_anchor_ids": [
+      "CIC:98:p2|locked_web|null|la",
+      "CIC:98:p2|locked_web|null|en"
+    ],
+    "rationale": "Replace Boolean gate with scoped decision effect and competence, just-cause, coherent act requirements; do not demand actual appointment for decision effect without review.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon99.deemedNonSelfResponsible",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C99_nonself"
+    ],
+    "source_anchor_ids": [
+      "CIC:99:main|locked_web|null|la",
+      "CIC:99:main|locked_web|null|en"
+    ],
+    "rationale": "Identity proxy replaced by objective established habitual-lack fact implying separate legal status. No age restriction.",
+    "generation_ready": false
+  },
+  {
+    "candidate_id": "CanonLaw.BookI.Canon99.assimilatedToInfant",
+    "disposition": "refined",
+    "mapped_rule_ids": [
+      "C99_assimilation"
+    ],
+    "source_anchor_ids": [
+      "CIC:99:main|locked_web|null|la",
+      "CIC:99:main|locked_web|null|en"
+    ],
+    "rationale": "Identity proxy replaced by distinct assimilation judgment; no equality of age or blanket transfer of legal effects.",
+    "generation_ready": false
+  }
+]

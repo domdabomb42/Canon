@@ -1,0 +1,66 @@
+{
+  "contract_sha256": "0cc1e69c75db648b3fa77a6df56679e6873d7df56af7d88ccb5d74112d883bad",
+  "status": "proposed_uncompiled",
+  "proposed_module": "CanonLaw.Stage4.AgeAdapters",
+  "lean_sorts": {
+    "Case": "CanonLaw.Stage4.Pilot97.Case",
+    "Person": "CanonLaw.Ontology.PhysicalPersonId",
+    "Nat": "Nat",
+    "Prop": "Prop"
+  },
+  "symbol_bindings": [
+    {
+      "id": "validatedCompletedYears",
+      "arg_sorts": [
+        "Case",
+        "Person",
+        "Nat"
+      ],
+      "return_sort": "Prop",
+      "proposed_lean_name": "CanonLaw.Stage4.Pilot97.validatedCompletedYears"
+    },
+    {
+      "id": "majorAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "proposed_lean_name": "CanonLaw.Stage4.Pilot97.majorAge"
+    },
+    {
+      "id": "minorAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "proposed_lean_name": "CanonLaw.Stage4.Pilot97.minorAge"
+    },
+    {
+      "id": "infantByAge",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "proposed_lean_name": "CanonLaw.Stage4.Pilot97.infantByAge"
+    },
+    {
+      "id": "reasonPresumptionTriggered",
+      "arg_sorts": [
+        "Case",
+        "Person"
+      ],
+      "return_sort": "Prop",
+      "proposed_lean_name": "CanonLaw.Stage4.Pilot97.reasonPresumptionTriggered"
+    }
+  ],
+  "excluded": {
+    "ageYears": "A total age lookup would erase unknown age.",
+    "deemedNonSelfResponsible": "Shared c97/c99 status requires separately reviewed legal judgment representation.",
+    "establishedHabitualLackOfReason": "FactualClaim has no such constructor; do not use AgeCase.habitualLackReason as proof.",
+    "legallyAssimilatedToInfant": "Requires established habitual-lack trigger."
+  },
+  "other_symbols": "Remain unbound; no registry or review attestations changed."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "stage": "3",
+  "assessment": "FAIL",
+  "ready_for_stage4": false,
+  "legal_certification": false,
+  "rationale": "Kernel verification and candidate preservation pass, but six major mathematical interface and coherence findings prevent sound Stage 4 consumption of the case ontology.",
+  "verification": {
+    "lake_build": {"status":"pass","jobs":1789},
+    "proof_audit": {"status":"pass","selected_declarations":7601,"theorems":3305,"violations":0,"lean_exit_code":0,"allowed_axioms":["propext"]},
+    "new_named_source_heads":122,
+    "new_heads_in_standard_proof_audit":81,
+    "new_type_heads_supplementally_inspected":41,
+    "supplemental_type_head_axiom_dependencies":0,
+    "countermodel_lean_probe":"pass",
+    "regression_tests":{"status":"pass","count":58,"duration_seconds":404.763},
+    "candidate_rules":{"count":4135,"records":1746,"semantic_index_json_equal_to_HEAD":true,"tracked_book_files":1752,"tracked_book_file_changes":0}
+  },
+  "required_before_stage4":["H01","H02","H03","H04","H05","H06"],
+  "production_lean_modified_by_audit":false,
+  "stage4_started":false
+}

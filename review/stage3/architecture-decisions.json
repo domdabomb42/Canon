@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "stage": "3D",
+  "decisions": [
+    {
+      "id": "D1",
+      "choice": "typed relational ontology",
+      "alternatives": [
+        "all Bool",
+        "single global Prop theory"
+      ],
+      "reason": "preserves unknown facts and contextual scope",
+      "status": "proposed"
+    },
+    {
+      "id": "D2",
+      "choice": "separate evidence from objective propositions and adjudicated findings",
+      "reason": "conflicting testimony must not trivialize proofs",
+      "status": "proposed"
+    },
+    {
+      "id": "D3",
+      "choice": "time-indexed role, membership, office, and delegation relations",
+      "reason": "roles overlap and authority changes",
+      "status": "proposed"
+    },
+    {
+      "id": "D4",
+      "choice": "opaque code/instrument/provision identities",
+      "reason": "canon number alone does not identify a version",
+      "status": "proposed"
+    },
+    {
+      "id": "D5",
+      "choice": "retain Boolean candidates behind proved finite adapters",
+      "reason": "backward compatibility without premature legal certification",
+      "status": "proposed"
+    }
+  ],
+  "unresolved": [
+    "canonical counting and calendar conventions",
+    "identity across institutional succession",
+    "context-specific meanings of grave cause and necessity",
+    "authority and burden for factual findings",
+    "precise Stage 5 precedence semantics"
+  ],
+  "stage3e_status": "implemented_foundational_subset",
+  "implementation_namespace": "CanonLaw.Ontology",
+  "implementation_modules": [
+    "Core.Identity",
+    "Core.Time",
+    "Core.Subjects",
+    "Core.Acts",
+    "Core.Relations",
+    "Core.Evidence",
+    "Core.Standards",
+    "Sources.Identity"
+  ]
+}

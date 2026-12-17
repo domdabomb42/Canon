@@ -1,0 +1,7 @@
+# Stage 3D migration plan
+
+Inventory all 4,135 generated Boolean rules by canon, source provision, argument types, and declared meaning. Keep them compiling unchanged. Group only after reviewing legal context, not by input spelling. First introduce identity and time wrappers with explicit conversion from legacy keys; prove injectivity and round-trip properties on supported values. Then add physical/juridic subjects, membership and role relations, events, acts, evidence and contextual standards. For each candidate, classify: direct finite adapter; requires additional facts; requires Stage 4 judgment; requires Stage 5 version selection; source or interpretation unresolved.
+
+An adapter must state its domain, supplied assumptions, selected provision witness, and equivalence theorem between the old Bool result and a decidable projection of the new relation. No adapter promotes a Boolean candidate into a certified legal theorem. Keep existing Canon 4, preliminary age, kinship, Foundations, and cross-canon interaction proofs as regression examples. Migrate by provision family, then by canon, only after source collation and canonical review. Record gaps rather than inventing inputs. Stage 3E implements the foundational modules only; Stage 4 and Stage 5 remain separate milestones.
+
+Stage 3E adds only a lossless `Person` wrapper adapter. Candidate-rule migration remains future work; no generated rule or existing production type is changed.

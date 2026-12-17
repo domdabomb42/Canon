@@ -1,0 +1,630 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "4A.1"
+      ]
+    },
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "canon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1752
+    },
+    "candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "witness_kind": {
+            "enum": [
+              "locked_web",
+              "registered_version"
+            ]
+          },
+          "version_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "enum": [
+              "la",
+              "en"
+            ]
+          },
+          "text_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "span_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "provision_id",
+          "witness_kind",
+          "version_id",
+          "language",
+          "text_sha256",
+          "source_url",
+          "start",
+          "end",
+          "span_sha256"
+        ]
+      },
+      "minItems": 1
+    },
+    "class": {
+      "enum": [
+        "definition",
+        "classification",
+        "obligation",
+        "prohibition",
+        "permission",
+        "right",
+        "competence",
+        "validity",
+        "invalidity",
+        "liceity",
+        "illiceity",
+        "eligibility",
+        "applicability",
+        "exception",
+        "dispensation",
+        "presumption",
+        "deeming",
+        "evidence_standard",
+        "temporal_threshold",
+        "temporal_computation",
+        "cardinality",
+        "relation",
+        "procedure",
+        "state_transition",
+        "sanction",
+        "remedy",
+        "precedence",
+        "interpretation",
+        "external_reference",
+        "aspirational",
+        "local_gate",
+        "unclassified"
+      ]
+    },
+    "route": {
+      "enum": [
+        "template",
+        "hybrid",
+        "custom",
+        "review"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "draft",
+        "blocked",
+        "reviewed"
+      ]
+    },
+    "source_scope": {
+      "enum": [
+        "witness_only",
+        "recorded_version_only"
+      ]
+    },
+    "binders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "sort": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          }
+        },
+        "required": [
+          "name",
+          "sort"
+        ]
+      },
+      "minItems": 0
+    },
+    "guard": {
+      "$ref": "#/$defs/expr"
+    },
+    "conclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "definition",
+            "classification",
+            "obligation",
+            "prohibition",
+            "permission",
+            "right",
+            "competence",
+            "validity",
+            "invalidity",
+            "liceity",
+            "illiceity",
+            "eligibility",
+            "applicability",
+            "exception",
+            "dispensation",
+            "presumption",
+            "deeming",
+            "evidence_standard",
+            "temporal_threshold",
+            "temporal_computation",
+            "cardinality",
+            "relation",
+            "procedure",
+            "state_transition",
+            "sanction",
+            "remedy",
+            "precedence",
+            "interpretation",
+            "external_reference",
+            "aspirational",
+            "local_gate",
+            "unclassified"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "sufficient",
+            "necessary",
+            "equivalence",
+            "defeasible",
+            "constitutive",
+            "effect",
+            "unresolved"
+          ]
+        },
+        "predicate": {
+          "$ref": "#/$defs/expr"
+        }
+      },
+      "required": [
+        "kind",
+        "direction",
+        "predicate"
+      ]
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "$ref": "#/$defs/expr"
+          },
+          "target_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effect": {
+            "enum": [
+              "blocks",
+              "overrides",
+              "modifies",
+              "unresolved"
+            ]
+          },
+          "source_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "condition",
+          "target_rule",
+          "effect",
+          "source_index"
+        ]
+      },
+      "minItems": 0
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "uses_definition",
+              "uses_judgment",
+              "exception_to",
+              "authority",
+              "temporal",
+              "procedure",
+              "text_reference",
+              "external"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "reviewed"
+            ]
+          }
+        },
+        "required": [
+          "target",
+          "kind",
+          "status"
+        ]
+      },
+      "minItems": 0
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_checked": {
+          "type": "boolean"
+        },
+        "semantics_checked": {
+          "type": "boolean"
+        },
+        "contract_checked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reviewer",
+        "source_checked",
+        "semantics_checked",
+        "contract_checked"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "rule_id",
+    "canon",
+    "candidate_ids",
+    "sources",
+    "class",
+    "route",
+    "disposition",
+    "source_scope",
+    "binders",
+    "guard",
+    "conclusion",
+    "exceptions",
+    "dependencies",
+    "assumptions",
+    "limitations",
+    "unresolved",
+    "review"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lean-canon:stage4a:rule:4A.1",
+  "$defs": {
+    "term": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "var"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "nat"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "call"
+              ]
+            },
+            "symbol": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/term"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "kind",
+            "symbol",
+            "args"
+          ]
+        }
+      ]
+    },
+    "expr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "atom"
+              ]
+            },
+            "symbol": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/term"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "op",
+            "symbol",
+            "args"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "not"
+              ]
+            },
+            "arg": {
+              "$ref": "#/$defs/expr"
+            }
+          },
+          "required": [
+            "op",
+            "arg"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "compare"
+              ]
+            },
+            "relation": {
+              "enum": [
+                "lt",
+                "le",
+                "eq",
+                "ge",
+                "gt"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/term"
+            },
+            "right": {
+              "$ref": "#/$defs/term"
+            }
+          },
+          "required": [
+            "op",
+            "relation",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "forall",
+                "exists"
+              ]
+            },
+            "binder": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "sort": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                }
+              },
+              "required": [
+                "name",
+                "sort"
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/expr"
+            }
+          },
+          "required": [
+            "op",
+            "binder",
+            "body"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "implies",
+                "iff"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/expr"
+            },
+            "right": {
+              "$ref": "#/$defs/expr"
+            }
+          },
+          "required": [
+            "op",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          "required": [
+            "op"
+          ]
+        }
+      ]
+    }
+  }
+}

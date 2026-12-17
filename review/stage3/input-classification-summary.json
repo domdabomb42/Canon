@@ -1,0 +1,32 @@
+{
+  "input_occurrences": 9047,
+  "unique_input_name_type_pairs": 6228,
+  "taxonomy_categories": 17,
+  "lexically_classified_groups": 2817,
+  "unclassified_groups": 3411,
+  "multiple_category_groups": 522,
+  "shared_cross_canon_groups": 664,
+  "identity_proxy_input_groups": 896,
+  "category_occurrence_counts": {
+    "unclassified": 4774,
+    "ecclesiastical_status": 891,
+    "authority_and_jurisdiction": 742,
+    "person_and_identity": 505,
+    "judicial_and_administrative_procedure": 452,
+    "legislative_applicability": 408,
+    "age_and_time": 314,
+    "rights_and_duties": 263,
+    "marriage_and_kinship": 211,
+    "consent_and_intention": 186,
+    "office_and_governance": 177,
+    "penal_law": 172,
+    "evidence_and_uncertainty": 166,
+    "sacramental_law": 133,
+    "exceptions_and_dispensations": 132,
+    "validity_and_liceity": 114,
+    "documents_and_records": 99,
+    "property_and_finance": 66
+  },
+  "semantic_classification_complete": false,
+  "lean_definitions_modified": 0
+}

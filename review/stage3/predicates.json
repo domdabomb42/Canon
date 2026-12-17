@@ -1,0 +1,129 @@
+[
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Preliminary.isMinor",
+    "result_kind": "Prop",
+    "signature": "Nat → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon4.privilegeRoute",
+    "result_kind": "Prop",
+    "signature": "CanonLaw.BookI.Canon4.Facts → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Facts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon4.isProtected",
+    "result_kind": "Prop",
+    "signature": "CanonLaw.BookI.Canon4.Reading → CanonLaw.BookI.Canon4.Facts → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading",
+      "CanonLaw.BookI.Canon4.Facts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Preliminary.isInfant",
+    "result_kind": "Prop",
+    "signature": "Nat → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon4.scopedProtection",
+    "result_kind": "Prop",
+    "signature": "{Church : Type} → Church → Church → CanonLaw.BookI.Canon4.Reading → CanonLaw.BookI.Canon4.Facts → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading",
+      "CanonLaw.BookI.Canon4.Facts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon4.rightRoute",
+    "result_kind": "Prop",
+    "signature": "CanonLaw.BookI.Canon4.Reading → CanonLaw.BookI.Canon4.Facts → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading",
+      "CanonLaw.BookI.Canon4.Facts"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon4.Complies",
+    "result_kind": "Prop",
+    "signature": "CanonLaw.BookI.Canon4.Reading → CanonLaw.BookI.Canon4.Facts → Option CanonLaw.BookI.Canon4.Title → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Canon4.Reading",
+      "CanonLaw.BookI.Canon4.Facts",
+      "Option",
+      "CanonLaw.BookI.Canon4.Title"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.Review.Foundations.customTransitionCompliant",
+    "result_kind": "Prop",
+    "signature": "CanonLaw.Review.Foundations.TransitionalCustomOutcome → Bool → Bool → Bool → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.Review.Foundations.TransitionalCustomOutcome",
+      "Bool"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Kinship.affinity",
+    "result_kind": "Prop",
+    "signature": "{P : Type} →\n  (P → P → Prop) →\n    (P → P → CanonLaw.BookI.Kinship.LineKind → Nat → Prop) → P → P → CanonLaw.BookI.Kinship.LineKind → Nat → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "CanonLaw.BookI.Kinship.LineKind",
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Preliminary.isMajor",
+    "result_kind": "Prop",
+    "signature": "Nat → Prop",
+    "structure_fields": [],
+    "type_dependencies": [
+      "Nat"
+    ]
+  },
+  {
+    "constructors": [],
+    "kind": "definition",
+    "name": "CanonLaw.BookI.Canon1.concerns",
+    "result_kind": "Prop",
+    "signature": "{Church : Type} → Church → Church → Prop",
+    "structure_fields": [],
+    "type_dependencies": []
+  }
+]

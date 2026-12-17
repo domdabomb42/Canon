@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "stage": "3G",
+  "gaps": [
+    {"id": "G1", "domain": "age", "gap": "No reviewed calendar convention maps birth event and instant to completed years.", "dependency": "foundational calendar and legal reckoning review"},
+    {"id": "G2", "domain": "kinship", "gap": "FactualModel.relatedByBlood stores degree but not line kind or genealogical witness.", "dependency": "supplied genealogy model and correspondence proof"},
+    {"id": "G3", "domain": "marriage", "gap": "Consent, impediment, dispensation and form are classified inputs without provenance-aware adjudication.", "dependency": "Stage 4"},
+    {"id": "G4", "domain": "office", "gap": "Officeholding and delegation do not specify territory, personal scope, chain of grants or competence.", "dependency": "Stage 4 and reviewed factual scope model"},
+    {"id": "G5", "domain": "penal", "gap": "No general offence, imputability, exemption, mitigation or sanction judgment calculus.", "dependency": "Stage 4"},
+    {"id": "G6", "domain": "all", "gap": "Provisional canon fragments have no selected, source-verified legislative versions for a case instant.", "dependency": "Stage 5 and authoritative source review"},
+    {"id": "G7", "domain": "all", "gap": "Evidence claims, accepted findings and objective facts lack a reviewed bridge; conflicts remain unresolved.", "dependency": "Stage 4 evidentiary standards and qualified canonical review"}
+  ]
+}

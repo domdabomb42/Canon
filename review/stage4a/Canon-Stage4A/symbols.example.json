@@ -1,0 +1,10 @@
+{
+  "contract_sha256": null,
+  "imports": [],
+  "sorts": ["Nat", "Prop", "Person", "Case", "LegalAct", "Day", "Jurisdiction"],
+  "lean_sorts": {"Nat":"Nat","Prop":"Prop"},
+  "symbols": [
+    {"id":"ageYears", "arg_sorts":["Case","Person"], "return_sort":"Nat", "status":"unbound", "lean_name":null},
+    {"id":"majorAge", "arg_sorts":["Case","Person"], "return_sort":"Prop", "status":"unbound", "lean_name":null}
+  ]
+}

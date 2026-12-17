@@ -1,0 +1,347 @@
+[
+  {
+    "id": "validatedCompletedYears",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Nat"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "Stage 3 AgeCase.age_matches and CoherentFacts: positive relation for a supplied and coherent completed-age classification at the case instant. No total lookup, no missing-age default. Prove uniqueness for the same case and person from actual model coherence; calendar assignment separately reviewed.",
+    "signature": "Case -> Person -> Nat -> Prop"
+  },
+  {
+    "id": "majorAge",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:97:p1 legal majority classified from validated completed years >=18; existing example symbol, still unbound.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "minorAge",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:97:p1 legal minority classified from validated completed years <18.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "infantByAge",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:97:p2 age-defined infant only; not legal assimilation.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "deemedNonSelfResponsible",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:97:p2 and CIC:99:main common legal status non sui compos; derive from distinct legal triggers, not a factual incapacity input.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "reasonPresumptionTriggered",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:97:p2 presumption triggered for minor at or above seven; not actual use of reason or successful rebuttal analysis.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "fullExerciseOfOwnRights",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p1 general exercise of own rights; default judgment needs a scoped rights model and qualifications.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "establishedHabitualLackOfReason",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:99:main objective fact at the coherent case instant with separately reviewed habitual temporal meaning; coherent fact or accepted typed finding plus positive soundness, never an arbitrary Boolean or mere report.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "legallyAssimilatedToInfant",
+    "arg_sorts": [
+      "Case",
+      "Person"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:99:main legal assimilation judgment, not age identity or automatic propagation of effects.",
+    "signature": "Case -> Person -> Prop"
+  },
+  {
+    "id": "exerciseOfOwnRightInMatter",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 scoped exercise of a right the subject holds; derive from case-linked right and act/domain facts.",
+    "signature": "Case -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "divineGuardianExemption",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 independently established divine-law exemption in the specified matter, with source and scope.",
+    "signature": "Case -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "canonicalGuardianExemption",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 independently established canonical-law exemption in the specified matter, with source and scope.",
+    "signature": "Case -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "guardianAuthorityExemptionApplies",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 effect on the specified guardian-authority default; not all rights or powers.",
+    "signature": "Case -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "recognizedParentOrGuardian",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 established legal relationship and relevant authority scope; derive from coherent relationship and applicable recognition, not a role label.",
+    "signature": "Case -> Person -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "subjectToGuardianAuthority",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Person",
+      "RightMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 default scoped subjection to a recognized parent or guardian; outcome of rule, not arbitrary input.",
+    "signature": "Case -> Person -> Person -> RightMatter -> Prop"
+  },
+  {
+    "id": "guardianAppointmentMatter",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 domain classification: matter pertains to constitution/appointment of guardians.",
+    "signature": "Case -> Person -> GuardianMatter -> Prop"
+  },
+  {
+    "id": "guardianAuthorityMatter",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 domain classification: matter pertains to powers of guardians.",
+    "signature": "Case -> Person -> GuardianMatter -> Prop"
+  },
+  {
+    "id": "applicableCivilJurisdiction",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 requires an identified relevant civil jurisdiction, not inferred by geography alone.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "canonicalGuardianRuleOtherwise",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 independently reviewed contrary applicable canonical rule for this matter, subject and jurisdiction.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "bishopAlternativeGuardianDecisionApplies",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 scoped legal exception effect from a qualifying episcopal decision; not an arbitrary input.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "mustObserveCivilGuardianAppointmentPrescripts",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 default obligation for relevant civil appointment provisions; duty bearer and prescriptions need custom model.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "mustObserveCivilGuardianAuthorityPrescripts",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 default obligation for relevant civil guardian powers provisions; duty bearer and prescriptions need custom model.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "particularGuardianCase",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 established particular-case scope, not general jurisdiction or blanket exception.",
+    "signature": "Case -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "establishedCompetentDiocesanBishop",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Person",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 bishop identity and jurisdiction over particular matter/subject must be established by a separately reviewed competence carrier; Stage 3 roleAtPartial does not interpret bishop.",
+    "signature": "Case -> Person -> Person -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "reviewedJustCauseForGuardianDecision",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Person",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 just-cause judgment for the bishop’s particular decision; separately reviewed standard and satisfaction, not mere assessment output.",
+    "signature": "Case -> Person -> Person -> GuardianMatter -> Jurisdiction -> Prop"
+  },
+  {
+    "id": "coherentAlternativeGuardianDecision",
+    "arg_sorts": [
+      "Case",
+      "Person",
+      "Person",
+      "Person",
+      "LegalAct",
+      "GuardianMatter",
+      "Jurisdiction"
+    ],
+    "return_sort": "Prop",
+    "status": "unbound",
+    "lean_name": null,
+    "justification": "CIC:98:p2 coherent act of the specified bishop deciding to provide through naming another guardian for subject; distinct from completed valid appointment.",
+    "signature": "Case -> Person -> Person -> Person -> LegalAct -> GuardianMatter -> Jurisdiction -> Prop"
+  }
+]

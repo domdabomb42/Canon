@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 RESULTS=ROOT/'results'
 ALLOWED_FOUNDATIONAL_AXIOMS={'propext'}
-DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque)\s+([\w\'!?]+)',re.M)
+DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque|structure|inductive)\s+([\w\'!?]+)',re.M)
 FORBIDDEN=re.compile(r'\b(?:sorry|admit|axiom)\b')
 
 def code_without_comments_or_strings(source:str)->str:

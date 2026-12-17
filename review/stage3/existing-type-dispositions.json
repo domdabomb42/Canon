@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "dispositions": [
+    {
+      "type": "Person",
+      "action": "wrap",
+      "reason": "string key lacks typed physical identity"
+    },
+    {
+      "type": "JuridicPerson",
+      "action": "wrap",
+      "reason": "keep disjoint from physical person"
+    },
+    {
+      "type": "Role",
+      "action": "retain",
+      "reason": "legacy labels; use time-indexed assignments for new work"
+    },
+    {
+      "type": "RoleAssignment",
+      "action": "extend",
+      "reason": "add interval, scope, and provenance"
+    },
+    {
+      "type": "Office",
+      "action": "wrap",
+      "reason": "opaque office identity and officeholder relation"
+    },
+    {
+      "type": "Jurisdiction",
+      "action": "deprecate",
+      "reason": "key alone cannot express authority scope"
+    },
+    {
+      "type": "JuridicAct",
+      "action": "extend",
+      "reason": "participants, event time, circumstances"
+    },
+    {
+      "type": "ActStatus",
+      "action": "deprecate",
+      "reason": "validity and liceity are independent"
+    },
+    {
+      "type": "TimeInterval",
+      "action": "replace",
+      "reason": "string endpoints lack calendar order"
+    },
+    {
+      "type": "CanonRef",
+      "action": "wrap",
+      "reason": "add code and instrument identity"
+    },
+    {
+      "type": "Condition",
+      "action": "deprecate",
+      "reason": "description is not a predicate"
+    },
+    {
+      "type": "Exception",
+      "action": "deprecate",
+      "reason": "description lacks scope and effect"
+    },
+    {
+      "type": "Dispensation",
+      "action": "extend",
+      "reason": "needs grant, authority, subject, scope and time"
+    },
+    {
+      "type": "LocalJudgments.Evidence",
+      "action": "retain",
+      "reason": "finite local case projection, not objective truth"
+    },
+    {
+      "type": "Kinship definitions",
+      "action": "retain",
+      "reason": "local arithmetic with explicit genealogy inputs"
+    }
+  ],
+  "stage3e_status": "implemented_foundational_subset",
+  "implementation_namespace": "CanonLaw.Ontology",
+  "implementation_modules": [
+    "Core.Identity",
+    "Core.Time",
+    "Core.Subjects",
+    "Core.Acts",
+    "Core.Relations",
+    "Core.Evidence",
+    "Core.Standards",
+    "Sources.Identity"
+  ]
+}

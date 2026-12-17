@@ -1,0 +1,26 @@
+{
+  "schema_validation": "passed",
+  "ast_type_and_scope_checks": "passed",
+  "contract_hash_match": true,
+  "source_anchor_equality": "passed",
+  "source_text_hash_verification": "passed",
+  "candidate_coverage": {
+    "mapped": 12,
+    "total": 12
+  },
+  "provision_version_coverage": {
+    "mapped": 5,
+    "total": 5
+  },
+  "rules": 13,
+  "dispositions": {
+    "draft": 7,
+    "blocked": 6
+  },
+  "unbound_symbols_used": 26,
+  "custom_tickets": 6,
+  "generation_ready": 0,
+  "repo_validator_run": false,
+  "lean_compilation_run": false,
+  "human_legal_review_complete": false
+}

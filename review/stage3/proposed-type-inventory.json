@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "types": [
+    {
+      "module": "Core.Identity",
+      "names": [
+        "PhysicalPersonId",
+        "JuridicPersonId",
+        "SubjectId",
+        "InstitutionId",
+        "OfficeId",
+        "TerritoryId"
+      ]
+    },
+    {
+      "module": "Core.Time",
+      "names": [
+        "CalendarDate",
+        "Instant",
+        "Interval",
+        "Duration",
+        "Deadline",
+        "BirthEvent"
+      ]
+    },
+    {
+      "module": "Core.Relations",
+      "names": [
+        "MemberOf",
+        "OfficeHeld",
+        "OrdainedAt",
+        "DelegatedBy",
+        "RelatedByBlood",
+        "MarriedAt"
+      ]
+    },
+    {
+      "module": "Core.Acts",
+      "names": [
+        "ActId",
+        "EventId",
+        "ParticipantRole",
+        "ActParticipant",
+        "ActCircumstance"
+      ]
+    },
+    {
+      "module": "Core.Evidence",
+      "names": [
+        "EvidenceItem",
+        "PropositionKey",
+        "EvidenceSupports",
+        "Finding"
+      ]
+    },
+    {
+      "module": "Core.Standards",
+      "names": [
+        "StandardContext",
+        "CauseAssessment",
+        "NecessityAssessment"
+      ]
+    },
+    {
+      "module": "Sources.Identity",
+      "names": [
+        "InstrumentId",
+        "ProvisionId",
+        "WitnessId"
+      ]
+    }
+  ],
+  "representation": {
+    "identifiers": "structure or inductive with DecidableEq",
+    "legal_relations": "Prop",
+    "finite executable projections": "Bool with proved adapters",
+    "evidence": "structure plus support/refutation relations",
+    "partial values": "Option or explicit unresolved result",
+    "validity_liceity": "separate Stage 4 judgments"
+  },
+  "stage3e_status": "implemented_foundational_subset",
+  "implementation_namespace": "CanonLaw.Ontology",
+  "implementation_modules": [
+    "Core.Identity",
+    "Core.Time",
+    "Core.Subjects",
+    "Core.Acts",
+    "Core.Relations",
+    "Core.Evidence",
+    "Core.Standards",
+    "Sources.Identity"
+  ]
+}

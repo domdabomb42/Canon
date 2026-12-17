@@ -1,0 +1,29 @@
+{
+  "total": 4135,
+  "by_book": {
+    "1": 501,
+    "2": 1290,
+    "3": 202,
+    "4": 850,
+    "5": 143,
+    "6": 282,
+    "7": 867
+  },
+  "flags": {
+    "semantic_review": 1118,
+    "no_explicit_mapping": 83,
+    "multiple_source_provisions": 339,
+    "identity_proxy": 1155,
+    "numeric": 183,
+    "dependency_review": 571,
+    "version_review": 479
+  },
+  "routes": {
+    "review": 2838,
+    "template": 677,
+    "hybrid": 601,
+    "custom": 19
+  },
+  "source_sha256": "7f3a924e45980df30b69389034885a26b996d8d7497a1bf5ab6fa3402ad79f36",
+  "semantic_classification_complete": false
+}
