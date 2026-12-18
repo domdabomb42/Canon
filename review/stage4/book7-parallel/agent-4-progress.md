@@ -275,3 +275,14 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - Pre-hold c.1692:p1-p3 edits were made and validated before the transfer message; committed separately here as transfer-pending. Do not count them as complete. They add baptized-spouse authority routing, correct the civil-forum condition to use a decision not contrary to divine law, and prohibit permission-free referral.
 - Current retained candidates: c.1705p1/p2 prior drafts; c.1705p3 reviewed in commit `94b2898`; c.1706 source declarations from earlier draft; c.1707p2 strengthened in commit `51f4c3a` to require investigation, evidentiary basis, and moral certainty and reject long absence alone. All five remain incomplete pending final audit.
 - Recent direct compilation and pytest passed 4/4 before the hold. No full build rerun. Current canon for remaining retained work: c.1705p1; next c.1705p2, c.1706, c.1707p2.
+
+### Final retained five-row adequacy audit (2026-12-18)
+
+- Exact retained IDs from coordinator manifest: `CIC:1705:p1`, `CIC:1705:p2`, `CIC:1705:p3`, `CIC:1706:main`, `CIC:1707:p2`.
+- `1705:p1`: an Apostolic submission is complete only when transmitted and includes all acts, the bishop's opinion, and defender observations; positive extraction and a missing-opinion counterexample.
+- `1705:p2`: when supplement is required, its elements and communication to the bishop are required. A missing-elements case blocks valid communication. This does not claim that c.1705 §2 itself formally specifies supplement completion.
+- `1705:p3`: after a negative rescript, permitted jurist assistance inspects process acts, excludes the bishop's opinion, and renewal requires grave new matter; includes no-grave-matter counterexample.
+- `1706`: conditional on bishop's receipt, parties are notified, both parish notices and registry entries occur, and parish notice is prompt. Counterexamples cover non-prompt ordering and a missing marriage-register entry. The source's “quam primum” is qualitative; no numeric threshold is invented, so this row remains partial pending interpretation.
+- `1707:p2`: presumed-death declaration requires opportune investigation, moral certainty, and at least one of witness depositions, public reputation, or indications. Long absence alone is explicitly insufficient. A positive derivation and absence-only negative proof are included.
+- Status: exact source/test mappings 5/5; substantive candidates 4; partial 1 (`1706` qualitative promptness); complete/promoted 0; unstarted 0. No numeric deadline/boundary exists in these five source clauses, so a numerical boundary test would invent law. Direct module compile and owned pytest 4/4 pass; comprehensive build remains for coordinator integration.
+- All five clauses retain source-to-declaration tests. No source transcription gaps. Legal interpretation blocker: c.1706 promptness has no quantified local standard and remains an input judgment.
