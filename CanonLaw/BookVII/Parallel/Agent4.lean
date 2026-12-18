@@ -755,9 +755,16 @@ theorem canon1721p1_judicial_route_requires_promoter_libellus
     (judicial libellus : Bool) (h : judicialRouteLibellusPresented judicial libellus = true) :
     judicial = true /\ libellus = true := by
   cases judicial <;> cases libellus <;> simp [judicialRouteLibellusPresented] at h <;> simp_all
+inductive PenalActorRole where
+  | localPromoter | higherTribunalPromoter
+  deriving DecidableEq, Repr
 theorem canon1721p2_upper_tribunal_uses_its_own_promoter
-    (constitutedAtHigherTribunal : Bool) (h : constitutedAtHigherTribunal = true) :
-    constitutedAtHigherTribunal = true := h
+    (role : PenalActorRole) (atHigherTribunal : Bool)
+    (h : role = if atHigherTribunal then .higherTribunalPromoter else .localPromoter) :
+    atHigherTribunal = true -> role = .higherTribunalPromoter := by
+  intro atUpper
+  simp [atUpper] at h
+  exact h
 
 structure PenalPrecaution where
   justicePromoterHeard : Bool
@@ -872,6 +879,17 @@ theorem canon1729p2_late_injured_party_intervention_barred
     joinedAtFirstInstance = false -> laterIntervention = false := h
 theorem canon1729p3_damages_appeal_survives_unavailable_penal_appeal
     (damagesAppeal penalAppeal : Bool) (h : damagesAppeal = true) : damagesAppeal = true := h
+inductive DamagesAppealDisposition where
+  | noDamagesAppeal | independentDamagesAppeal | singleJoinedAppeal
+  deriving DecidableEq, Repr
+def damagesAppealDisposition (damages penal : Bool) : DamagesAppealDisposition :=
+  if damages then if penal then .singleJoinedAppeal else .independentDamagesAppeal else .noDamagesAppeal
+theorem canon1729p3_damages_and_penal_appeals_join_as_one_case
+    : damagesAppealDisposition true true = .singleJoinedAppeal := by rfl
+theorem canon1729p3_damages_appeal_remains_when_penal_appeal_is_unavailable
+    : damagesAppealDisposition true false = .independentDamagesAppeal := by rfl
+theorem canon1729p3_no_damages_appeal_means_no_damages_appellate_case
+    (penal : Bool) : damagesAppealDisposition false penal = .noDamagesAppeal := by cases penal <;> rfl
 
 def damagesTrialMayBeDeferred (delayPreventsPenalDelay : Bool) : Bool := delayPreventsPenalDelay
 theorem canon1730p1_damages_claim_may_be_deferred_to_avoid_penal_delay
@@ -939,6 +957,23 @@ theorem canon1734p3i2_appeal_from_hierarchical_decision_is_exception_unless_bish
     hierarchicalDecision = true -> bishopDecided = false := h
 theorem canon1734p3i3_canons_57_and_1735_recourses_are_exceptions
     (specialRoute : Bool) (h : specialRoute = true) : specialRoute = true := h
+inductive RevocationException where
+  | appealToBishopFromSubordinateDecree
+  | appealFromNonBishopHierarchicalDecision
+  | specialCanon57Or1735Route
+  | ordinaryDecree
+  deriving DecidableEq, Repr
+def priorRevocationApplies (s : RevocationException) : Bool :=
+  match s with
+  | .ordinaryDecree => true
+  | _ => false
+theorem canon1734p3_special_recourse_scenarios_bypass_prior_revocation
+    (s : RevocationException)
+    (h : s = .appealToBishopFromSubordinateDecree \/ s = .appealFromNonBishopHierarchicalDecision \/
+      s = .specialCanon57Or1735Route) : priorRevocationApplies s = false := by
+  cases s <;> simp_all [priorRevocationApplies]
+theorem canon1734_ordinary_decree_still_requires_prior_petition
+    : priorRevocationApplies .ordinaryDecree = true := by rfl
 
 def decreeAuthorResponseTimely (days : Nat) : Bool := days <= 30
 def appealClockStart (newDecision : Bool) (daysAfterNotice : Nat) : Nat :=
@@ -952,10 +987,9 @@ inductive RecourseTimeOrigin where
 def recourseTimeOrigin (authorDecidesWithinThirtyDays : Bool) : RecourseTimeOrigin :=
   if authorDecidesWithinThirtyDays then .noticeOfNewDecision else .thirtiethDayAfterReceipt
 theorem canon1735_new_decree_notice_starts_appeal_time
-    (h : recourseTimeOrigin true = .noticeOfNewDecision) : recourseTimeOrigin true = .noticeOfNewDecision := h
+    : recourseTimeOrigin true = .noticeOfNewDecision := by rfl
 theorem canon1735_no_decree_within_thirty_days_starts_clock_on_day_thirty
-    (h : recourseTimeOrigin false = .thirtiethDayAfterReceipt) :
-    recourseTimeOrigin false = .thirtiethDayAfterReceipt := h
+    : recourseTimeOrigin false = .thirtiethDayAfterReceipt := by rfl
 
 def revocationPetitionSuspendsByLaw (matterSuspensive : Bool) : Bool := matterSuspensive
 def interimSuspensionEligible (daysAfterReceipt : Nat) (gravity : Bool) : Bool := daysAfterReceipt >= 10 && gravity
@@ -1329,5 +1363,48 @@ theorem canon1752_equity_and_salvation_of_souls_constrain_transfer_cases
     (equity souls : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity souls = true) :
     equity = true /\ souls = true := by
   cases equity <;> cases souls <;> simp [canonicalEquityAndSalvationRemainConstraints] at h <;> simp_all
+
+inductive TransferPhase where
+  | ready | proposed | responseFiled | weighed | exhorted | decreeIssued | vacant | pastorAccepted | transferAbandoned
+  deriving DecidableEq, Repr
+inductive TransferEvent where
+  | writtenProposal (pastoralGoodOrNeed : Bool)
+  | pastorRefusesWithReasons
+  | twoConsultorsWeigh (transferStillJudgedNecessary : Bool)
+  | repeatExhortation
+  | issueDecreeAfterRefusal (stillNecessary : Bool) (vacatesAfterSetTerm : Bool)
+  | setTermExpires
+  | pastorConsents
+  deriving DecidableEq, Repr
+def transferStep (phase : TransferPhase) : TransferEvent -> Option TransferPhase
+  | .writtenProposal true => if phase = .ready then some .proposed else none
+  | .writtenProposal false => none
+  | .pastorRefusesWithReasons => if phase = .proposed then some .responseFiled else none
+  | .twoConsultorsWeigh true => if phase = .responseFiled then some .weighed else none
+  | .twoConsultorsWeigh false => if phase = .responseFiled then some .transferAbandoned else none
+  | .repeatExhortation => if phase = .weighed then some .exhorted else none
+  | .issueDecreeAfterRefusal true vacates => if phase = .exhorted && vacates then some .decreeIssued else none
+  | .issueDecreeAfterRefusal false _ => none
+  | .issueDecreeAfterRefusal true false => none
+  | .setTermExpires => if phase = .decreeIssued then some .vacant else none
+  | .pastorConsents => if phase = .proposed || phase = .responseFiled || phase = .weighed || phase = .exhorted then some .pastorAccepted else none
+theorem canon1748_1750_transfer_needs_pastoral_need_before_proposal
+    (phase : TransferPhase) :
+    transferStep phase (.writtenProposal false) = none := by cases phase <;> rfl
+theorem canon1749_transfer_refusal_enters_reasons_stage_only_after_written_proposal
+    (phase : TransferPhase) :
+    transferStep phase .pastorRefusesWithReasons = some .responseFiled -> phase = .proposed := by
+  cases phase <;> simp [transferStep]
+theorem canon1750_consultors_must_weigh_reasons_before_exhortation
+    (phase : TransferPhase) : transferStep phase .repeatExhortation = some .exhorted -> phase = .weighed := by
+  cases phase <;> simp [transferStep]
+theorem canon1751_transfer_decree_requires_repeated_exhortation_and_still_necessary
+    (phase : TransferPhase) (vacates : Bool) :
+    transferStep phase (.issueDecreeAfterRefusal true vacates) = some .decreeIssued ->
+      phase = .exhorted /\ vacates = true := by
+  cases phase <;> cases vacates <;> simp [transferStep]
+theorem canon1751p2_parish_cannot_be_declared_vacant_before_set_term_expires
+    (phase : TransferPhase) : transferStep phase .setTermExpires = some .vacant -> phase = .decreeIssued := by
+  cases phase <;> simp [transferStep]
 
 end CanonLaw.BookVII.Parallel.Agent4
