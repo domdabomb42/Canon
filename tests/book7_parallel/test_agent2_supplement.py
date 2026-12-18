@@ -37,7 +37,7 @@ def _prefix(row):
 
 
 def test_transferred_source_rows_have_clause_specific_supplement_proofs():
-    assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-4.json").read_text(encoding="utf-8"))
+    assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-2.json").read_text(encoding="utf-8"))
     rows = [r for r in assignment["clauses"] if r["stable_id"].split("@")[0] in SOURCE_IDS]
     assert len(rows) == 61
     assert {r["stable_id"].split("@")[0] for r in rows} == SOURCE_IDS
@@ -50,7 +50,7 @@ def test_transferred_source_rows_have_clause_specific_supplement_proofs():
 
 
 def test_source_witness_hashes_match_coverage_inventory():
-    assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-4.json").read_text(encoding="utf-8"))
+    assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-2.json").read_text(encoding="utf-8"))
     rows = [r for r in assignment["clauses"] if r["stable_id"].split("@")[0] in SOURCE_IDS]
     coverage = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     by_id = {r["stable_id"]: r for r in coverage["provisions"]}

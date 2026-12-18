@@ -462,8 +462,8 @@ class Agent3SourceDeclarationTests(unittest.TestCase):
         source = MODULE.read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"(?im)^\s*(sorry|admit|axiom)\b", source))
 
-    def test_seven_unspanned_rows_remain_blocked(self):
-        assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-3.json").read_text(encoding="utf-8"))
+    def test_six_unspanned_rows_remain_blocked_after_transfer(self):
+        assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-1.json").read_text(encoding="utf-8"))
         ids = set(assignment["stable_ids"])
         blockers = {
             "CIC:1675:p1@archive-unspanned",
