@@ -1,9 +1,9 @@
 # book7-agent-1 progress
 
-- Assigned: 144 versioned source-witness rows (cc.1400-1516).
-- Processed: all 144 assigned rows. All 144 now have clause-specific declaration candidates, including aggregate models for the three parent headings composed from their exact child-clause witness rows. Central coverage credit remains pending coordinator verification.
+- Assigned: 165 versioned source-witness rows: 144 original rows (cc.1400-1516), two recovered source-unspanned rows, and 19 transferred recourse rows (cc.1732-1739).
+- Processed: all 165 assigned rows. All have clause-specific declaration candidates, including three parent aggregates and 19 recourse/transfer rows in Agent1Supplement.lean. Central coverage credit remains pending coordinator verification.
 - Aggregate credited complete: 0 until the coordinator adds and verifies the central clause-to-declaration mappings.
-- Unstarted: 0. Partial: 0. Central coverage credit pending for all 144 locally compiled declaration candidates.
+- Unstarted: 0. Partial: 0. Central coverage credit pending for all 165 locally compiled declaration candidates.
 - Current canon: 1515. Next assigned canon: none; all assigned rows processed.
 - Local module compile: `lake build CanonLaw.BookVII.Parallel.Agent1` passed after the aggregate additions (119 jobs); only unused-variable linter warnings remain.
 - Owned pytest: `python -m pytest tests/book7_parallel/test_agent1.py -q` passed (3 tests), including unique exact source span/hash checks for the recovered parent lists. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean module.
@@ -239,7 +239,7 @@ Current canon: 1515. Next assigned canon: none; all assigned rows processed. Val
 
 ## Assignment reconciliation
 
-The owned source/declaration test maps 144 of 144 assigned canon/clause rows to theorem declarations. It additionally re-matches all ten enumerated child rows for CIC:1444:p1, CIC:1504:main, and CIC:1505:p2 against the pinned local Book VII witness, verifying unique offsets and exact SHA-256 values. No assigned row is partial or unstarted. This is local reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
+The owned source/declaration tests map all 165 assigned canon/clause rows to clause-specific definitions or theorems, including the 19 exact-witness transferred rows. It additionally re-matches all ten enumerated child rows for CIC:1444:p1, CIC:1504:main, and CIC:1505:p2 against the pinned local Book VII witness, verifying unique offsets and exact SHA-256 values. No assigned row is partial or unstarted. This is local reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
 
 ## Recovery findings for the three parent headings
 
@@ -251,7 +251,7 @@ The parent rows contain list headings; the substantive enumerated grounds/requir
 | `CIC:1504:main@archive-7eb4bdf06c28` | 34806-34844 | `CIC:1504:maini1` 34848-34925; `maini2` 34929-35046; `maini3` 35050-35231; `maini4` 35235-35293 |
 | `CIC:1505:p2@archive-7eb4bdf06c28` | 35539-35568 | `CIC:1505:p2i1` 35572-35610; `p2i2` 35614-35687; `p2i3` 35691-35742; `p2i4` 35746-35880 |
 
-The owned tests audit the three parent declarations and re-check unique child source spans with exact offsets and hashes. All 144 assigned rows map locally to clause-specific declarations; coordinator central coverage credit remains pending.
+The owned tests audit the three parent declarations and re-check unique child source spans with exact offsets and hashes. All 144 original assigned rows map locally to clause-specific declarations; coordinator central coverage credit remains pending.
 
 
 ## Supplemental transfer: source-unspanned rows
@@ -266,3 +266,32 @@ Two rows transferred from agent 2 were resolved from the pinned Latin page witne
 The c.1572 model requires the classified corroboration review factor when testimony is evaluated, while preserving the distinction between considering corroboration and deciding credibility/sufficiency. The c.1622 model treats the opposing sentence and legitimate absence under c.1593 section 2 as separate classified inputs and proves each is necessary to this listed ground; it does not conclude the judgment is actually null.
 
 Validation: `lake build CanonLaw.BookVII.Canon1572 CanonLaw.BookVII.Canon1622` passed (3 jobs); `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed; `python -m pytest tests/book7_parallel/test_agent1_supplement.py -q` passed (2 tests). No source blockers remain for these two rows.
+
+
+### Transfer: administrative recourse and pastor transfer provisions (19 rows)
+
+All transferred rows had exact local Latin spans in the pinned Book VII witness; the supplement audit matched every clause exactly once and rechecked its recorded offsets and clause-text hash. The models and proofs are in `CanonLaw/BookVII/Parallel/Agent1Supplement.lean`. No Agent4 draft or shared file was edited.
+
+| Stable ID | Declaration mapping |
+|---|---|
+| `CIC:1732:main@archive-7eb4bdf06c28` | `canon1732DecreeRulesApply`; `canon1732_scope_requires_singular_external_act`; `canon1732_pontifical_act_excluded`; `canon1732_ecumenical_council_act_excluded` |
+| `CIC:1733:p1@archive-7eb4bdf06c28` | `canon1733p1SettlementPath`; `canon1733p1_mediation_is_not_a_precondition` |
+| `CIC:1733:p2@archive-7eb4bdf06c28` | `canon1733p2BishopMayEstablishOffice`; `canon1733p2_conference_direction_removes_only_fallback_permission`; `canon1733p2_no_conference_direction_allows_bishop_establishment` |
+| `CIC:1733:p3@archive-7eb4bdf06c28` | `canon1733p3OfficePriority`; `canon1733p3SuperiorEncouragement`; `canon1733p3_expired_term_removes_priority`; `canon1733p3_no_hope_no_encouragement` |
+| `CIC:1734:p1@archive-7eb4bdf06c28` | `canon1734p1RecoursePrecondition`; `Canon1734PetitionSuspensionStatus`; `canon1734p1SuspensionRequestStatus`; `canon1734p1_absent_written_request_precludes_precondition`; `canon1734p1_petition_also_requests_suspension`; `canon1734p1_no_petition_no_suspension_request` |
+| `CIC:1734:p3@archive-7eb4bdf06c28` | `Canon1734RequestSituation`; `canon1734p3OrdinaryPriorRequestRulesApply`; `canon1734p3_each_enumerated_exception_exempts_prior_request`; `canon1734p3_ordinary_case_uses_prior_request_rule` |
+| `CIC:1734:p3i1@archive-7eb4bdf06c28` | `canon1734p3_episcopal_appeal_exception` |
+| `CIC:1734:p3i2@archive-7eb4bdf06c28` | `canon1734p3_hierarchical_decision_exception` |
+| `CIC:1734:p3i3@archive-7eb4bdf06c28` | `canon1734p3_canon57_or_1735_exception` |
+| `CIC:1735:main@archive-7eb4bdf06c28` | `Canon1735ClockStart`; `canon1735ClockStart`; `canon1735_timely_new_decree_starts_from_its_notification`; `canon1735_no_decision_by_day_thirty_uses_day_thirty`; `canon1735_day_thirty_is_in_timely_notification_window` |
+| `CIC:1736:p1@archive-7eb4bdf06c28` | `canon1736p1PetitionSuspends`; `canon1736p1_no_legal_suspensive_effect_no_petition_effect` |
+| `CIC:1736:p2@archive-7eb4bdf06c28` | `canon1736p2InterimRequestAvailable`; `canon1736p2SuperiorMayGrant`; `canon1736p2_before_ten_days_no_interim_route`; `canon1736p2_no_grave_cause_no_grant`; `canon1736p2_safeguard_of_souls_is_required` |
+| `CIC:1736:p3@archive-7eb4bdf06c28` | `canon1736p3RequiresReview`; `canon1736p3_later_recourse_requires_review_when_suspension_under_p2`; `canon1736p3_no_later_recourse_no_trigger` |
+| `CIC:1736:p4@archive-7eb4bdf06c28` | `canon1736p4SuspensionCeases`; `canon1736p4_timely_recourse_preserves_interim_suspension` |
+| `CIC:1737:p1@archive-7eb4bdf06c28` | `canon1737p1RecoursePermitted`; `canon1737p1TransmissionDuty`; `canon1737p1_no_just_motive_no_permission`; `canon1737p1_filing_with_author_requires_transmission` |
+| `CIC:1737:p2@archive-7eb4bdf06c28` | `Canon1737DeadlineAnchor`; `canon1737p2Timely`; `canon1737p2Anchor`; `canon1737p2_day_fifteen_in_time`; `canon1737p2_day_sixteen_late`; `canon1737p2_exception_case_uses_notification_anchor`; `canon1737p2_other_case_uses_canon1735_anchor` |
+| `CIC:1737:p3@archive-7eb4bdf06c28` | `canon1737p3DiscretionarySuspension`; `canon1737p3_no_grave_cause_blocks_suspension`; `canon1737p3_soul_safeguard_required` |
+| `CIC:1738:main@archive-7eb4bdf06c28` | `canon1738CounselRight`; `canon1738ExOfficioPatronDuty`; `canon1738PersonalAppearanceOrder`; `canon1738_no_patron_deficit_no_appointment`; `canon1738_no_necessity_no_appointment`; `canon1738_superior_may_order_personal_appearance` |
+| `CIC:1739:main@archive-7eb4bdf06c28` | `Canon1739Remedy`; `canon1739RemedyWithinAuthority`; `canon1739_incompetent_superior_cannot_use_listed_remedy`; `canon1739_case_must_warrant_listed_remedy`; `canon1739_conditional_remedies_require_expediency`; `canon1739_each_remedy_is_represented` |
+
+Validation: direct `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed; `python -m pytest tests/book7_parallel/test_agent1_supplement.py -q` passed (3 tests), including the 19-row exact-span/hash/declaration audit. The recovered transferred work adds 19 locally verified rows, bringing local assignment coverage to 165/165; coordinator inventory credit is pending. No source blockers remain in this transfer.
