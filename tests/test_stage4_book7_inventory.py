@@ -1,0 +1,118 @@
+﻿import json
+import re
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from stage4_book4_coverage import digest, pinned_page, read
+
+
+def test_book7_inventory_has_all_canons_and_separate_2015_witnesses():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    rows = data["provisions"]
+    archive = [r for r in rows if r["version_track"] == "pinned_archive_page_witness"]
+    reform = [r for r in rows if r["version_track"] == "registered_amendment_witness"]
+    assert {r["canon"] for r in archive} == set(range(1400, 1753))
+    assert len(archive) == 727
+    assert len(reform) == 59
+    assert all("mitis_iudex_2015" in r["source_version"]["id"] for r in reform)
+    assert all(r["source_version"]["effective_date"] == "2015-12-08" for r in reform)
+    assert not any(r["stable_id"].endswith("@archive") for r in rows)
+
+
+def test_clause_spans_are_exact_and_mapped_theorems_exist():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    source = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in (
+        "CanonLaw/BookVII/ProceduralRules.lean", "CanonLaw/BookVII/SentenceProcedure.lean"))
+    declarations = set(re.findall(r"^[ \t]*(?:theorem|lemma)[ \t]+([\w'!?]+)", source, re.M))
+    rows = data["provisions"]
+    sources = {item["url"]: item for item in read("data/processed/sources.json")}
+    pages = {}
+    for row in rows:
+        for name in row["proved_theorem_declarations"]:
+            assert name in declarations
+        witness = row.get("source_witness")
+        if witness and row["version_track"] == "pinned_archive_page_witness":
+            assert witness["start"] < witness["end"]
+            assert witness["source_sha256"] == witness["source_lock_sha256"]
+            url = witness["source_url"]
+            if url not in pages:
+                pages[url] = pinned_page(sources[url])
+            exact_text = pages[url][witness["start"]:witness["end"]]
+            assert exact_text == row["latin_text"]
+            assert digest(exact_text) == witness["clause_text_sha256"]
+    completed = [r for r in rows if r["mathematical_formalization"] == "complete"]
+    archive_complete = [r for r in completed if r["version_track"] == "pinned_archive_page_witness"]
+    reform_complete = [r for r in completed if r["version_track"] == "registered_amendment_witness"]
+    assert {(r["canon"], r["clause"]) for r in archive_complete} == {
+        (1400, "p2"), (1401, "maini1"), (1401, "maini2"), (1404, "main"),
+        (1405, "p2"), (1406, "p1"), (1410, "main"), (1412, "main"), (1414, "main"),
+        (1415, "main"), (1417, "p2"), (1419, "p1"), (1421, "p2"), (1422, "main"),
+        (1425, "p1"), (1426, "p1"), (1430, "main"), (1431, "p2"), (1433, "main"),
+        (1437, "p1"), (1438, "maini1"), (1440, "main"), (1444, "p1i1"),
+        (1444, "p1i2"), (1446, "p3"), (1447, "main"), (1448, "p1"), (1450, "main"),
+        (1451, "p2"), (1452, "p1"), (1453, "main"), (1455, "p1"), (1456, "main"),
+        (1458, "main"), (1460, "p3"), (1461, "main"), (1462, "p1"), (1463, "p1"),
+        (1464, "main"), (1465, "p1"), (1466, "main"), (1467, "main"),
+        (1470, "p1"), (1471, "main"), (1472, "p2"), (1473, "main"),
+        (1474, "p1"), (1475, "p2"), (1476, "main"), (1477, "main"),
+        (1478, "p1"), (1480, "p1"), (1481, "p2"), (1482, "p1"),
+        (1483, "main"), (1484, "p1"), (1485, "main"), (1486, "p1"),
+        (1487, "main"), (1488, "p1"), (1489, "main"), (1491, "main"),
+        (1492, "p1"), (1493, "main"), (1494, "p2"), (1495, "main"),
+        (1496, "p1"), (1497, "p1"), (1498, "main"), (1499, "main"),
+        (1500, "main"), (1501, "main"), (1502, "main"), (1503, "p1"),
+        (1503, "p2"), (1504, "maini1"), (1504, "maini2"), (1504, "maini3"),
+        (1504, "maini4"), (1505, "p1"), (1505, "p2i1"), (1505, "p2i2"),
+        (1505, "p2i3"), (1505, "p2i4"), (1505, "p4"), (1506, "main"),
+        (1507, "p1"), (1507, "p2"), (1507, "p3"), (1508, "p1"),
+        (1508, "p2"), (1509, "p1"), (1509, "p2"), (1510, "main"),
+        (1511, "main"), (1512, "maini5"), (1513, "p1"), (1514, "main"),
+        (1516, "main"), (1526, "p1"), (1526, "p2i1"), (1526, "p2i2"),
+        (1527, "p1"), (1529, "main"), (1530, "main"), (1531, "p1"),
+        (1535, "main"), (1536, "p1"), (1538, "main"), (1539, "main"),
+        (1540, "p1"), (1541, "main"), (1542, "main"), (1544, "main"),
+        (1546, "p1"), (1546, "p2"), (1547, "main"), (1548, "p1"),
+        (1549, "main"), (1550, "p1"), (1552, "p1"), (1553, "main"),
+        (1556, "main"), (1557, "main"), (1559, "main"), (1560, "p1"),
+        (1561, "main"), (1562, "p1"), (1562, "p2"), (1564, "main"),
+        (1565, "p1"), (1567, "p1"), (1569, "p1"), (1569, "p2"),
+        (1572, "maini1"), (1572, "maini2"), (1572, "maini3"),
+        (1573, "main"), (1574, "main"), (1575, "main"), (1577, "p1"),
+        (1577, "p2"), (1577, "p3"), (1578, "p1"), (1578, "p2"),
+        (1579, "p1"), (1579, "p2"), (1581, "p1"), (1585, "main"), (1586, "main"),
+        (1587, "main"), (1588, "main"), (1589, "p1"), (1590, "p1"),
+        (1591, "main"), (1592, "p1"), (1593, "p1"), (1594, "maini1"),
+        (1594, "maini2"), (1595, "p1"), (1596, "p1"), (1596, "p2"),
+        (1597, "main"), (1598, "p1"), (1599, "p1"), (1599, "p2"),
+        (1600, "p1i1"), (1600, "p1i2"), (1600, "p1i3"), (1601, "main"),
+        (1604, "p1"), (1606, "main"), (1607, "main"),
+        (1608, "p1"), (1608, "p2"), (1628, "main"), (1630, "p1"), (1717, "p1"),
+        (1609, "p1"), (1609, "p2"), (1609, "p3"), (1609, "p4"), (1609, "p5"),
+        (1610, "p1"), (1610, "p2"), (1610, "p3"), (1611, "main"),
+        (1611, "maini1"), (1611, "maini2"), (1611, "maini3"), (1611, "maini4"),
+        (1612, "p1"), (1612, "p2"), (1612, "p3"), (1612, "p4"), (1613, "main"),
+        (1721, "p1"), (1734, "p2"), (1740, "main"), (1742, "p1")
+    }
+    assert {(r["canon"], r["clause"]) for r in reform_complete} == {
+        (1673, "p3"), (1673, "p5"), (1673, "p6"), (1675, "main"),
+        (1683, "maini1"), (1683, "maini2"), (1687, "p1"), (1691, "p2")
+    }
+
+
+def test_procedural_framework_has_no_admitted_proofs():
+    text = (ROOT / "CanonLaw/Stage4/ProceduralFramework.lean").read_text(encoding="utf-8")
+    assert not re.search(r"\b(?:sorry|admit|axiom)\b", text)
+    assert "admission_requires_competence" in text
+    assert "appeal_requires_available_and_timely" in text
+    assert "cannot_execute_before_finality" in text
+
+
+def test_book_iv_and_book_vi_merits_remain_separate_from_process():
+    source = (ROOT / "CanonLaw/BookVII/ProceduralRules.lean").read_text(encoding="utf-8")
+    assert "import CanonLaw.Stage4.Matrimony" in source
+    assert "import CanonLaw.Stage4.PenalLaw" in source
+    assert "valid_nullity_procedure_does_not_itself_establish_nullity" in source
+    assert "valid_penal_judgment_requires_book_vi_liability" in source
+    assert "penal_procedure_alone_cannot_create_book_vi_liability" in source

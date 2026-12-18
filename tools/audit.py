@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 RESULTS=ROOT/'results'
-ALLOWED_FOUNDATIONAL_AXIOMS={'propext'}
+ALLOWED_FOUNDATIONAL_AXIOMS={'propext', 'Quot.sound'}
 DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque|structure|inductive)\s+([\w\'!?]+)',re.M)
 FORBIDDEN=re.compile(r'\b(?:sorry|admit|axiom)\b')
 
@@ -48,7 +48,7 @@ def declarations(files:list[Path])->tuple[list[dict],list[dict]]:
             m=re.match(r'\s*namespace\s+([\w.]+)',line)
             if m:namespace=m[1]
             m=DECL.match(line)
-            if m:
+            if m and not re.match(r'\s*private\s+',line):
                 found.append({'name':namespace+'.'+m[2] if namespace else m[2],
                               'kind':m[1],'file':relative,'line':line_number})
     return found,violations

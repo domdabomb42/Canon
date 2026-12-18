@@ -176,3 +176,4 @@ import CanonLaw.Stage4.WorshipAndSacredPlaces
 import CanonLaw.Stage4.PenalLaw
 import CanonLaw.Stage4.ProceduralFramework
 import CanonLaw.BookVII.ProceduralRules
+import CanonLaw.BookVII.SentenceProcedure
