@@ -1,9 +1,9 @@
 # book7-agent-2 progress
 
-- Original assignment: 146 versioned witness rows. Current retained assignment: 144 source-backed rows; the two unresolved source rows were transferred to Agent 1 for source recovery/supplement.
+- Original assignment: 146 versioned witness rows; 144 source-backed rows were locally verified and the two missing-source rows were transferred to Agent 1. Follow-up assignment adds 21 source-backed penal-procedure witnesses, making the current assignment 165 rows (144 previously verified + 21 newly formalized).
 - Clause-specific mappings compiling and named by the owned test: 144.
 - Locally verified clauses in the retained assignment: 144/144 (each has a clause-specific mapping, passes the owned test, and compiles in the module). This is source-relative local verification, not a certification of transcription or canonical interpretation beyond the witness references.
-- Retained assignment remaining: 0.
+- Newly transferred penal-procedure clauses: 21/21 formally modeled in a separate supplement module, directly compiled, and source/test validated. Remaining in current assignment: 0.
 - Current canon: c.1653; draft implementation covers the assigned range through c.1653.
 - Initial elapsed work estimate: about 20 minutes; provisional mapping throughput about 7.2 rows/minute. This is not a validated completion rate and is not an ETA.
 - Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. The full Lake build was interrupted at 1,559/1,948 successful jobs, with no failure observed; it did not complete.
@@ -169,3 +169,34 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 - Rechecked the stricter state/deadline/evidence/standing models and added explicit counterexample or boundary behavior for key gates. The owned test confirms exact assignment/source references, absence of forbidden proof holes, and module compilation. This review does not certify legal interpretation or source transcription beyond local witness hashes.
 - Validation: owned pytest suite 4 passed (15.64 s); direct Lean compile exit 0. Full Lake build was interrupted on coordinator direction at 1,559/1,948 successful jobs; no failure was observed, but the build is incomplete.
 - Follow-up disposition: Agent 1 owns the two historical source blockers. Agent 2's retained assignment is 144/144 locally verified; transferred rows remain uncredited until exact source text and spans are recovered.
+
+## Follow-up penal-procedure transfer from Agent 4
+
+- Exact assignment source: Agent 4's pinned archive-witness assignment; the transferred subset contains the 21 IDs below. The local copy of Agent 2's original assignment JSON is stale and was not edited.
+- Implementation: `CanonLaw/BookVII/Parallel/Agent2Supplement.lean`, separate from Agent 4's draft canon modules and shared definitions.
+- Validation: `lake env lean CanonLaw/BookVII/Parallel/Agent2Supplement.lean` succeeded; `python -m pytest tests/book7_parallel/test_agent2_supplement.py -q` passed 3 tests. Tests check all 21 assigned IDs against the assignment inventory, clause-specific theorem names, pinned source witness hashes/offsets, and forbidden proof holes.
+- Per-ID progress:
+
+| Stable ID | Clause-specific supplement declarations | Status |
+|---|---|---|
+| `CIC:1717:p2@archive-7eb4bdf06c28` | `canon1717p2_investigation_with_unprotected_disclosure_is_barred`, `canon1717p2_active_investigation_requires_reputation_protection` | compiled/tested |
+| `CIC:1717:p3@archive-7eb4bdf06c28` | `canon1717p3_same_investigator_cannot_judge_later_same_case`, `canon1717p3_unrelated_or_nonjudicial_matter_not_barred`, `canon1717p3_investigator_evidence_collection_remains_within_auditor_mandate` | compiled/tested; uses c.1428 auditor mandate |
+| `CIC:1718:p2@archive-7eb4bdf06c28` | `canon1718p2_new_elements_call_for_revoke_or_change`, `canon1718p2_no_different_decision_indicated_retains_decree` | compiled/tested |
+| `CIC:1718:p3@archive-7eb4bdf06c28` | `canon1718p3_prudent_decree_requires_two_qualified_consultees`, `canon1718p3_one_consultee_is_insufficient` | compiled/tested |
+| `CIC:1718:p4@archive-7eb4bdf06c28` | `canon1718p4_equitable_settlement_requires_prior_timing_and_consent`, `canon1718p4_no_consent_blocks_equitable_settlement` | compiled/tested |
+| `CIC:1721:p2@archive-7eb4bdf06c28` | `canon1721p2_higher_tribunal_requires_its_own_promoter`, `canon1721p2_lower_promoter_cannot_petition_at_higher_tribunal` | compiled/tested |
+| `CIC:1723:p1@archive-7eb4bdf06c28` | `canon1723p1_invitation_requires_citation_invitation_and_fixed_deadline`, `canon1723p1_no_judge_set_period_invalidates_invitation` | compiled/tested |
+| `CIC:1724:p1@archive-7eb4bdf06c28` | `canon1724p1_promoter_renunciation_requires_ordinary_authority`, `canon1724p1_renunciation_available_at_each_trial_grade` | compiled/tested |
+| `CIC:1724:p2@archive-7eb4bdf06c28` | `canon1724p2_renunciation_requires_acceptance_unless_accused_absent`, `canon1724p2_silent_accused_cannot_be_treated_as_accepting` | compiled/tested |
+| `CIC:1725:main@archive-7eb4bdf06c28` | `canon1725_accused_or_defense_counsel_may_submit_last`, `canon1725_promoter_last_word_violates_defense_right`, `canon1725_written_and_oral_discussion_preserve_same_last_word_right` | compiled/tested |
+| `CIC:1726:main@archive-7eb4bdf06c28` | `canon1726_evident_nonperpetration_requires_acquittal_even_if_action_expired`, `canon1726_extinction_without_innocence_does_not_assert_nonperpetration` | compiled/tested |
+| `CIC:1727:p1@archive-7eb4bdf06c28` | `canon1727p1_facultative_or_mitigated_penalty_dismissal_remains_appealable`, `canon1727p1_appeal_right_not_limited_to_convictions` | compiled/tested |
+| `CIC:1727:p2@archive-7eb4bdf06c28` | `canon1727p2_either_unsatisfied_public_interest_ground_allows_appeal`, `canon1727p2_sufficient_repair_and_restoration_do_not_trigger_this_ground` | compiled/tested |
+| `CIC:1728:p1@archive-7eb4bdf06c28` | `canon1728p1_nature_obstruction_blocks_residual_general_norm`, `canon1728p1_special_norms_are_retained_alongside_residual_rules`, `canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards` | compiled/tested; cross-book c.1342 integration |
+| `CIC:1728:p2@archive-7eb4bdf06c28` | `canon1728p2_compulsion_or_oath_invalidates_accused_examination`, `canon1728p2_voluntary_unsworn_response_is_not_barred` | compiled/tested |
+| `CIC:1729:p1@archive-7eb4bdf06c28` | `canon1729p1_joining_damages_requires_personal_injury_and_proper_intervention`, `canon1729p1_no_personal_injury_no_joined_damages_action` | compiled/tested; uses c.1596 intervention rule |
+| `CIC:1729:p2@archive-7eb4bdf06c28` | `canon1729p2_damages_intervention_expires_after_first_grade`, `canon1729p2_appeal_grade_intervention_is_too_late` | compiled/tested |
+| `CIC:1729:p3@archive-7eb4bdf06c28` | `canon1729p3_damage_appeal_survives_penal_appeal_bar`, `canon1729p3_both_appeals_use_one_appellate_cause` | compiled/tested |
+| `CIC:1730:p1@archive-7eb4bdf06c28` | `canon1730p1_deferral_requires_excessive_delay_avoidance_and_definitive_sentence`, `canon1730p1_no_excessive_delay_basis_no_deferral` | compiled/tested |
+| `CIC:1730:p2@archive-7eb4bdf06c28` | `canon1730p2_pending_penal_challenge_does_not_stay_deferred_damages`, `canon1730p2_nonexculpatory_acquittal_does_not_end_damages_duty` | compiled/tested |
+| `CIC:1731:main@archive-7eb4bdf06c28` | `canon1731_res_judicata_without_injured_party_intervention_creates_no_right`, `canon1731_final_penal_judgment_alone_is_not_a_damages_award` | compiled/tested |
