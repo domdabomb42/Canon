@@ -1,14 +1,14 @@
 # book7-agent-1 progress
 
 - Assigned: 144 versioned source-witness rows (cc.1400-1516).
-- Drafted and locally validated: 28 clause rows (cc.1400-1413).
+- Processed: all 144 assigned rows. 141 have clause-specific declaration candidates, and three remain partial because their source spans are only introductory headings: CIC:1444:p1, CIC:1504:main, CIC:1505:p2. All 141 candidate rows compile and their source/declaration audit tests pass; central coverage credit remains pending.
 - Aggregate credited complete: 0 until the coordinator adds and verifies the central clause-to-declaration mappings.
-- Remaining: 144 for assignment accounting; 28 have compiled clause-specific drafts awaiting central mapping credit, and 116 are not yet drafted.
-- Current canon: 1413. Next assigned canon: 1416.
-- Local module compile: passed with `lake env lean` against the checkpoint project environment.
-- Owned pytest: 2 passed. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean module.
-- Source blockers in assigned inventory: 0; each assigned row has a unique hash-checked clause span.
-- Processing pace so far: about 1 drafted row/minute by elapsed wall time, but validated/credited throughput is pending coordinator source mapping; completion ETA is not meaningful yet.
+- Unstarted: 0. Central coverage credit pending for 141 locally compiled declaration candidates; 3 assigned rows remain partial (CIC:1444:p1, CIC:1504:main, CIC:1505:p2).
+- Current canon: 1515. Next assigned canon: none; all assigned rows processed.
+- Local module compile: passed with `lake env lean` after the cc.1425 additions; one existing unused-variable warning at line 495. The procedural dependency target built successfully (111 targets).
+- Owned pytest: 2 passed after adding the cc.1416-1515 mappings. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean module.
+- Source/hash blockers: no source hash failures among the 144 assigned rows. Three clause spans lack enumerated content needed for a substantive model (1444:p1, 1504:main, 1505:p2).
+- Processing pace: assignment work complete. Final aggregate credit remains pending coordinator verification of the 141 candidate mappings.
 - Shared changes requested: none. No shared files were edited.
 
 ## Drafted clause log
@@ -48,3 +48,195 @@
 
 - Coordinator must add these exact declaration names to the coverage tool and verify generated status before these rows count complete.
 - No dependency on a new shared definition has arisen.
+
+## Added batch: cc.1416-1424 (14 assigned rows)
+
+The following versioned witness rows now have clause-specific candidate models/theorems and passed direct Lean compilation: 1416:main; 1417:p1; 1418:main; 1419:p2; 1420:p1-p5; 1421:p1,p3; 1423:p1,p2; 1424:main. Local status is **draft/compiled**, not centrally credited. The c.1420 ?3 mapping is provisional because the model currently reuses the general appointment fact; review whether this fully represents the adjutant-vicar appointment rule before crediting it. The c.1419 ?2 forum is represented by the existing metropolitan/diocesan forum enum and modeled eligibility facts.
+
+Current canon: 1515. Next assigned canon: none; all assigned rows processed. Validation: direct `lake env lean` passed, with one linter warning (unused `ha`). Owned pytest passed (2 tests) after adding exact row-to-declaration audit mappings for this batch.
+
+## Per-clause log for cc.1416-1424
+
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| `CIC:1416:main@archive-7eb4bdf06c28` | `canon1416_conflict_goes_to_shared_appeal_tribunal_when_shared; canon1416_conflict_goes_to_signatura_without_shared_appeal_tribunal` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1417:p1@archive-7eb4bdf06c28` | `canon1417p1_faithful_party_may_refer_contentious_or_penal_cause; canon1417p1_other_matter_is_not_in_the_enumerated_referral_right` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1418:main@archive-7eb4bdf06c28` | `canon1418_assistance_scope_is_instruction_or_notification` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1419:p2@archive-7eb4bdf06c28` | `canon1419p2_represented_juridic_person_temporal_cause_begins_on_appeal_forum` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1420:p1@archive-7eb4bdf06c28` | `canon1420p1_bishop_appoints_ordinary_judicial_vicar; canon1420p1_distinct_office_is_required_unless_diocese_is_small_or_has_few_cases` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1420:p2@archive-7eb4bdf06c28` | `canon1420p2_unified_tribunal_does_not_include_bishop_reserved_cause` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1420:p3@archive-7eb4bdf06c28` | `canon1420p3_adjutant_vicar_requires_an_appointed_judicial_vicar (provisional/semantic review flagged)` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1420:p4@archive-7eb4bdf06c28` | `canon1420p4_vicar_qualification_requires_priest_good_reputation_degree_and_age; canon1420p4_age_29_is_insufficient_for_judicial_vicar` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1420:p5@archive-7eb4bdf06c28` | `canon1420p5_vacancy_protects_vicar_from_administrator_removal; canon1420p5_new_bishop_requires_confirmation` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1421:p1@archive-7eb4bdf06c28` | `canon1421p1_diocesan_judge_must_be_cleric` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1421:p3@archive-7eb4bdf06c28` | `canon1421p3_judge_requires_reputation_and_canonical_degree` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1423:p1@archive-7eb4bdf06c28` | `canon1423p1_single_interdiocesan_first_instance_requires_joint_approved_agreement` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1423:p2@archive-7eb4bdf06c28` | `canon1423p2_interdiocesan_competence_is_all_causes_or_defined_types` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| `CIC:1424:main@archive-7eb4bdf06c28` | `canon1424_assessor_advice_is_optional_to_single_judge_and_exactly_two` | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+
+## Per-clause log for c.1425 (6 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1425:p1i1@archive-7eb4bdf06c28 | canon1425p1i1_sacred_order_or_marriage_bond_is_reserved_collegial | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; c.1686/1688 interaction remains explicit limitation |
+| CIC:1425:p1i2@archive-7eb4bdf06c28 | canon1425p1i2_dismissal_or_excommunication_case_is_reserved_collegial | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1425:p2@archive-7eb4bdf06c28 | canon1425p2_difficult_or_major_case_may_be_delegated_to_three_or_five; canon1425p2_four_judges_not_an_enumerated_collegial_size | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1425:p3@archive-7eb4bdf06c28 | canon1425p3_turn_order_or_bishop_specific_direction_required | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1425:p4@archive-7eb4bdf06c28 | canon1425p4_single_clerical_judge_exception_requires_impossibility_permission_and_assistance; canon1425p4_no_single_judge_exception_without_panel_impossibility | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; where-possible requirements are classified input satisfaction facts |
+| CIC:1425:p5@archive-7eb4bdf06c28 | canon1425p5_replacement_requires_expressed_grave_cause | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+
+## Per-clause log for cc.1426-1427 (4 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1426:p2@archive-7eb4bdf06c28 | canon1426p2_available_judicial_vicar_or_adjutant_has_presiding_preference; canon1426p2_impossibility_of_preferred_presider_does_not_block_chair | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1427:p1@archive-7eb4bdf06c28 | canon1427p1_same_institute_routes_by_monastery_autonomy_unless_constitutions_provide | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1427:p2@archive-7eb4bdf06c28 | canon1427p2_interprovince_and_intermonastery_routes | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1427:p3@archive-7eb4bdf06c28 | canon1427p3_cross_institute_or_nonreligious_party_uses_diocesan_tribunal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; constitutional exception not modeled for this row |
+
+## Per-clause log for c.1428 (3 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1428:p1@archive-7eb4bdf06c28 | canon1428p1_auditor_must_be_appointed_by_judge_or_collegial_president_from_permitted_source | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1428:p2@archive-7eb4bdf06c28 | canon1428p2_auditor_candidate_requires_approval_and_virtues | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1428:p3@archive-7eb4bdf06c28 | canon1428p3_auditor_cannot_decide_merits; canon1428p3_interim_evidence_decision_requires_question_and_no_prohibition; canon1428p3_mandate_prohibition_blocks_interim_evidence_decisions | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; model scope is evidence collection and interim collection decisions only |
+
+## Per-clause log for cc.1429, 1431-1432 (3 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1429:main@archive-7eb4bdf06c28 | canon1429_president_designates_judge_and_may_substitute_only_for_just_cause | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1431:p1@archive-7eb4bdf06c28 | canon1431p1_bishop_assesses_public_good_only_when_promoter_intervention_not_required; canon1431p1_law_required_promoter_displaces_residual_bishop_assessment; canon1431p1_nature_required_promoter_displaces_residual_bishop_assessment | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1432:main@archive-7eb4bdf06c28 | canon1432_defender_is_constituted_for_enumerated_nullity_or_dissolution_cases; canon1432_reasonable_contrary_arguments_are_duty_of_constituted_defender; canon1432_no_bond_defender_requirement_for_unrelated_case | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; local model distinguishes requirement/duty compliance from actual judicial decision |
+
+## Per-clause log for cc.1434-1437 (7 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1434:main@archive-7eb4bdf06c28 | canon1434main_express_exception_blocks_default_official_obligations | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1434:maini1@archive-7eb4bdf06c28 | canon1434i1_participating_official_is_heard_when_law_requires_hearing; canon1434i1_express_exception_blocks_default_hearing_rule | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1434:maini2@archive-7eb4bdf06c28 | canon1434i2_participating_promoter_or_defender_request_has_force_under_party_request_rule | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1435:main@archive-7eb4bdf06c28 | canon1435_promoter_or_defender_requires_bishop_appointment_and_qualifications | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1436:p1@archive-7eb4bdf06c28 | canon1436p1_one_person_may_hold_both_offices_only_across_different_causes | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1436:p2@archive-7eb4bdf06c28 | canon1436p2_official_scope_is_all_causes_or_individual_causes; canon1436p2_official_removal_requires_bishop_and_just_cause | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1437:p2@archive-7eb4bdf06c28 | canon1437p2_notarial_act_has_public_faith_when_made_by_notary; canon1437p2_public_authenticity_does_not_imply_substantive_truth | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; public faith model distinct from underlying truth |
+
+## Per-clause log for cc.1438-1439 (6 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1438:main@archive-7eb4bdf06c28 | canon1438main_canon1444_rota_reservation_is_preserved | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1438:maini2@archive-7eb4bdf06c28 | canon1438i2_metropolitan_appeal_requires_stable_designation_and_apostolic_approval | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1438:maini3@archive-7eb4bdf06c28 | canon1438i3_provincial_superior_and_local_abbot_appeals | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1439:p1@archive-7eb4bdf06c28 | canon1439p1_appeal_tribunal_obligation_except_common_metropolitan_province; canon1439p1_compliance_with_obligation_requires_conference_and_approval; canon1439p1_common_metropolitan_province_exception_removes_duty_under_p1 | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; obligation is separated from compliance |
+| CIC:1439:p2@archive-7eb4bdf06c28 | canon1439p2_optional_tribunal_requires_conference_and_approval | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1439:p3@archive-7eb4bdf06c28 | canon1439p3_conference_or_designated_bishop_governs_second_instance_tribunal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; defined powers included in model |
+
+## Per-clause log for cc.1441-1445 (15 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1441:main@archive-7eb4bdf06c28 | canon1441_second_instance_matches_first_composition_except_single_judge_exception; canon1441_exceptional_first_single_judge_requires_collegial_appeal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1442:main@archive-7eb4bdf06c28 | canon1442_supreme_papal_judgment_uses_enumerated_channel | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1443:main@archive-7eb4bdf06c28 | canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1444:p1@archive-7eb4bdf06c28 | No clause-specific substantive theorem mapped | Source row is only the introductory ?Rota Romana iudicat? heading; direct compilation cannot supply missing scope | Partial; requires regeneration/audit of the canon's full competence-list source mapping |
+| CIC:1444:p2@archive-7eb4bdf06c28 | canon1444p2_rota_first_instance_requires_reserved_or_papally_commissioned_cause; canon1444p2_rota_retains_later_instances_unless_rescript_provides_otherwise | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p1@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p1i1@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p1i2@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p1i3@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p1i4@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p2@archive-7eb4bdf06c28 | canon1445p2_administrative_competence_requires_named_submission_or_dicastery_conflict | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p3@archive-7eb4bdf06c28 | canon1445p3_signatura_additional_competence_is_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p3i1@archive-7eb4bdf06c28 | canon1445p3_signatura_additional_competence_is_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p3i2@archive-7eb4bdf06c28 | canon1445p3_signatura_additional_competence_is_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1445:p3i3@archive-7eb4bdf06c28 | canon1445p3_signatura_additional_competence_is_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+
+## Per-clause log for cc.1446, 1448-1449 (7 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1446:p1@archive-7eb4bdf06c28 | canon1446p1_settlement_effort_is_bounded_by_justice_and_feasibility | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1446:p2@archive-7eb4bdf06c28 | canon1446p2_judge_must_aid_equitable_common_settlement_when_hope_exists | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1448:p2@archive-7eb4bdf06c28 | canon1448p2_officials_in_conflict_must_abstain | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; imports and reuses Canon1448 conflict predicate |
+| CIC:1449:p1@archive-7eb4bdf06c28 | canon1449p1_party_may_recuse_judge_when_canon1448_ground_and_no_abstention | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; imports and reuses Canon1448 judge recusal predicate |
+| CIC:1449:p2@archive-7eb4bdf06c28 | canon1449p2_judicial_vicar_recusal_goes_to_presiding_bishop; canon1449p2_recusal_of_judicial_vicar_is_decided_by_bishop | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1449:p3@archive-7eb4bdf06c28 | canon1449p3_bishop_judge_recusal_requires_abstention | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1449:p4@archive-7eb4bdf06c28 | canon1449p4_official_recusal_decider_tracks_collegial_or_single_judge | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+
+## Per-clause log for cc.1451-1465 (15 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1451:p1@archive-7eb4bdf06c28 | canon1451_recusal_question_requires_prompt_hearing_and_disposition | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1452:p2@archive-7eb4bdf06c28 | canon1452_supplementing_party_omission_is_limited_by_necessity_and_serious_injustice | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; c.1600 safeguards are an explicit input |
+| CIC:1454:main@archive-7eb4bdf06c28 | canon1454_all_tribunal_members_and_assistants_owe_faithful_office_oath | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1455:p2@archive-7eb4bdf06c28 | canon1455p2_collegial_deliberation_and_votes_are_secret | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1455:p3@archive-7eb4bdf06c28 | canon1455p3_protective_secrecy_requires_risk_subject_and_judicial_order | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1457:p1@archive-7eb4bdf06c28 | canon1457p1_enumerated_judicial_misconduct_is_punishable_by_competent_authority; canon1457p1_office_deprivation_is_not_excluded_for_enumerated_misconduct | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1457:p2@archive-7eb4bdf06c28 | canon1457p2_judge_may_sanction_defaulting_ministers_and_helpers | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1459:p1@archive-7eb4bdf06c28 | canon1459p1_sentence_nullity_can_be_raised_at_any_stage_or_ex_officio | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1459:p2@archive-7eb4bdf06c28 | canon1459p2_dilatory_exception_precedes_joinder_unless_emerges_later; canon1459p2_dilatory_exception_requires_prompt_resolution | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1460:p1@archive-7eb4bdf06c28 | canon1460p1_challenged_judge_decides_competence_exception | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1460:p2@archive-7eb4bdf06c28 | canon1460p2_relative_incompetence_decision_is_not_appealable; canon1460p2_nullity_and_restitution_remain_permitted | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1462:p2@archive-7eb4bdf06c28 | canon1462p2_peremptory_exceptions_are_raised_at_joined_issue_and_handled_as_incidents | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1463:p2@archive-7eb4bdf06c28 | canon1463p2_counterclaim_heard_with_main_action_unless_separation_is_warranted | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1465:p2@archive-7eb4bdf06c28 | canon1465p2_extension_requires_just_cause_and_party_participation; canon1465p2_shortening_requires_party_consent | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1465:p3@archive-7eb4bdf06c28 | canon1465p3_judge_must_guard_against_excessive_extension | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+
+## Per-clause log for cc.1468-1481 (14 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1468:main@archive-7eb4bdf06c28 | canon1468_tribunal_has_stable_seat_and_set_hours | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1469:p1@archive-7eb4bdf06c28 | canon1469p1_expelled_or_impeded_judge_may_act_extraterritorially_with_notice | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1469:p2@archive-7eb4bdf06c28 | canon1469p2_evidence_acquisition_outside_territory_requires_cause_hearing_permission_and_place | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1470:p2@archive-7eb4bdf06c28 | canon1470p2_serious_disobedience_may_be_punished_and_advocates_suspended | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1472:p1@archive-7eb4bdf06c28 | canon1472p1_all_merits_and_procedural_acts_are_written | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1474:p2@archive-7eb4bdf06c28 | canon1474p2_unknown_language_requires_translation_and_fidelity_safeguards | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1475:p1@archive-7eb4bdf06c28 | canon1475p1_after_trial_private_documents_return_with_copy_retained | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1478:p2@archive-7eb4bdf06c28 | canon1478p2_conflicted_or_ineffectively_represented_minor_gets_judge_guardian | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1478:p3@archive-7eb4bdf06c28 | canon1478p3_minor_aged_fourteen_with_reason_may_appear_in_spiritual_case; canon1478p3_minor_under_fourteen_requires_curator_in_spiritual_case | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1478:p4@archive-7eb4bdf06c28 | canon1478p4_impaired_person_personal_appearance_is_limited; canon1478p4_other_impaired_matters_require_curator | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1479:main@archive-7eb4bdf06c28 | canon1479_civil_guardian_admitted_after_possible_bishop_hearing; canon1479_judge_designates_if_no_civil_guardian | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; civil-guardian admission and judicial fallback are distinct branches |
+| CIC:1480:p2@archive-7eb4bdf06c28 | canon1480p2_ordinary_may_appear_for_juridic_person_when_representative_fails | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1481:p1@archive-7eb4bdf06c28 | canon1481p1_party_may_act_personally_unless_exception_or_judge_requires_counsel | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; reuses existing personal-representation gate |
+| CIC:1481:p3@archive-7eb4bdf06c28 | canon1481p3_missing_defender_in_nonmarital_minor_or_public_good_case_gets_ex_officio_defender | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; reuses existing court-appointed defender predicate |
+
+## Per-clause log for cc.1482-1497 (10 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1482:p2@archive-7eb4bdf06c28 | canon1482p2_multiple_procurators_require_cause_and_priority | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1482:p3@archive-7eb4bdf06c28 | canon1482p3_multiple_advocates_may_be_appointed_simultaneously | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1484:p2@archive-7eb4bdf06c28 | canon1484p2_provisional_admission_requires_rights_at_risk_and_applicable_caution; canon1484p2_late_or_missing_mandate_leaves_procuratorial_act_without_force | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1486:p2@archive-7eb4bdf06c28 | canon1486p2_procurator_retains_appeal_unless_mandant_renounces | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1488:p2@archive-7eb4bdf06c28 | canon1488p2_fraudulent_forum_shopping_by_counsel_is_sanctionable | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1490:main@archive-7eb4bdf06c28 | canon1490_stable_patron_paid_by_tribunal_serves_parties_who_choose | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1492:p2@archive-7eb4bdf06c28 | canon1492p2_exception_is_perpetual_and_always_available_outside_1462 | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; c.1462 carve-out represented as a separate input |
+| CIC:1494:p1@archive-7eb4bdf06c28 | canon1494p1_counterclaim_requires_respondent_same_judge_same_trial_and_qualifying_purpose | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
+| CIC:1496:p2@archive-7eb4bdf06c28 | canon1496p2_restraint_remedy_reuses_analogous_probable_right_and_harm_threshold | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; reuses existing Canon1496 restraint predicate |
+| CIC:1497:p2@archive-7eb4bdf06c28 | canon1497p2_sequestration_may_reach_debtor_property_held_elsewhere_or_debtor_credits | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending; reuses existing Canon1497 scope predicate |
+
+## Final per-clause log for cc.1504-1515 (12 rows)
+
+| Stable source ID | Declaration mapping proposal | Local validation | Status |
+|---|---|---|---|
+| CIC:1504:main@archive-7eb4bdf06c28 | No clause-specific declaration mapped | Exact local source span is only an introductory heading for the libellus requirements and omits every requirement item | Partial; needs complete source-list inventory, no requirements inferred |
+| CIC:1505:p2@archive-7eb4bdf06c28 | No clause-specific declaration mapped | Exact local source span is only an introductory heading for rejection grounds and omits the enumerated grounds | Partial; needs complete source-list inventory, no grounds inferred |
+| CIC:1505:p3@archive-7eb4bdf06c28 | canon1505p3_curable_libellus_may_be_resubmitted_to_same_judge | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1508:p3@archive-7eb4bdf06c28 | canon1508p3_restricted_respondent_citation_goes_to_representative | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1512:main@archive-7eb4bdf06c28 | canon1512_trigger_is_legitimate_citation_or_appearance | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending; reuses Book VII cause-pending rule |
+| CIC:1512:maini1@archive-7eb4bdf06c28 | canon1512p1_trigger_ends_res_integra | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1512:maini2@archive-7eb4bdf06c28 | canon1512p2_trigger_fixes_otherwise_competent_forum | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1512:maini3@archive-7eb4bdf06c28 | canon1512p3_delegated_jurisdiction_survives_delegator_expiry | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1512:maini4@archive-7eb4bdf06c28 | canon1512p4_citation_interrupts_prescription_unless_exception | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1513:p2@archive-7eb4bdf06c28 | canon1513p2_difficult_case_agreed_doubt_is_set_and_answered_in_sentence; canon1513p2_petitions_and_answers_can_be_response_or_oral | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1513:p3@archive-7eb4bdf06c28 | canon1513p3_party_may_seek_change_within_ten_days_if_not_consented; canon1513p3_judge_resolves_timely_requested_doubt_change_promptly; canon1513p3_day_ten_is_inside_change_window; canon1513p3_day_eleven_is_outside_change_window | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
+| CIC:1515:main@archive-7eb4bdf06c28 | canon1515_after_joinder_sentence_for_restoration_includes_fruits_and_damages | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending; restitution consequences conditional on sentence |
+
+## Assignment reconciliation
+
+The owned source/declaration test finds 141 of the 144 assigned canon/clause rows mapped to theorem declarations, with exactly three unmapped rows: CIC:1444:p1, CIC:1504:main, and CIC:1505:p2. All three are partial for source-content limitations described above. No assigned row is unstarted. This is a local module/test reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
