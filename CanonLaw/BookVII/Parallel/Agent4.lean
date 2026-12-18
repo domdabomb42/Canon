@@ -724,81 +724,126 @@ structure ApostolicSupplementCommunication where
   elementsToCompleteSpecified : Bool
   bishopInformed : Bool
   deriving DecidableEq, Repr
-def apostolicSupplementCommunicationValid (r : ApostolicSupplementCommunication) : Prop :=
-  r.apostolicSeeRequiresSupplement = true ->
-    r.elementsToCompleteSpecified = true /\ r.bishopInformed = true
+inductive SupplementNoticeOutcome where
+  | noNotice | bishopNotified (elementsSpecified : Bool)
+  deriving DecidableEq, Repr
+def communicateSupplementRequirement (r : ApostolicSupplementCommunication) : SupplementNoticeOutcome :=
+  if r.apostolicSeeRequiresSupplement && r.elementsToCompleteSpecified && r.bishopInformed then
+    .bishopNotified true
+  else .noNotice
 theorem canon1705p2_requested_supplement_communicates_elements_to_bishop
-    (r : ApostolicSupplementCommunication) (h : apostolicSupplementCommunicationValid r)
-    (requested : r.apostolicSeeRequiresSupplement = true) :
-    r.elementsToCompleteSpecified = true /\ r.bishopInformed = true := h requested
-theorem canon1705p2_no_unspecified_supplement_request
-    (r : ApostolicSupplementCommunication) (h : apostolicSupplementCommunicationValid r)
-    (noElements : r.elementsToCompleteSpecified = false) :
-    r.apostolicSeeRequiresSupplement = false := by
-  by_cases requested : r.apostolicSeeRequiresSupplement = true
-  · have comm := h requested
-    rw [noElements] at comm
-    simp at comm
-  · cases requestValue : r.apostolicSeeRequiresSupplement <;> simp_all
+    (r : ApostolicSupplementCommunication) (h : communicateSupplementRequirement r = .bishopNotified true) :
+    r.apostolicSeeRequiresSupplement = true /\
+      r.elementsToCompleteSpecified = true /\ r.bishopInformed = true := by
+  cases request : r.apostolicSeeRequiresSupplement <;> cases elements : r.elementsToCompleteSpecified <;>
+    cases informed : r.bishopInformed <;> simp_all [communicateSupplementRequirement]
+theorem canon1705p2_no_notice_when_requested_elements_are_missing
+    (r : ApostolicSupplementCommunication)
+    (requested : r.apostolicSeeRequiresSupplement = true)
+    (missingElements : r.elementsToCompleteSpecified = false) :
+    communicateSupplementRequirement r = .noNotice := by
+  cases r.bishopInformed <;> simp [communicateSupplementRequirement, requested, missingElements]
 structure ApostolicSubmission where
-  transmittedToApostolicSee : Bool
-  acts : Bool
+  allProcessActsIncluded : Bool
   bishopOpinion : Bool
   defenderObservations : Bool
   deriving DecidableEq, Repr
-def apostolicSubmissionComplete (s : ApostolicSubmission) : Bool :=
-  s.transmittedToApostolicSee && s.acts && s.bishopOpinion && s.defenderObservations
+structure ApostolicSubmissionReceipt where
+  allProcessActsTransmitted : Bool
+  bishopOpinionTransmitted : Bool
+  defenderObservationsTransmitted : Bool
+  deriving DecidableEq, Repr
+def transmitApostolicSubmission (s : ApostolicSubmission) : Option ApostolicSubmissionReceipt :=
+  if s.allProcessActsIncluded && s.bishopOpinion && s.defenderObservations then
+    some (ApostolicSubmissionReceipt.mk s.allProcessActsIncluded s.bishopOpinion s.defenderObservations)
+  else none
 theorem canon1705p1_acts_opinion_and_defender_observations_transmitted
-    (s : ApostolicSubmission) (h : apostolicSubmissionComplete s = true) :
-    s.transmittedToApostolicSee = true /\ s.acts = true /\
-      s.bishopOpinion = true /\ s.defenderObservations = true := by
-  simp [apostolicSubmissionComplete] at h
-  rcases h with ⟨⟨⟨transmitted, acts⟩, opinion⟩, defender⟩
-  exact ⟨transmitted, acts, opinion, defender⟩
+    (s : ApostolicSubmission) (receipt : ApostolicSubmissionReceipt)
+    (sent : transmitApostolicSubmission s = some receipt) :
+    s.allProcessActsIncluded = true /\ s.bishopOpinion = true /\ s.defenderObservations = true /\
+      receipt.allProcessActsTransmitted = true /\ receipt.bishopOpinionTransmitted = true /\
+      receipt.defenderObservationsTransmitted = true := by
+  cases receipt
+  cases acts : s.allProcessActsIncluded <;> cases opinion : s.bishopOpinion <;> cases defender : s.defenderObservations <;>
+    simp_all [transmitApostolicSubmission]
 theorem canon1705p1_no_submission_omits_either_opinion_or_defender_observations
-    (s : ApostolicSubmission) (h : apostolicSubmissionComplete s = true) :
-    s.acts = true /\ s.bishopOpinion = true /\ s.defenderObservations = true := by
-  simp [apostolicSubmissionComplete] at h
-  rcases h with ⟨⟨⟨transmitted, acts⟩, opinion⟩, defender⟩
-  exact ⟨acts, opinion, defender⟩
+    (s : ApostolicSubmission) (receipt : ApostolicSubmissionReceipt)
+    (sent : transmitApostolicSubmission s = some receipt) :
+    s.allProcessActsIncluded = true /\ s.bishopOpinion = true /\ s.defenderObservations = true := by
+  have transmitted := canon1705p1_acts_opinion_and_defender_observations_transmitted s receipt sent
+  exact And.intro transmitted.1 (And.intro transmitted.2.1 transmitted.2.2.1)
 theorem canon1705p1_missing_bishop_opinion_blocks_complete_transmission
     (s : ApostolicSubmission) (missing : s.bishopOpinion = false) :
-    apostolicSubmissionComplete s = false := by
-  cases s.transmittedToApostolicSee <;> cases s.acts <;> cases s.bishopOpinion <;>
-    cases s.defenderObservations <;> simp [apostolicSubmissionComplete, missing]
+    transmitApostolicSubmission s = none := by
+  cases acts : s.allProcessActsIncluded <;> cases defender : s.defenderObservations <;>
+    simp_all [transmitApostolicSubmission]
 structure FailedDispensationPetitionReview where
   apostolicRescriptDoesNotEstablishNonconsummation : Bool
   bishopPermittedJuristAssistance : Bool
-  juristInspectsProcessActs : Bool
-  juristInspectsBishopOpinion : Bool
-  graveNewMatterAdduced : Bool
-  renewedPetitionProposed : Bool
+  juristAtInstructionTribunalSeat : Bool
+  juristChoosesToInspectProcessActs : Bool
+  graveMatterAssessmentCompleted : Bool
+  graveNewMatterCanBeAdduced : Bool
   deriving DecidableEq, Repr
-def failedDispensationReviewValid (r : FailedDispensationPetitionReview) : Prop :=
-  r.apostolicRescriptDoesNotEstablishNonconsummation = true ->
-    r.bishopPermittedJuristAssistance = true ->
-      r.juristInspectsProcessActs = true /\ r.juristInspectsBishopOpinion = false /\
-        (r.renewedPetitionProposed = true -> r.graveNewMatterAdduced = true)
-theorem canon1705p3_jurist_review_excludes_bishop_opinion_and_requires_grave_new_matter_for_renewal
-    (r : FailedDispensationPetitionReview) (h : failedDispensationReviewValid r)
+def juristMayInspectProcessActs (r : FailedDispensationPetitionReview) : Bool :=
+  r.apostolicRescriptDoesNotEstablishNonconsummation && r.bishopPermittedJuristAssistance &&
+    r.juristAtInstructionTribunalSeat
+def juristActuallyInspectsProcessActs (r : FailedDispensationPetitionReview) : Bool :=
+  juristMayInspectProcessActs r && r.juristChoosesToInspectProcessActs
+def juristMayInspectBishopOpinion (_r : FailedDispensationPetitionReview) : Bool := false
+def graveMatterAssessed (r : FailedDispensationPetitionReview) : Bool :=
+  r.graveMatterAssessmentCompleted && r.graveNewMatterCanBeAdduced
+def renewedPetitionPermitted (r : FailedDispensationPetitionReview) : Bool :=
+  r.apostolicRescriptDoesNotEstablishNonconsummation && r.graveNewMatterCanBeAdduced
+theorem canon1705p3_jurist_permission_is_limited_to_process_acts
+    (r : FailedDispensationPetitionReview)
+    (eligible : juristMayInspectProcessActs r = true) :
+    r.apostolicRescriptDoesNotEstablishNonconsummation = true /\
+      r.bishopPermittedJuristAssistance = true /\ r.juristAtInstructionTribunalSeat = true /\
+      juristMayInspectBishopOpinion r = false := by
+  simp [juristMayInspectProcessActs] at eligible
+  rcases eligible with ⟨⟨rescript, assistance⟩, venue⟩
+  exact And.intro rescript (And.intro assistance (And.intro venue rfl))
+theorem canon1705p3_permission_does_not_force_actually_inspecting
+    (r : FailedDispensationPetitionReview)
+    (eligible : juristMayInspectProcessActs r = true)
+    (juristDeclines : r.juristChoosesToInspectProcessActs = false) :
+    juristActuallyInspectsProcessActs r = false := by
+  simp [juristActuallyInspectsProcessActs, juristMayInspectProcessActs, eligible, juristDeclines]
+theorem canon1705p3_grave_matter_supports_but_does_not_compel_new_petition
+    (r : FailedDispensationPetitionReview)
     (notEstablished : r.apostolicRescriptDoesNotEstablishNonconsummation = true)
-    (assistance : r.bishopPermittedJuristAssistance = true)
-    (renewal : r.renewedPetitionProposed = true) :
-    r.juristInspectsProcessActs = true /\ r.juristInspectsBishopOpinion = false /\
-      r.graveNewMatterAdduced = true := by
-  rcases h notEstablished assistance with ⟨acts, noOpinion, grave⟩
-  exact ⟨acts, noOpinion, grave renewal⟩
-theorem canon1705p3_no_renewed_petition_without_grave_new_matter
-    (r : FailedDispensationPetitionReview) (h : failedDispensationReviewValid r)
+    (grave : r.graveNewMatterCanBeAdduced = true) :
+    renewedPetitionPermitted r = true := by
+  simp [renewedPetitionPermitted, notEstablished, grave]
+theorem canon1705p3_no_renewal_support_without_grave_new_matter
+    (r : FailedDispensationPetitionReview)
+    (noGraveMatter : r.graveNewMatterCanBeAdduced = false) : renewedPetitionPermitted r = false := by
+  cases r.apostolicRescriptDoesNotEstablishNonconsummation <;>
+    simp [renewedPetitionPermitted, noGraveMatter]
+theorem canon1705p3_actual_inspection_is_not_a_prerequisite_to_grave_matter_eligibility
+    (r : FailedDispensationPetitionReview)
     (notEstablished : r.apostolicRescriptDoesNotEstablishNonconsummation = true)
-    (assistance : r.bishopPermittedJuristAssistance = true)
-    (noGraveMatter : r.graveNewMatterAdduced = false) : r.renewedPetitionProposed = false := by
-  by_cases renewal : r.renewedPetitionProposed = true
-  · have required := (h notEstablished assistance).2.2 renewal
-    rw [noGraveMatter] at required
-    simp at required
-  · cases renewalValue : r.renewedPetitionProposed <;> simp_all
-
+    (declines : r.juristChoosesToInspectProcessActs = false)
+    (grave : r.graveNewMatterCanBeAdduced = true) : renewedPetitionPermitted r = true := by
+  simp [renewedPetitionPermitted, notEstablished, grave]
+theorem canon1705p3_actual_inspection_permission_requires_tribunal_seat
+    (r : FailedDispensationPetitionReview)
+    (awayFromTribunal : r.juristAtInstructionTribunalSeat = false) :
+    juristMayInspectProcessActs r = false := by
+  cases r.apostolicRescriptDoesNotEstablishNonconsummation <;>
+    cases r.bishopPermittedJuristAssistance <;>
+    simp [juristMayInspectProcessActs, awayFromTribunal]
+theorem canon1705p3_assessment_output_tracks_available_grave_matter
+    (r : FailedDispensationPetitionReview)
+    (assessment : r.graveMatterAssessmentCompleted = true) :
+    graveMatterAssessed r = r.graveNewMatterCanBeAdduced := by
+  simp [graveMatterAssessed, assessment]
+theorem canon1705p3_permission_absent_means_no_actual_inspection
+    (r : FailedDispensationPetitionReview)
+    (notEligible : juristMayInspectProcessActs r = false) :
+    juristActuallyInspectsProcessActs r = false := by
+  simp [juristActuallyInspectsProcessActs, notEligible]
 structure DispensationRescriptNotice where
   bishopReceivedRescript : Bool
   parishNotificationPromptlyOrdered : Bool
@@ -808,33 +853,49 @@ structure DispensationRescriptNotice where
   entryInMarriageBook : Bool
   entryInBaptismBook : Bool
   deriving DecidableEq, Repr
-def rescriptNoticeComplete (n : DispensationRescriptNotice) : Prop :=
-  n.bishopReceivedRescript = true -> n.partiesNotified = true /\
-    n.marriageContractParishNotified = true /\ n.baptismParishNotified = true /\
-    n.parishNotificationPromptlyOrdered = true /\
-    n.entryInMarriageBook = true /\ n.entryInBaptismBook = true
+structure RescriptNoticeReceipt where
+  partiesNotified : Bool
+  marriageContractParishNotified : Bool
+  baptismParishNotified : Bool
+  promptnessRequirementSatisfied : Bool
+  marriageBookEntryMade : Bool
+  baptismBookEntryMade : Bool
+  deriving DecidableEq, Repr
+def executeRescriptNotice (n : DispensationRescriptNotice) : Option RescriptNoticeReceipt :=
+  if n.bishopReceivedRescript && n.partiesNotified && n.marriageContractParishNotified &&
+      n.baptismParishNotified && n.parishNotificationPromptlyOrdered &&
+      n.entryInMarriageBook && n.entryInBaptismBook then
+    some (RescriptNoticeReceipt.mk n.partiesNotified n.marriageContractParishNotified
+      n.baptismParishNotified n.parishNotificationPromptlyOrdered n.entryInMarriageBook
+      n.entryInBaptismBook)
+  else none
 theorem canon1706_rescript_notice_routes_through_bishop_to_parties_and_both_books
-    (n : DispensationRescriptNotice) (h : rescriptNoticeComplete n)
-    (received : n.bishopReceivedRescript = true) :
-    n.partiesNotified = true /\ n.marriageContractParishNotified = true /\
-      n.baptismParishNotified = true /\ n.parishNotificationPromptlyOrdered = true /\ n.entryInMarriageBook = true /\
-      n.entryInBaptismBook = true := h received
-theorem canon1706_unpromptly_notified_rescript_fails_completion
-    (n : DispensationRescriptNotice) (received : n.bishopReceivedRescript = true)
-    (notPrompt : n.parishNotificationPromptlyOrdered = false) :
-    ¬ rescriptNoticeComplete n := by
-  intro h
-  have duties := h received
-  rw [notPrompt] at duties
-  simp at duties
-theorem canon1706_missing_marriage_register_entry_invalidates_completion
-    (n : DispensationRescriptNotice) (received : n.bishopReceivedRescript = true)
-    (missing : n.entryInMarriageBook = false) : ¬ rescriptNoticeComplete n := by
-  intro h
-  have duties := h received
-  rcases duties with ⟨_, _, _, _, marriageEntry, _⟩
-  rw [missing] at marriageEntry
-  simp at marriageEntry
+    (n : DispensationRescriptNotice) (receipt : RescriptNoticeReceipt)
+    (executed : executeRescriptNotice n = some receipt) :
+    n.bishopReceivedRescript = true /\ n.partiesNotified = true /\
+      n.marriageContractParishNotified = true /\ n.baptismParishNotified = true /\
+      n.parishNotificationPromptlyOrdered = true /\ n.entryInMarriageBook = true /\
+      n.entryInBaptismBook = true /\ receipt.marriageBookEntryMade = true /\
+      receipt.baptismBookEntryMade = true := by
+  cases receipt
+  cases received : n.bishopReceivedRescript <;> cases parties : n.partiesNotified <;>
+    cases marriage : n.marriageContractParishNotified <;> cases baptism : n.baptismParishNotified <;>
+    cases prompt : n.parishNotificationPromptlyOrdered <;> cases marriageEntry : n.entryInMarriageBook <;>
+    cases baptismEntry : n.entryInBaptismBook <;> simp_all [executeRescriptNotice]
+theorem canon1706_unpromptly_ordered_parish_notifications_block_completion
+    (n : DispensationRescriptNotice)
+    (unpromptly : n.parishNotificationPromptlyOrdered = false) : executeRescriptNotice n = none := by
+  cases received : n.bishopReceivedRescript <;> cases parties : n.partiesNotified <;>
+    cases marriage : n.marriageContractParishNotified <;> cases baptism : n.baptismParishNotified <;>
+    cases marriageEntry : n.entryInMarriageBook <;> cases baptismEntry : n.entryInBaptismBook <;>
+    simp_all [executeRescriptNotice]
+theorem canon1706_missing_marriage_register_entry_blocks_completion
+    (n : DispensationRescriptNotice) (missing : n.entryInMarriageBook = false) :
+    executeRescriptNotice n = none := by
+  cases received : n.bishopReceivedRescript <;> cases parties : n.partiesNotified <;>
+    cases marriage : n.marriageContractParishNotified <;> cases baptism : n.baptismParishNotified <;>
+    cases prompt : n.parishNotificationPromptlyOrdered <;> cases baptismEntry : n.entryInBaptismBook <;>
+    simp_all [executeRescriptNotice]
 
 def presumedDeathCanRelease (authenticDeathRecord bishopDeclaration moralCertainty : Bool) : Bool :=
   authenticDeathRecord || (bishopDeclaration && moralCertainty)
@@ -851,8 +912,9 @@ theorem canon1707p2_absence_alone_never_establishes_death
     (longAbsence opportuneInvestigations witnessDepositions publicFame indications moralCertainty : Bool)
     (absenceOnly : witnessDepositions = false /\ publicFame = false /\ indications = false) :
     bishopMayDeclarePresumedDeath opportuneInvestigations witnessDepositions publicFame indications moralCertainty = false := by
-  rcases absenceOnly with ⟨witness, fame, sign⟩
-  simp [bishopMayDeclarePresumedDeath, witness, fame, sign]
+  cases longAbsence <;>
+    rcases absenceOnly with ⟨witness, fame, sign⟩ <;>
+    simp [bishopMayDeclarePresumedDeath, witness, fame, sign]
 theorem canon1707p2_declaration_requires_investigation_evidence_and_moral_certainty
     (investigations witnessDepositions publicFame indications certainty : Bool)
     (h : bishopMayDeclarePresumedDeath investigations witnessDepositions publicFame indications certainty = true) :
@@ -861,6 +923,15 @@ theorem canon1707p2_declaration_requires_investigation_evidence_and_moral_certai
   cases investigations <;> cases witnessDepositions <;> cases publicFame <;>
     cases indications <;> cases certainty <;>
     simp [bishopMayDeclarePresumedDeath] at h <;> simp_all
+theorem canon1707p2_supported_investigation_and_moral_certainty_make_declaration_permitted
+    (investigations witnessDepositions publicFame indications certainty : Bool)
+    (investigated : investigations = true)
+    (evidence : witnessDepositions = true \/ publicFame = true \/ indications = true)
+    (certain : certainty = true) :
+    bishopMayDeclarePresumedDeath investigations witnessDepositions publicFame indications certainty = true := by
+  cases investigations <;> cases witnessDepositions <;> cases publicFame <;>
+    cases indications <;> cases certainty <;>
+    simp_all [bishopMayDeclarePresumedDeath]
 theorem canon1707p1_long_absence_without_episcopal_declaration_does_not_release
     (moralCertainty : Bool) : presumedDeathCanRelease false false moralCertainty = false := by
   cases moralCertainty <;> rfl
