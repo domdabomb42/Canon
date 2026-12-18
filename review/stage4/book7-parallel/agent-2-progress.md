@@ -1,17 +1,17 @@
 # book7-agent-2 progress
 
-- Assigned: 146 versioned witness rows.
+- Original assignment: 146 versioned witness rows. Current retained assignment: 144 source-backed rows; the two unresolved source rows were transferred to Agent 1 for source recovery/supplement.
 - Clause-specific mappings compiling and named by the owned test: 144.
-- Final accepted mathematical completions: semantic review recorded below; 144 clause-specific mappings remain eligible for source-relative mathematical review, while two rows are unformalizable from local text.
-- Remaining source-blocked rows: 2.
+- Locally verified clauses in the retained assignment: 144/144 (each has a clause-specific mapping, passes the owned test, and compiles in the module). This is source-relative local verification, not a certification of transcription or canonical interpretation beyond the witness references.
+- Retained assignment remaining: 0.
 - Current canon: c.1653; draft implementation covers the assigned range through c.1653.
 - Initial elapsed work estimate: about 20 minutes; provisional mapping throughput about 7.2 rows/minute. This is not a validated completion rate and is not an ETA.
-- Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. Full Lake build is in progress (latest observed 1,058/1,948 jobs successful, no failures).
-- Exact local source blockers (no clause text/unique span): `CIC:1572:maini4@archive-unspanned`, `CIC:1622:maini6@archive-unspanned`. Do not fabricate text or offsets; keep these partial even though a tentative model exists.
+- Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. The full Lake build was interrupted at 1,559/1,948 successful jobs, with no failure observed; it did not complete.
+- Historical source blockers (no clause text/unique span in Agent 2's original assignment): `CIC:1572:maini4@archive-unspanned`, `CIC:1622:maini6@archive-unspanned`. They were retained unmapped and are now transferred to Agent 1 for source recovery/supplement; no text or offsets were fabricated.
 
 ## Clause mapping log
 
-Rows below have compiled theorem mappings and passed the owned source/declaration mapping test. Final status remains pending semantic review; the two source-blocked rows cannot be complete without exact local source text.
+Rows below have compiled theorem mappings and passed the owned source/declaration mapping test. The 144 source-backed rows are locally verified for this assignment. The two historical source blockers are transferred and excluded from Agent 2's retained workload.
 
 | Stable ID | Theorem mappings | Current status |
 |---|---|---|
@@ -64,7 +64,7 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 | `CIC:1570:main@archive-7eb4bdf06c28` | `canon1570_reexamination_requires_prepublication_usefulness_and_no_risk` | compiled/tested; semantic audit pending |
 | `CIC:1571:main@archive-7eb4bdf06c28` | `canon1571_witness_reimbursement_includes_expense_and_lost_profit` | compiled/tested; semantic audit pending |
 | `CIC:1572:main@archive-7eb4bdf06c28` | `canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation` | compiled/tested; semantic audit pending |
-| `CIC:1572:maini4@archive-unspanned` | none; source text absent | source-blocked; no mapping |
+| `CIC:1572:maini4@archive-unspanned` | none credited; source text absent | historical blocker; transferred to Agent 1; no mapping credited |
 | `CIC:1576:main@archive-7eb4bdf06c28` | `canon1576_expert_exclusion_uses_witness_exclusion_grounds` | compiled/tested; semantic audit pending |
 | `CIC:1578:p3@archive-7eb4bdf06c28` | `canon1578p3_expert_may_be_recalled_for_needed_explanation` | compiled/tested; semantic audit pending |
 | `CIC:1580:main@archive-7eb4bdf06c28` | `canon1580_expert_fees_require_equitable_judicial_determination_and_respect_for_law` | compiled/tested; semantic audit pending |
@@ -118,7 +118,7 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 | `CIC:1622:maini3@archive-7eb4bdf06c28` | `canon1622i3_missing_required_signatures_is_remediable_ground` | compiled/tested; semantic audit pending |
 | `CIC:1622:maini4@archive-7eb4bdf06c28` | `canon1622i4_missing_date_or_place_is_remediable_ground` | compiled/tested; semantic audit pending |
 | `CIC:1622:maini5@archive-7eb4bdf06c28` | `canon1622i5_uncured_null_act_basis_is_remediable_ground` | compiled/tested; semantic audit pending |
-| `CIC:1622:maini6@archive-unspanned` | `canon1622i6_absence_ground_is_modeled_but_source_witness_is_unavailable` | source-blocked |
+| `CIC:1622:maini6@archive-unspanned` | none credited; tentative declaration is unverified against source | historical blocker; transferred to Agent 1; no mapping credited |
 | `CIC:1623:main@archive-7eb4bdf06c28` | `canon1623_remediable_nullity_complaint_timely_through_month_three`, `canon1623_remediable_nullity_complaint_late_after_month_three` | compiled/tested; semantic audit pending |
 | `CIC:1624:main@archive-7eb4bdf06c28` | `canon1624_substitution_requires_party_fear_of_prejudgment` | compiled/tested; semantic audit pending |
 | `CIC:1625:main@archive-7eb4bdf06c28` | `canon1625_nullity_complaint_may_be_joined_with_appeal_within_appeal_term` | compiled/tested; semantic audit pending |
@@ -163,8 +163,9 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 | `CIC:1653:p3@archive-7eb4bdf06c28` | `canon1653p3_religious_sentence_is_executed_by_superior_who_issued_or_delegated` | compiled/tested; semantic audit pending |
 
 
-## Semantic audit
+## Semantic audit and disposition
 
-- Rechecked all clause-specific mappings against the exact assigned witness text and removed the c.1572 maini4 theorem mapping because its Latin span is unavailable; c.1622 maini6 likewise has no clause theorem mapping. Both remain source-blocked.
+- Rechecked all clause-specific mappings against the exact assigned witness text. The c.1572 maini4 row has no mapping; any tentative c.1622 maini6 declaration is not credited because its Latin span is unavailable. Both historical blockers are transferred to Agent 1 for source recovery/supplement.
 - Rechecked the stricter state/deadline/evidence/standing models and added explicit counterexample or boundary behavior for key gates. The owned test confirms exact assignment/source references, absence of forbidden proof holes, and module compilation. This review does not certify legal interpretation or source transcription beyond local witness hashes.
-- Validation: owned pytest suite 4 passed (15.64 s); direct Lean compile exit 0. Full Lake build still running; do not mark final integration verification complete until it exits.
+- Validation: owned pytest suite 4 passed (15.64 s); direct Lean compile exit 0. Full Lake build was interrupted on coordinator direction at 1,559/1,948 successful jobs; no failure was observed, but the build is incomplete.
+- Follow-up disposition: Agent 1 owns the two historical source blockers. Agent 2's retained assignment is 144/144 locally verified; transferred rows remain uncredited until exact source text and spans are recovered.
