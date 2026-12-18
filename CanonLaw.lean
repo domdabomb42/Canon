@@ -174,3 +174,5 @@ import CanonLaw.Stage4.HolyOrders
 import CanonLaw.Stage4.Matrimony
 import CanonLaw.Stage4.WorshipAndSacredPlaces
 import CanonLaw.Stage4.PenalLaw
+import CanonLaw.Stage4.ProceduralFramework
+import CanonLaw.BookVII.ProceduralRules

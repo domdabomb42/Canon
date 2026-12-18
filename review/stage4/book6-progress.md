@@ -13,9 +13,9 @@ Updated: 2026-12-18
 
 ## Formalization and coverage
 
-- Source-linked clause models: 26.
-- Complete under the substantive-proof gate: 24/522 (4.6%); partial: 498.
-- Substantive mapped theorem declarations: 29.
+- Source-linked clause models: 261.
+- Complete under the substantive-proof gate: 116/522 (22.2%); partial: 406.
+- Substantive mapped theorem declarations: 139.
 - Wrappers that merely restate an assumed norm are tracked as source-linked, not complete.
 - Penal procedure is kept dependent on explicit Book VII predicates; no procedural validity is assumed.
 

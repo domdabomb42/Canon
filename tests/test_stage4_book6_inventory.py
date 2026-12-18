@@ -93,12 +93,18 @@ class Book6InventoryRegressionTests(unittest.TestCase):
 
     def test_completion_requires_substantive_theorem_and_only_revised_rows_qualify(self):
         complete = [r for r in self.rows if r["mathematical_formalization"] == "complete"]
-        self.assertEqual(len(complete), 26)
+        self.assertEqual(len(complete), 116)
         self.assertTrue(all(r["version_track"] == "registered_2021_replacement_witness" for r in complete))
         for row in complete:
             with self.subTest(stable_id=row["stable_id"]):
                 self.assertTrue(row["substantive_theorem_declarations"])
                 self.assertTrue(set(row["substantive_theorem_declarations"]).issubset(row["proved_theorem_declarations"]))
+
+    def test_book6_penalty_taxonomy_is_source_linked_but_not_overcounted_as_complete(self):
+        rows = [r for r in self.rows if r["version_track"] == "registered_2021_replacement_witness" and r["canon"] == 1336]
+        self.assertEqual(len(rows), 19)
+        self.assertTrue(all(r["source_linked_clause_model"] for r in rows))
+        self.assertTrue(all(r["mathematical_formalization"] == "partial" for r in rows))
 
 
 if __name__ == "__main__":
