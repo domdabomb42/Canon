@@ -895,4 +895,262 @@ theorem canon1669_improper_excluded_case_requires_nullity_and_remand :
 theorem canon1669_no_excluded_case_no_nullity_on_this_ground :
     oralProcessAppealDisposition false = .affirmForThisGround := by rfl
 
+/-! ### Arbitration, penal-route screening, protective measures, and appointed counsel -/
+
+/-- c.1716 §1: canonical force requires ecclesiastical confirmation only when
+civil law withholds effect from the arbitral sentence absent judicial
+confirmation. -/
+def canonicalArbitralForce (civilLawRequiresConfirmation ecclesiasticalConfirmation : Bool) : Bool :=
+  !civilLawRequiresConfirmation || ecclesiasticalConfirmation
+
+theorem canon1716p1_confirmation_is_required_when_civil_law_requires_it
+    (confirmed : Bool)
+    (h : canonicalArbitralForce true confirmed = true) : confirmed = true := by
+  simpa [canonicalArbitralForce] using h
+
+theorem canon1716p1_no_civil_confirmation_rule_leaves_this_gate_open :
+    canonicalArbitralForce false false = true := by rfl
+
+/-- c.1716 §2: when civil law allows a challenge, canonical challenge lies
+before the ecclesiastical judge competent at first grade for the controversy. -/
+inductive ArbitralChallengeForum where
+  | civilJudge | competentEcclesiasticalFirstGrade | otherEcclesiasticalJudge
+  deriving DecidableEq, Repr
+
+def canonicalArbitralChallengeAllowed (civilLawAllowsChallenge : Bool)
+    (forum : ArbitralChallengeForum) : Bool :=
+  !civilLawAllowsChallenge || forum == .competentEcclesiasticalFirstGrade
+
+theorem canon1716p2_civil_challenge_permission_routes_to_competent_first_grade_judge
+    (forum : ArbitralChallengeForum)
+    (h : canonicalArbitralChallengeAllowed true forum = true) :
+    forum = .competentEcclesiasticalFirstGrade := by
+  cases forum <;> simp [canonicalArbitralChallengeAllowed] at h ⊢
+
+theorem canon1716p2_no_civil_challenge_right_creates_no_canonical_route_here :
+    canonicalArbitralChallengeAllowed false .civilJudge = true := by rfl
+
+/-- c.1718 §1 lead-in: the ordinary makes the three route decisions after
+sufficient elements have been collected. -/
+def routeDecisionMayBeMade (sufficientElementsCollected : Bool) : Bool :=
+  sufficientElementsCollected
+
+theorem canon1718p1_insufficient_inquiry_does_not_authorize_route_decision :
+    routeDecisionMayBeMade false = false := by rfl
+
+theorem canon1718p1_sufficient_elements_enable_but_do_not_determine_decision :
+    routeDecisionMayBeMade true = true := by rfl
+
+/-- c.1718 §1 n.1: procedural feasibility to initiate a process to impose or
+declare a penalty is a separate question from expediency and route choice. -/
+def penalProcessLegallyPossible (legalConditionsForProcess : Bool) : Bool :=
+  legalConditionsForProcess
+
+theorem canon1718p1i1_absent_legal_conditions_process_is_not_possible :
+    penalProcessLegallyPossible false = false := by rfl
+
+theorem canon1718p1i1_feasibility_does_not_itself_assert_expediency :
+    penalProcessLegallyPossible true = true := by rfl
+
+/-- c.1718 §1 n.2 integrates c.1341: the ordinary considers whether a penal
+process is expedient in light of correction, restitution, and pastoral means. -/
+structure PenalProcessExpediency where
+  correctionOrWarningSuffices : Bool
+  scandalOrDamageRestoredByOtherMeans : Bool
+  pastoralMeansSufficient : Bool
+  processExpedient : Bool
+  deriving DecidableEq, Repr
+
+def c1341ProcessExpediencyConsistent (e : PenalProcessExpediency) : Bool :=
+  e.processExpedient ||
+    (e.correctionOrWarningSuffices || e.scandalOrDamageRestoredByOtherMeans || e.pastoralMeansSufficient)
+
+theorem canon1718p1i2_sufficient_pastoral_alternative_makes_process_unnecessary
+    (correction damage : Bool) :
+    c1341ProcessExpediencyConsistent ⟨correction, damage, true, false⟩ = true := by
+  cases correction <;> cases damage <;> rfl
+
+theorem canon1718p1i2_expedient_process_can_be_considered_when_no_alternative_suffices :
+    c1341ProcessExpediencyConsistent ⟨false, false, false, true⟩ = true := by rfl
+
+/-- c.1718 §1 n.3: choose judicial process, or extrajudicial decree where
+legally permissible; a legal prohibition disables that second route. -/
+inductive PenalProceedingRoute where
+  | judicial | extrajudicialDecree
+  deriving DecidableEq, Repr
+
+def penalProceedingRouteAllowed (route : PenalProceedingRoute) (lawForbidsExtrajudicial : Bool) : Bool :=
+  match route with
+  | .judicial => true
+  | .extrajudicialDecree => !lawForbidsExtrajudicial
+
+theorem canon1718p1i3_legal_prohibition_blocks_extrajudicial_route :
+    penalProceedingRouteAllowed .extrajudicialDecree true = false := by rfl
+
+theorem canon1718p1i3_judicial_route_remains_available_despite_decree_bar :
+    penalProceedingRouteAllowed .judicial true = true := by rfl
+
+/-- c.1719: investigative material not needed for a penal process belongs in
+the curia's secret archive; material needed for the process is not assigned to
+that destination by this canon. -/
+inductive InvestigativeRecord where
+  | inquiryAct | openingDecree | closingDecree | priorMaterial
+  deriving DecidableEq, Repr
+
+def recordInSecretArchive (record : InvestigativeRecord) (neededForPenalProcess : Bool) : Bool :=
+  match record with
+  | .inquiryAct | .openingDecree | .closingDecree | .priorMaterial => !neededForPenalProcess
+
+theorem canon1719_unneeded_investigative_records_are_secret_archived
+    (record : InvestigativeRecord) : recordInSecretArchive record false = true := by
+  cases record <;> rfl
+
+theorem canon1719_process_needed_records_not_routed_to_secret_archive_by_this_rule
+    (record : InvestigativeRecord) : recordInSecretArchive record true = false := by
+  cases record <;> rfl
+
+/-- c.1720 lead-in: the §§1–3 safeguards apply to an extrajudicial penal
+decree route selected by the ordinary. -/
+def extrajudicialPenalRouteSelected (route : PenalProceedingRoute) : Bool :=
+  route == .extrajudicialDecree
+
+theorem canon1720_only_selected_decree_route_triggers_extrajudicial_procedure :
+    extrajudicialPenalRouteSelected .judicial = false ∧
+      extrajudicialPenalRouteSelected .extrajudicialDecree = true := by decide
+
+/-- c.1720 n.1: disclose accusation and proofs and provide defense, except
+when the accused neglects to appear after proper summons. -/
+def extrajudicialNoticeAndDefenseValid (accusationDisclosed proofsDisclosed defenseOpportunity
+    properlySummonedNeglectedAppearance : Bool) : Bool :=
+  (accusationDisclosed && proofsDisclosed && defenseOpportunity) || properlySummonedNeglectedAppearance
+
+theorem canon1720i1_no_defense_without_properly_summoned_nonappearance_blocks_decree
+    (accusation proofs : Bool) :
+    extrajudicialNoticeAndDefenseValid accusation proofs false false = false := by
+  cases accusation <;> cases proofs <;> rfl
+
+theorem canon1720i1_properly_summoned_neglect_is_the_explicit_exception
+    (accusation proofs defense : Bool) :
+    extrajudicialNoticeAndDefenseValid accusation proofs defense true = true := by
+  cases accusation <;> cases proofs <;> cases defense <;> rfl
+
+/-- c.1720 n.2: all proofs and arguments are weighed carefully together with
+two assessors, rather than merely recording that assessors were consulted. -/
+structure DecreeEvidenceReview where
+  proofsReviewed : Bool
+  argumentsReviewed : Bool
+  reviewCareful : Bool
+  assessors : Nat
+  deriving DecidableEq, Repr
+
+def decreeEvidenceReviewValid (r : DecreeEvidenceReview) : Bool :=
+  r.proofsReviewed && r.argumentsReviewed && r.reviewCareful && decide (r.assessors ≥ 2)
+
+theorem canon1720i2_two_assessors_and_complete_careful_review_are_required
+    (r : DecreeEvidenceReview)
+    (h : decreeEvidenceReviewValid r = true) :
+    r.proofsReviewed = true ∧ r.argumentsReviewed = true ∧ r.reviewCareful = true ∧ 2 ≤ r.assessors := by
+  cases r <;> simp [decreeEvidenceReviewValid] at h ⊢ <;>
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1720i2_single_assessor_is_insufficient :
+    decreeEvidenceReviewValid ⟨true, true, true, 1⟩ = false := by decide
+
+/-- c.1720 n.3 composes c.1342–1350 decree prerequisites with certainty of
+the delict, an unextinguished criminal action, and brief legal and factual
+reasons. -/
+structure ReasonedExtrajudicialDecree where
+  delictCertain : Bool
+  criminalActionNotExtinguished : Bool
+  reasonsInLawAndFact : Bool
+  canon1342SafeguardsSatisfied : Bool
+  deriving DecidableEq, Repr
+
+def reasonedExtrajudicialDecreeValid (d : ReasonedExtrajudicialDecree) : Bool :=
+  d.delictCertain && d.criminalActionNotExtinguished && d.reasonsInLawAndFact &&
+    d.canon1342SafeguardsSatisfied
+
+theorem canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards
+    (d : ReasonedExtrajudicialDecree)
+    (h : reasonedExtrajudicialDecreeValid d = true) :
+    d.delictCertain = true ∧ d.criminalActionNotExtinguished = true ∧
+      d.reasonsInLawAndFact = true ∧ d.canon1342SafeguardsSatisfied = true := by
+  cases d <;> simp [reasonedExtrajudicialDecreeValid] at h ⊢ <;>
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1720i3_extinguished_action_blocks_penal_decree :
+    reasonedExtrajudicialDecreeValid ⟨true, false, true, true⟩ = false := by rfl
+
+/-- c.1722: temporary protective measures require a listed protective purpose,
+the promoter heard, and citation of the accused; they are revocable and end
+automatically when the penal process ceases. -/
+inductive PenalPrecautionaryMeasure where
+  | exclusionFromSacredMinistry | exclusionFromOffice | imposeResidence | forbidResidence
+  | prohibitPublicEucharist
+  deriving DecidableEq, Repr
+
+structure PrecautionaryMeasureOrder where
+  measure : PenalPrecautionaryMeasure
+  promoterHeard : Bool
+  accusedCited : Bool
+  preventsScandalOrProtectsWitnessesOrJustice : Bool
+  processPending : Bool
+  deriving DecidableEq, Repr
+
+def precautionaryMeasureOrderValid (o : PrecautionaryMeasureOrder) : Bool :=
+  o.promoterHeard && o.accusedCited &&
+    o.preventsScandalOrProtectsWitnessesOrJustice && o.processPending
+
+theorem canon1722_protective_measure_requires_hearing_citation_purpose_and_pending_process
+    (o : PrecautionaryMeasureOrder)
+    (h : precautionaryMeasureOrderValid o = true) :
+    o.promoterHeard = true ∧ o.accusedCited = true ∧
+      o.preventsScandalOrProtectsWitnessesOrJustice = true ∧ o.processPending = true := by
+  cases o <;> simp [precautionaryMeasureOrderValid] at h ⊢ <;>
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1722_uncited_accused_blocks_protective_measure :
+    precautionaryMeasureOrderValid ⟨.prohibitPublicEucharist, true, false, true, true⟩ = false := by rfl
+
+inductive PrecautionaryMeasureEnd where
+  | continue | revokeBecauseCauseCeased | endByProcessCessation
+  deriving DecidableEq, Repr
+
+def precautionaryMeasureDisposition (causeCeased processCeased : Bool) : PrecautionaryMeasureEnd :=
+  if processCeased then .endByProcessCessation
+  else if causeCeased then .revokeBecauseCauseCeased
+  else .continue
+
+theorem canon1722_process_cessation_automatically_ends_precautionary_measure
+    (causeCeased : Bool) :
+    precautionaryMeasureDisposition causeCeased true = .endByProcessCessation := by
+  cases causeCeased <;> rfl
+
+/-- c.1723 §2: if the accused has no advocate, the judge appoints one before
+joinder; that appointment lasts until the accused appoints counsel personally. -/
+structure CourtAppointedAdvocate where
+  accusedHasNoAdvocate : Bool
+  appointmentBeforeJoinder : Bool
+  courtAppointed : Bool
+  accusedLaterAppointsOwn : Bool
+  deriving DecidableEq, Repr
+
+def courtAppointmentRequired (a : CourtAppointedAdvocate) : Bool :=
+  a.accusedHasNoAdvocate && a.appointmentBeforeJoinder && a.courtAppointed
+
+def courtAppointmentContinues (a : CourtAppointedAdvocate) : Bool :=
+  a.courtAppointed && !a.accusedLaterAppointsOwn
+
+theorem canon1723p2_no_advocate_requires_court_appointment_before_joinder
+    (a : CourtAppointedAdvocate)
+    (h : courtAppointmentRequired a = true) :
+    a.appointmentBeforeJoinder = true ∧ a.courtAppointed = true := by
+  cases a <;> simp [courtAppointmentRequired] at h ⊢ <;> exact ⟨h.1.2, h.2⟩
+
+theorem canon1723p2_court_appointment_ends_when_accused_selects_counsel
+    (a : CourtAppointedAdvocate) (selected : a.accusedLaterAppointsOwn = true) :
+    courtAppointmentContinues a = false := by
+  cases a with
+  | mk none timely appointed own => cases own <;> simp_all [courtAppointmentContinues]
+
 end CanonLaw.BookVII.Parallel.Agent2Supplement

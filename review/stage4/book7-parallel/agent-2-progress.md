@@ -1,10 +1,10 @@
 # book7-agent-2 progress
 
-- Original assignment: 146 versioned witness rows; 144 source-backed rows were locally verified and the two missing-source rows were transferred to Agent 1. Follow-ups add 21 penal-procedure and 27 oral-procedure source-backed witnesses. Current assignment: 192 rows (144 prior + 21 penal + 27 oral).
-- Clause-specific mappings compiling and named by the owned tests across the retained assignment: 192 (144 original source-backed clauses + 21 penal-procedure transfers + 27 oral-procedure transfers).
+- Original assignment: 146 versioned witness rows; 144 source-backed rows were locally verified and the two missing-source rows were transferred to Agent 1. Follow-ups add 21 penal-procedure, 27 oral-procedure, and 13 additional penal-procedure source-backed witnesses. Current assignment: 205 rows (144 prior + 21 + 27 + 13).
+- Clause-specific mappings compiling and named by the owned tests across the retained assignment: 205 (144 original source-backed clauses + 61 source-backed transfers).
 - Locally verified clauses in the retained assignment: 144/144 (each has a clause-specific mapping, passes the owned test, and compiles in the module). This is source-relative local verification, not a certification of transcription or canonical interpretation beyond the witness references.
-- Transferred penal-procedure clauses: 21/21 formally modeled in the supplement, directly compiled, and source/test validated. Transferred oral-procedure clauses: 27/27 formally modeled in the supplement, directly compiled, and source/test validated. Remaining in current assignment: 0.
-- Current canon: c.1669; the supplement covers the assigned transfer ranges cc.1654–1669 and 1717–1731, in addition to the original implementation through c.1653.
+- Transferred penal-procedure clauses: 21/21 + 13/13 formally modeled in the supplement, directly compiled, and source/test validated. Transferred oral-procedure clauses: 27/27 formally modeled in the supplement, directly compiled, and source/test validated. Remaining in current assignment: 0.
+- Current canon: c.1723; the supplement covers the assigned transfer ranges cc.1654–1669, cc.1716–1731, in addition to the original implementation through c.1653.
 - Initial elapsed work estimate: about 20 minutes; provisional mapping throughput about 7.2 rows/minute. This is not a validated completion rate and is not an ETA.
 - Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. The full Lake build was interrupted at 1,559/1,948 successful jobs, with no failure observed; it did not complete.
 - Historical source blockers (no clause text/unique span in Agent 2's original assignment): `CIC:1572:maini4@archive-unspanned`, `CIC:1622:maini6@archive-unspanned`. They were retained unmapped and are now transferred to Agent 1 for source recovery/supplement; no text or offsets were fabricated.
@@ -237,3 +237,26 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 | `CIC:1668:p2@archive-7eb4bdf06c28` | `canon1668p2_five_useful_days_is_permitted_boundary`, `canon1668p2_six_useful_days_exceeds_maximum` | compiled/tested |
 | `CIC:1668:p3@archive-7eb4bdf06c28` | `canon1668p3_ordinary_communication_observes_fifteen_day_period`, `canon1668p3_ordinary_sixteenth_day_is_outside_period` | compiled/tested |
 | `CIC:1669:main@archive-7eb4bdf06c28` | `canon1669_improper_excluded_case_requires_nullity_and_remand`, `canon1669_no_excluded_case_no_nullity_on_this_ground` | compiled/tested |
+
+## Additional penal-procedure transfer from Agent 4
+
+- Exact transfer: 13 archive-pinned source witnesses in cc.1716–1723, confirmed from the coordinator's message and Agent 4's assignment copy. The stale Agent 2 manifest was not edited.
+- Implementation remains in `CanonLaw/BookVII/Parallel/Agent2Supplement.lean`; test remains `tests/book7_parallel/test_agent2_supplement.py`.
+- Validation after these additions: direct supplement module compile succeeded; supplement pytest passed 4 tests; the complete `tests/book7_parallel` suite passed 8 tests. The supplement suite checks all 61 transferred IDs against the pinned witness inventory, requires a theorem name per exact clause, checks witness references and cross-book API references, and rejects proof holes.
+- Per-ID progress:
+
+| Stable ID | Clause-specific supplement declarations | Status |
+|---|---|---|
+| `CIC:1716:p1@archive-7eb4bdf06c28` | `canon1716p1_confirmation_is_required_when_civil_law_requires_it`, `canon1716p1_no_civil_confirmation_rule_leaves_this_gate_open` | compiled/tested |
+| `CIC:1716:p2@archive-7eb4bdf06c28` | `canon1716p2_civil_challenge_permission_routes_to_competent_first_grade_judge`, `canon1716p2_no_civil_challenge_right_creates_no_canonical_route_here` | compiled/tested |
+| `CIC:1718:p1@archive-7eb4bdf06c28` | `canon1718p1_insufficient_inquiry_does_not_authorize_route_decision`, `canon1718p1_sufficient_elements_enable_but_do_not_determine_decision` | compiled/tested |
+| `CIC:1718:p1i1@archive-7eb4bdf06c28` | `canon1718p1i1_absent_legal_conditions_process_is_not_possible`, `canon1718p1i1_feasibility_does_not_itself_assert_expediency` | compiled/tested |
+| `CIC:1718:p1i2@archive-7eb4bdf06c28` | `canon1718p1i2_sufficient_pastoral_alternative_makes_process_unnecessary`, `canon1718p1i2_expedient_process_can_be_considered_when_no_alternative_suffices` | compiled/tested; c.1341 integration |
+| `CIC:1718:p1i3@archive-7eb4bdf06c28` | `canon1718p1i3_legal_prohibition_blocks_extrajudicial_route`, `canon1718p1i3_judicial_route_remains_available_despite_decree_bar` | compiled/tested |
+| `CIC:1719:main@archive-7eb4bdf06c28` | `canon1719_unneeded_investigative_records_are_secret_archived`, `canon1719_process_needed_records_not_routed_to_secret_archive_by_this_rule` | compiled/tested |
+| `CIC:1720:main@archive-7eb4bdf06c28` | `canon1720_only_selected_decree_route_triggers_extrajudicial_procedure` | compiled/tested |
+| `CIC:1720:maini1@archive-7eb4bdf06c28` | `canon1720i1_no_defense_without_properly_summoned_nonappearance_blocks_decree`, `canon1720i1_properly_summoned_neglect_is_the_explicit_exception` | compiled/tested |
+| `CIC:1720:maini2@archive-7eb4bdf06c28` | `canon1720i2_two_assessors_and_complete_careful_review_are_required`, `canon1720i2_single_assessor_is_insufficient` | compiled/tested |
+| `CIC:1720:maini3@archive-7eb4bdf06c28` | `canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards`, `canon1720i3_extinguished_action_blocks_penal_decree` | compiled/tested; c.1342–1350 integration gate |
+| `CIC:1722:main@archive-7eb4bdf06c28` | `canon1722_protective_measure_requires_hearing_citation_purpose_and_pending_process`, `canon1722_uncited_accused_blocks_protective_measure`, `canon1722_process_cessation_automatically_ends_precautionary_measure` | compiled/tested |
+| `CIC:1723:p2@archive-7eb4bdf06c28` | `canon1723p2_no_advocate_requires_court_appointment_before_joinder`, `canon1723p2_court_appointment_ends_when_accused_selects_counsel` | compiled/tested |
