@@ -177,3 +177,10 @@ import CanonLaw.Stage4.PenalLaw
 import CanonLaw.Stage4.ProceduralFramework
 import CanonLaw.BookVII.ProceduralRules
 import CanonLaw.BookVII.SentenceProcedure
+import CanonLaw.BookVII.Parallel.Agent1
+import CanonLaw.BookVII.Parallel.Agent1Supplement
+import CanonLaw.BookVII.Parallel.Agent2
+import CanonLaw.BookVII.Parallel.Agent2Supplement
+import CanonLaw.BookVII.Parallel.Agent3
+import CanonLaw.BookVII.Parallel.Agent3Transfer
+import CanonLaw.BookVII.Parallel.Agent4
