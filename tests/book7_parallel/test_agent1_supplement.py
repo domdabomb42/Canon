@@ -145,3 +145,58 @@ def test_all_final_twenty_four_rows_match_pinned_latin_hashes_and_declarations()
         )
         for declaration in declarations:
             assert re.search(rf"\b(?:def|theorem|inductive|structure)\s+{re.escape(declaration)}\b", module)
+
+
+UNRESOLVED_SPLIT_IDS = [
+    "CIC:1675:p1@archive-unspanned", "CIC:1675:p2@archive-unspanned",
+    "CIC:1677:p3@archive-unspanned", "CIC:1677:p4@archive-unspanned",
+    "CIC:1684:p1@archive-unspanned", "CIC:1684:p2@archive-unspanned",
+]
+EXISTING_SOURCE_ROWS_FOR_SPLITS = [
+    "CIC:1675:main@archive-7eb4bdf06c28",
+    "CIC:1677:p1@archive-7eb4bdf06c28", "CIC:1677:p1i1@archive-7eb4bdf06c28",
+    "CIC:1677:p1i2@archive-7eb4bdf06c28", "CIC:1677:p2@archive-7eb4bdf06c28",
+    "CIC:1684:main@archive-7eb4bdf06c28", "CIC:1684:maini1@archive-7eb4bdf06c28",
+    "CIC:1684:maini2@archive-7eb4bdf06c28", "CIC:1684:maini3@archive-7eb4bdf06c28",
+]
+
+
+def test_six_archive_unspanned_ids_remain_blocked_without_fabricated_text():
+    inventory = json.loads((ROOT / "review/stage4/book7-parallel/master-inventory.json").read_text(encoding="utf-8"))
+    rows = {row["stable_id"]: row for row in inventory["clauses"]}
+    assert len(UNRESOLVED_SPLIT_IDS) == 6
+    for stable_id in UNRESOLVED_SPLIT_IDS:
+        row = rows[stable_id]
+        assert row["latin_text"] is None
+        assert row["english_text"] is None
+        assert row["source_reference"]["source_transcription_status"] == "no_unique_exact_clause_span"
+        assert row["source_reference"]["start"] is None
+        assert row["source_reference"]["end"] is None
+        assert "No unique exact Latin clause span" in row["source_or_mapping_blocker"]
+
+
+def test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits():
+    inventory = json.loads((ROOT / "review/stage4/book7-parallel/master-inventory.json").read_text(encoding="utf-8"))
+    rows = {row["stable_id"]: row for row in inventory["clauses"]}
+    sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
+    source = next(s for s in sources if s["sha256"] == WITNESS_SHA)
+    page = pinned_page(source)
+    for stable_id in EXISTING_SOURCE_ROWS_FOR_SPLITS:
+        row = rows[stable_id]
+        text = row["latin_text"]
+        span = exact_span(text, {"start": 0, "end": len(page)}, page, source)
+        assert span is not None and page.count(text) == 1
+        ref = row["source_reference"]
+        assert (span["start"], span["end"], span["clause_text_sha256"]) == (
+            ref["start"], ref["end"], ref["clause_text_sha256"]
+        )
+    # The pinned text has exactly the source subdivisions already represented for
+    # these canons: c.1677 has paragraphs 1 and 2; cc.1675 and 1684 have no further
+    # paragraph marker to justify the transferred p1/p2 split IDs.
+    def canon_text(canon, next_canon):
+        start = page.index(f"Can. {canon}")
+        end = page.index(f"Can. {next_canon}", start + 1)
+        return page[start:end]
+    assert canon_text(1675, 1676).count(chr(0xA7)) == 0
+    assert len(re.findall(chr(0xA7) + r" [12]\.", canon_text(1677, 1678))) == 2
+    assert canon_text(1684, 1685).count(chr(0xA7)) == 0

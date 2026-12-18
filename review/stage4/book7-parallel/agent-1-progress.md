@@ -1,14 +1,14 @@
 # book7-agent-1 progress
 
-- Assigned: 189 versioned source-witness rows: 144 original rows (cc.1400-1516), two recovered source-unspanned rows, and 43 transferred recourse/transfer rows (cc.1732-1752).
-- Processed: all 189 assigned rows. All have clause-specific declaration candidates, including three parent aggregates and 43 recourse/transfer rows in Agent1Supplement.lean. Central coverage credit remains pending coordinator verification.
+- Assigned: 195 versioned source-witness rows: 144 original rows (cc.1400-1516), two recovered rows, 43 recourse/transfer rows (cc.1732-1752), and six transferred source-recovery rows (cc.1675, 1677, 1684).
+- Substantively verified: 189/195 assigned rows. Six transferred rows remain source-blocked and unformalized because no unique stable-ID text spans can be justified from local witnesses. The 189 verified rows have clause-specific declarations, including three parent aggregates and 43 recourse/transfer rows.
 - Aggregate credited complete: 0 until the coordinator adds and verifies the central clause-to-declaration mappings.
-- Unstarted: 0. Partial: 0. Central coverage credit pending for all 189 locally compiled declaration candidates.
-- Current canon: 1752. Next assigned canon: none; all assigned rows processed.
+- Source-blocked/unstarted: 6. Partial: 0. Central coverage credit pending for the 189 locally verified rows.
+- Current source audit: cc.1675, 1677, 1684. Six transferred rows remain blocked pending a versioned clause split/source mapping.
 - Local module compile: `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed after the 24 final transferred rows; existing Agent1 target passed earlier (119 jobs).
 - Owned pytest: original Agent1 test passed (3 tests) and supplement test passed (4 tests), including exact span/hash/declaration audits for the transferred rows. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean modules.
-- Source/hash blockers: none; all 189 assigned source rows have local exact witness mappings, including all 24 final transfer rows.
-- Processing pace: all assigned rows processed. Final aggregate credit remains pending coordinator verification of all 189 candidate mappings.
+- Source/hash blockers: six IDs have null Latin/English/source span fields and cannot be safely split. Existing neighboring canon clauses do have exact verified spans; see the last source-recovery section.
+- Processing pace: 189 rows locally verified. Six source-blocked rows remain; coordinator coverage credit is pending for the 189 declaration candidates.
 - Shared changes requested: none. No shared files were edited.
 
 ## Drafted clause log
@@ -239,7 +239,7 @@ Current canon: 1515. Next assigned canon: none; all assigned rows processed. Val
 
 ## Assignment reconciliation
 
-The owned source/declaration tests map all 189 assigned canon/clause rows to clause-specific definitions or theorems, including all 43 exact-witness transferred rows. It additionally re-matches all ten enumerated child rows for CIC:1444:p1, CIC:1504:main, and CIC:1505:p2 against the pinned local Book VII witness, verifying unique offsets and exact SHA-256 values. No assigned row is partial or unstarted. This is local reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
+At the 189-row checkpoint, owned tests mapped all assigned source rows locally. The six later transferred source-recovery IDs are now separately audited and remain blocked rather than receiving invented mappings. Existing source hashes and offsets for related rows are verified. This is local reconciliation only; coordinator coverage credit remains pending.
 
 ## Recovery findings for the three parent headings
 
@@ -329,3 +329,19 @@ Each stable row below matched exactly once in the pinned Latin witness; the owne
 | `CIC:1752:main@archive-7eb4bdf06c28` | 120747-120922 | `44df0b7133055c68ab1b2857c06e46a053fcb5458cbdeaaf0dfbadf0fe7a8ecc` | `Canon1752TransferReview`; `canon1752TransferReviewSufficient`; `canon1752_transfer_requires_1747_safeguards_and_equity_and_souls`; `canon1752_failure_to_protect_souls_blocks_review_only_for_transfer` |
 
 Validation for this transfer: direct `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed; the supplement pytest passed (4 tests); the original Agent1 pytest passed (3 tests). The current local assignment is 189/189; central inventory reconciliation remains with the coordinator. No source blockers remain for cc.1741-1752.
+
+
+## Transfer source-recovery audit: six IDs left blocked
+
+The six IDs below have no Latin transcription, English alignment, source URL/hash, offsets, or clause-text hash in the local master inventory. I inspected the pinned Latin witness (SHA-256 `7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688`) and confirmed neighboring exact clause spans, but could not justify an independent clause boundary for the transferred IDs. No Latin was reconstructed and no formalization was added for these IDs.
+
+| Stable ID | Pinned witness finding | Existing exact span evidence | Disposition |
+|---|---|---|---|
+| `CIC:1675:p1@archive-unspanned` | c.1675 appears as one sentence and has no paragraph marker; no p1-specific transcription exists | `CIC:1675:main@archive-7eb4bdf06c28`: 89806-89947 (unique, hash-checked) | Blocked; do not split a sentence without a source mapping |
+| `CIC:1675:p2@archive-unspanned` | Same single sentence; no independent p2 transcription/boundary supplied | `CIC:1675:main@archive-7eb4bdf06c28`: 89806-89947 | Blocked; do not assign the trailing phrase by inference |
+| `CIC:1677:p3@archive-unspanned` | Pinned c.1677 has only paragraphs 1 and 2; paragraph 1 contains its separately inventoried items 1 and 2 | p1 91059-91152; p1i1 91156-91230; p1i2 91234-91329; p2 91335-91391 | Blocked; no paragraph 3 in the witness |
+| `CIC:1677:p4@archive-unspanned` | Same: no paragraph 3 or 4 appears in the pinned canon text | Same four exact spans above | Blocked; no source mapping to an extra paragraph |
+| `CIC:1684:p1@archive-unspanned` | c.1684 has an opening clause and three enumerated list items; no paragraph marker or independent p1 text | main 94921-95014; maini1 95018-95089; maini2 95093-95153; maini3 95157-95211 | Blocked; existing list rows already cover the source's visible subdivisions |
+| `CIC:1684:p2@archive-unspanned` | Same source structure; no independent p2 text or paragraph boundary | Same four exact spans above | Blocked; no source mapping to an extra paragraph |
+
+Owned source audit: `test_six_archive_unspanned_ids_remain_blocked_without_fabricated_text` confirms all six inventory rows remain null/unspanned; `test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits` rechecks exact adjacent clause offsets/hashes and verifies the canon paragraph-marker structure. The current status is 189 locally verified of 195 assigned, with six unresolved source splits.
