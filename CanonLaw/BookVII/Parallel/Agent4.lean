@@ -1012,6 +1012,77 @@ theorem canon1739_superior_has_full_range_of_case_appropriate_remedies
     r = .confirm \/ r = .declareInvalid \/ r = .rescind \/ r = .revoke \/
     r = .amend \/ r = .substitute \/ r = .obrogate := by cases r <;> simp
 
+/- Integrated recourse transition system for cc.1734-1737. Dates are elapsed
+useful days relative to the decree/receipt origins supplied in the state. -/
+inductive RecoursePhase where
+  | decreeNotified | revocationPending | appealReady | appealed
+  deriving DecidableEq, Repr
+inductive RecourseEvent where
+  | petitionRevocation (day : Nat)
+  | newDecisionNotified (day : Nat)
+  | silenceRecorded (day : Nat)
+  | fileHierarchicalAppeal (day : Nat)
+  deriving DecidableEq, Repr
+structure RecourseWorkflow where
+  phase : RecoursePhase
+  requestReceivedDay : Nat
+  appealClockStartDay : Nat
+  deriving DecidableEq, Repr
+def initialRecourseWorkflow : RecourseWorkflow :=
+  { phase := .decreeNotified, requestReceivedDay := 0, appealClockStartDay := 0 }
+def recourseStep (s : RecourseWorkflow) (e : RecourseEvent) : Option RecourseWorkflow :=
+  match s.phase, e with
+  | .decreeNotified, .petitionRevocation day =>
+      if day <= 10 then some { s with phase := .revocationPending, requestReceivedDay := day }
+      else none
+  | .revocationPending, .newDecisionNotified day =>
+      if day <= s.requestReceivedDay + 30 then
+        some { s with phase := .appealReady, appealClockStartDay := day }
+      else none
+  | .revocationPending, .silenceRecorded day =>
+      if s.requestReceivedDay + 30 <= day then
+        some { s with phase := .appealReady, appealClockStartDay := s.requestReceivedDay + 30 }
+      else none
+  | .appealReady, .fileHierarchicalAppeal day =>
+      if s.appealClockStartDay <= day && day <= s.appealClockStartDay + 15 then
+        some { s with phase := .appealed }
+      else none
+  | _, _ => none
+theorem canon1734_1735_revocation_transition_enforces_ten_useful_days
+    (day : Nat) (h : 10 < day) :
+    recourseStep initialRecourseWorkflow (.petitionRevocation day) = none := by
+  simp [recourseStep, initialRecourseWorkflow]
+  omega
+theorem canon1734_1735_tenth_day_revocation_boundary_is_accepted :
+    (recourseStep initialRecourseWorkflow (.petitionRevocation 10)).isSome = true := by
+  decide
+theorem canon1735_new_decision_within_thirty_days_opens_appeal_clock
+    (day : Nat) (h : day <= 30) :
+    (recourseStep { initialRecourseWorkflow with phase := .revocationPending }
+      (.newDecisionNotified day)).isSome = true := by
+  simp [recourseStep]
+  omega
+theorem canon1735_silence_before_thirtieth_day_cannot_start_appeal_clock
+    (day : Nat) (h : day < 30) :
+    recourseStep { initialRecourseWorkflow with phase := .revocationPending }
+      (.silenceRecorded day) = none := by
+  simp [recourseStep]
+  omega
+theorem canon1735_thirtieth_day_silence_starts_clock_at_thirtieth_day :
+    (recourseStep { initialRecourseWorkflow with phase := .revocationPending }
+      (.silenceRecorded 30)).map RecourseWorkflow.appealClockStartDay = some 30 := by
+  rfl
+theorem canon1737_sixteenth_day_hierarchical_appeal_rejected
+    (origin : Nat) :
+    recourseStep { initialRecourseWorkflow with phase := .appealReady, appealClockStartDay := origin }
+      (.fileHierarchicalAppeal (origin + 16)) = none := by
+  simp [recourseStep]
+theorem canon1737_fifteenth_day_hierarchical_appeal_accepted
+    (origin : Nat) :
+    (recourseStep { initialRecourseWorkflow with phase := .appealReady, appealClockStartDay := origin }
+      (.fileHierarchicalAppeal (origin + 15))).isSome = true := by
+  simp [recourseStep]
+
 /- cc.1740-1752: removal and transfer of pastors with staged notice, defense,
 consultation, decision, and interim administration -/
 structure PastorRemovalGrounds where
@@ -1090,6 +1161,63 @@ theorem canon1743_conditional_resignation_effective_only_if_accepted
     (conditional accepted : Bool)
     (h : conditionalResignationAccepted conditional accepted = true) : conditional = false \/ accepted = true := by
   cases conditional <;> cases accepted <;> simp [conditionalResignationAccepted] at h <;> simp_all
+
+/- Pastor-removal transition system: each event requires the prior stage and
+the canonical predicates; it never infers the grounds from procedural steps. -/
+inductive RemovalPhase where
+  | inquiry | consultors | advised | renewedInvitation | defense | decisionPending | removed | retained
+  deriving DecidableEq, Repr
+inductive RemovalEvent where
+  | inquiryCompleted (causeFound : Bool)
+  | twoConsultorsHeard
+  | resignationAdvised (reasonsAndFifteenDaysProvided : Bool)
+  | noReplyAndRenewInvitation (timeExtended : Bool)
+  | unexcusedSecondSilence (receivedWithoutImpediment : Bool)
+  | reasonlessRefusal
+  | pastorChallengesGround
+  | defenseAndConsultationCompleted
+  | bishopDecidesRemoval (removalJustified : Bool)
+  deriving DecidableEq, Repr
+def removalStep (phase : RemovalPhase) : RemovalEvent -> Option RemovalPhase
+  | .inquiryCompleted true => some .consultors
+  | .inquiryCompleted false => none
+  | .twoConsultorsHeard => if phase = .consultors then some .advised else none
+  | .resignationAdvised sufficient => if phase = .advised && sufficient then some .advised else none
+  | .noReplyAndRenewInvitation extended => if phase = .advised && extended then some .renewedInvitation else none
+  | .unexcusedSecondSilence received => if phase = .renewedInvitation && received then some .removed else none
+  | .reasonlessRefusal => if phase = .advised || phase = .renewedInvitation then some .removed else none
+  | .pastorChallengesGround => if phase = .advised || phase = .renewedInvitation then some .defense else none
+  | .defenseAndConsultationCompleted => if phase = .defense then some .decisionPending else none
+  | .bishopDecidesRemoval true => if phase = .decisionPending then some .removed else none
+  | .bishopDecidesRemoval false => if phase = .decisionPending then some .retained else none
+theorem canon1742_removal_requires_completed_inquiry_and_two_consultors
+    (phase : RemovalPhase) :
+    removalStep phase (.twoConsultorsHeard) = some .advised -> phase = .consultors := by
+  cases phase <;> simp [removalStep]
+theorem canon1742_removal_not_advised_without_cause_after_inquiry
+    (phase : RemovalPhase) : removalStep phase (.inquiryCompleted false) = none := by
+  cases phase <;> rfl
+theorem canon1744p1_initial_silence_cannot_skip_renewed_invitation
+    (phase : RemovalPhase) :
+    removalStep phase (.noReplyAndRenewInvitation true) = some .renewedInvitation -> phase = .advised := by
+  cases phase <;> simp [removalStep]
+theorem canon1744p2_unexcused_silence_after_second_notice_can_reach_removal_decision
+    (phase : RemovalPhase) :
+    removalStep phase (.unexcusedSecondSilence true) = some .removed -> phase = .renewedInvitation := by
+  cases phase <;> simp [removalStep]
+theorem canon1745_contested_ground_enters_defense_stage_before_decision
+    (phase : RemovalPhase) :
+    removalStep phase .pastorChallengesGround = some .defense ->
+      (phase = .advised \/ phase = .renewedInvitation) := by
+  cases phase <;> simp [removalStep]
+theorem canon1745_removal_decision_after_challenge_requires_defense_complete
+    (phase : RemovalPhase) :
+    removalStep phase .defenseAndConsultationCompleted = some .decisionPending -> phase = .defense := by
+  cases phase <;> simp [removalStep]
+theorem canon1745_bishop_may_retain_pastor_after_defense
+    (phase : RemovalPhase) :
+    removalStep phase (.bishopDecidesRemoval false) = some .retained -> phase = .decisionPending := by
+  cases phase <;> simp [removalStep]
 
 def secondInvitationRequired (firstNoReply : Bool) : Bool := firstNoReply
 def removalAfterSecondFailure (secondReceived noImpediment refusalWithoutGrounds : Bool) : Bool :=
