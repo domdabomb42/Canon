@@ -257,3 +257,13 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - c.1718p1 models sufficiency, possibility, can.1341 expediency, a judicial/extrajudicial route or no route, and the law-permission restriction. Theorems block a route when elements are insufficient or prosecution is not opportune and prohibit an extrajudicial route when law forbids it.
 - Exact source mappings added for all six IDs. Direct Lean compile passes; pytest passes 4/4. No row promoted pending audit of source/legal interpretation and model adequacy.
 - Current canon: c.1718 §1; next c.1707 §2, then c.1719–1723.
+
+### c.1707, c.1719, c.1720, and c.1723 process-state batch (2026-12-18)
+
+- Revised eight retained IDs: `CIC:1707:p2`, `CIC:1719:main`, `CIC:1720:main`, `CIC:1720:maini1-i3`, and `CIC:1723:p2`.
+- c.1707p2 now separates episcopal declaration from underlying investigation, evidence (witnesses, public reputation, or signs), and moral certainty. A positive derivation requires all three and a negative theorem shows long absence alone cannot support declaration.
+- c.1719 types archive item categories (investigation acts, opening/closing decrees, antecedent material) and requires unnecessary records be held in the secret curial archive; counterexample theorem rejects an unnecessary item outside it.
+- c.1720 adds explicit review of all evidence and arguments to the two-assessor prerequisite. It keeps defense opportunity conditional on proper summons and non-negligent appearance; missing merits review invalidates the route.
+- c.1723p2 now has an appointment state machine: accused appointment, term expiry, judge appointment, and litis contestatio. Transition proofs prevent starting contestation before either counsel route is complete.
+- Exact source-to-theorem mappings added. Direct Lean module compile passes; owned pytest 4/4. No row promoted pending full review.
+- Current canon: c.1723p2. Remaining retained assignment count reported by coordinator: 33 before this batch, now 25. Next retained clauses: c.1692, 1699–1706, 1700 and c.1722, subject to exact manifest reconciliation.

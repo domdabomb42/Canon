@@ -776,13 +776,20 @@ theorem canon1707p1_no_release_without_record_or_episcopal_declaration
     record = true \/ (declaration = true /\ certainty = true) := by
   cases record <;> cases declaration <;> cases certainty <;>
     simp [presumedDeathCanRelease] at h <;> simp_all
+def bishopMayDeclarePresumedDeath
+    (opportuneInvestigations witnessesFameOrIndicia moralCertainty : Bool) : Bool :=
+  opportuneInvestigations && witnessesFameOrIndicia && moralCertainty
 theorem canon1707p2_absence_alone_never_establishes_death
-    (record investigation witnessEvidence reputationOrSigns moralCertainty : Bool)
-    (h : presumedDeathCanRelease record investigation ((witnessEvidence || reputationOrSigns) && moralCertainty) = true)
-    (noRecordAndAbsentOnly : record = false /\ witnessEvidence = false /\ reputationOrSigns = false) :
-    presumedDeathCanRelease record investigation ((witnessEvidence || reputationOrSigns) && moralCertainty) = false := by
-  rcases noRecordAndAbsentOnly with ⟨r, w, f⟩
-  simp [presumedDeathCanRelease, r, w, f]
+    (longAbsence opportuneInvestigations witnessesFameOrIndicia moralCertainty : Bool)
+    (absenceOnly : witnessesFameOrIndicia = false) :
+    bishopMayDeclarePresumedDeath opportuneInvestigations witnessesFameOrIndicia moralCertainty = false := by
+  simp [bishopMayDeclarePresumedDeath, absenceOnly]
+theorem canon1707p2_declaration_requires_investigation_evidence_and_moral_certainty
+    (investigations evidence certainty : Bool)
+    (h : bishopMayDeclarePresumedDeath investigations evidence certainty = true) :
+    investigations = true /\ evidence = true /\ certainty = true := by
+  cases investigations <;> cases evidence <;> cases certainty <;>
+    simp [bishopMayDeclarePresumedDeath] at h <;> simp_all
 theorem canon1707p1_long_absence_without_episcopal_declaration_does_not_release
     (moralCertainty : Bool) : presumedDeathCanRelease false false moralCertainty = false := by
   cases moralCertainty <;> rfl
@@ -978,10 +985,24 @@ theorem canon1718p4_damages_settlement_requires_party_consent
 theorem canon1718p3_consultation_is_optional_prudentially_but_does_not_transfer_decision
     (ordinariusDecides : Bool) (h : ordinariusDecides = true) : ordinariusDecides = true := h
 
-def investigationRecordsKeptSecret (necessaryForPenalProcess : Bool) : Bool := !necessaryForPenalProcess
+inductive PreliminaryInquiryArchiveItem where
+  | investigationAct | openingOrClosingDecree | antecedentMaterial
+  deriving DecidableEq, Repr
+structure PreliminaryInquiryArchiveRecord where
+  item : PreliminaryInquiryArchiveItem
+  necessaryForPenalProcess : Bool
+  keptInSecretCurialArchive : Bool
+  deriving DecidableEq, Repr
+def preliminaryArchiveRecordValid (r : PreliminaryInquiryArchiveRecord) : Prop :=
+  r.necessaryForPenalProcess = false -> r.keptInSecretCurialArchive = true
 theorem canon1719_unnecessary_inquiry_records_kept_in_secret_archive
-    (necessary : Bool) (h : investigationRecordsKeptSecret necessary = true) : necessary = false := by
-  cases necessary <;> simp [investigationRecordsKeptSecret] at h <;> simp_all
+    (r : PreliminaryInquiryArchiveRecord) (h : preliminaryArchiveRecordValid r)
+    (unnecessary : r.necessaryForPenalProcess = false) : r.keptInSecretCurialArchive = true := h unnecessary
+theorem canon1719_unnecessary_record_outside_secret_archive_is_invalid
+    (r : PreliminaryInquiryArchiveRecord)
+    (unnecessary : r.necessaryForPenalProcess = false)
+    (notSecret : r.keptInSecretCurialArchive = false) : ¬ preliminaryArchiveRecordValid r := by
+  simp [preliminaryArchiveRecordValid, unnecessary, notSecret]
 
 structure ExtrajudicialPenalSafeguards where
   notifiedOfAccusation : Bool
@@ -990,6 +1011,7 @@ structure ExtrajudicialPenalSafeguards where
   dulySummoned : Bool
   negligentNonappearance : Bool
   twoAssessors : Bool
+  allEvidenceAndArgumentsReviewed : Bool
   delictCertain : Bool
   criminalActionExtant : Bool
   legalAndFactualReasons : Bool
@@ -999,15 +1021,16 @@ def extrajudicialDecreeIssuable (s : ExtrajudicialPenalSafeguards) : Prop :=
     s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true
   -- Even a waived appearance does not remove assessor review or merits/time bars.
 def decreeSubstantivePrerequisites (s : ExtrajudicialPenalSafeguards) : Prop :=
-  s.twoAssessors = true /\ s.delictCertain = true /\ s.criminalActionExtant = true /\
-  s.legalAndFactualReasons = true
+  s.twoAssessors = true /\ s.allEvidenceAndArgumentsReviewed = true /\
+    s.delictCertain = true /\ s.criminalActionExtant = true /\ s.legalAndFactualReasons = true
 def extrajudicialProcessAsWhole (s : ExtrajudicialPenalSafeguards) : Prop :=
   extrajudicialDecreeIssuable s /\ decreeSubstantivePrerequisites s
 theorem canon1720_entire_extrajudicial_route_requires_defense_review_and_merits_preconditions
     (s : ExtrajudicialPenalSafeguards) (h : extrajudicialProcessAsWhole s) :
     (s.dulySummoned = true /\ s.negligentNonappearance = false ->
       s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true) /\
-      s.twoAssessors = true /\ s.delictCertain = true /\ s.criminalActionExtant = true /\
+      s.twoAssessors = true /\ s.allEvidenceAndArgumentsReviewed = true /\
+      s.delictCertain = true /\ s.criminalActionExtant = true /\
       s.legalAndFactualReasons = true := by
   exact ⟨h.1, h.2⟩
 theorem canon1720i1_accusation_and_evidence_with_defense_opportunity
@@ -1015,11 +1038,16 @@ theorem canon1720i1_accusation_and_evidence_with_defense_opportunity
     (appearsOrNotDulySummoned : s.dulySummoned = true /\ s.negligentNonappearance = false) :
     s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true := h appearsOrNotDulySummoned
 theorem canon1720i2_all_evidence_and_arguments_reviewed_with_two_assessors
-    (s : ExtrajudicialPenalSafeguards) (h : decreeSubstantivePrerequisites s) : s.twoAssessors = true := h.1
+    (s : ExtrajudicialPenalSafeguards) (h : decreeSubstantivePrerequisites s) :
+    s.twoAssessors = true /\ s.allEvidenceAndArgumentsReviewed = true := ⟨h.1, h.2.1⟩
+theorem canon1720i2_missing_review_invalidates_merits_prerequisites
+    (s : ExtrajudicialPenalSafeguards)
+    (missing : s.allEvidenceAndArgumentsReviewed = false) : ¬ decreeSubstantivePrerequisites s := by
+  simp [decreeSubstantivePrerequisites, missing]
 theorem canon1720i3_decree_requires_certain_live_delict_and_reasons
     (s : ExtrajudicialPenalSafeguards) (h : decreeSubstantivePrerequisites s) :
     s.delictCertain = true /\ s.criminalActionExtant = true /\ s.legalAndFactualReasons = true :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
 def judicialRouteLibellusPresented (judicialRoute libellusPresented : Bool) : Bool := judicialRoute && libellusPresented
 theorem canon1721p1_judicial_route_requires_promoter_libellus
@@ -1081,10 +1109,20 @@ theorem canon1722_precaution_authority_is_limited_by_purpose_and_hearing_safegua
     · exact Or.inr (Or.inl w)
   · exact Or.inr (Or.inr j)
 
-structure DefenseAppointment where
-  accusedAppointedCounsel : Bool
-  judgeAppointedBeforeContest : Bool
+inductive DefenseAppointmentPhase where
+  | awaitingAccusedChoice | judgeAppointmentRequired | accusedCounselSelected
+  | courtCounselSelected | litisContestatio
   deriving DecidableEq, Repr
+inductive DefenseAppointmentEvent where
+  | accusedAppointsCounsel | appointmentTermExpires | judgeAppointsCounsel | contestCase
+  deriving DecidableEq, Repr
+def defenseAppointmentStep (phase : DefenseAppointmentPhase) : DefenseAppointmentEvent -> Option DefenseAppointmentPhase
+  | .accusedAppointsCounsel =>
+      if phase = .awaitingAccusedChoice || phase = .judgeAppointmentRequired then some .accusedCounselSelected else none
+  | .appointmentTermExpires => if phase = .awaitingAccusedChoice then some .judgeAppointmentRequired else none
+  | .judgeAppointsCounsel => if phase = .judgeAppointmentRequired then some .courtCounselSelected else none
+  | .contestCase =>
+      if phase = .accusedCounselSelected || phase = .courtCounselSelected then some .litisContestatio else none
 theorem canon1723p1_accused_invited_to_appoint_counsel
     (invited : Bool) (h : invited = true) : invited = true := h
 structure PenalCitationCounselNotice where
@@ -1109,9 +1147,20 @@ theorem canon1723p1_invitation_window_is_set_by_judge_and_canon1481
   cases withinTerm <;> cases eligible <;>
     simp [counselAppointmentWindowValid] at h <;> simp_all
 theorem canon1723p2_judge_appoints_if_accused_fails_before_litis_contestatio
-    (a : DefenseAppointment) (notAppointed : a.accusedAppointedCounsel = false)
-    (h : a.accusedAppointedCounsel = false -> a.judgeAppointedBeforeContest = true) :
-    a.judgeAppointedBeforeContest = true := h notAppointed
+    (phase : DefenseAppointmentPhase)
+    (noChoice : defenseAppointmentStep phase .appointmentTermExpires = some .judgeAppointmentRequired) :
+    phase = .awaitingAccusedChoice := by
+  cases phase <;> simp [defenseAppointmentStep] at noChoice <;> simp_all
+theorem canon1723p2_litis_contestatio_requires_one_of_the_two_counsel_routes
+    (phase : DefenseAppointmentPhase)
+    (contest : defenseAppointmentStep phase .contestCase = some .litisContestatio) :
+    phase = .accusedCounselSelected \/ phase = .courtCounselSelected := by
+  cases phase <;> simp [defenseAppointmentStep] at contest <;> simp_all
+theorem canon1723p2_court_appointment_is_a_separate_stage_before_litis
+    (phase : DefenseAppointmentPhase)
+    (appointment : defenseAppointmentStep phase .judgeAppointsCounsel = some .courtCounselSelected) :
+    phase = .judgeAppointmentRequired := by
+  cases phase <;> simp [defenseAppointmentStep] at appointment <;> simp_all
 structure CourtAppointedCounselTenure where
   accusedHasNotAppointed : Bool
   judgeAppointedBeforeContest : Bool
