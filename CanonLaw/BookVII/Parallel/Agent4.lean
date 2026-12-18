@@ -1731,14 +1731,29 @@ theorem canon1751p2_deadline_day_is_inclusive_boundary
 
 def canonicalEquityAndSalvationRemainConstraints (canonicalEquity soulsSafety : Bool) : Bool :=
   canonicalEquity && soulsSafety
+def transferCaseCompliantWithCanon1752
+    (pastorDisposition : RemovedPastorDuties) (canonicalEquity soulsSafety : Bool) : Prop :=
+  removedPastorDispositionValid pastorDisposition /\
+    canonicalEquityAndSalvationRemainConstraints canonicalEquity soulsSafety = true
 theorem canon1752_equity_and_salvation_of_souls_constrain_transfer_cases
-    (equity souls : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity souls = true) :
-    equity = true /\ souls = true := by
-  cases equity <;> cases souls <;> simp [canonicalEquityAndSalvationRemainConstraints] at h <;> simp_all
+    (d : RemovedPastorDuties) (equity souls : Bool)
+    (h : transferCaseCompliantWithCanon1752 d equity souls) :
+    removedPastorDispositionValid d /\ equity = true /\ souls = true := by
+  rcases h with ⟨disposition, constraints⟩
+  cases equity <;> cases souls <;>
+    simp [canonicalEquityAndSalvationRemainConstraints] at constraints <;> simp_all
 theorem canon1752_souls_safety_is_not_dropped_when_equity_applies
-    (equity : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity true = true) :
+    (d : RemovedPastorDuties) (equity : Bool)
+    (h : transferCaseCompliantWithCanon1752 d equity true) :
     equity = true := by
-  simpa [canonicalEquityAndSalvationRemainConstraints] using h
+  have constraints := h.2
+  simpa [canonicalEquityAndSalvationRemainConstraints] using constraints
+theorem canon1752_pending_recourse_protections_remain_part_of_transfer_compliance
+    (d : RemovedPastorDuties) (equity souls : Bool)
+    (h : transferCaseCompliantWithCanon1752 d equity souls)
+    (pending : d.appealPending = true) :
+    d.newPastorAppointed = false /\ d.administratorProvides = true :=
+  (h.1.2.2.2.2) pending
 
 inductive TransferPhase where
   | ready | proposed | responseFiled | weighed | exhorted | decreeIssued | vacant | pastorAccepted | transferAbandoned

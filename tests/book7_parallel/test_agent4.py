@@ -50,6 +50,7 @@ IDS_TO_DECLS = {
     f"CIC:1750:main@{WITNESS}": ["canon1750_persistent_proposal_requires_two_consultors_and_reason_assessment", "canon1750_repeated_exhortation_if_transfer_still_judged_necessary", "canon1750_no_persistent_proposal_means_this_consultation_duty_not_triggered"],
     f"CIC:1751:p1@{WITNESS}": ["canon1751p1_transfer_decree_sets_vacancy_after_deadline"],
     f"CIC:1751:p2@{WITNESS}": ["canon1751p2_vacancy_declared_after_deadline_elapses", "canon1751p2_declaration_not_before_fixed_deadline", "canon1751p2_deadline_day_is_inclusive_boundary"],
+    f"CIC:1752:main@{WITNESS}": ["canon1752_equity_and_salvation_of_souls_constrain_transfer_cases", "canon1752_souls_safety_is_not_dropped_when_equity_applies", "canon1752_pending_recourse_protections_remain_part_of_transfer_compliance"],
 }
 
 
