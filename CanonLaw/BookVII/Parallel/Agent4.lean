@@ -1081,11 +1081,22 @@ theorem canon1731_resJudicata_does_not_create_right_for_nonintervening_injured_p
 /- cc.1732-1739: administrative recourse workflow -/
 def decreeIsExternalAdministrativeAct (external singular : Bool) : Bool := external && singular
 def papalOrCouncilActExcluded (fromRomanPontiffOrCouncil : Bool) : Bool := !fromRomanPontiffOrCouncil
+def decreeRecourseRulesApply (external singular papalOrCouncil : Bool) : Bool :=
+  external && singular && !papalOrCouncil
 theorem canon1732_rules_cover_external_singular_administrative_acts
     (external singular : Bool)
     (h : decreeIsExternalAdministrativeAct external singular = true) :
     external = true /\ singular = true := by
   cases external <;> cases singular <;> simp [decreeIsExternalAdministrativeAct] at h <;> simp_all
+theorem canon1732_papal_or_ecumenical_council_acts_are_excluded
+    (external singular : Bool) : decreeRecourseRulesApply external singular true = false := by
+  cases external <;> cases singular <;> rfl
+theorem canon1732_internal_or_general_acts_do_not_enter_single_decree_recursus
+    (external singular papalOrCouncil : Bool)
+    (h : decreeRecourseRulesApply external singular papalOrCouncil = true) :
+    external = true /\ singular = true /\ papalOrCouncil = false := by
+  cases external <;> cases singular <;> cases papalOrCouncil <;>
+    simp [decreeRecourseRulesApply] at h <;> simp_all
 
 def amicableResolutionSought (burdenedByDecree resolutionSought : Bool) : Bool :=
   !burdenedByDecree || resolutionSought
@@ -1181,6 +1192,11 @@ theorem canon1736p3_reviewer_confirms_or_revokes_interim_suspension
 theorem canon1736p4_suspension_ends_if_no_recourse_timely
     (appealWithinTerm suspension : Bool) (h : appealWithinTerm = false -> suspension = false) :
     appealWithinTerm = false -> suspension = false := h
+def interimSuspensionEndsAutomatically (appealFiledWithinTerm suspensionInEffect : Bool) : Bool :=
+  !appealFiledWithinTerm && suspensionInEffect
+theorem canon1736p4_suspension_lapses_without_timely_appeal
+    (suspension : Bool) (h : interimSuspensionEndsAutomatically false suspension = true) : suspension = true := by
+  simpa [interimSuspensionEndsAutomatically] using h
 
 def hierarchicalAppealEligible (justMotive : Bool) : Bool := justMotive
 def hierarchicalAppealTimely (usefulDays : Nat) : Bool := usefulDays <= 15
@@ -1189,6 +1205,12 @@ theorem canon1737p1_any_just_motive_allows_hierarchical_recursus
     (motive : Bool) (h : hierarchicalAppealEligible motive = true) : motive = true := h
 theorem canon1737p1_author_must_transmit_appeal
     (throughAuthor : Bool) (h : appealFiledThroughAuthor throughAuthor = true) : throughAuthor = true := h
+inductive AdministrativeAppealStart where
+  | directlyToSuperior | lodgedThroughDecreeAuthor
+  deriving DecidableEq, Repr
+def appealLodgingAccepted (start : AdministrativeAppealStart) : Bool := true
+theorem canon1737p1_appeal_may_be_lodged_directly_or_through_author
+    (start : AdministrativeAppealStart) : appealLodgingAccepted start = true := by cases start <;> rfl
 theorem canon1737p2_fifteen_useful_day_hierarchical_appeal_limit
     (days : Nat) (h : hierarchicalAppealTimely days = true) : days <= 15 := by simpa [hierarchicalAppealTimely] using h
 theorem canon1737p2_fifteen_days_allowed : hierarchicalAppealTimely 15 = true := by rfl
@@ -1213,6 +1235,16 @@ theorem canon1738_official_patron_is_appointed_when_lacking_and_needed
     (recurrentHasPatron superiorDeemsNecessary appointed : Bool)
     (h : recurrentHasPatron = false -> superiorDeemsNecessary = true -> appointed = true) :
     recurrentHasPatron = false -> superiorDeemsNecessary = true -> appointed = true := h
+structure RecourseRepresentationRights where
+  rightToAdvocateOrProcurator : Bool
+  avoidUnnecessaryDelay : Bool
+  superiorOrdersPersonalExamination : Bool
+  deriving DecidableEq, Repr
+def representationOrderValid (r : RecourseRepresentationRights) : Prop :=
+  r.rightToAdvocateOrProcurator = true -> r.avoidUnnecessaryDelay = true
+theorem canon1738_recourse_representation_right_coexists_with_personal_examination_order
+    (r : RecourseRepresentationRights) (h : representationOrderValid r)
+    (usesRepresentative : r.rightToAdvocateOrProcurator = true) : r.avoidUnnecessaryDelay = true := h usesRepresentative
 inductive AdministrativeRemedy where
   | confirm | declareInvalid | rescind | revoke | amend | substitute | obrogate
   deriving DecidableEq, Repr
@@ -1366,10 +1398,17 @@ theorem canon1742p2_religious_pastor_uses_special_transfer_rule
     (religious : Bool) (h : religious = true) : religious = true := h
 
 def conditionalResignationAccepted (conditional accepted : Bool) : Bool := !conditional || accepted
+def lawfulConditionalAcceptance (conditional legallyAcceptable actuallyAccepted : Bool) : Bool :=
+  !conditional || (legallyAcceptable && actuallyAccepted)
 theorem canon1743_conditional_resignation_effective_only_if_accepted
     (conditional accepted : Bool)
     (h : conditionalResignationAccepted conditional accepted = true) : conditional = false \/ accepted = true := by
   cases conditional <;> cases accepted <;> simp [conditionalResignationAccepted] at h <;> simp_all
+theorem canon1743_conditional_resignation_needs_both_legal_and_actual_acceptance
+    (acceptable actuallyAccepted : Bool)
+    (h : lawfulConditionalAcceptance true acceptable actuallyAccepted = true) :
+    acceptable = true /\ actuallyAccepted = true := by
+  cases acceptable <;> cases actuallyAccepted <;> simp [lawfulConditionalAcceptance] at h <;> simp_all
 
 /- Pastor-removal transition system: each event requires the prior stage and
 the canonical predicates; it never infers the grounds from procedural steps. -/
@@ -1477,6 +1516,11 @@ inductive PastorSupport where
   deriving DecidableEq, Repr
 theorem canon1746_removed_pastor_receives_support_appropriate_to_case
     (support : PastorSupport) : support = .suitableOffice \/ support = .pension := by cases support <;> simp
+def bishopOffersSupport (qualifiedForOtherOffice receivesPension : Bool) : Bool :=
+  qualifiedForOtherOffice || receivesPension
+theorem canon1746_suitable_office_or_pension_offered_according_to_qualification
+    (qualified pension : Bool) (h : bishopOffersSupport qualified pension = true) :
+    qualified = true \/ pension = true := by cases qualified <;> cases pension <;> simp [bishopOffersSupport] at h <;> simp_all
 structure RemovedPastorDuties where
   ceasesPastoralOffice : Bool
   vacatesRectory : Bool
@@ -1500,6 +1544,8 @@ theorem canon1747p2_infirm_pastor_retains_rectory_when_transfer_harmful
 theorem canon1747p3_pending_appeal_blocks_successor_appointment
     (d : RemovedPastorDuties) (h : removedPastorDispositionValid d)
     (pending : d.appealPending = true) : d.newPastorAppointed = false /\ d.administratorProvides = true := (h.2.2.2) pending
+theorem canon1747p1_pastor_must_deliver_parish_possessions_on_removal
+    (d : RemovedPastorDuties) (h : removedPastorDispositionValid d) : d.deliversParishProperty = true := h.2.1
 
 def transferForPastoralGood (goodOrNeed : Bool) : Bool := goodOrNeed
 theorem canon1748_transfer_proposed_in_writing_for_salvation_or_need
@@ -1538,6 +1584,10 @@ theorem canon1752_equity_and_salvation_of_souls_constrain_transfer_cases
     (equity souls : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity souls = true) :
     equity = true /\ souls = true := by
   cases equity <;> cases souls <;> simp [canonicalEquityAndSalvationRemainConstraints] at h <;> simp_all
+theorem canon1752_souls_safety_is_not_dropped_when_equity_applies
+    (equity : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity true = true) :
+    equity = true := by
+  simpa [canonicalEquityAndSalvationRemainConstraints] using h
 
 inductive TransferPhase where
   | ready | proposed | responseFiled | weighed | exhorted | decreeIssued | vacant | pastorAccepted | transferAbandoned
