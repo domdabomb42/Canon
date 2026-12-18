@@ -95,3 +95,53 @@ def test_all_nineteen_transferred_rows_match_pinned_latin_and_hash():
         )
         for declaration in declarations:
             assert re.search(rf"\b(?:def|theorem|inductive)\s+{re.escape(declaration)}\b", module)
+
+
+FINAL_TRANSFERRED = {
+    "CIC:1741:main@archive-7eb4bdf06c28": ["Canon1741GroundFacts", "canon1741EnumeratedGrounds", "canon1741_main_any_enumerated_ground", "canon1741_five_listed_causes_do_not_exclude_other_causes"],
+    "CIC:1741:maini1@archive-7eb4bdf06c28": ["canon1741i1Ground", "canon1741i1_no_grave_communion_harm_no_ground"],
+    "CIC:1741:maini2@archive-7eb4bdf06c28": ["canon1741i2Ground", "canon1741i2_no_useful_incapacity_no_ground"],
+    "CIC:1741:maini3@archive-7eb4bdf06c28": ["canon1741i3Ground", "canon1741i3_reputation_or_durable_aversion_suffices"],
+    "CIC:1741:maini4@archive-7eb4bdf06c28": ["canon1741i4Ground", "canon1741i4_no_persistence_after_warning_no_ground"],
+    "CIC:1741:maini5@archive-7eb4bdf06c28": ["canon1741i5Ground", "canon1741i5_other_remedy_blocks_this_ground"],
+    "CIC:1742:p2@archive-7eb4bdf06c28": ["canon1742p2SpecialRoute", "canon1742p2_member_uses_canon682_route", "canon1742p2_nonmember_not_routed_by_this_clause"],
+    "CIC:1743:main@archive-7eb4bdf06c28": ["canon1743ConditionalResignationEffective", "canon1743_unaccepted_condition_does_not_effect_conditional_resignation", "canon1743_unacceptable_condition_does_not_effect_conditional_resignation", "canon1743_pure_resignation_has_no_condition_gate"],
+    "CIC:1744:p1@archive-7eb4bdf06c28": ["canon1744p1RepeatInvitationRequired", "canon1744p1ResponsePeriodExtended", "canon1744p1_first_nonresponse_triggers_repeat", "canon1744p1_repeat_must_extend_period"],
+    "CIC:1744:p2@archive-7eb4bdf06c28": ["canon1744p2RemovalDecreeRequired", "canon1744p2_impeded_nonresponse_alone_does_not_trigger", "canon1744p2_reasoned_refusal_alone_does_not_trigger"],
+    "CIC:1745:main@archive-7eb4bdf06c28": ["Canon1745ContestedProcess", "canon1745ProcessComplete", "canon1745_no_consultation_no_complete_process", "canon1745_no_decision_no_complete_process"],
+    "CIC:1745:maini1@archive-7eb4bdf06c28": ["canon1745i1ProcedureGate", "canon1745i1_without_file_inspection_gate_fails"],
+    "CIC:1745:maini2@archive-7eb4bdf06c28": ["canon1745i2ConsultationGate", "canon1745i2_no_required_consultation_gate_fails"],
+    "CIC:1745:maini3@archive-7eb4bdf06c28": ["canon1745i3FinalDecisionGate", "canon1745i3_no_determination_no_decree"],
+    "CIC:1746:main@archive-7eb4bdf06c28": ["canon1746PastoralProvisionRequired", "canon1746_no_removal_no_provision_duty", "canon1746_no_suitable_office_or_permitted_pension_no_route"],
+    "CIC:1747:p1@archive-7eb4bdf06c28": ["Canon1747Handover", "canon1747p1HandoverCompliant", "canon1747p1_removedPastorMustCompleteAllHandoverActs"],
+    "CIC:1747:p2@archive-7eb4bdf06c28": ["canon1747p2ResidenceUse", "canon1747p2_necessity_ended_restores_house_vacation"],
+    "CIC:1747:p3@archive-7eb4bdf06c28": ["canon1747p3NewPastorAppointmentAllowed", "canon1747p3AdministratorRequired", "canon1747p3_pending_recourse_bars_new_pastor_and_requires_administrator"],
+    "CIC:1748:main@archive-7eb4bdf06c28": ["canon1748WrittenProposalPermitted", "canon1748ConsentToTransfer", "canon1748_no_qualifying_need_no_proposal", "canon1748_proposal_alone_not_consent"],
+    "CIC:1749:main@archive-7eb4bdf06c28": ["canon1749WrittenReasonsRequired", "canon1749_declining_transfer_requires_written_reasons"],
+    "CIC:1750:main@archive-7eb4bdf06c28": ["Canon1750Review", "canon1750ReviewCompliant", "canon1750_maintained_proposal_requires_consultation_and_weighting", "canon1750_judged_necessary_requires_renewed_exhortation"],
+    "CIC:1751:p1@archive-7eb4bdf06c28": ["canon1751p1TransferDecreeGate", "canon1751p1VacancyIsFuture", "canon1751p1_no_prior_steps_no_decree"],
+    "CIC:1751:p2@archive-7eb4bdf06c28": ["canon1751p2VacancyDeclarationGate", "canon1751p2_before_set_time_no_vacancy_declaration"],
+    "CIC:1752:main@archive-7eb4bdf06c28": ["Canon1752TransferReview", "canon1752TransferReviewSufficient", "canon1752_transfer_requires_1747_safeguards_and_equity_and_souls", "canon1752_failure_to_protect_souls_blocks_review_only_for_transfer"],
+}
+
+
+def test_all_final_twenty_four_rows_match_pinned_latin_hashes_and_declarations():
+    inventory = json.loads((ROOT / "review/stage4/book7-parallel/master-inventory.json").read_text(encoding="utf-8"))
+    rows = {row["stable_id"]: row for row in inventory["clauses"]}
+    sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
+    source = next(s for s in sources if s["sha256"] == WITNESS_SHA)
+    page = pinned_page(source)
+    module = (ROOT / "CanonLaw/BookVII/Parallel/Agent1Supplement.lean").read_text(encoding="utf-8")
+    assert len(FINAL_TRANSFERRED) == 24
+    for stable_id, declarations in FINAL_TRANSFERRED.items():
+        row = rows[stable_id]
+        text = row["latin_text"]
+        src = row["source_reference"]
+        assert src["sha256"] == WITNESS_SHA
+        span = exact_span(text, {"start": 0, "end": len(page)}, page, source)
+        assert span is not None and page.count(text) == 1
+        assert (span["start"], span["end"], span["clause_text_sha256"]) == (
+            src["start"], src["end"], src["clause_text_sha256"]
+        )
+        for declaration in declarations:
+            assert re.search(rf"\b(?:def|theorem|inductive|structure)\s+{re.escape(declaration)}\b", module)

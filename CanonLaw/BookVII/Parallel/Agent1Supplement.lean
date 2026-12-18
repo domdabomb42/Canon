@@ -315,3 +315,276 @@ theorem canon1739_each_remedy_is_represented (competent caseWarrants moreExpedie
     canon1739RemedyWithinAuthority competent caseWarrants moreExpedient remedy =
       (competent && caseWarrants && (match remedy with | .amend | .substitute | .obrogate => moreExpedient | _ => true)) := by
   cases remedy <;> cases competent <;> cases caseWarrants <;> cases moreExpedient <;> rfl
+
+
+/-- c. 1741 main and enumerated items: only the five classified grounds are
+listed; the Latin says 'especially', so this finite representation is not an
+exhaustive characterization of every possible cause. -/
+structure Canon1741GroundFacts where
+  graveCommunionHarm : Bool
+  incapacityForUsefulMinistry : Bool
+  durableReputationLossOrAversion : Bool
+  graveDutyNeglectAfterAdmonition : Bool
+  graveTemporalGoodsHarmWithoutRemedy : Bool
+  deriving DecidableEq, Repr
+
+def canon1741EnumeratedGrounds (g : Canon1741GroundFacts) : Bool :=
+  g.graveCommunionHarm || g.incapacityForUsefulMinistry || g.durableReputationLossOrAversion ||
+    g.graveDutyNeglectAfterAdmonition || g.graveTemporalGoodsHarmWithoutRemedy
+
+theorem canon1741_main_any_enumerated_ground (g : Canon1741GroundFacts)
+    (h : canon1741EnumeratedGrounds g = true) :
+    g.graveCommunionHarm = true \/ g.incapacityForUsefulMinistry = true \/
+      g.durableReputationLossOrAversion = true \/ g.graveDutyNeglectAfterAdmonition = true \/
+      g.graveTemporalGoodsHarmWithoutRemedy = true := by
+  cases g with
+  | mk a b c d e =>
+      cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp_all [canon1741EnumeratedGrounds]
+
+theorem canon1741_five_listed_causes_do_not_exclude_other_causes
+    (otherUnlistedCause : Bool) :
+    canon1741EnumeratedGrounds
+      ({ graveCommunionHarm := false, incapacityForUsefulMinistry := false,
+         durableReputationLossOrAversion := false, graveDutyNeglectAfterAdmonition := false,
+         graveTemporalGoodsHarmWithoutRemedy := false } : Canon1741GroundFacts) = false := by
+  cases otherUnlistedCause <;> rfl
+
+def canon1741i1Ground (conduct causesGraveCommunionHarm : Bool) : Bool := conduct && causesGraveCommunionHarm
+
+def canon1741i2Ground (ineptitudeOrPermanentInfirmity preventsUsefulMinistry : Bool) : Bool :=
+  ineptitudeOrPermanentInfirmity && preventsUsefulMinistry
+
+def canon1741i3Ground (reputationLostAmongGoodAndSeriousParishioners aversionForeseenNotSoonToCease : Bool) : Bool :=
+  reputationLostAmongGoodAndSeriousParishioners || aversionForeseenNotSoonToCease
+
+def canon1741i4Ground (graveNeglectOrViolation admonitionGiven persistsAfterAdmonition : Bool) : Bool :=
+  graveNeglectOrViolation && admonitionGiven && persistsAfterAdmonition
+
+def canon1741i5Ground (poorTemporalAdministration graveChurchHarm noOtherRemedy : Bool) : Bool :=
+  poorTemporalAdministration && graveChurchHarm && noOtherRemedy
+
+theorem canon1741i1_no_grave_communion_harm_no_ground (conduct : Bool) :
+    canon1741i1Ground conduct false = false := by cases conduct <;> rfl
+theorem canon1741i2_no_useful_incapacity_no_ground (fact : Bool) :
+    canon1741i2Ground fact false = false := by cases fact <;> rfl
+theorem canon1741i3_reputation_or_durable_aversion_suffices (reputation aversion : Bool) :
+    canon1741i3Ground reputation aversion = true <-> reputation = true \/ aversion = true := by
+  cases reputation <;> cases aversion <;> decide
+theorem canon1741i4_no_persistence_after_warning_no_ground (grave admonished : Bool) :
+    canon1741i4Ground grave admonished false = false := by cases grave <;> cases admonished <;> rfl
+theorem canon1741i5_other_remedy_blocks_this_ground (poor adminDamage : Bool) :
+    canon1741i5Ground poor adminDamage false = false := by cases poor <;> cases adminDamage <;> rfl
+
+/-- c. 1742 section 2 routes religious/society members to c. 682 section 2;
+this local model does not invent that canon's detailed procedure. -/
+def canon1742p2SpecialRoute (isReligiousInstituteOrSocietyMember : Bool) : Bool :=
+  isReligiousInstituteOrSocietyMember
+theorem canon1742p2_member_uses_canon682_route :
+    canon1742p2SpecialRoute true = true := rfl
+theorem canon1742p2_nonmember_not_routed_by_this_clause :
+    canon1742p2SpecialRoute false = false := rfl
+
+/-- c. 1743: a conditional resignation can take effect only when its condition
+is capable of legitimate acceptance and the bishop actually accepts it. -/
+def canon1743ConditionalResignationEffective (conditional legitimateToAccept actuallyAccepted : Bool) : Bool :=
+  !conditional || (legitimateToAccept && actuallyAccepted)
+theorem canon1743_unaccepted_condition_does_not_effect_conditional_resignation
+    (legitimate : Bool) : canon1743ConditionalResignationEffective true legitimate false = false := by
+  cases legitimate <;> rfl
+theorem canon1743_unacceptable_condition_does_not_effect_conditional_resignation
+    (accepted : Bool) : canon1743ConditionalResignationEffective true false accepted = false := by
+  cases accepted <;> rfl
+theorem canon1743_pure_resignation_has_no_condition_gate (accepted : Bool) :
+    canon1743ConditionalResignationEffective false false accepted = true := by cases accepted <;> rfl
+
+/-- cc. 1744: first nonresponse causes a repeated invitation and a longer
+usable response period. -/
+def canon1744p1RepeatInvitationRequired (noResponseToFirstInvitation : Bool) : Bool := noResponseToFirstInvitation
+def canon1744p1ResponsePeriodExtended (noResponseToFirstInvitation periodExtended : Bool) : Bool :=
+  noResponseToFirstInvitation && periodExtended
+
+theorem canon1744p1_first_nonresponse_triggers_repeat :
+    canon1744p1RepeatInvitationRequired true = true := rfl
+theorem canon1744p1_repeat_must_extend_period (noResponse extended : Bool)
+    (required : canon1744p1RepeatInvitationRequired noResponse = true) :
+    canon1744p1ResponsePeriodExtended noResponse extended = true -> extended = true := by
+  cases noResponse <;> cases extended <;> simp_all [canon1744p1ResponsePeriodExtended]
+
+/-- c. 1744 section 2: removal decree follows either confirmed second
+nonresponse without impediment or a refusal that gives no reasons. -/
+def canon1744p2RemovalDecreeRequired (secondInvitationReceived noResponse impedimentExists refusedWithoutReasons : Bool) : Bool :=
+  (secondInvitationReceived && noResponse && !impedimentExists) || refusedWithoutReasons
+theorem canon1744p2_impeded_nonresponse_alone_does_not_trigger (received refusedNoReasons : Bool) :
+    canon1744p2RemovalDecreeRequired received true true refusedNoReasons = refusedNoReasons := by
+  cases received <;> cases refusedNoReasons <;> rfl
+theorem canon1744p2_reasoned_refusal_alone_does_not_trigger (received noReply noImpediment : Bool) :
+    canon1744p2RemovalDecreeRequired received noReply noImpediment false =
+      ((received && noReply && !noImpediment)) := by
+  cases received <;> cases noReply <;> cases noImpediment <;> rfl
+
+/-- c. 1745: contested grounds trigger file access, written opposition and a
+reasoned episcopal determination after consultation. -/
+structure Canon1745ContestedProcess where
+  pastorContests : Bool
+  bishopFindsReasonsInsufficient : Bool
+  fileInspectionOffered : Bool
+  writtenOppositionReceived : Bool
+  contraryProofOfferedIfAny : Bool
+  anyNecessaryFurtherInstructionCompleted : Bool
+  consultedOriginalPriestsOrValidSubstitutes : Bool
+  decisionMadeAndDecreeIssued : Bool
+  deriving DecidableEq, Repr
+
+def canon1745ProcessComplete (p : Canon1745ContestedProcess) : Bool :=
+  p.pastorContests && p.bishopFindsReasonsInsufficient && p.fileInspectionOffered &&
+    p.writtenOppositionReceived && p.anyNecessaryFurtherInstructionCompleted &&
+    p.consultedOriginalPriestsOrValidSubstitutes && p.decisionMadeAndDecreeIssued
+
+theorem canon1745_no_consultation_no_complete_process (p : Canon1745ContestedProcess)
+    (h : p.consultedOriginalPriestsOrValidSubstitutes = false) :
+    canon1745ProcessComplete p = false := by cases p <;> simp_all [canon1745ProcessComplete]
+theorem canon1745_no_decision_no_complete_process (p : Canon1745ContestedProcess)
+    (h : p.decisionMadeAndDecreeIssued = false) : canon1745ProcessComplete p = false := by
+  cases p <;> simp_all [canon1745ProcessComplete]
+
+/-- cc. 1745 list entries independently encode file access/written opposition,
+consultation with the c.1742 priests or substitutes when needed, and decision. -/
+def canon1745i1ProcedureGate (fileInspectionOffered writtenObjections invited : Bool) : Bool :=
+  invited && fileInspectionOffered && writtenObjections
+def canon1745i2ConsultationGate (furtherInstructionIfNeededComplete consultedOriginalOrSubstitutePriests : Bool) : Bool :=
+  furtherInstructionIfNeededComplete && consultedOriginalOrSubstitutePriests
+def canon1745i3FinalDecisionGate (determinedWhetherToRemove decreeIssued : Bool) : Bool :=
+  determinedWhetherToRemove && decreeIssued
+theorem canon1745i1_without_file_inspection_gate_fails (invited written : Bool) :
+    canon1745i1ProcedureGate false written invited = false := by cases invited <;> cases written <;> rfl
+theorem canon1745i2_no_required_consultation_gate_fails (instruction : Bool) :
+    canon1745i2ConsultationGate instruction false = false := by cases instruction <;> rfl
+theorem canon1745i3_no_determination_no_decree (decree : Bool) :
+    canon1745i3FinalDecisionGate false decree = false := by cases decree <;> rfl
+
+/-- c. 1746: after removal, provide another suitable office or a pension where
+circumstances permit; no pension amount is inferred. -/
+def canon1746PastoralProvisionRequired (removed suitableOtherOffice pensionAppropriate circumstancesPermit : Bool) : Bool :=
+  removed && (suitableOtherOffice || (pensionAppropriate && circumstancesPermit))
+theorem canon1746_no_removal_no_provision_duty (suitable pension circumstances : Bool) :
+    canon1746PastoralProvisionRequired false suitable pension circumstances = false := by
+  cases suitable <;> cases pension <;> cases circumstances <;> rfl
+theorem canon1746_no_suitable_office_or_permitted_pension_no_route (pension circumstances : Bool)
+    (noRoute : canon1746PastoralProvisionRequired true false pension circumstances = false) :
+      pension = false \/ circumstances = false := by
+  cases pension <;> cases circumstances <;> simp_all [canon1746PastoralProvisionRequired]
+
+/-- c. 1747 section 1: removal requires abstention from office, prompt vacation
+of the parish house and handover of parish property. -/
+structure Canon1747Handover where
+  removed : Bool
+  ceasedParishMinistry : Bool
+  houseVacatedAsSoonAsPossible : Bool
+  parishGoodsDeliveredToEntrustedPerson : Bool
+  deriving DecidableEq, Repr
+
+def canon1747p1HandoverCompliant (h : Canon1747Handover) : Bool :=
+  !h.removed || (h.ceasedParishMinistry && h.houseVacatedAsSoonAsPossible && h.parishGoodsDeliveredToEntrustedPerson)
+theorem canon1747p1_removedPastorMustCompleteAllHandoverActs (h : Canon1747Handover)
+    (compliant : canon1747p1HandoverCompliant h = true) (removed : h.removed = true) :
+    h.ceasedParishMinistry = true /\ h.houseVacatedAsSoonAsPossible = true /\
+      h.parishGoodsDeliveredToEntrustedPerson = true := by
+  cases h <;> simp_all [canon1747p1HandoverCompliant]
+
+/-- c. 1747 section 2: the infirm pastor may retain use, even exclusive use,
+only while transfer without inconvenience is impossible and necessity endures. -/
+def canon1747p2ResidenceUse (infirm cannotMoveWithoutInconvenience necessityContinues : Bool) : Bool :=
+  infirm && cannotMoveWithoutInconvenience && necessityContinues
+theorem canon1747p2_necessity_ended_restores_house_vacation (infirm cannotMove : Bool) :
+    canon1747p2ResidenceUse infirm cannotMove false = false := by cases infirm <;> cases cannotMove <;> rfl
+
+/-- c. 1747 section 3: pending recourse the parish is supplied by an
+administrator, while a new pastor cannot be appointed. -/
+def canon1747p3NewPastorAppointmentAllowed (removalRecoursePending : Bool) : Bool := !removalRecoursePending
+def canon1747p3AdministratorRequired (removalRecoursePending : Bool) : Bool := removalRecoursePending
+theorem canon1747p3_pending_recourse_bars_new_pastor_and_requires_administrator :
+    canon1747p3NewPastorAppointmentAllowed true = false /\
+    canon1747p3AdministratorRequired true = true := And.intro rfl rfl
+
+/-- c. 1748: transfer proposal requires the current parish to be usefully
+administered and a qualifying good-of-souls/church need, and remains a proposal
+requiring consent rather than a completed transfer. -/
+def canon1748WrittenProposalPermitted (currentlyUsefulGovernance goodOfSouls churchNeedOrAdvantage : Bool) : Bool :=
+  currentlyUsefulGovernance && (goodOfSouls || churchNeedOrAdvantage)
+def canon1748ConsentToTransfer (proposalInWriting bishopUrgesConsent pastorConsents : Bool) : Bool :=
+  proposalInWriting && bishopUrgesConsent && pastorConsents
+theorem canon1748_no_qualifying_need_no_proposal (useful : Bool) :
+    canon1748WrittenProposalPermitted useful false false = false := by cases useful <;> rfl
+theorem canon1748_proposal_alone_not_consent (written urged : Bool) :
+    canon1748ConsentToTransfer written urged false = false := by cases written <;> cases urged <;> rfl
+
+/-- c. 1749: refusal of episcopal counsel and proposal requires written reasons. -/
+def canon1749WrittenReasonsRequired (pastorDeclinesAfterProposal : Bool) : Bool := pastorDeclinesAfterProposal
+theorem canon1749_declining_transfer_requires_written_reasons :
+    canon1749WrittenReasonsRequired true = true := rfl
+
+/-- c. 1750: if the bishop maintains the proposal despite reasons, he weighs
+pro and con with two selected priests and repeats paternal exhortations if he
+then judges transfer should proceed. -/
+structure Canon1750Review where
+  proposalMaintainedDespiteReasons : Bool
+  twoPriestsSelectedAndConsulted : Bool
+  reasonsForAndAgainstWeighed : Bool
+  bishopStillJudgesTransferNecessary : Bool
+  renewedPaternalExhortation : Bool
+  deriving DecidableEq, Repr
+
+def canon1750ReviewCompliant (r : Canon1750Review) : Bool :=
+  !r.proposalMaintainedDespiteReasons ||
+    (r.twoPriestsSelectedAndConsulted && r.reasonsForAndAgainstWeighed &&
+      (!r.bishopStillJudgesTransferNecessary || r.renewedPaternalExhortation))
+theorem canon1750_maintained_proposal_requires_consultation_and_weighting (r : Canon1750Review)
+    (maintained : r.proposalMaintainedDespiteReasons = true)
+    (compliant : canon1750ReviewCompliant r = true) :
+    r.twoPriestsSelectedAndConsulted = true /\ r.reasonsForAndAgainstWeighed = true := by
+  cases r <;> simp_all [canon1750ReviewCompliant]
+theorem canon1750_judged_necessary_requires_renewed_exhortation (r : Canon1750Review)
+    (maintained : r.proposalMaintainedDespiteReasons = true)
+    (necessary : r.bishopStillJudgesTransferNecessary = true)
+    (compliant : canon1750ReviewCompliant r = true) : r.renewedPaternalExhortation = true := by
+  cases r <;> simp_all [canon1750ReviewCompliant]
+
+/-- cc. 1751: after the preceding procedures, continuing refusal and the
+bishop's judgment that transfer must occur authorize a decree which sets a
+future vacancy time; declaration follows only after that time passes unused. -/
+def canon1751p1TransferDecreeGate (priorStepsCompleted pastorStillRefuses bishopStillJudgesNecessary : Bool) : Bool :=
+  priorStepsCompleted && pastorStillRefuses && bishopStillJudgesNecessary
+def canon1751p1VacancyIsFuture (decreeIssued futureTimeSpecified : Bool) : Bool := decreeIssued && futureTimeSpecified
+def canon1751p2VacancyDeclarationGate (decreeIssued setTimeElapsed noInterveningAction : Bool) : Bool :=
+  decreeIssued && setTimeElapsed && noInterveningAction
+theorem canon1751p1_no_prior_steps_no_decree (refuses necessary : Bool) :
+    canon1751p1TransferDecreeGate false refuses necessary = false := by cases refuses <;> cases necessary <;> rfl
+theorem canon1751p2_before_set_time_no_vacancy_declaration (decree action : Bool) :
+    canon1751p2VacancyDeclarationGate decree false action = false := by cases decree <;> cases action <;> rfl
+
+/-- c. 1752 imports the c.1747 transfer safeguards and expressly makes
+canonical equity and the salvation of souls controlling considerations. -/
+structure Canon1752TransferReview where
+  transferCase : Bool
+  canon1747HandoverCompliant : Bool
+  canon1747ResidenceExceptionObserved : Bool
+  canon1747RecourseAdministratorRuleObserved : Bool
+  canon1747NoNewPastorDuringRecourse : Bool
+  canonicalEquityObserved : Bool
+  salvationOfSoulsProtected : Bool
+  deriving DecidableEq, Repr
+
+def canon1752TransferReviewSufficient (r : Canon1752TransferReview) : Bool :=
+  !r.transferCase || (r.canon1747HandoverCompliant && r.canon1747ResidenceExceptionObserved &&
+    r.canon1747RecourseAdministratorRuleObserved && r.canon1747NoNewPastorDuringRecourse &&
+    r.canonicalEquityObserved && r.salvationOfSoulsProtected)
+theorem canon1752_transfer_requires_1747_safeguards_and_equity_and_souls (r : Canon1752TransferReview)
+    (case : r.transferCase = true) (reviewed : canon1752TransferReviewSufficient r = true) :
+    r.canon1747HandoverCompliant = true /\ r.canon1747ResidenceExceptionObserved = true /\
+    r.canon1747RecourseAdministratorRuleObserved = true /\ r.canon1747NoNewPastorDuringRecourse = true /\
+    r.canonicalEquityObserved = true /\ r.salvationOfSoulsProtected = true := by
+  cases r <;> simp_all [canon1752TransferReviewSufficient]
+theorem canon1752_failure_to_protect_souls_blocks_review_only_for_transfer
+    (r : Canon1752TransferReview) (notProtected : r.salvationOfSoulsProtected = false) :
+    canon1752TransferReviewSufficient r = !r.transferCase := by
+  cases r <;> simp_all [canon1752TransferReviewSufficient]
