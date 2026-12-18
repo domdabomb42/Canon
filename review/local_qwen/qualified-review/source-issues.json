@@ -1,0 +1,24 @@
+{
+  "canon204-p1": [
+    {
+      "issue": "The local Latin and current Vatican HTML contain 'ad mission emexercendam'; the 1983 AAS OCR shows 'ad missionem exercendam'. Inspect the AAS page image and confirm the intended authoritative wording before correcting the pinned source and regenerating derived files.",
+      "local_witness_sha256": "cacf9ee45d50671df1342a890c6381ad99b478dc7b223a022ae7a505c5edfb6d",
+      "sources": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf#page=64"
+      ],
+      "status": "open"
+    }
+  ],
+  "canon206-p2": [
+    {
+      "issue": "The local Latin and current Vatican HTML contain 'eos advitam ducendam'; the 1983 AAS text has 'eos ad vitam ducendam'. Confirm the page image, correct the pinned source through the repository's source workflow, and regenerate derived files before semantic acceptance.",
+      "local_witness_sha256": "51ae5b538ff0eac60284cec245181b54ff1d3dbad3828b8bb01d6add732f0999",
+      "sources": [
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf#page=64"
+      ],
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Book III Stage 4 mathematical, source, and legal-review blockers",
+  "mathematical_blockers": [],
+  "source_and_legal_certification_limitations": [
+    {
+      "id": "archive_edition_status",
+      "status": "open",
+      "detail": "The pinned Vatican archive pages have exact local hashes and clause spans, but corpus.snapshot_verified is false because original retrieval times are unknown. Consolidation history and applicability at a selected time are not certified."
+    },
+    {
+      "id": "english_translation_review",
+      "status": "open",
+      "detail": "English archive clause spans are hash-verified, but the translation and its version alignment have not received independent canonical review."
+    },
+    {
+      "id": "canon750_1998_effective_date",
+      "status": "open",
+      "source_version_id": "CIC:750:whole:ad_tuendam_fidem_1998",
+      "detail": "The registered Ad tuendam fidem witness is preserved separately. The registry records a signed date but no certified effective date, complete prior history, or law-in-force status."
+    },
+    {
+      "id": "canon826_to_838",
+      "status": "open",
+      "detail": "Canon 826 §1 is modeled as an explicit dependency on applicable canon 838 prescriptions. Their substantive content and version are not inferred by this Book III module."
+    },
+    {
+      "id": "independent_legal_review",
+      "status": "open",
+      "detail": "Lean proofs establish consequences of the stated typed models. They do not certify legal interpretation, facts, legislative applicability, or source transcription."
+    }
+  ]
+}

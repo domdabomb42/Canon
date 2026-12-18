@@ -1,0 +1,32 @@
+[
+  {
+    "blocker": null,
+    "choice": "Whether best interpreter gives custom preference or evidentiary weight.",
+    "clause": "c27.main",
+    "outcome_comparison": "not_performed"
+  },
+  {
+    "blocker": null,
+    "choice": "Priority of shared quasi-domicile and the mother's home when parental domiciles differ.",
+    "clause": "c101.p1",
+    "outcome_comparison": "not_performed"
+  },
+  {
+    "blocker": null,
+    "choice": "Priority of birthplace and discovery place if transient and abandoned-child descriptions overlap.",
+    "clause": "c101.p2",
+    "outcome_comparison": "not_performed"
+  },
+  {
+    "blocker": null,
+    "choice": "Whether spouses with different home kinds at one place have a common home.",
+    "clause": "c104.main",
+    "outcome_comparison": "performed_constructive_lean_probe"
+  },
+  {
+    "blocker": "The local witness does not identify the content and scope of every contrary law or statute permitted by cc.164 and 176. The c.158 reference to cc.178-179 also has unresolved office-effect scope in a presentation procedure. Ordinary, compromise, and identified-rule routes are modeled conditionally, but no source-grounded proof covers every exceptional procedure.",
+    "choice": null,
+    "clause": "c158.p2",
+    "outcome_comparison": "not_performed"
+  }
+]

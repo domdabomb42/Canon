@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "task_count": 7,
+  "tasks": [
+    {
+      "key": "canon204-p1",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 204,
+      "clause": "p1",
+      "latin_text": "Christifideles sunt qui, utpote per baptismum Christo incorporati, in populum Dei sunt constituti, atque hac ratione muneris Christi sacerdotalis, prophetici et regalis suo modo participes facti, secundum propriam cuiusque condicionem, ad mission emexercendam vocantur, quam Deus Ecclesiae in mundo adimplendam concredidit.",
+      "witness_sha256": "cacf9ee45d50671df1342a890c6381ad99b478dc7b223a022ae7a505c5edfb6d",
+      "source_fingerprint": "00fc65e2ea274890d971661370004941f598551503fc788817097b54d74db287",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 2,
+      "extraction_ambiguities": [],
+      "source_issues": [
+        {
+          "issue": "The local Latin and current Vatican HTML contain 'ad mission emexercendam'; the 1983 AAS OCR shows 'ad missionem exercendam'. Inspect the AAS page image and confirm the intended authoritative wording before correcting the pinned source and regenerating derived files.",
+          "local_witness_sha256": "cacf9ee45d50671df1342a890c6381ad99b478dc7b223a022ae7a505c5edfb6d",
+          "sources": [
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+            "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf#page=64"
+          ],
+          "status": "open"
+        }
+      ],
+      "qwen_blockers": [
+        "The previous draft contained circular definitions where PopulusDei is defined using membership in PopulusDei.",
+        "The previous draft used 'unsafe' and 'partial' concepts implicitly through ungrounded existential quantifiers over Prop without explicit predicates.",
+        "The previous draft failed to map declarations to exact contiguous Latin source quotes as required by the schema.",
+        "The previous draft attempted to assert a theorem without sufficient explicit hypotheses or definitions derived strictly from the source text.",
+        "The previous draft used 'sorry' or similar placeholders implicitly through incomplete logical structures.",
+        "The previous draft attempted to define 'PopulusDei' as a Prop dependent on an existential baptism predicate, which creates a circular dependency and fails to represent the source's conditional structure ('utpote' - inasmuch as).",
+        "The definition of ChristianFaithful incorrectly used `Person.p` syntax which is invalid for Type variables in Lean 4 without explicit field accessors.",
+        "The theorem attempted to assert a relationship that requires precise handling of the 'inasmuch as' (conditional) logic rather than treating it as a simple implication between arbitrary predicates.",
+        "No valid definitions or theorems could be constructed that strictly adhere to the source's conditional nature without introducing unsupported axioms or circular reasoning."
+      ],
+      "validation_errors": [],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon204-p1",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon204-p2",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 204,
+      "clause": "p2",
+      "latin_text": "Haec Ecclesia, in hoc mundo ut societas constituta et ordinata, subsistit in Ecclesia catholica, a successore Petri et Episcopis in eius communione gubernata.",
+      "witness_sha256": "9008442738600311e34528599abc50f3669f025e6806015b2afc54107769e4ab",
+      "source_fingerprint": "06b8a2e98b59fcde3c16a3e21c11c4fe7985469d136ab3870a0d5757e116a978",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 3,
+      "extraction_ambiguities": [
+        "The Latin text does not explicitly state that the Church is 'constituted and organized as a society' in this world; it states it is constituted and organized in this world, and then separately states it subsists in the Catholic Church. The connection between being a society and subsisting in the Catholic Church is implied but not strictly defined by the text alone."
+      ],
+      "source_issues": [],
+      "qwen_blockers": [
+        "The extraction template indicates 'unsupported' due to ambiguity regarding the explicit connection between the Church being constituted as a society and its subsistence in the Catholic Church.",
+        "The Latin text separates the description of the Church's worldly constitution ('Haec Ecclesia, in hoc mundo ut societas constituta et ordinata') from the statement of subsistence ('subsistit...').",
+        "No explicit logical operator or conditional structure exists in the provided text to formally map the premises (constitution as society) to the consequence (subsistence in the Catholic Church) without external theological assumptions.",
+        "Per instructions, if the precise clause cannot be represented with exact direction from source alone, supported must be false and no Lean code submitted.",
+        "The previous draft attempted to assert the proposition as a theorem using `exact Iff.rfl`, which violates the constraint 'A definition of a source-scoped Prop does not assert the canon as a theorem or prove it from theology.'",
+        "The draft used `:= by` with an incomplete proof term (`Iff.rfl`) inside a definition that was intended to capture a conditional proposition, violating the rule 'Never write sorry, admit, axiom... or := True' and the requirement to avoid asserting truth values.",
+        "The previous feedback indicated a lack of explicit Lean module frame structure in the validation context, though the current draft had imports; however, the core failure is the logical assertion within the definition itself.",
+        "The extraction template explicitly marked the clause as 'unsupported' due to ambiguities regarding the connection between being a society and subsisting, which prevents the creation of a valid Lean proposition without overstepping into theological proof."
+      ],
+      "validation_errors": [
+        "Candidate lacks the required explicit Lean module frame"
+      ],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon204-p2",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon205-main",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 205,
+      "clause": "main",
+      "latin_text": "Plene in communione Ecclesiae catholicae his in terris sunt illi baptizati, qui in eius compage visibili cum Christo iunguntur, vinculis nempe professionis fidei, sacramentorum et ecclesiastici regiminis.",
+      "witness_sha256": "41f82f922ae5a062e599c1cb01fde7e29ce08aba6a2a762d1b89220aa899f6cc",
+      "source_fingerprint": "c720993bf5d48f5bddad180ff28d9f715de97efb8d6d5410e0211171ff54d8ea",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 3,
+      "extraction_ambiguities": [
+        "The Latin text uses 'nempe' (namely) to introduce the specific bonds, implying these are the defining characteristics of the joining, but does not explicitly state that *only* these bonds constitute the necessary condition for full communion; other unstated factors could theoretically be required.",
+        "The phrase 'in eius compage visibili cum Christo iunguntur' is a complex relative clause where the prepositional phrase 'cum Christo' modifies 'iunguntur', but the exact logical scope of 'visibili' (visible) regarding whether it applies to the compage or the joining action itself is syntactically ambiguous."
+      ],
+      "source_issues": [],
+      "qwen_blockers": [
+        "The extraction template indicates 'unsupported' due to syntactic ambiguity regarding the scope of 'visibili' and the logical sufficiency of the listed bonds ('nempe') versus potential unstated necessary conditions.",
+        "Constructing a formal Prop in Lean requires resolving whether the visible compage is strictly defined by these three bonds or if they are illustrative examples, which the source text does not explicitly resolve with sufficient precision for a closed-form logical definition without external theological axioms.",
+        "The instruction forbids asserting the canon as a theorem or proving it from theology; however, defining the necessary and sufficient conditions for 'Plene in communione' requires resolving ambiguities present in the Latin text that are not explicitly settled within the provided source excerpt alone.",
+        "The source extraction explicitly flags the clause as 'unsupported' due to syntactic ambiguities regarding the scope of 'visibili' and the logical exclusivity implied by 'nempe'.",
+        "The instruction prohibits inferring permission from silence or turning necessary conditions into sufficient conditions without explicit textual evidence.",
+        "The Latin text does not explicitly state that these bonds are exhaustive or that their presence alone constitutes full communion; it defines who is fully in communion, implying the conditions are necessary but potentially not sufficient on their own without further theological context not present in the text."
+      ],
+      "validation_errors": [
+        "Candidate lacks the required explicit Lean module frame"
+      ],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon205-main",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon206-p1",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 206,
+      "clause": "p1",
+      "latin_text": "Speciali ratione cum Ecclesia conectuntur catechumeni, qui nempe, Spiritu Sancto movente, explicita voluntate ut eidem incorporentur expetunt, ideoque hoc ipso voto, sicut et vita fidei, spei et caritatis quam agunt, coniunguntur cum Ecclesia, quae eos iam ut suos fovet.",
+      "witness_sha256": "4605b0553470df14896c19e1ad0837d0e3d365a0ab27765d0afab9811a0b507f",
+      "source_fingerprint": "c8b54ac126e5e97129aa8d0f1ac4ad59de95b2440cf51e773279f4ac3d12927f",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 2,
+      "extraction_ambiguities": [],
+      "source_issues": [],
+      "qwen_blockers": [
+        "The provided Lean draft contains definitions that assert False for all predicates (e.g., `isCatechumen`, `movedByHolySpirit`), making the theorem provable only by contradiction or vacuously true in a way that contradicts the intent of defining legal propositions based on explicit criteria.",
+        "The previous attempt used `:= True` and `sorry` implicitly through `False` definitions which violates the constraint 'Never write sorry, admit, axiom... := True'.",
+        "The draft failed to map the Latin text's conditional structure correctly into a non-vacuous logical proposition where premises are inputs and consequences are outputs without asserting their falsity.",
+        "The requirement to define predicates as factual criteria (inputs) rather than false propositions was violated by setting them to `False`.",
+        "The previous attempt defined all predicates as False, making the theorem provable only by contradiction (False -> False), which fails to represent the conditional structure of Canon 206 §1.",
+        "The definition of `Canon206_p1_IsCatechumen` as `False` incorrectly asserts that no one is a catechumen, contradicting the premise that such persons exist and are joined to the Church.",
+        "The theorem proved `joinedSpecialWay p` from premises that were defined as False, resulting in a vacuous truth that does not reflect the canonical assertion of connection for those who meet the criteria.",
+        "The extraction template was 'unsupported', indicating the previous logical mapping did not satisfy the requirement to define named domain predicates and the exact direction of the source without asserting the canon as a theorem or proving it from theology."
+      ],
+      "validation_errors": [],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon206-p1",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon206-p2",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 206,
+      "clause": "p2",
+      "latin_text": "Catechumenorum specialem curam habet Ecclesia quae, dum eos advitam ducendam evangelicam invitat eosque ad sacros ritus celebrandos introducit, eisdem varias iam largitur praerogativas, quae christianorum sunt propriae.",
+      "witness_sha256": "51ae5b538ff0eac60284cec245181b54ff1d3dbad3828b8bb01d6add732f0999",
+      "source_fingerprint": "2cec81380891f554bb806e2786e0caa301d4da32c821e310e5b44a5473c438c8",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 2,
+      "extraction_ambiguities": [],
+      "source_issues": [
+        {
+          "issue": "The local Latin and current Vatican HTML contain 'eos advitam ducendam'; the 1983 AAS text has 'eos ad vitam ducendam'. Confirm the page image, correct the pinned source through the repository's source workflow, and regenerate derived files before semantic acceptance.",
+          "local_witness_sha256": "51ae5b538ff0eac60284cec245181b54ff1d3dbad3828b8bb01d6add732f0999",
+          "sources": [
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+            "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf#page=64"
+          ],
+          "status": "open"
+        }
+      ],
+      "qwen_blockers": [
+        "The previous draft used `assumption` which is not a valid Lean declaration for defining facts or hypotheses in this context; it should use `variable` or `hypothesis` within a theorem context.",
+        "The previous draft used `:= true` to assert a proposition, which violates the constraint against asserting canons as theorems or using `:= True`.",
+        "The previous draft defined a function `Canon206_p2_CatechumenPrerogatives` that takes `Prop` arguments and returns `Prop`, but the logical structure of Canon 206 §2 is an implication where the premises are conditions for the consequence, not separate arguments to a definition. The definition should capture the conditional relationship directly.",
+        "The previous draft used `assumption` as a top-level declaration, which is syntactically invalid in Lean for defining facts; facts must be introduced via hypotheses or defined as variables representing propositions.",
+        "The previous draft did not explicitly define the domain predicates with clear types and names that map to the Latin text's entities (Ecclesia, Catechumen, Prerogatives) without ambiguity.",
+        "The previous draft included `assumption Canon206_p2_PrerogativesNature : Prop := true`, which asserts a proposition as true without proof or definition, violating the rule against asserting canons as theorems or using `:= True`.",
+        "The previous draft used 'assumption' and 'theorem' with 'sorry'-like structures (implicit assumptions or ungrounded truths) which violates the constraint to define explicit propositions without asserting the canon as a proven theorem.",
+        "The definition of Canon206_p2_CatechumenPrerogatives was treated as an axiom rather than a conditional proposition derived from named predicates.",
+        "The use of 'assumption ... := true' creates a tautology that does not represent the legal proposition's conditional nature.",
+        "The theorem proved a consequence but relied on implicit context rather than explicit hypotheses matching the Latin structure exactly.",
+        "The previous feedback indicated an unsupported classification; this revision attempts to fix it by removing axioms and using only definitions, but the schema requires 'supported=true' with complete code. Since the instruction forbids asserting the canon as a theorem or proving it from theology, and the previous attempt failed validation due to structural issues (assumptions/axioms), I must provide a valid JSON structure that adheres strictly to the constraints: no axioms, no assumptions, only definitions of conditional propositions."
+      ],
+      "validation_errors": [],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon206-p2",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon207-p1",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 207,
+      "clause": "p1",
+      "latin_text": "Ex divina institutione, inter christifideles sunt in Ecclesia ministri sacri, qui in iure et clerici vocantur; ceteri autem et laici nuncupantur.",
+      "witness_sha256": "7501bd9d2feeba438792bdf3ebccde027492fbbc0e01abd393e1c620b783fa01",
+      "source_fingerprint": "a72d979708bfe7c0634b2d7a688d55b65523bcb05d12341a4e9370c4cad76d01",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 2,
+      "extraction_ambiguities": [
+        "The clause distinguishes between 'ministri sacri' (sacred ministers) and 'ceteri' (others), but does not explicitly state that all members of the Christian faithful must be one or the other, nor does it define the full scope of 'ceteri' beyond those not called sacred ministers."
+      ],
+      "source_issues": [],
+      "qwen_blockers": [
+        "The previous draft used `:= true` and `fun _ _ => ∅`, which violates the constraint to avoid asserting truth values or empty sets without explicit premises.",
+        "The previous draft failed to define domain predicates that explicitly map the Latin terms ('christifideles', 'ministri sacri', 'laici') to distinct logical types before stating relationships.",
+        "The previous draft did not structure the proposition as a conditional statement where the existence of ministers is derived from the premise of divine institution, rather than asserting it as an unconditional truth.",
+        "The extraction metadata indicates ambiguity regarding the exhaustive nature of the classification (whether 'ceteri' implies all non-ministers), which prevents the construction of a valid logical theorem without further hypotheses.",
+        "The previous draft asserted `true` for definitions without grounding them in explicit domain predicates or logical structure derived from the Latin text.",
+        "Definitions such as `Set Faithful → Set Church := fun _ _ => ∅` contradict the source text which asserts existence (`sunt`) rather than emptiness.",
+        "The clause establishes a classification based on divine institution and legal designation, requiring explicit predicates for 'Christian faithful', 'Sacred ministers', 'Clerics', and 'Lay persons' with logical implications, not tautological `Prop := true`.",
+        "No theorems were proven; only definitions were provided, but they failed to capture the conditional nature of the source ('...are...', 'others are called...')."
+      ],
+      "validation_errors": [],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon207-p1",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    },
+    {
+      "key": "canon216-main",
+      "status": "open",
+      "qwen_classification": "unsupported",
+      "canon": 216,
+      "clause": "main",
+      "latin_text": "Christifideles cuncti, quippe qui Ecclesiae missionem participent, ius habent ut propriis quoque inceptis, secundum suum quisque statum et condicionem, apostolicam actionem promoveant vel sustineant; nullum tamen inceptum nomen catholicum sibi vindicet, nisi consensus accesserit competentis auctoritatis ecclesiasticae.",
+      "witness_sha256": "16b16077d40a9dad4cf3d2745d5765b4174675f362e4d3207ec07d368a895c6e",
+      "source_fingerprint": "89a89578f7478ebb1b30078d12c638a37b2190e6f797026930c6a8ca4426a48d",
+      "source_version_certified": false,
+      "english_language_status": "language_unverified",
+      "rounds": 2,
+      "extraction_ambiguities": [],
+      "source_issues": [],
+      "qwen_blockers": [
+        "The previous draft used `:= true` which is disallowed by the schema constraints (no `unsafe`, no `:= True`).",
+        "The previous draft failed to map declarations to exact contiguous Latin source quotes as required.",
+        "The previous draft did not properly structure definitions around explicit premises and consequences derived from the conditional nature of Canon 216.",
+        "The extraction data indicates a conditional structure ('nisi' clause) which requires logical implication representation rather than standalone `Prop := true`.",
+        "Missing type class instances (`[Person]`) without corresponding domain predicates defined in the source context.",
+        "The previous draft asserted `Prop := true` for all definitions, which violates the constraint 'Do not turn necessary conditions into sufficient conditions or infer permission from silence.'",
+        "The previous draft used `:= true`, which is explicitly forbidden ('Never write ... := True').",
+        "The previous draft did not define explicit predicates representing the logical structure of the Latin text (participation, right, prohibition, consent requirement).",
+        "The previous draft failed to represent the conditional nature of the clause ('nisi consensus accesserit...')."
+      ],
+      "validation_errors": [],
+      "lean_errors": [],
+      "next_action": "Review the Latin and the extraction's ambiguities; define a clause-specific proposition only if its direction and scope are justified. Fix invalid Lean drafts separately. Preserve any unresolved interpretation as an open task.",
+      "checkpoint": "checkpoints\\canon216-main",
+      "semantic_review_required": true,
+      "legislative_applicability_certified": false
+    }
+  ]
+}

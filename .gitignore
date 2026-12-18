@@ -1,4 +1,9 @@
 .lake/
+review/local_qwen/checkpoints/
+review/local_qwen/events.jsonl
+review/local_qwen/summary.json
+review/local_qwen/summary.md
+review/local_qwen/last_run.json
 __pycache__/
 *.pyc
 .reference-lean-us-law/

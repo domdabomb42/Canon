@@ -1,0 +1,416 @@
+[
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 5,",
+    "source": "c28.main",
+    "source_signals": [
+      "exception"
+    ],
+    "status": "candidate",
+    "target": "c5.p1",
+    "target_signals": [
+      "authority",
+      "exception"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 76, § 1",
+    "source": "c35.main",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "permission"
+    ],
+    "status": "candidate",
+    "target": "c76.p1",
+    "target_signals": [
+      "authority"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 37 et 51",
+    "source": "c55.main",
+    "source_signals": [
+      "deadline",
+      "obligation"
+    ],
+    "status": "candidate",
+    "target": "c37.main",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 37 et 51",
+    "source": "c55.main",
+    "source_signals": [
+      "deadline",
+      "obligation"
+    ],
+    "status": "candidate",
+    "target": "c51.main",
+    "target_signals": [
+      "deadline",
+      "obligation"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 128,",
+    "source": "c57.p3",
+    "source_signals": [
+      "obligation"
+    ],
+    "status": "candidate",
+    "target": "c128.main",
+    "target_signals": [
+      "obligation"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 36, § 1",
+    "source": "c77.main",
+    "source_signals": [
+      "prohibition"
+    ],
+    "status": "candidate",
+    "target": "c36.p1",
+    "target_signals": [
+      "prohibition"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 142, § 2",
+    "source": "c83.p1",
+    "source_signals": [
+      "exception"
+    ],
+    "status": "candidate",
+    "target": "c142.p2",
+    "target_signals": [
+      "deadline",
+      "exception",
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 36, § 1,",
+    "source": "c92.main",
+    "source_signals": [
+      "authority"
+    ],
+    "status": "candidate",
+    "target": "c36.p1",
+    "target_signals": [
+      "prohibition"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 102, § 2,",
+    "source": "c103.main",
+    "source_signals": [
+      "deadline"
+    ],
+    "status": "candidate",
+    "target": "c102.p2",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 105",
+    "source": "c106.main",
+    "source_signals": [
+      "deadline"
+    ],
+    "status": "candidate",
+    "target": "c105.p1",
+    "target_signals": [
+      "authority",
+      "prohibition"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 166,",
+    "source": "c127.p1",
+    "source_signals": [
+      "exception",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c166.p1",
+    "target_signals": [
+      "deadline",
+      "obligation",
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 13, § 2, n. 2",
+    "source": "c136.main",
+    "source_signals": [
+      "authority",
+      "permission"
+    ],
+    "status": "candidate",
+    "target": "c13.p2i2",
+    "target_signals": [
+      "authority"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 119,",
+    "source": "c140.p2",
+    "source_signals": [
+      "authority",
+      "exception"
+    ],
+    "status": "candidate",
+    "target": "c119.main",
+    "target_signals": [
+      "exception"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c165.main",
+    "target_signals": [
+      "deadline",
+      "obligation"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c166.p1",
+    "target_signals": [
+      "deadline",
+      "obligation",
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c167.p1",
+    "target_signals": [
+      "exception",
+      "permission"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c168.main",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c169.main",
+    "target_signals": [
+      "deadline",
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c170.main",
+    "target_signals": [
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c172.p1",
+    "target_signals": [
+      "validity"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c176.main",
+    "target_signals": [
+      "obligation"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c177.p1",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "cann. 165-179",
+    "source": "c158.p2",
+    "source_signals": [
+      "authority",
+      "deadline",
+      "obligation",
+      "prohibition",
+      "validity"
+    ],
+    "status": "candidate",
+    "target": "c179.p1",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 158, § 1 et",
+    "source": "c162.main",
+    "source_signals": [
+      "authority"
+    ],
+    "status": "candidate",
+    "target": "c158.p1",
+    "target_signals": [
+      "deadline",
+      "exception"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 161",
+    "source": "c162.main",
+    "source_signals": [
+      "authority"
+    ],
+    "status": "candidate",
+    "target": "c161.p1",
+    "target_signals": [
+      "deadline"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 149, § 1, et",
+    "source": "c179.p2",
+    "source_signals": [
+      "deadline",
+      "obligation",
+      "prohibition"
+    ],
+    "status": "candidate",
+    "target": "c149.p1",
+    "target_signals": [
+      "obligation"
+    ]
+  },
+  {
+    "basis": "explicit Latin reference plus declaration-name signals; no deontic conclusion",
+    "reference": "can. 177, § 1",
+    "source": "c183.p2",
+    "source_signals": [
+      "deadline"
+    ],
+    "status": "candidate",
+    "target": "c177.p1",
+    "target_signals": [
+      "deadline"
+    ]
+  }
+]

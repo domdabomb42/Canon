@@ -1,0 +1,74 @@
+﻿
+==================== architecture-design.md ====================
+
+# Stage 3D architecture design
+
+Status: design proposal, not implemented law or certified source transcription. Stage 3 supplies identities, events, relations, and evidence carriers. Stage 4 defines legal judgments and inference. Stage 5 selects applicable legislative versions. No Stage 3 relation alone establishes validity, liceity, obligation, or law in force.
+
+## Choice
+
+Use a typed, relational ontology with opaque identifiers and time-indexed facts. Preserve existing `Person`, `JuridicPerson`, `Office`, `JuridicAct`, and `CanonRef` through adapters. Separate physical-person identity from juridic-person identity; an institution can be associated with a juridic person without equating them. Membership, ordination, office holding, territorial residence, delegation, marriage, and kinship are relations with start/end events and provenance. Do not encode them as exclusive role constructors.
+
+Proposed module DAG: `Core/Identity` → `Core/Time` → `Core/Subjects` → `Core/Relations` → `Core/Acts` → `Core/Evidence`; independent `Sources/Identity` holds provision and instrument keys. `Core/Standards` provides context-indexed standards only. Stage 4 imports these modules; Stage 5 imports source identities and Stage 4 judgments. Core modules never import particular canons.
+
+Representative signatures (proposed): `structure PhysicalPersonId`; `structure JuridicPersonId`; `inductive SubjectId | physical : PhysicalPersonId → SubjectId | juridic : JuridicPersonId → SubjectId`; `structure Instant`; `structure Interval`; `structure EventId`; `structure ActId`; `structure OfficeId`; `structure TerritoryId`; `structure InstitutionId`; `structure InstrumentId`; `structure ProvisionId where instrument : InstrumentId; canon : Nat; paragraph : Option Nat; item : Option Nat`; `OfficeHeld : PhysicalPersonId → OfficeId → Instant → Prop`; `MemberOf : SubjectId → InstitutionId → Instant → Prop`; `RelatedByBlood : PhysicalPersonId → PhysicalPersonId → Nat → Prop`; `ActParticipant : ActId → SubjectId → ParticipantRole → Prop`; `EvidenceSupports : EvidenceItem → PropositionKey → Prop`. Keys have decidable equality; legal relations need not be decidable.
+
+An objective proposition `P : Prop`, a document supporting `P`, a tribunal's finding that `P`, and a Stage 4 judgment derived using `P` are four distinct objects. Evidence is an append-only collection of positive and negative claims with provenance. Conflicting claims do not yield `P ∧ ¬P`; Stage 4 may suspend a conclusion or apply a reviewed burden and presumption. `LocalJudgments.Evidence` remains useful for finite case exercises but is not the objective truth type.
+
+Compare three designs: (A) all Boolean predicates are executable but collapse unknown into false and make contextual standards unsafe; (B) one global `Prop` theory is expressive but permits accidental inconsistency and obscures evidence; (C) typed relations plus separate evidence and judgment layers give expressiveness and local proof obligations, at the cost of explicit adapters and less automatic computation. Choose C. A decidable finite projection can support automated checks without claiming all legal judgments are decidable.
+
+## Examples and invariants
+
+Age is derived from birth event and calendar reckoning, not stored as an unqualified Nat. A capacity judgment requires an instant and the relevant provision. Kinship is a symmetric degree relation only when the supplied genealogy and canonical counting method warrant it; `Kinship`'s existing arithmetic is retained as a local model. A marriage act links two physical persons, consent and celebration events; an impediment is a context-indexed relation, while nullity is a Stage 4 judgment. An officeholder's competence requires an office, territory or personal scope, time, and delegation chain. Penal responsibility distinguishes alleged act, imputation facts, excuses, sanction norm, and adjudication; Book VI source versions remain Stage 5 inputs.
+
+Foundational invariants: identifier constructors are injective; interval endpoints are ordered when present; event and act identities are stable; a person cannot be both constructor variants of `SubjectId`; provenance never implies truth; contradictory evidence never proves arbitrary `P`; role overlap remains possible; validity and liceity are independent dimensions. Standards such as `justCause`, `graveCause`, `necessity`, and `competentAuthority` require a typed context including provision, act kind, decision maker, and time.
+
+Source anchors for later review: candidate canons 8, 97, 108–109, 111, 145–196, 1108, 1311–1399, and 1671–1691 in the repository's reconciled inventory. Their source/version status remains preliminary. No rule is inferred merely from a shared variable name.
+
+
+==================== architecture-decisions.json ====================
+
+{"schema_version":1,"stage":"3D","decisions":[{"id":"D1","choice":"typed relational ontology","alternatives":["all Bool","single global Prop theory"],"reason":"preserves unknown facts and contextual scope","status":"proposed"},{"id":"D2","choice":"separate evidence from objective propositions and adjudicated findings","reason":"conflicting testimony must not trivialize proofs","status":"proposed"},{"id":"D3","choice":"time-indexed role, membership, office, and delegation relations","reason":"roles overlap and authority changes","status":"proposed"},{"id":"D4","choice":"opaque code/instrument/provision identities","reason":"canon number alone does not identify a version","status":"proposed"},{"id":"D5","choice":"retain Boolean candidates behind proved finite adapters","reason":"backward compatibility without premature legal certification","status":"proposed"}],"unresolved":["canonical counting and calendar conventions","identity across institutional succession","context-specific meanings of grave cause and necessity","authority and burden for factual findings","precise Stage 5 precedence semantics"]}
+
+
+==================== existing-type-dispositions.json ====================
+
+{"schema_version":1,"dispositions":[{"type":"Person","action":"wrap","reason":"string key lacks typed physical identity"},{"type":"JuridicPerson","action":"wrap","reason":"keep disjoint from physical person"},{"type":"Role","action":"retain","reason":"legacy labels; use time-indexed assignments for new work"},{"type":"RoleAssignment","action":"extend","reason":"add interval, scope, and provenance"},{"type":"Office","action":"wrap","reason":"opaque office identity and officeholder relation"},{"type":"Jurisdiction","action":"deprecate","reason":"key alone cannot express authority scope"},{"type":"JuridicAct","action":"extend","reason":"participants, event time, circumstances"},{"type":"ActStatus","action":"deprecate","reason":"validity and liceity are independent"},{"type":"TimeInterval","action":"replace","reason":"string endpoints lack calendar order"},{"type":"CanonRef","action":"wrap","reason":"add code and instrument identity"},{"type":"Condition","action":"deprecate","reason":"description is not a predicate"},{"type":"Exception","action":"deprecate","reason":"description lacks scope and effect"},{"type":"Dispensation","action":"extend","reason":"needs grant, authority, subject, scope and time"},{"type":"LocalJudgments.Evidence","action":"retain","reason":"finite local case projection, not objective truth"},{"type":"Kinship definitions","action":"retain","reason":"local arithmetic with explicit genealogy inputs"}]}
+
+
+==================== proposed-type-inventory.json ====================
+
+{"schema_version":1,"types":[{"module":"Core.Identity","names":["PhysicalPersonId","JuridicPersonId","SubjectId","InstitutionId","OfficeId","TerritoryId"]},{"module":"Core.Time","names":["CalendarDate","Instant","Interval","Duration","Deadline","BirthEvent"]},{"module":"Core.Relations","names":["MemberOf","OfficeHeld","OrdainedAt","DelegatedBy","RelatedByBlood","MarriedAt"]},{"module":"Core.Acts","names":["ActId","EventId","ParticipantRole","ActParticipant","ActCircumstance"]},{"module":"Core.Evidence","names":["EvidenceItem","PropositionKey","EvidenceSupports","Finding"]},{"module":"Core.Standards","names":["StandardContext","CauseAssessment","NecessityAssessment"]},{"module":"Sources.Identity","names":["InstrumentId","ProvisionId","WitnessId"]}],"representation":{"identifiers":"structure or inductive with DecidableEq","legal_relations":"Prop","finite executable projections":"Bool with proved adapters","evidence":"structure plus support/refutation relations","partial values":"Option or explicit unresolved result","validity_liceity":"separate Stage 4 judgments"}}
+
+
+==================== foundational-proof-obligations.json ====================
+
+{"schema_version":1,"obligations":[{"id":"P1","statement":"physical and juridic SubjectId constructors are disjoint","stage":"3E"},{"id":"P2","statement":"legacy identity adapter round trip on supported keys","stage":"3E"},{"id":"P3","statement":"well-formed intervals have ordered endpoints","stage":"3E"},{"id":"P4","statement":"evidence support and refutation can coexist without deriving an arbitrary objective proposition","stage":"3E"},{"id":"P5","statement":"officeholder and delegation evidence never implies competence without scope premises","stage":"4"},{"id":"P6","statement":"validity does not imply liceity and liceity does not imply validity by type construction","stage":"4"},{"id":"P7","statement":"each migrated Bool adapter agrees with its old rule on its explicitly finite domain","stage":"migration"},{"id":"P8","statement":"version selection requires explicit source and applicability evidence","stage":"5"}],"policy":"No sorry, admit, or local axioms in production proofs."}
+
+
+==================== migration-plan.md ====================
+
+# Stage 3D migration plan
+
+Inventory all 4,135 generated Boolean rules by canon, source provision, argument types, and declared meaning. Keep them compiling unchanged. Group only after reviewing legal context, not by input spelling. First introduce identity and time wrappers with explicit conversion from legacy keys; prove injectivity and round-trip properties on supported values. Then add physical/juridic subjects, membership and role relations, events, acts, evidence and contextual standards. For each candidate, classify: direct finite adapter; requires additional facts; requires Stage 4 judgment; requires Stage 5 version selection; source or interpretation unresolved.
+
+An adapter must state its domain, supplied assumptions, selected provision witness, and equivalence theorem between the old Bool result and a decidable projection of the new relation. No adapter promotes a Boolean candidate into a certified legal theorem. Keep existing Canon 4, preliminary age, kinship, Foundations, and cross-canon interaction proofs as regression examples. Migrate by provision family, then by canon, only after source collation and canonical review. Record gaps rather than inventing inputs. Stage 3E implements the foundational modules only; Stage 4 and Stage 5 remain separate milestones.
+
+
+==================== architecture-review-checklist.md ====================
+
+# Stage 3D review checklist
+
+- [ ] Qualified canonical review of identities, statuses, scope, and example source readings.
+- [ ] Every proposed declaration has a module owner, imports, and a domain invariant.
+- [ ] Physical and juridic persons cannot be conflated; overlapping roles remain expressible.
+- [ ] Time and territorial or personal scope are explicit where needed.
+- [ ] Objective facts, supporting evidence, findings, and judgments are separate.
+- [ ] Conflicting evidence cannot prove arbitrary propositions.
+- [ ] Validity, liceity, permission, duty, right, and competence remain distinct.
+- [ ] Contextual standards cannot be unified by variable-name coincidence.
+- [ ] Every Boolean adapter has a stated finite domain and proof obligation.
+- [ ] Stage 4 and Stage 5 imports do not leak into Stage 3 modules.
+- [ ] Historical source witnesses and unresolved versions are not silently selected.
+- [ ] No production Lean changes or legal certification are inferred from this design.
+

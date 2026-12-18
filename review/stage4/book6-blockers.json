@@ -1,0 +1,3511 @@
+{
+  "scope": "Book VI canons 1311-1399; 1983 archive and 2021 replacement witnesses kept distinct",
+  "mathematical_blockers": [
+    {
+      "stable_id": "CIC:1311:p1@archive-8a85a5ec741d",
+      "canon": 1311,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1311:p2@archive-8a85a5ec741d",
+      "canon": 1311,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1312:p1@archive-8a85a5ec741d",
+      "canon": 1312,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1312:p1i1@archive-8a85a5ec741d",
+      "canon": 1312,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1312:p1i2@archive-8a85a5ec741d",
+      "canon": 1312,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1312:p2@archive-8a85a5ec741d",
+      "canon": 1312,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1312:p3@archive-8a85a5ec741d",
+      "canon": 1312,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1313:p1@archive-8a85a5ec741d",
+      "canon": 1313,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1313:p2@archive-8a85a5ec741d",
+      "canon": 1313,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1314:main@archive-8a85a5ec741d",
+      "canon": 1314,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p1@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p2@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p2i1@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p2i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p2i2@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p2i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p2i3@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p2i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1315:p3@archive-8a85a5ec741d",
+      "canon": 1315,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1316:main@archive-8a85a5ec741d",
+      "canon": 1316,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1317:main@archive-8a85a5ec741d",
+      "canon": 1317,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1318:main@archive-8a85a5ec741d",
+      "canon": 1318,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1319:p1@archive-8a85a5ec741d",
+      "canon": 1319,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1319:p2@archive-8a85a5ec741d",
+      "canon": 1319,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1320:main@archive-8a85a5ec741d",
+      "canon": 1320,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1321:p1@archive-8a85a5ec741d",
+      "canon": 1321,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1321:p2@archive-8a85a5ec741d",
+      "canon": 1321,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1321:p3@archive-8a85a5ec741d",
+      "canon": 1321,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1321:p4@archive-8a85a5ec741d",
+      "canon": 1321,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1322:main@archive-8a85a5ec741d",
+      "canon": 1322,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:main@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini1@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini2@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini3@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini4@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini5@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini6@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini6",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1323:maini7@archive-8a85a5ec741d",
+      "canon": 1323,
+      "clause": "maini7",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i1@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i2@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i3@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i4@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i5@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i6@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i6",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i7@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i7",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i8@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i8",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i9@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i9",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p1i10@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p1i10",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p2@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1324:p3@archive-8a85a5ec741d",
+      "canon": 1324,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1325:main@archive-8a85a5ec741d",
+      "canon": 1325,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p1@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p1i1@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p1i2@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p1i3@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p1i4@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p1i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p2@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1326:p3@archive-8a85a5ec741d",
+      "canon": 1326,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1327:main@archive-8a85a5ec741d",
+      "canon": 1327,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1328:p1@archive-8a85a5ec741d",
+      "canon": 1328,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1328:p2@archive-8a85a5ec741d",
+      "canon": 1328,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1329:p1@archive-8a85a5ec741d",
+      "canon": 1329,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1329:p2@archive-8a85a5ec741d",
+      "canon": 1329,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1330:main@archive-8a85a5ec741d",
+      "canon": 1330,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i1@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i2@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i3@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i4@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i5@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p1i6@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p1i6",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2i1@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2i2@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2i3@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2i4@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1331:p2i5@archive-8a85a5ec741d",
+      "canon": 1331,
+      "clause": "p2i5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1332:p1@archive-8a85a5ec741d",
+      "canon": 1332,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1332:p2@archive-8a85a5ec741d",
+      "canon": 1332,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1332:p3@archive-8a85a5ec741d",
+      "canon": 1332,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p1@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p1i1@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p1i2@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p1i3@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p2@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p3@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p3i1@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p3i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p3i2@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p3i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p3i3@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p3i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1333:p4@archive-8a85a5ec741d",
+      "canon": 1333,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1334:p1@archive-8a85a5ec741d",
+      "canon": 1334,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1334:p2@archive-8a85a5ec741d",
+      "canon": 1334,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1335:p1@archive-8a85a5ec741d",
+      "canon": 1335,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1335:p2@archive-8a85a5ec741d",
+      "canon": 1335,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p1@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p2@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p2i1@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p2i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p2i2@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p2i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i1@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i2@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i3@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i4@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i5@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i6@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i6",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p3i7@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p3i7",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4i1@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4i2@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4i3@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4i4@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4i4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p4i5@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p4i5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1336:p5@archive-8a85a5ec741d",
+      "canon": 1336,
+      "clause": "p5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1337:p1@archive-8a85a5ec741d",
+      "canon": 1337,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1337:p2@archive-8a85a5ec741d",
+      "canon": 1337,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1338:p1@archive-8a85a5ec741d",
+      "canon": 1338,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1338:p2@archive-8a85a5ec741d",
+      "canon": 1338,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1338:p3@archive-8a85a5ec741d",
+      "canon": 1338,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1338:p4@archive-8a85a5ec741d",
+      "canon": 1338,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1338:p5@archive-8a85a5ec741d",
+      "canon": 1338,
+      "clause": "p5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1339:p1@archive-8a85a5ec741d",
+      "canon": 1339,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1339:p2@archive-8a85a5ec741d",
+      "canon": 1339,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1339:p3@archive-8a85a5ec741d",
+      "canon": 1339,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1339:p4@archive-8a85a5ec741d",
+      "canon": 1339,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1339:p5@archive-8a85a5ec741d",
+      "canon": 1339,
+      "clause": "p5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1340:p1@archive-8a85a5ec741d",
+      "canon": 1340,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1340:p2@archive-8a85a5ec741d",
+      "canon": 1340,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1340:p3@archive-8a85a5ec741d",
+      "canon": 1340,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1341:main@archive-8a85a5ec741d",
+      "canon": 1341,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1342:p1@archive-8a85a5ec741d",
+      "canon": 1342,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1342:p2@archive-8a85a5ec741d",
+      "canon": 1342,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1342:p3@archive-8a85a5ec741d",
+      "canon": 1342,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1343:main@archive-8a85a5ec741d",
+      "canon": 1343,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1344:main@archive-8a85a5ec741d",
+      "canon": 1344,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1344:maini1@archive-8a85a5ec741d",
+      "canon": 1344,
+      "clause": "maini1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1344:maini2@archive-8a85a5ec741d",
+      "canon": 1344,
+      "clause": "maini2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1344:maini3@archive-8a85a5ec741d",
+      "canon": 1344,
+      "clause": "maini3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1345:main@archive-8a85a5ec741d",
+      "canon": 1345,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1346:p1@archive-8a85a5ec741d",
+      "canon": 1346,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1346:p2@archive-8a85a5ec741d",
+      "canon": 1346,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1347:p1@archive-8a85a5ec741d",
+      "canon": 1347,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1347:p2@archive-8a85a5ec741d",
+      "canon": 1347,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1348:main@archive-8a85a5ec741d",
+      "canon": 1348,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1349:main@archive-8a85a5ec741d",
+      "canon": 1349,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1350:p1@archive-8a85a5ec741d",
+      "canon": 1350,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1350:p2@archive-8a85a5ec741d",
+      "canon": 1350,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1351:main@archive-8a85a5ec741d",
+      "canon": 1351,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1352:p1@archive-8a85a5ec741d",
+      "canon": 1352,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1352:p2@archive-8a85a5ec741d",
+      "canon": 1352,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1353:main@archive-8a85a5ec741d",
+      "canon": 1353,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1354:p1@archive-8a85a5ec741d",
+      "canon": 1354,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1354:p2@archive-8a85a5ec741d",
+      "canon": 1354,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1354:p3@archive-8a85a5ec741d",
+      "canon": 1354,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p1@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p1i1@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p1i2@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p2@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p2i1@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p2i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p2i2@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p2i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1355:p2i3@archive-8a85a5ec741d",
+      "canon": 1355,
+      "clause": "p2i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1356:p1@archive-8a85a5ec741d",
+      "canon": 1356,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@archive-8a85a5ec741d",
+      "canon": 1356,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1356:p1i2@archive-8a85a5ec741d",
+      "canon": 1356,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1356:p1i3@archive-8a85a5ec741d",
+      "canon": 1356,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1356:p2@archive-8a85a5ec741d",
+      "canon": 1356,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1357:p1@archive-8a85a5ec741d",
+      "canon": 1357,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1357:p2@archive-8a85a5ec741d",
+      "canon": 1357,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1357:p3@archive-8a85a5ec741d",
+      "canon": 1357,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1358:p1@archive-8a85a5ec741d",
+      "canon": 1358,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1358:p2@archive-8a85a5ec741d",
+      "canon": 1358,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1359:main@archive-8a85a5ec741d",
+      "canon": 1359,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1360:main@archive-8a85a5ec741d",
+      "canon": 1360,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1361:p1@archive-8a85a5ec741d",
+      "canon": 1361,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1361:p2@archive-8a85a5ec741d",
+      "canon": 1361,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1361:p3@archive-8a85a5ec741d",
+      "canon": 1361,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1361:p4@archive-8a85a5ec741d",
+      "canon": 1361,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p1@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p1i1@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p1i2@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p1i3@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p2@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1362:p3@archive-8a85a5ec741d",
+      "canon": 1362,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1363:p1@archive-8a85a5ec741d",
+      "canon": 1363,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1363:p2@archive-8a85a5ec741d",
+      "canon": 1363,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1364:p1@archive-8a85a5ec741d",
+      "canon": 1364,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1364:p2@archive-8a85a5ec741d",
+      "canon": 1364,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1365:main@archive-8a85a5ec741d",
+      "canon": 1365,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1366:main@archive-8a85a5ec741d",
+      "canon": 1366,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1367:main@archive-8a85a5ec741d",
+      "canon": 1367,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1368:main@archive-8a85a5ec741d",
+      "canon": 1368,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1369:main@archive-8a85a5ec741d",
+      "canon": 1369,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1370:p1@archive-8a85a5ec741d",
+      "canon": 1370,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1370:p2@archive-8a85a5ec741d",
+      "canon": 1370,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1370:p3@archive-8a85a5ec741d",
+      "canon": 1370,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p1@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p2@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p3@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p4@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p5@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1371:p6@archive-8a85a5ec741d",
+      "canon": 1371,
+      "clause": "p6",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1372:main@archive-8a85a5ec741d",
+      "canon": 1372,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1372:maini1@archive-8a85a5ec741d",
+      "canon": 1372,
+      "clause": "maini1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1372:maini2@archive-8a85a5ec741d",
+      "canon": 1372,
+      "clause": "maini2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1373:main@archive-8a85a5ec741d",
+      "canon": 1373,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1374:main@archive-8a85a5ec741d",
+      "canon": 1374,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1375:p1@archive-8a85a5ec741d",
+      "canon": 1375,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1375:p2@archive-8a85a5ec741d",
+      "canon": 1375,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p1@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p1i1@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p1i2@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p2@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p2i1@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p2i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1376:p2i2@archive-8a85a5ec741d",
+      "canon": 1376,
+      "clause": "p2i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1377:p1@archive-8a85a5ec741d",
+      "canon": 1377,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1377:p2@archive-8a85a5ec741d",
+      "canon": 1377,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1378:p1@archive-8a85a5ec741d",
+      "canon": 1378,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1378:p2@archive-8a85a5ec741d",
+      "canon": 1378,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p1@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p1i1@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p1i2@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p2@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p3@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p4@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p4",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1379:p5@archive-8a85a5ec741d",
+      "canon": 1379,
+      "clause": "p5",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1380:main@archive-8a85a5ec741d",
+      "canon": 1380,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1381:main@archive-8a85a5ec741d",
+      "canon": 1381,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1382:p1@archive-8a85a5ec741d",
+      "canon": 1382,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1382:p2@archive-8a85a5ec741d",
+      "canon": 1382,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1383:main@archive-8a85a5ec741d",
+      "canon": 1383,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1384:main@archive-8a85a5ec741d",
+      "canon": 1384,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1385:main@archive-8a85a5ec741d",
+      "canon": 1385,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1386:p1@archive-8a85a5ec741d",
+      "canon": 1386,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1386:p2@archive-8a85a5ec741d",
+      "canon": 1386,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1386:p3@archive-8a85a5ec741d",
+      "canon": 1386,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1387:main@archive-8a85a5ec741d",
+      "canon": 1387,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1388:p1@archive-8a85a5ec741d",
+      "canon": 1388,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1388:p2@archive-8a85a5ec741d",
+      "canon": 1388,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1389:main@archive-8a85a5ec741d",
+      "canon": 1389,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1390:p1@archive-8a85a5ec741d",
+      "canon": 1390,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1390:p2@archive-8a85a5ec741d",
+      "canon": 1390,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1390:p3@archive-8a85a5ec741d",
+      "canon": 1390,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1391:main@archive-8a85a5ec741d",
+      "canon": 1391,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1391:maini1@archive-8a85a5ec741d",
+      "canon": 1391,
+      "clause": "maini1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1391:maini2@archive-8a85a5ec741d",
+      "canon": 1391,
+      "clause": "maini2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1391:maini3@archive-8a85a5ec741d",
+      "canon": 1391,
+      "clause": "maini3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1392:main@archive-8a85a5ec741d",
+      "canon": 1392,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1393:p1@archive-8a85a5ec741d",
+      "canon": 1393,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1393:p2@archive-8a85a5ec741d",
+      "canon": 1393,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1394:p1@archive-8a85a5ec741d",
+      "canon": 1394,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1394:p2@archive-8a85a5ec741d",
+      "canon": 1394,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1395:p1@archive-8a85a5ec741d",
+      "canon": 1395,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1395:p2@archive-8a85a5ec741d",
+      "canon": 1395,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1395:p3@archive-8a85a5ec741d",
+      "canon": 1395,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1396:main@archive-8a85a5ec741d",
+      "canon": 1396,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1397:p1@archive-8a85a5ec741d",
+      "canon": 1397,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1397:p2@archive-8a85a5ec741d",
+      "canon": 1397,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1397:p3@archive-8a85a5ec741d",
+      "canon": 1397,
+      "clause": "p3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1398:p1@archive-8a85a5ec741d",
+      "canon": 1398,
+      "clause": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1398:p1i1@archive-8a85a5ec741d",
+      "canon": 1398,
+      "clause": "p1i1",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1398:p1i2@archive-8a85a5ec741d",
+      "canon": 1398,
+      "clause": "p1i2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1398:p1i3@archive-8a85a5ec741d",
+      "canon": 1398,
+      "clause": "p1i3",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1398:p2@archive-8a85a5ec741d",
+      "canon": 1398,
+      "clause": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1399:main@archive-8a85a5ec741d",
+      "canon": 1399,
+      "clause": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped."
+    },
+    {
+      "stable_id": "CIC:1311:p1@CIC:1311:whole:pascite_gregem_dei_2021",
+      "canon": 1311,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1311:p1."
+    },
+    {
+      "stable_id": "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021",
+      "canon": 1311,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1311:p2."
+    },
+    {
+      "stable_id": "CIC:1312:p1@CIC:1312:whole:pascite_gregem_dei_2021",
+      "canon": 1312,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1312:p1."
+    },
+    {
+      "stable_id": "CIC:1312:p1i1@CIC:1312:whole:pascite_gregem_dei_2021",
+      "canon": 1312,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1312:p1i1."
+    },
+    {
+      "stable_id": "CIC:1312:p1i2@CIC:1312:whole:pascite_gregem_dei_2021",
+      "canon": 1312,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1312:p1i2."
+    },
+    {
+      "stable_id": "CIC:1312:p2@CIC:1312:whole:pascite_gregem_dei_2021",
+      "canon": 1312,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1312:p2."
+    },
+    {
+      "stable_id": "CIC:1312:p3@CIC:1312:whole:pascite_gregem_dei_2021",
+      "canon": 1312,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1312:p3."
+    },
+    {
+      "stable_id": "CIC:1315:p1@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p1."
+    },
+    {
+      "stable_id": "CIC:1315:p2@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p2."
+    },
+    {
+      "stable_id": "CIC:1315:p2i1@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p2i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p2i1."
+    },
+    {
+      "stable_id": "CIC:1315:p2i2@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p2i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p2i2."
+    },
+    {
+      "stable_id": "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p2i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p2i3."
+    },
+    {
+      "stable_id": "CIC:1315:p3@CIC:1315:whole:pascite_gregem_dei_2021",
+      "canon": 1315,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1315:p3."
+    },
+    {
+      "stable_id": "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021",
+      "canon": 1316,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1316:main."
+    },
+    {
+      "stable_id": "CIC:1317:main@CIC:1317:whole:pascite_gregem_dei_2021",
+      "canon": 1317,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1317:main."
+    },
+    {
+      "stable_id": "CIC:1318:main@CIC:1318:whole:pascite_gregem_dei_2021",
+      "canon": 1318,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1318:main."
+    },
+    {
+      "stable_id": "CIC:1319:p1@CIC:1319:whole:pascite_gregem_dei_2021",
+      "canon": 1319,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1319:p1."
+    },
+    {
+      "stable_id": "CIC:1319:p2@CIC:1319:whole:pascite_gregem_dei_2021",
+      "canon": 1319,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1319:p2."
+    },
+    {
+      "stable_id": "CIC:1320:main@CIC:1320:whole:pascite_gregem_dei_2021",
+      "canon": 1320,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1320:main."
+    },
+    {
+      "stable_id": "CIC:1321:p3@CIC:1321:whole:pascite_gregem_dei_2021",
+      "canon": 1321,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1321:p3."
+    },
+    {
+      "stable_id": "CIC:1322:main@CIC:1322:whole:pascite_gregem_dei_2021",
+      "canon": 1322,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1322:main."
+    },
+    {
+      "stable_id": "CIC:1323:main@CIC:1323:whole:pascite_gregem_dei_2021",
+      "canon": 1323,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1323:main."
+    },
+    {
+      "stable_id": "CIC:1323:maini6@CIC:1323:whole:pascite_gregem_dei_2021",
+      "canon": 1323,
+      "clause": "maini6",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1323:maini6."
+    },
+    {
+      "stable_id": "CIC:1323:maini7@CIC:1323:whole:pascite_gregem_dei_2021",
+      "canon": 1323,
+      "clause": "maini7",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1323:maini7."
+    },
+    {
+      "stable_id": "CIC:1324:p1@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1."
+    },
+    {
+      "stable_id": "CIC:1324:p1i1@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i1."
+    },
+    {
+      "stable_id": "CIC:1324:p1i2@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i2."
+    },
+    {
+      "stable_id": "CIC:1324:p1i3@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i3."
+    },
+    {
+      "stable_id": "CIC:1324:p1i5@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i5."
+    },
+    {
+      "stable_id": "CIC:1324:p1i6@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i6",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i6."
+    },
+    {
+      "stable_id": "CIC:1324:p1i7@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i7",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i7."
+    },
+    {
+      "stable_id": "CIC:1324:p1i8@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i8",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i8."
+    },
+    {
+      "stable_id": "CIC:1324:p1i9@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i9",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i9."
+    },
+    {
+      "stable_id": "CIC:1324:p1i10@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p1i10",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p1i10."
+    },
+    {
+      "stable_id": "CIC:1324:p2@CIC:1324:whole:pascite_gregem_dei_2021",
+      "canon": 1324,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1324:p2."
+    },
+    {
+      "stable_id": "CIC:1325:main@CIC:1325:whole:pascite_gregem_dei_2021",
+      "canon": 1325,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1325:main."
+    },
+    {
+      "stable_id": "CIC:1326:p1@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p1."
+    },
+    {
+      "stable_id": "CIC:1326:p1i1@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p1i1."
+    },
+    {
+      "stable_id": "CIC:1326:p1i2@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p1i2."
+    },
+    {
+      "stable_id": "CIC:1326:p1i3@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p1i3."
+    },
+    {
+      "stable_id": "CIC:1326:p1i4@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p1i4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p1i4."
+    },
+    {
+      "stable_id": "CIC:1326:p2@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p2."
+    },
+    {
+      "stable_id": "CIC:1326:p3@CIC:1326:whole:pascite_gregem_dei_2021",
+      "canon": 1326,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1326:p3."
+    },
+    {
+      "stable_id": "CIC:1327:main@CIC:1327:whole:pascite_gregem_dei_2021",
+      "canon": 1327,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1327:main."
+    },
+    {
+      "stable_id": "CIC:1328:p1@CIC:1328:whole:pascite_gregem_dei_2021",
+      "canon": 1328,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1328:p1."
+    },
+    {
+      "stable_id": "CIC:1328:p2@CIC:1328:whole:pascite_gregem_dei_2021",
+      "canon": 1328,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1328:p2."
+    },
+    {
+      "stable_id": "CIC:1329:p1@CIC:1329:whole:pascite_gregem_dei_2021",
+      "canon": 1329,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1329:p1."
+    },
+    {
+      "stable_id": "CIC:1329:p2@CIC:1329:whole:pascite_gregem_dei_2021",
+      "canon": 1329,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1329:p2."
+    },
+    {
+      "stable_id": "CIC:1330:main@CIC:1330:whole:pascite_gregem_dei_2021",
+      "canon": 1330,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1330:main."
+    },
+    {
+      "stable_id": "CIC:1331:p1@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+    },
+    {
+      "stable_id": "CIC:1331:p1i1@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i1."
+    },
+    {
+      "stable_id": "CIC:1331:p1i2@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i2."
+    },
+    {
+      "stable_id": "CIC:1331:p1i3@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i3."
+    },
+    {
+      "stable_id": "CIC:1331:p1i4@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i4."
+    },
+    {
+      "stable_id": "CIC:1331:p1i5@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i5."
+    },
+    {
+      "stable_id": "CIC:1331:p1i6@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p1i6",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p1i6."
+    },
+    {
+      "stable_id": "CIC:1331:p2@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p2."
+    },
+    {
+      "stable_id": "CIC:1331:p2i1@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p2i1."
+    },
+    {
+      "stable_id": "CIC:1331:p2i2@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+    },
+    {
+      "stable_id": "CIC:1331:p2i3@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p2i3."
+    },
+    {
+      "stable_id": "CIC:1331:p2i4@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2i4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p2i4."
+    },
+    {
+      "stable_id": "CIC:1331:p2i5@CIC:1331:whole:pascite_gregem_dei_2021",
+      "canon": 1331,
+      "clause": "p2i5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1331:p2i5."
+    },
+    {
+      "stable_id": "CIC:1332:p1@CIC:1332:whole:pascite_gregem_dei_2021",
+      "canon": 1332,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1332:p1."
+    },
+    {
+      "stable_id": "CIC:1332:p2@CIC:1332:whole:pascite_gregem_dei_2021",
+      "canon": 1332,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1332:p2."
+    },
+    {
+      "stable_id": "CIC:1332:p3@CIC:1332:whole:pascite_gregem_dei_2021",
+      "canon": 1332,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1332:p3."
+    },
+    {
+      "stable_id": "CIC:1333:p1@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p1."
+    },
+    {
+      "stable_id": "CIC:1333:p1i1@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p1i1."
+    },
+    {
+      "stable_id": "CIC:1333:p1i2@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p1i2."
+    },
+    {
+      "stable_id": "CIC:1333:p1i3@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p1i3."
+    },
+    {
+      "stable_id": "CIC:1333:p3@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p3."
+    },
+    {
+      "stable_id": "CIC:1333:p3i1@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p3i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p3i1."
+    },
+    {
+      "stable_id": "CIC:1333:p3i2@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p3i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p3i2."
+    },
+    {
+      "stable_id": "CIC:1333:p3i3@CIC:1333:whole:pascite_gregem_dei_2021",
+      "canon": 1333,
+      "clause": "p3i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1333:p3i3."
+    },
+    {
+      "stable_id": "CIC:1334:p1@CIC:1334:whole:pascite_gregem_dei_2021",
+      "canon": 1334,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1334:p1."
+    },
+    {
+      "stable_id": "CIC:1335:p1@CIC:1335:whole:pascite_gregem_dei_2021",
+      "canon": 1335,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1335:p1."
+    },
+    {
+      "stable_id": "CIC:1336:p1@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p1."
+    },
+    {
+      "stable_id": "CIC:1336:p2@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p2."
+    },
+    {
+      "stable_id": "CIC:1336:p2i1@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p2i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p2i1."
+    },
+    {
+      "stable_id": "CIC:1336:p2i2@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p2i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p2i2."
+    },
+    {
+      "stable_id": "CIC:1336:p3@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3."
+    },
+    {
+      "stable_id": "CIC:1336:p3i1@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i1."
+    },
+    {
+      "stable_id": "CIC:1336:p3i2@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i2."
+    },
+    {
+      "stable_id": "CIC:1336:p3i3@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i3."
+    },
+    {
+      "stable_id": "CIC:1336:p3i4@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i4."
+    },
+    {
+      "stable_id": "CIC:1336:p3i5@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i5."
+    },
+    {
+      "stable_id": "CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i6",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i6."
+    },
+    {
+      "stable_id": "CIC:1336:p3i7@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p3i7",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p3i7."
+    },
+    {
+      "stable_id": "CIC:1336:p4@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4."
+    },
+    {
+      "stable_id": "CIC:1336:p4i1@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4i1."
+    },
+    {
+      "stable_id": "CIC:1336:p4i2@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4i2."
+    },
+    {
+      "stable_id": "CIC:1336:p4i3@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4i3."
+    },
+    {
+      "stable_id": "CIC:1336:p4i4@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4i4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4i4."
+    },
+    {
+      "stable_id": "CIC:1336:p4i5@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p4i5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p4i5."
+    },
+    {
+      "stable_id": "CIC:1336:p5@CIC:1336:whole:pascite_gregem_dei_2021",
+      "canon": 1336,
+      "clause": "p5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1336:p5."
+    },
+    {
+      "stable_id": "CIC:1337:p1@CIC:1337:whole:pascite_gregem_dei_2021",
+      "canon": 1337,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1337:p1."
+    },
+    {
+      "stable_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
+      "canon": 1337,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1337:p2."
+    },
+    {
+      "stable_id": "CIC:1338:p1@CIC:1338:whole:pascite_gregem_dei_2021",
+      "canon": 1338,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1338:p1."
+    },
+    {
+      "stable_id": "CIC:1338:p2@CIC:1338:whole:pascite_gregem_dei_2021",
+      "canon": 1338,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1338:p2."
+    },
+    {
+      "stable_id": "CIC:1338:p3@CIC:1338:whole:pascite_gregem_dei_2021",
+      "canon": 1338,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1338:p3."
+    },
+    {
+      "stable_id": "CIC:1338:p4@CIC:1338:whole:pascite_gregem_dei_2021",
+      "canon": 1338,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1338:p4."
+    },
+    {
+      "stable_id": "CIC:1338:p5@CIC:1338:whole:pascite_gregem_dei_2021",
+      "canon": 1338,
+      "clause": "p5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1338:p5."
+    },
+    {
+      "stable_id": "CIC:1339:p1@CIC:1339:whole:pascite_gregem_dei_2021",
+      "canon": 1339,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1339:p1."
+    },
+    {
+      "stable_id": "CIC:1339:p2@CIC:1339:whole:pascite_gregem_dei_2021",
+      "canon": 1339,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1339:p2."
+    },
+    {
+      "stable_id": "CIC:1339:p3@CIC:1339:whole:pascite_gregem_dei_2021",
+      "canon": 1339,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1339:p3."
+    },
+    {
+      "stable_id": "CIC:1339:p4@CIC:1339:whole:pascite_gregem_dei_2021",
+      "canon": 1339,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1339:p4."
+    },
+    {
+      "stable_id": "CIC:1339:p5@CIC:1339:whole:pascite_gregem_dei_2021",
+      "canon": 1339,
+      "clause": "p5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1339:p5."
+    },
+    {
+      "stable_id": "CIC:1340:p1@CIC:1340:whole:pascite_gregem_dei_2021",
+      "canon": 1340,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1340:p1."
+    },
+    {
+      "stable_id": "CIC:1340:p2@CIC:1340:whole:pascite_gregem_dei_2021",
+      "canon": 1340,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1340:p2."
+    },
+    {
+      "stable_id": "CIC:1340:p3@CIC:1340:whole:pascite_gregem_dei_2021",
+      "canon": 1340,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1340:p3."
+    },
+    {
+      "stable_id": "CIC:1342:p1@CIC:1342:whole:pascite_gregem_dei_2021",
+      "canon": 1342,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1342:p1."
+    },
+    {
+      "stable_id": "CIC:1342:p2@CIC:1342:whole:pascite_gregem_dei_2021",
+      "canon": 1342,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1342:p2."
+    },
+    {
+      "stable_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+      "canon": 1342,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1342:p3."
+    },
+    {
+      "stable_id": "CIC:1343:main@CIC:1343:whole:pascite_gregem_dei_2021",
+      "canon": 1343,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1343:main."
+    },
+    {
+      "stable_id": "CIC:1344:main@CIC:1344:whole:pascite_gregem_dei_2021",
+      "canon": 1344,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1344:main."
+    },
+    {
+      "stable_id": "CIC:1344:maini1@CIC:1344:whole:pascite_gregem_dei_2021",
+      "canon": 1344,
+      "clause": "maini1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1344:maini1."
+    },
+    {
+      "stable_id": "CIC:1344:maini2@CIC:1344:whole:pascite_gregem_dei_2021",
+      "canon": 1344,
+      "clause": "maini2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1344:maini2."
+    },
+    {
+      "stable_id": "CIC:1344:maini3@CIC:1344:whole:pascite_gregem_dei_2021",
+      "canon": 1344,
+      "clause": "maini3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1344:maini3."
+    },
+    {
+      "stable_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
+      "canon": 1345,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1345:main."
+    },
+    {
+      "stable_id": "CIC:1346:p1@CIC:1346:whole:pascite_gregem_dei_2021",
+      "canon": 1346,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1346:p1."
+    },
+    {
+      "stable_id": "CIC:1346:p2@CIC:1346:whole:pascite_gregem_dei_2021",
+      "canon": 1346,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1346:p2."
+    },
+    {
+      "stable_id": "CIC:1348:main@CIC:1348:whole:pascite_gregem_dei_2021",
+      "canon": 1348,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1348:main."
+    },
+    {
+      "stable_id": "CIC:1349:main@CIC:1349:whole:pascite_gregem_dei_2021",
+      "canon": 1349,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1349:main."
+    },
+    {
+      "stable_id": "CIC:1350:p1@CIC:1350:whole:pascite_gregem_dei_2021",
+      "canon": 1350,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1350:p1."
+    },
+    {
+      "stable_id": "CIC:1350:p2@CIC:1350:whole:pascite_gregem_dei_2021",
+      "canon": 1350,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1350:p2."
+    },
+    {
+      "stable_id": "CIC:1351:main@CIC:1351:whole:pascite_gregem_dei_2021",
+      "canon": 1351,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1351:main."
+    },
+    {
+      "stable_id": "CIC:1353:main@CIC:1353:whole:pascite_gregem_dei_2021",
+      "canon": 1353,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1353:main."
+    },
+    {
+      "stable_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "canon": 1354,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1354:p1."
+    },
+    {
+      "stable_id": "CIC:1354:p2@CIC:1354:whole:pascite_gregem_dei_2021",
+      "canon": 1354,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1354:p2."
+    },
+    {
+      "stable_id": "CIC:1354:p3@CIC:1354:whole:pascite_gregem_dei_2021",
+      "canon": 1354,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1354:p3."
+    },
+    {
+      "stable_id": "CIC:1355:p1i1@CIC:1355:whole:pascite_gregem_dei_2021",
+      "canon": 1355,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1355:p1i1."
+    },
+    {
+      "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "canon": 1355,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1355:p1i2."
+    },
+    {
+      "stable_id": "CIC:1355:p2i1@CIC:1355:whole:pascite_gregem_dei_2021",
+      "canon": 1355,
+      "clause": "p2i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1355:p2i1."
+    },
+    {
+      "stable_id": "CIC:1355:p2i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "canon": 1355,
+      "clause": "p2i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1355:p2i2."
+    },
+    {
+      "stable_id": "CIC:1355:p2i3@CIC:1355:whole:pascite_gregem_dei_2021",
+      "canon": 1355,
+      "clause": "p2i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1355:p2i3."
+    },
+    {
+      "stable_id": "CIC:1356:p1@CIC:1356:whole:pascite_gregem_dei_2021",
+      "canon": 1356,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1356:p1."
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@CIC:1356:whole:pascite_gregem_dei_2021",
+      "canon": 1356,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1356:p1i1."
+    },
+    {
+      "stable_id": "CIC:1356:p1i2@CIC:1356:whole:pascite_gregem_dei_2021",
+      "canon": 1356,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1356:p1i2."
+    },
+    {
+      "stable_id": "CIC:1356:p1i3@CIC:1356:whole:pascite_gregem_dei_2021",
+      "canon": 1356,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1356:p1i3."
+    },
+    {
+      "stable_id": "CIC:1356:p2@CIC:1356:whole:pascite_gregem_dei_2021",
+      "canon": 1356,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1356:p2."
+    },
+    {
+      "stable_id": "CIC:1357:p1@CIC:1357:whole:pascite_gregem_dei_2021",
+      "canon": 1357,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1357:p1."
+    },
+    {
+      "stable_id": "CIC:1357:p2@CIC:1357:whole:pascite_gregem_dei_2021",
+      "canon": 1357,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1357:p2."
+    },
+    {
+      "stable_id": "CIC:1357:p3@CIC:1357:whole:pascite_gregem_dei_2021",
+      "canon": 1357,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1357:p3."
+    },
+    {
+      "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+      "canon": 1358,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1358:p1."
+    },
+    {
+      "stable_id": "CIC:1358:p2@CIC:1358:whole:pascite_gregem_dei_2021",
+      "canon": 1358,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1358:p2."
+    },
+    {
+      "stable_id": "CIC:1359:main@CIC:1359:whole:pascite_gregem_dei_2021",
+      "canon": 1359,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1359:main."
+    },
+    {
+      "stable_id": "CIC:1360:main@CIC:1360:whole:pascite_gregem_dei_2021",
+      "canon": 1360,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1360:main."
+    },
+    {
+      "stable_id": "CIC:1361:p1@CIC:1361:whole:pascite_gregem_dei_2021",
+      "canon": 1361,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1361:p1."
+    },
+    {
+      "stable_id": "CIC:1361:p2@CIC:1361:whole:pascite_gregem_dei_2021",
+      "canon": 1361,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1361:p2."
+    },
+    {
+      "stable_id": "CIC:1361:p3@CIC:1361:whole:pascite_gregem_dei_2021",
+      "canon": 1361,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1361:p3."
+    },
+    {
+      "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+      "canon": 1361,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1361:p4."
+    },
+    {
+      "stable_id": "CIC:1362:p1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p1."
+    },
+    {
+      "stable_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p1i1."
+    },
+    {
+      "stable_id": "CIC:1362:p1i2@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p1i2."
+    },
+    {
+      "stable_id": "CIC:1362:p1i3@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p1i3."
+    },
+    {
+      "stable_id": "CIC:1362:p2@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p2."
+    },
+    {
+      "stable_id": "CIC:1362:p3@CIC:1362:whole:pascite_gregem_dei_2021",
+      "canon": 1362,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1362:p3."
+    },
+    {
+      "stable_id": "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+      "canon": 1363,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1363:p1."
+    },
+    {
+      "stable_id": "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+      "canon": 1363,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1363:p2."
+    },
+    {
+      "stable_id": "CIC:1364:p1@CIC:1364:whole:pascite_gregem_dei_2021",
+      "canon": 1364,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1364:p1."
+    },
+    {
+      "stable_id": "CIC:1364:p2@CIC:1364:whole:pascite_gregem_dei_2021",
+      "canon": 1364,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1364:p2."
+    },
+    {
+      "stable_id": "CIC:1365:main@CIC:1365:whole:pascite_gregem_dei_2021",
+      "canon": 1365,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1365:main."
+    },
+    {
+      "stable_id": "CIC:1366:main@CIC:1366:whole:pascite_gregem_dei_2021",
+      "canon": 1366,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1366:main."
+    },
+    {
+      "stable_id": "CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021",
+      "canon": 1367,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1367:main."
+    },
+    {
+      "stable_id": "CIC:1368:main@CIC:1368:whole:pascite_gregem_dei_2021",
+      "canon": 1368,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1368:main."
+    },
+    {
+      "stable_id": "CIC:1369:main@CIC:1369:whole:pascite_gregem_dei_2021",
+      "canon": 1369,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1369:main."
+    },
+    {
+      "stable_id": "CIC:1370:p1@CIC:1370:whole:pascite_gregem_dei_2021",
+      "canon": 1370,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1370:p1."
+    },
+    {
+      "stable_id": "CIC:1370:p2@CIC:1370:whole:pascite_gregem_dei_2021",
+      "canon": 1370,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1370:p2."
+    },
+    {
+      "stable_id": "CIC:1370:p3@CIC:1370:whole:pascite_gregem_dei_2021",
+      "canon": 1370,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1370:p3."
+    },
+    {
+      "stable_id": "CIC:1371:p1@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p1."
+    },
+    {
+      "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p2."
+    },
+    {
+      "stable_id": "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p3."
+    },
+    {
+      "stable_id": "CIC:1371:p4@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p4."
+    },
+    {
+      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p5."
+    },
+    {
+      "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
+      "canon": 1371,
+      "clause": "p6",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1371:p6."
+    },
+    {
+      "stable_id": "CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021",
+      "canon": 1372,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1372:main."
+    },
+    {
+      "stable_id": "CIC:1372:maini1@CIC:1372:whole:pascite_gregem_dei_2021",
+      "canon": 1372,
+      "clause": "maini1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1372:maini1."
+    },
+    {
+      "stable_id": "CIC:1372:maini2@CIC:1372:whole:pascite_gregem_dei_2021",
+      "canon": 1372,
+      "clause": "maini2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1372:maini2."
+    },
+    {
+      "stable_id": "CIC:1373:main@CIC:1373:whole:pascite_gregem_dei_2021",
+      "canon": 1373,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1373:main."
+    },
+    {
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "canon": 1374,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1374:main."
+    },
+    {
+      "stable_id": "CIC:1375:p1@CIC:1375:whole:pascite_gregem_dei_2021",
+      "canon": 1375,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1375:p1."
+    },
+    {
+      "stable_id": "CIC:1375:p2@CIC:1375:whole:pascite_gregem_dei_2021",
+      "canon": 1375,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1375:p2."
+    },
+    {
+      "stable_id": "CIC:1376:p1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p1."
+    },
+    {
+      "stable_id": "CIC:1376:p1i1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p1i1."
+    },
+    {
+      "stable_id": "CIC:1376:p1i2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p1i2."
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p2."
+    },
+    {
+      "stable_id": "CIC:1376:p2i1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p2i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p2i1."
+    },
+    {
+      "stable_id": "CIC:1376:p2i2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "canon": 1376,
+      "clause": "p2i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1376:p2i2."
+    },
+    {
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "canon": 1377,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1377:p1."
+    },
+    {
+      "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
+      "canon": 1377,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1377:p2."
+    },
+    {
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "canon": 1378,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1378:p1."
+    },
+    {
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "canon": 1378,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1378:p2."
+    },
+    {
+      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p1."
+    },
+    {
+      "stable_id": "CIC:1379:p1i1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p1i1."
+    },
+    {
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p1i2."
+    },
+    {
+      "stable_id": "CIC:1379:p2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p2."
+    },
+    {
+      "stable_id": "CIC:1379:p3@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p3."
+    },
+    {
+      "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p4",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p4."
+    },
+    {
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "canon": 1379,
+      "clause": "p5",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1379:p5."
+    },
+    {
+      "stable_id": "CIC:1380:main@CIC:1380:whole:pascite_gregem_dei_2021",
+      "canon": 1380,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1380:main."
+    },
+    {
+      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+      "canon": 1381,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1381:main."
+    },
+    {
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "canon": 1382,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1382:p1."
+    },
+    {
+      "stable_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
+      "canon": 1382,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1382:p2."
+    },
+    {
+      "stable_id": "CIC:1383:main@CIC:1383:whole:pascite_gregem_dei_2021",
+      "canon": 1383,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1383:main."
+    },
+    {
+      "stable_id": "CIC:1384:main@CIC:1384:whole:pascite_gregem_dei_2021",
+      "canon": 1384,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1384:main."
+    },
+    {
+      "stable_id": "CIC:1385:main@CIC:1385:whole:pascite_gregem_dei_2021",
+      "canon": 1385,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1385:main."
+    },
+    {
+      "stable_id": "CIC:1386:p1@CIC:1386:whole:pascite_gregem_dei_2021",
+      "canon": 1386,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1386:p1."
+    },
+    {
+      "stable_id": "CIC:1386:p2@CIC:1386:whole:pascite_gregem_dei_2021",
+      "canon": 1386,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1386:p2."
+    },
+    {
+      "stable_id": "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021",
+      "canon": 1386,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1386:p3."
+    },
+    {
+      "stable_id": "CIC:1387:main@CIC:1387:whole:pascite_gregem_dei_2021",
+      "canon": 1387,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1387:main."
+    },
+    {
+      "stable_id": "CIC:1388:p1@CIC:1388:whole:pascite_gregem_dei_2021",
+      "canon": 1388,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1388:p1."
+    },
+    {
+      "stable_id": "CIC:1388:p2@CIC:1388:whole:pascite_gregem_dei_2021",
+      "canon": 1388,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1388:p2."
+    },
+    {
+      "stable_id": "CIC:1389:main@CIC:1389:whole:pascite_gregem_dei_2021",
+      "canon": 1389,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1389:main."
+    },
+    {
+      "stable_id": "CIC:1390:p1@CIC:1390:whole:pascite_gregem_dei_2021",
+      "canon": 1390,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1390:p1."
+    },
+    {
+      "stable_id": "CIC:1390:p2@CIC:1390:whole:pascite_gregem_dei_2021",
+      "canon": 1390,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1390:p2."
+    },
+    {
+      "stable_id": "CIC:1390:p3@CIC:1390:whole:pascite_gregem_dei_2021",
+      "canon": 1390,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1390:p3."
+    },
+    {
+      "stable_id": "CIC:1391:main@CIC:1391:whole:pascite_gregem_dei_2021",
+      "canon": 1391,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1391:main."
+    },
+    {
+      "stable_id": "CIC:1391:maini1@CIC:1391:whole:pascite_gregem_dei_2021",
+      "canon": 1391,
+      "clause": "maini1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1391:maini1."
+    },
+    {
+      "stable_id": "CIC:1391:maini2@CIC:1391:whole:pascite_gregem_dei_2021",
+      "canon": 1391,
+      "clause": "maini2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1391:maini2."
+    },
+    {
+      "stable_id": "CIC:1391:maini3@CIC:1391:whole:pascite_gregem_dei_2021",
+      "canon": 1391,
+      "clause": "maini3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1391:maini3."
+    },
+    {
+      "stable_id": "CIC:1392:main@CIC:1392:whole:pascite_gregem_dei_2021",
+      "canon": 1392,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1392:main."
+    },
+    {
+      "stable_id": "CIC:1393:p1@CIC:1393:whole:pascite_gregem_dei_2021",
+      "canon": 1393,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1393:p1."
+    },
+    {
+      "stable_id": "CIC:1393:p2@CIC:1393:whole:pascite_gregem_dei_2021",
+      "canon": 1393,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1393:p2."
+    },
+    {
+      "stable_id": "CIC:1394:p1@CIC:1394:whole:pascite_gregem_dei_2021",
+      "canon": 1394,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1394:p1."
+    },
+    {
+      "stable_id": "CIC:1394:p2@CIC:1394:whole:pascite_gregem_dei_2021",
+      "canon": 1394,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1394:p2."
+    },
+    {
+      "stable_id": "CIC:1395:p1@CIC:1395:whole:pascite_gregem_dei_2021",
+      "canon": 1395,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1395:p1."
+    },
+    {
+      "stable_id": "CIC:1395:p2@CIC:1395:whole:pascite_gregem_dei_2021",
+      "canon": 1395,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1395:p2."
+    },
+    {
+      "stable_id": "CIC:1395:p3@CIC:1395:whole:pascite_gregem_dei_2021",
+      "canon": 1395,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1395:p3."
+    },
+    {
+      "stable_id": "CIC:1396:main@CIC:1396:whole:pascite_gregem_dei_2021",
+      "canon": 1396,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1396:main."
+    },
+    {
+      "stable_id": "CIC:1397:p1@CIC:1397:whole:pascite_gregem_dei_2021",
+      "canon": 1397,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1397:p1."
+    },
+    {
+      "stable_id": "CIC:1397:p2@CIC:1397:whole:pascite_gregem_dei_2021",
+      "canon": 1397,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1397:p2."
+    },
+    {
+      "stable_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
+      "canon": 1397,
+      "clause": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1397:p3."
+    },
+    {
+      "stable_id": "CIC:1398:p1@CIC:1398:whole:pascite_gregem_dei_2021",
+      "canon": 1398,
+      "clause": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1398:p1."
+    },
+    {
+      "stable_id": "CIC:1398:p1i1@CIC:1398:whole:pascite_gregem_dei_2021",
+      "canon": 1398,
+      "clause": "p1i1",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1398:p1i1."
+    },
+    {
+      "stable_id": "CIC:1398:p1i2@CIC:1398:whole:pascite_gregem_dei_2021",
+      "canon": 1398,
+      "clause": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1398:p1i2."
+    },
+    {
+      "stable_id": "CIC:1398:p1i3@CIC:1398:whole:pascite_gregem_dei_2021",
+      "canon": 1398,
+      "clause": "p1i3",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1398:p1i3."
+    },
+    {
+      "stable_id": "CIC:1398:p2@CIC:1398:whole:pascite_gregem_dei_2021",
+      "canon": 1398,
+      "clause": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1398:p2."
+    },
+    {
+      "stable_id": "CIC:1399:main@CIC:1399:whole:pascite_gregem_dei_2021",
+      "canon": 1399,
+      "clause": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "blocker": "No clause-specific rule mapping for revised canon 1399:main."
+    },
+    {
+      "stable_id": "CIC:BOOKVII:penal-procedure",
+      "canon": null,
+      "clause": null,
+      "version_track": "cross_book_dependency",
+      "blocker": "Procedural conclusions require explicit Book VII due-process predicates and must not be inferred from a penal norm alone."
+    },
+    {
+      "stable_id": "CIC:BOOKII:695:p1@recognitum_2022",
+      "canon": 695,
+      "clause": "p1",
+      "version_track": "external_cross_book_amendment",
+      "blocker": "The amendment is source-registered as a separate cross-reference witness; application to particular religious-dismissal cases is outside this Book VI formalization and needs qualified review."
+    }
+  ],
+  "source_and_legal_certification_limitations": [
+    "The local pinned archive caches have exact hashes but unknown original retrieval times.",
+    "The 2021 revised text is registered with an 8 December 2021 effective date; legislative history and case-specific law-in-force status are not certified.",
+    "The 2022 c.695 §1 amendment is a separate Book II cross-reference dependency, not silently merged into Book VI.",
+    "English alignment, offense fact-finding, imputability determinations, and Book VII procedural validity require independent review."
+  ]
+}

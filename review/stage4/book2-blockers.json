@@ -1,0 +1,181 @@
+{
+  "scope": "Book II Stage 4 mathematical, source, and legal-review blockers",
+  "mathematical_blockers": [
+    {
+      "stable_id": "CIC:604:p3@archive-unspanned",
+      "canon": 604,
+      "clause": "p3",
+      "blocker": "Unresolved Lean declarations: ['ConsecratedVirginAssociationAuthorityByCanon604p3', 'canon604p3_association_recognition_competence_is_level_and_territory_bounded'].; No Latin source clause/span is available in the selected local canon record"
+    },
+    {
+      "stable_id": "CIC:694:p1@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p1i1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p1i2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p1i3",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:694:p2@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:694:p3@archive-be259afe3e25",
+      "canon": 694,
+      "clause": "p3",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:695:p1@archive-be259afe3e25",
+      "canon": 695,
+      "clause": "p1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:695:p2@archive-be259afe3e25",
+      "canon": 695,
+      "clause": "p2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:696:p1@archive-be259afe3e25",
+      "canon": 696,
+      "clause": "p1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:696:p2@archive-be259afe3e25",
+      "canon": 696,
+      "clause": "p2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:697:main@archive-be259afe3e25",
+      "canon": 697,
+      "clause": "main",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:697:maini1@archive-be259afe3e25",
+      "canon": 697,
+      "clause": "maini1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:697:maini2@archive-be259afe3e25",
+      "canon": 697,
+      "clause": "maini2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:697:maini3@archive-be259afe3e25",
+      "canon": 697,
+      "clause": "maini3",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:698:main@archive-be259afe3e25",
+      "canon": 698,
+      "clause": "main",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:699:p1@archive-be259afe3e25",
+      "canon": 699,
+      "clause": "p1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:699:p2@archive-be259afe3e25",
+      "canon": 699,
+      "clause": "p2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:700:main@archive-be259afe3e25",
+      "canon": 700,
+      "clause": "main",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:701:main@archive-be259afe3e25",
+      "canon": 701,
+      "clause": "main",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:702:p1@archive-be259afe3e25",
+      "canon": 702,
+      "clause": "p1",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:702:p2@archive-be259afe3e25",
+      "canon": 702,
+      "clause": "p2",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:703:main@archive-be259afe3e25",
+      "canon": 703,
+      "clause": "main",
+      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+    },
+    {
+      "stable_id": "CIC:729:main@archive-be259afe3e25",
+      "canon": 729,
+      "clause": "main",
+      "blocker": "Dismissal proceeds by cross-reference to canons 694-695; the penal-law and procedural blocker remains unresolved here."
+    },
+    {
+      "stable_id": "CIC:746:main@archive-be259afe3e25",
+      "canon": 746,
+      "clause": "main",
+      "blocker": "Dismissal of definitively incorporated society members applies canons 694-704 with adaptations; those adaptations require qualified review and are not inferred."
+    }
+  ],
+  "source_and_legal_certification_limitations": [
+    {
+      "id": "archive_snapshot_time",
+      "detail": "Source and lock hashes match, but the original retrieval time is unknown; the archived consolidation is not certified as law in force."
+    },
+    {
+      "id": "english_translation_review",
+      "detail": "English page spans are mechanically matched and hashed; translation fidelity and legal alignment have not been independently reviewed."
+    },
+    {
+      "id": "c230_amendment_history",
+      "detail": "Spiritus Domini 2021 is retained as a separate registered replacement witness. Earlier history is incomplete, so the version registry does not certify law-in-force status."
+    },
+    {
+      "id": "c579_amendment_history",
+      "detail": "Authenticum charismatis 2020 is retained as a separate registered replacement witness requiring prior written Apostolic See permission. Earlier history is incomplete and promulgation metadata is incomplete; law-in-force status is not certified."
+    },
+    {
+      "id": "c604_amendment_history",
+      "detail": "The 2022 insertion of c.604 §3 from Competentias quasdam decernere is retained as a separate registered bilingual witness. It is not merged into the older Latin archive text; earlier legislative history and current applicability are not certified."
+    },
+    {
+      "id": "independent_canonical_review",
+      "detail": "Lean proofs establish theorems conditional on formal predicates; they do not certify theological interpretation, facts, or present applicability."
+    }
+  ]
+}

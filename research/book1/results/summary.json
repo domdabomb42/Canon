@@ -1,0 +1,233 @@
+{
+  "analyses": {
+    "bounded_hypotheticals": "finite count gates plus a constructive one-ballot c.119/c.176 winner change",
+    "coverage_enumeration": "performed",
+    "graph_scc": "performed for textual and mathematical edges; no legal-prerequisite inference",
+    "incompatible_conclusions": "constructive c.104 reading comparison and model counterexample only; general search skipped because arbitrary Prop premises are not jointly established facts",
+    "interpretive_comparison": "c.104 explicit two-reading Lean model; other choices inventoried but outcome comparison skipped",
+    "latin_reference_parse": "performed",
+    "lean_constant_dependencies": {
+      "build_tail": "Build completed successfully (1911 jobs).",
+      "found_names": 2061,
+      "inspected_names": 2112,
+      "lean_tail": "Book I research inspected 2112 names.",
+      "method": "Lean environment getUsedConstants",
+      "status": "performed"
+    },
+    "lean_proofs": {
+      "compiled": true,
+      "files": [
+        "research/book1/proofs/ResearchWitnesses.lean",
+        "research/book1/proofs/GeneratedBoundaries.lean"
+      ],
+      "status": "performed"
+    },
+    "norm_interactions": "citation-linked name signals in interaction-candidates.json plus shared-case Lean probes; no automatic deontic judgment",
+    "outcome_coverage": "model and theorem gaps recorded in outcome-coverage.json; substantive legal gaps not inferred",
+    "prerequisite_satisfiability": "same-case c.119/c.176 Lean impossibility probe; general SAT search skipped for the same reason",
+    "ranking": "performed for recorded findings only"
+  },
+  "bounded_cases": [
+    {
+      "after": true,
+      "after_votes": 1,
+      "before": false,
+      "before_votes": 0,
+      "changed_facts": 1,
+      "electorate": 1,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 2,
+      "before": false,
+      "before_votes": 1,
+      "changed_facts": 1,
+      "electorate": 2,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 2,
+      "before": false,
+      "before_votes": 1,
+      "changed_facts": 1,
+      "electorate": 3,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 3,
+      "before": false,
+      "before_votes": 2,
+      "changed_facts": 1,
+      "electorate": 4,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 3,
+      "before": false,
+      "before_votes": 2,
+      "changed_facts": 1,
+      "electorate": 5,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 4,
+      "before": false,
+      "before_votes": 3,
+      "changed_facts": 1,
+      "electorate": 6,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 4,
+      "before": false,
+      "before_votes": 3,
+      "changed_facts": 1,
+      "electorate": 7,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_votes": 5,
+      "before": false,
+      "before_votes": 4,
+      "changed_facts": 1,
+      "electorate": 8,
+      "gate": "Canon119.HasAbsoluteMajority",
+      "scope": "count_gate_only"
+    },
+    {
+      "after": true,
+      "after_overlooked": 1,
+      "before": false,
+      "before_overlooked": 0,
+      "changed_facts": 1,
+      "electorate": 1,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 1,
+      "before": false,
+      "before_overlooked": 0,
+      "changed_facts": 1,
+      "electorate": 2,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 2,
+      "before": false,
+      "before_overlooked": 1,
+      "changed_facts": 1,
+      "electorate": 3,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 2,
+      "before": false,
+      "before_overlooked": 1,
+      "changed_facts": 1,
+      "electorate": 4,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 2,
+      "before": false,
+      "before_overlooked": 1,
+      "changed_facts": 1,
+      "electorate": 5,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 3,
+      "before": false,
+      "before_overlooked": 2,
+      "changed_facts": 1,
+      "electorate": 6,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 3,
+      "before": false,
+      "before_overlooked": 2,
+      "changed_facts": 1,
+      "electorate": 7,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    },
+    {
+      "after": true,
+      "after_overlooked": 3,
+      "before": false,
+      "before_overlooked": 2,
+      "changed_facts": 1,
+      "electorate": 8,
+      "gate": "Canon166p3.MoreThanOneThirdOverlooked",
+      "scope": "count_gate_only; actual attendance separate"
+    }
+  ],
+  "counts": {
+    "bounded_cases": 16,
+    "canons": 203,
+    "citation_linked_interaction_candidates": 27,
+    "clauses": 367,
+    "clauses_without_registered_theorem": 23,
+    "complete": 366,
+    "external_references": 9,
+    "findings": 8,
+    "internal_references": 39,
+    "lean_clause_edges": 348,
+    "lean_sccs": 25,
+    "lean_source_declarations": 2032,
+    "parameterized_or_blocked_interpretations": 5,
+    "partial": 1,
+    "reference_sccs": 0,
+    "unregistered_stage4_source_declarations": 300,
+    "unresolved_references": 0,
+    "unresolved_registry_names": 1
+  },
+  "finding_statuses": {
+    "candidate": 1,
+    "conditional": 3,
+    "verified": 4
+  },
+  "inputs": {
+    "coverage": "review/stage4/coverage.json",
+    "coverage_sha256": "13d470899f8e713bfdeeca4251e98b89926a9b23584e90d394bfa04dc171d879",
+    "latin_witness": "data/processed/reconciled-candidate-inventory.json",
+    "latin_witness_sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39"
+  },
+  "model_boundary": "Substantive Stage4 declarations only; older generated Boolean candidate rules excluded.",
+  "production_lean_unchanged": true,
+  "scope": "Book I, canons 1–203",
+  "source_certification": "unreviewed",
+  "unresolved_registry_claims": [
+    {
+      "clause": "c1.main",
+      "name": "CanonLaw.Stage4.CodeScope.BookI.Canon1.concerns"
+    }
+  ]
+}

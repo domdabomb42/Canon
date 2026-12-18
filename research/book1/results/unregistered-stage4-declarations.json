@@ -1,0 +1,1802 @@
+[
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "inductive",
+    "line": 11,
+    "name": "CanonLaw.Stage4.AdministrativeActs.Kind"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "structure",
+    "line": 13,
+    "name": "CanonLaw.Stage4.AdministrativeActs.SingularAct"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "def",
+    "line": 28,
+    "name": "CanonLaw.Stage4.AdministrativeActs.effectUnblocked"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "def",
+    "line": 32,
+    "name": "CanonLaw.Stage4.AdministrativeActs.effectTriggered"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 36,
+    "name": "CanonLaw.Stage4.AdministrativeActs.executor_required_needs_execution"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "CanonLaw.Stage4.AdministrativeActs.no_effect_from_undisclosed_unexecuted_act"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 47,
+    "name": "CanonLaw.Stage4.AdministrativeActs.acquired_right_blocks_without_derogation"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "structure",
+    "line": 127,
+    "name": "CanonLaw.Stage4.AdministrativeActs.DispensationCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "def",
+    "line": 135,
+    "name": "CanonLaw.Stage4.AdministrativeActs.dispensableSubject"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "def",
+    "line": 138,
+    "name": "CanonLaw.Stage4.AdministrativeActs.authorityGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "def",
+    "line": 141,
+    "name": "CanonLaw.Stage4.AdministrativeActs.causeEstablished"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 144,
+    "name": "CanonLaw.Stage4.AdministrativeActs.constitutive_norm_not_dispensable"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 149,
+    "name": "CanonLaw.Stage4.AdministrativeActs.unknown_cause_not_established"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeActs.lean",
+    "kind": "theorem",
+    "line": 153,
+    "name": "CanonLaw.Stage4.AdministrativeActs.authority_does_not_create_cause"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeDerogation.lean",
+    "kind": "def",
+    "line": 47,
+    "name": "CanonLaw.Stage4.AdministrativeDerogation.UnblockedByCanon38"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.AdministrativeInterpretation.CaseId"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "kind": "inductive",
+    "line": 18,
+    "name": "CanonLaw.Stage4.AdministrativeInterpretation.Width"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "kind": "def",
+    "line": 35,
+    "name": "CanonLaw.Stage4.AdministrativeInterpretation.WordsAllow"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "kind": "def",
+    "line": 53,
+    "name": "CanonLaw.Stage4.AdministrativeInterpretation.OrdinaryReadingByCanon36p1"
+  },
+  {
+    "file": "CanonLaw/Stage4/AdministrativeWriting.lean",
+    "kind": "theorem",
+    "line": 70,
+    "name": "CanonLaw.Stage4.AdministrativeWriting.unrelated_execution_does_not_create_writing_duty"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "def",
+    "line": 39,
+    "name": "CanonLaw.Stage4.Pilot97.ofAgeCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "CanonLaw.Stage4.Pilot97.ofAgeCase_years"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 53,
+    "name": "CanonLaw.Stage4.Pilot97.major_from_years"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 57,
+    "name": "CanonLaw.Stage4.Pilot97.minor_from_years"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 81,
+    "name": "CanonLaw.Stage4.Pilot97.presumption_implies_minor"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 95,
+    "name": "CanonLaw.Stage4.Pilot97.no_years_from_missing"
+  },
+  {
+    "file": "CanonLaw/Stage4/AgeAdapters.lean",
+    "kind": "theorem",
+    "line": 105,
+    "name": "CanonLaw.Stage4.Pilot97.missing_age_no_classification"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "structure",
+    "line": 9,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.ChurchId"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "structure",
+    "line": 11,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.BaptismAscription"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "def",
+    "line": 23,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.adolescentChoiceGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "def",
+    "line": 27,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.parentalChoiceGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "theorem",
+    "line": 30,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.unknown_age_does_not_establish_adolescent_choice"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "structure",
+    "line": 39,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.TransferCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "def",
+    "line": 45,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.transferGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "theorem",
+    "line": 48,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.rite_practice_alone_not_transfer"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "inductive",
+    "line": 52,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.ExcludedSubject"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "structure",
+    "line": 58,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.PrescriptionCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "def",
+    "line": 64,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.continuousGoodFaith"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "def",
+    "line": 67,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.prescriptionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "theorem",
+    "line": 70,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.excluded_subject_blocks"
+  },
+  {
+    "file": "CanonLaw/Stage4/AscriptionPrescription.lean",
+    "kind": "theorem",
+    "line": 77,
+    "name": "CanonLaw.Stage4.AscriptionPrescription.good_faith_required_throughout"
+  },
+  {
+    "file": "CanonLaw/Stage4/AuthenticInterpretation.lean",
+    "kind": "theorem",
+    "line": 97,
+    "name": "CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_cannot_bind_unaddressed_person"
+  },
+  {
+    "file": "CanonLaw/Stage4/BaptismalAscription.lean",
+    "kind": "theorem",
+    "line": 65,
+    "name": "CanonLaw.Stage4.BaptismalAscription.mother's_different_church_alone_does_not_override_father_default"
+  },
+  {
+    "file": "CanonLaw/Stage4/BaptismalPersonhood.lean",
+    "kind": "def",
+    "line": 38,
+    "name": "CanonLaw.Stage4.BaptismalPersonhood.LawfulSanctionBlocks"
+  },
+  {
+    "file": "CanonLaw/Stage4/BaptismalPersonhood.lean",
+    "kind": "theorem",
+    "line": 58,
+    "name": "CanonLaw.Stage4.BaptismalPersonhood.coherent_baptism_constitutes_person"
+  },
+  {
+    "file": "CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
+    "kind": "inductive",
+    "line": 151,
+    "name": "CanonLaw.Stage4.ChurchAscriptionTransfer.DeclarationOfficial"
+  },
+  {
+    "file": "CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
+    "kind": "theorem",
+    "line": 212,
+    "name": "CanonLaw.Stage4.ChurchAscriptionTransfer.one_witness_does_not_meet_ordinary_declaration_form"
+  },
+  {
+    "file": "CanonLaw/Stage4/CodeTransition.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.CodeTransition.CustomId"
+  },
+  {
+    "file": "CanonLaw/Stage4/CodeTransition.lean",
+    "kind": "inductive",
+    "line": 14,
+    "name": "CanonLaw.Stage4.CodeTransition.CustomRelation"
+  },
+  {
+    "file": "CanonLaw/Stage4/CodeTransition.lean",
+    "kind": "inductive",
+    "line": 15,
+    "name": "CanonLaw.Stage4.CodeTransition.CustomReach"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 10,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.absoluteMajority"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 11,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.quorum"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "structure",
+    "line": 13,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.Ballot"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 19,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.ordinaryApprovalGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.exactly_half_fails_majority"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 25,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.approval_requires_quorum"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 122,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.missing_form_blocks_ground"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 145,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.regularity_does_not_imply_qualification"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 149,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.irresistibleExternalForce"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 151,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.fearRescissionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 153,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.substantialError"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 156,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.force_and_fear_are_distinct"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 286,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.nonsubstantial_error_not_substantial"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "def",
+    "line": 366,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.repairGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "kind": "theorem",
+    "line": 369,
+    "name": "CanonLaw.Stage4.CollegialAndJuridicActs.damage_alone_not_repair"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialVoting.lean",
+    "kind": "theorem",
+    "line": 179,
+    "name": "CanonLaw.Stage4.CollegialVoting.equal_votes_and_equal_birth_instants_give_no_seniority"
+  },
+  {
+    "file": "CanonLaw/Stage4/CollegialVoting.lean",
+    "kind": "theorem",
+    "line": 264,
+    "name": "CanonLaw.Stage4.CollegialVoting.elected_person_is_listed_candidate"
+  },
+  {
+    "file": "CanonLaw/Stage4/CustomAsInterpreter.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "CanonLaw.Stage4.CustomAsInterpreter.preferential_reading_requires_qualified_custom"
+  },
+  {
+    "file": "CanonLaw/Stage4/CustomFormation.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.CustomFormation.RelationToLaw"
+  },
+  {
+    "file": "CanonLaw/Stage4/CustomRevocation.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "CanonLaw.Stage4.CustomRevocation.contrary_later_custom_revokes_prior_custom"
+  },
+  {
+    "file": "CanonLaw/Stage4/CustomRevocation.lean",
+    "kind": "theorem",
+    "line": 60,
+    "name": "CanonLaw.Stage4.CustomRevocation.express_mention_removes_only_canon28_law_exception"
+  },
+  {
+    "file": "CanonLaw/Stage4/DecreeNotificationExceptions.lean",
+    "kind": "theorem",
+    "line": 76,
+    "name": "CanonLaw.Stage4.DecreeNotificationExceptions.canon55_notification_does_not_require_record_as_prior_event"
+  },
+  {
+    "file": "CanonLaw/Stage4/DecreeResponseTime.lean",
+    "kind": "inductive",
+    "line": 14,
+    "name": "CanonLaw.Stage4.DecreeResponseTime.RequestKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/DecreesAndPrecepts.lean",
+    "kind": "theorem",
+    "line": 80,
+    "name": "CanonLaw.Stage4.DecreesAndPrecepts.precept_applies_only_to_recorded_addressees"
+  },
+  {
+    "file": "CanonLaw/Stage4/DecreeScopeAndPriority.lean",
+    "kind": "def",
+    "line": 12,
+    "name": "CanonLaw.Stage4.DecreeScopeAndPriority.decreeMatter"
+  },
+  {
+    "file": "CanonLaw/Stage4/DecreeScopeAndPriority.lean",
+    "kind": "inductive",
+    "line": 68,
+    "name": "CanonLaw.Stage4.DecreeScopeAndPriority.PreferredDecree"
+  },
+  {
+    "file": "CanonLaw/Stage4/DispensationCause.lean",
+    "kind": "theorem",
+    "line": 88,
+    "name": "CanonLaw.Stage4.DispensationCause.sufficient_cause_requires_both_contextual_considerations"
+  },
+  {
+    "file": "CanonLaw/Stage4/DispensationCompetence.lean",
+    "kind": "inductive",
+    "line": 12,
+    "name": "CanonLaw.Stage4.DispensationCompetence.DisciplinaryLawOrigin"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "inductive",
+    "line": 11,
+    "name": "CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "inductive",
+    "line": 168,
+    "name": "CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "inductive",
+    "line": 172,
+    "name": "CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "def",
+    "line": 179,
+    "name": "CanonLaw.Stage4.DomicileDerivation.UnmetCommonHomeDuty"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "theorem",
+    "line": 182,
+    "name": "CanonLaw.Stage4.DomicileDerivation.both_spouses_may_keep_own_home_after_separation"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "theorem",
+    "line": 189,
+    "name": "CanonLaw.Stage4.DomicileDerivation.ordinary_common_home_duty_can_be_unmet"
+  },
+  {
+    "file": "CanonLaw/Stage4/DomicileDerivation.lean",
+    "kind": "theorem",
+    "line": 197,
+    "name": "CanonLaw.Stage4.DomicileDerivation.exceptional_separation_excludes_ordinary_duty"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionBasics.lean",
+    "kind": "theorem",
+    "line": 138,
+    "name": "CanonLaw.Stage4.ElectionBasics.only_members_admitted_meets_canon169"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionBasics.lean",
+    "kind": "inductive",
+    "line": 160,
+    "name": "CanonLaw.Stage4.ElectionBasics.CoercionMethod"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionBasics.lean",
+    "kind": "inductive",
+    "line": 480,
+    "name": "CanonLaw.Stage4.ElectionBasics.Canon181BallotEffect"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionConfirmation.lean",
+    "kind": "theorem",
+    "line": 86,
+    "name": "CanonLaw.Stage4.ElectionConfirmation.suitability_and_lawful_election_bar_denial"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionConfirmation.lean",
+    "kind": "theorem",
+    "line": 146,
+    "name": "CanonLaw.Stage4.ElectionConfirmation.administration_before_confirmation_notice_is_null"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionProclamation.lean",
+    "kind": "theorem",
+    "line": 41,
+    "name": "CanonLaw.Stage4.ElectionProclamation.announcement_of_other_candidate_does_not_satisfy_winner_duty"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionResponse.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.ElectionResponse.ResponseKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionResponse.lean",
+    "kind": "theorem",
+    "line": 100,
+    "name": "CanonLaw.Stage4.ElectionResponse.rejection_excludes_right_from_that_election"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionResponse.lean",
+    "kind": "theorem",
+    "line": 115,
+    "name": "CanonLaw.Stage4.ElectionResponse.later_acceptance_cannot_reverse_rejection_of_same_election"
+  },
+  {
+    "file": "CanonLaw/Stage4/ElectionResponse.lean",
+    "kind": "theorem",
+    "line": 126,
+    "name": "CanonLaw.Stage4.ElectionResponse.previous_nonacceptance_does_not_bar_an_otherwise_eligible_candidate"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutivePowerInterpretation.lean",
+    "kind": "def",
+    "line": 42,
+    "name": "CanonLaw.Stage4.ExecutivePowerInterpretation.AncillaryPowerByCanon138"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutivePowerInterpretation.lean",
+    "kind": "theorem",
+    "line": 69,
+    "name": "CanonLaw.Stage4.ExecutivePowerInterpretation.strict_interpretation_never_adds_an_act_outside_broad_reading"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutivePrescriptObservance.lean",
+    "kind": "theorem",
+    "line": 56,
+    "name": "CanonLaw.Stage4.ExecutivePrescriptObservance.unobserved_applicable_following_canon_violates_canon135p4"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+    "kind": "theorem",
+    "line": 24,
+    "name": "CanonLaw.Stage4.ExecutiveSubdelegation.single_scope_within_all_cases"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+    "kind": "theorem",
+    "line": 29,
+    "name": "CanonLaw.Stage4.ExecutiveSubdelegation.different_single_acts_are_not_contained"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+    "kind": "inductive",
+    "line": 35,
+    "name": "CanonLaw.Stage4.ExecutiveSubdelegation.GrantOrigin"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExecutiveTerritorialScope.lean",
+    "kind": "theorem",
+    "line": 86,
+    "name": "CanonLaw.Stage4.ExecutiveTerritorialScope.nature_exception_blocks_both_territorial_routes"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExpressInvalidity.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "CanonLaw.Stage4.ExpressInvalidity.express_personal_disqualification_is_a_canon10_route"
+  },
+  {
+    "file": "CanonLaw/Stage4/ExpressInvalidity.lean",
+    "kind": "theorem",
+    "line": 47,
+    "name": "CanonLaw.Stage4.ExpressInvalidity.canon10_classification_requires_one_express_statement"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "inductive",
+    "line": 9,
+    "name": "CanonLaw.Stage4.Governance.PowerKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "inductive",
+    "line": 10,
+    "name": "CanonLaw.Stage4.Governance.Forum"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.Governance.Mandate"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "def",
+    "line": 23,
+    "name": "CanonLaw.Stage4.Governance.withinMandate"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "def",
+    "line": 28,
+    "name": "CanonLaw.Stage4.Governance.delegatedExecutionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "theorem",
+    "line": 33,
+    "name": "CanonLaw.Stage4.Governance.outside_matter_blocks_delegate"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "CanonLaw.Stage4.Governance.revoked_mandate_blocks_delegate"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "structure",
+    "line": 47,
+    "name": "CanonLaw.Stage4.Governance.OrdinaryOfficePower"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "def",
+    "line": 53,
+    "name": "CanonLaw.Stage4.Governance.ordinaryGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "theorem",
+    "line": 57,
+    "name": "CanonLaw.Stage4.Governance.ordinary_requires_office_at_time"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "theorem",
+    "line": 62,
+    "name": "CanonLaw.Stage4.Governance.officeholding_alone_not_ordinary_power"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "def",
+    "line": 68,
+    "name": "CanonLaw.Stage4.Governance.supplyTrigger"
+  },
+  {
+    "file": "CanonLaw/Stage4/Governance.lean",
+    "kind": "theorem",
+    "line": 71,
+    "name": "CanonLaw.Stage4.Governance.no_supply_trigger_without_either"
+  },
+  {
+    "file": "CanonLaw/Stage4/GovernancePowerKinds.lean",
+    "kind": "inductive",
+    "line": 23,
+    "name": "CanonLaw.Stage4.GovernancePowerKinds.LegislativeRank"
+  },
+  {
+    "file": "CanonLaw/Stage4/GovernancePowerKinds.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "CanonLaw.Stage4.GovernancePowerKinds.supreme_legislator_avoids_lower_rank_routes"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationAlternativeRule.lean",
+    "kind": "structure",
+    "line": 11,
+    "name": "CanonLaw.Stage4.GroupPresentationAlternativeRule.RecordedChoice"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationAlternativeRule.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeSelectionRequirements"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationCompromise.lean",
+    "kind": "theorem",
+    "line": 107,
+    "name": "CanonLaw.Stage4.GroupPresentationCompromise.invalid_commissioner_procedure_blocks_compromise_designation"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationElection.lean",
+    "kind": "inductive",
+    "line": 16,
+    "name": "CanonLaw.Stage4.GroupPresentationElection.PresentingBody"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationElection.lean",
+    "kind": "def",
+    "line": 20,
+    "name": "CanonLaw.Stage4.GroupPresentationElection.PresentingBody"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationElection.lean",
+    "kind": "structure",
+    "line": 24,
+    "name": "CanonLaw.Stage4.GroupPresentationElection.GroupElectionContext"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationElection.lean",
+    "kind": "theorem",
+    "line": 237,
+    "name": "CanonLaw.Stage4.GroupPresentationElection.presented_candidate_is_on_election_ballot"
+  },
+  {
+    "file": "CanonLaw/Stage4/GroupPresentationRoutes.lean",
+    "kind": "theorem",
+    "line": 46,
+    "name": "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_presentation"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicAggregates.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "CanonLaw.Stage4.JuridicAggregates.three_distinct_members_meet_canon115_minimum"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPatrimony.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.JuridicPatrimony.AssetId"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPatrimony.lean",
+    "kind": "structure",
+    "line": 13,
+    "name": "CanonLaw.Stage4.JuridicPatrimony.ObligationId"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPatrimony.lean",
+    "kind": "theorem",
+    "line": 152,
+    "name": "CanonLaw.Stage4.JuridicPatrimony.explicit_law_displaces_fallback_to_superior"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "inductive",
+    "line": 9,
+    "name": "CanonLaw.Stage4.JuridicPersons.Publicity"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "structure",
+    "line": 11,
+    "name": "CanonLaw.Stage4.JuridicPersons.Entity"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "def",
+    "line": 22,
+    "name": "CanonLaw.Stage4.JuridicPersons.personalityGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "theorem",
+    "line": 26,
+    "name": "CanonLaw.Stage4.JuridicPersons.unapproved_statutes_block_ground"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "theorem",
+    "line": 31,
+    "name": "CanonLaw.Stage4.JuridicPersons.persons_aggregate_requires_three"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "structure",
+    "line": 35,
+    "name": "CanonLaw.Stage4.JuridicPersons.Statutes"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "CanonLaw.Stage4.JuridicPersons.statutes_do_not_bind_nonmember"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "structure",
+    "line": 45,
+    "name": "CanonLaw.Stage4.JuridicPersons.Continuance"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "def",
+    "line": 51,
+    "name": "CanonLaw.Stage4.JuridicPersons.extinctionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/JuridicPersons.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "CanonLaw.Stage4.JuridicPersons.inactivity_not_equivalent_to_suppression"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "structure",
+    "line": 9,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.LawRecord"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.establishedByPromulgation"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 17,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.pastDirected"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "theorem",
+    "line": 19,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.promulgation_does_not_imply_retroactivity"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "structure",
+    "line": 23,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.CustomRecord"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.customFormationGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 38,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.contraryOrBeyondDurationGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "theorem",
+    "line": 41,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.duration_cannot_cure_divine_conflict"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "theorem",
+    "line": 46,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.intention_is_necessary"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "inductive",
+    "line": 49,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.DecreeKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "structure",
+    "line": 52,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.DecreeRecord"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 61,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.generalLegislativeIssueGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "def",
+    "line": 65,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.executoryForceGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "theorem",
+    "line": 70,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.executive_alone_cannot_issue_legislative_decree"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawCustomDecrees.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "CanonLaw.Stage4.LawCustomDecrees.executory_contrariety_blocks_force"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawInterpretiveMethods.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.LawInterpretiveMethods.ReadingId"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+    "kind": "inductive",
+    "line": 12,
+    "name": "CanonLaw.Stage4.LawPromulgationAndForce.LawReach"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.LawPromulgationAndForce.PromulgationMode"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+    "kind": "theorem",
+    "line": 116,
+    "name": "CanonLaw.Stage4.LawPromulgationAndForce.force_persists_after_start"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "kind": "inductive",
+    "line": 14,
+    "name": "CanonLaw.Stage4.LawSuccessionAndReception.DisplacementKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "kind": "theorem",
+    "line": 59,
+    "name": "CanonLaw.Stage4.LawSuccessionAndReception.direct_contrariety_is_a_displacement_ground"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "kind": "inductive",
+    "line": 78,
+    "name": "CanonLaw.Stage4.LawSuccessionAndReception.DoubtDisposition"
+  },
+  {
+    "file": "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "kind": "structure",
+    "line": 100,
+    "name": "CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "inductive",
+    "line": 12,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeActionKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "def",
+    "line": 37,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenOfficeCommunication"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "inductive",
+    "line": 42,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.TransferEffectPrerequisite"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "inductive",
+    "line": 46,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.RemovalEffectPrerequisite"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "theorem",
+    "line": 78,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.transfer_notice_does_not_meet_removal_prerequisite"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "inductive",
+    "line": 96,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisite"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "theorem",
+    "line": 108,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_prevents_transfer_or_removal_effect_route"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "kind": "theorem",
+    "line": 124,
+    "name": "CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_effect_prerequisite_is_for_same_action_and_holder"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "structure",
+    "line": 9,
+    "name": "CanonLaw.Stage4.Offices.OfficeDefinition"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "CanonLaw.Stage4.Offices.officeClassification"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "inductive",
+    "line": 19,
+    "name": "CanonLaw.Stage4.Offices.ProvisionRoute"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "structure",
+    "line": 25,
+    "name": "CanonLaw.Stage4.Offices.OfficeProvision"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "def",
+    "line": 36,
+    "name": "CanonLaw.Stage4.Offices.provisionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "CanonLaw.Stage4.Offices.nonvacancy_blocks_provision"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "theorem",
+    "line": 45,
+    "name": "CanonLaw.Stage4.Offices.election_without_required_completion_not_provision"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "def",
+    "line": 51,
+    "name": "CanonLaw.Stage4.Offices.simultaneouslyHoldable"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "theorem",
+    "line": 54,
+    "name": "CanonLaw.Stage4.Offices.declared_incompatibility_blocks_joint_holding"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "inductive",
+    "line": 60,
+    "name": "CanonLaw.Stage4.Offices.LossCause"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "structure",
+    "line": 64,
+    "name": "CanonLaw.Stage4.Offices.OfficeLoss"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "def",
+    "line": 69,
+    "name": "CanonLaw.Stage4.Offices.termOrAgeLossEffective"
+  },
+  {
+    "file": "CanonLaw/Stage4/Offices.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "CanonLaw.Stage4.Offices.elapsed_term_without_notice_not_effective"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeSuitability.lean",
+    "kind": "theorem",
+    "line": 101,
+    "name": "CanonLaw.Stage4.OfficeSuitability.nonexpress_defect_with_no_express_defect_is_rescindable"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeSuitability.lean",
+    "kind": "theorem",
+    "line": 124,
+    "name": "CanonLaw.Stage4.OfficeSuitability.competent_decree_can_rescind_nonexpress_quality_defect"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeTransfer.lean",
+    "kind": "theorem",
+    "line": 68,
+    "name": "CanonLaw.Stage4.OfficeTransfer.written_notice_is_necessary_for_effective_transfer"
+  },
+  {
+    "file": "CanonLaw/Stage4/OfficeTransfer.lean",
+    "kind": "theorem",
+    "line": 74,
+    "name": "CanonLaw.Stage4.OfficeTransfer.no_notice_prevents_canon190_prerequisites"
+  },
+  {
+    "file": "CanonLaw/Stage4/OrdinaryPowerContinuity.lean",
+    "kind": "inductive",
+    "line": 28,
+    "name": "CanonLaw.Stage4.OrdinaryPowerContinuity.ChallengedOfficeAction"
+  },
+  {
+    "file": "CanonLaw/Stage4/OrdinaryPowerContinuity.lean",
+    "kind": "inductive",
+    "line": 30,
+    "name": "CanonLaw.Stage4.OrdinaryPowerContinuity.ChallengeKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "def",
+    "line": 49,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.DivergentParentalDomiciles"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "theorem",
+    "line": 76,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.maternal_divergence_reading_blocks_shared_quasi_route"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "inductive",
+    "line": 89,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpecialOriginPriority"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "structure",
+    "line": 93,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpecialOriginCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "def",
+    "line": 106,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.ChildOfTransients"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "inductive",
+    "line": 112,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.OriginByCanon101p2"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "theorem",
+    "line": 123,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.overlapping_special_routes_can_retain_both_places"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "inductive",
+    "line": 133,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.OriginByCanon101"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "theorem",
+    "line": 143,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.abandoned_child_uses_identified_special_route"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "inductive",
+    "line": 150,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "structure",
+    "line": 153,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "def",
+    "line": 157,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "def",
+    "line": 169,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeDutySatisfiedByCanon104"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "theorem",
+    "line": 174,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.legitimate_separation_does_not_require_shared_factual_home"
+  },
+  {
+    "file": "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "kind": "theorem",
+    "line": 183,
+    "name": "CanonLaw.Stage4.OriginAndSpousalHomeReadings.same_kind_common_home_is_common_on_either_kind_reading"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "structure",
+    "line": 11,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.EcclesialStatus"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.rightsUnblocked"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 19,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.baptism_alone_does_not_establish_unblocked_rights"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "structure",
+    "line": 23,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 32,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.domicileAcquisitionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 37,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.quasiAcquisitionGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "structure",
+    "line": 106,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.AcquisitionModel"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 113,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.five_complete_years_make_resident"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 120,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.permanent_intention_makes_resident"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 127,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.three_complete_months_make_temporary_resident"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 134,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.three_month_intention_makes_temporary_resident"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 143,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.acquisition_model_short_stay_boundary"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "structure",
+    "line": 158,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.EcclesiasticalMap"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 161,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.hasHomeAt"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 165,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.parochialHome"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 169,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.diocesanHome"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 174,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.diocesanOnlyHome"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 186,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.diocesan_only_excludes_parochial_home"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 221,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.transient_has_no_domicile"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 225,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.residence_alone_not_acquisition"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 235,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.personalLossGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 238,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.departure_alone_not_loss"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 243,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.validatedDegree"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "def",
+    "line": 246,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.affinityGround"
+  },
+  {
+    "file": "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "kind": "theorem",
+    "line": 252,
+    "name": "CanonLaw.Stage4.PersonsAndDomicile.affinity_requires_marriage"
+  },
+  {
+    "file": "CanonLaw/Stage4/PostulationProcedure.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.PostulationProcedure.PostulationDecision"
+  },
+  {
+    "file": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+    "kind": "structure",
+    "line": 13,
+    "name": "CanonLaw.Stage4.PrescriptionSubjects.RightId"
+  },
+  {
+    "file": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+    "kind": "structure",
+    "line": 14,
+    "name": "CanonLaw.Stage4.PrescriptionSubjects.ObligationId"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationAndElectionTime.lean",
+    "kind": "def",
+    "line": 62,
+    "name": "CanonLaw.Stage4.PresentationAndElectionTime.GroupDesignationByCanon158p2"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationAndElectionTime.lean",
+    "kind": "theorem",
+    "line": 169,
+    "name": "CanonLaw.Stage4.PresentationAndElectionTime.second_unsuitability_exhausts_canon161p1_replacement"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationAndElectionTime.lean",
+    "kind": "def",
+    "line": 184,
+    "name": "CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightLostByCanon162"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationAndElectionTime.lean",
+    "kind": "theorem",
+    "line": 240,
+    "name": "CanonLaw.Stage4.PresentationAndElectionTime.no_eligible_candidate_does_not_trigger_canon163_duty"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "structure",
+    "line": 14,
+    "name": "CanonLaw.Stage4.PresentationFailure.PresentationHistory"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "def",
+    "line": 33,
+    "name": "CanonLaw.Stage4.PresentationFailure.NoTimelyPresentationByCanon162"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "def",
+    "line": 39,
+    "name": "CanonLaw.Stage4.PresentationFailure.TwiceUnsuitableByCanon162"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "structure",
+    "line": 60,
+    "name": "CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "def",
+    "line": 73,
+    "name": "CanonLaw.Stage4.PresentationFailure.FreeProvisionByCanon162"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "CanonLaw.Stage4.PresentationFailure.two_distinct_unsuitable_presentations_lose_right"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "theorem",
+    "line": 83,
+    "name": "CanonLaw.Stage4.PresentationFailure.missing_ordinary_assent_blocks_free_provision"
+  },
+  {
+    "file": "CanonLaw/Stage4/PresentationFailure.lean",
+    "kind": "theorem",
+    "line": 90,
+    "name": "CanonLaw.Stage4.PresentationFailure.unlisted_timely_presentation_refutes_completed_history"
+  },
+  {
+    "file": "CanonLaw/Stage4/PriorLawContinuity.lean",
+    "kind": "theorem",
+    "line": 84,
+    "name": "CanonLaw.Stage4.PriorLawContinuity.apostolic_political_agreement_preserves_exact_prior_terms"
+  },
+  {
+    "file": "CanonLaw/Stage4/PriorLawContinuity.lean",
+    "kind": "theorem",
+    "line": 120,
+    "name": "CanonLaw.Stage4.PriorLawContinuity.canon3_preservation_does_not_change_terms"
+  },
+  {
+    "file": "CanonLaw/Stage4/PrivilegeCessation.lean",
+    "kind": "inductive",
+    "line": 11,
+    "name": "CanonLaw.Stage4.PrivilegeCessation.PrivilegeBeneficiary"
+  },
+  {
+    "file": "CanonLaw/Stage4/PrivilegeDestruction.lean",
+    "kind": "theorem",
+    "line": 105,
+    "name": "CanonLaw.Stage4.PrivilegeDestruction.mere_rebuilding_without_restoration_relation_does_not_revive"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "structure",
+    "line": 19,
+    "name": "CanonLaw.Stage4.Pilot99.HabitualClaim"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 23,
+    "name": "CanonLaw.Stage4.Pilot99.HabitualClaim"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "structure",
+    "line": 26,
+    "name": "CanonLaw.Stage4.Pilot99.ReasonReport"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "structure",
+    "line": 31,
+    "name": "CanonLaw.Stage4.Pilot99.ReasonFinding"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "structure",
+    "line": 37,
+    "name": "CanonLaw.Stage4.Pilot99.ReasonEvidence"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 41,
+    "name": "CanonLaw.Stage4.Pilot99.PositiveSound"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 44,
+    "name": "CanonLaw.Stage4.Pilot99.NegativeSound"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 52,
+    "name": "CanonLaw.Stage4.Pilot99.positive_finding_establishes"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 61,
+    "name": "CanonLaw.Stage4.Pilot99.negative_finding_establishes"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 70,
+    "name": "CanonLaw.Stage4.Pilot99.opposite_findings_not_both_sound"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 85,
+    "name": "CanonLaw.Stage4.Pilot99.deemedNonSelfResponsible"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 117,
+    "name": "CanonLaw.Stage4.Pilot99.legallyAssimilatedToInfant"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 120,
+    "name": "CanonLaw.Stage4.Pilot99.canon97_infant_deeming"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 129,
+    "name": "CanonLaw.Stage4.Pilot99.accepted_sound_finding_two_effects"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 138,
+    "name": "CanonLaw.Stage4.Pilot99.no_assimilation_without_trigger"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 147,
+    "name": "CanonLaw.Stage4.Pilot99.adult_assimilation_separate_from_age"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 160,
+    "name": "CanonLaw.Stage4.Pilot99.presumption_trigger_can_coexist_with_lack"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "def",
+    "line": 167,
+    "name": "CanonLaw.Stage4.Pilot99.emptyAccepted"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 171,
+    "name": "CanonLaw.Stage4.Pilot99.empty_evidence_sound_both"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 194,
+    "name": "CanonLaw.Stage4.Pilot99.adult_assimilation_witness"
+  },
+  {
+    "file": "CanonLaw/Stage4/ReasonAdapters.lean",
+    "kind": "theorem",
+    "line": 203,
+    "name": "CanonLaw.Stage4.Pilot99.infant_deeming_without_habitual_lack"
+  },
+  {
+    "file": "CanonLaw/Stage4/RequiredConsultation.lean",
+    "kind": "inductive",
+    "line": 14,
+    "name": "CanonLaw.Stage4.RequiredConsultation.ConsultationKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/RequiredConsultation.lean",
+    "kind": "theorem",
+    "line": 74,
+    "name": "CanonLaw.Stage4.RequiredConsultation.group_consent_needs_majority_of_actual_attendees"
+  },
+  {
+    "file": "CanonLaw/Stage4/RescriptPriorityAndRecourse.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.RescriptPriorityAndRecourse.PreferredRescript"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "structure",
+    "line": 9,
+    "name": "CanonLaw.Stage4.Pilot98.RightId"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "structure",
+    "line": 12,
+    "name": "CanonLaw.Stage4.Pilot98.MatterId"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "def",
+    "line": 27,
+    "name": "CanonLaw.Stage4.Pilot98.generalFullExerciseRule"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "def",
+    "line": 36,
+    "name": "CanonLaw.Stage4.Pilot98.exemption"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "def",
+    "line": 40,
+    "name": "CanonLaw.Stage4.Pilot98.recognizedAuthority"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "theorem",
+    "line": 64,
+    "name": "CanonLaw.Stage4.Pilot98.exemption_blocks_default"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "theorem",
+    "line": 96,
+    "name": "CanonLaw.Stage4.Pilot98.majority_rule_with_assimilation"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "inductive",
+    "line": 103,
+    "name": "CanonLaw.Stage4.Pilot98.GuardianTopic"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "structure",
+    "line": 124,
+    "name": "CanonLaw.Stage4.Pilot98.BishopDecision"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "def",
+    "line": 145,
+    "name": "CanonLaw.Stage4.Pilot98.bishopAppointmentException"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "def",
+    "line": 158,
+    "name": "CanonLaw.Stage4.Pilot98.civilAuthorityBase"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "theorem",
+    "line": 196,
+    "name": "CanonLaw.Stage4.Pilot98.bishop_decision_triggers_exception"
+  },
+  {
+    "file": "CanonLaw/Stage4/RightsAdapters.lean",
+    "kind": "theorem",
+    "line": 207,
+    "name": "CanonLaw.Stage4.Pilot98.canonical_override_blocks_appointment_default"
+  },
+  {
+    "file": "CanonLaw/Stage4/SimpleOfficeNorms.lean",
+    "kind": "theorem",
+    "line": 115,
+    "name": "CanonLaw.Stage4.SimpleOfficeNorms.matching_record_fulfills_canon156"
+  },
+  {
+    "file": "CanonLaw/Stage4/SimpleOfficeNorms.lean",
+    "kind": "theorem",
+    "line": 120,
+    "name": "CanonLaw.Stage4.SimpleOfficeNorms.unrelated_records_do_not_fulfill_canon156"
+  },
+  {
+    "file": "CanonLaw/Stage4/SimpleOfficeNorms.lean",
+    "kind": "theorem",
+    "line": 202,
+    "name": "CanonLaw.Stage4.SimpleOfficeNorms.missing_writing_is_possible"
+  },
+  {
+    "file": "CanonLaw/Stage4/SuccessiveDispensationCessation.lean",
+    "kind": "theorem",
+    "line": 129,
+    "name": "CanonLaw.Stage4.SuccessiveDispensationCessation.unnotified_revocation_does_not_supply_revocation_method"
+  },
+  {
+    "file": "CanonLaw/Stage4/SuppliedExecutivePower.lean",
+    "kind": "inductive",
+    "line": 12,
+    "name": "CanonLaw.Stage4.SuppliedExecutivePower.Forum"
+  },
+  {
+    "file": "CanonLaw/Stage4/SuppliedExecutivePower.lean",
+    "kind": "inductive",
+    "line": 13,
+    "name": "CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "inductive",
+    "line": 11,
+    "name": "CanonLaw.Stage4.TimeComputation.Unit"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "def",
+    "line": 26,
+    "name": "CanonLaw.Stage4.TimeComputation.defaultRulesApply"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "theorem",
+    "line": 273,
+    "name": "CanonLaw.Stage4.TimeComputation.final_day_included_by_default"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "theorem",
+    "line": 274,
+    "name": "CanonLaw.Stage4.TimeComputation.initial_exception_does_not_change_final_day"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "def",
+    "line": 319,
+    "name": "CanonLaw.Stage4.TimeComputation.correspondingOrLast"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "theorem",
+    "line": 435,
+    "name": "CanonLaw.Stage4.TimeComputation.existing_day_preserved"
+  },
+  {
+    "file": "CanonLaw/Stage4/TimeComputation.lean",
+    "kind": "theorem",
+    "line": 477,
+    "name": "CanonLaw.Stage4.TimeComputation.final_day_contrary_rule"
+  }
+]

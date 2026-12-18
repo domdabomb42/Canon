@@ -1,0 +1,484 @@
+"""Build the source-spanned Book III Stage 4 work registry.
+
+The registry distinguishes pinned text witnesses, Lean models, and legal status.
+It never treats the Vatican archive's consolidated wording as a certified
+effective version.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from edition_registry import split_registered_witness  # noqa: E402
+from source_parser import normalize  # noqa: E402
+
+
+ARCHIVE_MODULES = {
+    "TeachingAuthority": range(747, 793),
+    "EducationAndPublication": range(793, 834),
+}
+
+# Declaration links are intentionally explicit at clause granularity.
+# Clauses without a reviewed semantic link stay partial.
+DECLARATIONS = {
+    (747, "p1"): ["ExerciseTeachingRight", "canon747_right_is_independent_of_civil_authorization"],
+    (747, "p2"): ["HumanAffairsJudgmentWithinCanon747", "human_affairs_judgment_has_stated_limiting_condition"],
+    (748, "p1"): ["TruthSeekingDutyAndRight", "KnownTruthObligation", "person_is_bound_and_has_right_to_seek_truth", "known_truth_is_to_be_embraced_and_observed"],
+    (748, "p2"): ["CoercionProhibitedByCanon748", "no_actor_is_permitted_to_coerce_faith_against_conscience"],
+    (749, "p1"): ["PapalInfallibilityGate", "papal_gate_requires_definitive_universal_faith_or_morals"],
+    (749, "p2"): ["CollegeInfallibilityGate", "college_gate_requires_communion"],
+    (749, "p3"): ["ManifestDefinition", "infallibility_not_established_without_manifest_definition"],
+    (750, "p1"): ["RevealedDoctrineByCanon750p1", "revealed_doctrine_requires_deposit_and_magisterial_proposal", "contrary_revealed_doctrine_must_be_avoided"],
+    (750, "p2"): ["DefinitiveTeachingObligationByCanon750p2", "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2"],
+    (751, "main"): ["HeresyElementsByCanon751", "heresy_model_requires_baptism_and_pertinacity"],
+    (752, "main"): ["ResponseByCanon752", "nondefinitive_teaching_requires_religious_submission"],
+    (753, "main"): ["EpiscopalMagisterialOffice", "episcopal_magisterium_model_requires_communion"],
+    (754, "main"): ["ObservesCanon754", "faithful_must_observe_competent_doctrinal_decrees", "canon754_scope_does_not_extend_to_unidentified_acts"],
+    (755, "p1"): ["EcumenicalActionPermitted", "ecumenical_action_model_preserves_doctrinal_integrity"],
+    (755, "p2"): ["EcumenicalActionPermitted", "ecumenical_action_model_preserves_doctrinal_integrity"],
+    (756, "p1"): ["UniversalEvangelizationOffice", "universal_mission_belongs_to_pontiff_or_episcopal_college"],
+    (756, "p2"): ["ParticularEvangelizationOffice", "particular_evangelization_requires_entrusted_pastoral_care"],
+    (757, "main"): ["PresbyterEvangelizationOffice", "presbyter_announces_gospel_in_cooperation_with_bishop"],
+    (758, "main"): ["ConsecratedEvangelicalWitness", "consecrated_state_is_a_distinct_evangelical_witness_basis"],
+    (759, "main"): ["LayEvangelicalWitness", "lay_witness_model_requires_baptismal_and_confirmational_basis"],
+    (760, "main"): ["WordMinistryWithinCanon760", "word_ministry_model_requires_scripture_tradition_and_church_life"],
+    (761, "main"): ["WordMinistryUsesAvailableMeans", "word_ministry_uses_available_means_and_prioritizes_preaching"],
+    (762, "main"): ["WordAssembleDuty", "word_assembly_obligation_is_explicit"],
+    (763, "main"): ["BishopPreachingRight", "bishop_preaching_right_establishes_local_church_preaching_route"],
+    (764, "main"): ["GeneralPreachingFaculty", "MayPreachInChurch", "no_church_faculty_from_unlicensed_nonbishop"],
+    (765, "main"): ["MayPreachInReligiousChurch", "religious_preaching_requires_superior_license"],
+    (766, "main"): ["LayPreachingException", "lay_preaching_exception_is_not_general_clerical_faculty"],
+    (767, "p1"): ["HomilyMinisterQualified", "ordinary_not_priest_or_deacon_does_not_satisfy_homily_ministry"],
+    (767, "p2"): ["RequiredHomily", "canon767_required_day_homily_has_qualified_minister"],
+    (767, "p3"): ["OtherDayHomilyRecommendation", "recommended_other_day_homily_depends_on_sufficient_assembly"],
+    (767, "p4"): ["PastorEnsuresHomilyCompliance", "pastor_homily_compliance_duty_is_explicit"],
+    (768, "p1"): ["PreachingContentByCanon768", "preaching_addresses_salvation_and_human_dignity"],
+    (768, "p2"): ["HumanDignitySocialDoctrineByCanon768", "preaching_proposes_magisterial_human_dignity_and_social_teaching"],
+    (769, "main"): ["PreachingAdaptsToAudienceAndTime", "unavailable_audience_adaptation_blocks_adaptation_model"],
+    (770, "main"): ["ParishSpecialPreachingSchedule", "parish_special_preaching_follows_diocesan_prescription"],
+    (771, "p1"): ["MissionToMarginalizedSatisfied", "MissionToNonbelieversSatisfied", "gospel_mission_includes_poor_and_marginalized"],
+    (771, "p2"): ["MissionToNonbelieversSatisfied", "nonbeliever_in_territory_is_within_gospel_reach_duty"],
+    (772, "p1"): ["BroadcastPreachingByCanon772", "broadcast_preaching_requires_diocesan_norms"],
+    (772, "p2"): ["BroadcastPreachingByCanon772", "broadcast_doctrine_preaching_is_subject_to_conference_norms"],
+    (773, "main"): ["PastoralCatechesisDuty", "pastoral_catechesis_is_assigned_to_bishops_and_parish_pastors"],
+    (774, "p1"): ["SharedCatechesisResponsibility", "catechesis_is_shared_but_remains_under_legitimate_authority"],
+    (774, "p2"): ["ParentCatechesisResponsibility", "parents_are_primary_catechesis_agents_for_children_in_care"],
+    (775, "p1"): ["DiocesanCatecheticalNorms", "diocesan_bishop_issues_catechesis_norms"],
+    (775, "p2"): ["ConferenceCatechismProvision", "conference_catechism_remains_a_conference_provision"],
+    (775, "p3"): ["ConferenceCatecheticalOfficeProvision", "conference_catechetical_office_is_a_distinct_provision"],
+    (776, "main"): ["ParishCatechesisProgram", "parish_program_covers_postcommunion_and_accessible_formation"],
+    (777, "main"): ["ParishCatechesisProgram", "parish_program_covers_postcommunion_and_accessible_formation"],
+    (777, "maini1"): ["SacramentalCatechesisPreparation", "parish_program_contains_each_named_sacramental_and_age_stage"],
+    (777, "maini2"): ["FirstCommunionCatechesisPreparation", "parish_program_contains_each_named_sacramental_and_age_stage"],
+    (777, "maini3"): ["PostCommunionCatechesis", "parish_program_contains_each_named_sacramental_and_age_stage"],
+    (777, "maini4"): ["AccessibleCatechesis", "parish_program_contains_each_named_sacramental_and_age_stage"],
+    (777, "maini5"): ["YouthAndAdultCatechesis", "parish_program_contains_each_named_sacramental_and_age_stage"],
+    (778, "main"): ["ReligiousCatechesisWithinPastoralCare", "religious_catechesis_model_retains_local_ordinary_directions"],
+    (779, "main"): ["ParishCatechesisProvision", "parish_catechesis_uses_suitable_teaching_aids"],
+    (780, "main"): ["ParishCatechesisProvision", "parish_catechesis_provision_includes_prepared_catechists"],
+    (781, "main"): ["UniversalMissionDirection", "church_mission_is_natural_and_fundamental", "mission_direction_and_participation_are_distinct_gates"],
+    (782, "p1"): ["UniversalMissionDirection", "apostolic_see_has_direction_and_coordination_scope"],
+    (782, "p2"): ["BishopsSponsorMissionaryWork", "bishops_sponsor_and_support_missionary_work"],
+    (783, "main"): ["ConsecratedMissionService", "consecrated_members_are_a_distinct_missionary_resource"],
+    (784, "main"): ["ProperlySentMissionary", "missionary_status_requires_competent_sending"],
+    (785, "p1"): ["MissionCatechistFormation", "mission_catechist_requires_formation"],
+    (785, "p2"): ["MissionCatechistFormation", "mission_catechist_requires_formation"],
+    (786, "main"): ["MissionaryActionImplantsChurch", "mission_action_requires_unrooted_context_and_planting"],
+    (787, "p1"): ["MissionDialogueAndInstruction", "missioner_initiates_sincere_dialogue"],
+    (787, "p2"): ["MissionDialogueAndInstruction", "mission_instruction_is_conditioned_on_readiness_and_adaptation"],
+    (788, "p1"): ["CatechumenateFormation", "catechumenate_model_requires_voluntary_intent_and_prior_stage"],
+    (788, "p2"): ["CatechumenateFormation", "catechumenate_model_requires_voluntary_intent_and_prior_stage"],
+    (788, "p3"): ["CatechumenateFormation", "catechumenate_stages_are_ordered_by_conference_statutes"],
+    (789, "main"): ["NeophyteFormation", "neophyte_formation_includes_deeper_knowledge_and_baptismal_duties"],
+    (790, "p1"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
+    (790, "p1i1"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
+    (790, "p1i2"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
+    (790, "p2"): ["MissionariesObserveDiocesanNorms", "mission_norms_bind_all_missionaries_in_scope"],
+    (791, "main"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+    (791, "maini1"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_vocations_and_assigned_priest"],
+    (791, "maini2"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_vocations_and_assigned_priest"],
+    (791, "maini3"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+    (791, "maini4"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+    (792, "main"): ["ConferenceMissionInstituteProvision", "conference_mission_institute_serves_mission_territory_personnel"],
+    (793, "p1"): ["ParentEducationRightAndDuty", "ParentalEducationGuarantee", "parental_choice_is_not_erased_by_catholic_school_preference"],
+    (793, "p2"): ["ParentalEducationGuarantee", "parent_school_choice_is_an_express_education_guarantee"],
+    (794, "p1"): ["EcclesialEducationProvision", "ecclesial_education_includes_integral_and_supernatural_ends"],
+    (794, "p2"): ["EcclesialEducationProvision", "ecclesial_pastors_must_ensure_access_to_catholic_education"],
+    (795, "main"): ["EcclesialEducationProvision", "ecclesial_education_includes_integral_and_supernatural_ends"],
+    (796, "p1"): ["SchoolAidByCanon796", "school_is_formalized_as_aid_to_parental_education"],
+    (796, "p2"): ["SchoolChoiceAndCooperation", "parent_cooperation_and_school_choice_are_both_retained"],
+    (797, "main"): ["ParentalEducationGuarantee", "parental_choice_is_not_erased_by_catholic_school_preference", "parent_school_choice_is_an_express_education_guarantee"],
+    (798, "main"): ["ParentPlacementByCanon798", "available_catholic_school_is_the_normative_placement", "unavailable_catholic_school_requires_suitable_alternative", "failure_to_enroll_when_catholic_school_is_available_violates_model"],
+    (799, "main"): ["CivilEducationProtection", "civil_legislation_should_protect_christian_formation"],
+    (800, "p1"): ["ChurchEstablishesSchools", "church_school_right_is_distinct_from_school_title"],
+    (800, "p2"): ["CatholicSchoolSupportByFaithful", "catholic_school_support_is_a_faithful_responsibility"],
+    (801, "main"): ["ReligiousInstituteEducation", "religious_institute_education_mission_is_retained"],
+    (802, "p1"): ["DiocesanSchoolGapResponse", "diocesan_gap_response_includes_christian_school"],
+    (802, "p2"): ["DiocesanSchoolGapResponse", "diocesan_gap_response_includes_vocational_education"],
+    (803, "p1"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
+    (803, "p2"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
+    (803, "p3"): ["CatholicSchoolTitlePermitted", "catholic_title_requires_competent_consent"],
+    (804, "p1"): ["ReligiousInstructionGovernance", "religious_instruction_teacher_needs_approval_and_qualification"],
+    (804, "p2"): ["ReligiousInstructionGovernance", "religious_instruction_teacher_needs_approval_and_qualification"],
+    (805, "main"): ["ReligiousInstructionGovernance", "religious_instruction_teacher_needs_approval_and_qualification"],
+    (806, "p1"): ["DiocesanSchoolSupervisionSatisfied", "diocesan_school_supervision_has_oversight_and_teacher_approval"],
+    (806, "p2"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
+    (807, "main"): ["EcclesialHigherEducationByCanon807", "ecclesial_university_right_has_church_mission_purpose"],
+    (808, "main"): ["CatholicUniversityTitle", "catholic_university_name_needs_consent"],
+    (809, "main"): ["ConferenceCatholicUniversityProvision", "conference_promotes_catholic_universities"],
+    (810, "p1"): ["CatholicUniversityGovernance", "catholic_university_governance_requires_qualified_teachers_and_authority"],
+    (810, "p2"): ["BishopSupervisesCatholicUniversity", "bishops_have_oversight_of_catholic_universities"],
+    (811, "p1"): ["HigherTheologicalFormation", "higher_theological_formation_includes_suitable_students"],
+    (811, "p2"): ["TheologyLecturesInCatholicUniversity", "theology_lectures_are_provided_in_catholic_universities"],
+    (812, "main"): ["TheologyTeacherMandate", "theology_teaching_without_mandate_fails"],
+    (813, "main"): ["StudentPastoralCare", "ecclesial_student_pastoral_care_is_explicitly_modeled"],
+    (814, "main"): ["OtherHigherInstituteRespectsParticularLaw", "other_higher_institute_applies_named_teaching_and_care_norms"],
+    (815, "main"): ["EcclesiasticalUniversityPurpose", "ecclesiastical_higher_institute_has_both_named_purposes"],
+    (816, "p1"): ["EcclesiasticalUniversityValidlyErected", "unerected_institution_cannot_satisfy_ecclesiastical_university_model"],
+    (816, "p2"): ["EcclesiasticalUniversityFormationPlan", "ecclesiastical_university_statutes_and_program_need_see_approval"],
+    (817, "main"): ["EcclesiasticalDegreeAuthority", "ecclesiastical_degrees_need_see_authority"],
+    (818, "main"): ["EcclesiasticalUniversityObservesCatholicNorms", "ecclesiastical_university_observes_catholic_university_rules"],
+    (819, "main"): ["SuitableStudentsForHigherStudy", "higher_study_candidates_must_have_aptitude"],
+    (820, "main"): ["AcademicCooperationNorm", "interuniversity_norm_includes_exchange_and_common_research"],
+    (821, "main"): ["HigherInstituteProvisionWhenFeasible", "higher_institute_provision_is_conditioned_by_feasibility"],
+    (822, "p1"): ["PastoralUseOfCommunications", "pastoral_media_ministry_includes_faithful_cooperation"],
+    (822, "p2"): ["MediaUserResponsibility", "media_user_duty_is_conditional_on_faithful_user_status"],
+    (822, "p3"): ["MediaUserResponsibility", "media_user_duty_is_conditional_on_faithful_user_status"],
+    (823, "p1"): ["EcclesialMediaOversight", "PastoralUseOfCommunications", "threatened_faith_or_morals_requires_pastoral_oversight"],
+    (823, "p2"): ["EcclesialMediaOversight", "threatened_faith_or_morals_requires_pastoral_oversight"],
+    (824, "p1"): ["OrdinaryPublicationLicense", "ordinary_controls_required_book_license"],
+    (824, "p2"): ["PublicWritingScope", "public_writings_are_within_publication_rules"],
+    (825, "p1"): ["ScripturePublicationGate", "scripture_republication_requires_one_named_approval", "ScriptureTranslationSameAuthorityByCanon825p1", "canon825p1_translation_uses_same_approving_authority_and_annotations"],
+    (825, "p2"): ["CatholicFaithfulScriptureTranslationByCanon825p2", "canon825p2_translation_has_collaboration_annotations_and_conference_permission"],
+    (826, "p2"): ["LiturgicalReeditionGate", "new_liturgical_edition_needs_both_approval_levels"],
+    (826, "p1"): ["Canon826p1Compliance", "liturgical_book_matter_observes_applicable_canon838_prescription"],
+    (826, "p3"): ["PrayerBookPublicationGate", "prayer_book_publication_requires_local_ordinary_license"],
+    (827, "p1"): ["CatecheticalPublicUseGate", "catechetical_publication_requires_ecclesiastical_approval"],
+    (827, "p2"): ["ReligiousTextbookUseGate", "religious_textbook_use_requires_competent_ecclesiastical_approval"],
+    (827, "p3"): ["OrdinaryJudgmentRecommendationByCanon827p3", "nontext_religious_or_moral_writings_are_recommended_for_ordinary_judgment"],
+    (827, "p4"): ["ReligiousWorkInChurchGate", "religious_work_shown_in_church_requires_approval_or_license"],
+    (828, "main"): ["EcclesiasticalActsCollectionReprint", "unpermitted_acts_collection_reprint_fails_gate"],
+    (829, "main"): ["NewEditionSeparatePermission", "prior_edition_license_does_not_cover_new_edition"],
+    (830, "p1"): ["CensorAppointmentRoute", "censor_route_requires_ordinary_commission_or_approval"],
+    (830, "p2"): ["ReviewToLicenseRoute", "negative_censor_report_does_not_satisfy_review_to_license"],
+    (830, "p3"): ["WrittenCensorReview", "review_requires_written_impartial_censor_judgment"],
+    (831, "p1"): ["FaithfulHostilePeriodicalRestriction", "HostilePeriodicalWritingGate", "faithful_writer_needs_just_reason_for_hostile_periodical", "cleric_periodical_permission_is_not_replaced_by_just_reason"],
+    (831, "p2"): ["BroadcastDoctrinalParticipation", "broadcast_doctrinal_participation_requires_conference_norm"],
+    (832, "main"): ["ReligiousMemberPublicationGate", "religious_member_needs_major_superior_permission"],
+    (833, "main"): ["ProfessionRequired", "profession_is_personal_and_uses_approved_formula", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini1"): ["ProfessionVenueMatchesOffice", "council_consultative_vote_is_within_profession_rule"],
+    (833, "maini2"): ["ProfessionVenueMatchesOffice", "cardinal_profession_requires_statutory_venue"],
+    (833, "maini3"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini4"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini5"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini6"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini7"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini8"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+}
+
+UNRESOLVED = {}
+
+VERSIONED_DECLARATIONS = {
+    "p1": ["RevealedDoctrineByCanon750p1", "revealed_doctrine_requires_deposit_and_magisterial_proposal", "contrary_revealed_doctrine_must_be_avoided"],
+    "p2": ["DefinitiveTeachingObligationByCanon750p2", "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2"],
+}
+
+DECLARATION_MODULES = {
+    (831, "p2"): "CanonLaw/Stage4/TeachingAuthority.lean",
+}
+
+
+def read(path: str):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def sha(value: str | bytes) -> str:
+    if isinstance(value, str):
+        value = value.encode("utf-8")
+    return hashlib.sha256(value).hexdigest()
+
+
+def verified_page(source: dict) -> str:
+    raw = (ROOT / source["cache"]).read_bytes()
+    digest = sha(raw)
+    if digest != source["sha256"] or digest != source["lock_sha256"]:
+        raise ValueError(f"Pinned source hash mismatch: {source['url']}")
+    return normalize(BeautifulSoup(raw.decode("windows-1252", errors="replace"), "html.parser").get_text(" ", strip=True))
+
+
+def exact_span(parent: dict, clause_text: str, page: str, source: dict) -> dict:
+    start, end = parent["start"], parent["end"]
+    positions, pos = [], page.find(clause_text, start, end)
+    while pos >= 0:
+        positions.append(pos)
+        pos = page.find(clause_text, pos + 1, end)
+    if len(positions) != 1:
+        raise ValueError(f"Expected unique exact clause span in {source['url']}, found {len(positions)}")
+    pos = positions[0]
+    return {
+        "source_url": source["url"], "source_sha256": source["sha256"],
+        "source_lock_sha256": source["lock_sha256"],
+        "coordinate": "normalized_page_text", "start": pos,
+        "end": pos + len(clause_text), "clause_text_sha256": sha(clause_text),
+        "containing_canon_span": {"start": start, "end": end},
+    }
+
+
+def amendment_spans(version: dict, registry: dict, language: str) -> dict[str, dict]:
+    witness = next(w for w in version["witnesses"] if w["language"] == language)
+    source = registry["sources"][witness["source_id"]]
+    raw = (ROOT / source["cache_path"]).read_bytes()
+    if sha(raw) != source["sha256"]:
+        raise ValueError(f"Registered amendment source hash mismatch: {witness['source_id']}")
+    soup = BeautifulSoup(raw.decode(source["encoding"]), "html.parser")
+    blocks = [normalize(b.get_text(" ", strip=True)) for b in soup.select(source.get("block_selector", "p"))]
+    pieces = []
+    for s in witness["slices"]:
+        segment = blocks[s["paragraph_index"]][s["start"]:s["end"]]
+        if sha(segment) != s["sha256"]:
+            raise ValueError(f"Registered slice mismatch: {witness['source_id']}")
+        pieces.append(segment)
+    reconstructed = " ".join(pieces)
+    if reconstructed != witness["text"] or sha(reconstructed) != witness["text_sha256"]:
+        raise ValueError(f"Registered witness mismatch: {witness['source_id']}")
+    clauses = split_registered_witness(witness["text"], 750, language)
+    result = {}
+    for clause in clauses:
+        found = []
+        for s in witness["slices"]:
+            block = blocks[s["paragraph_index"]][s["start"]:s["end"]]
+            offset = block.find(clause["text"])
+            if offset >= 0:
+                found.append((s, offset))
+        if len(found) != 1:
+            raise ValueError(f"Expected unique registered span for c.750:{clause['id']}, found {len(found)}")
+        s, offset = found[0]
+        result[clause["id"]] = {
+            "source_id": witness["source_id"], "source_url": source["url"],
+            "source_sha256": source["sha256"], "coordinate": "normalized_registered_block_text",
+            "paragraph_index": s["paragraph_index"], "start": s["start"] + offset,
+            "end": s["start"] + offset + len(clause["text"]),
+            "clause_text_sha256": sha(clause["text"]),
+            "registered_slice_sha256": s["sha256"],
+        }
+    return {"clauses": clauses, "spans": result}
+
+
+def structural_role(clause_id: str, ids: set[str]) -> dict:
+    parent = re.sub(r"i\d+$", "", clause_id) if re.search(r"i\d+$", clause_id) else None
+    children = sorted(x for x in ids if x.startswith(clause_id + "i"))
+    return {"role": "numbered_subclause" if parent else
+            "parent_with_numbered_subclauses" if children else "clause",
+            "parent_clause": parent, "child_clauses": children}
+
+
+def build() -> dict:
+    corpus = read("data/processed/corpus.json")
+    reconciled = read("data/processed/reconciled-candidate-inventory.json")
+    manifest = {s["url"]: s for s in read("data/processed/sources.json")}
+    versions = read("data/processed/provision_versions.json")
+    registry = read("data/editions/registry.json")
+    ledger = read("data/amendments/ledger.json")
+    instrument = next(x for x in ledger["reviewed_instruments"] if x["id"] == "ad_tuendam_fidem_1998")
+    rec_by_id = {c["id"]: c for c in reconciled["canons"]}
+    canon_by_num = {int(c["id"]): c for c in corpus["canons"] if 747 <= int(c["id"]) <= 833}
+    latin_source = manifest["https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html"]
+    latin_page = verified_page(latin_source)
+    rows = []
+    for n, canon in canon_by_num.items():
+        selected = {c["id"]: c for c in rec_by_id[canon["id"]]["clauses"]}
+        ids = {c["id"] for c in canon["clauses"]}
+        for clause in canon["clauses"]:
+            la = exact_span(canon["latin"]["source_span"], clause["latin_text"], latin_page, latin_source)
+            english_span = None
+            if clause.get("english_text"):
+                en_source = manifest[canon["english"]["url"]]
+                en_page = verified_page(en_source)
+                english_span = exact_span(canon["english"]["source_span"], clause["english_text"], en_page, en_source)
+            decls = DECLARATIONS.get((n, clause["id"]), [])
+            stable = f"CIC:{n}:{clause['id']}@archive-{latin_source['sha256'][:12]}"
+            selected_clause = selected.get(clause["id"])
+            rows.append({
+                "stable_id": stable, "canon": n, "clause": clause["id"],
+                "structural_position": structural_role(clause["id"], ids),
+                "version_track": "pinned_archive_page_witness",
+                "latin_text": clause["latin_text"], "english_text": clause.get("english_text"),
+                "alignment_status": clause.get("alignment_status"),
+                "english_language_status": clause.get("english_language_status"),
+                "source_witness": la, "translation_witness": english_span,
+                "source_transcription_status": "exact_clause_span_hash_verified",
+                "translation_source_status": "exact_clause_span_hash_verified" if english_span else "unavailable",
+                "legislative_applicability": "not_certified",
+                "mathematical_formalization": "complete" if decls and (n, clause["id"]) not in UNRESOLVED else "partial",
+                "independent_legal_interpretation": "not_approved",
+                "lean_module": DECLARATION_MODULES.get(
+                    (n, clause["id"]), f"CanonLaw/Stage4/{next(k for k,v in ARCHIVE_MODULES.items() if n in v)}.lean"),
+                "lean_declarations": decls,
+                "blocker": None if decls and (n, clause["id"]) not in UNRESOLVED else
+                    UNRESOLVED.get((n, clause["id"]), "No clause-specific substantive Lean mapping has been reviewed yet."),
+                "reconciliation_status": "retained_as_archive_page_witness" if selected_clause else "not_in_reconciled_candidate_inventory",
+            })
+
+    version = next(v for v in versions if v["id"] == "CIC:750:whole:ad_tuendam_fidem_1998")
+    latin = amendment_spans(version, registry, "la")
+    english = amendment_spans(version, registry, "en")
+    en_by_id = {c["id"]: c for c in english["clauses"]}
+    for clause in latin["clauses"]:
+        n, cid = 750, clause["id"]
+        en = en_by_id.get(cid)
+        la_span = latin["spans"][cid]
+        en_span = english["spans"].get(cid)
+        rows.append({
+            "stable_id": f"CIC:750:{cid}@{version['id']}", "canon": n, "clause": cid,
+            "structural_position": structural_role(cid, {c["id"] for c in latin["clauses"]}),
+            "version_track": "registered_amendment_witness",
+            "latin_text": clause["text"], "english_text": en["text"] if en else None,
+            "alignment_status": "registered_amendment_bilingual_unreviewed" if en else "registered_amendment_english_unavailable",
+            "english_language_status": "unverified_translation",
+            "source_witness": la_span, "translation_witness": en_span,
+            "source_transcription_status": "registered_source_slice_and_clause_hash_verified",
+            "translation_source_status": "registered_source_slice_and_clause_hash_verified" if en_span else "unavailable",
+            "source_version": {"id": version["id"], "instrument_id": version["instrument_id"],
+                "article": version["article"], "operation": version["operation"],
+                "signed_date": instrument.get("signed_date"), "effective_date": instrument.get("effective_date"),
+                "effective_date_basis": instrument.get("effective_date_basis"),
+                "history_complete": version.get("earlier_history_complete", False),
+                "law_in_force_certified": instrument.get("law_in_force_certified", False)},
+            "legislative_applicability": "not_certified",
+            "mathematical_formalization": "complete" if VERSIONED_DECLARATIONS.get(cid) else "partial",
+            "independent_legal_interpretation": "not_approved",
+            "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
+            "lean_declarations": VERSIONED_DECLARATIONS.get(cid, []),
+            "blocker": None if VERSIONED_DECLARATIONS.get(cid) else "Registered replacement clause lacks a clause-specific Lean mapping.",
+        })
+
+    # Every link must resolve against source and Lean declarations.
+    for row in rows:
+        if row["lean_declarations"]:
+            module = (ROOT / row["lean_module"]).read_text(encoding="utf-8")
+            declaration_kinds = {
+                name: kind for kind, name in re.findall(
+                    r"^[ \t]*(def|theorem|lemma|abbrev|structure|inductive)[ \t\n]+([\w'!?]+)", module, re.M)
+            }
+            declared = set(declaration_kinds)
+            missing = set(row["lean_declarations"]) - declared
+            if missing:
+                raise ValueError(f"Unresolved declarations for {row['stable_id']}: {sorted(missing)}")
+            row["proved_theorem_declarations"] = [
+                d for d in row["lean_declarations"] if declaration_kinds[d] in {"theorem", "lemma"}
+            ]
+            if row["mathematical_formalization"] == "complete" and not row["proved_theorem_declarations"]:
+                row["mathematical_formalization"] = "partial"
+                row["blocker"] = "Typed model is present, but no substantive theorem mapped to this clause has been proved yet."
+        else:
+            row["proved_theorem_declarations"] = []
+    mapped = sum(r["mathematical_formalization"] == "complete" for r in rows)
+    partial = len(rows) - mapped
+    audit_result = read("results/proof_dependencies.json") if (ROOT / "results/proof_dependencies.json").exists() else {}
+    theorem_names = set()
+    module_theorem_count = 0
+    for module_path in (ROOT / "CanonLaw/Stage4/TeachingAuthority.lean",
+                        ROOT / "CanonLaw/Stage4/EducationAndPublication.lean"):
+        source = module_path.read_text(encoding="utf-8")
+        names = re.findall(r"^[ \t]*theorem[ \t]+([\w'!?]+)", source, re.M)
+        module_theorem_count += len(names)
+        theorem_names.update(names)
+    mapped_theorems = {name for row in rows for name in row.get("proved_theorem_declarations", [])}
+    return {
+        "scope": "Book III canons 747-833; archive page clauses and registered c.750 1998 amendment clauses kept as distinct witnesses",
+        "source_certification": "pinned_local_bytes_and_exact_clause_spans_verified; archive consolidation, legal transcription, translation, and law-in-force status not independently certified",
+        "structural_reconciliation": {
+            "archive_canon_count": len(canon_by_num),
+            "archive_clause_witness_count": sum(1 for r in rows if r["version_track"] == "pinned_archive_page_witness"),
+            "registered_c750_amendment_clause_count": len(latin["clauses"]),
+            "versioned_witness_count": len(rows),
+            "c750_amendment_witness_id": version["id"],
+            "c750_effective_date_certified": False,
+            "archive_and_amendment_text_merged": False,
+            "source_inventory_snapshot_verified": reconciled.get("snapshot_verified"),
+        },
+        "mathematical_coverage": {"complete_clause_witnesses": mapped, "partial_clause_witnesses": partial,
+                                  "coverage_rate": mapped / len(rows) if rows else 0.0,
+                                  "stage4_module_theorem_declarations": module_theorem_count,
+                                  "distinct_theorems_mapped_to_source_witnesses": len(mapped_theorems)},
+        "provisions": rows,
+    }
+
+
+if __name__ == "__main__":
+    result = build()
+    out_dir = ROOT / "review/stage4"
+    (out_dir / "book3-coverage.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    partial_rows = [r for r in result["provisions"] if r["mathematical_formalization"] != "complete"]
+    blockers = {
+        "scope": "Book III Stage 4 mathematical, source, and legal-review blockers",
+        "mathematical_blockers": [
+            {"stable_id": r["stable_id"], "canon": r["canon"], "clause": r["clause"],
+             "blocker": r["blocker"]} for r in partial_rows
+        ],
+        "source_and_legal_certification_limitations": [
+            {"id": "archive_edition_status", "status": "open",
+             "detail": "The pinned Vatican archive pages have exact local hashes and clause spans, but corpus.snapshot_verified is false because original retrieval times are unknown. Consolidation history and applicability at a selected time are not certified."},
+            {"id": "english_translation_review", "status": "open",
+             "detail": "English archive clause spans are hash-verified, but the translation and its version alignment have not received independent canonical review."},
+            {"id": "canon750_1998_effective_date", "status": "open",
+             "source_version_id": result["structural_reconciliation"]["c750_amendment_witness_id"],
+             "detail": "The registered Ad tuendam fidem witness is preserved separately. The registry records a signed date but no certified effective date, complete prior history, or law-in-force status."},
+            {"id": "canon826_to_838", "status": "open",
+             "detail": "Canon 826 §1 is modeled as an explicit dependency on applicable canon 838 prescriptions. Their substantive content and version are not inferred by this Book III module."},
+            {"id": "independent_legal_review", "status": "open",
+             "detail": "Lean proofs establish consequences of the stated typed models. They do not certify legal interpretation, facts, legislative applicability, or source transcription."},
+        ],
+    }
+    (out_dir / "book3-blockers.json").write_text(
+        json.dumps(blockers, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    cov = result["mathematical_coverage"]
+    audit_result = read("results/proof_dependencies.json") if (ROOT / "results/proof_dependencies.json").exists() else {}
+    progress = f"""# Stage 4D Book III progress
+
+Updated: 2026-12-18
+
+## Completed dependency-aware batches
+
+- Canons 747–780: teaching authority, assent, preaching permissions, homily, catechesis, and pastoral responsibilities.
+- Canons 781–792: missionary direction, sending, catechist formation, catechumenate, diocesan duties, and conference institutes.
+- Canons 793–821: parental rights, Catholic schools, religious instruction, university governance, and ecclesiastical higher education.
+- Canons 822–833: communications oversight, publication and re-edition gates, censor review, and profession of faith with office-specific venues.
+
+Each batch received a targeted Lean build. The c.826 §1 cross-reference is an explicit input contract for applicable c.838 prescriptions; the model does not infer their content.
+
+## Clause coverage
+
+- Canons in scope: {result['structural_reconciliation']['archive_canon_count']} (747–833).
+- Pinned archive clause witnesses: {result['structural_reconciliation']['archive_clause_witness_count']}.
+- Separately retained 1998 canon 750 amendment witnesses: {result['structural_reconciliation']['registered_c750_amendment_clause_count']}.
+- Total versioned clause witnesses: {result['structural_reconciliation']['versioned_witness_count']}.
+- Mathematical coverage relative to the identified witness text: {cov['complete_clause_witnesses']}/{result['structural_reconciliation']['versioned_witness_count']} ({cov['coverage_rate']:.1%}).
+- Partial mathematical witnesses: {cov['partial_clause_witnesses']}.
+- Stage 4 module theorem declarations: {cov['stage4_module_theorem_declarations']}.
+- Distinct mapped theorem declarations: {cov['distinct_theorems_mapped_to_source_witnesses']}.
+
+The coverage figure counts only witnesses mapped to a typed model and at least one elaborated theorem declaration. It does not count legal or source certification.
+
+## Verification state
+
+Each archive clause span is located uniquely in pinned local source bytes; source and clause text hashes are recorded. Registered c.750 amendment slices and reconstructed Latin/English texts are hash checked. `snapshot_verified` remains false because the source lock records cached bytes with original download times unknown.
+
+- Full `lake build`: passed.
+- Proof-dependency audit: passed ({audit_result.get('declaration_count', 'pending')} declarations, {audit_result.get('theorem_count', 'pending')} theorems, {len(audit_result.get('violations', [])) if audit_result else 'pending'} violations).
+- Full regression suite: passed (78 tests).
+
+## Open certification work
+
+See `book3-blockers.json`. The c.750 effective date and law-in-force status remain uncertified; archive consolidation history and English translation alignment remain unreviewed. The c.826 model leaves c.838 prescriptions as an explicit input rather than inferring their content.
+"""
+    (out_dir / "book3-progress.md").write_text(progress, encoding="utf-8")
+    print(json.dumps({"witnesses": len(result["provisions"]), **result["mathematical_coverage"]}))

@@ -1,0 +1,1511 @@
+﻿================ GIT STATUS ================
+ M CanonLaw.lean
+ M results/ProofInspect.lean
+ M results/proof_dependencies.json
+ M tests/test_project_state.py
+ M tools/audit.py
+?? CanonLaw/Core/Acts.lean
+?? CanonLaw/Core/Coherence.lean
+?? CanonLaw/Core/Evidence.lean
+?? CanonLaw/Core/FoundationAdapters.lean
+?? CanonLaw/Core/Identity.lean
+?? CanonLaw/Core/Relations.lean
+?? CanonLaw/Core/Standards.lean
+?? CanonLaw/Core/Subjects.lean
+?? CanonLaw/Core/Time.lean
+?? CanonLaw/Core/ValidatedKinship.lean
+?? CanonLaw/Review/Stage3GPilots.lean
+?? CanonLaw/Review/Stage3IRemediation.lean
+?? CanonLaw/Sources/
+?? results/Stage3HAuditProbe.lean
+?? results/Stage3HDeclarations.lean
+?? results/Stage3ICountermodelRegression.lean
+?? review/stage3/
+?? stage3d-review.txt
+?? stage3h-review.txt
+?? stage3i-review.txt
+?? tests/test_stage3i_countermodels.py
+?? verification-logs/stage2-dependencies.log
+?? verification-logs/stage3a-types.log
+?? verification-logs/stage3d-build.log
+?? verification-logs/stage3e-build.log
+?? verification-logs/stage3e-proof-audit.log
+?? verification-logs/stage3e-regression.log
+?? verification-logs/stage3f-build.log
+?? verification-logs/stage3f-proof-audit.log
+?? verification-logs/stage3f-regression.log
+?? verification-logs/stage3g-build.log
+?? verification-logs/stage3g-proof-audit.log
+?? verification-logs/stage3g-regression.log
+?? verification-logs/stage3i-build.log
+?? verification-logs/stage3i-proof-audit.log
+?? verification-logs/stage3i-regression.log
+================ CHANGE SUMMARY ================
+ CanonLaw.lean                   |    4 +
+ results/ProofInspect.lean       |  247 ++++++
+ results/proof_dependencies.json | 1803 ++++++++++++++++++++++++++++++++++++++-
+ tests/test_project_state.py     |    2 +
+ tools/audit.py                  |    2 +-
+ 5 files changed, 2054 insertions(+), 4 deletions(-)
+================ GIT DIFF ================
+diff --git a/tools/audit.py b/tools/audit.py
+index 2c9b606..fcde0cd 100644
+--- a/tools/audit.py
++++ b/tools/audit.py
+@@ -8,7 +8,7 @@ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[1]
+ RESULTS=ROOT/'results'
+ ALLOWED_FOUNDATIONAL_AXIOMS={'propext'}
+-DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque)\s+([\w\'!?]+)',re.M)
++DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque|structure|inductive)\s+([\w\'!?]+)',re.M)
+ FORBIDDEN=re.compile(r'\b(?:sorry|admit|axiom)\b')
+ 
+ def code_without_comments_or_strings(source:str)->str:
+
+================ review/stage3/remediation-report.md ================
+
+# Stage 3I remediation report
+
+This is a targeted response to the six Major findings and H07–H10 of the independent Stage 3H audit. It does not change the audit's FAIL decision or grant independent approval. `remediation-registry.json` gives a finding-by-finding account of each defect, correction, theorem, countermodel and limit. The independent reviewer must reassess it.
+
+## Changes
+
+`Core.Coherence` adds `CoherentFacts`, with a functional optional age assignment and event-time assignment. `occurrence_iff` ties event occurrence in the supplied `FactualModel` to the functional event assignment. Theorems `age_unique`, `event_unique` and `coherent_event_records_agree` establish same-model coherence. `actCoherent` checks the supplied act-to-celebration mapping; `relatedEvent` supplies a separate act-to-consent association checked by `MarriageCase`. No date-to-instant conversion or canonical age reckoning is supplied.
+
+`Core.ValidatedKinship` leaves `BookI.Kinship.measure` untouched. `ValidatedLine` adds a supplied irreflexive parent relation, checked parent paths from a common root, and distinct collateral endpoints. `self_collateral_rejected` blocks the audit's self-kin countermodel. `concreteSiblingLine` supplies a satisfiable parent model. `nonDispensableClassification` passes the validated line's measured kind and degree to the existing c.1078 local gate. This does not prove a real genealogy or decide an impediment.
+
+`Core.Evidence` adds typed `FactualClaim` content interpreted in a supplied factual model, polarized `FactualReport` and `FactualFinding`, and `TypedEvidenceModel`. `positive_finding_to_fact` requires an explicit soundness premise for accepted positive findings; reports alone do not supply it. `conflicting_reports_do_not_make_office_fact` supplies a constructive conflicting-evidence counterexample with an objective fact absent.
+
+`Core.Standards` adds explicit scope categories, evaluative standards and a separate competence assessment. `StandardAssessment` stores an outcome; `AssessmentRecord` separates occurrence from acceptance and requires an accepted assessment to have occurred; `StandardsInterface` keeps eventual legal satisfaction separately supplied. The original generic standards type remains available for compatibility, but the corrected interface is the one intended for future work. `supported_outcome_need_not_be_satisfied` demonstrates the separation without specifying substantive legal thresholds.
+
+`Stage3GPilots` now requires coherent age, marriage, office and penal case models. Marriage links the act to its celebration event and separately to its consent event, both parties as participants, both ages at the case instant and case time to the celebration event. Consent and celebration may differ in time. Penal cases similarly link the accused, act, event, participation, time and age. `KinshipCase` holds a `ValidatedLine`. `Stage3IRemediation` provides positive witnesses and rejection theorems. Earlier Stage 3G Boolean truth-table examples remain local illustrations; the new same-model and validated-line theorems are the integration results.
+
+The proof audit now inventories structure and inductive declaration heads, in addition to theorem, lemma, def, abbrev and opaque heads. It checks named source heads, not compiler-generated constructors, recursors, projections or derived instances as separate declarations. H08's lossy version-key projection is kept one-way. For H09, the new standards interface disallows an unspecified scope, while `Duration` remains distinct from an instant and `ActCircumstance` remains a label carrier with no inferred fact. H10's source, calendar, and legal-review tasks remain deferred.
+
+## Verification and limits
+
+`lake build` passed (1,792 jobs). The expanded `tools/audit.py` passed with 7,767 named source declarations, 3,333 theorems, zero violations and Lean inspection exit 0. The full regression suite passed all 58 existing tests and one new countermodel test (59 total). `results/Stage3ICountermodelRegression.lean` compiled; it reproduces raw countermodels and verifies corrected rejections and positive witnesses. `review/semantic-index.json` is JSON-equivalent to `HEAD` with 1,746 records and 4,135 candidate rules. No `CanonLaw/Book*` file changed. Logs are in `verification-logs/stage3i-*.log`.
+
+The corrected interfaces establish mathematical coherence for supplied models. They do not determine whether a factual report is admissible, whether a finding is legally sound, whether a standard is satisfied, or which legislative version applies. No Stage 4 or Stage 5 engine was implemented, and no law-in-force claim is made.
+
+
+================ review/stage3/remediation-registry.json ================
+
+{
+  "schema_version": 1,
+  "stage": "3I",
+  "assessment": "remediated_for_independent_reassessment",
+  "independent_approval": false,
+  "findings": [
+    {"id":"H01","status":"corrected_interface","defect":"AgeCase allowed independent age values at the same person and instant.","correction":"CoherentFacts.ageAt is a function returning Option Age; AgeCase requires age_matches.","theorems":["age_unique","same_model_same_age","incompatible_ages_rejected","penal_and_age_case_agree","shared_person_time_age_across_pilots"],"countermodel":"Raw cases still differ; corrected cases sharing a model, person and instant cannot.","remaining":"Canonical birth-to-age reckoning and provenance of age classification remain open."},
+    {"id":"H02","status":"corrected_interface","defect":"Event ID, occurrence time, act event and case time were unrelated.","correction":"CoherentFacts.eventAt is functional and occurrence_iff relates it to FactualModel; relatedEvent supplies an act-to-consent link; marriage and penal cases require act, event, participant and time coherence.","theorems":["event_unique","coherent_event_records_agree","marriage_event_identity_coherent","same_event_id_two_times_rejected","unrelated_celebration_rejected","unrelated_consent_rejected","coherent_marriage_allows_distinct_consent_time"],"countermodel":"Raw Event records with one ID and two times remain possible, but cannot both be coherent in one model; a marriage case cannot use an unassociated consent event.","remaining":"Consent and celebration may have distinct times; legal timing requirements are unreviewed."},
+    {"id":"H03","status":"corrected_interface","defect":"Raw Line length counted self-collateral paths and gates used unrelated literals.","correction":"ValidatedLine requires supplied parent edges, irreflexivity, common root and distinct collateral endpoints; classification feeds c.1078 gate.","theorems":["validated_collateral_distinct","self_collateral_rejected","validated_siblings_nondispensable","validated_sibling_case_exists","concrete_sibling_witness"],"countermodel":"Raw self-collateral line still measures two; no ValidatedLine can have that line. A concrete irreflexive parent model supplies two distinct children and passes validation.","remaining":"Source verification of genealogy and legal applicability of the classified relationship remain open."},
+    {"id":"H04","status":"corrected_interface","defect":"String proposition keys, reports and findings lacked typed content and polarity.","correction":"FactualClaim.holds interprets typed claims in a supplied model; FactualReport and FactualFinding carry polarity and provenance; positive_finding_to_fact requires an explicit soundness premise.","theorems":["positive_finding_to_fact","typed_conflict_without_finding","conflicting_reports_do_not_make_office_fact"],"countermodel":"Positive and negative typed reports coexist while their office fact is false and no finding is accepted.","remaining":"Admissibility, burdens, authority of finder and review of the soundness premise belong to Stage 4."},
+    {"id":"H05","status":"corrected_pilots","defect":"Several Stage 3G pilot results repeated premises or checked only Boolean gates.","correction":"The five pilots now use model-indexed ages, validated kinship, coherent marriage and penal events, and a time-specific office model; original Boolean checks remain labeled local examples.","theorems":["same_model_same_age","kinship_case_distinct","marriage_event_identity_coherent","officeholding_is_time_specific","penal_and_age_case_agree"],"countermodel":"Positive witnesses exist for all five domains, including a concrete validated sibling line.","remaining":"These facts do not certify legal judgments or current legislation."},
+    {"id":"H06","status":"corrected_interface","defect":"Assessment occurrence, outcome and legal satisfaction collapsed; empty scope and competence as an ordinary standard were possible.","correction":"ScopedStandardContext requires an AssessmentScope constructor; EvaluativeStandard excludes competence; CompetenceAssessment is separate; StandardAssessment records outcome, AssessmentRecord acceptance requires occurrence, and StandardsInterface supplies satisfaction separately.","theorems":["accepted_assessment_occurred","assessment_not_automatically_accepted","supported_outcome_need_not_be_satisfied"],"countermodel":"The legacy universal assessment model remains representable but new occurrence does not entail acceptance or satisfaction.","remaining":"Substantive standards and competence judgments remain Stage 4 work."},
+    {"id":"H07","status":"corrected","defect":"Audit declaration regex omitted structure and inductive heads.","correction":"tools/audit.py inventories both heads and tests/test_project_state.py checks the regex.","theorems":[],"countermodel":"Expanded audit inspects all named source heads selected by the scanner; generated constructors, projections, instances and recursors are not inventoried separately.","remaining":"Proof audit policy still permits the existing foundational propext dependency."},
+    {"id":"H08","status":"deferred","defect":"Legacy version-key conversion loses metadata and has no instrument/witness correspondence.","correction":"No identity or law-in-force claim is added; adapter remains explicitly one-way.","theorems":[],"countermodel":"Two recorded versions with the same key and different effective days may map to one VersionId.","remaining":"Stage 5 source correspondence and authoritative amendment/effective-date review."},
+    {"id":"H09","status":"clarified","defect":"Some carriers had no current pilot use and Scope allowed empty scope.","correction":"New standard assessments use a nonempty explicit scope category. Duration preserves distinction from instant; ActCircumstance remains an opaque label carrier with no inferred fact; legacy wrappers remain for compatibility.","theorems":[],"countermodel":"Empty legacy Scope remains constructible but cannot be used as a ScopedStandardContext scope without selecting a category.","remaining":"Review unused carriers before further extension; no additional semantics are claimed."},
+    {"id":"H10","status":"deferred","defect":"Legal and source-review obligations lie outside foundational mathematics.","correction":"No Stage 4 inference or Stage 5 applicability was added.","theorems":[],"countermodel":null,"remaining":"Calendar reckoning, source versions, marriage and penal interpretations, delegation, exceptions, and qualified canonical review."}
+  ]
+}
+
+
+================ review/stage3/countermodel-regression-report.md ================
+
+# Stage 3I countermodel regression
+
+The independent Stage 3H probe in `results/Stage3HAuditProbe.lean` demonstrated defects in unrestricted raw carriers. `results/Stage3ICountermodelRegression.lean` reproduces its three central mathematical shapes: two raw age records for one person and instant with ages five and thirty; two raw `Event` records with one ID and two times; and a self-collateral `Kinship.Line` of measured degree two. These raw objects remain representable for compatibility. The original probe's `AgeCase` constructor is superseded by a `RawAgeCase` in the regression file because `AgeCase` now requires a coherence proof.
+
+The corrected interfaces reject the same inputs. `incompatible_ages_rejected` rules out different ages under one `CoherentFacts`, person and instant. `same_event_id_two_times_rejected` rules out two occurrences for one ID in a coherent model. `self_collateral_rejected` rules out the raw self-collateral line as a `ValidatedLine`. `unrelated_celebration_rejected` and `unrelated_consent_rejected` make the separate act/event links mandatory. A typed positive and negative report pair can coexist while its office fact is false and no finding is accepted. A standards assessment can occur without accepted finding or legal satisfaction.
+
+Positive witnesses show the contracts are satisfiable: `positiveAgeCase`, `positiveMarriageCase`, `positiveOfficeCase`, and `positivePenalCase` share a concrete coherent model where relevant; `concreteSiblingLine` supplies a concrete irreflexive parent relation, common ancestor and two distinct children. Consent and celebration in the marriage witness occur at different instants. The targeted Lean regression compiles through `tests/test_stage3i_countermodels.py`.
+
+The version-key collision from H08 remains intentionally possible and is deferred to Stage 5 source correspondence. No test treats a raw carrier or an evidentiary report as a legal finding.
+
+
+================ review/stage3/audit-findings.json ================
+
+{
+  "schema_version": 1,
+  "stage": "3H",
+  "reviewer_role": "independent_skeptical_mathematical_review",
+  "findings": [
+    {"id":"H01","severity":"Major","category":"temporal_age","location":"CanonLaw/Review/Stage3GPilots.lean:23","defect":"AgeCase permits incompatible ages for the same person and instant; no birth-to-instant relation is enforced.","countermodel":"Same person and tick 0 with ages 5 and 30 compiled in Stage3HAuditProbe.lean.","stage4_gate":true},
+    {"id":"H02","severity":"Major","category":"event_consistency","location":"CanonLaw/Core/Acts.lean:7","defect":"One EventId can have distinct occurredAt instants; FactualModel may assert multiple occurrences; marriage act, event and case instant are disconnected.","countermodel":"Same EventId at ticks 0 and 1 and universal eventOccurred compiled in Stage3HAuditProbe.lean.","stage4_gate":true},
+    {"id":"H03","severity":"Major","category":"kinship_bridge","location":"CanonLaw/Review/Stage3GPilots.lean:59","defect":"Line length arithmetic does not validate genealogy; a self-collateral case measures degree two, and the nondispensability gate uses unrelated literal Booleans.","countermodel":"kinshipMeasure (.collateral a [] a []) = (.collateral, 2) compiled.","stage4_gate":true},
+    {"id":"H04","severity":"Major","category":"evidence_interface","location":"CanonLaw/Core/Evidence.lean:4","defect":"Proposition keys, objective facts, support/refutation and accepted findings lack a typed relationship; Finding has no polarity or proposition interpretation.","countermodel":"conflictingExample supports and refutes every key while accepting no findings; all are independent fields.","stage4_gate":true},
+    {"id":"H05","severity":"Major","category":"pilot_proof_strength","location":"CanonLaw/Review/Stage3GPilots.lean:95","defect":"Most purported shared-case theorems repeat assumptions or unfold Boolean definitions and do not enforce cross-field consistency.","countermodel":"marriage_shared_case assumes its age result; officeholder_and_delegation_are_distinct concludes its two premises.","stage4_gate":true},
+    {"id":"H06","severity":"Major","category":"standards_interface","location":"CanonLaw/Core/Standards.lean:5","defect":"assessed does not distinguish assessment occurrence, positive outcome and legal satisfaction; optional scope can be empty.","countermodel":"A StandardsModel can mark every standard assessed for every context without any finding or legal conclusion.","stage4_gate":true},
+    {"id":"H07","severity":"Minor","category":"proof_audit_coverage","location":"tools/audit.py:17","defect":"Declaration inventory excludes 37 structures and four inductives from #print axioms.","countermodel":"122 new named source heads versus 81 selected by the script; supplemental #print axioms on 41 omitted heads all returned no axioms.","stage4_gate":false},
+    {"id":"H08","severity":"Minor","category":"source_identity_adapter","location":"CanonLaw/Core/FoundationAdapters.lean:171","defect":"versionWithRecordedKey is noninjective over legacy Version; instrument and witness correspondence is absent.","countermodel":"Two Versions with key v and different effectiveDay map to the same VersionId; compiled.","stage4_gate":false},
+    {"id":"H09","severity":"Minor","category":"unnecessary_complexity","location":"CanonLaw/Core/Time.lean:11","defect":"Duration and several wrappers or fields have no demonstrated invariant or pilot use; empty Scope is constructible.","countermodel":"Source inspection; no semantic property is attached to these carriers.","stage4_gate":false},
+    {"id":"H10","severity":"Deferred","category":"legal_and_source_review","location":"review/stage3/architecture-gap-register.json","defect":"Calendar reckoning, legal interpretations, validity/nullity, penal calculus and legislative version selection are deliberately outside Stage 3.","countermodel":null,"stage4_gate":false}
+  ],
+  "counts": {"Critical":0,"Major":6,"Minor":3,"Deferred":1}
+}
+
+
+================ Acts.lean ================
+
+import CanonLaw.Core.Subjects
+
+namespace CanonLaw.Ontology
+structure EventId where key : String deriving Repr, DecidableEq
+structure ActId where key : String deriving Repr, DecidableEq
+inductive ParticipantRole where | actor | recipient | witness | assistant deriving Repr, DecidableEq
+structure Event where
+  id : EventId
+  occurredAt : Instant
+structure Act where
+  id : ActId
+  event : EventId
+structure ActCircumstance where
+  act : ActId
+  label : String
+end CanonLaw.Ontology
+
+
+================ Coherence.lean ================
+
+import CanonLaw.Core.Relations
+
+namespace CanonLaw.Ontology
+
+/-- A case model supplies one age per person and instant, or no classified age.
+    It does not calculate completed years from a calendar date. -/
+structure CoherentFacts where
+  facts : FactualModel
+  ageAt : PhysicalPersonId → Instant → Option Age
+  eventAt : EventId → Option Instant
+  actEvent : ActId → Option EventId
+  relatedEvent : ActId → EventId → Prop
+  occurrence_iff : ∀ e t, facts.eventOccurred e t ↔ eventAt e = some t
+
+theorem age_unique (m : CoherentFacts) (p : PhysicalPersonId) (t : Instant)
+    (a b : Age) (ha : m.ageAt p t = some a) (hb : m.ageAt p t = some b) : a = b := by
+  rw [ha] at hb
+  exact Option.some.inj hb
+
+theorem event_unique (m : CoherentFacts) (e : EventId) (t u : Instant)
+    (ht : m.facts.eventOccurred e t) (hu : m.facts.eventOccurred e u) : t = u := by
+  have h1 := (m.occurrence_iff e t).mp ht
+  have h2 := (m.occurrence_iff e u).mp hu
+  rw [h1] at h2
+  exact Option.some.inj h2
+
+/-- An Event record is usable only if its id/time agrees with this model. -/
+def eventCoherent (m : CoherentFacts) (e : Event) : Prop :=
+  m.facts.eventOccurred e.id e.occurredAt
+
+theorem coherent_event_records_agree (m : CoherentFacts) (e f : Event)
+    (same : e.id = f.id) (he : eventCoherent m e) (hf : eventCoherent m f) :
+    e.occurredAt = f.occurredAt := by
+  unfold eventCoherent at he hf
+  rw [same] at he
+  exact event_unique m f.id e.occurredAt f.occurredAt he hf
+
+/-- The act-to-event mapping is also supplied, rather than inferred from ids. -/
+def actCoherent (m : CoherentFacts) (a : Act) : Prop :=
+  m.actEvent a.id = some a.event
+
+end CanonLaw.Ontology
+
+
+================ Evidence.lean ================
+
+import CanonLaw.Core.Coherence
+
+namespace CanonLaw.Ontology
+structure PropositionKey where key : String deriving Repr, DecidableEq
+structure EvidenceItem where
+  key : String
+  source : String
+  deriving Repr
+structure Finding where
+  proposition : PropositionKey
+  finder : SubjectId
+  foundAt : Instant
+/-- Claims concern a key, not an objective proof of its proposition. -/
+structure EvidenceModel where
+  supports : EvidenceItem → PropositionKey → Prop
+  refutes : EvidenceItem → PropositionKey → Prop
+  acceptedFinding : Finding → Prop
+
+def conflictingExample : EvidenceModel where
+  supports := fun _ _ => True
+  refutes := fun _ _ => True
+  acceptedFinding := fun _ => False
+theorem conflicting_claims_coexist (a b : EvidenceItem) (p : PropositionKey) :
+    conflictingExample.supports a p ∧ conflictingExample.refutes b p := by trivial
+theorem conflicting_claims_do_not_establish_false :
+    conflictingExample.supports ⟨"positive", "document"⟩ ⟨"claim"⟩ ∧
+    conflictingExample.refutes ⟨"negative", "document"⟩ ⟨"claim"⟩ ∧
+    ¬ (False : Prop) := by trivial
+theorem conflicting_claims_are_not_universal_truth :
+    ¬ (∀ P : Prop, conflictingExample.supports ⟨"positive", "document"⟩ ⟨"claim"⟩ →
+        conflictingExample.refutes ⟨"negative", "document"⟩ ⟨"claim"⟩ → P) := by
+  intro h
+  exact h False (by trivial) (by trivial)
+
+/-- Typed factual content. The interpretation uses a supplied factual model. -/
+inductive FactualClaim where
+  | officeHeld : PhysicalPersonId → OfficeId → Instant → FactualClaim
+  | eventOccurred : EventId → Instant → FactualClaim
+  | participant : ActId → SubjectId → ParticipantRole → FactualClaim
+  deriving Repr
+
+def FactualClaim.holds (m : FactualModel) : FactualClaim → Prop
+  | .officeHeld p o t => m.officeHeld p o t
+  | .eventOccurred e t => m.eventOccurred e t
+  | .participant a s r => m.participant a s r
+
+inductive Polarity where | positive | negative deriving Repr, DecidableEq
+
+structure FactualReport where
+  item : EvidenceItem
+  content : FactualClaim
+  polarity : Polarity
+
+structure FactualFinding where
+  content : FactualClaim
+  polarity : Polarity
+  finder : SubjectId
+  foundAt : Instant
+
+structure TypedEvidenceModel where
+  reported : FactualReport → Prop
+  accepted : FactualFinding → Prop
+
+/-- A bridge to objective fact requires a separately reviewed soundness premise. -/
+theorem positive_finding_to_fact (m : FactualModel) (e : TypedEvidenceModel)
+    (sound : ∀ f, e.accepted f → f.polarity = .positive → f.content.holds m)
+    (f : FactualFinding) (accepted : e.accepted f)
+    (positive : f.polarity = .positive) : f.content.holds m :=
+  sound f accepted positive
+
+def conflictingTypedReports (claim : FactualClaim) : TypedEvidenceModel where
+  reported := fun r => r.content = claim
+  accepted := fun _ => False
+
+theorem typed_conflict_without_finding (claim : FactualClaim)
+    (a b : EvidenceItem) (f : FactualFinding) :
+    (conflictingTypedReports claim).reported ⟨a, claim, .positive⟩ ∧
+    (conflictingTypedReports claim).reported ⟨b, claim, .negative⟩ ∧
+    ¬ (conflictingTypedReports claim).accepted f := by
+  simp [conflictingTypedReports]
+end CanonLaw.Ontology
+
+
+================ FoundationAdapters.lean ================
+
+import CanonLaw.Core.Standards
+import CanonLaw.Core.LocalJudgments
+import CanonLaw.BookI.Preliminary
+import CanonLaw.BookI.Kinship
+import CanonLaw.BookI.Canon4
+import CanonLaw.Review.Foundations
+import CanonLaw.Review.OfficeAndCapacity
+import CanonLaw.Versions.Basic
+
+namespace CanonLaw.Ontology.FoundationAdapters
+
+open CanonLaw.Ontology
+
+def juridicPersonId (p : CanonLaw.JuridicPerson) : JuridicPersonId := ⟨p.key⟩
+def legacyJuridicPerson (p : JuridicPersonId) : CanonLaw.JuridicPerson := ⟨p.key⟩
+theorem juridic_legacy_roundtrip (p : CanonLaw.JuridicPerson) :
+    legacyJuridicPerson (juridicPersonId p) = p := by cases p; rfl
+theorem juridic_ontology_roundtrip (p : JuridicPersonId) :
+    juridicPersonId (legacyJuridicPerson p) = p := by cases p; rfl
+theorem juridic_injective : Function.Injective juridicPersonId := by
+  intro a b h
+  calc
+    a = legacyJuridicPerson (juridicPersonId a) := (juridic_legacy_roundtrip a).symm
+    _ = legacyJuridicPerson (juridicPersonId b) := congrArg legacyJuridicPerson h
+    _ = b := juridic_legacy_roundtrip b
+
+def canon4Holder : CanonLaw.BookI.Canon4.Holder → SubjectId
+  | .physical p => .physical (fromLegacyPerson p)
+  | .juridic p => .juridic (juridicPersonId p)
+def legacyCanon4Holder : SubjectId → CanonLaw.BookI.Canon4.Holder
+  | .physical p => .physical (toLegacyPerson p)
+  | .juridic p => .juridic (legacyJuridicPerson p)
+theorem canon4_holder_roundtrip (h : CanonLaw.BookI.Canon4.Holder) :
+    legacyCanon4Holder (canon4Holder h) = h := by
+  cases h with
+  | physical p => simp [canon4Holder, legacyCanon4Holder, legacy_person_roundtrip]
+  | juridic p => simp [canon4Holder, legacyCanon4Holder, juridic_legacy_roundtrip]
+theorem ontology_holder_roundtrip (s : SubjectId) :
+    canon4Holder (legacyCanon4Holder s) = s := by
+  cases s with
+  | physical p => simp [canon4Holder, legacyCanon4Holder, new_person_roundtrip]
+  | juridic p => simp [canon4Holder, legacyCanon4Holder, juridic_ontology_roundtrip]
+
+def officeId (o : CanonLaw.Office) : OfficeId := ⟨o.key⟩
+def legacyOffice (o : OfficeId) : CanonLaw.Office := ⟨o.key⟩
+theorem office_roundtrip (o : CanonLaw.Office) : legacyOffice (officeId o) = o := by cases o; rfl
+theorem office_injective : Function.Injective officeId := by
+  intro a b h
+  calc
+    a = legacyOffice (officeId a) := (office_roundtrip a).symm
+    _ = legacyOffice (officeId b) := congrArg legacyOffice h
+    _ = b := office_roundtrip b
+
+def jurisdictionId (j : CanonLaw.Jurisdiction) : JurisdictionId := ⟨j.key⟩
+def legacyJurisdiction (j : JurisdictionId) : CanonLaw.Jurisdiction := ⟨j.key⟩
+theorem jurisdiction_roundtrip (j : CanonLaw.Jurisdiction) :
+    legacyJurisdiction (jurisdictionId j) = j := by cases j; rfl
+
+def actId (a : CanonLaw.JuridicAct) : ActId := ⟨a.key⟩
+def legacyAct (a : ActId) : CanonLaw.JuridicAct := ⟨a.key⟩
+theorem act_roundtrip (a : CanonLaw.JuridicAct) : legacyAct (actId a) = a := by cases a; rfl
+
+/-- A legacy role assignment gains a time only when the caller supplies it. -/
+def roleAt (m : FactualModel) (r : CanonLaw.RoleAssignment) (t : Instant) : Prop :=
+  match r.role with
+  | .cleric => m.hasStatus (fromLegacyPerson r.person) .cleric t
+  | .religious => m.hasStatus (fromLegacyPerson r.person) .religious t
+  | .lay => m.hasStatus (fromLegacyPerson r.person) .lay t
+  | _ => False
+theorem cleric_role_compatibility (m : FactualModel) (p : CanonLaw.Person) (t : Instant) :
+    roleAt m ⟨p, .cleric⟩ t ↔ m.hasStatus (fromLegacyPerson p) .cleric t := Iff.rfl
+
+/-- A positive office claim is only a supplied factual relation. -/
+def holdsLegacyOffice (m : FactualModel) (p : CanonLaw.Person)
+    (o : CanonLaw.Office) (t : Instant) : Prop :=
+  m.officeHeld (fromLegacyPerson p) (officeId o) t
+theorem office_fact_compatibility (m : FactualModel) (p : CanonLaw.Person)
+    (o : CanonLaw.Office) (t : Instant) :
+    holdsLegacyOffice m p o t ↔ m.officeHeld (fromLegacyPerson p) (officeId o) t := Iff.rfl
+
+def major (a : Age) : Prop := CanonLaw.BookI.Preliminary.isMajor a.completedYears
+def minor (a : Age) : Prop := CanonLaw.BookI.Preliminary.isMinor a.completedYears
+def infant (a : Age) : Prop := CanonLaw.BookI.Preliminary.isInfant a.completedYears
+theorem major_iff_legacy (a : Age) :
+    major a ↔ CanonLaw.BookI.Preliminary.isMajor a.completedYears := Iff.rfl
+theorem major_iff_not_minor (a : Age) : major a ↔ ¬ minor a :=
+  CanonLaw.BookI.Preliminary.major_iff_not_minor a.completedYears
+theorem status_adult_compatible (a : Age) (lackReason : Bool) :
+    (CanonLaw.Review.Foundations.statusOf a.completedYears lackReason).adult =
+      decide (18 ≤ a.completedYears) := by rfl
+theorem status_infant_compatible (a : Age) (lackReason : Bool) :
+    (CanonLaw.Review.Foundations.statusOf a.completedYears lackReason).actualInfant =
+      decide (a.completedYears < 7) := by rfl
+theorem infant_iff_under_seven (a : Age) : infant a ↔ a.completedYears < 7 := by
+  unfold infant CanonLaw.BookI.Preliminary.isInfant CanonLaw.BookI.Preliminary.isMinor
+  constructor
+  · exact And.right
+  · intro h
+    exact ⟨Nat.lt_trans h (by decide : 7 < 18), h⟩
+
+/-- The degree arithmetic is the existing kinship measure; the line is supplied. -/
+def kinshipMeasure (line : CanonLaw.BookI.Kinship.Line PhysicalPersonId) :
+    CanonLaw.BookI.Kinship.LineKind × Nat := CanonLaw.BookI.Kinship.measure line
+theorem kinship_measure_compatible (line : CanonLaw.BookI.Kinship.Line PhysicalPersonId) :
+    kinshipMeasure line = CanonLaw.BookI.Kinship.measure line := rfl
+
+/-- Degree alone cannot recover line kind. The equivalence requires a supplied
+    correspondence between the model's coarse relation and the genealogy. -/
+theorem blood_degree_conditional (m : FactualModel) (a b : PhysicalPersonId)
+    (line : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+    (Blood : PhysicalPersonId → PhysicalPersonId → CanonLaw.BookI.Kinship.LineKind → Nat → Prop)
+    (correspondence : ∀ x y, Blood x y line degree ↔ m.relatedByBlood x y degree) :
+    Blood a b line degree ↔ m.relatedByBlood a b degree := correspondence a b
+
+/-- Marriage at a selected instant and degree-only blood facts recover the
+    existing affinity formula only for a supplied line kind and time. -/
+theorem affinity_conditional (m : FactualModel) (t : Instant)
+    (a b : PhysicalPersonId) (line : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) :
+    CanonLaw.BookI.Kinship.affinity (fun x y => m.marriedAt x y t)
+      (fun x y _ d => m.relatedByBlood x y d) a b line degree ↔
+      ∃ spouse, (m.marriedAt a spouse t ∨ m.marriedAt spouse a t) ∧
+        m.relatedByBlood spouse b degree := Iff.rfl
+
+def evidenceValue : CanonLaw.LocalJudgments.Evidence → Option Bool
+  | .establishedTrue => some true
+  | .establishedFalse => some false
+  | .unknown => none
+def valueEvidence : Option Bool → CanonLaw.LocalJudgments.Evidence
+  | some true => .establishedTrue
+  | some false => .establishedFalse
+  | none => .unknown
+theorem evidence_roundtrip (e : CanonLaw.LocalJudgments.Evidence) :
+    valueEvidence (evidenceValue e) = e := by cases e <;> rfl
+theorem evidence_unknown_preserved :
+    evidenceValue .unknown = none := rfl
+theorem evidence_unknown_not_false :
+    evidenceValue .unknown ≠ some false := by decide
+theorem evidence_value_roundtrip (v : Option Bool) :
+    evidenceValue (valueEvidence v) = v := by cases v with
+  | none => rfl
+  | some b => cases b <;> rfl
+
+theorem local_negation_preserves_unknown :
+    evidenceValue (CanonLaw.LocalJudgments.negate .unknown) = none := rfl
+
+/-- Canon 4 protection is reused as an adjudicated local proposition. Its
+    `Facts` fields are not reconstructed from raw support or refutation. -/
+def canon4Protected (reading : CanonLaw.BookI.Canon4.Reading)
+    (facts : CanonLaw.BookI.Canon4.Facts) : Prop :=
+  CanonLaw.BookI.Canon4.isProtected reading facts
+theorem canon4_protection_compatible (reading : CanonLaw.BookI.Canon4.Reading)
+    (facts : CanonLaw.BookI.Canon4.Facts) :
+    canon4Protected reading facts ↔ CanonLaw.BookI.Canon4.isProtected reading facts := Iff.rfl
+
+def legacyCanonRef (p : ProvisionId) : CanonLaw.CanonRef :=
+  ⟨p.canon.number, p.paragraph, p.item⟩
+theorem canon_ref_roundtrip (code : CodeId) (r : CanonLaw.CanonRef) :
+    legacyCanonRef (fromLegacyCanon code r) = r := by cases r; rfl
+theorem provision_roundtrip (p : ProvisionId) :
+    fromLegacyCanon p.canon.code (legacyCanonRef p) = p := by
+  cases p with | mk c paragraph item => cases c; rfl
+theorem canon_ref_injective (code : CodeId) : Function.Injective (fromLegacyCanon code) := by
+  intro a b h
+  calc
+    a = legacyCanonRef (fromLegacyCanon code a) := (canon_ref_roundtrip code a).symm
+    _ = legacyCanonRef (fromLegacyCanon code b) := congrArg legacyCanonRef h
+    _ = b := canon_ref_roundtrip code b
+
+/-- Version identity can be projected to the recorded key; the old provision
+    string and effective day have no canonical inverse here. -/
+def recordedVersionKey (v : CanonLaw.Versions.Version) : String := v.key
+def versionWithRecordedKey (p : ProvisionId) (v : CanonLaw.Versions.Version) : VersionId :=
+  ⟨p, recordedVersionKey v⟩
+theorem version_key_compatible (p : ProvisionId) (v : CanonLaw.Versions.Version) :
+    (versionWithRecordedKey p v).key = v.key := rfl
+
+end CanonLaw.Ontology.FoundationAdapters
+
+
+================ Identity.lean ================
+
+import CanonLaw.Core.Types
+
+namespace CanonLaw.Ontology
+structure PhysicalPersonId where key : String deriving Repr, DecidableEq
+structure JuridicPersonId where key : String deriving Repr, DecidableEq
+inductive SubjectId where
+  | physical : PhysicalPersonId → SubjectId
+  | juridic : JuridicPersonId → SubjectId
+  deriving Repr, DecidableEq
+structure InstitutionId where key : String deriving Repr, DecidableEq
+structure OfficeId where key : String deriving Repr, DecidableEq
+structure TerritoryId where key : String deriving Repr, DecidableEq
+structure JurisdictionId where key : String deriving Repr, DecidableEq
+
+def fromLegacyPerson (p : CanonLaw.Person) : PhysicalPersonId := ⟨p.key⟩
+def toLegacyPerson (p : PhysicalPersonId) : CanonLaw.Person := ⟨p.key⟩
+theorem legacy_person_roundtrip (p : CanonLaw.Person) : toLegacyPerson (fromLegacyPerson p) = p := by cases p; rfl
+theorem new_person_roundtrip (p : PhysicalPersonId) : fromLegacyPerson (toLegacyPerson p) = p := by cases p; rfl
+theorem subject_kinds_disjoint (p : PhysicalPersonId) (j : JuridicPersonId) : SubjectId.physical p ≠ SubjectId.juridic j := by intro h; cases h
+end CanonLaw.Ontology
+
+
+================ LocalJudgments.lean ================
+
+import Std
+
+namespace CanonLaw.LocalJudgments
+
+/-- Unknown is not a negative adjudication. Evidence status is separate from
+    the truth of a proposition in a fully classified legal case. -/
+inductive Evidence where
+  | establishedTrue | establishedFalse | unknown
+  deriving Repr, DecidableEq
+
+/-- Strong Kleene conjunction: a decisive false condition blocks a gate even
+    with missing evidence; an unknown positive antecedent never establishes it. -/
+def both : Evidence → Evidence → Evidence
+  | .establishedFalse, _ => .establishedFalse
+  | _, .establishedFalse => .establishedFalse
+  | .establishedTrue, .establishedTrue => .establishedTrue
+  | _, _ => .unknown
+
+def negate : Evidence → Evidence
+  | .establishedTrue => .establishedFalse
+  | .establishedFalse => .establishedTrue
+  | .unknown => .unknown
+
+def either (a b : Evidence) : Evidence := negate (both (negate a) (negate b))
+
+theorem conjunction_true_requires_both (a b : Evidence)
+    (h : both a b = .establishedTrue) :
+    a = .establishedTrue ∧ b = .establishedTrue := by
+  cases a <;> cases b <;> simp [both] at h ⊢
+
+theorem unknown_exception_blocks_positive_guarantee (a : Evidence) :
+    both a (negate .unknown) ≠ .establishedTrue := by
+  cases a <;> decide
+
+/-- Two separate adjudications; no false assumption that validity entails
+    liceity or that illicit acts are necessarily invalid. -/
+structure ActJudgment where
+  validity : Evidence
+  liceity : Evidence
+  deriving Repr, DecidableEq
+
+end CanonLaw.LocalJudgments
+
+
+================ Relations.lean ================
+
+import CanonLaw.Core.Acts
+
+namespace CanonLaw.Ontology
+/-- Supplied case facts; fields are independent and carry no legal judgment. -/
+structure FactualModel where
+  memberOf : SubjectId → InstitutionId → Instant → Prop
+  hasStatus : PhysicalPersonId → StatusKind → Instant → Prop
+  officeHeld : PhysicalPersonId → OfficeId → Instant → Prop
+  ordainedAt : PhysicalPersonId → Instant → Prop
+  delegatedBy : SubjectId → SubjectId → JurisdictionId → Instant → Prop
+  residesIn : SubjectId → TerritoryId → Instant → Prop
+  relatedByBlood : PhysicalPersonId → PhysicalPersonId → Nat → Prop
+  marriedAt : PhysicalPersonId → PhysicalPersonId → Instant → Prop
+  participant : ActId → SubjectId → ParticipantRole → Prop
+  eventOccurred : EventId → Instant → Prop
+end CanonLaw.Ontology
+
+
+================ Standards.lean ================
+
+import CanonLaw.Core.Evidence
+import CanonLaw.Sources.Identity
+
+namespace CanonLaw.Ontology
+inductive StandardKind where | justCause | graveCause | necessity | competentAuthority deriving Repr, DecidableEq
+structure StandardContext where
+  provision : ProvisionId
+  act : ActId
+  decisionMaker : SubjectId
+  assessedAt : Instant
+  scope : Scope
+structure StandardsModel where
+  assessed : StandardKind → StandardContext → Prop
+
+/-- A new assessment must state its relevant scope; universal scope is explicit. -/
+inductive AssessmentScope where
+  | territory : TerritoryId → AssessmentScope
+  | institution : InstitutionId → AssessmentScope
+  | subject : SubjectId → AssessmentScope
+  | universal : AssessmentScope
+
+inductive EvaluativeStandard where
+  | justCause | graveCause | necessity
+  deriving Repr, DecidableEq
+
+structure ScopedStandardContext where
+  provision : ProvisionId
+  act : ActId
+  decisionMaker : SubjectId
+  assessedAt : Instant
+  scope : AssessmentScope
+
+inductive AssessmentOutcome where
+  | supported | rejected | undetermined
+  deriving Repr, DecidableEq
+
+structure StandardAssessment where
+  standard : EvaluativeStandard
+  context : ScopedStandardContext
+  outcome : AssessmentOutcome
+
+structure CompetenceAssessment where
+  context : ScopedStandardContext
+  jurisdiction : JurisdictionId
+  outcome : AssessmentOutcome
+
+/-- Occurrence, recorded outcome, and accepted finding are independent. Legal
+    satisfaction has no Stage 3 derivation from any of them. -/
+structure AssessmentRecord where
+  occurred : StandardAssessment → Prop
+  accepted : StandardAssessment → Prop
+  accepted_requires_occurred : ∀ a, accepted a → occurred a
+
+theorem accepted_assessment_occurred (m : AssessmentRecord)
+    (a : StandardAssessment) (h : m.accepted a) : m.occurred a :=
+  m.accepted_requires_occurred a h
+
+structure LegalStandardSatisfaction where
+  standard : EvaluativeStandard
+  context : ScopedStandardContext
+
+/-- A future judgment layer may supply satisfaction; Stage 3 records it
+    separately and proves no implication from an assessment outcome. -/
+structure StandardsInterface where
+  assessments : AssessmentRecord
+  satisfied : LegalStandardSatisfaction → Prop
+
+theorem supported_outcome_need_not_be_satisfied (c : ScopedStandardContext) :
+    ∃ m : StandardsInterface,
+      m.assessments.occurred ⟨.justCause, c, .supported⟩ ∧
+      ¬ m.satisfied ⟨.justCause, c⟩ := by
+  exact ⟨⟨⟨fun _ => True, fun _ => False, by intro a h; exact False.elim h⟩,
+    fun _ => False⟩, trivial, id⟩
+
+theorem assessment_not_automatically_accepted :
+    ∃ m : AssessmentRecord, ∃ a : StandardAssessment,
+      m.occurred a ∧ ¬ m.accepted a := by
+  let c : ScopedStandardContext :=
+    ⟨⟨⟨⟨"code"⟩, 1⟩, none, none⟩, ⟨"act"⟩, .physical ⟨"p"⟩, ⟨0⟩, .universal⟩
+  exact ⟨⟨fun _ => True, fun _ => False, by intro a h; exact False.elim h⟩,
+    ⟨.justCause, c, .undetermined⟩, trivial, id⟩
+end CanonLaw.Ontology
+
+
+================ Subjects.lean ================
+
+import CanonLaw.Core.Time
+
+namespace CanonLaw.Ontology
+inductive StatusKind where | baptized | cleric | religious | lay deriving Repr, DecidableEq
+structure Scope where
+  territory : Option TerritoryId := none
+  institution : Option InstitutionId := none
+  subject : Option SubjectId := none
+  deriving Repr
+end CanonLaw.Ontology
+
+
+================ Time.lean ================
+
+import CanonLaw.Core.Identity
+
+namespace CanonLaw.Ontology
+/-- Calendar components are uninterpreted until a reckoning convention is supplied. -/
+structure CalendarDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving Repr, DecidableEq
+structure Instant where tick : Nat deriving Repr, DecidableEq
+structure Duration where ticks : Nat deriving Repr, DecidableEq
+structure Age where completedYears : Nat deriving Repr, DecidableEq
+structure Interval where
+  start : Instant
+  finish : Instant
+  ordered : start.tick ≤ finish.tick
+structure Deadline where
+  trigger : Instant
+  due : Instant
+  ordered : trigger.tick ≤ due.tick
+structure BirthEvent where
+  person : PhysicalPersonId
+  date : CalendarDate
+theorem interval_order (i : Interval) : i.start.tick ≤ i.finish.tick := i.ordered
+theorem deadline_order (d : Deadline) : d.trigger.tick ≤ d.due.tick := d.ordered
+end CanonLaw.Ontology
+
+
+================ Types.lean ================
+
+namespace CanonLaw
+
+/-- Legal roles may overlap; no exclusive sum type is imposed. -/
+structure Person where
+  key : String
+  deriving Repr, DecidableEq, BEq
+
+structure JuridicPerson where
+  key : String
+  deriving Repr, DecidableEq, BEq
+
+inductive Role where
+  | faithful | cleric | bishop | ordinary | pastor | religious | lay
+  deriving Repr, DecidableEq, BEq
+
+structure RoleAssignment where
+  person : Person
+  role : Role
+  deriving Repr
+
+structure Office where
+  key : String
+  deriving Repr, DecidableEq
+
+structure Jurisdiction where
+  key : String
+  deriving Repr, DecidableEq
+
+inductive Sacrament where
+  | baptism | confirmation | eucharist | penance | anointing | orders | matrimony
+  deriving Repr, DecidableEq
+
+structure JuridicAct where
+  key : String
+  deriving Repr, DecidableEq
+
+inductive Modality where
+  | obligation | permission | prohibition | right | competence
+  deriving Repr, DecidableEq
+
+inductive ActStatus where
+  | valid | invalid | licit | illicit | undetermined
+  deriving Repr, DecidableEq
+
+structure Condition where
+  description : String
+  deriving Repr
+
+structure Exception where
+  description : String
+  deriving Repr
+
+structure Dispensation where
+  key : String
+  issuer : String
+  deriving Repr
+
+structure Penalty where
+  key : String
+  deriving Repr
+
+structure TimeInterval where
+  starts : Option String := none
+  ends : Option String := none
+  deriving Repr
+
+structure CanonRef where
+  canon : Nat
+  paragraph : Option Nat := none
+  item : Option Nat := none
+  deriving Repr, DecidableEq
+
+/-- Metadata for a preserved source-page variant; legal force is not inferred. -/
+structure WitnessMeta where
+  key : String
+  versionHint : String
+  sourceUrl : String
+  textSha256 : String
+  spanStart : Nat
+  spanEnd : Nat
+  languageStatus : String
+  editorial : Bool
+  deriving Repr
+
+structure Citation where
+  sourceCanon : Nat
+  target : CanonRef
+  surface : String
+  sourceUrl : String
+  language : String
+  structuralCheck : String
+  parseStatus : String := "unreviewed"
+  deriving Repr
+
+structure Amendment where
+  instrument : String
+  promulgated : Option String := none
+  effective : Option String := none
+  affected : List CanonRef := []
+  sourceUrl : String
+  deriving Repr
+
+inductive EvidenceKind where
+  | assumption | definition | sourceAssertion | theorem
+  deriving Repr, DecidableEq
+
+inductive ClauseStatus where
+  | structuralOnly | preliminarySemantic | mechanicallyVerified
+  | awaitingAstraReview | requiresHumanExpertise
+  deriving Repr, DecidableEq
+
+structure Clause where
+  identifier : String
+  latin : Option String
+  english : Option String
+  status : ClauseStatus
+  alignmentStatus : String := "unreviewed"
+  englishLanguageStatus : String := "unreviewed"
+  deriving Repr
+
+structure Canon where
+  number : Nat
+  book : Nat
+  latin : String
+  english : Option String
+  latinUrl : String
+  englishUrl : String
+  clauses : Array Clause
+  sourceEditionCurrentVerified : Bool := false
+  latinWitnesses : Array WitnessMeta := #[]
+  englishWitnesses : Array WitnessMeta := #[]
+  latinVersionStatus : String := "unreviewed"
+  englishVersionStatus : String := "unreviewed"
+  versionAssessment : String := "unreviewed"
+  hierarchy : List String := []
+  candidateAmendments : List String := []
+  deriving Repr
+
+end CanonLaw
+
+
+================ ValidatedKinship.lean ================
+
+import CanonLaw.Core.FoundationAdapters
+import CanonLaw.BookIV.Canon1078
+
+namespace CanonLaw.Ontology
+
+open CanonLaw.Ontology.FoundationAdapters
+
+/-- A supplied parent relation validates each edge of a nonempty path. -/
+def parentPath (Parent : PhysicalPersonId → PhysicalPersonId → Prop)
+    (ancestor : PhysicalPersonId) : List PhysicalPersonId → Prop
+  | [] => False
+  | [child] => Parent ancestor child
+  | child :: rest => Parent ancestor child ∧ parentPath Parent child rest
+
+def pathEnd (first : PhysicalPersonId) : List PhysicalPersonId → PhysicalPersonId
+  | [] => first
+  | x :: xs => pathEnd x xs
+
+/-- The root witnesses common ancestry. Collateral endpoints must differ. -/
+structure ValidatedLine where
+  Parent : PhysicalPersonId → PhysicalPersonId → Prop
+  parent_irreflexive : ∀ p, ¬ Parent p p
+  root : PhysicalPersonId
+  first : PhysicalPersonId
+  second : PhysicalPersonId
+  line : CanonLaw.BookI.Kinship.Line PhysicalPersonId
+  valid : match line with
+    | .direct child rest =>
+        first = root ∧ second = pathEnd child rest ∧
+          parentPath Parent root (child :: rest)
+    | .collateral left leftRest right rightRest =>
+        first = pathEnd left leftRest ∧ second = pathEnd right rightRest ∧
+          first ≠ second ∧ parentPath Parent root (left :: leftRest) ∧
+          parentPath Parent root (right :: rightRest)
+
+def ValidatedLine.classification (v : ValidatedLine) :
+    CanonLaw.BookI.Kinship.LineKind × Nat := kinshipMeasure v.line
+
+theorem validated_collateral_distinct (v : ValidatedLine)
+    (h : v.line = .collateral v.first [] v.second []) : v.first ≠ v.second := by
+  cases v with
+  | mk Parent parent_irreflexive root first second line valid =>
+    cases line with
+    | direct child rest => cases h
+    | collateral left ls right rs =>
+      simp only at h
+      cases h
+      exact valid.2.2.1
+
+theorem self_collateral_rejected (v : ValidatedLine) (a : PhysicalPersonId)
+    (h : v.line = .collateral a [] a []) : False := by
+  cases v with
+  | mk Parent parent_irreflexive root first second line valid =>
+    cases line with
+    | direct child rest => cases h
+    | collateral left ls right rs =>
+      cases h
+      have hfirst : first = a := by simpa [pathEnd] using valid.1
+      have hsecond : second = a := by simpa [pathEnd] using valid.2.1
+      exact valid.2.2.1 (hfirst.trans hsecond.symm)
+
+def nonDispensableClassification (v : ValidatedLine) : Bool :=
+  CanonLaw.BookIV.Canon1078.nonDispensableConsanguinity
+    (decide (v.classification.1 = .direct))
+    (decide (v.classification = (.collateral, 2)))
+
+theorem validated_siblings_nondispensable (v : ValidatedLine)
+    (h : v.line = .collateral v.first [] v.second []) :
+    nonDispensableClassification v = true := by
+  simp [nonDispensableClassification, ValidatedLine.classification,
+    kinshipMeasure, h, CanonLaw.BookI.Kinship.measure,
+    CanonLaw.BookIV.Canon1078.nonDispensableConsanguinity]
+
+end CanonLaw.Ontology
+
+
+================ Identity.lean ================
+
+import CanonLaw.Core.Identity
+
+namespace CanonLaw.Ontology
+structure CodeId where key : String deriving Repr, DecidableEq
+structure InstrumentId where key : String deriving Repr, DecidableEq
+structure CanonId where
+  code : CodeId
+  number : Nat
+  deriving Repr, DecidableEq
+structure ProvisionId where
+  canon : CanonId
+  paragraph : Option Nat
+  item : Option Nat
+  deriving Repr, DecidableEq
+structure VersionId where
+  provision : ProvisionId
+  key : String
+  deriving Repr, DecidableEq
+structure WitnessId where
+  version : VersionId
+  key : String
+  deriving Repr, DecidableEq
+def fromLegacyCanon (code : CodeId) (r : CanonLaw.CanonRef) : ProvisionId := ⟨⟨code, r.canon⟩, r.paragraph, r.item⟩
+end CanonLaw.Ontology
+
+
+================ Stage3GPilots.lean ================
+
+import CanonLaw.Core.FoundationAdapters
+import CanonLaw.Core.ValidatedKinship
+import CanonLaw.BookI.Canon97
+import CanonLaw.BookI.Canon98
+import CanonLaw.BookI.Canon99
+import CanonLaw.BookI.Canon129
+import CanonLaw.BookI.Canon131
+import CanonLaw.BookIV.Canon1057
+import CanonLaw.BookIV.Canon1073
+import CanonLaw.BookIV.Canon1078
+import CanonLaw.BookIV.Canon1083
+import CanonLaw.BookIV.Canon1108
+import CanonLaw.BookVI.Canon1322
+import CanonLaw.BookVI.Canon1323
+import CanonLaw.BookVI.Canon1324
+
+namespace CanonLaw.Ontology.Stage3GPilots
+
+open CanonLaw.Ontology
+open CanonLaw.Ontology.FoundationAdapters
+
+/-- Completed years are supplied for this person and instant; no calendar
+    conversion is silently chosen. -/
+structure AgeCase where
+  person : PhysicalPersonId
+  instant : Instant
+  age : Age
+  model : CoherentFacts
+  age_matches : model.ageAt person instant = some age
+  habitualLackReason : Bool
+
+theorem same_model_same_age (a b : AgeCase)
+    (person : a.person = b.person) (instant : a.instant = b.instant)
+    (model : a.model = b.model) : a.age = b.age := by
+  have hb : a.model.ageAt a.person a.instant = some b.age := by
+    rw [person, instant, model]
+    exact b.age_matches
+  exact age_unique a.model a.person a.instant a.age b.age a.age_matches hb
+
+theorem adult_age_feeds_97_98 (c : AgeCase) :
+    CanonLaw.BookI.Canon98.majorFullExerciseRule
+      (CanonLaw.BookI.Canon97.major c.age.completedYears) =
+      decide (18 ≤ c.age.completedYears) := rfl
+
+theorem age_brackets_do_not_overlap (c : AgeCase) :
+    ¬ (CanonLaw.BookVI.Canon1323.ageExemption c.age.completedYears = true ∧
+       CanonLaw.BookVI.Canon1324.minorMitigation c.age.completedYears = true) := by
+  intro h
+  have young : c.age.completedYears < 16 := by
+    simpa [CanonLaw.BookVI.Canon1323.ageExemption] using h.1
+  have older : 16 ≤ c.age.completedYears := by
+    have hm := h.2
+    simp [CanonLaw.BookVI.Canon1324.minorMitigation] at hm
+    exact hm.1
+  exact (Nat.not_lt_of_ge older) young
+
+theorem adult_assimilation_without_infant_age (c : AgeCase)
+    (adult : c.age.completedYears = 30)
+    (lack : c.habitualLackReason = true) :
+    CanonLaw.BookI.Canon97.infant c.age.completedYears = false ∧
+    CanonLaw.BookI.Canon99.assimilatedToInfant c.habitualLackReason = true ∧
+    CanonLaw.BookVI.Canon1322.offenceIncapacity c.habitualLackReason = true := by
+  simp [adult, lack, CanonLaw.BookI.Canon97.infant,
+    CanonLaw.BookI.Canon99.assimilatedToInfant,
+    CanonLaw.BookVI.Canon1322.offenceIncapacity]
+
+/-- A supplied genealogical line is shared by degree arithmetic and the
+    Canon 1078 local consanguinity exclusion. -/
+structure KinshipCase where
+  relationship : ValidatedLine
+
+theorem kinship_case_distinct (c : KinshipCase)
+    (h : c.relationship.line = .collateral c.relationship.first [] c.relationship.second []) :
+    c.relationship.first ≠ c.relationship.second :=
+  validated_collateral_distinct c.relationship h
+
+theorem siblings_degree_blocks_local_dispensation (a b : PhysicalPersonId) :
+    kinshipMeasure (CanonLaw.BookI.Kinship.Line.collateral a [] b []) =
+      (.collateral, 2) ∧
+    CanonLaw.BookIV.Canon1078.nonDispensableConsanguinity false true = true ∧
+    CanonLaw.BookIV.Canon1078.ordinaryImpedimentDispensationGate
+      true true true true false = false := by
+  exact ⟨rfl, by decide, by decide⟩
+
+theorem collateral_degree_symmetric (a b : PhysicalPersonId)
+    (xs ys : List PhysicalPersonId) :
+    kinshipMeasure (.collateral a xs b ys) =
+      kinshipMeasure (.collateral b ys a xs) :=
+  CanonLaw.BookI.Kinship.collateral_symmetric a b xs ys
+
+/-- One act, two parties, a consent event, and separately classified inputs.
+    Evidence is retained even when it conflicts. -/
+structure MarriageCase where
+  parties : PhysicalPersonId × PhysicalPersonId
+  act : Act
+  consentEvent : Event
+  celebrationEvent : Event
+  instant : Instant
+  ages : Age × Age
+  model : CoherentFacts
+  act_event : act.event = celebrationEvent.id
+  act_coherent : actCoherent model act
+  consent_related : model.relatedEvent act.id consentEvent.id
+  consent_coherent : eventCoherent model consentEvent
+  celebration_coherent : eventCoherent model celebrationEvent
+  case_time : instant = celebrationEvent.occurredAt
+  first_age : model.ageAt parties.1 instant = some ages.1
+  second_age : model.ageAt parties.2 instant = some ages.2
+  first_participates : model.facts.participant act.id (.physical parties.1) .actor
+  second_participates : model.facts.participant act.id (.physical parties.2) .actor
+  mutualConsent : Bool
+  manifested : Bool
+  competentAssistant : Bool
+  witnesses : Nat
+  impediment : CanonLaw.LocalJudgments.Evidence
+  dispensation : CanonLaw.LocalJudgments.Evidence
+  evidence : EvidenceModel
+  claim : PropositionKey
+
+theorem marriage_event_identity_coherent (c : MarriageCase)
+    (same : c.consentEvent.id = c.celebrationEvent.id) :
+    c.consentEvent.occurredAt = c.instant := by
+  have h := coherent_event_records_agree c.model c.consentEvent c.celebrationEvent
+    same c.consent_coherent c.celebration_coherent
+  exact h.trans c.case_time.symm
+
+theorem marriage_age_and_form_independent :
+    CanonLaw.BookIV.Canon1083.ordinaryAgeValidityGate 16 14 = true ∧
+    CanonLaw.BookIV.Canon1108.ordinaryFormGate false 2 = false ∧
+    CanonLaw.BookIV.Canon1057.consentFormationGate true false true = false := by decide
+
+theorem marriage_shared_case (c : MarriageCase)
+    (ages : CanonLaw.BookIV.Canon1083.ordinaryAgeValidityGate
+      c.ages.1.completedYears c.ages.2.completedYears = true)
+    (consent : c.mutualConsent = false) :
+    CanonLaw.BookIV.Canon1083.ordinaryAgeValidityGate
+      c.ages.1.completedYears c.ages.2.completedYears = true ∧
+    CanonLaw.BookIV.Canon1057.consentFormationGate true c.mutualConsent c.manifested = false := by
+  constructor
+  · exact ages
+  · simp [CanonLaw.BookIV.Canon1057.consentFormationGate, consent]
+
+theorem marriage_unknown_dispensation_not_negative (c : MarriageCase)
+    (h : c.dispensation = .unknown) :
+    evidenceValue c.dispensation = none := by simp [h, evidenceValue]
+
+theorem marriage_conflicting_claims_without_finding (c : MarriageCase)
+    (h : c.evidence = conflictingExample) (pos neg : EvidenceItem)
+    (finding : Finding) :
+    c.evidence.supports pos c.claim ∧ c.evidence.refutes neg c.claim ∧
+      ¬ c.evidence.acceptedFinding finding := by
+  rw [h]
+  simp [conflictingExample]
+
+/-- Officeholding and delegation are time-indexed facts. The Boolean inputs
+    for legal qualification and delegated power are separately adjudicated. -/
+structure OfficeCase where
+  holder : PhysicalPersonId
+  office : OfficeId
+  jurisdiction : JurisdictionId
+  instant : Instant
+  facts : CoherentFacts
+  accordingToLaw : Bool
+  grantedToPerson : Bool
+  notThroughOffice : Bool
+
+theorem officeholder_and_delegation_are_distinct (c : OfficeCase)
+    (held : c.facts.facts.officeHeld c.holder c.office c.instant)
+    (grantor : SubjectId)
+    (delegated : c.facts.facts.delegatedBy grantor (.physical c.holder) c.jurisdiction c.instant) :
+    c.facts.facts.officeHeld c.holder c.office c.instant ∧
+      c.facts.facts.delegatedBy grantor (.physical c.holder) c.jurisdiction c.instant :=
+  ⟨held, delegated⟩
+
+theorem officeholding_does_not_supply_legal_qualification :
+    CanonLaw.BookI.Canon129.governanceQualification true false = false ∧
+    CanonLaw.BookI.Canon131.delegatedPower true false = false := by decide
+
+def timeLimitedOfficeFacts : FactualModel where
+  memberOf := fun _ _ _ => False
+  hasStatus := fun _ _ _ => False
+  officeHeld := fun _ _ t => t.tick = 0
+  ordainedAt := fun _ _ => False
+  delegatedBy := fun _ _ _ _ => False
+  residesIn := fun _ _ _ => False
+  relatedByBlood := fun _ _ _ => False
+  marriedAt := fun _ _ _ => False
+  participant := fun _ _ _ => False
+  eventOccurred := fun _ _ => False
+
+theorem officeholding_is_time_specific (p : PhysicalPersonId) (o : OfficeId) :
+    timeLimitedOfficeFacts.officeHeld p o ⟨0⟩ ∧
+    ¬ timeLimitedOfficeFacts.officeHeld p o ⟨1⟩ ∧
+    ¬ timeLimitedOfficeFacts.delegatedBy (.physical p) (.physical p) ⟨"j"⟩ ⟨0⟩ := by
+  simp [timeLimitedOfficeFacts]
+
+theorem office_shared_case (c : OfficeCase)
+    (held : c.facts.facts.officeHeld c.holder c.office c.instant)
+    (ordained : c.facts.facts.ordainedAt c.holder c.instant)
+    (law : c.accordingToLaw = true) :
+    c.facts.facts.officeHeld c.holder c.office c.instant ∧
+      c.facts.facts.ordainedAt c.holder c.instant ∧
+      CanonLaw.BookI.Canon129.governanceQualification true c.accordingToLaw = true := by
+  exact ⟨held, ordained, by simp [CanonLaw.BookI.Canon129.governanceQualification, law]⟩
+
+/-- An allegation and classified imputability inputs share a person, act and
+    instant; their legal consequences remain separate local fragments. -/
+structure PenalCase where
+  accused : PhysicalPersonId
+  allegedAct : ActId
+  act : Act
+  event : Event
+  instant : Instant
+  age : Age
+  model : CoherentFacts
+  act_id : act.id = allegedAct
+  act_event : act.event = event.id
+  act_coherent : actCoherent model act
+  event_coherent : eventCoherent model event
+  case_time : instant = event.occurredAt
+  age_matches : model.ageAt accused instant = some age
+  accused_participates : model.facts.participant allegedAct (.physical accused) .actor
+  lackReason : Bool
+  graveFearOrNecessity : Bool
+  intrinsicallyEvil : Bool
+  harmfulToSouls : Bool
+  imputability : CanonLaw.LocalJudgments.Evidence
+  evidence : EvidenceModel
+  allegation : PropositionKey
+
+theorem penal_and_age_case_agree (p : PenalCase) (a : AgeCase)
+    (samePerson : p.accused = a.person) (sameTime : p.instant = a.instant)
+    (sameModel : p.model = a.model) : p.age = a.age := by
+  have ha : p.model.ageAt p.accused p.instant = some a.age := by
+    rw [samePerson, sameTime, sameModel]
+    exact a.age_matches
+  exact age_unique p.model p.accused p.instant p.age a.age p.age_matches ha
+
+theorem penal_age_thresholds_partition_minor (years : Nat) (h : years < 18) :
+    CanonLaw.BookVI.Canon1323.ageExemption years = true ∨
+      CanonLaw.BookVI.Canon1324.minorMitigation years = true := by
+  by_cases young : years < 16
+  · left; simp [CanonLaw.BookVI.Canon1323.ageExemption, young]
+  · right
+    simp [CanonLaw.BookVI.Canon1324.minorMitigation, Nat.le_of_not_lt young, h]
+
+theorem penal_fear_routes_separate :
+    CanonLaw.BookVI.Canon1323.fearNecessityExemption true false true = false ∧
+    CanonLaw.BookVI.Canon1324.fearNecessityMitigation true true false = true := by decide
+
+theorem penal_shared_case (c : PenalCase)
+    (fear : c.graveFearOrNecessity = true)
+    (evil : c.intrinsicallyEvil = true)
+    (harmless : c.harmfulToSouls = false) :
+    CanonLaw.BookVI.Canon1323.fearNecessityExemption
+      c.graveFearOrNecessity (!c.intrinsicallyEvil) (!c.harmfulToSouls) = false ∧
+    CanonLaw.BookVI.Canon1324.fearNecessityMitigation
+      c.graveFearOrNecessity c.intrinsicallyEvil c.harmfulToSouls = true := by
+  simp [CanonLaw.BookVI.Canon1323.fearNecessityExemption,
+    CanonLaw.BookVI.Canon1324.fearNecessityMitigation, fear, evil, harmless]
+
+theorem unknown_imputability_stays_unknown (c : PenalCase)
+    (h : c.imputability = .unknown) : evidenceValue c.imputability = none := by
+  simp [h, evidenceValue]
+
+end CanonLaw.Ontology.Stage3GPilots
+
+
+================ Stage3IRemediation.lean ================
+
+import CanonLaw.Review.Stage3GPilots
+
+namespace CanonLaw.Ontology.Stage3IRemediation
+
+open CanonLaw.Ontology
+open CanonLaw.Ontology.Stage3GPilots
+
+def pilotEventAt (e : EventId) : Option Instant :=
+  some ⟨e.key.utf8ByteSize⟩
+
+def pilotFacts : FactualModel :=
+  { timeLimitedOfficeFacts with
+    eventOccurred := fun e t => pilotEventAt e = some t
+    participant := fun _ _ _ => True
+    ordainedAt := fun _ _ => True }
+
+def pilotModel : CoherentFacts where
+  facts := pilotFacts
+  ageAt := fun _ _ => some ⟨30⟩
+  eventAt := pilotEventAt
+  actEvent := fun _ => some ⟨"celebration"⟩
+  relatedEvent := fun a e => a = ⟨"marriage"⟩ ∧ e = ⟨"consent"⟩
+  occurrence_iff := by intro e t; rfl
+
+def positiveAgeCase : AgeCase where
+  person := ⟨"p"⟩
+  instant := ⟨11⟩
+  age := ⟨30⟩
+  model := pilotModel
+  age_matches := rfl
+  habitualLackReason := false
+
+theorem age_case_exists : ∃ c : AgeCase, c.age.completedYears = 30 :=
+  ⟨positiveAgeCase, rfl⟩
+
+theorem incompatible_ages_rejected (a b : AgeCase)
+    (hp : a.person = b.person) (ht : a.instant = b.instant)
+    (hm : a.model = b.model) (ha : a.age.completedYears = 5)
+    (hb : b.age.completedYears = 30) : False := by
+  have equal := same_model_same_age a b hp ht hm
+  have years := congrArg Age.completedYears equal
+  rw [ha, hb] at years
+  cases years
+
+def positiveMarriageCase : MarriageCase where
+  parties := (⟨"p"⟩, ⟨"q"⟩)
+  act := ⟨⟨"marriage"⟩, ⟨"celebration"⟩⟩
+  consentEvent := ⟨⟨"consent"⟩, ⟨7⟩⟩
+  celebrationEvent := ⟨⟨"celebration"⟩, ⟨11⟩⟩
+  instant := ⟨11⟩
+  ages := (⟨30⟩, ⟨30⟩)
+  model := pilotModel
+  act_event := rfl
+  act_coherent := rfl
+  consent_related := ⟨rfl, rfl⟩
+  consent_coherent := rfl
+  celebration_coherent := rfl
+  case_time := rfl
+  first_age := rfl
+  second_age := rfl
+  first_participates := trivial
+  second_participates := trivial
+  mutualConsent := true
+  manifested := true
+  competentAssistant := true
+  witnesses := 2
+  impediment := .unknown
+  dispensation := .unknown
+  evidence := conflictingExample
+  claim := ⟨"consent"⟩
+
+theorem coherent_marriage_allows_distinct_consent_time :
+    positiveMarriageCase.consentEvent.occurredAt ≠
+      positiveMarriageCase.celebrationEvent.occurredAt := by decide
+
+theorem same_event_id_two_times_rejected (m : CoherentFacts)
+    (e : EventId) (h0 : m.facts.eventOccurred e ⟨0⟩)
+    (h1 : m.facts.eventOccurred e ⟨1⟩) : False := by
+  have h := event_unique m e ⟨0⟩ ⟨1⟩ h0 h1
+  cases h
+
+theorem unrelated_celebration_rejected (c : MarriageCase)
+    (wrong : c.act.event ≠ c.celebrationEvent.id) : False :=
+  wrong c.act_event
+
+theorem unrelated_consent_rejected (c : MarriageCase)
+    (wrong : ¬ c.model.relatedEvent c.act.id c.consentEvent.id) : False :=
+  wrong c.consent_related
+
+def siblingLine (Parent : PhysicalPersonId → PhysicalPersonId → Prop)
+    (irreflexive : ∀ p, ¬ Parent p p)
+    (root a b : PhysicalPersonId) (parentA : Parent root a)
+    (parentB : Parent root b) (distinct : a ≠ b) : ValidatedLine where
+  Parent := Parent
+  parent_irreflexive := irreflexive
+  root := root
+  first := a
+  second := b
+  line := .collateral a [] b []
+  valid := by simp [parentPath, pathEnd, parentA, parentB, distinct]
+
+theorem validated_sibling_case_exists
+    (Parent : PhysicalPersonId → PhysicalPersonId → Prop)
+    (irreflexive : ∀ p, ¬ Parent p p)
+    (root a b : PhysicalPersonId) (parentA : Parent root a)
+    (parentB : Parent root b) (distinct : a ≠ b) :
+    let v := siblingLine Parent irreflexive root a b parentA parentB distinct
+    v.first ≠ v.second ∧ nonDispensableClassification v = true := by
+  exact ⟨distinct, validated_siblings_nondispensable _ rfl⟩
+
+def concreteParent (x y : PhysicalPersonId) : Prop :=
+  x.key.utf8ByteSize = 4 ∧ y.key.utf8ByteSize < 3
+
+theorem concrete_parent_irreflexive (p : PhysicalPersonId) :
+    ¬ concreteParent p p := by
+  intro h
+  have h4 := h.1
+  have hlt := h.2
+  rw [h4] at hlt
+  exact (by decide : ¬ 4 < 3) hlt
+
+theorem concrete_siblings_distinct :
+    (⟨"a"⟩ : PhysicalPersonId) ≠ ⟨"bb"⟩ := by
+  intro h
+  have sizes := congrArg (fun p : PhysicalPersonId => p.key.utf8ByteSize) h
+  cases sizes
+
+def concreteSiblingLine : ValidatedLine :=
+  siblingLine concreteParent concrete_parent_irreflexive
+    ⟨"root"⟩ ⟨"a"⟩ ⟨"bb"⟩
+    (by change "root".utf8ByteSize = 4 ∧ "a".utf8ByteSize < 3; exact ⟨rfl, by decide⟩)
+    (by change "root".utf8ByteSize = 4 ∧ "bb".utf8ByteSize < 3; exact ⟨rfl, by decide⟩)
+    concrete_siblings_distinct
+
+theorem concrete_sibling_witness :
+    nonDispensableClassification concreteSiblingLine = true :=
+  validated_siblings_nondispensable _ rfl
+
+def positiveOfficeCase : OfficeCase where
+  holder := ⟨"p"⟩
+  office := ⟨"o"⟩
+  jurisdiction := ⟨"j"⟩
+  instant := ⟨0⟩
+  facts := pilotModel
+  accordingToLaw := true
+  grantedToPerson := false
+  notThroughOffice := false
+
+theorem coherent_office_case_exists :
+    positiveOfficeCase.facts.facts.officeHeld positiveOfficeCase.holder
+      positiveOfficeCase.office positiveOfficeCase.instant ∧
+    ¬ positiveOfficeCase.facts.facts.delegatedBy (.physical positiveOfficeCase.holder)
+      (.physical positiveOfficeCase.holder) positiveOfficeCase.jurisdiction
+      positiveOfficeCase.instant := by
+  simp [positiveOfficeCase, pilotModel, pilotFacts, timeLimitedOfficeFacts]
+
+def positivePenalCase : PenalCase where
+  accused := ⟨"p"⟩
+  allegedAct := ⟨"alleged"⟩
+  act := ⟨⟨"alleged"⟩, ⟨"celebration"⟩⟩
+  event := ⟨⟨"celebration"⟩, ⟨11⟩⟩
+  instant := ⟨11⟩
+  age := ⟨30⟩
+  model := pilotModel
+  act_id := rfl
+  act_event := rfl
+  act_coherent := rfl
+  event_coherent := rfl
+  case_time := rfl
+  age_matches := rfl
+  accused_participates := trivial
+  lackReason := false
+  graveFearOrNecessity := false
+  intrinsicallyEvil := false
+  harmfulToSouls := false
+  imputability := .unknown
+  evidence := conflictingExample
+  allegation := ⟨"allegation"⟩
+
+theorem shared_person_time_age_across_pilots :
+    positivePenalCase.age = positiveAgeCase.age := by
+  exact penal_and_age_case_agree positivePenalCase positiveAgeCase rfl rfl rfl
+
+theorem conflicting_reports_do_not_make_office_fact
+    (p : PhysicalPersonId) (o : OfficeId) (a b : EvidenceItem) :
+    let claim := FactualClaim.officeHeld p o ⟨1⟩
+    (conflictingTypedReports claim).reported ⟨a, claim, .positive⟩ ∧
+    (conflictingTypedReports claim).reported ⟨b, claim, .negative⟩ ∧
+    ¬ claim.holds timeLimitedOfficeFacts := by
+  simp [conflictingTypedReports, FactualClaim.holds, timeLimitedOfficeFacts]
+
+end CanonLaw.Ontology.Stage3IRemediation
+
+
+================ audit.py ================
+
+"""Compile and inspect elaborated project declarations' axiom dependencies."""
+from __future__ import annotations
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+RESULTS=ROOT/'results'
+ALLOWED_FOUNDATIONAL_AXIOMS={'propext'}
+DECL=re.compile(r'^\s*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev|opaque|structure|inductive)\s+([\w\'!?]+)',re.M)
+FORBIDDEN=re.compile(r'\b(?:sorry|admit|axiom)\b')
+
+def code_without_comments_or_strings(source:str)->str:
+    """Preserve line positions while masking Lean comments and quoted strings."""
+    out=[];i=0;depth=0;line_comment=False;quoted=False
+    while i<len(source):
+        ch=source[i];nxt=source[i:i+2]
+        if ch=='\n':line_comment=False
+        if line_comment:
+            out.append('\n' if ch=='\n' else ' ');i+=1;continue
+        if depth:
+            if nxt=='/-':depth+=1;out.extend('  ');i+=2;continue
+            if nxt=='-/':depth-=1;out.extend('  ');i+=2;continue
+            out.append('\n' if ch=='\n' else ' ');i+=1;continue
+        if quoted:
+            if ch=='\\' and i+1<len(source):out.extend('  ');i+=2;continue
+            if ch=='"':quoted=False
+            out.append('\n' if ch=='\n' else ' ');i+=1;continue
+        if nxt=='--':line_comment=True;out.extend('  ');i+=2;continue
+        if nxt=='/-':depth=1;out.extend('  ');i+=2;continue
+        if ch=='"':quoted=True;out.append(' ');i+=1;continue
+        out.append(ch);i+=1
+    return ''.join(out)
+
+def inspect_source(source:str)->list[dict]:
+    clean=code_without_comments_or_strings(source)
+    return [{'line':clean.count('\n',0,m.start())+1,'token':m.group(0)} for m in FORBIDDEN.finditer(clean)]
+
+def declarations(files:list[Path])->tuple[list[dict],list[dict]]:
+    found=[];violations=[]
+    for path in files:
+        text=path.read_text(encoding='utf-8')
+        relative=path.relative_to(ROOT).as_posix()
+        violations.extend({'file':relative,**v} for v in inspect_source(text))
+        namespace=''
+        for line_number,line in enumerate(code_without_comments_or_strings(text).splitlines(),1):
+            m=re.match(r'\s*namespace\s+([\w.]+)',line)
+            if m:namespace=m[1]
+            m=DECL.match(line)
+            if m:
+                found.append({'name':namespace+'.'+m[2] if namespace else m[2],
+                              'kind':m[1],'file':relative,'line':line_number})
+    return found,violations
+
+def run()->dict:
+    # Imported .olean files must be rebuilt from the sources being inventoried.
+    # Inspecting an old successful build can miss a newly introduced dependency.
+    build=subprocess.run(['lake','build'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    if build.returncode:
+        raise RuntimeError('Lean build failed before dependency inspection:\n'+build.stdout+build.stderr)
+    files=sorted((ROOT/'CanonLaw').rglob('*.lean'))+[ROOT/'CanonLaw.lean']
+    decls,violations=declarations(files)
+    inspection=RESULTS/'ProofInspect.lean'
+    inspection.write_text('import CanonLaw\n\n'+'\n'.join('#print axioms '+d['name'] for d in decls)+'\n',encoding='utf-8')
+    command=['lake','env','lean',str(inspection.relative_to(ROOT))]
+    process=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    axiom_lines={}
+    pattern=re.compile(r"^'(.+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",re.M)
+    for m in pattern.finditer(process.stdout):
+        axiom_lines[m[1]]=[] if m[2] is None else [x.strip() for x in m[2].split(',') if x.strip()]
+    for d in decls:
+        d['axiom_dependencies']=axiom_lines.get(d['name'])
+        if d['axiom_dependencies'] is None:
+            violations.append({'file':d['file'],'line':d['line'],'token':'axiom_inspection_missing'})
+        for name in d['axiom_dependencies'] or []:
+            if name not in ALLOWED_FOUNDATIONAL_AXIOMS:
+                violations.append({'file':d['file'],'line':d['line'],'token':'unapproved_axiom_dependency:'+name})
+    if process.returncode:
+        violations.append({'file':'results/ProofInspect.lean','line':0,'token':'lean_inspection_failed'})
+    result={'method':'Lean #print axioms on elaborated declarations plus complete source token gate',
+            'allowed_foundational_axioms':sorted(ALLOWED_FOUNDATIONAL_AXIOMS),
+            'declaration_count':len(decls),'theorem_count':sum(d['kind'] in {'theorem','lemma'} for d in decls),
+            'declarations':decls,'violations':violations,'lean_exit_code':process.returncode,
+            'lean_output':process.stdout+process.stderr}
+    (RESULTS/'proof_dependencies.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'declarations':len(decls),'theorems':result['theorem_count'],
+                      'violations':len(violations),'lean_exit_code':process.returncode}))
+    return result
+
+if __name__=='__main__':
+    result=run()
+    if result['violations']:raise SystemExit(1)
+
