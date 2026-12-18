@@ -333,7 +333,7 @@ Validation for this transfer: direct `lake env lean CanonLaw/BookVII/Parallel/Ag
 
 ## Transfer source-recovery audit: six IDs left blocked
 
-The six IDs below have no Latin transcription, English alignment, source URL/hash, offsets, or clause-text hash in the local master inventory. I inspected the pinned Latin witness (SHA-256 `7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688`) and confirmed neighboring exact clause spans, but could not justify an independent clause boundary for the transferred IDs. No Latin was reconstructed and no formalization was added for these IDs.
+The six IDs below have no Latin transcription, English alignment, source URL/hash, offsets, or clause-text hash in the local master inventory. I scanned all 52 cached raw HTML files and found only the pinned Vatican Latin and English witnesses containing these canons. Both have the same structural divisions. I inspected the pinned Latin witness (SHA-256 `7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688`) and confirmed neighboring exact clause spans, but could not justify an independent clause boundary for the transferred IDs. No Latin was reconstructed and no formalization was added for these IDs.
 
 | Stable ID | Pinned witness finding | Existing exact span evidence | Disposition |
 |---|---|---|---|
@@ -344,4 +344,4 @@ The six IDs below have no Latin transcription, English alignment, source URL/has
 | `CIC:1684:p1@archive-unspanned` | c.1684 has an opening clause and three enumerated list items; no paragraph marker or independent p1 text | main 94921-95014; maini1 95018-95089; maini2 95093-95153; maini3 95157-95211 | Blocked; existing list rows already cover the source's visible subdivisions |
 | `CIC:1684:p2@archive-unspanned` | Same source structure; no independent p2 text or paragraph boundary | Same four exact spans above | Blocked; no source mapping to an extra paragraph |
 
-Owned source audit: `test_six_archive_unspanned_ids_remain_blocked_without_fabricated_text` confirms all six inventory rows remain null/unspanned; `test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits` rechecks exact adjacent clause offsets/hashes and verifies the canon paragraph-marker structure. The current status is 189 locally verified of 195 assigned, with six unresolved source splits.
+Owned source audit: `test_six_archive_unspanned_ids_remain_blocked_without_fabricated_text` confirms all six inventory rows remain null/unspanned; `test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits` rechecks exact adjacent clause offsets/hashes and verifies paragraph/list structure in both cached Vatican witnesses. The local evidence search is exhaustive over all 52 cached raw HTML files; no further witness can resolve these stable-ID splits. The current status is 189 locally verified of 195 assigned, with six unresolved source splits.

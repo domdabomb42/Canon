@@ -190,13 +190,17 @@ def test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits()
         assert (span["start"], span["end"], span["clause_text_sha256"]) == (
             ref["start"], ref["end"], ref["clause_text_sha256"]
         )
-    # The pinned text has exactly the source subdivisions already represented for
-    # these canons: c.1677 has paragraphs 1 and 2; cc.1675 and 1684 have no further
-    # paragraph marker to justify the transferred p1/p2 split IDs.
-    def canon_text(canon, next_canon):
-        start = page.index(f"Can. {canon}")
-        end = page.index(f"Can. {next_canon}", start + 1)
-        return page[start:end]
-    assert canon_text(1675, 1676).count(chr(0xA7)) == 0
-    assert len(re.findall(chr(0xA7) + r" [12]\.", canon_text(1677, 1678))) == 2
-    assert canon_text(1684, 1685).count(chr(0xA7)) == 0
+    # Both cached Vatican witnesses have the same subdivisions: c.1677 has
+    # paragraphs 1 and 2; cc.1675 and 1684 have no paragraph marker supporting
+    # these additional split IDs.
+    english_sha = "a0731fe9d5d0500ecb5d38fb008bd41c4f130bd5b7f1b267d47bbebd80a1fd64"
+    for witness_sha in (WITNESS_SHA, english_sha):
+        witness = next(s for s in sources if s["sha256"] == witness_sha)
+        witness_page = pinned_page(witness)
+        def canon_text(canon, next_canon):
+            start = witness_page.index(f"Can. {canon}")
+            end = witness_page.index(f"Can. {next_canon}", start + 1)
+            return witness_page[start:end]
+        assert canon_text(1675, 1676).count(chr(0xA7)) == 0
+        assert len(re.findall(chr(0xA7) + r" [12]\.", canon_text(1677, 1678))) == 2
+        assert canon_text(1684, 1685).count(chr(0xA7)) == 0
