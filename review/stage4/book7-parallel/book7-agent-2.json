@@ -1,8 +1,8 @@
 {
   "agent": "book7-agent-2",
   "checkpoint_commit": "3d64ceb5b762984f5192ac5e83093daa64d923f6",
-  "assignment_count": 146,
-  "assignment_description": "Ordinary contentious process, evidence, sentence deliberation, nullity grounds, and early appeal clauses (cc.1517-1635 plus 1646-1653).",
+  "assignment_count": 165,
+  "assignment_description": "Ordinary contentious process, evidence, sentence deliberation, nullity grounds, and early appeal clauses (cc.1517-1635 plus 1646-1653). Excludes 2 source-blocked rows transferred to Agent1; prior code/logs remain preserved. Plus 21 transferred penal-procedure rows from Agent4, implemented in Agent2-owned supplement files.",
   "stable_ids": [
     "CIC:1517:main@archive-7eb4bdf06c28",
     "CIC:1518:main@archive-7eb4bdf06c28",
@@ -53,7 +53,6 @@
     "CIC:1570:main@archive-7eb4bdf06c28",
     "CIC:1571:main@archive-7eb4bdf06c28",
     "CIC:1572:main@archive-7eb4bdf06c28",
-    "CIC:1572:maini4@archive-unspanned",
     "CIC:1576:main@archive-7eb4bdf06c28",
     "CIC:1578:p3@archive-7eb4bdf06c28",
     "CIC:1580:main@archive-7eb4bdf06c28",
@@ -107,7 +106,6 @@
     "CIC:1622:maini3@archive-7eb4bdf06c28",
     "CIC:1622:maini4@archive-7eb4bdf06c28",
     "CIC:1622:maini5@archive-7eb4bdf06c28",
-    "CIC:1622:maini6@archive-unspanned",
     "CIC:1623:main@archive-7eb4bdf06c28",
     "CIC:1624:main@archive-7eb4bdf06c28",
     "CIC:1625:main@archive-7eb4bdf06c28",
@@ -149,7 +147,28 @@
     "CIC:1652:main@archive-7eb4bdf06c28",
     "CIC:1653:p1@archive-7eb4bdf06c28",
     "CIC:1653:p2@archive-7eb4bdf06c28",
-    "CIC:1653:p3@archive-7eb4bdf06c28"
+    "CIC:1653:p3@archive-7eb4bdf06c28",
+    "CIC:1717:p2@archive-7eb4bdf06c28",
+    "CIC:1717:p3@archive-7eb4bdf06c28",
+    "CIC:1718:p2@archive-7eb4bdf06c28",
+    "CIC:1718:p3@archive-7eb4bdf06c28",
+    "CIC:1718:p4@archive-7eb4bdf06c28",
+    "CIC:1721:p2@archive-7eb4bdf06c28",
+    "CIC:1723:p1@archive-7eb4bdf06c28",
+    "CIC:1724:p1@archive-7eb4bdf06c28",
+    "CIC:1724:p2@archive-7eb4bdf06c28",
+    "CIC:1725:main@archive-7eb4bdf06c28",
+    "CIC:1726:main@archive-7eb4bdf06c28",
+    "CIC:1727:p1@archive-7eb4bdf06c28",
+    "CIC:1727:p2@archive-7eb4bdf06c28",
+    "CIC:1728:p1@archive-7eb4bdf06c28",
+    "CIC:1728:p2@archive-7eb4bdf06c28",
+    "CIC:1729:p1@archive-7eb4bdf06c28",
+    "CIC:1729:p2@archive-7eb4bdf06c28",
+    "CIC:1729:p3@archive-7eb4bdf06c28",
+    "CIC:1730:p1@archive-7eb4bdf06c28",
+    "CIC:1730:p2@archive-7eb4bdf06c28",
+    "CIC:1731:main@archive-7eb4bdf06c28"
   ],
   "clauses": [
     {
@@ -1473,34 +1492,6 @@
         "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-2"
-    },
-    {
-      "stable_id": "CIC:1572:maini4@archive-unspanned",
-      "canon": 1572,
-      "clause": "maini4",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": "whether the witness has co-witnesses to the testimony or is supported or not by other elements of proof.",
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": "english_only",
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1572.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
       "assigned_to": "book7-agent-2"
     },
     {
@@ -2935,34 +2926,6 @@
       "assigned_to": "book7-agent-2"
     },
     {
-      "stable_id": "CIC:1622:maini6@archive-unspanned",
-      "canon": 1622,
-      "clause": "maini6",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": "it was rendered against a party legitimately absent according to can. 1593, §2.",
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": "english_only",
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1622.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-2"
-    },
-    {
       "stable_id": "CIC:1623:main@archive-7eb4bdf06c28",
       "canon": 1623,
       "clause": "main",
@@ -4095,12 +4058,623 @@
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
       "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1717:p2@archive-7eb4bdf06c28",
+      "canon": 1717,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Cavendum est ne ex hac investigatione bonum cuiusquam nomen in discrimen vocetur.",
+      "english_text": "Care must be taken so that the good name of anyone is not endangered from this investigation.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 106492,
+        "end": 106573,
+        "clause_text_sha256": "b29c6d75e780e5cebfa61fc13c978ea6da81d6eb192869f74e8678a200816b3c",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1717.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1717:p3@archive-7eb4bdf06c28",
+      "canon": 1717,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Qui investigationem agit, easdem habet, quas auditor in processu, potestates et obligationes; idemque nequit, si postea iudicialis processus promoveatur, in eo iudicem agere.",
+      "english_text": "The person who conducts the investigation has the same powers and obligations as an auditor in the process; the same person cannot act as a judge in the matter if a judicial process is initiated later.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 106579,
+        "end": 106753,
+        "clause_text_sha256": "342ecb1671fe44d6adc171b6293b99a5160975db0af83274eed41ac10f81cd6a",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1717.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1718:p2@archive-7eb4bdf06c28",
+      "canon": 1718,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Ordinarius decretum, de quo in § 1, revocet vel mutet, quoties ex novis elementis aliud sibi decernendum videtur.",
+      "english_text": "The ordinary is to revoke or change the decree mentioned in §1 whenever new evidence indicates to him that another decision is necessary.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 107058,
+        "end": 107171,
+        "clause_text_sha256": "a655ff0eaeb8adce71347d6a4829eae7b093ba90535f1f78524a8232b0dfd5ca",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1718.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1718:p3@archive-7eb4bdf06c28",
+      "canon": 1718,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In ferendis decretis, de quibus in §§ 1 et 2, audiat Ordinarius, si prudenter censeat, duos iudices aliosve iuris peritos.",
+      "english_text": "In issuing the decrees mentioned in §§1 and 2, the ordinary is to hear two judges or other experts of the law if he considers it prudent.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 107177,
+        "end": 107299,
+        "clause_text_sha256": "763f82f6982dc6b6810162ef2f9cea3f1e3ae67ae684515a327c386130ec5e62",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1718.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1718:p4@archive-7eb4bdf06c28",
+      "canon": 1718,
+      "clause": "p4",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Antequam ad normam § 1 decernat, consideret Ordinarius num, ad vitanda inutilia iudicia, expediat ut, partibus consentientibus, vel ipse vel investigator quaestionem de damnis ex bono et aequo dirimat.",
+      "english_text": "Before he makes a decision according to the norm of §1 and in order to avoid useless trials, the ordinary is to examine carefully whether it is expedient for him or the investigator, with the consent of the parties, to resolve equitably the question of damages.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 107305,
+        "end": 107506,
+        "clause_text_sha256": "e65014689f140440fbf18c43c41fecfa601812764e19a31546fb42f8707cd9b9",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1718.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1721:p2@archive-7eb4bdf06c28",
+      "canon": 1721,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Coram tribunali superiore partes actoris gerit promotor iustitiae apud illud tribunal constitutus.",
+      "english_text": "The promoter of justice appointed to the higher tribunal acts as the petitioner before that tribunal.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 108441,
+        "end": 108539,
+        "clause_text_sha256": "7f6573861457fd14d6106a9034f283d3cb7e397b421d587aea2ad21d4f3ab6f9",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1721.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1723:p1@archive-7eb4bdf06c28",
+      "canon": 1723,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Iudex reum citans debet eum invitare ad advocatum, ad normam can. 1481, § 1, intra terminum ab ipso iudice praefinitum, sibi constituendum.",
+      "english_text": "The judge who cites the accused must invite the accused to appoint an advocate according to the norm of can. 1481, §1 within the time limit set by the judge.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 109091,
+        "end": 109230,
+        "clause_text_sha256": "a80e942f43152227ca1bd892d4846cb63e410678d83fa48c9bff8683d44e71b2",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1723.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1724:p1@archive-7eb4bdf06c28",
+      "canon": 1724,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In quolibet iudicii gradu renuntiatio instantiae fieri potest a promotore iustitiae, mandante vel consentiente Ordinario, ex cuius deliberatione processus promotus est.",
+      "english_text": "At any grade of the trial the promoter of justice can renounce the trial at the command of or with the consent of the ordinary whose deliberation initiated the process.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 109410,
+        "end": 109578,
+        "clause_text_sha256": "367da95b640b3f257750ed0ec3fe9038f332f6e49e06fc8d51f5bb6f5eac90ae",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1724.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1724:p2@archive-7eb4bdf06c28",
+      "canon": 1724,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Renuntiatio, ut valeat, debet a reo acceptari, nisi ipse sit a iudicio absens declaratus.",
+      "english_text": "For validity the accused must accept the renunciation unless the accused was declared absent from the trial.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 109584,
+        "end": 109673,
+        "clause_text_sha256": "d8a10a4bcbbdc2f1363e0254eff0d67f5e8915c85a64818628ee7822cae5d635",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1724.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1725:main@archive-7eb4bdf06c28",
+      "canon": 1725,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In causae discussione, sive scripto haec fit sive ore, accusatus semper ius habeat ut ipse vel eius advocatus vel procurator postremus scribat vel loquatur.",
+      "english_text": "In the discussion of the case, whether done in written or oral form, the accused, either personally or through the advocate or procurator, always has the right to write or speak last.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 109686,
+        "end": 109842,
+        "clause_text_sha256": "34a834f10456b99e1ad7ea974978c78cd3427d91807669ffdc263f4d9d9c5c94",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1725.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1726:main@archive-7eb4bdf06c28",
+      "canon": 1726,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In quolibet poenalis iudicii gradu et stadio, si evidenter constet delictum non esse a reo patratum, iudex debet id sententia declarare et reum absolvere, etiamsi simul constet actionem criminalem esse extinctam.",
+      "english_text": "If at any grade and stage of the penal trial it is evidently established that the accused did not commit the delict, the judge must declare this in a sentence and absolve the accused even if it is also established that criminal action has been extinguished.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 109855,
+        "end": 110067,
+        "clause_text_sha256": "1d0545a6caeb3699b998b176772197c5b372756f7237d3dceb6e75bff71c30e7",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1726.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1727:p1@archive-7eb4bdf06c28",
+      "canon": 1727,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Appellationem proponere potest reus, etiam si sententia ipsum ideo tantum dimiserit, quia poena erat facultativa, vel quia iudex potestate usus est, de qua in cann. 1344 et 1345.",
+      "english_text": "The accused can propose an appeal even if the sentence dismissed the accused only because the penalty was facultative or because the judge used the power mentioned in cann. 1344 and 1345.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110085,
+        "end": 110263,
+        "clause_text_sha256": "4c4da1e37c8d4cdc67de35a60f12169c8e012f28ced54b62f231142b44577c63",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1727.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1727:p2@archive-7eb4bdf06c28",
+      "canon": 1727,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Promotor iustitiae appellare potest quoties censet scandali reparationi vel iustitiae restitutioni satis provisum non esse.",
+      "english_text": "The promoter of justice can appeal whenever the promoter judges that the repair of scandal or the restoration of justice has not been provided for sufficiently.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110269,
+        "end": 110392,
+        "clause_text_sha256": "1a09f58c59ebe7746de3904aaa7dc725d8808e4320abf9cadc7f56a82dd577d4",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1727.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1728:p1@archive-7eb4bdf06c28",
+      "canon": 1728,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Salvis praescriptis canonum huius tituli, in iudicio poenali applicandi sunt, nisi rei natura obstet, canones de iudiciis in genere et de iudicio contentioso ordinario, servatis specialibus normis de causis quae ad bonum publicum spectant.",
+      "english_text": "Without prejudice to the prescripts of the canons of this title and unless the nature of the matter precludes it, the canons on trials in general and on the ordinary contentious trial must be applied in a penal trial; the special norms for cases which pertain to the public good are also to be observed.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110410,
+        "end": 110649,
+        "clause_text_sha256": "fa36528352f2c3835c11991ba512da10f8a39a23bea4dd73668d86eeec90488d",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1728.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1728:p2@archive-7eb4bdf06c28",
+      "canon": 1728,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Accusatus ad confitendum delictum non tenetur, nec ipsi iusiurandum deferri potest.",
+      "english_text": "The accused is not bound to confess the delict nor can an oath be administered to the accused.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110655,
+        "end": 110738,
+        "clause_text_sha256": "0e79b4e4defbf2e054b336acecf57bace9a449f6b2a798c7d7a4a115807fe5d6",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1728.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1729:p1@archive-7eb4bdf06c28",
+      "canon": 1729,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Pars laesa potest actionem contentiosam ad damna reparanda ex delicto sibi illata in ipso poenali iudicio exercere, ad normam can. 1596.",
+      "english_text": "In the penal trial itself an injured party can bring a contentious action to repair damages incurred personally from the delict, according to the norm of can. 1596.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110796,
+        "end": 110932,
+        "clause_text_sha256": "8d0b805e29b29be4ba97ddead0b502c968c4a283be7cd7d9c180556180753dc2",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1729.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1729:p2@archive-7eb4bdf06c28",
+      "canon": 1729,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Interventus partis laesae, de quo in § 1, non amplius admittitur, si factus non sit in primo iudicii poenalis gradu.",
+      "english_text": "The intervention of the injured party mentioned in §1 is not admitted later if it was not made in the first grade of the penal trial.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 110938,
+        "end": 111054,
+        "clause_text_sha256": "3627b9649f5417cad1a8e3c17561d646316a6070e6e251dc525e9a4bae6280e5",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1729.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1729:p3@archive-7eb4bdf06c28",
+      "canon": 1729,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Appellatio in causa de damnis fit ad normam cann. 1628-1640, etiamsi appellatio in poenali iudicio fieri non possit; quod si utraque appellatio, licet a diversis partibus, proponatur, unicum fiat iudicium appellationis, salvo praescripto can. 1730.",
+      "english_text": "The appeal in a case for damages is made according to the norm of cann. 1628-1640 even if an appeal cannot be made in the penal trial; if both appeals are proposed, although by different parties, there is to be a single appellate trial, without prejudice to the prescript of can. 1730.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 111060,
+        "end": 111308,
+        "clause_text_sha256": "613f500cbb78af1ee8c98297d8cda00000c8280ecca2cd014c2efbd5c0e7270a",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1729.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1730:p1@archive-7eb4bdf06c28",
+      "canon": 1730,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Ad nimias poenalis iudicii moras vitandas potest iudex iudicium de damnis differre usque dum sententiam definitivam in iudicio poenali protulerit.",
+      "english_text": "To avoid excessive delays in the penal trial the judge can defer the judgment for damages until he has rendered the definitive sentence in the penal trial.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 111326,
+        "end": 111472,
+        "clause_text_sha256": "c259fe3e4af48eba1a8f17e6b61ee70af54b4de37f8f67245e2ec659353ebe2c",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1730.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1730:p2@archive-7eb4bdf06c28",
+      "canon": 1730,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Iudex, qui ita egerit, debet, postquam sententiam tulerit in poenali iudicio, de damnis cognoscere, etiamsi iudicium poenale propter propositam impugnationem adhuc pendeat, vel reus absolutus sit propter causam quae non auferat obligationem reparandi damna.",
+      "english_text": "After rendering the sentence in the penal trial, the judge who does this must adjudicate for damages even if the penal trial still is pending because of a proposed challenge or the accused has been absolved for a cause which does not remove the obligation to repair damages.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 111478,
+        "end": 111735,
+        "clause_text_sha256": "8f6098ca55788a48e545c581e115eaee271d26fef7832d8cd177f0059df8b25f",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1730.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1731:main@archive-7eb4bdf06c28",
+      "canon": 1731,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Sententia lata in poenali iudicio, etiamsi in rem iudicatam transierit, nullo modo ius facit erga partem laesam, nisi haec intervenerit ad normam can. 1729.",
+      "english_text": "Even if the sentence rendered in a penal trial has become a res iudicata, it in no way establishes the right of the injured party unless this party has intervened according to the norm of can. 1729.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 111748,
+        "end": 111904,
+        "clause_text_sha256": "cb3a0cd86f4dad6a251701e6aa6a15e6def904754de910d918497d2fb48428f4",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1731.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
     }
   ],
   "exclusive_files": [
     "CanonLaw/BookVII/Parallel/Agent2.lean",
     "tests/book7_parallel/test_agent2.py",
-    "review/stage4/book7-parallel/agent-2-progress.md"
+    "review/stage4/book7-parallel/agent-2-progress.md",
+    "CanonLaw/BookVII/Parallel/Agent2Supplement.lean",
+    "tests/book7_parallel/test_agent2_supplement.py"
   ],
   "shared_file_policy": "Coordinator only: root imports, common framework, coverage generator, aggregate reports. Propose shared changes to coordinator by message."
 }
