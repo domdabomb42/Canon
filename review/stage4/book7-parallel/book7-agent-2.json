@@ -1,8 +1,8 @@
 {
   "agent": "book7-agent-2",
   "checkpoint_commit": "3d64ceb5b762984f5192ac5e83093daa64d923f6",
-  "assignment_count": 165,
-  "assignment_description": "Ordinary contentious process, evidence, sentence deliberation, nullity grounds, and early appeal clauses (cc.1517-1635 plus 1646-1653). Excludes 2 source-blocked rows transferred to Agent1; prior code/logs remain preserved. Plus 21 transferred penal-procedure rows from Agent4, implemented in Agent2-owned supplement files.",
+  "assignment_count": 192,
+  "assignment_description": "Ordinary contentious process, evidence, sentence deliberation, nullity grounds, and early appeal clauses (cc.1517-1635 plus 1646-1653). Excludes 2 source-blocked rows transferred to Agent1; prior code/logs remain preserved. Plus 21 transferred penal-procedure rows from Agent4, implemented in Agent2-owned supplement files. Plus 27 transferred oral-procedure rows from Agent4, reviewed/formalized in Agent2Supplement.lean.",
   "stable_ids": [
     "CIC:1517:main@archive-7eb4bdf06c28",
     "CIC:1518:main@archive-7eb4bdf06c28",
@@ -148,6 +148,33 @@
     "CIC:1653:p1@archive-7eb4bdf06c28",
     "CIC:1653:p2@archive-7eb4bdf06c28",
     "CIC:1653:p3@archive-7eb4bdf06c28",
+    "CIC:1654:p1@archive-7eb4bdf06c28",
+    "CIC:1654:p2@archive-7eb4bdf06c28",
+    "CIC:1655:p1@archive-7eb4bdf06c28",
+    "CIC:1655:p2@archive-7eb4bdf06c28",
+    "CIC:1656:p1@archive-7eb4bdf06c28",
+    "CIC:1656:p2@archive-7eb4bdf06c28",
+    "CIC:1657:main@archive-7eb4bdf06c28",
+    "CIC:1658:p1@archive-7eb4bdf06c28",
+    "CIC:1658:p1i1@archive-7eb4bdf06c28",
+    "CIC:1658:p1i2@archive-7eb4bdf06c28",
+    "CIC:1658:p2@archive-7eb4bdf06c28",
+    "CIC:1659:p1@archive-7eb4bdf06c28",
+    "CIC:1659:p2@archive-7eb4bdf06c28",
+    "CIC:1660:main@archive-7eb4bdf06c28",
+    "CIC:1661:p1@archive-7eb4bdf06c28",
+    "CIC:1661:p2@archive-7eb4bdf06c28",
+    "CIC:1662:main@archive-7eb4bdf06c28",
+    "CIC:1663:p1@archive-7eb4bdf06c28",
+    "CIC:1663:p2@archive-7eb4bdf06c28",
+    "CIC:1664:main@archive-7eb4bdf06c28",
+    "CIC:1665:main@archive-7eb4bdf06c28",
+    "CIC:1666:main@archive-7eb4bdf06c28",
+    "CIC:1667:main@archive-7eb4bdf06c28",
+    "CIC:1668:p1@archive-7eb4bdf06c28",
+    "CIC:1668:p2@archive-7eb4bdf06c28",
+    "CIC:1668:p3@archive-7eb4bdf06c28",
+    "CIC:1669:main@archive-7eb4bdf06c28",
     "CIC:1717:p2@archive-7eb4bdf06c28",
     "CIC:1717:p3@archive-7eb4bdf06c28",
     "CIC:1718:p2@archive-7eb4bdf06c28",
@@ -4664,6 +4691,789 @@
         "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
         "Transferred to Agent2 for supplementary substantive adequacy and formalization; preserve Agent4 draft",
         "Transferred to Agent2 for supplementary penal-procedure formalization; retain draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1654:p1@archive-7eb4bdf06c28",
+      "canon": 1654,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Exsecutor, nisi quid eius arbitrio in ipso sententiae tenore fuerit permissum, debet sententiam ipsam, secundum obvium verborum sensum, exsecutioni mandare.",
+      "english_text": "Unless the text of the sentence leaves it to the judgment of the executor, the executor must execute the sentence according to the obvious sense of the words.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 82233,
+        "end": 82389,
+        "clause_text_sha256": "6cbd85cc069345e964b90527b03edf33ec41a788d47b33ade831fc29dc4e2241",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1654.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1654:p2@archive-7eb4bdf06c28",
+      "canon": 1654,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Licet ei videre de exceptionibus circa modum et vim exsecutionis, non autem de merito causae; quod si habeat aliunde compertum sententiam esse nullam vel manifeste iniustam ad normam cann. 1620, 1622, 1645, abstineat ab exsecutione, et rem ad tribunal a quo lata est sententia remittat, partibus certioribus factis.",
+      "english_text": "The executor is permitted to deal with exceptions concerning the manner and force of the execution but not concerning the merit of the case. If it is discovered from another source that the sentence is null or manifestly unjust according to the norm of cann. 1620, 1622, and 1645, the executor is to refrain from executing it and, after having informed the parties, is to refer the matter to the tribunal which rendered the sentence.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 82395,
+        "end": 82710,
+        "clause_text_sha256": "b8b8fc35b9c05495e830cd9187b0457c65ef19ea67e6655b64b4def524e3d112",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1654.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1655:p1@archive-7eb4bdf06c28",
+      "canon": 1655,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Quod attinet ad reales actiones, quoties adiudicata actori res aliqua est, haec actori tradenda est statim ac res iudicata habetur.",
+      "english_text": "In real actions, whenever the petitioner is awarded something, it must be handed over to the petitioner as soon as there is a res iudicata.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 82728,
+        "end": 82859,
+        "clause_text_sha256": "213e461e0564e866633ba6422200826117f5fc9f29caf8a56c0891c1161b4954",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1655.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1655:p2@archive-7eb4bdf06c28",
+      "canon": 1655,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Quod vero attinet ad actiones personales, cum reus damnatus est ad rem mobilem praestandam, vel ad solvendam pecuniam, vel ad aliud dandum aut faciendum, iudex in ipso tenore sententiae vel exsecutor pro suo arbitrio et prudentia terminum statuat ad implendam obligationem, qui tamen neque infra quindecim dies coarctetur neque sex menses excedat.",
+      "english_text": "In personal actions, when the guilty party is condemned to furnish a movable thing, to pay money, or to give or do something else, the judge in the text of the sentence or the executor according to his or her judgment and prudence is to establish a time limit to fulfill the obligation; this time limit, however, is not to be less than fifteen days nor more than six months.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 82865,
+        "end": 83212,
+        "clause_text_sha256": "54ade1cf3189965b6d0c4d3725bfec3a93fd958e9af138166a96116e7ee944fd",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1655.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1656:p1@archive-7eb4bdf06c28",
+      "canon": 1656,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Processu contentioso orali, de quo in hac sectione, tractari possunt omnes causae a iure non exclusae, nisi pars processum contentiosum ordinarium petat.",
+      "english_text": "All cases not excluded by law can be treated in the oral contentious process mentioned in this section unless a party requests the ordinary contentious process.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83270,
+        "end": 83423,
+        "clause_text_sha256": "919995f274d06fd3a5c8cfb3d5be404779f7b2897a581e0d24ded2770c482347",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1656.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1656:p2@archive-7eb4bdf06c28",
+      "canon": 1656,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si processus oralis adhibeatur extra casus iure permissos, actus iudiciales sunt nulli.",
+      "english_text": "If the oral process is used outside of the cases permitted in law, the judicial acts are null.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83429,
+        "end": 83516,
+        "clause_text_sha256": "3af9ac0ea9c7449f192f71b57925796a18ec4ac694ebc2309811c07603b1926e",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1656.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1657:main@archive-7eb4bdf06c28",
+      "canon": 1657,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Processus contentiosus oralis fit in primo gradu coram iudice unico, ad normam can. 1424.",
+      "english_text": "The oral contentious process takes place in the first grade before a single judge according to the norm of can. 1424.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83529,
+        "end": 83618,
+        "clause_text_sha256": "aad951c059078d40ff37fbcdd2619dcac5142b9eddfc3060bfb2c2e481458fa2",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1657.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1658:p1@archive-7eb4bdf06c28",
+      "canon": 1658,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Libellus quo lis introducitur, praeter ea quae in can. 1504 recensentur, debet:",
+      "english_text": "In addition to the things enumerated in can. 1504, the libellus which introduces the litigation must:",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83636,
+        "end": 83715,
+        "clause_text_sha256": "44edecb80a3756b7878aaa211d3776102263af81a3c3f18fde91e2c43e67753c",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1658.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1658:p1i1@archive-7eb4bdf06c28",
+      "canon": 1658,
+      "clause": "p1i1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "facta quibus actoris petitiones innitantur, breviter, integre et perspicue exponere;",
+      "english_text": "set forth briefly, completely, and clearly the facts on which the requests of the petitioner are based;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83719,
+        "end": 83803,
+        "clause_text_sha256": "4dac1f145991a39fb41fa09886bf674f7e888bc5114a5fef6d6117d19778f264",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1658.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1658:p1i2@archive-7eb4bdf06c28",
+      "canon": 1658,
+      "clause": "p1i2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "probationes quibus actor facta demonstrare intendit, quasque simul afferre nequit, ita indicare ut statim colligi a iudice possint.",
+      "english_text": "indicate the proofs by which the petitioner intends to demonstrate the facts but which cannot be presented at once, in such a way that the judge can collect them immediately.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83807,
+        "end": 83938,
+        "clause_text_sha256": "4f828cac44765f22dd69eb5e6611060c26bc884689512f09db6f11eb4e21407b",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1658.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1658:p2@archive-7eb4bdf06c28",
+      "canon": 1658,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Libello adnecti debent, saltem in exemplari authentico, documenta quibus petitio innititur.",
+      "english_text": "The documents on which the petition is based must be attached to the libellus, at least in an authentic copy.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 83944,
+        "end": 84035,
+        "clause_text_sha256": "1b34855eee8e614587d66fedfbd43245a754714a0355a690e284791fff361861",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1658.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1659:p1@archive-7eb4bdf06c28",
+      "canon": 1659,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si conamen conciliationis ad normam can. 1446, § 2 inutile cesserit, iudex, si aestimet libellum aliquo fundamento niti, intra tres dies, decreto ad calcem ipsius libelli apposito, praecipiat ut exemplar petitionis notificetur parti conventae, facta huic facultate mittendi, intra quindecim dies, ad cancellariam tribunalis scriptam responsionem.",
+      "english_text": "If the attempt at reconciliation according to the norm of can. 1446, §2 proved useless and the judge thinks that the libellus has some foundation, the judge is to order within three days by a decree appended to the bottom of the libellus that a copy of the petition be communicated to the respondent, giving to the latter the opportunity to send a written response to the tribunal chancery within fifteen days.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 84053,
+        "end": 84399,
+        "clause_text_sha256": "2496492156a644225b8cbe99402d2bab73cc19c047010afeba5eb56ddbd45907",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1659.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1659:p2@archive-7eb4bdf06c28",
+      "canon": 1659,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Haec notificatio effectus habet citationis iudicialis, de quibus in can. 1512.",
+      "english_text": "This notification has the effect of the judicial citation mentioned in can. 1512.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 84405,
+        "end": 84483,
+        "clause_text_sha256": "1e95f60aa67d71dea52097a773eb4a063883f2c833bb54673782a20748be6634",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1659.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1660:main@archive-7eb4bdf06c28",
+      "canon": 1660,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si exceptiones partis conventae id exigant, iudex parti actrici praefiniat terminum ad respondendum, ita ut ex allatis utriusque partis elementis ipse controversiae obiectum perspectum habeat.",
+      "english_text": "If the exceptions of the respondent demand it, the judge is to establish a time limit for the petitioner to respond, in such a way that from the points brought forth by both of the parties the judge clarifies the object of the controversy.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 84496,
+        "end": 84688,
+        "clause_text_sha256": "17ae11b78213f10c962339a54af3769e92208a9273f1038ac6d3aebb8a25c253",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1660.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1661:p1@archive-7eb4bdf06c28",
+      "canon": 1661,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Elapsis terminis, de quibus in cann. 1659 et 1660, iudex, perspectis actis, formulam dubii determinet; dein ad audientiam, non ultra triginta dies celebrandam, omnes citet qui in ea interesse debent, addita pro partibus dubii formula.",
+      "english_text": "When the time limits mentioned in cann. 1659 and 1660 have elapsed, the judge, after an examination of the acts, is to determine the formula of the doubt. Next, the judge is to cite all those who must take part to a hearing which must be held within thirty days; the formula of the doubt is to be attached to the citation of the parties.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 84706,
+        "end": 84940,
+        "clause_text_sha256": "944876cc4905c80e5e265fc4a54a8aaaf010eb4db347ceffea84593be7c7abf0",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1661.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1661:p2@archive-7eb4bdf06c28",
+      "canon": 1661,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In citatione partes certiores fiant se posse, tres saltem ante audientiam dies, aliquod breve scriptum tribunali exhibere ad sua asserta comprobanda.",
+      "english_text": "In the citation the parties are to be informed that they can present a brief written statement to the tribunal to verify their claims at least three days before the hearing.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 84946,
+        "end": 85095,
+        "clause_text_sha256": "55428238640547c3b6e80162faf4cfa2b918e39a219daf65da53ef6d897ceed7",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1661.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1662:main@archive-7eb4bdf06c28",
+      "canon": 1662,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In audientia primum tractantur quaestiones de quibus in cann. 1459-1464.",
+      "english_text": "At the hearing the questions mentioned in cann. 1459-1464 are treated first.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85108,
+        "end": 85180,
+        "clause_text_sha256": "e3a64ef82f6bde979b5aeac4864995899df1cddd5119f617aec027e0ef02eb62",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1662.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1663:p1@archive-7eb4bdf06c28",
+      "canon": 1663,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Probationes colliguntur in audientia, salvo praescripto can. 1418.",
+      "english_text": "The proofs are collected at the hearing without prejudice to the prescript of can. 1418.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85199,
+        "end": 85265,
+        "clause_text_sha256": "10e03865f956236d5afaf544eb245a1272318c0a6e47a8ef2c8cff22584ab1a8",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1663.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1663:p2@archive-7eb4bdf06c28",
+      "canon": 1663,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Pars eiusque advocatus assistere possunt excussioni ceterarum partium, testium et peritorum.",
+      "english_text": "A party and his or her advocate can be present at the examination of the other parties, the witnesses, and the experts.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85271,
+        "end": 85363,
+        "clause_text_sha256": "1b723258518de528ea7fead0c7cd52ab8904048733c9114b35d02b12ceebe630",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1663.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1664:main@archive-7eb4bdf06c28",
+      "canon": 1664,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Responsiones partium, testium, peritorum, petitiones et exceptiones advocatorum, redigendae sunt scripto a notario, sed summatim et in iis tantummodo quae pertinent ad substantiam rei controversae, et a deponentibus subsignandae.",
+      "english_text": "The notary must put into writing the responses of the parties, the witnesses, and the experts and the petitions and exceptions of the advocates, but in a summary fashion and only in those matters pertaining to the substance of the dispute; the deponents must sign these acts.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85376,
+        "end": 85605,
+        "clause_text_sha256": "32368e4a5e67bc193ba4121e66c59d77e580d9bbf29258d06caa234e0ab404fc",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1664.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1665:main@archive-7eb4bdf06c28",
+      "canon": 1665,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Probationes, quae non sint in petitione vel responsione allatae aut petitae, potest iudex admittere tantum ad normam can. 1452; postquam autem vel unus testis auditus est, iudex potest tantummodo ad normam can. 1600 novas probationes decernere.",
+      "english_text": "The judge can admit proofs which are not brought forth or sought in the petition or response only according to the norm of can. 1452. After even one witness has been heard, however, the judge can only decide about new proofs according to the norm of can. 1600.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85618,
+        "end": 85862,
+        "clause_text_sha256": "b4e11a6cca99ea3def13eebc9f9993410107db70c88e0e210b467a58a45c408a",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1665.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1666:main@archive-7eb4bdf06c28",
+      "canon": 1666,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si in audientia probationes omnes colligi non potuerint, altera statuatur audientia.",
+      "english_text": "If all the proofs were not able to be collected during the hearing, a second hearing is to be scheduled.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85875,
+        "end": 85959,
+        "clause_text_sha256": "abf52c98b7c8ca9ea9160eadcec3e52857fb3467a566f360228463ed855a8370",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1666.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1667:main@archive-7eb4bdf06c28",
+      "canon": 1667,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Probationibus collectis, fit in eadem audientia discussio oralis.",
+      "english_text": "When the proofs have been collected, the oral discussion takes place at the same hearing.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 85972,
+        "end": 86037,
+        "clause_text_sha256": "5b5b30860ee3e368ecea58a0efdb61489837ff718998aea5df3e7f1cf0152228",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1667.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1668:p1@archive-7eb4bdf06c28",
+      "canon": 1668,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Nisi ex discussione aliquid supplendum in causae instructione comperiatur, vel aliud exsistat quod impediat sententiam rite proferri, iudex ilico, expleta audientia, causam seorsum decidat; dispositiva sententiae pars statim coram partibus praesentibus legatur.",
+      "english_text": "Unless the discussion reveals that something must be supplied in the instruction of the case or something else turns up which prevents a proper pronouncement of the sentence, at the completion of the hearing the judge in private is to decide the case immediately; the dispositive part of the sentence is to be read at once before the parties who are present.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 86055,
+        "end": 86316,
+        "clause_text_sha256": "a78cf603c4949ec1f7a3c8895d233d061e50273a1e71df24b0a97eb82e5c1c72",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1668.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1668:p2@archive-7eb4bdf06c28",
+      "canon": 1668,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Potest autem tribunal propter rei difficultatem vel aliam iustam causam usque ad quintum utilem diem decisionem differre.",
+      "english_text": "The tribunal can defer the decision up to the fifth useful day because of the difficulty of the matter or for some other just cause.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 86322,
+        "end": 86443,
+        "clause_text_sha256": "fb55f21836282bf5f352ca1b567ee1ed83fe4d784cc58a50e562553c88c65676",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1668.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1668:p3@archive-7eb4bdf06c28",
+      "canon": 1668,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Integer sententiae textus, motivis expressis, quam primum, ordinarie non ultra quindecim dies, partibus notificetur.",
+      "english_text": "The complete text of the sentence with the reasons expressed is to be communicated to the parties as soon as possible, ordinarily in not more than fifteen days.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 86449,
+        "end": 86565,
+        "clause_text_sha256": "2a9f666820d392a780e84d4bf74e09b7a21460abbbca69132878763cbd5a00bc",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1668.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-2"
+    },
+    {
+      "stable_id": "CIC:1669:main@archive-7eb4bdf06c28",
+      "canon": 1669,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si tribunal appellationis perspiciat in inferiore iudicii gradu processum contentiosum oralem esse adhibitum in casibus a iure exclusis, nullitatem sententiae declaret et causam remittat tribunali quod sententiam tulit.",
+      "english_text": "If the appellate tribunal discovers that the oral contentious process was used at a lower grade of a trial in cases excluded by law, it is to declare the nullity of the sentence and remit the case to the tribunal which rendered the sentence.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 86578,
+        "end": 86797,
+        "clause_text_sha256": "9d4116c35dc345d785e503d3834093938e9ec43054a119b1da0fe38b05d30c61",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1669.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent2 for independent oral-procedure adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent2 for oral-procedure supplement; retain Agent4 draft only"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
       "assigned_to": "book7-agent-2"
