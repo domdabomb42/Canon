@@ -36,4 +36,4 @@
 
 ## Throughput and next work
 
-This transferred batch was completed in one implementation/verification pass. Per-clause elapsed-speed estimates are not statistically meaningful from a single batch. No work remains in the transferred assignment. The original assignment remains at 137 source-backed complete and 7 exact archive-span blockers, recorded in `agent-3-progress.md`.
+This transferred batch was completed in one implementation/verification pass. Per-clause elapsed-speed estimates are not statistically meaningful from a single batch. No work remains in the transferred assignment. The original 144-row tranche now has 138 source-backed rows complete, including recovered c. 1641 item 4; its six remaining archive-span blockers were transferred to Agent 1 and are no longer Agent 3 work. Combined Agent 3 assignment: 158/158 complete, as summarized in `agent-3-progress.md`.
