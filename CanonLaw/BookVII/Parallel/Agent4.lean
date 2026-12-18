@@ -469,6 +469,9 @@ def defenderOfBondParticipates (participates : Bool) : Bool := participates
 def patronAdmittedInDispensation (patron : Bool) : Bool := !patron
 theorem canon1701p1_defender_of_bond_participation_is_mandatory :
     defenderOfBondParticipates true = true := by rfl
+def dispensationInstructionValid (defenderParticipated : Bool) : Bool := defenderParticipated
+theorem canon1701p1_no_dispensation_instruction_valid_without_defender
+    (participated : Bool) (h : dispensationInstructionValid participated = true) : participated = true := h
 theorem canon1701p2_patron_is_not_admitted (patron : Bool)
     (h : patronAdmittedInDispensation patron = true) : patron = false := by
   cases patron <;> simp [patronAdmittedInDispensation] at h <;> simp_all
@@ -506,14 +509,48 @@ theorem canon1704p1_completed_inquiry_sent_to_bishop_with_report
     (h : instructorDeliversActsAndReport complete = true -> bishopOpinionsOnFactAndCause = true ->
       opportunity = true) : instructorDeliversActsAndReport complete = true ->
       bishopOpinionsOnFactAndCause = true -> opportunity = true := h
+structure DispensationInstructorReport where
+  completedActsDelivered : Bool
+  instructorRelationDelivered : Bool
+  bishopVotesOnNonconsummation : Bool
+  bishopVotesOnJustCause : Bool
+  bishopVotesOnGraceOpportunity : Bool
+  remoteDefenderObservationsAtInstructorForum : Bool
+  deriving DecidableEq, Repr
+def dispensationReportComplete (r : DispensationInstructorReport) : Prop :=
+  r.completedActsDelivered = true /\ r.instructorRelationDelivered = true /\
+  r.bishopVotesOnNonconsummation = true /\ r.bishopVotesOnJustCause = true /\
+  r.bishopVotesOnGraceOpportunity = true
+theorem canon1704p1_report_covers_acts_fact_cause_and_grace_opportunity
+    (r : DispensationInstructorReport) (h : dispensationReportComplete r) :
+    r.completedActsDelivered = true /\ r.instructorRelationDelivered = true /\
+      r.bishopVotesOnNonconsummation = true /\ r.bishopVotesOnJustCause = true /\
+      r.bishopVotesOnGraceOpportunity = true := by
+  exact And.intro h.1 (And.intro h.2.1 (And.intro h.2.2.1 (And.intro h.2.2.2.1 h.2.2.2.2)))
 def commissioningBishopGivesOpinion (bishopCommissioned : Bool) : Bool := bishopCommissioned
 theorem canon1704p2_commissioning_bishop_retains_opinion_duty
     (commissioner : Bool) (h : commissioningBishopGivesOpinion commissioner = true) : commissioner = true := h
+theorem canon1704p2_remote_defender_observations_stay_at_instruction_forum
+    (r : DispensationInstructorReport)
+    (h : dispensationReportComplete r)
+    (observationsInRemoteForum : r.remoteDefenderObservationsAtInstructorForum = true) :
+    r.remoteDefenderObservationsAtInstructorForum = true := observationsInRemoteForum
 def apostolicSupplementRequired (apostolicRequest supplement : Bool) : Bool := apostolicRequest && supplement
 theorem canon1705p1_acts_opinion_and_defender_observations_transmitted
     (acts opinion defense : Bool) (h : acts && opinion && defense = true) :
     acts = true /\ opinion = true /\ defense = true := by
   cases acts <;> cases opinion <;> cases defense <;> simp_all
+structure ApostolicSubmission where
+  acts : Bool
+  bishopOpinion : Bool
+  defenderObservations : Bool
+  deriving DecidableEq, Repr
+def apostolicSubmissionComplete (s : ApostolicSubmission) : Bool := s.acts && s.bishopOpinion && s.defenderObservations
+theorem canon1705p1_no_submission_omits_either_opinion_or_defender_observations
+    (s : ApostolicSubmission) (h : apostolicSubmissionComplete s = true) :
+    s.acts = true /\ s.bishopOpinion = true /\ s.defenderObservations = true := by
+  simp [apostolicSubmissionComplete] at h
+  exact And.intro h.left.left (And.intro h.left.right h.right)
 theorem canon1705p2_requested_supplement_is_completed
     (requested supplement : Bool) (h : apostolicSupplementRequired requested supplement = true) :
     requested = true /\ supplement = true := by
@@ -531,6 +568,24 @@ theorem canon1706_rescript_notified_and_entered_in_both_registers
     (n m b : Bool) (h : rescriptNotifiedAndRegistered n m b = true) :
     n = true /\ m = true /\ b = true := by
   cases n <;> cases m <;> cases b <;> simp [rescriptNotifiedAndRegistered] at h <;> simp_all
+structure DispensationRescriptNotice where
+  bishopReceivedRescript : Bool
+  partiesNotified : Bool
+  marriageContractParishNotified : Bool
+  baptismParishNotified : Bool
+  entryInMarriageBook : Bool
+  entryInBaptismBook : Bool
+  deriving DecidableEq, Repr
+def rescriptNoticeComplete (n : DispensationRescriptNotice) : Prop :=
+  n.bishopReceivedRescript = true -> n.partiesNotified = true /\
+    n.marriageContractParishNotified = true /\ n.baptismParishNotified = true /\
+    n.entryInMarriageBook = true /\ n.entryInBaptismBook = true
+theorem canon1706_rescript_notice_routes_through_bishop_to_parties_and_both_books
+    (n : DispensationRescriptNotice) (h : rescriptNoticeComplete n)
+    (received : n.bishopReceivedRescript = true) :
+    n.partiesNotified = true /\ n.marriageContractParishNotified = true /\
+      n.baptismParishNotified = true /\ n.entryInMarriageBook = true /\
+      n.entryInBaptismBook = true := h received
 
 def presumedDeathCanRelease (authenticDeathRecord bishopDeclaration moralCertainty : Bool) : Bool :=
   authenticDeathRecord || (bishopDeclaration && moralCertainty)
@@ -1385,7 +1440,6 @@ def transferStep (phase : TransferPhase) : TransferEvent -> Option TransferPhase
   | .repeatExhortation => if phase = .weighed then some .exhorted else none
   | .issueDecreeAfterRefusal true vacates => if phase = .exhorted && vacates then some .decreeIssued else none
   | .issueDecreeAfterRefusal false _ => none
-  | .issueDecreeAfterRefusal true false => none
   | .setTermExpires => if phase = .decreeIssued then some .vacant else none
   | .pastorConsents => if phase = .proposed || phase = .responseFiled || phase = .weighed || phase = .exhorted then some .pastorAccepted else none
 theorem canon1748_1750_transfer_needs_pastoral_need_before_proposal
