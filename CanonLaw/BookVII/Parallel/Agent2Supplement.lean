@@ -456,4 +456,443 @@ theorem canon1731_res_judicata_without_injured_party_intervention_creates_no_rig
 theorem canon1731_final_penal_judgment_alone_is_not_a_damages_award :
     penalJudgmentEstablishesInjuredPartyRight true false = false := by rfl
 
+/-! ### Oral contentious process and execution supplements -/
+
+/-- c.1654 §1: the executor applies the sentence according to its ordinary
+verbal sense unless the sentence itself delegates interpretive discretion. -/
+inductive ExecutorReading where
+  | ordinaryVerbalSense | delegatedInterpretation
+  deriving DecidableEq, Repr
+
+def executorReading (sentenceDelegatesDiscretion : Bool) : ExecutorReading :=
+  if sentenceDelegatesDiscretion then .delegatedInterpretation else .ordinaryVerbalSense
+
+theorem canon1654p1_no_delegation_requires_ordinary_verbal_execution :
+    executorReading false = .ordinaryVerbalSense := by rfl
+
+theorem canon1654p1_express_delegation_changes_executor_reading :
+    executorReading true = .delegatedInterpretation := by rfl
+
+/-- c.1654 §2: execution exceptions concern manner or force, not merits; an
+independently discovered nullity or manifest injustice suspends execution,
+requires party notice, and sends the issue back to the issuing tribunal. -/
+structure ExecutorException where
+  concernsMannerOrForce : Bool
+  concernsMerits : Bool
+  nullityOrManifestInjusticeDiscovered : Bool
+  deriving DecidableEq, Repr
+
+def executorMayDecideException (e : ExecutorException) : Bool :=
+  e.concernsMannerOrForce && !e.concernsMerits
+
+inductive ExecutorResponse where
+  | execute | abstainNotifyAndRefer
+  deriving DecidableEq, Repr
+
+def executorResponse (nullityOrManifestInjustice : Bool) : ExecutorResponse :=
+  if nullityOrManifestInjustice then .abstainNotifyAndRefer else .execute
+
+theorem canon1654p2_executor_cannot_decide_merits_exception
+    (manner : Bool) : executorMayDecideException ⟨manner, true, false⟩ = false := by
+  cases manner <;> rfl
+
+theorem canon1654p2_discovered_nullity_requires_referral_not_execution :
+    executorResponse true = .abstainNotifyAndRefer := by rfl
+
+/-- c.1655 §1: a real action transfer is due immediately once res judicata
+exists and the petitioner was awarded the specific thing. -/
+def realThingTransferDue (realAction petitionerAwardedThing resJudicata : Bool) : Bool :=
+  realAction && petitionerAwardedThing && resJudicata
+
+theorem canon1655p1_transfer_requires_award_and_res_judicata
+    (real awarded final : Bool)
+    (h : realThingTransferDue real awarded final = true) :
+    awarded = true ∧ final = true := by
+  cases real <;> cases awarded <;> cases final <;> simp [realThingTransferDue] at h ⊢
+
+theorem canon1655p1_no_res_judicata_no_immediate_transfer :
+    realThingTransferDue true true false = false := by rfl
+
+/-- c.1655 §2: personal performance deadlines are bounded below by fifteen
+days and above by six months; the two bounds are represented separately so
+calendar-month conversion is not fabricated. -/
+structure PersonalExecutionTerm where
+  daysAtLeast : Nat
+  monthsAtMost : Nat
+  deriving DecidableEq, Repr
+
+def personalExecutionTermValid (t : PersonalExecutionTerm) : Prop :=
+  15 ≤ t.daysAtLeast ∧ t.monthsAtMost ≤ 6
+
+theorem canon1655p2_personal_execution_term_respects_both_statutory_bounds
+    (t : PersonalExecutionTerm) (h : personalExecutionTermValid t) :
+    15 ≤ t.daysAtLeast ∧ t.monthsAtMost ≤ 6 := h
+
+theorem canon1655p2_fourteen_day_term_is_below_statutory_minimum :
+    ¬ personalExecutionTermValid ⟨14, 6⟩ := by simp [personalExecutionTermValid]
+
+theorem canon1655p2_seven_month_term_exceeds_statutory_maximum :
+    ¬ personalExecutionTermValid ⟨15, 7⟩ := by simp [personalExecutionTermValid]
+
+/-- cc.1656 §§1–2: oral procedure is available only when law does not exclude
+the cause and no party requests ordinary procedure; using it outside either
+condition invalidates judicial acts. -/
+def oralProcedureEligible (lawPermits : Bool) (ordinaryRequested : Bool) : Bool :=
+  lawPermits && !ordinaryRequested
+
+def oralActsNull (oralUsed lawPermits ordinaryRequested : Bool) : Bool :=
+  oralUsed && !oralProcedureEligible lawPermits ordinaryRequested
+
+theorem canon1656p1_legal_permission_and_no_ordinary_request_are_both_required
+    (lawPermits request : Bool)
+    (h : oralProcedureEligible lawPermits request = true) :
+    lawPermits = true ∧ request = false := by
+  cases lawPermits <;> cases request <;> simp [oralProcedureEligible] at h ⊢
+
+theorem canon1656p2_excluded_or_requested_case_makes_oral_acts_null
+    (request : Bool) :
+    oralActsNull true false request = true := by
+  cases request <;> rfl
+
+theorem canon1656p2_party_request_for_ordinary_process_makes_oral_acts_null
+    (lawPermits : Bool) :
+    oralActsNull true lawPermits true = true := by
+  cases lawPermits <;> rfl
+
+/-- c.1657: the oral contentious procedure at first grade is heard by one
+judge; this model does not generalize the first-grade composition rule. -/
+def oralFirstGradeCompositionValid (firstGrade : Bool) (judges : Nat) : Bool :=
+  !firstGrade || decide (judges = 1)
+
+theorem canon1657_first_grade_oral_process_has_exactly_one_judge :
+    oralFirstGradeCompositionValid true 1 = true := by rfl
+
+theorem canon1657_first_grade_oral_process_with_collegial_panel_fails :
+    oralFirstGradeCompositionValid true 3 = false := by decide
+
+/-- c.1658 §1 heading: oral libellus requirements supplement c.1504 rather
+than replacing its required elements. -/
+def oralLibellusValid (canon1504Elements : Bool) (addedOralRequirements : Bool) : Bool :=
+  canon1504Elements && addedOralRequirements
+
+theorem canon1658p1_oral_libellus_retains_canon1504_requirements
+    (added : Bool) : oralLibellusValid false added = false := by
+  cases added <;> rfl
+
+/-- c.1658 §1 n.1: pleadings state the factual basis briefly, completely,
+and clearly. -/
+structure OralLibellusFacts where
+  brief : Bool
+  complete : Bool
+  clear : Bool
+  deriving DecidableEq, Repr
+
+def oralFactsSufficient (f : OralLibellusFacts) : Bool := f.brief && f.complete && f.clear
+
+theorem canon1658p1i1_facts_must_be_brief_complete_and_clear
+    (f : OralLibellusFacts) (h : oralFactsSufficient f = true) :
+    f.brief = true ∧ f.complete = true ∧ f.clear = true := by
+  cases f <;> simp [oralFactsSufficient] at h ⊢ <;> exact ⟨h.1.1, h.1.2, h.2⟩
+
+/-- c.1658 §1 n.2: unavailable proofs are identified so that the judge can
+collect them immediately. -/
+def unavailableProofImmediatelyCollectible (notPresentableNow identified : Bool) : Bool :=
+  !notPresentableNow || identified
+
+theorem canon1658p1i2_unavailable_proof_must_be_identified
+    (identified : Bool)
+    (h : unavailableProofImmediatelyCollectible true identified = true) : identified = true := by
+  simpa [unavailableProofImmediatelyCollectible] using h
+
+theorem canon1658p1i2_presentable_proof_needs_no_special_identification :
+    unavailableProofImmediatelyCollectible false false = true := by rfl
+
+/-- c.1658 §2: documents supporting the petition accompany the libellus in
+at least an authentic copy. -/
+def supportingDocumentAttachmentValid (supportingDocumentExists attachedAuthenticCopy : Bool) : Bool :=
+  !supportingDocumentExists || attachedAuthenticCopy
+
+theorem canon1658p2_existing_support_document_requires_authentic_copy
+    (attached : Bool)
+    (h : supportingDocumentAttachmentValid true attached = true) : attached = true := by
+  simpa [supportingDocumentAttachmentValid] using h
+
+theorem canon1658p2_no_supporting_document_creates_no_attachment_duty :
+    supportingDocumentAttachmentValid false false = true := by rfl
+
+/-- c.1659 §1: after failed reconciliation and a libellus with some basis,
+the judge orders notice within three days and allows a written response within
+fifteen days. -/
+structure OralCitationDeadlines where
+  failedReconciliation : Bool
+  libellusHasSomeBasis : Bool
+  orderWithinDays : Nat
+  responseWithinDays : Nat
+  deriving DecidableEq, Repr
+
+def oralCitationDeadlinesValid (d : OralCitationDeadlines) : Bool :=
+  d.failedReconciliation && d.libellusHasSomeBasis &&
+    decide (d.orderWithinDays ≤ 3) && decide (d.responseWithinDays ≤ 15)
+
+theorem canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits
+    (d : OralCitationDeadlines)
+    (h : oralCitationDeadlinesValid d = true) :
+    d.orderWithinDays ≤ 3 ∧ d.responseWithinDays ≤ 15 := by
+  cases d <;> simp [oralCitationDeadlinesValid] at h ⊢ <;> exact ⟨h.1.2, h.2⟩
+
+theorem canon1659p1_order_on_fourth_day_misses_deadline :
+    oralCitationDeadlinesValid ⟨true, true, 4, 15⟩ = false := by decide
+
+/-- c.1659 §2: notice under §1 has the legal effect of judicial citation. -/
+inductive OralNoticeEffect where
+  | noCitationEffect | judicialCitationEffect
+  deriving DecidableEq, Repr
+
+def oralNotificationEffect (validNotification : Bool) : OralNoticeEffect :=
+  if validNotification then .judicialCitationEffect else .noCitationEffect
+
+theorem canon1659p2_valid_notice_has_judicial_citation_effect :
+    oralNotificationEffect true = .judicialCitationEffect := by rfl
+
+theorem canon1659p2_invalid_notice_does_not_trigger_citation_effect :
+    oralNotificationEffect false = .noCitationEffect := by rfl
+
+/-- c.1660: petitioner reply is ordered only when respondent exceptions require
+it; the judge fixes a term to clarify the object from both parties' positions. -/
+def petitionerReplyOrder (exceptionsRequireReply judgeSetsTerm : Bool) : Bool :=
+  exceptionsRequireReply && judgeSetsTerm
+
+theorem canon1660_no_reply_order_without_material_respondent_exception
+    (term : Bool) : petitionerReplyOrder false term = false := by
+  cases term <;> rfl
+
+theorem canon1660_required_reply_has_judicially_fixed_term
+    (term : Bool)
+    (h : petitionerReplyOrder true term = true) : term = true := by
+  simpa [petitionerReplyOrder] using h
+
+/-- c.1661 §1: after relevant response periods, the judge sets the doubt and
+holds a hearing within thirty days, citing everyone who must participate. -/
+structure OralHearingSetup where
+  responseTermsElapsed : Bool
+  doubtDefinedFromActs : Bool
+  allRequiredPersonsCited : Bool
+  hearingDaysFromCitation : Nat
+  doubtFormulaAttached : Bool
+  deriving DecidableEq, Repr
+
+def oralHearingSetupValid (s : OralHearingSetup) : Bool :=
+  s.responseTermsElapsed && s.doubtDefinedFromActs && s.allRequiredPersonsCited &&
+    decide (s.hearingDaysFromCitation ≤ 30) && s.doubtFormulaAttached
+
+theorem canon1661p1_hearing_setup_requires_completed_terms_doubt_and_timely_citation
+    (s : OralHearingSetup)
+    (h : oralHearingSetupValid s = true) :
+    s.responseTermsElapsed = true ∧ s.doubtDefinedFromActs = true ∧
+      s.allRequiredPersonsCited = true ∧ s.hearingDaysFromCitation ≤ 30 ∧
+      s.doubtFormulaAttached = true := by
+  cases s <;> simp [oralHearingSetupValid] at h ⊢ <;>
+    exact ⟨h.1.1.1.1, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1661p1_thirty_one_day_hearing_is_late :
+    oralHearingSetupValid ⟨true, true, true, 31, true⟩ = false := by decide
+
+/-- c.1661 §2: the citation preserves a short written submission opportunity
+at least three days before the hearing. -/
+def writtenBriefOnTime (daysBeforeHearing : Nat) : Bool := decide (3 ≤ daysBeforeHearing)
+
+theorem canon1661p2_three_days_is_the_boundary_for_written_brief :
+    writtenBriefOnTime 3 = true ∧ writtenBriefOnTime 2 = false := by decide
+
+/-- c.1662: specified preliminary procedural questions precede the merits
+hearing. -/
+inductive OralHearingPhase where
+  | preliminaryQuestions | evidence | oralDiscussion
+  deriving DecidableEq, Repr
+
+def phaseMayBegin (phase : OralHearingPhase) (preliminaryResolved : Bool) : Bool :=
+  match phase with
+  | .preliminaryQuestions => true
+  | .evidence | .oralDiscussion => preliminaryResolved
+
+theorem canon1662_preliminary_questions_are_first :
+    phaseMayBegin .preliminaryQuestions false = true := by rfl
+
+theorem canon1662_evidence_waits_for_preliminary_questions
+    (phase : OralHearingPhase) :
+    phaseMayBegin phase false = (phase == .preliminaryQuestions) := by
+  cases phase <;> rfl
+
+/-- c.1663 §1: evidence is collected at the hearing, subject to the c.1418
+exception, which is supplied as an authorization fact rather than inferred. -/
+def evidenceCollectionMethodAllowed (atHearing exceptionUnder1418 : Bool) : Bool :=
+  atHearing || exceptionUnder1418
+
+theorem canon1663p1_evidence_outside_hearing_needs_canon1418_exception
+    (exception : Bool)
+    (h : evidenceCollectionMethodAllowed false exception = true) : exception = true := by
+  simpa [evidenceCollectionMethodAllowed] using h
+
+theorem canon1663p1_hearing_collection_needs_no_exception :
+    evidenceCollectionMethodAllowed true false = true := by rfl
+
+/-- c.1663 §2: a party or that party's advocate may attend examination of the
+other parties, witnesses, and experts. -/
+inductive ExaminationSubject where
+  | otherParty | witness | expert | ownParty
+  deriving DecidableEq, Repr
+
+def partyMayAttendExamination (partyOrAdvocate subject : Bool) (kind : ExaminationSubject) : Bool :=
+  partyOrAdvocate && (kind != .ownParty) && subject
+
+theorem canon1663p2_party_or_advocate_may_attend_witness_examination
+    (attends : Bool) : partyMayAttendExamination true attends .witness = attends := by
+  cases attends <;> rfl
+
+theorem canon1663p2_unrepresented_person_has_no_attendance_right
+    (kind : ExaminationSubject) : partyMayAttendExamination false true kind = false := by
+  cases kind <;> rfl
+
+/-- c.1664: the notary records the substance in summary form and deponents
+sign their recorded statements. -/
+structure OralHearingMinutes where
+  notaryRecordsResponses : Bool
+  summaryOnly : Bool
+  substantiveMatterOnly : Bool
+  deponentsSign : Bool
+  deriving DecidableEq, Repr
+
+def oralMinutesValid (m : OralHearingMinutes) : Bool :=
+  m.notaryRecordsResponses && m.summaryOnly && m.substantiveMatterOnly && m.deponentsSign
+
+theorem canon1664_minutes_require_notarial_summary_substance_and_signature
+    (m : OralHearingMinutes)
+    (h : oralMinutesValid m = true) :
+    m.notaryRecordsResponses = true ∧ m.summaryOnly = true ∧
+      m.substantiveMatterOnly = true ∧ m.deponentsSign = true := by
+  cases m <;> simp [oralMinutesValid] at h ⊢ <;> exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1664_unsigned_deponent_record_is_invalid :
+    oralMinutesValid ⟨true, true, true, false⟩ = false := by rfl
+
+/-- c.1665: unpleaded proof is admitted only under c.1452; after at least one
+witness has been heard, new proof instead requires c.1600. -/
+inductive NewProofStage where
+  | beforeWitness | afterWitnessHeard
+  deriving DecidableEq, Repr
+
+def newProofAllowed (stage : NewProofStage) (under1452 under1600 : Bool) : Bool :=
+  match stage with
+  | .beforeWitness => under1452
+  | .afterWitnessHeard => under1600
+
+theorem canon1665_before_witness_new_proof_requires_canon1452
+    (c1600 : Bool) : newProofAllowed .beforeWitness false c1600 = false := by
+  cases c1600 <;> rfl
+
+theorem canon1665_after_first_witness_new_proof_requires_canon1600
+    (c1452 : Bool) : newProofAllowed .afterWitnessHeard c1452 false = false := by
+  cases c1452 <;> rfl
+
+/-- c.1666: if proof gathering cannot finish at the scheduled oral hearing,
+the judge schedules another hearing; otherwise this clause creates no extra
+hearing. -/
+def secondHearingRequired (allProofsCollected : Bool) : Bool := !allProofsCollected
+
+theorem canon1666_incomplete_evidence_requires_second_hearing :
+    secondHearingRequired false = true := by rfl
+
+theorem canon1666_complete_evidence_does_not_trigger_second_hearing :
+    secondHearingRequired true = false := by rfl
+
+/-- c.1667: once proofs are collected, oral discussion follows in that same
+hearing. -/
+def discussionFollowsProofCollection (proofsCollected sameHearing : Bool) : Bool :=
+  proofsCollected && sameHearing
+
+theorem canon1667_completed_proof_collection_requires_same_hearing_discussion
+    (same : Bool)
+    (h : discussionFollowsProofCollection true same = true) : same = true := by
+  simpa [discussionFollowsProofCollection] using h
+
+theorem canon1667_no_completed_proofs_no_discussion_duty_under_this_clause :
+    discussionFollowsProofCollection false true = false := by rfl
+
+/-- c.1668 §1: absent a need to supplement instruction or another obstacle,
+the judge decides privately immediately after hearing and reads the operative
+part before parties present. -/
+structure OralDecisionAtHearing where
+  hearingCompleted : Bool
+  instructionNeedsSupplement : Bool
+  otherObstacle : Bool
+  privateDeliberation : Bool
+  operativePartReadToPresentParties : Bool
+  deriving DecidableEq, Repr
+
+def immediateOralDecisionValid (d : OralDecisionAtHearing) : Bool :=
+  d.hearingCompleted && !d.instructionNeedsSupplement && !d.otherObstacle &&
+    d.privateDeliberation && d.operativePartReadToPresentParties
+
+theorem canon1668p1_immediate_decision_requires_no_instruction_gap_or_other_obstacle
+    (d : OralDecisionAtHearing)
+    (h : immediateOralDecisionValid d = true) :
+    d.hearingCompleted = true ∧ d.instructionNeedsSupplement = false ∧
+      d.otherObstacle = false ∧ d.privateDeliberation = true ∧
+      d.operativePartReadToPresentParties = true := by
+  cases d <;> simp [immediateOralDecisionValid] at h ⊢ <;>
+    exact ⟨h.1.1.1.1, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+
+theorem canon1668p1_instruction_gap_blocks_immediate_decision :
+    immediateOralDecisionValid ⟨true, true, false, true, true⟩ = false := by rfl
+
+/-- c.1668 §2: difficulty or another just cause permits postponement for no
+more than five useful days. -/
+def oralDecisionDelayPermitted (difficultyOrJustCause : Bool) (usefulDays : Nat) : Bool :=
+  difficultyOrJustCause && decide (usefulDays ≤ 5)
+
+theorem canon1668p2_five_useful_days_is_permitted_boundary :
+    oralDecisionDelayPermitted true 5 = true := by decide
+
+theorem canon1668p2_six_useful_days_exceeds_maximum :
+    oralDecisionDelayPermitted true 6 = false := by decide
+
+/-- c.1668 §3: the reasoned full sentence is communicated as soon as possible;
+fifteen days is the ordinary outside point, not an absolute exceptionless cap. -/
+structure FullSentenceCommunication where
+  reasonsExpressed : Bool
+  communicated : Bool
+  daysAfterDecision : Nat
+  ordinaryTiming : Bool
+  deriving DecidableEq, Repr
+
+def ordinaryFullSentenceTimely (s : FullSentenceCommunication) : Bool :=
+  s.reasonsExpressed && s.communicated &&
+    (!s.ordinaryTiming || decide (s.daysAfterDecision ≤ 15))
+
+theorem canon1668p3_ordinary_communication_observes_fifteen_day_period
+    (s : FullSentenceCommunication)
+    (h : ordinaryFullSentenceTimely s = true) :
+    s.reasonsExpressed = true ∧ s.communicated = true ∧
+      (s.ordinaryTiming = false ∨ s.daysAfterDecision ≤ 15) := by
+  cases s <;> simp [ordinaryFullSentenceTimely] at h ⊢ <;> exact ⟨h.1.1, h.1.2, h.2⟩
+
+theorem canon1668p3_ordinary_sixteenth_day_is_outside_period :
+    ordinaryFullSentenceTimely ⟨true, true, 16, true⟩ = false := by decide
+
+/-- c.1669: appellate discovery that oral procedure was used in a case
+excluded by law entails nullity of the sentence and remittal to the issuing
+tribunal. -/
+inductive OralAppealDisposition where
+  | affirmForThisGround | declareNullityAndRemit
+  deriving DecidableEq, Repr
+
+def oralProcessAppealDisposition (excludedCaseImproperlyHeard : Bool) : OralAppealDisposition :=
+  if excludedCaseImproperlyHeard then .declareNullityAndRemit else .affirmForThisGround
+
+theorem canon1669_improper_excluded_case_requires_nullity_and_remand :
+    oralProcessAppealDisposition true = .declareNullityAndRemit := by rfl
+
+theorem canon1669_no_excluded_case_no_nullity_on_this_ground :
+    oralProcessAppealDisposition false = .affirmForThisGround := by rfl
+
 end CanonLaw.BookVII.Parallel.Agent2Supplement

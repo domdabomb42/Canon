@@ -1,10 +1,10 @@
 # book7-agent-2 progress
 
-- Original assignment: 146 versioned witness rows; 144 source-backed rows were locally verified and the two missing-source rows were transferred to Agent 1. Follow-up assignment adds 21 source-backed penal-procedure witnesses, making the current assignment 165 rows (144 previously verified + 21 newly formalized).
-- Clause-specific mappings compiling and named by the owned test: 144.
+- Original assignment: 146 versioned witness rows; 144 source-backed rows were locally verified and the two missing-source rows were transferred to Agent 1. Follow-ups add 21 penal-procedure and 27 oral-procedure source-backed witnesses. Current assignment: 192 rows (144 prior + 21 penal + 27 oral).
+- Clause-specific mappings compiling and named by the owned tests across the retained assignment: 192 (144 original source-backed clauses + 21 penal-procedure transfers + 27 oral-procedure transfers).
 - Locally verified clauses in the retained assignment: 144/144 (each has a clause-specific mapping, passes the owned test, and compiles in the module). This is source-relative local verification, not a certification of transcription or canonical interpretation beyond the witness references.
-- Newly transferred penal-procedure clauses: 21/21 formally modeled in a separate supplement module, directly compiled, and source/test validated. Remaining in current assignment: 0.
-- Current canon: c.1653; draft implementation covers the assigned range through c.1653.
+- Transferred penal-procedure clauses: 21/21 formally modeled in the supplement, directly compiled, and source/test validated. Transferred oral-procedure clauses: 27/27 formally modeled in the supplement, directly compiled, and source/test validated. Remaining in current assignment: 0.
+- Current canon: c.1669; the supplement covers the assigned transfer ranges cc.1654–1669 and 1717–1731, in addition to the original implementation through c.1653.
 - Initial elapsed work estimate: about 20 minutes; provisional mapping throughput about 7.2 rows/minute. This is not a validated completion rate and is not an ETA.
 - Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. The full Lake build was interrupted at 1,559/1,948 successful jobs, with no failure observed; it did not complete.
 - Historical source blockers (no clause text/unique span in Agent 2's original assignment): `CIC:1572:maini4@archive-unspanned`, `CIC:1622:maini6@archive-unspanned`. They were retained unmapped and are now transferred to Agent 1 for source recovery/supplement; no text or offsets were fabricated.
@@ -200,3 +200,40 @@ Rows below have compiled theorem mappings and passed the owned source/declaratio
 | `CIC:1730:p1@archive-7eb4bdf06c28` | `canon1730p1_deferral_requires_excessive_delay_avoidance_and_definitive_sentence`, `canon1730p1_no_excessive_delay_basis_no_deferral` | compiled/tested |
 | `CIC:1730:p2@archive-7eb4bdf06c28` | `canon1730p2_pending_penal_challenge_does_not_stay_deferred_damages`, `canon1730p2_nonexculpatory_acquittal_does_not_end_damages_duty` | compiled/tested |
 | `CIC:1731:main@archive-7eb4bdf06c28` | `canon1731_res_judicata_without_injured_party_intervention_creates_no_right`, `canon1731_final_penal_judgment_alone_is_not_a_damages_award` | compiled/tested |
+
+## Follow-up oral-procedure transfer from Agent 4
+
+- Exact transfer: 27 source-backed IDs in cc.1654–1669, pinned to the archive witnesses below. The Agent 2 manifest in this worktree remains the original checkpoint copy and was not edited; transfer IDs were confirmed against Agent 4's pinned manifest and the coordinator's message.
+- Implementation remains in `CanonLaw/BookVII/Parallel/Agent2Supplement.lean`; tests remain in `tests/book7_parallel/test_agent2_supplement.py`.
+- Validation after oral-procedure additions: direct Lean module compile succeeded; supplement pytest passed 4 tests. The test checks all 48 transferred penal and oral IDs for exact source witness mapping and clause-specific theorem names, cross-book integration references, and forbidden proof holes.
+- Per-ID progress:
+
+| Stable ID | Clause-specific supplement declarations | Status |
+|---|---|---|
+| `CIC:1654:p1@archive-7eb4bdf06c28` | `canon1654p1_no_delegation_requires_ordinary_verbal_execution`, `canon1654p1_express_delegation_changes_executor_reading` | compiled/tested |
+| `CIC:1654:p2@archive-7eb4bdf06c28` | `canon1654p2_executor_cannot_decide_merits_exception`, `canon1654p2_discovered_nullity_requires_referral_not_execution` | compiled/tested |
+| `CIC:1655:p1@archive-7eb4bdf06c28` | `canon1655p1_transfer_requires_award_and_res_judicata`, `canon1655p1_no_res_judicata_no_immediate_transfer` | compiled/tested |
+| `CIC:1655:p2@archive-7eb4bdf06c28` | `canon1655p2_personal_execution_term_respects_both_statutory_bounds`, `canon1655p2_fourteen_day_term_is_below_statutory_minimum`, `canon1655p2_seven_month_term_exceeds_statutory_maximum` | compiled/tested |
+| `CIC:1656:p1@archive-7eb4bdf06c28` | `canon1656p1_legal_permission_and_no_ordinary_request_are_both_required` | compiled/tested |
+| `CIC:1656:p2@archive-7eb4bdf06c28` | `canon1656p2_excluded_or_requested_case_makes_oral_acts_null`, `canon1656p2_party_request_for_ordinary_process_makes_oral_acts_null` | compiled/tested |
+| `CIC:1657:main@archive-7eb4bdf06c28` | `canon1657_first_grade_oral_process_has_exactly_one_judge`, `canon1657_first_grade_oral_process_with_collegial_panel_fails` | compiled/tested |
+| `CIC:1658:p1@archive-7eb4bdf06c28` | `canon1658p1_oral_libellus_retains_canon1504_requirements` | compiled/tested |
+| `CIC:1658:p1i1@archive-7eb4bdf06c28` | `canon1658p1i1_facts_must_be_brief_complete_and_clear` | compiled/tested |
+| `CIC:1658:p1i2@archive-7eb4bdf06c28` | `canon1658p1i2_unavailable_proof_must_be_identified`, `canon1658p1i2_presentable_proof_needs_no_special_identification` | compiled/tested |
+| `CIC:1658:p2@archive-7eb4bdf06c28` | `canon1658p2_existing_support_document_requires_authentic_copy`, `canon1658p2_no_supporting_document_creates_no_attachment_duty` | compiled/tested |
+| `CIC:1659:p1@archive-7eb4bdf06c28` | `canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits`, `canon1659p1_order_on_fourth_day_misses_deadline` | compiled/tested |
+| `CIC:1659:p2@archive-7eb4bdf06c28` | `canon1659p2_valid_notice_has_judicial_citation_effect`, `canon1659p2_invalid_notice_does_not_trigger_citation_effect` | compiled/tested |
+| `CIC:1660:main@archive-7eb4bdf06c28` | `canon1660_no_reply_order_without_material_respondent_exception`, `canon1660_required_reply_has_judicially_fixed_term` | compiled/tested |
+| `CIC:1661:p1@archive-7eb4bdf06c28` | `canon1661p1_hearing_setup_requires_completed_terms_doubt_and_timely_citation`, `canon1661p1_thirty_one_day_hearing_is_late` | compiled/tested |
+| `CIC:1661:p2@archive-7eb4bdf06c28` | `canon1661p2_three_days_is_the_boundary_for_written_brief` | compiled/tested |
+| `CIC:1662:main@archive-7eb4bdf06c28` | `canon1662_preliminary_questions_are_first`, `canon1662_evidence_waits_for_preliminary_questions` | compiled/tested |
+| `CIC:1663:p1@archive-7eb4bdf06c28` | `canon1663p1_evidence_outside_hearing_needs_canon1418_exception`, `canon1663p1_hearing_collection_needs_no_exception` | compiled/tested |
+| `CIC:1663:p2@archive-7eb4bdf06c28` | `canon1663p2_party_or_advocate_may_attend_witness_examination`, `canon1663p2_unrepresented_person_has_no_attendance_right` | compiled/tested |
+| `CIC:1664:main@archive-7eb4bdf06c28` | `canon1664_minutes_require_notarial_summary_substance_and_signature`, `canon1664_unsigned_deponent_record_is_invalid` | compiled/tested |
+| `CIC:1665:main@archive-7eb4bdf06c28` | `canon1665_before_witness_new_proof_requires_canon1452`, `canon1665_after_first_witness_new_proof_requires_canon1600` | compiled/tested |
+| `CIC:1666:main@archive-7eb4bdf06c28` | `canon1666_incomplete_evidence_requires_second_hearing`, `canon1666_complete_evidence_does_not_trigger_second_hearing` | compiled/tested |
+| `CIC:1667:main@archive-7eb4bdf06c28` | `canon1667_completed_proof_collection_requires_same_hearing_discussion`, `canon1667_no_completed_proofs_no_discussion_duty_under_this_clause` | compiled/tested |
+| `CIC:1668:p1@archive-7eb4bdf06c28` | `canon1668p1_immediate_decision_requires_no_instruction_gap_or_other_obstacle`, `canon1668p1_instruction_gap_blocks_immediate_decision` | compiled/tested |
+| `CIC:1668:p2@archive-7eb4bdf06c28` | `canon1668p2_five_useful_days_is_permitted_boundary`, `canon1668p2_six_useful_days_exceeds_maximum` | compiled/tested |
+| `CIC:1668:p3@archive-7eb4bdf06c28` | `canon1668p3_ordinary_communication_observes_fifteen_day_period`, `canon1668p3_ordinary_sixteenth_day_is_outside_period` | compiled/tested |
+| `CIC:1669:main@archive-7eb4bdf06c28` | `canon1669_improper_excluded_case_requires_nullity_and_remand`, `canon1669_no_excluded_case_no_nullity_on_this_ground` | compiled/tested |
