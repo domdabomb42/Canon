@@ -1,14 +1,170 @@
 # book7-agent-2 progress
 
-- Assigned: 146 versioned source-witness rows.
-- Complete: 0.
-- Remaining: 146.
-- Current canon: not started.
-- Speed: not measured; ETA: not available.
-- Last verification: checkpoint build and audit passed before agent work began.
-- Blockers: none reported yet.
+- Assigned: 146 versioned witness rows.
+- Clause-specific mappings compiling and named by the owned test: 144.
+- Final accepted mathematical completions: semantic review recorded below; 144 clause-specific mappings remain eligible for source-relative mathematical review, while two rows are unformalizable from local text.
+- Remaining source-blocked rows: 2.
+- Current canon: c.1653; draft implementation covers the assigned range through c.1653.
+- Initial elapsed work estimate: about 20 minutes; provisional mapping throughput about 7.2 rows/minute. This is not a validated completion rate and is not an ETA.
+- Verification: direct module compile passed; `tests/book7_parallel/test_agent2.py` passed 4 tests. Full Lake build is in progress (latest observed 1,058/1,948 jobs successful, no failures).
+- Exact local source blockers (no clause text/unique span): `CIC:1572:maini4@archive-unspanned`, `CIC:1622:maini6@archive-unspanned`. Do not fabricate text or offsets; keep these partial even though a tentative model exists.
 
-## Completed clause log
+## Clause mapping log
 
-| Stable ID | Declarations | Verification | Notes |
-|---|---|---|---|
+Rows below have compiled theorem mappings and passed the owned source/declaration mapping test. Final status remains pending semantic review; the two source-blocked rows cannot be complete without exact local source text.
+
+| Stable ID | Theorem mappings | Current status |
+|---|---|---|
+| `CIC:1517:main@archive-7eb4bdf06c28` | `canon1517_main_citation_begins_instance`, `canon1517_main_only_definitive_sentence_or_lawful_mode_ends_instance` | compiled/tested; semantic audit pending |
+| `CIC:1518:main@archive-7eb4bdf06c28` | `canon1518_before_conclusion_suspends_until_interested_successor_resumes` | compiled/tested; semantic audit pending |
+| `CIC:1518:maini1@archive-7eb4bdf06c28` | `canon1518i1_death_or_status_change_before_conclusion_stays_suspended` | compiled/tested; semantic audit pending |
+| `CIC:1518:maini2@archive-7eb4bdf06c28` | `canon1518i2_after_conclusion_proceeds_with_required_citation` | compiled/tested; semantic audit pending |
+| `CIC:1519:p1@archive-7eb4bdf06c28` | `canon1519p1_necessary_tutor_curator_or_procurator_ceasing_suspends_instance` | compiled/tested; semantic audit pending |
+| `CIC:1519:p2@archive-7eb4bdf06c28` | `canon1519p2_judge_can_appoint_replacement_tutor_or_curator` | compiled/tested; semantic audit pending |
+| `CIC:1520:main@archive-7eb4bdf06c28` | `canon1520_six_months_unexcused_inactivity_perempts_by_default`, `canon1520_procedural_impediment_prevents_peremption`, `canon1520_particular_law_may_set_its_own_peremption_period` | compiled/tested; semantic audit pending |
+| `CIC:1521:main@archive-7eb4bdf06c28` | `canon1521_peremption_applies_against_all_and_is_declared_ex_officio`, `canon1521_representative_avoids_indemnity_by_proving_absence_of_fault` | compiled/tested; semantic audit pending |
+| `CIC:1522:main@archive-7eb4bdf06c28` | `canon1522_processActs_end_but_caseActs_may_be_reused_for_same_parties_and_matter`, `canon1522_extraneous_persons_receive_only_documentary_effect` | compiled/tested; semantic audit pending |
+| `CIC:1523:main@archive-7eb4bdf06c28` | `canon1523_each_litigant_bears_own_peremption_expenses` | compiled/tested; semantic audit pending |
+| `CIC:1524:p1@archive-7eb4bdf06c28` | `canon1524p1_plaintiff_may_renounce_instance_at_any_stage`, `canon1524p1_either_party_may_renounce_all_or_selected_process_acts` | compiled/tested; semantic audit pending |
+| `CIC:1524:p2@archive-7eb4bdf06c28` | `canon1524p2_extraordinary_administration_renunciation_needs_required_concurrence` | compiled/tested; semantic audit pending |
+| `CIC:1524:p3@archive-7eb4bdf06c28` | `canon1524p3_renunciation_requires_each_formality`, `canon1524p3_no_special_mandate_means_procurator_signature_is_insufficient` | compiled/tested; semantic audit pending |
+| `CIC:1525:main@archive-7eb4bdf06c28` | `canon1525_judicially_admitted_renunciation_has_peremption_effect_and_cost_consequence` | compiled/tested; semantic audit pending |
+| `CIC:1526:p2@archive-7eb4bdf06c28` | `canon1526p2_heading_exempts_only_the_two_enumerated_proof_routes` | compiled/tested; semantic audit pending |
+| `CIC:1527:p2@archive-7eb4bdf06c28` | `canon1527p2_insistence_on_rejected_proof_requires_prompt_resolution` | compiled/tested; semantic audit pending |
+| `CIC:1528:main@archive-7eb4bdf06c28` | `canon1528_refusal_permits_alternative_lawful_examination` | compiled/tested; semantic audit pending |
+| `CIC:1531:p2@archive-7eb4bdf06c28` | `canon1531p2_refusal_inference_is_for_judge_to_assess` | compiled/tested; semantic audit pending |
+| `CIC:1532:main@archive-7eb4bdf06c28` | `canon1532_public_good_triggers_oath_unless_grave_reason` | compiled/tested; semantic audit pending |
+| `CIC:1533:main@archive-7eb4bdf06c28` | `canon1533_parties_promoter_and_defender_may_submit_interrogation_articles` | compiled/tested; semantic audit pending |
+| `CIC:1534:main@archive-7eb4bdf06c28` | `canon1534_party_interrogation_inherits_listed_witness_safeguards` | compiled/tested; semantic audit pending |
+| `CIC:1536:p2@archive-7eb4bdf06c28` | `canon1536p2_public_good_declaration_needs_corroboration_for_full_proof`, `canon1536p2_corrobating_element_can_raise_weight_but_declaration_alone_cannot` | compiled/tested; semantic audit pending |
+| `CIC:1537:main@archive-7eb4bdf06c28` | `canon1537_extrajudicial_confession_weight_depends_on_all_circumstances` | compiled/tested; semantic audit pending |
+| `CIC:1540:p2@archive-7eb4bdf06c28` | `canon1540p2_civil_document_publicity_depends_on_local_law` | compiled/tested; semantic audit pending |
+| `CIC:1540:p3@archive-7eb4bdf06c28` | `canon1540p3_document_outside_both_public_classes_is_private` | compiled/tested; semantic audit pending |
+| `CIC:1543:main@archive-7eb4bdf06c28` | `canon1543_proven_document_defect_is_for_judge_to_weigh` | compiled/tested; semantic audit pending |
+| `CIC:1545:main@archive-7eb4bdf06c28` | `canon1545_common_document_production_requires_commonality_and_judicial_order` | compiled/tested; semantic audit pending |
+| `CIC:1548:p2@archive-7eb4bdf06c28` | `canon1548p2_heading_recognizes_qualified_answer_exemptions` | compiled/tested; semantic audit pending |
+| `CIC:1548:p2i1@archive-7eb4bdf06c28` | `canon1548p2i1_protected_professional_secret_exempts_answer` | compiled/tested; semantic audit pending |
+| `CIC:1548:p2i2@archive-7eb4bdf06c28` | `canon1548p2i2_serious_self_or_family_harm_exempts_answer` | compiled/tested; semantic audit pending |
+| `CIC:1550:p2@archive-7eb4bdf06c28` | `canon1550p2_heading_excludes_legally_incapable_witnesses` | compiled/tested; semantic audit pending |
+| `CIC:1550:p2i1@archive-7eb4bdf06c28` | `canon1550p2i1_party_judge_and_case_advocate_are_incapable` | compiled/tested; semantic audit pending |
+| `CIC:1550:p2i2@archive-7eb4bdf06c28` | `canon1550p2i2_confessional_information_is_never_received_as_testimony` | compiled/tested; semantic audit pending |
+| `CIC:1551:main@archive-7eb4bdf06c28` | `canon1551_opponent_can_preserve_examination_after_witness_is_withdrawn` | compiled/tested; semantic audit pending |
+| `CIC:1552:p2@archive-7eb4bdf06c28` | `canon1552p2_witness_articles_must_be_submitted_within_judge_set_period` | compiled/tested; semantic audit pending |
+| `CIC:1554:main@archive-7eb4bdf06c28` | `canon1554_witness_names_disclosed_before_examination_or_at_latest_publication` | compiled/tested; semantic audit pending |
+| `CIC:1555:main@archive-7eb4bdf06c28` | `canon1555_exclusion_requires_just_cause_shown_before_examination` | compiled/tested; semantic audit pending |
+| `CIC:1558:p1@archive-7eb4bdf06c28` | `canon1558p1_default_witness_place_is_tribunal_seat` | compiled/tested; semantic audit pending |
+| `CIC:1558:p2@archive-7eb4bdf06c28` | `canon1558p2_privileged_witness_selects_hearing_place` | compiled/tested; semantic audit pending |
+| `CIC:1558:p3@archive-7eb4bdf06c28` | `canon1558p3_judge_selects_place_for_impossible_or_difficult_travel` | compiled/tested; semantic audit pending |
+| `CIC:1560:p2@archive-7eb4bdf06c28` | `canon1560p2_serious_witness_disagreement_can_be_confronted` | compiled/tested; semantic audit pending |
+| `CIC:1563:main@archive-7eb4bdf06c28` | `canon1563_judge_tests_identity_relation_source_and_time_of_knowledge` | compiled/tested; semantic audit pending |
+| `CIC:1565:p2@archive-7eb4bdf06c28` | `canon1565p2_memory_prompt_requires_fading_memory_and_no_risk` | compiled/tested; semantic audit pending |
+| `CIC:1566:main@archive-7eb4bdf06c28` | `canon1566_witness_gives_oral_testimony_without_reading_except_accounts` | compiled/tested; semantic audit pending |
+| `CIC:1567:p2@archive-7eb4bdf06c28` | `canon1567p2_recording_requires_written_transcription_and_signature_when_possible` | compiled/tested; semantic audit pending |
+| `CIC:1568:main@archive-7eb4bdf06c28` | `canon1568_notary_records_oath_attendance_added_questions_and_events` | compiled/tested; semantic audit pending |
+| `CIC:1570:main@archive-7eb4bdf06c28` | `canon1570_reexamination_requires_prepublication_usefulness_and_no_risk` | compiled/tested; semantic audit pending |
+| `CIC:1571:main@archive-7eb4bdf06c28` | `canon1571_witness_reimbursement_includes_expense_and_lost_profit` | compiled/tested; semantic audit pending |
+| `CIC:1572:main@archive-7eb4bdf06c28` | `canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation` | compiled/tested; semantic audit pending |
+| `CIC:1572:maini4@archive-unspanned` | none; source text absent | source-blocked; no mapping |
+| `CIC:1576:main@archive-7eb4bdf06c28` | `canon1576_expert_exclusion_uses_witness_exclusion_grounds` | compiled/tested; semantic audit pending |
+| `CIC:1578:p3@archive-7eb4bdf06c28` | `canon1578p3_expert_may_be_recalled_for_needed_explanation` | compiled/tested; semantic audit pending |
+| `CIC:1580:main@archive-7eb4bdf06c28` | `canon1580_expert_fees_require_equitable_judicial_determination_and_respect_for_law` | compiled/tested; semantic audit pending |
+| `CIC:1581:p2@archive-7eb4bdf06c28` | `canon1581p2_private_expert_inspection_requires_admission_and_necessity`, `canon1581p2_private_expert_may_submit_report` | compiled/tested; semantic audit pending |
+| `CIC:1582:main@archive-7eb4bdf06c28` | `canon1582_judicial_inspection_requires_decree_prior_hearing_and_description` | compiled/tested; semantic audit pending |
+| `CIC:1583:main@archive-7eb4bdf06c28` | `canon1583_completed_recognition_is_recorded` | compiled/tested; semantic audit pending |
+| `CIC:1584:main@archive-7eb4bdf06c28` | `canon1584_presumption_distinguishes_law_from_judicial_inference` | compiled/tested; semantic audit pending |
+| `CIC:1589:p2@archive-7eb4bdf06c28` | `canon1589p2_unneeded_incidental_issue_is_reserved_for_final_cause_decision` | compiled/tested; semantic audit pending |
+| `CIC:1590:p2@archive-7eb4bdf06c28` | `canon1590p2_incidental_decree_may_be_committed_to_auditor_or_president` | compiled/tested; semantic audit pending |
+| `CIC:1592:p2@archive-7eb4bdf06c28` | `canon1592p2_absence_decree_requires_proof_of_timely_legal_service` | compiled/tested; semantic audit pending |
+| `CIC:1593:p2@archive-7eb4bdf06c28` | `canon1593p2_nullity_remedy_requires_proved_impediment_and_prior_inability_without_fault` | compiled/tested; semantic audit pending |
+| `CIC:1594:main@archive-7eb4bdf06c28` | `canon1594main_unexcused_plaintiff_absence_at_litis_contestatio_triggers_waiver` | compiled/tested; semantic audit pending |
+| `CIC:1594:maini3@archive-7eb4bdf06c28` | `canon1594maini3_later_entry_uses_canon1593_rule` | compiled/tested; semantic audit pending |
+| `CIC:1595:p2@archive-7eb4bdf06c28` | `canon1595p2_when_both_parties_are_absent_they_are_solidarily_bound_for_costs` | compiled/tested; semantic audit pending |
+| `CIC:1596:p3@archive-7eb4bdf06c28` | `canon1596p3_intervenor_enters_current_state_and_gets_short_peremptory_proof_period` | compiled/tested; semantic audit pending |
+| `CIC:1598:p2@archive-7eb4bdf06c28` | `canon1598p2_additional_proof_reopens_completion_decree_only_when_necessary` | compiled/tested; semantic audit pending |
+| `CIC:1599:p3@archive-7eb4bdf06c28` | `canon1599p3_judge_decrees_conclusion_regardless_of_how_it_occurred` | compiled/tested; semantic audit pending |
+| `CIC:1600:p1@archive-7eb4bdf06c28` | `canon1600p1_postconclusion_proof_is_limited_to_enumerated_reasons` | compiled/tested; semantic audit pending |
+| `CIC:1600:p2@archive-7eb4bdf06c28` | `canon1600p2_previously_unobtainable_document_may_be_ordered_or_admitted` | compiled/tested; semantic audit pending |
+| `CIC:1600:p3@archive-7eb4bdf06c28` | `canon1600p3_new_proof_is_published_subject_to_party_access` | compiled/tested; semantic audit pending |
+| `CIC:1602:p1@archive-7eb4bdf06c28` | `canon1602p1_defenses_are_written_unless_consented_oral_discussion_suffices` | compiled/tested; semantic audit pending |
+| `CIC:1602:p2@archive-7eb4bdf06c28` | `canon1602p2_printing_requires_judicial_permission_and_observes_secrecy` | compiled/tested; semantic audit pending |
+| `CIC:1602:p3@archive-7eb4bdf06c28` | `canon1602p3_tribunal_order_governs_length_copies_and_related_details` | compiled/tested; semantic audit pending |
+| `CIC:1603:p1@archive-7eb4bdf06c28` | `canon1603p1_each_party_may_reply_within_short_judicial_period` | compiled/tested; semantic audit pending |
+| `CIC:1603:p2@archive-7eb4bdf06c28` | `canon1603p2_second_reply_needs_grave_cause_and_is_equal_for_both_parties` | compiled/tested; semantic audit pending |
+| `CIC:1603:p3@archive-7eb4bdf06c28` | `canon1603p3_promoter_and_defender_may_reply_again` | compiled/tested; semantic audit pending |
+| `CIC:1604:p2@archive-7eb4bdf06c28` | `canon1604p2_oral_argument_may_be_ordered_to_clarify_questions` | compiled/tested; semantic audit pending |
+| `CIC:1605:main@archive-7eb4bdf06c28` | `canon1605_notary_attends_oral_argument_to_record_when_ordered_or_requested_with_consent` | compiled/tested; semantic audit pending |
+| `CIC:1608:p3@archive-7eb4bdf06c28` | `canon1608p3_judge_assesses_proof_in_conscience_subject_to_statutory_force` | compiled/tested; semantic audit pending |
+| `CIC:1608:p4@archive-7eb4bdf06c28` | `canon1608p4_uncertain_ordinary_case_does_not_establish_actor_right`, `canon1608p4_uncertain_favored_right_case_resolves_for_favored_right` | compiled/tested; semantic audit pending |
+| `CIC:1614:main@archive-7eb4bdf06c28` | `canon1614_sentence_has_no_force_before_publication` | compiled/tested; semantic audit pending |
+| `CIC:1615:main@archive-7eb4bdf06c28` | `canon1615_publication_requires_direct_copy_or_canon1509_transmission` | compiled/tested; semantic audit pending |
+| `CIC:1616:p1@archive-7eb4bdf06c28` | `canon1616p1_material_error_or_required_omission_requires_hearing_parties_before_correction` | compiled/tested; semantic audit pending |
+| `CIC:1616:p2@archive-7eb4bdf06c28` | `canon1616p2_objection_to_correction_is_resolved_by_incidental_decree` | compiled/tested; semantic audit pending |
+| `CIC:1617:main@archive-7eb4bdf06c28` | `canon1617_nonordinatory_decree_needs_expressed_or_incorporated_motives` | compiled/tested; semantic audit pending |
+| `CIC:1618:main@archive-7eb4bdf06c28` | `canon1618_interlocutory_or_decree_is_final_in_effect_if_it_ends_trial_or_grade` | compiled/tested; semantic audit pending |
+| `CIC:1619:main@archive-7eb4bdf06c28` | `canon1619_private_good_case_cures_known_unreported_positive_law_nullity_except_reserved_cases` | compiled/tested; semantic audit pending |
+| `CIC:1620:main@archive-7eb4bdf06c28` | `canon1620_sentence_has_irremediable_nullity_on_any_enumerated_ground`, `canon1620_no_enumerated_nullity_ground_means_this_rule_does_not_invalidate` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini1@archive-7eb4bdf06c28` | `canon1620i1_absolute_incompetence_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini2@archive-7eb4bdf06c28` | `canon1620i2_lack_of_judicial_power_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini3@archive-7eb4bdf06c28` | `canon1620i3_force_or_grave_fear_on_judge_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini4@archive-7eb4bdf06c28` | `canon1620i4_no_petition_or_no_respondent_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini5@archive-7eb4bdf06c28` | `canon1620i5_lack_of_standing_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini6@archive-7eb4bdf06c28` | `canon1620i6_unauthorized_representation_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini7@archive-7eb4bdf06c28` | `canon1620i7_denial_of_defense_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1620:maini8@archive-7eb4bdf06c28` | `canon1620i8_failure_to_decide_any_part_invalidates_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1621:main@archive-7eb4bdf06c28` | `canon1621_action_for_irremediable_nullity_is_timely_through_year_ten`, `canon1621_action_for_irremediable_nullity_is_late_after_ten_years`, `canon1621_exception_for_irremediable_nullity_has_no_time_limit` | compiled/tested; semantic audit pending |
+| `CIC:1622:main@archive-7eb4bdf06c28` | `canon1622_sentence_has_only_enumerated_remediable_nullity_grounds` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini1@archive-7eb4bdf06c28` | `canon1622i1_improper_judge_number_is_remediable_ground` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini2@archive-7eb4bdf06c28` | `canon1622i2_missing_decision_reasons_is_remediable_ground` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini3@archive-7eb4bdf06c28` | `canon1622i3_missing_required_signatures_is_remediable_ground` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini4@archive-7eb4bdf06c28` | `canon1622i4_missing_date_or_place_is_remediable_ground` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini5@archive-7eb4bdf06c28` | `canon1622i5_uncured_null_act_basis_is_remediable_ground` | compiled/tested; semantic audit pending |
+| `CIC:1622:maini6@archive-unspanned` | `canon1622i6_absence_ground_is_modeled_but_source_witness_is_unavailable` | source-blocked |
+| `CIC:1623:main@archive-7eb4bdf06c28` | `canon1623_remediable_nullity_complaint_timely_through_month_three`, `canon1623_remediable_nullity_complaint_late_after_month_three` | compiled/tested; semantic audit pending |
+| `CIC:1624:main@archive-7eb4bdf06c28` | `canon1624_substitution_requires_party_fear_of_prejudgment` | compiled/tested; semantic audit pending |
+| `CIC:1625:main@archive-7eb4bdf06c28` | `canon1625_nullity_complaint_may_be_joined_with_appeal_within_appeal_term` | compiled/tested; semantic audit pending |
+| `CIC:1626:p1@archive-7eb4bdf06c28` | `canon1626p1_aggrieved_party_or_intervening_official_has_nullity_standing` | compiled/tested; semantic audit pending |
+| `CIC:1626:p2@archive-7eb4bdf06c28` | `canon1626p2_ex_officio_retraction_requires_open_term_no_joined_appeal_and_uncured_nullity` | compiled/tested; semantic audit pending |
+| `CIC:1627:main@archive-7eb4bdf06c28` | `canon1627_nullity_complaint_uses_oral_contentious_rules` | compiled/tested; semantic audit pending |
+| `CIC:1629:main@archive-7eb4bdf06c28` | `canon1629_appeal_is_barred_by_each_enumerated_category` | compiled/tested; semantic audit pending |
+| `CIC:1629:maini1@archive-7eb4bdf06c28` | `canon1629i1_no_appeal_from_pontiff_or_apostolic_signatura_sentence` | compiled/tested; semantic audit pending |
+| `CIC:1629:maini2@archive-7eb4bdf06c28` | `canon1629i2_null_sentence_appeal_requires_joined_nullity_complaint` | compiled/tested; semantic audit pending |
+| `CIC:1629:maini3@archive-7eb4bdf06c28` | `canon1629i3_res_judicata_sentence_cannot_be_appealed` | compiled/tested; semantic audit pending |
+| `CIC:1629:maini4@archive-7eb4bdf06c28` | `canon1629i4_nondefinitive_interlocutory_decision_needs_joined_final_appeal` | compiled/tested; semantic audit pending |
+| `CIC:1629:maini5@archive-7eb4bdf06c28` | `canon1629i5_expeditissime_case_has_no_appeal` | compiled/tested; semantic audit pending |
+| `CIC:1630:p2@archive-7eb4bdf06c28` | `canon1630p2_oral_appeal_requires_notarial_writing_in_appellants_presence` | compiled/tested; semantic audit pending |
+| `CIC:1631:main@archive-7eb4bdf06c28` | `canon1631_appeal_right_dispute_is_resolved_promptly_by_appellate_tribunal` | compiled/tested; semantic audit pending |
+| `CIC:1632:p1@archive-7eb4bdf06c28` | `canon1632p1_unspecified_appeal_defaults_to_canons_1438_1439_route` | compiled/tested; semantic audit pending |
+| `CIC:1632:p2@archive-7eb4bdf06c28` | `canon1632p2_different_destinations_go_to_higher_grade_subject_to_1415` | compiled/tested; semantic audit pending |
+| `CIC:1633:main@archive-7eb4bdf06c28` | `canon1633_appeal_pursuit_default_one_month_or_valid_judicial_extension` | compiled/tested; semantic audit pending |
+| `CIC:1634:p1@archive-7eb4bdf06c28` | `canon1634p1_appeal_prosecution_requires_invocation_copy_and_grounds` | compiled/tested; semantic audit pending |
+| `CIC:1634:p2@archive-7eb4bdf06c28` | `canon1634p2_unobtainable_sentence_copy_suspends_running_appeal_term` | compiled/tested; semantic audit pending |
+| `CIC:1634:p3@archive-7eb4bdf06c28` | `canon1634p3_originating_judge_transmits_acts_to_appellate_judge` | compiled/tested; semantic audit pending |
+| `CIC:1635:main@archive-7eb4bdf06c28` | `canon1635_missed_peremptory_step_makes_appeal_abandoned` | compiled/tested; semantic audit pending |
+| `CIC:1646:p1@archive-7eb4bdf06c28` | `canon1646p1_restitution_for_first_three_grounds_timely_within_three_months_of_discovery` | compiled/tested; semantic audit pending |
+| `CIC:1646:p2@archive-7eb4bdf06c28` | `canon1646p2_restitution_for_later_grounds_timely_within_three_months_of_publication` | compiled/tested; semantic audit pending |
+| `CIC:1646:p3@archive-7eb4bdf06c28` | `canon1646p3_restitution_term_does_not_run_during_minority` | compiled/tested; semantic audit pending |
+| `CIC:1647:p1@archive-7eb4bdf06c28` | `canon1647p1_restitution_petition_suspends_execution_not_yet_begun` | compiled/tested; semantic audit pending |
+| `CIC:1647:p2@archive-7eb4bdf06c28` | `canon1647p2_probable_delay_abuse_allows_execution_only_with_security` | compiled/tested; semantic audit pending |
+| `CIC:1648:main@archive-7eb4bdf06c28` | `canon1648_granted_restitution_requires_merits_decision` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1@archive-7eb4bdf06c28` | `canon1649p1_bishop_sets_norms_for_costs_fees_aid_damages_and_security` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1i1@archive-7eb4bdf06c28` | `canon1649p1i1_episcopal_norm_covers_judicial_cost_allocation` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1i2@archive-7eb4bdf06c28` | `canon1649p1i2_episcopal_norm_covers_professional_fees_and_witness_indemnity` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1i3@archive-7eb4bdf06c28` | `canon1649p1i3_episcopal_norm_covers_free_patronage_or_cost_reduction` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1i4@archive-7eb4bdf06c28` | `canon1649p1i4_episcopal_norm_covers_damages_for_reckless_litigation` | compiled/tested; semantic audit pending |
+| `CIC:1649:p1i5@archive-7eb4bdf06c28` | `canon1649p1i5_episcopal_norm_covers_deposits_or_cost_security` | compiled/tested; semantic audit pending |
+| `CIC:1649:p2@archive-7eb4bdf06c28` | `canon1649p2_expenses_review_timely_through_fifteenth_useful_day` | compiled/tested; semantic audit pending |
+| `CIC:1650:p1@archive-7eb4bdf06c28` | `canon1650p1_res_judicata_sentence_may_be_executed` | compiled/tested; semantic audit pending |
+| `CIC:1650:p2@archive-7eb4bdf06c28` | `canon1650p2_provisional_execution_requires_statutory_need_or_just_cause_and_security_if_needed` | compiled/tested; semantic audit pending |
+| `CIC:1650:p3@archive-7eb4bdf06c28` | `canon1650p3_suspension_of_provisional_execution_requires_probable_appeal_and_irreparable_harm` | compiled/tested; semantic audit pending |
+| `CIC:1651:main@archive-7eb4bdf06c28` | `canon1651_no_execution_without_executory_decree` | compiled/tested; semantic audit pending |
+| `CIC:1652:main@archive-7eb4bdf06c28` | `canon1652_preexecution_accounting_issue_is_incidental_and_decided_by_issuing_judge` | compiled/tested; semantic audit pending |
+| `CIC:1653:p1@archive-7eb4bdf06c28` | `canon1653p1_first_grade_sentence_executor_is_diocesan_bishop_unless_particular_law` | compiled/tested; semantic audit pending |
+| `CIC:1653:p2@archive-7eb4bdf06c28` | `canon1653p2_bishop_default_moves_execution_to_appellate_superior_on_refusal_or_neglect` | compiled/tested; semantic audit pending |
+| `CIC:1653:p3@archive-7eb4bdf06c28` | `canon1653p3_religious_sentence_is_executed_by_superior_who_issued_or_delegated` | compiled/tested; semantic audit pending |
+
+
+## Semantic audit
+
+- Rechecked all clause-specific mappings against the exact assigned witness text and removed the c.1572 maini4 theorem mapping because its Latin span is unavailable; c.1622 maini6 likewise has no clause theorem mapping. Both remain source-blocked.
+- Rechecked the stricter state/deadline/evidence/standing models and added explicit counterexample or boundary behavior for key gates. The owned test confirms exact assignment/source references, absence of forbidden proof holes, and module compilation. This review does not certify legal interpretation or source transcription beyond local witness hashes.
+- Validation: owned pytest suite 4 passed (15.64 s); direct Lean compile exit 0. Full Lake build still running; do not mark final integration verification complete until it exits.
