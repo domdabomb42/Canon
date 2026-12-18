@@ -3,6 +3,9 @@ import CanonLaw.BookVII.Canon1448
 import CanonLaw.BookVII.Canon1481
 import CanonLaw.BookVII.Canon1496
 import CanonLaw.BookVII.Canon1497
+import CanonLaw.BookVII.Canon1444
+import CanonLaw.BookVII.Canon1504
+import CanonLaw.BookVII.Canon1505
 
 namespace CanonLaw.BookVII.Parallel.Agent1
 
@@ -2462,5 +2465,127 @@ theorem canon1515_after_joinder_sentence_for_restoration_includes_fruits_and_dam
       cases possession <;> cases joined <;> cases sentenced <;>
         cases fruits <;> cases damages <;>
           simp_all [restitutionAfterJoinderCompliant]
+
+/- Parent headings c.1444 ?1, c.1504 main, and c.1505 ?2 have no distinct
+normative text beyond introducing their enumerated child clauses. The pinned
+witness stores every child as a separate exact source row; these aggregate
+models compose the already formalized child rules without inferring omitted
+items. -/
+structure RotaSectionOneFacts where
+  ordinaryFirstInstanceAdjudication : Bool
+  legitimateAppealToSee : Bool
+  alreadyAdjudicated : Bool
+  thirdOrFurtherInstance : Bool
+  resJudicata : Bool
+  deriving DecidableEq, Repr
+
+def rotaSectionOneListedCompetence (f : RotaSectionOneFacts) : Bool :=
+  CanonLaw.BookVII.Canon1444.rotaSecondInstanceJurisdiction
+      f.ordinaryFirstInstanceAdjudication f.legitimateAppealToSee &&
+    CanonLaw.BookVII.Canon1444.rotaFurtherInstanceJurisdiction
+      f.alreadyAdjudicated f.thirdOrFurtherInstance f.resJudicata
+
+theorem canon1444p1_aggregate_is_exactly_its_two_listed_appeal_routes
+    (f : RotaSectionOneFacts) (h : rotaSectionOneListedCompetence f = true) :
+    And (CanonLaw.BookVII.Canon1444.rotaSecondInstanceJurisdiction
+        f.ordinaryFirstInstanceAdjudication f.legitimateAppealToSee = true)
+      (CanonLaw.BookVII.Canon1444.rotaFurtherInstanceJurisdiction
+        f.alreadyAdjudicated f.thirdOrFurtherInstance f.resJudicata = true) := by
+  cases f with
+  | mk ordinary appeal prior later final =>
+      cases ordinary <;> cases appeal <;> cases prior <;> cases later <;> cases final <;>
+        simp_all [rotaSectionOneListedCompetence,
+          CanonLaw.BookVII.Canon1444.rotaSecondInstanceJurisdiction,
+          CanonLaw.BookVII.Canon1444.rotaFurtherInstanceJurisdiction]
+
+theorem canon1444p1_no_appeal_blocks_first_listed_route :
+    rotaSectionOneListedCompetence (RotaSectionOneFacts.mk true false true true false) = false := by
+  decide
+
+theorem canon1444p1_res_judicata_blocks_further_listed_route :
+    rotaSectionOneListedCompetence (RotaSectionOneFacts.mk true true true true true) = false := by
+  decide
+
+structure LibellusRequirements where
+  judgeReliefAndPetitionerIdentified : Bool
+  legalBasisAndFactsProofsGenerallyIndicated : Bool
+  signedDatedAndServiceAddressGiven : Bool
+  respondentDomicileOrQuasiDomicileGiven : Bool
+  deriving DecidableEq, Repr
+
+def completeLibellusRequirements (f : LibellusRequirements) : Bool :=
+  CanonLaw.BookVII.Canon1504.libellusContentGate
+    f.judgeReliefAndPetitionerIdentified
+    f.legalBasisAndFactsProofsGenerallyIndicated
+    f.signedDatedAndServiceAddressGiven
+    f.respondentDomicileOrQuasiDomicileGiven
+
+theorem canon1504main_aggregate_requires_all_four_exact_listed_requirements
+    (f : LibellusRequirements) (h : completeLibellusRequirements f = true) :
+    And (f.judgeReliefAndPetitionerIdentified = true)
+      (And (f.legalBasisAndFactsProofsGenerallyIndicated = true)
+        (And (f.signedDatedAndServiceAddressGiven = true)
+          (f.respondentDomicileOrQuasiDomicileGiven = true))) := by
+  cases f with
+  | mk judge basis signature respondent =>
+      cases judge <;> cases basis <;> cases signature <;> cases respondent <;>
+        simp_all [completeLibellusRequirements,
+          CanonLaw.BookVII.Canon1504.libellusContentGate]
+
+theorem canon1504main_missing_any_listed_requirement_blocks_complete_libellus
+    (f : LibellusRequirements)
+    (h : completeLibellusRequirements f = false) :
+    Or (f.judgeReliefAndPetitionerIdentified = false)
+      (Or (f.legalBasisAndFactsProofsGenerallyIndicated = false)
+        (Or (f.signedDatedAndServiceAddressGiven = false)
+          (f.respondentDomicileOrQuasiDomicileGiven = false))) := by
+  cases f with
+  | mk judge basis signature respondent =>
+      cases judge <;> cases basis <;> cases signature <;> cases respondent <;>
+        simp_all [completeLibellusRequirements,
+          CanonLaw.BookVII.Canon1504.libellusContentGate]
+
+structure LibellusRejectionFacts where
+  incompetentJudgeOrTribunal : Bool
+  manifestLackOfStanding : Bool
+  firstThreeContentRequirementsMissing : Bool
+  certainlyNoBasis : Bool
+  noPossibilityBasisEmerges : Bool
+  deriving DecidableEq, Repr
+
+def listedLibellusRejectionGround (f : LibellusRejectionFacts) : Bool :=
+  CanonLaw.BookVII.Canon1505.libellusRejectionGround
+    f.incompetentJudgeOrTribunal
+    f.manifestLackOfStanding
+    f.firstThreeContentRequirementsMissing
+    (CanonLaw.BookVII.Canon1505.baselessIrremediablePetitionGround
+      f.certainlyNoBasis f.noPossibilityBasisEmerges)
+
+theorem canon1505p2_aggregate_rejection_is_limited_to_four_exact_listed_grounds
+    (f : LibellusRejectionFacts) (h : listedLibellusRejectionGround f = true) :
+    Or (f.incompetentJudgeOrTribunal = true)
+      (Or (f.manifestLackOfStanding = true)
+        (Or (f.firstThreeContentRequirementsMissing = true)
+          (And (f.certainlyNoBasis = true) (f.noPossibilityBasisEmerges = true)))) := by
+  cases f with
+  | mk incompetent standing content basis possible =>
+      cases incompetent <;> cases standing <;> cases content <;>
+        cases basis <;> cases possible <;>
+          simp_all [listedLibellusRejectionGround,
+            CanonLaw.BookVII.Canon1505.libellusRejectionGround,
+            CanonLaw.BookVII.Canon1505.baselessIrremediablePetitionGround]
+
+theorem canon1505p2_no_listed_ground_prevents_rejection_under_exclusive_list
+    (f : LibellusRejectionFacts)
+    (hi : f.incompetentJudgeOrTribunal = false)
+    (hs : f.manifestLackOfStanding = false)
+    (hc : f.firstThreeContentRequirementsMissing = false)
+    (hb : f.certainlyNoBasis = false) :
+    listedLibellusRejectionGround f = false := by
+  cases f with
+  | mk incompetent standing content basis possible =>
+      cases possible <;> simp_all [listedLibellusRejectionGround,
+        CanonLaw.BookVII.Canon1505.libellusRejectionGround,
+        CanonLaw.BookVII.Canon1505.baselessIrremediablePetitionGround]
 
 end CanonLaw.BookVII.Parallel.Agent1

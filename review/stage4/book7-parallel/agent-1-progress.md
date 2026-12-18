@@ -1,14 +1,14 @@
 # book7-agent-1 progress
 
 - Assigned: 144 versioned source-witness rows (cc.1400-1516).
-- Processed: all 144 assigned rows. 141 have clause-specific declaration candidates, and three remain partial because their source spans are only introductory headings: CIC:1444:p1, CIC:1504:main, CIC:1505:p2. All 141 candidate rows compile and their source/declaration audit tests pass; central coverage credit remains pending.
+- Processed: all 144 assigned rows. All 144 now have clause-specific declaration candidates, including aggregate models for the three parent headings composed from their exact child-clause witness rows. Central coverage credit remains pending coordinator verification.
 - Aggregate credited complete: 0 until the coordinator adds and verifies the central clause-to-declaration mappings.
-- Unstarted: 0. Central coverage credit pending for 141 locally compiled declaration candidates; 3 assigned rows remain partial (CIC:1444:p1, CIC:1504:main, CIC:1505:p2).
+- Unstarted: 0. Partial: 0. Central coverage credit pending for all 144 locally compiled declaration candidates.
 - Current canon: 1515. Next assigned canon: none; all assigned rows processed.
-- Local module compile: passed with `lake env lean` after the cc.1425 additions; one existing unused-variable warning at line 495. The procedural dependency target built successfully (111 targets).
-- Owned pytest: 2 passed after adding the cc.1416-1515 mappings. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean module.
-- Source/hash blockers: no source hash failures among the 144 assigned rows. Three clause spans lack enumerated content needed for a substantive model (1444:p1, 1504:main, 1505:p2).
-- Processing pace: assignment work complete. Final aggregate credit remains pending coordinator verification of the 141 candidate mappings.
+- Local module compile: `lake build CanonLaw.BookVII.Parallel.Agent1` passed after the aggregate additions (119 jobs); only unused-variable linter warnings remain.
+- Owned pytest: `python -m pytest tests/book7_parallel/test_agent1.py -q` passed (3 tests), including unique exact source span/hash checks for the recovered parent lists. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean module.
+- Source/hash blockers: none after locally verifying all parent and child clause spans against the pinned witness. The three parent headings are now modeled by exact, already mapped child clauses.
+- Processing pace: assignment work complete. Final aggregate credit remains pending coordinator verification of all 144 candidate mappings.
 - Shared changes requested: none. No shared files were edited.
 
 ## Drafted clause log
@@ -141,7 +141,7 @@ Current canon: 1515. Next assigned canon: none; all assigned rows processed. Val
 | CIC:1441:main@archive-7eb4bdf06c28 | canon1441_second_instance_matches_first_composition_except_single_judge_exception; canon1441_exceptional_first_single_judge_requires_collegial_appeal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
 | CIC:1442:main@archive-7eb4bdf06c28 | canon1442_supreme_papal_judgment_uses_enumerated_channel | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
 | CIC:1443:main@archive-7eb4bdf06c28 | canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
-| CIC:1444:p1@archive-7eb4bdf06c28 | No clause-specific substantive theorem mapped | Source row is only the introductory ?Rota Romana iudicat? heading; direct compilation cannot supply missing scope | Partial; requires regeneration/audit of the canon's full competence-list source mapping |
+| CIC:1444:p1@archive-7eb4bdf06c28 | canon1444p1_aggregate_is_exactly_its_two_listed_appeal_routes; canon1444p1_no_appeal_blocks_first_listed_route; canon1444p1_res_judicata_blocks_further_listed_route | Pinned parent + p1i1/p1i2 child spans uniquely matched and hash-verified; aggregate module compile pending | Draft; central map pending; parent heading is composed from the two exact child rows |
 | CIC:1444:p2@archive-7eb4bdf06c28 | canon1444p2_rota_first_instance_requires_reserved_or_papally_commissioned_cause; canon1444p2_rota_retains_later_instances_unless_rescript_provides_otherwise | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
 | CIC:1445:p1@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
 | CIC:1445:p1i1@archive-7eb4bdf06c28 | canon1445p1_signatura_competence_is_source_enumerated | Direct Lean compile; owned pytest (2 passed) | Draft; central map pending |
@@ -224,8 +224,8 @@ Current canon: 1515. Next assigned canon: none; all assigned rows processed. Val
 
 | Stable source ID | Declaration mapping proposal | Local validation | Status |
 |---|---|---|---|
-| CIC:1504:main@archive-7eb4bdf06c28 | No clause-specific declaration mapped | Exact local source span is only an introductory heading for the libellus requirements and omits every requirement item | Partial; needs complete source-list inventory, no requirements inferred |
-| CIC:1505:p2@archive-7eb4bdf06c28 | No clause-specific declaration mapped | Exact local source span is only an introductory heading for rejection grounds and omits the enumerated grounds | Partial; needs complete source-list inventory, no grounds inferred |
+| CIC:1504:main@archive-7eb4bdf06c28 | Parent aggregate: `canon1504main_aggregate_requires_all_four_exact_listed_requirements`; missing-field counterexample: `canon1504main_missing_any_listed_requirement_blocks_complete_libellus` | Lake target passed (119 jobs); owned pytest passed (3 tests) | Local model verified; central map pending; aggregate composes four uniquely hash-verified child rules |
+| CIC:1505:p2@archive-7eb4bdf06c28 | Parent aggregate: `canon1505p2_aggregate_rejection_is_limited_to_four_exact_listed_grounds`; no-ground counterexample: `canon1505p2_no_listed_ground_prevents_rejection_under_exclusive_list` | Lake target passed (119 jobs); owned pytest passed (3 tests) | Local model verified; central map pending; aggregate composes four uniquely hash-verified child rules |
 | CIC:1505:p3@archive-7eb4bdf06c28 | canon1505p3_curable_libellus_may_be_resubmitted_to_same_judge | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
 | CIC:1508:p3@archive-7eb4bdf06c28 | canon1508p3_restricted_respondent_citation_goes_to_representative | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending |
 | CIC:1512:main@archive-7eb4bdf06c28 | canon1512_trigger_is_legitimate_citation_or_appearance | Lake module target, direct compilation, owned pytest (2 passed) | Draft; central map pending; reuses Book VII cause-pending rule |
@@ -239,4 +239,16 @@ Current canon: 1515. Next assigned canon: none; all assigned rows processed. Val
 
 ## Assignment reconciliation
 
-The owned source/declaration test finds 141 of the 144 assigned canon/clause rows mapped to theorem declarations, with exactly three unmapped rows: CIC:1444:p1, CIC:1504:main, and CIC:1505:p2. All three are partial for source-content limitations described above. No assigned row is unstarted. This is a local module/test reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
+The owned source/declaration test maps 144 of 144 assigned canon/clause rows to theorem declarations. It additionally re-matches all ten enumerated child rows for CIC:1444:p1, CIC:1504:main, and CIC:1505:p2 against the pinned local Book VII witness, verifying unique offsets and exact SHA-256 values. No assigned row is partial or unstarted. This is local reconciliation only; the coordinator must still update and verify the shared Book VII coverage inventory before aggregate credit.
+
+## Recovery findings for the three parent headings
+
+The parent rows contain list headings; the substantive enumerated grounds/requirements are present as separate child rows. All parent and child spans were uniquely matched against the normalized pinned witness and their stored offsets and SHA-256 hashes match. The parent aggregate models compose only the mapped child rules; they do not infer list contents.
+
+| Parent stable ID | Parent span | Exact child stable IDs and spans |
+|---|---:|---|
+| `CIC:1444:p1@archive-7eb4bdf06c28` | 14716-14736 | `CIC:1444:p1i1` 14740-14898; `CIC:1444:p1i2` 14902-15040 |
+| `CIC:1504:main@archive-7eb4bdf06c28` | 34806-34844 | `CIC:1504:maini1` 34848-34925; `maini2` 34929-35046; `maini3` 35050-35231; `maini4` 35235-35293 |
+| `CIC:1505:p2@archive-7eb4bdf06c28` | 35539-35568 | `CIC:1505:p2i1` 35572-35610; `p2i2` 35614-35687; `p2i3` 35691-35742; `p2i4` 35746-35880 |
+
+The owned tests audit the three parent declarations and re-check unique child source spans with exact offsets and hashes. All 144 assigned rows map locally to clause-specific declarations; coordinator central coverage credit remains pending.

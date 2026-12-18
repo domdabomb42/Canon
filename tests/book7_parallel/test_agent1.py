@@ -287,6 +287,21 @@ CLAUSE_DECLARATIONS = {
     ],
     (1515, "main"): ["canon1515_after_joinder_sentence_for_restoration_includes_fruits_and_damages"],
 
+
+    (1444, "p1"): [
+        "canon1444p1_aggregate_is_exactly_its_two_listed_appeal_routes",
+        "canon1444p1_no_appeal_blocks_first_listed_route",
+        "canon1444p1_res_judicata_blocks_further_listed_route",
+    ],
+    (1504, "main"): [
+        "canon1504main_aggregate_requires_all_four_exact_listed_requirements",
+        "canon1504main_missing_any_listed_requirement_blocks_complete_libellus",
+    ],
+    (1505, "p2"): [
+        "canon1505p2_aggregate_rejection_is_limited_to_four_exact_listed_grounds",
+        "canon1505p2_no_listed_ground_prevents_rejection_under_exclusive_list",
+    ],
+
 }
 
 
@@ -308,3 +323,29 @@ def test_owned_clause_theorems_are_present_and_source_rows_are_exact():
 def test_owned_module_has_no_admitted_proofs_or_local_axioms():
     source = MODULE.read_text(encoding="utf-8")
     assert not re.search(r"\b(?:sorry|admit|axiom)\b", source)
+
+
+def test_recovered_parent_lists_match_unique_hash_checked_child_spans():
+    from tools.stage4_book4_coverage import exact_span, pinned_page
+
+    master = json.loads((ROOT / "review/stage4/book7-parallel/master-inventory.json").read_text(encoding="utf-8"))
+    rows = {row["stable_id"]: row for row in master["clauses"]}
+    sources = {row["url"]: row for row in json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))}
+    child_ids = [
+        "CIC:1444:p1i1@archive-7eb4bdf06c28", "CIC:1444:p1i2@archive-7eb4bdf06c28",
+        "CIC:1504:maini1@archive-7eb4bdf06c28", "CIC:1504:maini2@archive-7eb4bdf06c28",
+        "CIC:1504:maini3@archive-7eb4bdf06c28", "CIC:1504:maini4@archive-7eb4bdf06c28",
+        "CIC:1505:p2i1@archive-7eb4bdf06c28", "CIC:1505:p2i2@archive-7eb4bdf06c28",
+        "CIC:1505:p2i3@archive-7eb4bdf06c28", "CIC:1505:p2i4@archive-7eb4bdf06c28",
+    ]
+    pages = {}
+    for stable_id in child_ids:
+        row = rows[stable_id]
+        ref = row["source_reference"]
+        source = sources[ref["url"]]
+        page = pages.setdefault(ref["url"], pinned_page(source))
+        recovered = exact_span(row["latin_text"], {"start": 0, "end": len(page)}, page, source)
+        assert recovered is not None
+        assert recovered["start"] == ref["start"]
+        assert recovered["end"] == ref["end"]
+        assert recovered["clause_text_sha256"] == ref["clause_text_sha256"]
