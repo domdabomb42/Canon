@@ -249,3 +249,11 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - c.1705p3 now reflects the exact source route after the Apostolic See does not establish non-consummation: permitted jurist assistance inspects the process acts, excludes the bishop's opinion, and a renewed petition requires grave new matter. A negative theorem blocks renewal without grave new matter.
 - Source-to-declaration mappings added for these IDs. Direct Lean module compile passes and owned pytest passes 4/4. No row promoted pending full adequacy review.
 - Current canon: c.1705. Next retained clauses: c.1707p2 and c.1716, then c.1718–1723.
+
+### c.1716 and c.1718 decision-route batch (2026-12-18)
+
+- Revised six retained IDs: `CIC:1716:p1`, `p2`, `CIC:1718:p1`, and `p1i1`, `p1i2`, `p1i3`.
+- c.1716p2 now returns a typed canonical challenge forum, selecting the competent first-instance ecclesiastical judge only when civil law admits a challenge; a negative case excludes the route otherwise. c.1716p1's confirmation predicate and implication are retained with exact mapping.
+- c.1718p1 models sufficiency, possibility, can.1341 expediency, a judicial/extrajudicial route or no route, and the law-permission restriction. Theorems block a route when elements are insufficient or prosecution is not opportune and prohibit an extrajudicial route when law forbids it.
+- Exact source mappings added for all six IDs. Direct Lean compile passes; pytest passes 4/4. No row promoted pending audit of source/legal interpretation and model adequacy.
+- Current canon: c.1718 §1; next c.1707 §2, then c.1719–1723.

@@ -872,9 +872,21 @@ theorem canon1716p1_required_judicial_confirmation_gives_canonical_force
     (required confirmed : Bool)
     (h : arbitrationCanonicalForce required confirmed = true) : required = false \/ confirmed = true := by
   cases required <;> cases confirmed <;> simp [arbitrationCanonicalForce] at h <;> simp_all
-def arbitrationChallengeMayBeBroughtCanonically (civilChallengeAllowed : Bool) : Bool := civilChallengeAllowed
+inductive CanonicalArbitralChallengeForum where
+  | noCanonicalChallenge | firstInstanceEcclesiasticalJudge
+  deriving DecidableEq, Repr
+def canonicalArbitralChallengeForum (civilChallengeAllowed : Bool) : CanonicalArbitralChallengeForum :=
+  if civilChallengeAllowed then .firstInstanceEcclesiasticalJudge else .noCanonicalChallenge
 theorem canon1716p2_civil_arbitral_challenge_available_in_canonical_forum
-    (allowed : Bool) (h : arbitrationChallengeMayBeBroughtCanonically allowed = true) : allowed = true := h
+    (allowed : Bool) :
+    canonicalArbitralChallengeForum allowed =
+      if allowed then .firstInstanceEcclesiasticalJudge else .noCanonicalChallenge := by
+  cases allowed <;> rfl
+theorem canon1716p2_challenge_forum_is_first_instance_ecclesiastical_judge
+    (allowed : Bool) (h : canonicalArbitralChallengeForum allowed = .firstInstanceEcclesiasticalJudge) :
+    allowed = true := by cases allowed <;> simp [canonicalArbitralChallengeForum] at h <;> simp_all
+theorem canon1716p2_no_civil_challenge_means_no_parallel_canonical_challenge
+    : canonicalArbitralChallengeForum false = .noCanonicalChallenge := by rfl
 
 /- cc.1717-1731: penal-process safeguards. Investigation and procedure take
 liability as evidence input; they never establish guilt or a particular judgment. -/
@@ -913,33 +925,47 @@ inductive PenalRoute where
   deriving DecidableEq, Repr
 structure PenalDispositionFactors where
   evidenceSufficientForProcess : Bool
+  processCanBePromoted : Bool
   opportuneUnder1341 : Bool
-  route : PenalRoute
+  route : Option PenalRoute
   lawPermitsExtrajudicial : Bool
   deriving DecidableEq, Repr
 def penalRoutePermitted (f : PenalDispositionFactors) : Prop :=
-  f.evidenceSufficientForProcess = true -> f.opportuneUnder1341 = true ->
-    (f.route = .judicial \/ (f.route = .extrajudicial /\ f.lawPermitsExtrajudicial = true))
+  (f.evidenceSufficientForProcess = false -> f.route = none) /\
+  (f.processCanBePromoted = false -> f.route = none) /\
+  (f.opportuneUnder1341 = false -> f.route = none) /\
+  (f.evidenceSufficientForProcess = true -> f.processCanBePromoted = true ->
+    f.opportuneUnder1341 = true ->
+      (f.route = some .judicial \/
+        (f.route = some .extrajudicial /\ f.lawPermitsExtrajudicial = true))) /\
+  (f.route = some .extrajudicial -> f.lawPermitsExtrajudicial = true)
 theorem canon1718p1_ordinarius_tests_processability_and_opportunity_and_route
     (f : PenalDispositionFactors) (h : penalRoutePermitted f)
     (sufficient : f.evidenceSufficientForProcess = true)
     (opportune : f.opportuneUnder1341 = true) :
-    f.route = .judicial \/ (f.route = .extrajudicial /\ f.lawPermitsExtrajudicial = true) := by
-  exact h sufficient opportune
+    (f.processCanBePromoted = false -> f.route = none) /\
+      (f.processCanBePromoted = true ->
+        f.route = some .judicial \/ (f.route = some .extrajudicial /\ f.lawPermitsExtrajudicial = true)) := by
+  cases processPossible : f.processCanBePromoted <;>
+    cases routeValue : f.route <;> simp_all [penalRoutePermitted]
 theorem canon1718p1i1_processability_requires_sufficient_collected_elements
     (f : PenalDispositionFactors) (h : penalRoutePermitted f)
-    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true) :
-    f.evidenceSufficientForProcess = true := sufficient
+    (insufficient : f.evidenceSufficientForProcess = false) : f.route = none := h.1 insufficient
 theorem canon1718p1i2_process_route_also_requires_pastoral_opportunity
     (f : PenalDispositionFactors) (h : penalRoutePermitted f)
-    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true) :
-    f.opportuneUnder1341 = true := opportune
+    (notOpportune : f.opportuneUnder1341 = false) : f.route = none := by
+  simp_all [penalRoutePermitted]
 theorem canon1718p1i3_extrajudicial_route_requires_law_permission
     (f : PenalDispositionFactors) (h : penalRoutePermitted f)
-    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true)
-    (extra : f.route = .extrajudicial) : f.lawPermitsExtrajudicial = true := by
-  have res := h sufficient opportune
-  cases f.route <;> simp_all
+    (extra : f.route = some .extrajudicial) : f.lawPermitsExtrajudicial = true := by
+  simp_all [penalRoutePermitted]
+theorem canon1718p1i3_law_prohibition_blocks_extrajudicial_route
+    (f : PenalDispositionFactors) (h : penalRoutePermitted f)
+    (prohibited : f.lawPermitsExtrajudicial = false) : f.route ≠ some .extrajudicial := by
+  intro extra
+  have permitted := canon1718p1i3_extrajudicial_route_requires_law_permission f h extra
+  rw [prohibited] at permitted
+  simp at permitted
 theorem canon1718p2_new_elements_reopen_route_decision
     (newElements alterDecision : Bool) (h : newElements = true -> alterDecision = true) :
     newElements = true -> alterDecision = true := h
