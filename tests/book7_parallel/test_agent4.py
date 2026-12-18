@@ -33,6 +33,23 @@ IDS_TO_DECLS = {
     f"CIC:1668:p2@{WITNESS}": ["canon1668p2_deferral_requires_just_cause_and_at_most_five_useful_days", "canon1668p2_fifth_useful_day_is_within_limit"],
     f"CIC:1668:p3@{WITNESS}": ["canon1668p3_fifteen_day_ordinary_notification_target"],
     f"CIC:1669:main@{WITNESS}": ["canon1669_appeal_review_finds_excluded_oral_process_requires_nullity_and_remand", "canon1669_excluded_oral_route_on_appeal_nullifies_acts_and_remits", "canon1669_no_exclusion_does_not_trigger_procedural_nullity"],
+    f"CIC:1741:main@{WITNESS}": ["canon1740_removal_requires_harmful_ministry_and_a_ground", "canon1741_enumerated_ground_alone_does_not_eliminate_effectiveness_requirement"],
+    f"CIC:1741:maini1@{WITNESS}": ["canon1741i1_grave_ecclesial_communion_disruption_is_ground"],
+    f"CIC:1741:maini2@{WITNESS}": ["canon1741i2_permanent_incapacity_is_ground", "canon1741i2_nonDisabling_illness_is_not_this_ground"],
+    f"CIC:1741:maini3@{WITNESS}": ["canon1741i3_durable_loss_of_esteem_or_aversion_is_ground"],
+    f"CIC:1741:maini4@{WITNESS}": ["canon1741i4_persistent_neglect_after_warning_is_ground"],
+    f"CIC:1741:maini5@{WITNESS}": ["canon1741i5_irremediable_grave_temporal_loss_is_ground"],
+    f"CIC:1742:p2@{WITNESS}": ["canon1742p2_religious_pastor_removal_observes_canon682_notice", "canon1742p2_nonreligious_pastor_not_governed_by_this_special_rule"],
+    f"CIC:1743:main@{WITNESS}": ["canon1743_conditional_resignation_effective_only_if_accepted", "canon1743_conditional_resignation_needs_both_legal_and_actual_acceptance"],
+    f"CIC:1745:main@{WITNESS}": ["canon1745_full_defense_and_deliberation_sequence_precedes_removal_decision"],
+    f"CIC:1745:maini1@{WITNESS}": ["canon1745i1_pastor_may_inspect_acts_and_submit_written_rebuttal_and_proof", "canon1745_missing_access_or_defense_opportunity_invalidates_sequence"],
+    f"CIC:1745:maini2@{WITNESS}": ["canon1745i2_priest_consultation_after_sufficient_inquiry"],
+    f"CIC:1745:maini3@{WITNESS}": ["canon1745i3_decision_and_decree_follow_defense_stages"],
+    f"CIC:1748:main@{WITNESS}": ["canon1748_written_transfer_proposal_requires_qualified_reason_and_prior_useful_governance", "canon1748_no_proposal_for_unqualified_reason"],
+    f"CIC:1749:main@{WITNESS}": ["canon1749_refusal_requires_written_reasons", "canon1749_written_reasons_not_required_without_refusal"],
+    f"CIC:1750:main@{WITNESS}": ["canon1750_persistent_proposal_requires_two_consultors_and_reason_assessment", "canon1750_repeated_exhortation_if_transfer_still_judged_necessary", "canon1750_no_persistent_proposal_means_this_consultation_duty_not_triggered"],
+    f"CIC:1751:p1@{WITNESS}": ["canon1751p1_transfer_decree_sets_vacancy_after_deadline"],
+    f"CIC:1751:p2@{WITNESS}": ["canon1751p2_vacancy_declared_after_deadline_elapses", "canon1751p2_declaration_not_before_fixed_deadline", "canon1751p2_deadline_day_is_inclusive_boundary"],
 }
 
 
