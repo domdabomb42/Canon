@@ -252,3 +252,17 @@ The parent rows contain list headings; the substantive enumerated grounds/requir
 | `CIC:1505:p2@archive-7eb4bdf06c28` | 35539-35568 | `CIC:1505:p2i1` 35572-35610; `p2i2` 35614-35687; `p2i3` 35691-35742; `p2i4` 35746-35880 |
 
 The owned tests audit the three parent declarations and re-check unique child source spans with exact offsets and hashes. All 144 assigned rows map locally to clause-specific declarations; coordinator central coverage credit remains pending.
+
+
+## Supplemental transfer: source-unspanned rows
+
+Two rows transferred from agent 2 were resolved from the pinned Latin page witness at `data/raw/8074cb56d53601e7.html` (SHA-256 `7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688`). Both full clause spans uniquely match the normalized pinned page; offsets and exact clause-text hashes are verified by the owned pytest.
+
+| Stable ID | Recovered exact normalized Latin | Span | SHA-256 | Supplement declarations | Status |
+|---|---|---:|---|---|---|
+| `CIC:1572:maini4@archive-unspanned` | `4 utrum testimonii contestes habeat, aliisve probationis elementis confirmetur necne.` | 53981-54066 | `effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e` | `canon1572Item4ReviewComplies`; `canon1572Item4EvaluationOmission`; `canon1572Item4_compliance_iff_no_evaluation_or_factor_considered`; `canon1572Item4_omitted_factors_fail_review`; `canon1572Item4_no_evaluation_has_no_omission` | Recovered and locally verified; central inventory update pending |
+| `CIC:1622:maini6@archive-unspanned` | `6 lata est contra partem legitime absentem, iuxta can. 1593, ? 2.` | 71208-71273 | `80fcbce7910e47336ab47a7ea8227caae2cc00ed5ccba58215f4e7f9ccb22399` | `canon1622Item6NullityGround`; `canon1622Item6_ground_requires_both_facts`; `canon1622Item6_no_sentence_against_party_no_ground`; `canon1622Item6_no_legitimate_absence_no_ground` | Recovered and locally verified; central inventory update pending |
+
+The c.1572 model requires the classified corroboration review factor when testimony is evaluated, while preserving the distinction between considering corroboration and deciding credibility/sufficiency. The c.1622 model treats the opposing sentence and legitimate absence under c.1593 ?2 as separate classified inputs and proves each is necessary to this listed ground; it does not conclude the judgment is actually null.
+
+Validation: `lake build CanonLaw.BookVII.Canon1572 CanonLaw.BookVII.Canon1622` passed (3 jobs); `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed; `python -m pytest tests/book7_parallel/test_agent1_supplement.py -q` passed (2 tests). No source blockers remain for these two rows.
