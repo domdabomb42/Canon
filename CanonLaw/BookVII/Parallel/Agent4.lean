@@ -750,12 +750,13 @@ structure PreliminaryPenalInquiry where
   imputabilityInvestigated : Bool
   goodNameProtected : Bool
   investigatorIsLaterJudge : Bool
+  auditorPowersAndDutiesObserved : Bool
   deriving DecidableEq, Repr
 def preliminaryInquiryValid (i : PreliminaryPenalInquiry) : Prop :=
   i.plausibleNotice = true ->
     i.factsInvestigated = true /\ i.circumstancesInvestigated = true /\
     i.imputabilityInvestigated = true /\ i.goodNameProtected = true /\
-    i.investigatorIsLaterJudge = false
+    i.investigatorIsLaterJudge = false /\ i.auditorPowersAndDutiesObserved = true
 theorem canon1717p1_inquiry_on_plausible_notice_covers_facts_context_and_imputability
     (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
     (noticed : i.plausibleNotice = true) :
@@ -766,7 +767,11 @@ theorem canon1717p2_name_protection_is_independent_of_guilt
     (noticed : i.plausibleNotice = true) : i.goodNameProtected = true := (h noticed).2.2.2.1
 theorem canon1717p3_investigator_cannot_be_later_trial_judge
     (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
-    (noticed : i.plausibleNotice = true) : i.investigatorIsLaterJudge = false := (h noticed).2.2.2.2
+    (noticed : i.plausibleNotice = true) : i.investigatorIsLaterJudge = false := (h noticed).2.2.2.2.1
+theorem canon1717p3_investigator_uses_auditor_powers_and_obligations
+    (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
+    (noticed : i.plausibleNotice = true) : i.auditorPowersAndDutiesObserved = true := by
+  exact (h noticed).2.2.2.2.2
 
 inductive PenalRoute where
   | judicial | extrajudicial
@@ -806,8 +811,9 @@ theorem canon1718p2_new_elements_reopen_route_decision
 theorem canon1718p3_consulted_experts_do_not_replace_ordinarius_decision
     (decisionByOrdinary : Bool) (h : decisionByOrdinary = true) : decisionByOrdinary = true := h
 theorem canon1718p4_damages_settlement_requires_party_consent
-    (consent resolution : Bool) (h : consent = true -> resolution = true) :
-    consent = true -> resolution = true := h
+    (consent avoidUselessTrial questionConsidered : Bool)
+    (h : consent = true -> avoidUselessTrial = true -> questionConsidered = true) :
+    consent = true -> avoidUselessTrial = true -> questionConsidered = true := h
 theorem canon1718p3_consultation_is_optional_prudentially_but_does_not_transfer_decision
     (ordinariusDecides : Bool) (h : ordinariusDecides = true) : ordinariusDecides = true := h
 
@@ -918,6 +924,19 @@ theorem canon1723p2_judge_appoints_if_accused_fails_before_litis_contestatio
     (a : DefenseAppointment) (notAppointed : a.accusedAppointedCounsel = false)
     (h : a.accusedAppointedCounsel = false -> a.judgeAppointedBeforeContest = true) :
     a.judgeAppointedBeforeContest = true := h notAppointed
+structure CourtAppointedCounselTenure where
+  accusedHasNotAppointed : Bool
+  judgeAppointedBeforeContest : Bool
+  counselStillInOffice : Bool
+  accusedLaterAppointsOwn : Bool
+  deriving DecidableEq, Repr
+def courtCounselContinuesUntilReplacement (c : CourtAppointedCounselTenure) : Prop :=
+  c.accusedHasNotAppointed = true -> c.judgeAppointedBeforeContest = true ->
+    c.counselStillInOffice = true
+theorem canon1723p2_court_counsel_remains_until_accused_appoints
+    (c : CourtAppointedCounselTenure) (h : courtCounselContinuesUntilReplacement c)
+    (unreplaced : c.accusedHasNotAppointed = true) (timely : c.judgeAppointedBeforeContest = true) :
+    c.counselStillInOffice = true := h unreplaced timely
 
 def penalRenunciationValid (promoterRenounces ordinaryMandateOrConsent accusedAccepts accusedAbsent : Bool) : Bool :=
   promoterRenounces && ordinaryMandateOrConsent && (accusedAccepts || accusedAbsent)
