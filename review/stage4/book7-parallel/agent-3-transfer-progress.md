@@ -17,14 +17,14 @@
 | `CIC:1693:p2@archive-7eb4bdf06c28` | `canon1693p2_both_predicates_trigger_1682_route`; `canon1693p2_each_missing_predicate_prevents_trigger` | Compiled; exact Latin checked; complete |
 | `CIC:1694:main@archive-7eb4bdf06c28` | `canon1694_no_forum_outside_1673` | Compiled; exact Latin checked; complete |
 | `CIC:1695:main@archive-7eb4bdf06c28` | `canon1695_required_before_acceptance`; `canon1695_required_when_hope_persists_after_acceptance`; `canon1695_not_required_after_acceptance_without_hope` | Compiled; exact Latin checked; complete |
-| `CIC:1696:main@archive-7eb4bdf06c28` | `canon1696_promoter_participation_is_mandatory` | Compiled; exact Latin checked; complete |
+| `CIC:1696:main@archive-7eb4bdf06c28` | `canon1696_absent_promoter_makes_proceeding_noncompliant`; `canon1696_participating_promoter_satisfies_this_requirement` | Compiled; absence/presence boundary checked; complete |
 | `CIC:1697:main@archive-7eb4bdf06c28` | `canon1697_either_spouse_may_petition_without_consent`; `canon1697_nonspouse_cannot_petition` | Compiled; exact Latin checked; complete |
 | `CIC:1698:p1@archive-7eb4bdf06c28` | `canon1698p1_other_authority_lacks_cognizance` | Compiled; exact Latin checked; complete |
 | `CIC:1698:p2@archive-7eb4bdf06c28` | `canon1698p2_only_roman_pontiff_may_grant` | Compiled; exact Latin checked; complete |
 | `CIC:1707:p1@archive-7eb4bdf06c28` | `canon1707p1_no_document_needs_bishop_declaration`; `canon1707p1_authenticated_document_suffices` | Compiled; exact Latin checked; complete |
 | `CIC:1707:p3@archive-7eb4bdf06c28` | `canon1707p3_uncertain_complex_case_requires_consultation`; `canon1707p3_missing_condition_not_triggered` | Compiled; exact Latin checked; complete |
 | `CIC:1708:main@archive-7eb4bdf06c28` | `canon1708_cleric_can_accuse`; `canon1708_ordinary_needs_subject_or_ordination_link` | Compiled; exact Latin checked; complete |
-| `CIC:1709:p1@archive-7eb4bdf06c28` | `canon1709_wrong_recipient_does_not_satisfy_referral` | Compiled; exact Latin checked; complete |
+| `CIC:1709:p1@archive-7eb4bdf06c28` | `canon1709_wrong_recipient_does_not_satisfy_referral`; `canon1709_competent_congregation_selects_one_of_two_forums`; `canon1709_no_referral_yields_no_forum_selection` | Compiled; both forum outcomes and no-referral boundary checked; complete |
 | `CIC:1709:p2@archive-7eb4bdf06c28` | `canon1709p2_filing_prohibits_exercise`; `canon1709p2_before_filing_no_this_canon_prohibition` | Compiled; exact Latin checked; complete |
 | `CIC:1710:main@archive-7eb4bdf06c28` | `canon1710_remittance_without_obstacle_uses_supplementary_rules`; `canon1710_no_remittance_or_obstacle_blocks_supplementation` | Compiled; exact Latin checked; complete |
 | `CIC:1711:main@archive-7eb4bdf06c28` | `canon1711_equal_profile_complies`; `canon1711_missing_a_duty_is_noncompliant` | Compiled; exact Latin checked; complete |

@@ -60,10 +60,14 @@ theorem canon1695_not_required_after_acceptance_without_hope :
     canon1695PastoralMeansRequired true false = false := by rfl
 
 -- Source witness CIC:1696:main@archive-7eb4bdf06c28. These separation cases require the promoter's participation.
-def canon1696PromoterParticipationRequired : Bool := true
+def canon1696Compliant (promoterActuallyParticipates : Bool) : Bool :=
+  promoterActuallyParticipates
 
-theorem canon1696_promoter_participation_is_mandatory :
-    canon1696PromoterParticipationRequired = true := by rfl
+theorem canon1696_absent_promoter_makes_proceeding_noncompliant :
+    canon1696Compliant false = false := by rfl
+
+theorem canon1696_participating_promoter_satisfies_this_requirement :
+    canon1696Compliant true = true := by rfl
 
 -- Source witness CIC:1697:main@archive-7eb4bdf06c28. Either spouse may petition for dispensation; consent of the other
 -- spouse is not a precondition in this canon's rule.
@@ -155,8 +159,23 @@ inductive Canon1709Forum where
 def canon1709CompetentCongregationDecides (libellusSentToCompetentCongregation : Bool) : Bool :=
   libellusSentToCompetentCongregation
 
+def canon1709ForumSelected
+    (libellusSentToCompetentCongregation congregationKeepsCase : Bool) :
+    Option Canon1709Forum :=
+  if !libellusSentToCompetentCongregation then none
+  else if congregationKeepsCase then some .congregation
+  else some .designatedTribunal
+
 theorem canon1709_wrong_recipient_does_not_satisfy_referral :
     canon1709CompetentCongregationDecides false = false := by rfl
+
+theorem canon1709_competent_congregation_selects_one_of_two_forums :
+    canon1709ForumSelected true true = some .congregation ∧
+      canon1709ForumSelected true false = some .designatedTribunal := by decide
+
+theorem canon1709_no_referral_yields_no_forum_selection :
+    canon1709ForumSelected false true = none ∧
+      canon1709ForumSelected false false = none := by decide
 
 -- c. 1709 §2: sending the libellus itself prohibits exercise of orders.
 def canon1709p2MayExerciseOrders (libellusSent : Bool) : Bool := !libellusSent

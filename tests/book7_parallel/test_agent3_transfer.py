@@ -12,7 +12,7 @@ DECLARATIONS = {
     "CIC:1693:p2@archive-7eb4bdf06c28": ("canon1693p2_both_predicates_trigger_1682_route", "Si processus contentiosus ordinarius adhibitus sit et appellatio proponatur, tribunal secundi gradus ad normam can. 1682, § 2 procedat, servatis servandis."),
     "CIC:1694:main@archive-7eb4bdf06c28": ("canon1694_no_forum_outside_1673", "Quod attinet ad tribunalis competentiam, serventur praescripta can. 1673."),
     "CIC:1695:main@archive-7eb4bdf06c28": ("canon1695_required_before_acceptance", "Iudex, antequam causam acceptet et quotiescumque spem boni exitus perspicit, pastoralia media adhibeat, ut coniuges concilientur et ad coniugalem convictum restaurandum inducantur."),
-    "CIC:1696:main@archive-7eb4bdf06c28": ("canon1696_promoter_participation_is_mandatory", "Causae de coniugum separatione ad publicum quoque bonum spectant; ideoque iis interesse semper debet promotor iustitiae, ad normam can. 1433."),
+    "CIC:1696:main@archive-7eb4bdf06c28": ("canon1696_absent_promoter_makes_proceeding_noncompliant", "Causae de coniugum separatione ad publicum quoque bonum spectant; ideoque iis interesse semper debet promotor iustitiae, ad normam can. 1433."),
     "CIC:1697:main@archive-7eb4bdf06c28": ("canon1697_either_spouse_may_petition_without_consent", "Soli coniuges, vel alteruter, quamvis altero invito, ius habent petendi gratiam dispensationis super matrimonio rato et non consummato."),
     "CIC:1698:p1@archive-7eb4bdf06c28": ("canon1698p1_other_authority_lacks_cognizance", "Una Sedes Apostolica cognoscit de facto inconsummationis matrimonii et de exsistentia iustae causae ad dispensationem concedendam."),
     "CIC:1698:p2@archive-7eb4bdf06c28": ("canon1698p2_only_roman_pontiff_may_grant", "Dispensatio vero ab uno Romano Pontifice conceditur."),
@@ -44,6 +44,8 @@ class Agent3TransferTests(unittest.TestCase):
             self.assertIn(declaration, source)
             self.assertIn(stable_id, source)
             self.assertEqual(row["version_track"], "pinned_archive_page_witness")
+        self.assertIn("canon1709_competent_congregation_selects_one_of_two_forums", source)
+        self.assertIn("canon1709_no_referral_yields_no_forum_selection", source)
 
     def test_no_admitted_holes_or_local_axioms(self):
         source = MODULE.read_text(encoding="utf-8")
