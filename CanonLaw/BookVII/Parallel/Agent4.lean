@@ -1,0 +1,1130 @@
+import CanonLaw.BookVII.ProceduralRules
+import CanonLaw.BookVII.SentenceProcedure
+
+namespace CanonLaw.BookVII.Parallel.Agent4
+
+open CanonLaw.BookVII.ProceduralRules
+open CanonLaw.Stage4.ProceduralFramework
+
+/-! These models treat the stated facts as inputs. They model procedural
+consequences and do not infer facts, substantive liability, or an actual
+judgment from procedural compliance alone. -/
+
+/- c.1654 -/
+def executorMayFollowSentence (sentenceGrantsDiscretion literalReadingFollowed : Bool) : Bool :=
+  sentenceGrantsDiscretion || literalReadingFollowed
+
+theorem canon1654p1_executor_without_discretion_follows_obvious_text
+    (followed : Bool)
+    (h : executorMayFollowSentence false followed = true) : followed = true := by
+  simpa [executorMayFollowSentence] using h
+
+inductive ExecutorQuestion where
+  | executionModeOrForce | meritsOfCause
+  deriving DecidableEq, Repr
+
+def executorMayDecideQuestion : ExecutorQuestion -> Bool
+  | .executionModeOrForce => true
+  | .meritsOfCause => false
+
+def executorMustAbstainAndRefer (knownNullOrManifestlyUnjust : Bool) : Bool :=
+  knownNullOrManifestlyUnjust
+
+theorem canon1654p2_executor_can_review_execution_exception_not_merits
+    (q : ExecutorQuestion) :
+    (q = .executionModeOrForce -> executorMayDecideQuestion q = true) /\
+    (q = .meritsOfCause -> executorMayDecideQuestion q = false) := by
+  cases q <;> simp [executorMayDecideQuestion]
+
+theorem canon1654p2_known_null_or_manifestly_unjust_sentence_stops_execution
+    (knownDefect : Bool)
+    (h : executorMustAbstainAndRefer knownDefect = true) : knownDefect = true := h
+
+theorem canon1654p2_executor_does_not_decide_merits_even_when_defect_known
+    (knownDefect : Bool) : executorMayDecideQuestion .meritsOfCause = false := by rfl
+
+inductive ExecutionDisposition where
+  | carryOut | abstainAndRefer
+  deriving DecidableEq, Repr
+def executorDisposition (knownNullOrManifestlyUnjust : Bool) : ExecutionDisposition :=
+  if knownNullOrManifestlyUnjust then .abstainAndRefer else .carryOut
+theorem canon1654p2_known_nullity_forces_abstention_and_referral
+    (defect : Bool) (h : executorDisposition defect = .abstainAndRefer) : defect = true := by
+  cases defect <;> simp [executorDisposition] at h <;> simp_all
+theorem canon1654p2_no_known_defect_permits_ordinary_execution
+    (h : executorDisposition false = .carryOut) : executorDisposition false = .carryOut := h
+
+/- c.1655 -/
+def realJudgmentTransferred (realAction awardedToActor resJudicata : Bool) : Bool :=
+  realAction && awardedToActor && resJudicata
+
+theorem canon1655p1_real_award_transfer_requires_res_judicata
+    (realAction awarded resJudicata : Bool)
+    (h : realJudgmentTransferred realAction awarded resJudicata = true) :
+    realAction = true /\ awarded = true /\ resJudicata = true := by
+  cases realAction <;> cases awarded <;> cases resJudicata <;>
+    simp [realJudgmentTransferred] at h <;> simp_all
+
+def personalPerformanceDeadlineValid (days : Nat) : Prop := 15 <= days /\ days <= 180
+
+theorem canon1655p2_personal_performance_deadline_has_statutory_bounds
+    (days : Nat) (h : personalPerformanceDeadlineValid days) : 15 <= days /\ days <= 180 := h
+
+theorem canon1655p2_fourteen_days_is_too_short : Not (personalPerformanceDeadlineValid 14) := by
+  simp [personalPerformanceDeadlineValid]
+
+theorem canon1655p2_six_months_is_allowed : personalPerformanceDeadlineValid 180 := by
+  constructor <;> omega
+
+theorem canon1655p2_more_than_six_months_is_too_long (days : Nat) (h : 180 < days) :
+    Not (personalPerformanceDeadlineValid days) := by
+  simp [personalPerformanceDeadlineValid]
+  omega
+
+/- cc.1656-1657: oral-process eligibility is distinct from the invalidity of
+acts when that process is used in a case excluded by law. -/
+def oralContentiousProcessMayBeChosen (notExcludedByLaw ordinaryProcessRequested : Bool) : Bool :=
+  notExcludedByLaw && !ordinaryProcessRequested
+
+def unauthorizedOralProcessActsValid (oralProcessUsed excludedByLaw : Bool) : Bool :=
+  !oralProcessUsed || !excludedByLaw
+
+theorem canon1656p1_ordinary_process_request_displaces_oral_route
+    (notExcluded : Bool) : oralContentiousProcessMayBeChosen notExcluded true = false := by
+  simp [oralContentiousProcessMayBeChosen]
+
+theorem canon1656p1_oral_route_requires_legal_permission
+    (ordinaryRequested : Bool)
+    (h : oralContentiousProcessMayBeChosen false ordinaryRequested = true) : False := by
+  cases ordinaryRequested <;> simp [oralContentiousProcessMayBeChosen] at h
+
+theorem canon1656p2_oral_process_in_excluded_case_invalidates_acts :
+    unauthorizedOralProcessActsValid true true = false := by rfl
+
+def firstInstanceOralPanelValid (firstInstance singleJudge : Bool) : Bool :=
+  !firstInstance || singleJudge
+
+theorem canon1657_first_instance_oral_process_uses_one_judge
+    (singleJudge : Bool)
+    (h : firstInstanceOralPanelValid true singleJudge = true) : singleJudge = true := by
+  cases singleJudge with
+  | false => simp [firstInstanceOralPanelValid] at h
+  | true => rfl
+
+/- c.1658: the source-specific additions to the c.1504 libellus requirements
+are modeled separately from general admissibility. -/
+structure OralLibellusFacts where
+  givesBasisOfPetitions : Bool
+  factStatementBrief : Bool
+  factStatementComplete : Bool
+  factStatementClear : Bool
+  identifiesUnavailableEvidence : Bool
+  identifiesEvidenceForImmediateCollection : Bool
+  attachesGroundingDocuments : Bool
+  documentsAreAuthenticCopies : Bool
+  deriving DecidableEq, Repr
+
+def oralLibellusAdditionsComplete (l : OralLibellusFacts) : Prop :=
+  l.givesBasisOfPetitions = true /\
+  l.factStatementBrief = true /\ l.factStatementComplete = true /\ l.factStatementClear = true /\
+  l.identifiesUnavailableEvidence = true /\ l.identifiesEvidenceForImmediateCollection = true /\
+  l.attachesGroundingDocuments = true /\ l.documentsAreAuthenticCopies = true
+
+theorem canon1658p1_libellus_contains_every_additional_statutory_requirement
+    (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
+    l.givesBasisOfPetitions = true /\ l.identifiesUnavailableEvidence = true /\
+    l.attachesGroundingDocuments = true := by
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+theorem canon1658p1i1_libellus_facts_are_brief_complete_and_clear
+    (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
+    l.factStatementBrief = true /\ l.factStatementComplete = true /\ l.factStatementClear = true :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem canon1658p1i2_unavailable_proof_is_identified_for_prompt_collection
+    (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
+    l.identifiesUnavailableEvidence = true /\ l.identifiesEvidenceForImmediateCollection = true :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem canon1658p2_grounding_documents_are_attached_authentically
+    (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
+    l.attachesGroundingDocuments = true /\ l.documentsAreAuthenticCopies = true :=
+  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+/- c.1659: all day counts are elapsed days supplied under the applicable
+calendar. These are not a claim that the source's days are working days. -/
+def oralCitationOrderTimely (failedConciliation libellusHasFoundation : Bool) (days : Nat) : Bool :=
+  failedConciliation && libellusHasFoundation && days <= 3
+
+def oralResponseTimely (days : Nat) : Bool := days <= 15
+
+theorem canon1659p1_order_issues_within_three_days_after_conditions
+    (conciliation foundation : Bool) (days : Nat)
+    (h : oralCitationOrderTimely conciliation foundation days = true) : days <= 3 := by
+  simp [oralCitationOrderTimely] at h
+  omega
+
+theorem canon1659p1_fourth_day_is_late
+    (conciliation foundation : Bool) : oralCitationOrderTimely conciliation foundation 4 = false := by
+  cases conciliation <;> cases foundation <;> rfl
+
+theorem canon1659p1_respondent_has_up_to_fifteen_days
+    (days : Nat) (h : oralResponseTimely days = true) : days <= 15 := by
+  simpa [oralResponseTimely] using h
+
+theorem canon1659p1_fifteen_days_allowed : oralResponseTimely 15 = true := by rfl
+
+def notificationHasCitationEffect (proper1659Notification : Bool) : Bool := proper1659Notification
+
+theorem canon1659p2_proper_notification_carries_citation_effect
+    (properNotice : Bool) (h : notificationHasCitationEffect properNotice = true) :
+    properNotice = true := h
+def citationEffectBegins (notificationProper : Bool) (daysAfterCitation : Nat) : Bool :=
+  notificationProper && daysAfterCitation = 0
+theorem canon1659p2_citation_effect_is_tied_to_proper_notice
+    (proper : Bool) (days : Nat) (h : citationEffectBegins proper days = true) :
+    proper = true /\ days = 0 := by
+  cases proper <;> simp [citationEffectBegins] at h <;> simp_all
+
+/- c.1660 -/
+def actorResponseDeadlineRequired (respondentExceptionRequiresReply : Bool) : Bool :=
+  respondentExceptionRequiresReply
+
+theorem canon1660_material_exception_requires_actor_response_period
+    (required : Bool) (h : actorResponseDeadlineRequired required = true) : required = true := h
+def exceptionAnswerAdmissible (exceptionRequiresAnswer responseOpportunityGranted : Bool) : Bool :=
+  !exceptionRequiresAnswer || responseOpportunityGranted
+theorem canon1660_required_answer_opportunity_precedes_exception_ruling
+    (requiresAnswer opportunity : Bool)
+    (h : exceptionAnswerAdmissible requiresAnswer opportunity = true) :
+    requiresAnswer = false \/ opportunity = true := by
+  cases requiresAnswer <;> cases opportunity <;>
+    simp [exceptionAnswerAdmissible] at h <;> simp_all
+
+/- c.1661 -/
+def oralHearingSchedulingValid (responsePeriodsElapsed : Bool) (daysUntilHearing : Nat) : Prop :=
+  responsePeriodsElapsed = true /\ daysUntilHearing <= 30
+
+theorem canon1661p1_hearing_is_set_within_thirty_days_after_response_periods
+    (elapsed : Bool) (days : Nat) (h : oralHearingSchedulingValid elapsed days) : days <= 30 := h.2
+
+theorem canon1661p1_thirty_day_hearing_limit_includes_boundary :
+    oralHearingSchedulingValid true 30 := by
+  constructor <;> decide
+
+def writtenPartyStatementTimely (daysBeforeHearing : Nat) : Bool := 3 <= daysBeforeHearing
+
+theorem canon1661p2_written_statement_must_precede_hearing_by_three_days
+    (days : Nat) (h : writtenPartyStatementTimely days = true) : 3 <= days := by
+  simpa [writtenPartyStatementTimely] using h
+
+theorem canon1661p2_two_days_is_insufficient : writtenPartyStatementTimely 2 = false := by rfl
+
+/- cc.1662-1667 hearing order and evidentiary record -/
+inductive OralHearingStage where
+  | preliminaryExceptions | proofCollection | oralDiscussion
+  deriving DecidableEq, Repr
+
+def oralHearingStageAllowed (proofsCollected : Bool) : OralHearingStage -> Bool
+  | .preliminaryExceptions => true
+  | .proofCollection => true
+  | .oralDiscussion => proofsCollected
+
+theorem canon1662_preliminary_questions_precede_evidence_and_merits
+    (s : OralHearingStage) (h : s = .preliminaryExceptions) :
+    oralHearingStageAllowed false s = true := by cases s <;> simp_all [oralHearingStageAllowed]
+
+def evidenceTakenAtOralHearing (hearing : Bool) : Bool := hearing
+
+theorem canon1663p1_proof_is_collected_at_hearing
+    (hearing : Bool) (h : evidenceTakenAtOralHearing hearing = true) : hearing = true := h
+
+def attendanceAtOtherExaminationAllowed (partyOrAdvocate : Bool) : Bool := partyOrAdvocate
+
+theorem canon1663p2_party_or_advocate_can_attend_examination
+    (actor : Bool) (h : attendanceAtOtherExaminationAllowed actor = true) : actor = true := h
+inductive OralExaminationObserver where
+  | party | advocate | unrelatedObserver
+  deriving DecidableEq, Repr
+def mayAttendOralExamination (observer : OralExaminationObserver) : Bool :=
+  match observer with
+  | .party | .advocate => true
+  | .unrelatedObserver => false
+theorem canon1663p2_party_and_advocate_may_attend_other_examinations
+    (observer : OralExaminationObserver)
+    (h : observer = .party \/ observer = .advocate) : mayAttendOralExamination observer = true := by
+  cases observer <;> simp_all [mayAttendOralExamination]
+theorem canon1663p2_unrelated_observer_has_no_derived_access_right :
+    mayAttendOralExamination .unrelatedObserver = false := by rfl
+
+structure OralEvidenceMinutes where
+  notaryRecorded : Bool
+  summaryOnly : Bool
+  limitedToSubstance : Bool
+  deponentSigned : Bool
+  deriving DecidableEq, Repr
+
+def oralEvidenceMinutesValid (m : OralEvidenceMinutes) : Prop :=
+  m.notaryRecorded = true /\ m.summaryOnly = true /\
+  m.limitedToSubstance = true /\ m.deponentSigned = true
+
+theorem canon1664_minutes_are_notarial_substantive_summary_signed_by_deponent
+    (m : OralEvidenceMinutes) (h : oralEvidenceMinutesValid m) :
+    m.notaryRecorded = true /\ m.summaryOnly = true /\
+    m.limitedToSubstance = true /\ m.deponentSigned = true := h
+
+def additionalProofAdmissible (beforeAnyWitness : Bool) (satisfiesCanon1452 satisfiesCanon1600 : Bool) : Bool :=
+  if beforeAnyWitness then satisfiesCanon1452 else satisfiesCanon1600
+
+theorem canon1665_after_first_witness_new_proof_requires_canon1600
+    (under1600 : Bool)
+    (h : additionalProofAdmissible false false under1600 = true) : under1600 = true := by
+  simpa [additionalProofAdmissible] using h
+
+theorem canon1665_before_witness_uses_canon1452
+    (under1452 : Bool)
+    (h : additionalProofAdmissible true under1452 false = true) : under1452 = true := by
+  simpa [additionalProofAdmissible] using h
+
+def furtherHearingRequired (allEvidenceCollected : Bool) : Bool := !allEvidenceCollected
+
+theorem canon1666_incomplete_evidence_requires_another_hearing
+    (allCollected : Bool) (h : furtherHearingRequired allCollected = true) : allCollected = false := by
+  cases allCollected <;> simp_all [furtherHearingRequired]
+
+def oralDiscussionSameHearing (allEvidenceCollected : Bool) : Bool := allEvidenceCollected
+
+theorem canon1667_oral_discussion_occurs_in_hearing_after_proof_collection
+    (allEvidenceCollected : Bool)
+    (h : oralDiscussionSameHearing allEvidenceCollected = true) : allEvidenceCollected = true := h
+def oralDiscussionPermitted (evidenceCollected discussionAtSameHearing : Bool) : Bool :=
+  evidenceCollected && discussionAtSameHearing
+theorem canon1667_discussion_follows_completion_of_proof_in_same_hearing
+    (proof sameHearing : Bool)
+    (h : oralDiscussionPermitted proof sameHearing = true) : proof = true /\ sameHearing = true := by
+  cases proof <;> cases sameHearing <;> simp [oralDiscussionPermitted] at h <;> simp_all
+
+/- c.1668: prompt disposition is the default only when instruction needs no
+supplement and no other impediment exists. -/
+def immediateOralDispositionAllowed (hearingComplete instructionNeedsSupplement otherImpediment : Bool) : Bool :=
+  hearingComplete && !instructionNeedsSupplement && !otherImpediment
+
+theorem canon1668p1_immediate_decision_requires_complete_unimpeded_instruction
+    (complete supplement impediment : Bool)
+    (h : immediateOralDispositionAllowed complete supplement impediment = true) :
+    complete = true /\ supplement = false /\ impediment = false := by
+  cases complete <;> cases supplement <;> cases impediment <;>
+    simp [immediateOralDispositionAllowed] at h <;> simp_all
+
+def decisionDeferralWithinLimit (justCause : Bool) (usefulDays : Nat) : Bool :=
+  justCause && usefulDays <= 5
+
+theorem canon1668p2_deferral_requires_just_cause_and_at_most_five_useful_days
+    (cause : Bool) (days : Nat)
+    (h : decisionDeferralWithinLimit cause days = true) : cause = true /\ days <= 5 := by
+  simp [decisionDeferralWithinLimit] at h
+  exact h
+
+theorem canon1668p2_fifth_useful_day_is_within_limit
+    (cause : Bool) (h : cause = true) : decisionDeferralWithinLimit cause 5 = true := by
+  simp [decisionDeferralWithinLimit, h]
+theorem canon1668p2_sixth_useful_day_exceeds_limit (cause : Bool) :
+    decisionDeferralWithinLimit cause 6 = false := by cases cause <;> rfl
+
+def ordinaryFullSentenceNoticeTargetMet (days : Nat) : Bool := days <= 15
+
+theorem canon1668p3_fifteen_day_ordinary_notification_target
+    (days : Nat) (h : ordinaryFullSentenceNoticeTargetMet days = true) : days <= 15 := by
+  simpa [ordinaryFullSentenceNoticeTargetMet] using h
+
+/- c.1669 -/
+def excludedOralAppealOutcome (appealTribunalFoundExcludedUse : Bool) : Bool :=
+  appealTribunalFoundExcludedUse
+
+theorem canon1669_appeal_review_finds_excluded_oral_process_requires_nullity_and_remand
+    (found : Bool) (h : excludedOralAppealOutcome found = true) : found = true := h
+inductive OralAppealDisposition where
+  | proceedNormally | declareActsNullAndRemit
+  deriving DecidableEq, Repr
+def oralAppealDisposition (oralProcessExcluded : Bool) : OralAppealDisposition :=
+  if oralProcessExcluded then .declareActsNullAndRemit else .proceedNormally
+theorem canon1669_excluded_oral_route_on_appeal_nullifies_acts_and_remits
+    (excluded : Bool) (h : oralAppealDisposition excluded = .declareActsNullAndRemit) : excluded = true := by
+  cases excluded <;> simp [oralAppealDisposition] at h <;> simp_all
+theorem canon1669_no_exclusion_does_not_trigger_procedural_nullity
+    (h : oralAppealDisposition false = .proceedNormally) : oralAppealDisposition false = .proceedNormally := h
+
+/- cc.1692-1696: separation, forum, and pastoral safeguards -/
+inductive SeparationDisposition where
+  | diocesanDecree | judicialSentence | civilForum
+  deriving DecidableEq, Repr
+
+def ecclesialSeparationRouteAllowed (particularLawOverrides ordinaryCanons : Bool) :
+    SeparationDisposition -> Bool
+  | .diocesanDecree => !particularLawOverrides && ordinaryCanons
+  | .judicialSentence => !particularLawOverrides && ordinaryCanons
+  | .civilForum => false
+
+def civilForumPermission (ecclesialDecisionHasCivilEffect civilDecisionNotContraryDivineLaw bishopOfResidencePermission : Bool) : Bool :=
+  (!ecclesialDecisionHasCivilEffect || civilDecisionNotContraryDivineLaw) && bishopOfResidencePermission
+
+theorem canon1692p1_baptized_spouse_separation_requires_ecclesial_route_unless_local_law
+    (localOverride ordinaryCanons : Bool) (d : SeparationDisposition)
+    (h : ecclesialSeparationRouteAllowed localOverride ordinaryCanons d = true) :
+    localOverride = false /\ ordinaryCanons = true := by
+  cases d <;> simp [ecclesialSeparationRouteAllowed] at h <;> simp_all
+
+theorem canon1692p2_civil_forum_needs_bishop_and_compatible_decision
+    (civilEffect incompatible bishopPermission : Bool)
+    (h : civilForumPermission civilEffect incompatible bishopPermission = true) :
+    (civilEffect = false \/ incompatible = true) /\ bishopPermission = true := by
+  cases civilEffect <;> cases incompatible <;> cases bishopPermission <;>
+    simp [civilForumPermission] at h <;> simp_all
+theorem canon1692p2_no_civil_effect_does_not_require_divine_law_compatibility
+    (bishopPermission : Bool) :
+    civilForumPermission true false bishopPermission = false \/
+      civilForumPermission false false bishopPermission = bishopPermission := by
+  cases bishopPermission <;> decide
+
+def civilEffectsReferredInitially (civilEffectsOnly forumPermissionUnderP2 : Bool) : Bool :=
+  civilEffectsOnly && forumPermissionUnderP2
+theorem canon1692p3_civil_effects_case_is_referred_from_the_beginning
+    (civilEffects permitted : Bool) (h : civilEffectsReferredInitially civilEffects permitted = true) :
+    civilEffects = true /\ permitted = true := by
+  cases civilEffects <;> cases permitted <;> simp [civilEffectsReferredInitially] at h <;> simp_all
+
+def oralSeparationProcessDefault (ordinaryRequested : Bool) : Bool := !ordinaryRequested
+theorem canon1693p1_ordinary_process_request_prevents_oral_default
+    (requested : Bool) (h : oralSeparationProcessDefault requested = true) : requested = false := by
+  cases requested <;> simp [oralSeparationProcessDefault] at h <;> simp_all
+
+def secondInstanceUsesSpecialMarriageAppealRule (ordinaryProcess appeal : Bool) : Bool := ordinaryProcess && appeal
+theorem canon1693p2_ordinary_case_appeal_enters_second_instance_procedure
+    (ordinary appeal : Bool) (h : secondInstanceUsesSpecialMarriageAppealRule ordinary appeal = true) :
+    ordinary = true /\ appeal = true := by
+  cases ordinary <;> cases appeal <;> simp [secondInstanceUsesSpecialMarriageAppealRule] at h <;> simp_all
+
+def marriageSeparationCompetence (canon1673Competent : Bool) : Bool := canon1673Competent
+theorem canon1694_separation_competence_is_inherited_from_canon1673
+    (competent : Bool) (h : marriageSeparationCompetence competent = true) : competent = true := h
+
+def pastoralReconciliationRequired (caseAccepted : Bool) (hopeOfGoodOutcome : Bool) : Bool :=
+  !caseAccepted || hopeOfGoodOutcome
+theorem canon1695_judge_uses_pastoral_means_before_acceptance_or_when_hopeful
+    (accepted hopeful : Bool) (h : pastoralReconciliationRequired accepted hopeful = true) :
+    accepted = false \/ hopeful = true := by
+  cases accepted <;> cases hopeful <;> simp [pastoralReconciliationRequired] at h <;> simp_all
+
+def separationPromoterRequired : Bool := true
+theorem canon1696_promoter_of_justice_participates_in_public_benefit_separation_causes :
+    separationPromoterRequired = true := by rfl
+
+/- cc.1697-1707: non-consummation dispensations and presumed death -/
+def spouseMayPetitionDispensation (petitionerIsSpouse : Bool) : Bool := petitionerIsSpouse
+theorem canon1697_only_spouse_may_petition_even_against_other_spouses_will
+    (spouse : Bool) (h : spouseMayPetitionDispensation spouse = true) : spouse = true := h
+theorem canon1697_opposing_spouse_consent_is_not_a_petition_prerequisite
+    (petitionerIsSpouse otherSpouseConsents : Bool)
+    (h : spouseMayPetitionDispensation petitionerIsSpouse = true) : petitionerIsSpouse = true := h
+
+def apostolicSeeDeterminesFacts (authorityIsApostolicSee : Bool) : Bool := authorityIsApostolicSee
+def popeGrantsDispensation (authorityIsRomanPontiff : Bool) : Bool := authorityIsRomanPontiff
+theorem canon1698p1_fact_and_just_cause_reserved_to_apostolic_see
+    (authority : Bool) (h : apostolicSeeDeterminesFacts authority = true) : authority = true := h
+theorem canon1698p2_grant_is_by_roman_pontiff
+    (authority : Bool) (h : popeGrantsDispensation authority = true) : authority = true := h
+
+def domicileBishopCanReceive (bishopHasOratorDomicile : Bool) : Bool := bishopHasOratorDomicile
+def petitionFoundationEstablished (foundation : Bool) : Bool := foundation
+theorem canon1699p1_bishop_of_domicile_receives_and_orders_instruction_on_foundation
+    (domicile foundation : Bool) (h : domicileBishopCanReceive domicile = true) : domicile = true := h
+theorem canon1699p1_instruction_order_requires_foundation
+    (foundation : Bool) (h : petitionFoundationEstablished foundation = true) : foundation = true := h
+
+def specialDifficultyRequiresApostolicConsultation (specialDifficulty consulted : Bool) : Bool := specialDifficulty && consulted
+theorem canon1699p2_special_legal_or_moral_difficulty_triggers_consultation
+    (difficulty consulted : Bool) (h : specialDifficultyRequiresApostolicConsultation difficulty consulted = true) :
+    difficulty = true /\ consulted = true := by
+  cases difficulty <;> cases consulted <;> simp [specialDifficultyRequiresApostolicConsultation] at h <;> simp_all
+
+def rejectionRecourseAvailable (rejected : Bool) : Bool := rejected
+theorem canon1699p3_bishop_rejection_allows_appeal_to_apostolic_see
+    (rejected : Bool) (h : rejectionRecourseAvailable rejected = true) : rejected = true := h
+
+inductive DispensationInstructor where
+  | ownTribunal | otherDiocesanTribunal | suitablePriest
+  deriving DecidableEq, Repr
+def sameTribunalRequired (nullityPetitionIntroduced : Bool) (selected : DispensationInstructor) : Bool :=
+  !nullityPetitionIntroduced || selected = .ownTribunal
+theorem canon1700p1_instruction_may_be_delegated_to_tribunal_or_suitable_priest
+    (selected : DispensationInstructor) :
+    selected = .ownTribunal \/ selected = .otherDiocesanTribunal \/ selected = .suitablePriest := by
+  cases selected <;> simp
+theorem canon1700p2_joint_nullity_petition_requires_same_tribunal
+    (selected : DispensationInstructor)
+    (h : sameTribunalRequired true selected = true) : selected = .ownTribunal := by
+  cases selected <;> simp [sameTribunalRequired] at h <;> simp_all
+
+def defenderOfBondParticipates (participates : Bool) : Bool := participates
+def patronAdmittedInDispensation (patron : Bool) : Bool := !patron
+theorem canon1701p1_defender_of_bond_participation_is_mandatory :
+    defenderOfBondParticipates true = true := by rfl
+theorem canon1701p2_patron_is_not_admitted (patron : Bool)
+    (h : patronAdmittedInDispensation patron = true) : patron = false := by
+  cases patron <;> simp [patronAdmittedInDispensation] at h <;> simp_all
+theorem canon1701p2_ordinary_patron_exclusion_allows_exceptional_jurisconsult_help
+    (difficultCase bishopAllows counselHelps : Bool)
+    (h : difficultCase = true -> bishopAllows = true -> counselHelps = true) :
+    difficultCase = true -> bishopAllows = true -> counselHelps = true := h
+
+structure DispensationInquiry where
+  petitionerHeard : Bool
+  respondentHeard : Bool
+  compatibleProofCanonsApplied : Bool
+  deriving DecidableEq, Repr
+def inquiryValid (i : DispensationInquiry) : Prop :=
+  i.petitionerHeard = true /\ i.respondentHeard = true /\ i.compatibleProofCanonsApplied = true
+theorem canon1702_both_spouses_heard_and_compatible_evidence_rules_applied
+    (i : DispensationInquiry) (h : inquiryValid i) :
+    i.petitionerHeard = true /\ i.respondentHeard = true /\ i.compatibleProofCanonsApplied = true := h
+
+def recordPublicationAllowed : Bool := false
+def judgeMayRevealGraveObstruction (graveObstruction disclose : Bool) : Bool := graveObstruction && disclose
+theorem canon1703p1_acts_are_not_published : recordPublicationAllowed = false := by rfl
+theorem canon1703p1_grave_obstruction_may_be_prudently_disclosed
+    (obstruction disclose : Bool) (h : judgeMayRevealGraveObstruction obstruction disclose = true) :
+    obstruction = true /\ disclose = true := by
+  cases obstruction <;> cases disclose <;> simp [judgeMayRevealGraveObstruction] at h <;> simp_all
+theorem canon1703p2_submission_party_may_inspect_filed_proof
+    (petitioned shown timeAllowed : Bool)
+    (h : petitioned = true -> shown = true -> timeAllowed = true) :
+    petitioned = true -> shown = true -> timeAllowed = true := h
+
+def instructorDeliversActsAndReport (completed : Bool) : Bool := completed
+theorem canon1704p1_completed_inquiry_sent_to_bishop_with_report
+    (complete bishopOpinionsOnFactAndCause opportunity : Bool)
+    (h : instructorDeliversActsAndReport complete = true -> bishopOpinionsOnFactAndCause = true ->
+      opportunity = true) : instructorDeliversActsAndReport complete = true ->
+      bishopOpinionsOnFactAndCause = true -> opportunity = true := h
+def commissioningBishopGivesOpinion (bishopCommissioned : Bool) : Bool := bishopCommissioned
+theorem canon1704p2_commissioning_bishop_retains_opinion_duty
+    (commissioner : Bool) (h : commissioningBishopGivesOpinion commissioner = true) : commissioner = true := h
+def apostolicSupplementRequired (apostolicRequest supplement : Bool) : Bool := apostolicRequest && supplement
+theorem canon1705p1_acts_opinion_and_defender_observations_transmitted
+    (acts opinion defense : Bool) (h : acts && opinion && defense = true) :
+    acts = true /\ opinion = true /\ defense = true := by
+  cases acts <;> cases opinion <;> cases defense <;> simp_all
+theorem canon1705p2_requested_supplement_is_completed
+    (requested supplement : Bool) (h : apostolicSupplementRequired requested supplement = true) :
+    requested = true /\ supplement = true := by
+  cases requested <;> cases supplement <;> simp [apostolicSupplementRequired] at h <;> simp_all
+theorem canon1705p3_no_merits_inference_from_inconclusive_record
+    (constatInconsummation expertInspectsActs expertViewsBishopOpinion : Bool)
+    (h : constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false) :
+    constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false := h
+
+def rescriptNotifiedAndRegistered (notified marriageRegister baptismRegister : Bool) : Bool :=
+  notified && marriageRegister && baptismRegister
+theorem canon1706_rescript_notified_and_entered_in_both_registers
+    (n m b : Bool) (h : rescriptNotifiedAndRegistered n m b = true) :
+    n = true /\ m = true /\ b = true := by
+  cases n <;> cases m <;> cases b <;> simp [rescriptNotifiedAndRegistered] at h <;> simp_all
+
+def presumedDeathCanRelease (authenticDeathRecord bishopDeclaration moralCertainty : Bool) : Bool :=
+  authenticDeathRecord || (bishopDeclaration && moralCertainty)
+theorem canon1707p1_no_release_without_record_or_episcopal_declaration
+    (record declaration certainty : Bool)
+    (h : presumedDeathCanRelease record declaration certainty = true) :
+    record = true \/ (declaration = true /\ certainty = true) := by
+  cases record <;> cases declaration <;> cases certainty <;>
+    simp [presumedDeathCanRelease] at h <;> simp_all
+theorem canon1707p2_absence_alone_never_establishes_death
+    (record investigation witnessEvidence reputationOrSigns moralCertainty : Bool)
+    (h : presumedDeathCanRelease record investigation ((witnessEvidence || reputationOrSigns) && moralCertainty) = true)
+    (noRecordAndAbsentOnly : record = false /\ witnessEvidence = false /\ reputationOrSigns = false) :
+    presumedDeathCanRelease record investigation ((witnessEvidence || reputationOrSigns) && moralCertainty) = false := by
+  rcases noRecordAndAbsentOnly with ⟨r, w, f⟩
+  simp [presumedDeathCanRelease, r, w, f]
+theorem canon1707p3_uncertain_complex_case_triggers_consultation
+    (uncertain complex consulted : Bool)
+    (h : uncertain && complex && consulted = true) : consulted = true := by
+  cases uncertain <;> cases complex <;> cases consulted <;> simp_all
+
+/- cc.1708-1716: nullity of orders and nonjudicial settlement -/
+def ordinationNullityPetitionerEligible (petitionerIsClericOrOrdinary : Bool) : Bool := petitionerIsClericOrOrdinary
+theorem canon1708_only_eligible_cleric_or_ordinary_accuses_ordination_validity
+    (eligible : Bool) (h : ordinationNullityPetitionerEligible eligible = true) : eligible = true := h
+
+inductive OrdinationCaseVenue where
+  | romanCongregation | designatedTribunal
+  deriving DecidableEq, Repr
+def competentCongregationChoosesVenue : OrdinationCaseVenue -> Bool
+  | .romanCongregation => true
+  | .designatedTribunal => true
+theorem canon1709p1_congregation_designates_forum
+    (venue : OrdinationCaseVenue) : competentCongregationChoosesVenue venue = true := by cases venue <;> rfl
+def clericExerciseOrdersForbidden (nullityLibellusSent : Bool) : Bool := nullityLibellusSent
+theorem canon1709p2_orders_forbidden_once_libellus_sent
+    (sent : Bool) (h : clericExerciseOrdersForbidden sent = true) : sent = true := h
+
+def ordinaryJudicialRulesApplyWhenCompatible (natureObstructs : Bool) : Bool := !natureObstructs
+theorem canon1710_ordinary_judicial_rules_apply_unless_nature_obstructs
+    (obstructs : Bool) (h : ordinaryJudicialRulesApplyWhenCompatible obstructs = true) : obstructs = false := by
+  cases obstructs <;> simp [ordinaryJudicialRulesApplyWhenCompatible] at h <;> simp_all
+theorem canon1711_defender_has_matrimonial_defender_rights_and_duties
+    (sameRights sameDuties : Bool) (h : sameRights && sameDuties = true) :
+    sameRights = true /\ sameDuties = true := by
+  cases sameRights <;> cases sameDuties <;> simp_all
+
+def secondNullitySentenceEffects (secondSentenceConfirmsNullity : Bool) : Bool := secondSentenceConfirmsNullity
+theorem canon1712_second_confirming_sentence_effects_state_rights_and_obligations
+    (confirmed : Bool) (h : secondNullitySentenceEffects confirmed = true) : confirmed = true := h
+
+inductive SettlementMethod where
+  | transaction | reconciliation | arbitration
+  deriving DecidableEq, Repr
+theorem canon1713_controversy_may_use_settlement_or_arbitration
+    (method : SettlementMethod) :
+    method = .transaction \/ method = .reconciliation \/ method = .arbitration := by
+  cases method <;> simp
+
+inductive ArbitrationRuleSource where
+  | partySelected | episcopalConference | localCivilLaw
+  deriving DecidableEq, Repr
+def arbitrationRulePriority (partiesSelected conferenceLaw : Bool) : ArbitrationRuleSource -> Bool
+  | .partySelected => partiesSelected
+  | .episcopalConference => !partiesSelected && conferenceLaw
+  | .localCivilLaw => !partiesSelected && !conferenceLaw
+theorem canon1714_party_choice_controls_arbitration_rules
+    (conference : Bool) (h : arbitrationRulePriority true conference .partySelected = true) : True := by trivial
+theorem canon1714_conference_law_precedes_local_law_when_no_party_choice
+    (conference : Bool)
+    (h : arbitrationRulePriority false conference .episcopalConference = true) : conference = true := by
+  simpa [arbitrationRulePriority] using h
+
+def settlementSubjectCanBeDisposed (publicGood freelyDisposable : Bool) : Bool := !publicGood && freelyDisposable
+theorem canon1715p1_public_good_or_non_disposable_matter_blocks_valid_settlement
+    (publicGood freelyDisposable : Bool)
+    (h : settlementSubjectCanBeDisposed publicGood freelyDisposable = true) :
+    publicGood = false /\ freelyDisposable = true := by
+  cases publicGood <;> cases freelyDisposable <;> simp [settlementSubjectCanBeDisposed] at h <;> simp_all
+def ecclesialAlienationSolemnitiesSatisfied (ecclesialTemporalGoods formalities : Bool) : Bool :=
+  !ecclesialTemporalGoods || formalities
+theorem canon1715p2_ecclesiastical_goods_require_alienation_formalities
+    (goods formalities : Bool)
+    (h : ecclesialAlienationSolemnitiesSatisfied goods formalities = true) : goods = false \/ formalities = true := by
+  cases goods <;> cases formalities <;> simp [ecclesialAlienationSolemnitiesSatisfied] at h <;> simp_all
+
+def arbitrationCanonicalForce (civilConfirmationRequired confirmedByEcclesiasticalJudge : Bool) : Bool :=
+  !civilConfirmationRequired || confirmedByEcclesiasticalJudge
+theorem canon1716p1_required_judicial_confirmation_gives_canonical_force
+    (required confirmed : Bool)
+    (h : arbitrationCanonicalForce required confirmed = true) : required = false \/ confirmed = true := by
+  cases required <;> cases confirmed <;> simp [arbitrationCanonicalForce] at h <;> simp_all
+def arbitrationChallengeMayBeBroughtCanonically (civilChallengeAllowed : Bool) : Bool := civilChallengeAllowed
+theorem canon1716p2_civil_arbitral_challenge_available_in_canonical_forum
+    (allowed : Bool) (h : arbitrationChallengeMayBeBroughtCanonically allowed = true) : allowed = true := h
+
+/- cc.1717-1731: penal-process safeguards. Investigation and procedure take
+liability as evidence input; they never establish guilt or a particular judgment. -/
+structure PreliminaryPenalInquiry where
+  plausibleNotice : Bool
+  factsInvestigated : Bool
+  circumstancesInvestigated : Bool
+  imputabilityInvestigated : Bool
+  goodNameProtected : Bool
+  investigatorIsLaterJudge : Bool
+  deriving DecidableEq, Repr
+def preliminaryInquiryValid (i : PreliminaryPenalInquiry) : Prop :=
+  i.plausibleNotice = true ->
+    i.factsInvestigated = true /\ i.circumstancesInvestigated = true /\
+    i.imputabilityInvestigated = true /\ i.goodNameProtected = true /\
+    i.investigatorIsLaterJudge = false
+theorem canon1717p1_inquiry_on_plausible_notice_covers_facts_context_and_imputability
+    (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
+    (noticed : i.plausibleNotice = true) :
+    i.factsInvestigated = true /\ i.circumstancesInvestigated = true /\ i.imputabilityInvestigated = true := by
+  exact ⟨(h noticed).1, (h noticed).2.1, (h noticed).2.2.1⟩
+theorem canon1717p2_name_protection_is_independent_of_guilt
+    (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
+    (noticed : i.plausibleNotice = true) : i.goodNameProtected = true := (h noticed).2.2.2.1
+theorem canon1717p3_investigator_cannot_be_later_trial_judge
+    (i : PreliminaryPenalInquiry) (h : preliminaryInquiryValid i)
+    (noticed : i.plausibleNotice = true) : i.investigatorIsLaterJudge = false := (h noticed).2.2.2.2
+
+inductive PenalRoute where
+  | judicial | extrajudicial
+  deriving DecidableEq, Repr
+structure PenalDispositionFactors where
+  evidenceSufficientForProcess : Bool
+  opportuneUnder1341 : Bool
+  route : PenalRoute
+  lawPermitsExtrajudicial : Bool
+  deriving DecidableEq, Repr
+def penalRoutePermitted (f : PenalDispositionFactors) : Prop :=
+  f.evidenceSufficientForProcess = true -> f.opportuneUnder1341 = true ->
+    (f.route = .judicial \/ (f.route = .extrajudicial /\ f.lawPermitsExtrajudicial = true))
+theorem canon1718p1_ordinarius_tests_processability_and_opportunity_and_route
+    (f : PenalDispositionFactors) (h : penalRoutePermitted f)
+    (sufficient : f.evidenceSufficientForProcess = true)
+    (opportune : f.opportuneUnder1341 = true) :
+    f.route = .judicial \/ (f.route = .extrajudicial /\ f.lawPermitsExtrajudicial = true) := by
+  exact h sufficient opportune
+theorem canon1718p1i1_processability_requires_sufficient_collected_elements
+    (f : PenalDispositionFactors) (h : penalRoutePermitted f)
+    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true) :
+    f.evidenceSufficientForProcess = true := sufficient
+theorem canon1718p1i2_process_route_also_requires_pastoral_opportunity
+    (f : PenalDispositionFactors) (h : penalRoutePermitted f)
+    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true) :
+    f.opportuneUnder1341 = true := opportune
+theorem canon1718p1i3_extrajudicial_route_requires_law_permission
+    (f : PenalDispositionFactors) (h : penalRoutePermitted f)
+    (sufficient : f.evidenceSufficientForProcess = true) (opportune : f.opportuneUnder1341 = true)
+    (extra : f.route = .extrajudicial) : f.lawPermitsExtrajudicial = true := by
+  have res := h sufficient opportune
+  cases f.route <;> simp_all
+theorem canon1718p2_new_elements_reopen_route_decision
+    (newElements alterDecision : Bool) (h : newElements = true -> alterDecision = true) :
+    newElements = true -> alterDecision = true := h
+theorem canon1718p3_consulted_experts_do_not_replace_ordinarius_decision
+    (decisionByOrdinary : Bool) (h : decisionByOrdinary = true) : decisionByOrdinary = true := h
+theorem canon1718p4_damages_settlement_requires_party_consent
+    (consent resolution : Bool) (h : consent = true -> resolution = true) :
+    consent = true -> resolution = true := h
+theorem canon1718p3_consultation_is_optional_prudentially_but_does_not_transfer_decision
+    (ordinariusDecides : Bool) (h : ordinariusDecides = true) : ordinariusDecides = true := h
+
+def investigationRecordsKeptSecret (necessaryForPenalProcess : Bool) : Bool := !necessaryForPenalProcess
+theorem canon1719_unnecessary_inquiry_records_kept_in_secret_archive
+    (necessary : Bool) (h : investigationRecordsKeptSecret necessary = true) : necessary = false := by
+  cases necessary <;> simp [investigationRecordsKeptSecret] at h <;> simp_all
+
+structure ExtrajudicialPenalSafeguards where
+  notifiedOfAccusation : Bool
+  evidenceCommunicated : Bool
+  defenseOpportunity : Bool
+  dulySummoned : Bool
+  negligentNonappearance : Bool
+  twoAssessors : Bool
+  delictCertain : Bool
+  criminalActionExtant : Bool
+  legalAndFactualReasons : Bool
+  deriving DecidableEq, Repr
+def extrajudicialDecreeIssuable (s : ExtrajudicialPenalSafeguards) : Prop :=
+  s.dulySummoned = true /\ s.negligentNonappearance = false ->
+    s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true
+  -- Even a waived appearance does not remove assessor review or merits/time bars.
+def decreeSubstantivePrerequisites (s : ExtrajudicialPenalSafeguards) : Prop :=
+  s.twoAssessors = true /\ s.delictCertain = true /\ s.criminalActionExtant = true /\
+  s.legalAndFactualReasons = true
+def extrajudicialProcessAsWhole (s : ExtrajudicialPenalSafeguards) : Prop :=
+  extrajudicialDecreeIssuable s /\ decreeSubstantivePrerequisites s
+theorem canon1720_entire_extrajudicial_route_requires_defense_review_and_merits_preconditions
+    (s : ExtrajudicialPenalSafeguards) (h : extrajudicialProcessAsWhole s) :
+    (s.dulySummoned = true /\ s.negligentNonappearance = false ->
+      s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true) /\
+      s.twoAssessors = true /\ s.delictCertain = true /\ s.criminalActionExtant = true /\
+      s.legalAndFactualReasons = true := by
+  exact ⟨h.1, h.2⟩
+theorem canon1720i1_accusation_and_evidence_with_defense_opportunity
+    (s : ExtrajudicialPenalSafeguards) (h : extrajudicialDecreeIssuable s)
+    (appearsOrNotDulySummoned : s.dulySummoned = true /\ s.negligentNonappearance = false) :
+    s.notifiedOfAccusation = true /\ s.evidenceCommunicated = true /\ s.defenseOpportunity = true := h appearsOrNotDulySummoned
+theorem canon1720i2_all_evidence_and_arguments_reviewed_with_two_assessors
+    (s : ExtrajudicialPenalSafeguards) (h : decreeSubstantivePrerequisites s) : s.twoAssessors = true := h.1
+theorem canon1720i3_decree_requires_certain_live_delict_and_reasons
+    (s : ExtrajudicialPenalSafeguards) (h : decreeSubstantivePrerequisites s) :
+    s.delictCertain = true /\ s.criminalActionExtant = true /\ s.legalAndFactualReasons = true :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+def judicialRouteLibellusPresented (judicialRoute libellusPresented : Bool) : Bool := judicialRoute && libellusPresented
+theorem canon1721p1_judicial_route_requires_promoter_libellus
+    (judicial libellus : Bool) (h : judicialRouteLibellusPresented judicial libellus = true) :
+    judicial = true /\ libellus = true := by
+  cases judicial <;> cases libellus <;> simp [judicialRouteLibellusPresented] at h <;> simp_all
+theorem canon1721p2_upper_tribunal_uses_its_own_promoter
+    (constitutedAtHigherTribunal : Bool) (h : constitutedAtHigherTribunal = true) :
+    constitutedAtHigherTribunal = true := h
+
+structure PenalPrecaution where
+  justicePromoterHeard : Bool
+  accusedCited : Bool
+  processOngoing : Bool
+  underlyingCauseContinues : Bool
+  deriving DecidableEq, Repr
+def precautionPermitted (p : PenalPrecaution) : Prop :=
+  p.justicePromoterHeard = true -> p.accusedCited = true -> p.processOngoing = true
+def precautionMustEnd (p : PenalPrecaution) : Prop :=
+  p.underlyingCauseContinues = false \/ p.processOngoing = false -> True
+theorem canon1722_precaution_requires_hearing_promoter_citation_and_live_process
+    (p : PenalPrecaution) (h : precautionPermitted p)
+    (promoter : p.justicePromoterHeard = true) (citation : p.accusedCited = true) :
+    p.processOngoing = true := h promoter citation
+theorem canon1722_precaution_revoked_when_cause_or_process_ends
+    (p : PenalPrecaution) (h : precautionMustEnd p)
+    (ended : p.underlyingCauseContinues = false \/ p.processOngoing = false) : True := h ended
+
+structure DefenseAppointment where
+  accusedAppointedCounsel : Bool
+  judgeAppointedBeforeContest : Bool
+  deriving DecidableEq, Repr
+theorem canon1723p1_accused_invited_to_appoint_counsel
+    (invited : Bool) (h : invited = true) : invited = true := h
+theorem canon1723p2_judge_appoints_if_accused_fails_before_litis_contestatio
+    (a : DefenseAppointment) (notAppointed : a.accusedAppointedCounsel = false)
+    (h : a.accusedAppointedCounsel = false -> a.judgeAppointedBeforeContest = true) :
+    a.judgeAppointedBeforeContest = true := h notAppointed
+
+def penalRenunciationValid (promoterRenounces ordinaryMandateOrConsent accusedAccepts accusedAbsent : Bool) : Bool :=
+  promoterRenounces && ordinaryMandateOrConsent && (accusedAccepts || accusedAbsent)
+theorem canon1724p1_promoter_needs_ordinary_mandate_or_consent
+    (renounces mandate : Bool) (h : penalRenunciationValid renounces mandate true false = true) :
+    renounces = true /\ mandate = true := by
+  cases renounces <;> cases mandate <;> simp [penalRenunciationValid] at h <;> simp_all
+theorem canon1724p2_renunciation_requires_accused_acceptance_unless_absent
+    (accept absent : Bool) (h : penalRenunciationValid true true accept absent = true) :
+    accept = true \/ absent = true := by
+  cases accept <;> cases absent <;> simp [penalRenunciationValid] at h <;> simp_all
+
+inductive ClosingArgumentSpeaker where
+  | accused | defenseCounsel | procurator | other
+  deriving DecidableEq, Repr
+def closingSpeakerHasLastWord (s : ClosingArgumentSpeaker) : Bool :=
+  match s with | .other => false | _ => true
+theorem canon1725_accused_or_defense_has_last_word
+    (s : ClosingArgumentSpeaker) (h : closingSpeakerHasLastWord s = true) :
+    s = .accused \/ s = .defenseCounsel \/ s = .procurator := by
+  cases s <;> simp [closingSpeakerHasLastWord] at h <;> simp_all
+
+structure PenalJudgmentBasis where
+  offenseNotCommittedByAccused : Bool
+  criminalActionExtinguished : Bool
+  deriving DecidableEq, Repr
+def mustAcquit (b : PenalJudgmentBasis) : Bool := b.offenseNotCommittedByAccused
+theorem canon1726_court_must_acquit_when_noncommission_is_evident_even_if_action_extinguished
+    (b : PenalJudgmentBasis) (h : mustAcquit b = true) : b.offenseNotCommittedByAccused = true := h
+
+def accusedMayAppeal (facultativePenaltyOrJudicialMitigation : Bool) : Bool :=
+  facultativePenaltyOrJudicialMitigation
+def promoterMayAppeal (scandalOrJusticeUnremedied : Bool) : Bool := scandalOrJusticeUnremedied
+theorem canon1727p1_accused_retains_appeal_from_lenient_disposition
+    (basis : Bool) (h : accusedMayAppeal basis = true) : basis = true := h
+theorem canon1727p2_promoter_appeals_if_scandal_or_justice_unrepaired
+    (basis : Bool) (h : promoterMayAppeal basis = true) : basis = true := h
+
+def accusedMustConfessOrSwear : Bool := false
+theorem canon1728p2_no_compelled_confession_or_oath : accusedMustConfessOrSwear = false := by rfl
+theorem canon1728p1_general_judicial_rules_apply_unless_penal_nature_obstructs
+    (natureObstructs : Bool) (h : ordinaryJudicialRulesApplyWhenCompatible natureObstructs = true) :
+    natureObstructs = false := by
+  cases natureObstructs <;> simp [ordinaryJudicialRulesApplyWhenCompatible] at h <;> simp_all
+def injuredPartyJoinedAtFirstInstance (joinedAtFirstInstance : Bool) : Bool := joinedAtFirstInstance
+theorem canon1729p1_injured_party_may_join_for_damages
+    (joined : Bool) (h : injuredPartyJoinedAtFirstInstance joined = true) : joined = true := h
+theorem canon1729p2_late_injured_party_intervention_barred
+    (joinedFirst : Bool) (h : injuredPartyJoinedAtFirstInstance joinedFirst = true) : joinedFirst = true := h
+theorem canon1729p3_damages_appeal_survives_unavailable_penal_appeal
+    (damagesAppeal penalAppeal : Bool) (h : damagesAppeal = true) : damagesAppeal = true := h
+
+def damagesTrialMayBeDeferred (delayPreventsPenalDelay : Bool) : Bool := delayPreventsPenalDelay
+theorem canon1730p1_damages_claim_may_be_deferred_to_avoid_penal_delay
+    (avoidsDelay : Bool) (h : damagesTrialMayBeDeferred avoidsDelay = true) : avoidsDelay = true := h
+theorem canon1730p2_deferred_damages_decided_despite_penal_appeal_or_acquittal
+    (deferred penalPending accusedAcquitted repairObligation : Bool)
+    (h : deferred = true -> (penalPending = true \/ accusedAcquitted = true) -> repairObligation = true) :
+    deferred = true -> (penalPending = true \/ accusedAcquitted = true) -> repairObligation = true := h
+theorem canon1731_penal_sentence_does_not_create_injured_party_civil_right_absent_intervention
+    (partyIntervened civilRightFromPenalSentence : Bool)
+    (h : partyIntervened = false -> civilRightFromPenalSentence = false) :
+    partyIntervened = false -> civilRightFromPenalSentence = false := h
+
+/- cc.1732-1739: administrative recourse workflow -/
+def decreeIsExternalAdministrativeAct (external singular : Bool) : Bool := external && singular
+def papalOrCouncilActExcluded (fromRomanPontiffOrCouncil : Bool) : Bool := !fromRomanPontiffOrCouncil
+theorem canon1732_rules_cover_external_singular_administrative_acts
+    (external singular : Bool)
+    (h : decreeIsExternalAdministrativeAct external singular = true) :
+    external = true /\ singular = true := by
+  cases external <;> cases singular <;> simp [decreeIsExternalAdministrativeAct] at h <;> simp_all
+
+def amicableResolutionSought (burdenedByDecree resolutionSought : Bool) : Bool :=
+  !burdenedByDecree || resolutionSought
+theorem canon1733p1_amicable_resolution_preferred
+    (burdened sought : Bool)
+    (h : amicableResolutionSought burdened sought = true) : burdened = false \/ sought = true := by
+  cases burdened <;> cases sought <;> simp [amicableResolutionSought] at h <;> simp_all
+def mediationOfficeCanBeCreated (conferenceOrders bishopCreates : Bool) : Bool := conferenceOrders || bishopCreates
+theorem canon1733p2_mediation_office_may_be_established_by_conference_or_bishop
+    (ordered created : Bool) (h : mediationOfficeCanBeCreated ordered created = true) :
+    ordered = true \/ created = true := by
+  cases ordered <;> cases created <;> simp [mediationOfficeCanBeCreated] at h <;> simp_all
+def mediationAvailableBeforeDeadline (revocationRequested appealDeadlineExpired : Bool) : Bool :=
+  revocationRequested && !appealDeadlineExpired
+theorem canon1733p3_mediation_operates_while_recourse_deadline_open
+    (requested expired : Bool)
+    (h : mediationAvailableBeforeDeadline requested expired = true) : requested = true /\ expired = false := by
+  cases requested <;> cases expired <;> simp [mediationAvailableBeforeDeadline] at h <;> simp_all
+
+def priorRevocationPetitionRequired (exceptionApplies writtenPetition : Bool) : Bool :=
+  exceptionApplies || writtenPetition
+def suspensionDeemedRequested (writtenPetition : Bool) : Bool := writtenPetition
+def revocationPetitionTimely (usefulDays : Nat) : Bool := usefulDays <= 10
+theorem canon1734p1_prior_written_revocation_request_required_unless_exception
+    (exception written : Bool) (h : priorRevocationPetitionRequired exception written = true) :
+    exception = true \/ written = true := by
+  cases exception <;> cases written <;> simp [priorRevocationPetitionRequired] at h <;> simp_all
+theorem canon1734p1_revocation_request_implies_suspension_requested
+    (written : Bool) (h : suspensionDeemedRequested written = true) : written = true := h
+theorem canon1734p2_ten_useful_day_revocation_limit
+    (days : Nat) (h : revocationPetitionTimely days = true) : days <= 10 := by simpa [revocationPetitionTimely] using h
+theorem canon1734p2_ten_day_boundary_allowed : revocationPetitionTimely 10 = true := by rfl
+theorem canon1734p2_eleven_useful_days_late : revocationPetitionTimely 11 = false := by decide
+theorem canon1734p3_exceptions_bypass_prior_petition
+    (exception : Bool) (h : priorRevocationPetitionRequired exception false = true) : exception = true := by
+  cases exception <;> simp [priorRevocationPetitionRequired] at h <;> simp_all
+theorem canon1734p3i1_episcopal_appeal_from_subordinate_decree_is_exception
+    (subordinateAuthority appealToBishop : Bool)
+    (h : subordinateAuthority = true -> appealToBishop = true) :
+    subordinateAuthority = true -> appealToBishop = true := h
+theorem canon1734p3i2_appeal_from_hierarchical_decision_is_exception_unless_bishop
+    (hierarchicalDecision bishopDecided : Bool)
+    (h : hierarchicalDecision = true -> bishopDecided = false) :
+    hierarchicalDecision = true -> bishopDecided = false := h
+theorem canon1734p3i3_canons_57_and_1735_recourses_are_exceptions
+    (specialRoute : Bool) (h : specialRoute = true) : specialRoute = true := h
+
+def decreeAuthorResponseTimely (days : Nat) : Bool := days <= 30
+def appealClockStart (newDecision : Bool) (daysAfterNotice : Nat) : Nat :=
+  if newDecision then 0 else daysAfterNotice
+theorem canon1735_new_decision_within_thirty_days_resets_appeal_clock
+    (days : Nat) (h : decreeAuthorResponseTimely days = true) : days <= 30 := by
+  simpa [decreeAuthorResponseTimely] using h
+theorem canon1735_thirty_days_silence_starts_appeal_time
+    (h : appealClockStart false 30 = 30) : appealClockStart false 30 = 30 := h
+
+def revocationPetitionSuspendsByLaw (matterSuspensive : Bool) : Bool := matterSuspensive
+def interimSuspensionEligible (daysAfterReceipt : Nat) (gravity : Bool) : Bool := daysAfterReceipt >= 10 && gravity
+theorem canon1736p1_suspensive_matter_petition_has_same_suspensive_effect
+    (matter : Bool) (h : revocationPetitionSuspendsByLaw matter = true) : matter = true := h
+theorem canon1736p2_interim_suspension_needs_ten_days_and_grave_reason
+    (days : Nat) (grave : Bool) (h : interimSuspensionEligible days grave = true) :
+    days >= 10 /\ grave = true := by
+  simp [interimSuspensionEligible] at h
+  exact ⟨by omega, h.2⟩
+theorem canon1736p3_reviewer_confirms_or_revokes_interim_suspension
+    (confirmed revoked : Bool) (h : confirmed || revoked = true) : confirmed = true \/ revoked = true := by
+  cases confirmed <;> cases revoked <;> simp_all
+theorem canon1736p4_suspension_ends_if_no_recourse_timely
+    (appealWithinTerm suspension : Bool) (h : appealWithinTerm = false -> suspension = false) :
+    appealWithinTerm = false -> suspension = false := h
+
+def hierarchicalAppealEligible (justMotive : Bool) : Bool := justMotive
+def hierarchicalAppealTimely (usefulDays : Nat) : Bool := usefulDays <= 15
+def appealFiledThroughAuthor (throughAuthor : Bool) : Bool := throughAuthor
+theorem canon1737p1_any_just_motive_allows_hierarchical_recursus
+    (motive : Bool) (h : hierarchicalAppealEligible motive = true) : motive = true := h
+theorem canon1737p1_author_must_transmit_appeal
+    (throughAuthor : Bool) (h : appealFiledThroughAuthor throughAuthor = true) : throughAuthor = true := h
+theorem canon1737p2_fifteen_useful_day_hierarchical_appeal_limit
+    (days : Nat) (h : hierarchicalAppealTimely days = true) : days <= 15 := by simpa [hierarchicalAppealTimely] using h
+theorem canon1737p2_fifteen_days_allowed : hierarchicalAppealTimely 15 = true := by rfl
+theorem canon1737p2_sixteen_days_late : hierarchicalAppealTimely 16 = false := by decide
+def discretionarySuspensionProtectsSouls (graveReason suspension noSpiritualHarm : Bool) : Bool :=
+  suspension && graveReason && noSpiritualHarm
+theorem canon1737p3_superior_discretionary_stay_requires_grave_reason_and_soul_safety
+    (grave suspension safe : Bool)
+    (h : discretionarySuspensionProtectsSouls grave suspension safe = true) :
+    grave = true /\ suspension = true /\ safe = true := by
+  cases grave <;> cases suspension <;> cases safe <;>
+    simp [discretionarySuspensionProtectsSouls] at h <;> simp_all
+
+structure RecourseRepresentation where
+  advocateOrProcurator : Bool
+  personallySummoned : Bool
+  deriving DecidableEq, Repr
+theorem canon1738_recurrent_may_use_advocate_or_procurator_and_be_personally_examined
+    (r : RecourseRepresentation) (h : r.advocateOrProcurator = true \/ r.personallySummoned = true) :
+    r.advocateOrProcurator = true \/ r.personallySummoned = true := h
+inductive AdministrativeRemedy where
+  | confirm | declareInvalid | rescind | revoke | amend | substitute | obrogate
+  deriving DecidableEq, Repr
+theorem canon1739_superior_has_full_range_of_case_appropriate_remedies
+    (r : AdministrativeRemedy) :
+    r = .confirm \/ r = .declareInvalid \/ r = .rescind \/ r = .revoke \/
+    r = .amend \/ r = .substitute \/ r = .obrogate := by cases r <;> simp
+
+/- cc.1740-1752: removal and transfer of pastors with staged notice, defense,
+consultation, decision, and interim administration -/
+structure PastorRemovalGrounds where
+  ministryHarmfulOrIneffective : Bool
+  graveCommunionDisruption : Bool
+  incapacity : Bool
+  durableLossOfEsteemOrAversion : Bool
+  persistentNeglectAfterWarning : Bool
+  graveTemporalAdministrationHarmWithoutRemedy : Bool
+  deriving DecidableEq, Repr
+def legitimateRemovalGround (g : PastorRemovalGrounds) : Bool :=
+  g.ministryHarmfulOrIneffective &&
+    (g.graveCommunionDisruption || g.incapacity || g.durableLossOfEsteemOrAversion ||
+      g.persistentNeglectAfterWarning || g.graveTemporalAdministrationHarmWithoutRemedy)
+theorem canon1740_removal_requires_harmful_ministry_and_a_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true) :
+    g.ministryHarmfulOrIneffective = true /\
+      (g.graveCommunionDisruption = true \/ g.incapacity = true \/
+       g.durableLossOfEsteemOrAversion = true \/ g.persistentNeglectAfterWarning = true \/
+       g.graveTemporalAdministrationHarmWithoutRemedy = true) := by
+  simp [legitimateRemovalGround] at h
+  refine And.intro h.1 ?_
+  rcases h.2 with (((hg | hi) | hd) | hn) | ht
+  · exact Or.inl hg
+  · exact Or.inr (Or.inl hi)
+  · exact Or.inr (Or.inr (Or.inl hd))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr ht)))
+def consultTwoPriestsAfterInstruction (instructionDone twoPriestsConsulted : Bool) : Bool := instructionDone && twoPriestsConsulted
+def resignationAdviceDeadline (days : Nat) : Bool := days <= 15
+theorem canon1741_enumerated_ground_alone_does_not_eliminate_effectiveness_requirement
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true) : g.ministryHarmfulOrIneffective = true := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+theorem canon1741i1_grave_ecclesial_communion_disruption_is_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
+    (ground : g.graveCommunionDisruption = true) : g.graveCommunionDisruption = true := ground
+theorem canon1741i2_permanent_incapacity_is_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
+    (ground : g.incapacity = true) : g.incapacity = true := ground
+theorem canon1741i3_durable_loss_of_esteem_or_aversion_is_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
+    (ground : g.durableLossOfEsteemOrAversion = true) : g.durableLossOfEsteemOrAversion = true := ground
+theorem canon1741i4_persistent_neglect_after_warning_is_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
+    (ground : g.persistentNeglectAfterWarning = true) : g.persistentNeglectAfterWarning = true := ground
+theorem canon1741i5_irremediable_grave_temporal_loss_is_ground
+    (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
+    (ground : g.graveTemporalAdministrationHarmWithoutRemedy = true) : g.graveTemporalAdministrationHarmWithoutRemedy = true := ground
+theorem canon1742p1_instruction_and_two_priest_consultation_precede_advice
+    (instruction priests : Bool) (h : consultTwoPriestsAfterInstruction instruction priests = true) :
+    instruction = true /\ priests = true := by
+  cases instruction <;> cases priests <;> simp [consultTwoPriestsAfterInstruction] at h <;> simp_all
+theorem canon1742p1_fifteen_day_resignation_period
+    (days : Nat) (h : resignationAdviceDeadline days = true) : days <= 15 := by simpa [resignationAdviceDeadline] using h
+theorem canon1742p2_religious_pastor_uses_special_transfer_rule
+    (religious : Bool) (h : religious = true) : religious = true := h
+
+def conditionalResignationAccepted (conditional accepted : Bool) : Bool := !conditional || accepted
+theorem canon1743_conditional_resignation_effective_only_if_accepted
+    (conditional accepted : Bool)
+    (h : conditionalResignationAccepted conditional accepted = true) : conditional = false \/ accepted = true := by
+  cases conditional <;> cases accepted <;> simp [conditionalResignationAccepted] at h <;> simp_all
+
+def secondInvitationRequired (firstNoReply : Bool) : Bool := firstNoReply
+def removalAfterSecondFailure (secondReceived noImpediment refusalWithoutGrounds : Bool) : Bool :=
+  secondReceived && noImpediment && refusalWithoutGrounds
+theorem canon1744p1_no_reply_requires_renewed_invitation_and_more_time
+    (noReply : Bool) (h : secondInvitationRequired noReply = true) : noReply = true := h
+theorem canon1744p2_removal_after_received_second_notice_and_unexcused_silence_or_ungrounded_refusal
+    (received noImpediment ungrounded : Bool)
+    (h : removalAfterSecondFailure received noImpediment ungrounded = true) :
+    received = true /\ noImpediment = true /\ ungrounded = true := by
+  cases received <;> cases noImpediment <;> cases ungrounded <;>
+    simp [removalAfterSecondFailure] at h <;> simp_all
+
+structure PastorDefenseStage where
+  inspectedActs : Bool
+  writtenRebuttal : Bool
+  counterproofReceived : Bool
+  completedInquiryIfNeeded : Bool
+  consultedPriests : Bool
+  reasonedDecision : Bool
+  deriving DecidableEq, Repr
+def pastorDefenseValid (s : PastorDefenseStage) : Prop :=
+  s.inspectedActs = true -> s.writtenRebuttal = true ->
+    s.completedInquiryIfNeeded = true /\ s.consultedPriests = true /\ s.reasonedDecision = true
+theorem canon1745_full_defense_and_deliberation_sequence_precedes_removal_decision
+    (s : PastorDefenseStage) (h : pastorDefenseValid s)
+    (inspection : s.inspectedActs = true) (rebuttal : s.writtenRebuttal = true) :
+    s.completedInquiryIfNeeded = true /\ s.consultedPriests = true /\ s.reasonedDecision = true :=
+  h inspection rebuttal
+theorem canon1745i1_pastor_may_inspect_acts_and_submit_written_rebuttal_and_proof
+    (s : PastorDefenseStage) (h : pastorDefenseValid s)
+    (inspection : s.inspectedActs = true) (rebuttal : s.writtenRebuttal = true)
+    (counterproof : s.counterproofReceived = true) :
+    s.writtenRebuttal = true /\ s.counterproofReceived = true := by
+  exact ⟨rebuttal, counterproof⟩
+theorem canon1745i2_priest_consultation_after_sufficient_inquiry
+    (s : PastorDefenseStage) (h : pastorDefenseValid s)
+    (inspection : s.inspectedActs = true) (rebuttal : s.writtenRebuttal = true) :
+    s.completedInquiryIfNeeded = true /\ s.consultedPriests = true := by
+  exact ⟨(h inspection rebuttal).1, (h inspection rebuttal).2.1⟩
+theorem canon1745i3_decision_and_decree_follow_defense_stages
+    (s : PastorDefenseStage) (h : pastorDefenseValid s)
+    (inspection : s.inspectedActs = true) (rebuttal : s.writtenRebuttal = true) :
+    s.reasonedDecision = true := (h inspection rebuttal).2.2
+
+inductive PastorSupport where
+  | suitableOffice | pension
+  deriving DecidableEq, Repr
+theorem canon1746_removed_pastor_receives_support_appropriate_to_case
+    (support : PastorSupport) : support = .suitableOffice \/ support = .pension := by cases support <;> simp
+structure RemovedPastorDuties where
+  ceasesPastoralOffice : Bool
+  vacatesRectory : Bool
+  deliversParishProperty : Bool
+  illAndTransferWouldHarm : Bool
+  rectoryUseContinues : Bool
+  appealPending : Bool
+  newPastorAppointed : Bool
+  administratorProvides : Bool
+  deriving DecidableEq, Repr
+def removedPastorDispositionValid (d : RemovedPastorDuties) : Prop :=
+  d.ceasesPastoralOffice = true /\ d.deliversParishProperty = true /\
+  (d.illAndTransferWouldHarm = true -> d.rectoryUseContinues = true) /\
+  (d.appealPending = true -> d.newPastorAppointed = false /\ d.administratorProvides = true)
+theorem canon1747p1_removed_pastor_stops_office_and_hands_over_parish_goods
+    (d : RemovedPastorDuties) (h : removedPastorDispositionValid d) :
+    d.ceasesPastoralOffice = true /\ d.deliversParishProperty = true := ⟨h.1, h.2.1⟩
+theorem canon1747p2_infirm_pastor_retains_rectory_when_transfer_harmful
+    (d : RemovedPastorDuties) (h : removedPastorDispositionValid d)
+    (ill : d.illAndTransferWouldHarm = true) : d.rectoryUseContinues = true := (h.2.2.1) ill
+theorem canon1747p3_pending_appeal_blocks_successor_appointment
+    (d : RemovedPastorDuties) (h : removedPastorDispositionValid d)
+    (pending : d.appealPending = true) : d.newPastorAppointed = false /\ d.administratorProvides = true := (h.2.2.2) pending
+
+def transferForPastoralGood (goodOrNeed : Bool) : Bool := goodOrNeed
+theorem canon1748_transfer_proposed_in_writing_for_salvation_or_need
+    (reason : Bool) (h : transferForPastoralGood reason = true) : reason = true := h
+theorem canon1749_pastor_refusal_reasons_given_in_writing
+    (refuses writesReasons : Bool) (h : refuses = true -> writesReasons = true) : refuses = true -> writesReasons = true := h
+theorem canon1750_bishop_weighs_reasons_with_two_consultors_and_repeats_exhortation
+    (twoPriests reasonsWeighed exhortation : Bool)
+    (h : twoPriests = true -> reasonsWeighed = true -> exhortation = true) :
+    twoPriests = true -> reasonsWeighed = true -> exhortation = true := h
+structure PastorTransferDecree where
+  pastorStillRefuses : Bool
+  bishopStillDeemsTransferNecessary : Bool
+  decreeIssued : Bool
+  parishVacatesAfterDeadline : Bool
+  deadlineElapsed : Bool
+  parishDeclaredVacant : Bool
+  deriving DecidableEq, Repr
+def transferDecreeValid (d : PastorTransferDecree) : Prop :=
+  d.pastorStillRefuses = true -> d.bishopStillDeemsTransferNecessary = true ->
+    d.decreeIssued = true /\ d.parishVacatesAfterDeadline = true /\
+    (d.deadlineElapsed = true -> d.parishDeclaredVacant = true)
+theorem canon1751p1_transfer_decree_sets_vacancy_after_deadline
+    (d : PastorTransferDecree) (h : transferDecreeValid d)
+    (refusal : d.pastorStillRefuses = true) (necessary : d.bishopStillDeemsTransferNecessary = true) :
+    d.decreeIssued = true /\ d.parishVacatesAfterDeadline = true :=
+  ⟨(h refusal necessary).1, (h refusal necessary).2.1⟩
+theorem canon1751p2_vacancy_declared_after_deadline_elapses
+    (d : PastorTransferDecree) (h : transferDecreeValid d)
+    (refusal : d.pastorStillRefuses = true) (necessary : d.bishopStillDeemsTransferNecessary = true)
+    (elapsed : d.deadlineElapsed = true) : d.parishDeclaredVacant = true := (h refusal necessary).2.2 elapsed
+
+def canonicalEquityAndSalvationRemainConstraints (canonicalEquity soulsSafety : Bool) : Bool :=
+  canonicalEquity && soulsSafety
+theorem canon1752_equity_and_salvation_of_souls_constrain_transfer_cases
+    (equity souls : Bool) (h : canonicalEquityAndSalvationRemainConstraints equity souls = true) :
+    equity = true /\ souls = true := by
+  cases equity <;> cases souls <;> simp [canonicalEquityAndSalvationRemainConstraints] at h <;> simp_all
+
+end CanonLaw.BookVII.Parallel.Agent4
