@@ -420,10 +420,14 @@ theorem canon1692p3_civil_effects_case_is_referred_from_the_beginning
     civilEffects = true /\ permitted = true := by
   cases civilEffects <;> cases permitted <;> simp [civilEffectsReferredInitially] at h <;> simp_all
 
-def oralSeparationProcessDefault (ordinaryRequested : Bool) : Bool := !ordinaryRequested
+def ordinarySeparationProcessRequested (partyRequestsOrdinary promoterRequestsOrdinary : Bool) : Bool :=
+  partyRequestsOrdinary || promoterRequestsOrdinary
+def oralSeparationProcessDefault (partyRequestsOrdinary promoterRequestsOrdinary : Bool) : Bool :=
+  !ordinarySeparationProcessRequested partyRequestsOrdinary promoterRequestsOrdinary
 theorem canon1693p1_ordinary_process_request_prevents_oral_default
-    (requested : Bool) (h : oralSeparationProcessDefault requested = true) : requested = false := by
-  cases requested <;> simp [oralSeparationProcessDefault] at h <;> simp_all
+    (party promoter : Bool) (h : oralSeparationProcessDefault party promoter = true) :
+    party = false /\ promoter = false := by
+  cases party <;> cases promoter <;> simp [oralSeparationProcessDefault, ordinarySeparationProcessRequested] at h <;> simp_all
 
 def secondInstanceUsesSpecialMarriageAppealRule (ordinaryProcess appeal : Bool) : Bool := ordinaryProcess && appeal
 theorem canon1693p2_ordinary_case_appeal_enters_second_instance_procedure
@@ -456,10 +460,25 @@ theorem canon1697_opposing_spouse_consent_is_not_a_petition_prerequisite
 
 def apostolicSeeDeterminesFacts (authorityIsApostolicSee : Bool) : Bool := authorityIsApostolicSee
 def popeGrantsDispensation (authorityIsRomanPontiff : Bool) : Bool := authorityIsRomanPontiff
+inductive MatrimonialDispensationAuthority where
+  | apostolicSee | romanPontiff | diocesanBishop | tribunal
+  deriving DecidableEq, Repr
+def mayDetermineInconsummationFacts (authority : MatrimonialDispensationAuthority) : Bool :=
+  match authority with | .apostolicSee => true | _ => false
+def mayGrantNonconsummationDispensation (authority : MatrimonialDispensationAuthority) : Bool :=
+  match authority with | .romanPontiff => true | _ => false
 theorem canon1698p1_fact_and_just_cause_reserved_to_apostolic_see
     (authority : Bool) (h : apostolicSeeDeterminesFacts authority = true) : authority = true := h
 theorem canon1698p2_grant_is_by_roman_pontiff
     (authority : Bool) (h : popeGrantsDispensation authority = true) : authority = true := h
+theorem canon1698p1_only_apostolic_see_determines_fact
+    (authority : MatrimonialDispensationAuthority)
+    (h : mayDetermineInconsummationFacts authority = true) : authority = .apostolicSee := by
+  cases authority <;> simp [mayDetermineInconsummationFacts] at h <;> simp_all
+theorem canon1698p2_only_roman_pontiff_grants_dispensation
+    (authority : MatrimonialDispensationAuthority)
+    (h : mayGrantNonconsummationDispensation authority = true) : authority = .romanPontiff := by
+  cases authority <;> simp [mayGrantNonconsummationDispensation] at h <;> simp_all
 
 def domicileBishopCanReceive (bishopHasOratorDomicile : Bool) : Bool := bishopHasOratorDomicile
 def petitionFoundationEstablished (foundation : Bool) : Bool := foundation
@@ -629,6 +648,9 @@ theorem canon1707p2_absence_alone_never_establishes_death
     presumedDeathCanRelease record investigation ((witnessEvidence || reputationOrSigns) && moralCertainty) = false := by
   rcases noRecordAndAbsentOnly with ⟨r, w, f⟩
   simp [presumedDeathCanRelease, r, w, f]
+theorem canon1707p1_long_absence_without_episcopal_declaration_does_not_release
+    (moralCertainty : Bool) : presumedDeathCanRelease false false moralCertainty = false := by
+  cases moralCertainty <;> rfl
 theorem canon1707p3_uncertain_complex_case_triggers_consultation
     (uncertain complex consulted : Bool)
     (h : uncertain && complex && consulted = true) : consulted = true := by
