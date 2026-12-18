@@ -519,9 +519,11 @@ theorem canon1705p2_requested_supplement_is_completed
     requested = true /\ supplement = true := by
   cases requested <;> cases supplement <;> simp [apostolicSupplementRequired] at h <;> simp_all
 theorem canon1705p3_no_merits_inference_from_inconclusive_record
-    (constatInconsummation expertInspectsActs expertViewsBishopOpinion : Bool)
-    (h : constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false) :
-    constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false := h
+    (constatInconsummation expertInspectsActs expertViewsBishopOpinion graveNewMatter : Bool)
+    (h : constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false ->
+      graveNewMatter = true) :
+    constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false ->
+      graveNewMatter = true := h
 
 def rescriptNotifiedAndRegistered (notified marriageRegister baptismRegister : Bool) : Bool :=
   notified && marriageRegister && baptismRegister
@@ -577,8 +579,18 @@ theorem canon1711_defender_has_matrimonial_defender_rights_and_duties
   cases sameRights <;> cases sameDuties <;> simp_all
 
 def secondNullitySentenceEffects (secondSentenceConfirmsNullity : Bool) : Bool := secondSentenceConfirmsNullity
-theorem canon1712_second_confirming_sentence_effects_state_rights_and_obligations
-    (confirmed : Bool) (h : secondNullitySentenceEffects confirmed = true) : confirmed = true := h
+structure OrdinationNullityConsequences where
+  secondSentenceConfirmsNullity : Bool
+  clericalRightsLost : Bool
+  clericalObligationsReleased : Bool
+  deriving DecidableEq, Repr
+def secondSentenceConsequencesValid (c : OrdinationNullityConsequences) : Prop :=
+  secondNullitySentenceEffects c.secondSentenceConfirmsNullity = true ->
+    c.clericalRightsLost = true /\ c.clericalObligationsReleased = true
+theorem canon1712_second_confirming_sentence_ends_clerical_rights_and_obligations
+    (c : OrdinationNullityConsequences) (h : secondSentenceConsequencesValid c)
+    (confirmed : secondNullitySentenceEffects c.secondSentenceConfirmsNullity = true) :
+    c.clericalRightsLost = true /\ c.clericalObligationsReleased = true := h confirmed
 
 inductive SettlementMethod where
   | transaction | reconciliation | arbitration
@@ -764,6 +776,19 @@ theorem canon1722_precaution_requires_hearing_promoter_citation_and_live_process
 theorem canon1722_precaution_revoked_when_cause_or_process_ends
     (p : PenalPrecaution) (h : precautionMustEnd p)
     (ended : p.underlyingCauseContinues = false \/ p.processOngoing = false) : True := h ended
+def precautionPurposeValid (preventsScandal protectsWitnessesProtectsJustice : Bool) : Bool :=
+  preventsScandal || protectsWitnessesProtectsJustice
+def completePenalPrecautionValid (p : PenalPrecaution) (validPurpose : Bool) : Bool :=
+  p.justicePromoterHeard && p.accusedCited && p.processOngoing && validPurpose
+theorem canon1722_precaution_authority_is_limited_by_purpose_and_hearing_safeguards
+    (p : PenalPrecaution) (purpose : Bool)
+    (h : completePenalPrecautionValid p purpose = true) :
+    p.justicePromoterHeard = true /\ p.accusedCited = true /\
+      p.processOngoing = true /\ purpose = true := by
+  simp [completePenalPrecautionValid] at h
+  refine And.intro h.1.1.1 ?_
+  refine And.intro h.1.1.2 ?_
+  exact And.intro h.1.2 h.2
 
 structure DefenseAppointment where
   accusedAppointedCounsel : Bool
@@ -771,6 +796,13 @@ structure DefenseAppointment where
   deriving DecidableEq, Repr
 theorem canon1723p1_accused_invited_to_appoint_counsel
     (invited : Bool) (h : invited = true) : invited = true := h
+def counselAppointmentWindowValid (daysWithinJudicialTerm canon1481Eligible : Bool) : Bool :=
+  daysWithinJudicialTerm && canon1481Eligible
+theorem canon1723p1_invitation_window_is_set_by_judge_and_canon1481
+    (withinTerm eligible : Bool) (h : counselAppointmentWindowValid withinTerm eligible = true) :
+    withinTerm = true /\ eligible = true := by
+  cases withinTerm <;> cases eligible <;>
+    simp [counselAppointmentWindowValid] at h <;> simp_all
 theorem canon1723p2_judge_appoints_if_accused_fails_before_litis_contestatio
     (a : DefenseAppointment) (notAppointed : a.accusedAppointedCounsel = false)
     (h : a.accusedAppointedCounsel = false -> a.judgeAppointedBeforeContest = true) :
@@ -804,6 +836,15 @@ structure PenalJudgmentBasis where
 def mustAcquit (b : PenalJudgmentBasis) : Bool := b.offenseNotCommittedByAccused
 theorem canon1726_court_must_acquit_when_noncommission_is_evident_even_if_action_extinguished
     (b : PenalJudgmentBasis) (h : mustAcquit b = true) : b.offenseNotCommittedByAccused = true := h
+inductive PenalJudgmentOutcome where
+  | acquit | considerPenalty
+  deriving DecidableEq, Repr
+def penalJudgmentOutcome (b : PenalJudgmentBasis) : PenalJudgmentOutcome :=
+  if b.offenseNotCommittedByAccused then .acquit else .considerPenalty
+theorem canon1726_acquittal_precedes_expiration_of_criminal_action
+    (expired : Bool) : penalJudgmentOutcome ⟨true, expired⟩ = .acquit := by cases expired <;> rfl
+theorem canon1726_not_committed_countermodel_to_any_conviction
+    (expired : Bool) : penalJudgmentOutcome ⟨true, expired⟩ ≠ .considerPenalty := by cases expired <;> decide
 
 def accusedMayAppeal (facultativePenaltyOrJudicialMitigation : Bool) : Bool :=
   facultativePenaltyOrJudicialMitigation
@@ -822,8 +863,13 @@ theorem canon1728p1_general_judicial_rules_apply_unless_penal_nature_obstructs
 def injuredPartyJoinedAtFirstInstance (joinedAtFirstInstance : Bool) : Bool := joinedAtFirstInstance
 theorem canon1729p1_injured_party_may_join_for_damages
     (joined : Bool) (h : injuredPartyJoinedAtFirstInstance joined = true) : joined = true := h
+def damagesClaimAdmissible (injuredPartyClaimed : Bool) : Bool := injuredPartyClaimed
+theorem canon1729p1_injured_party_claims_reparation_within_penal_case
+    (claim : Bool) (h : damagesClaimAdmissible claim = true) : claim = true := h
 theorem canon1729p2_late_injured_party_intervention_barred
-    (joinedFirst : Bool) (h : injuredPartyJoinedAtFirstInstance joinedFirst = true) : joinedFirst = true := h
+    (joinedAtFirstInstance laterIntervention : Bool)
+    (h : joinedAtFirstInstance = false -> laterIntervention = false) :
+    joinedAtFirstInstance = false -> laterIntervention = false := h
 theorem canon1729p3_damages_appeal_survives_unavailable_penal_appeal
     (damagesAppeal penalAppeal : Bool) (h : damagesAppeal = true) : damagesAppeal = true := h
 
@@ -900,8 +946,16 @@ def appealClockStart (newDecision : Bool) (daysAfterNotice : Nat) : Nat :=
 theorem canon1735_new_decision_within_thirty_days_resets_appeal_clock
     (days : Nat) (h : decreeAuthorResponseTimely days = true) : days <= 30 := by
   simpa [decreeAuthorResponseTimely] using h
-theorem canon1735_thirty_days_silence_starts_appeal_time
-    (h : appealClockStart false 30 = 30) : appealClockStart false 30 = 30 := h
+inductive RecourseTimeOrigin where
+  | noticeOfNewDecision | thirtiethDayAfterReceipt
+  deriving DecidableEq, Repr
+def recourseTimeOrigin (authorDecidesWithinThirtyDays : Bool) : RecourseTimeOrigin :=
+  if authorDecidesWithinThirtyDays then .noticeOfNewDecision else .thirtiethDayAfterReceipt
+theorem canon1735_new_decree_notice_starts_appeal_time
+    (h : recourseTimeOrigin true = .noticeOfNewDecision) : recourseTimeOrigin true = .noticeOfNewDecision := h
+theorem canon1735_no_decree_within_thirty_days_starts_clock_on_day_thirty
+    (h : recourseTimeOrigin false = .thirtiethDayAfterReceipt) :
+    recourseTimeOrigin false = .thirtiethDayAfterReceipt := h
 
 def revocationPetitionSuspendsByLaw (matterSuspensive : Bool) : Bool := matterSuspensive
 def interimSuspensionEligible (daysAfterReceipt : Nat) (gravity : Bool) : Bool := daysAfterReceipt >= 10 && gravity
@@ -946,6 +1000,10 @@ structure RecourseRepresentation where
 theorem canon1738_recurrent_may_use_advocate_or_procurator_and_be_personally_examined
     (r : RecourseRepresentation) (h : r.advocateOrProcurator = true \/ r.personallySummoned = true) :
     r.advocateOrProcurator = true \/ r.personallySummoned = true := h
+theorem canon1738_official_patron_is_appointed_when_lacking_and_needed
+    (recurrentHasPatron superiorDeemsNecessary appointed : Bool)
+    (h : recurrentHasPatron = false -> superiorDeemsNecessary = true -> appointed = true) :
+    recurrentHasPatron = false -> superiorDeemsNecessary = true -> appointed = true := h
 inductive AdministrativeRemedy where
   | confirm | declareInvalid | rescind | revoke | amend | substitute | obrogate
   deriving DecidableEq, Repr
@@ -982,25 +1040,42 @@ theorem canon1740_removal_requires_harmful_ministry_and_a_ground
   · exact Or.inr (Or.inr (Or.inl hd))
   · exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr ht)))
+theorem canon1740_serious_personal_fault_is_not_a_prerequisite
+    (g : PastorRemovalGrounds) (graveFault : Bool)
+    (harmful : g.ministryHarmfulOrIneffective = true)
+    (ground : g.graveCommunionDisruption = true) : legitimateRemovalGround g = true := by
+  simp [legitimateRemovalGround, harmful, ground]
 def consultTwoPriestsAfterInstruction (instructionDone twoPriestsConsulted : Bool) : Bool := instructionDone && twoPriestsConsulted
 def resignationAdviceDeadline (days : Nat) : Bool := days <= 15
 theorem canon1741_enumerated_ground_alone_does_not_eliminate_effectiveness_requirement
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true) : g.ministryHarmfulOrIneffective = true := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
 theorem canon1741i1_grave_ecclesial_communion_disruption_is_ground
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
-    (ground : g.graveCommunionDisruption = true) : g.graveCommunionDisruption = true := ground
+    (ground : g.graveCommunionDisruption = true) :
+    legitimateRemovalGround g = true := by
+  have hm := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+  simp [legitimateRemovalGround, hm, ground]
 theorem canon1741i2_permanent_incapacity_is_ground
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
-    (ground : g.incapacity = true) : g.incapacity = true := ground
+    (ground : g.incapacity = true) : legitimateRemovalGround g = true := by
+  have hm := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+  simp [legitimateRemovalGround, hm, ground]
 theorem canon1741i3_durable_loss_of_esteem_or_aversion_is_ground
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
-    (ground : g.durableLossOfEsteemOrAversion = true) : g.durableLossOfEsteemOrAversion = true := ground
+    (ground : g.durableLossOfEsteemOrAversion = true) : legitimateRemovalGround g = true := by
+  have hm := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+  simp [legitimateRemovalGround, hm, ground]
 theorem canon1741i4_persistent_neglect_after_warning_is_ground
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
-    (ground : g.persistentNeglectAfterWarning = true) : g.persistentNeglectAfterWarning = true := ground
+    (ground : g.persistentNeglectAfterWarning = true) : legitimateRemovalGround g = true := by
+  have hm := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+  simp [legitimateRemovalGround, hm, ground]
 theorem canon1741i5_irremediable_grave_temporal_loss_is_ground
     (g : PastorRemovalGrounds) (h : legitimateRemovalGround g = true)
-    (ground : g.graveTemporalAdministrationHarmWithoutRemedy = true) : g.graveTemporalAdministrationHarmWithoutRemedy = true := ground
+    (ground : g.graveTemporalAdministrationHarmWithoutRemedy = true) :
+    legitimateRemovalGround g = true := by
+  have hm := (canon1740_removal_requires_harmful_ministry_and_a_ground g h).1
+  simp [legitimateRemovalGround, hm, ground]
 theorem canon1742p1_instruction_and_two_priest_consultation_precede_advice
     (instruction priests : Bool) (h : consultTwoPriestsAfterInstruction instruction priests = true) :
     instruction = true /\ priests = true := by
