@@ -884,15 +884,19 @@ structure PenalPrecaution where
   deriving DecidableEq, Repr
 def precautionPermitted (p : PenalPrecaution) : Prop :=
   p.justicePromoterHeard = true -> p.accusedCited = true -> p.processOngoing = true
-def precautionMustEnd (p : PenalPrecaution) : Prop :=
-  p.underlyingCauseContinues = false \/ p.processOngoing = false -> True
+def precautionMustEnd (p : PenalPrecaution) : Bool :=
+  !p.underlyingCauseContinues || !p.processOngoing
 theorem canon1722_precaution_requires_hearing_promoter_citation_and_live_process
     (p : PenalPrecaution) (h : precautionPermitted p)
     (promoter : p.justicePromoterHeard = true) (citation : p.accusedCited = true) :
     p.processOngoing = true := h promoter citation
 theorem canon1722_precaution_revoked_when_cause_or_process_ends
-    (p : PenalPrecaution) (h : precautionMustEnd p)
-    (ended : p.underlyingCauseContinues = false \/ p.processOngoing = false) : True := h ended
+    (p : PenalPrecaution)
+    (ended : p.underlyingCauseContinues = false \/ p.processOngoing = false) :
+    precautionMustEnd p = true := by
+  rcases ended with cause | process
+  · simp [precautionMustEnd, cause]
+  · simp [precautionMustEnd, process]
 def precautionPurposeValid (preventsScandal protectsWitnessesProtectsJustice : Bool) : Bool :=
   preventsScandal || protectsWitnessesProtectsJustice
 def completePenalPrecautionValid (p : PenalPrecaution) (validPurpose : Bool) : Bool :=
@@ -913,6 +917,20 @@ structure DefenseAppointment where
   deriving DecidableEq, Repr
 theorem canon1723p1_accused_invited_to_appoint_counsel
     (invited : Bool) (h : invited = true) : invited = true := h
+structure PenalCitationCounselNotice where
+  accusedCited : Bool
+  invitedToAppointAdvocate : Bool
+  judgeSetTerm : Bool
+  can1481AppointmentEligibility : Bool
+  deriving DecidableEq, Repr
+def counselInvitationValid (n : PenalCitationCounselNotice) : Prop :=
+  n.accusedCited = true -> n.invitedToAppointAdvocate = true /\
+    n.judgeSetTerm = true /\ n.can1481AppointmentEligibility = true
+theorem canon1723p1_citation_gives_lawful_counsel_invitation_window
+    (n : PenalCitationCounselNotice) (h : counselInvitationValid n)
+    (cited : n.accusedCited = true) :
+    n.invitedToAppointAdvocate = true /\ n.judgeSetTerm = true /\
+      n.can1481AppointmentEligibility = true := h cited
 def counselAppointmentWindowValid (daysWithinJudicialTerm canon1481Eligible : Bool) : Bool :=
   daysWithinJudicialTerm && canon1481Eligible
 theorem canon1723p1_invitation_window_is_set_by_judge_and_canon1481
@@ -980,9 +998,11 @@ def accusedMayAppeal (facultativePenaltyOrJudicialMitigation : Bool) : Bool :=
   facultativePenaltyOrJudicialMitigation
 def promoterMayAppeal (scandalOrJusticeUnremedied : Bool) : Bool := scandalOrJusticeUnremedied
 theorem canon1727p1_accused_retains_appeal_from_lenient_disposition
-    (basis : Bool) (h : accusedMayAppeal basis = true) : basis = true := h
+    (optionalPenaltyOrMitigatingCanonsApplied : Bool) :
+    accusedMayAppeal optionalPenaltyOrMitigatingCanonsApplied = optionalPenaltyOrMitigatingCanonsApplied := by rfl
 theorem canon1727p2_promoter_appeals_if_scandal_or_justice_unrepaired
-    (basis : Bool) (h : promoterMayAppeal basis = true) : basis = true := h
+    (scandalRepairOrJusticeRestorationNeeded : Bool) :
+    promoterMayAppeal scandalRepairOrJusticeRestorationNeeded = scandalRepairOrJusticeRestorationNeeded := by rfl
 
 def accusedMustConfessOrSwear : Bool := false
 theorem canon1728p2_no_compelled_confession_or_oath : accusedMustConfessOrSwear = false := by rfl
@@ -993,13 +1013,28 @@ theorem canon1728p1_general_judicial_rules_apply_unless_penal_nature_obstructs
 def injuredPartyJoinedAtFirstInstance (joinedAtFirstInstance : Bool) : Bool := joinedAtFirstInstance
 theorem canon1729p1_injured_party_may_join_for_damages
     (joined : Bool) (h : injuredPartyJoinedAtFirstInstance joined = true) : joined = true := h
+structure InjuredPartyDamagesClaim where
+  claimantIsInjuredParty : Bool
+  joinedAtFirstInstance : Bool
+  damageArisesFromAllegedDelict : Bool
+  deriving DecidableEq, Repr
+def damagesClaimMayJoinPenalCase (c : InjuredPartyDamagesClaim) : Bool :=
+  c.claimantIsInjuredParty && c.joinedAtFirstInstance && c.damageArisesFromAllegedDelict
+theorem canon1729p1_joint_damages_claim_requires_injured_party_first_instance_and_delict
+    (c : InjuredPartyDamagesClaim) (h : damagesClaimMayJoinPenalCase c = true) :
+    c.claimantIsInjuredParty = true /\ c.joinedAtFirstInstance = true /\
+      c.damageArisesFromAllegedDelict = true := by
+  simp [damagesClaimMayJoinPenalCase] at h
+  exact And.intro h.left.left (And.intro h.left.right h.right)
 def damagesClaimAdmissible (injuredPartyClaimed : Bool) : Bool := injuredPartyClaimed
 theorem canon1729p1_injured_party_claims_reparation_within_penal_case
     (claim : Bool) (h : damagesClaimAdmissible claim = true) : claim = true := h
 theorem canon1729p2_late_injured_party_intervention_barred
     (joinedAtFirstInstance laterIntervention : Bool)
-    (h : joinedAtFirstInstance = false -> laterIntervention = false) :
-    joinedAtFirstInstance = false -> laterIntervention = false := h
+    (h : laterIntervention = true -> joinedAtFirstInstance = true) :
+    laterIntervention = true -> joinedAtFirstInstance = true := h
+theorem canon1729p2_no_first_instance_intervention_blocks_later_joining :
+    damagesClaimMayJoinPenalCase ⟨true, false, true⟩ = false := by rfl
 theorem canon1729p3_damages_appeal_survives_unavailable_penal_appeal
     (damagesAppeal penalAppeal : Bool) (h : damagesAppeal = true) : damagesAppeal = true := h
 inductive DamagesAppealDisposition where
@@ -1021,10 +1056,27 @@ theorem canon1730p2_deferred_damages_decided_despite_penal_appeal_or_acquittal
     (deferred penalPending accusedAcquitted repairObligation : Bool)
     (h : deferred = true -> (penalPending = true \/ accusedAcquitted = true) -> repairObligation = true) :
     deferred = true -> (penalPending = true \/ accusedAcquitted = true) -> repairObligation = true := h
+def damagesCourtMustProceedAfterPenalJudgment (delayed penalJudgmentIssued : Bool) : Bool :=
+  delayed && penalJudgmentIssued
+theorem canon1730p2_delay_ends_after_penal_definitive_sentence
+    (delayed : Bool) (h : damagesCourtMustProceedAfterPenalJudgment delayed true = true) : delayed = true := by
+  simpa [damagesCourtMustProceedAfterPenalJudgment] using h
+def delayedDamagesProceedingPermitted
+    (delayed finalPenalSentenceStillOnAppeal defendantAcquitted civilRepairObligation : Bool) : Bool :=
+  delayed && (finalPenalSentenceStillOnAppeal || defendantAcquitted) && civilRepairObligation
+theorem canon1730p2_civil_repair_proceeds_during_appeal_or_after_nonexculpatory_acquittal
+    (delayed pending acquitted repair : Bool)
+    (h : delayedDamagesProceedingPermitted delayed pending acquitted repair = true) :
+    delayed = true /\ (pending = true \/ acquitted = true) /\ repair = true := by
+  cases delayed <;> cases pending <;> cases acquitted <;> cases repair <;>
+    simp [delayedDamagesProceedingPermitted] at h <;> simp_all
 theorem canon1731_penal_sentence_does_not_create_injured_party_civil_right_absent_intervention
     (partyIntervened civilRightFromPenalSentence : Bool)
     (h : partyIntervened = false -> civilRightFromPenalSentence = false) :
     partyIntervened = false -> civilRightFromPenalSentence = false := h
+def penalSentenceCreatesCivilRight (injuredPartyIntervened : Bool) : Bool := injuredPartyIntervened
+theorem canon1731_resJudicata_does_not_create_right_for_nonintervening_injured_party
+    (sentenceResJudicata : Bool) : penalSentenceCreatesCivilRight false = false := by rfl
 
 /- cc.1732-1739: administrative recourse workflow -/
 def decreeIsExternalAdministrativeAct (external singular : Bool) : Bool := external && singular
