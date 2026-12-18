@@ -1,8 +1,8 @@
 {
   "agent": "book7-agent-3",
   "checkpoint_commit": "3d64ceb5b762984f5192ac5e83093daa64d923f6",
-  "assignment_count": 164,
-  "assignment_description": "Appeal effects in cc.1636-1645 and all separately registered/archived matrimonial process witnesses (cc.1670-1691). Plus 20 transferred review/formalization rows from Agent4, implemented only in Agent3-owned supplement files.",
+  "assignment_count": 158,
+  "assignment_description": "Appeal effects in cc.1636-1645 and all separately registered/archived matrimonial process witnesses (cc.1670-1691). Plus 20 transferred review/formalization rows from Agent4, implemented only in Agent3-owned supplement files. Excludes 6 unresolved archive-span IDs transferred to Agent1; completed c.1641 item-4 recovery retained.",
   "stable_ids": [
     "CIC:1636:p1@archive-7eb4bdf06c28",
     "CIC:1636:p2@archive-7eb4bdf06c28",
@@ -64,8 +64,6 @@
     "CIC:1674:p3@CIC:1674:whole:mitis_iudex_2015",
     "CIC:1674:p3@archive-7eb4bdf06c28",
     "CIC:1675:main@archive-7eb4bdf06c28",
-    "CIC:1675:p1@archive-unspanned",
-    "CIC:1675:p2@archive-unspanned",
     "CIC:1676:p1@CIC:1676:whole:mitis_iudex_2015",
     "CIC:1676:p1@archive-7eb4bdf06c28",
     "CIC:1676:p2@CIC:1676:whole:mitis_iudex_2015",
@@ -84,8 +82,6 @@
     "CIC:1677:p1i2@archive-7eb4bdf06c28",
     "CIC:1677:p2@CIC:1677:whole:mitis_iudex_2015",
     "CIC:1677:p2@archive-7eb4bdf06c28",
-    "CIC:1677:p3@archive-unspanned",
-    "CIC:1677:p4@archive-unspanned",
     "CIC:1678:p1@CIC:1678:whole:mitis_iudex_2015",
     "CIC:1678:p1@archive-7eb4bdf06c28",
     "CIC:1678:p2@CIC:1678:whole:mitis_iudex_2015",
@@ -122,8 +118,6 @@
     "CIC:1684:maini2@archive-7eb4bdf06c28",
     "CIC:1684:maini3@CIC:1684:whole:mitis_iudex_2015",
     "CIC:1684:maini3@archive-7eb4bdf06c28",
-    "CIC:1684:p1@archive-unspanned",
-    "CIC:1684:p2@archive-unspanned",
     "CIC:1685:main@CIC:1685:whole:mitis_iudex_2015",
     "CIC:1685:main@archive-7eb4bdf06c28",
     "CIC:1686:main@CIC:1686:whole:mitis_iudex_2015",
@@ -1414,62 +1408,6 @@
       "assigned_to": "book7-agent-3"
     },
     {
-      "stable_id": "CIC:1675:p1@archive-unspanned",
-      "canon": 1675,
-      "clause": "p1",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1675.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
-      "stable_id": "CIC:1675:p2@archive-unspanned",
-      "canon": 1675,
-      "clause": "p2",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1675.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
       "stable_id": "CIC:1676:p1@archive-7eb4bdf06c28",
       "canon": 1676,
       "clause": "p1",
@@ -1710,62 +1648,6 @@
         "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
-      "stable_id": "CIC:1677:p3@archive-unspanned",
-      "canon": 1677,
-      "clause": "p3",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1677.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
-      "stable_id": "CIC:1677:p4@archive-unspanned",
-      "canon": 1677,
-      "clause": "p4",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1677.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
       "assigned_to": "book7-agent-3"
     },
     {
@@ -2279,62 +2161,6 @@
         "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
-      "stable_id": "CIC:1684:p1@archive-unspanned",
-      "canon": 1684,
-      "clause": "p1",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1684.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
-    },
-    {
-      "stable_id": "CIC:1684:p2@archive-unspanned",
-      "canon": 1684,
-      "clause": "p2",
-      "version_track": "pinned_archive_page_witness",
-      "status": "unstarted",
-      "latin_text": null,
-      "english_text": null,
-      "source_reference": {
-        "url": null,
-        "sha256": null,
-        "coordinate": null,
-        "start": null,
-        "end": null,
-        "clause_text_sha256": null,
-        "source_transcription_status": "no_unique_exact_clause_span",
-        "alignment_status": null,
-        "source_version": null
-      },
-      "lean_module": "CanonLaw/BookVII/Canon1684.lean",
-      "lean_declarations": [],
-      "outstanding_requirements": [
-        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
-      ],
-      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
       "assigned_to": "book7-agent-3"
     },
     {

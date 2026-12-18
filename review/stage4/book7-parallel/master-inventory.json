@@ -14,9 +14,9 @@
     "complete": 208
   },
   "assignment_counts": {
-    "book7-agent-1": 189,
+    "book7-agent-1": 195,
     "book7-agent-2": 192,
-    "book7-agent-3": 164,
+    "book7-agent-3": 158,
     "book7-agent-4": 33
   },
   "clauses": [
@@ -15178,10 +15178,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1675:p2@archive-unspanned",
@@ -15206,10 +15207,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1676:p1@archive-7eb4bdf06c28",
@@ -15477,10 +15479,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1677:p4@archive-unspanned",
@@ -15505,10 +15508,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1678:p1@archive-7eb4bdf06c28",
@@ -16046,10 +16050,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1684:p2@archive-unspanned",
@@ -16074,10 +16079,11 @@
       "lean_declarations": [],
       "outstanding_requirements": [
         "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery"
       ],
       "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
-      "assigned_to": "book7-agent-3"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1685:main@archive-7eb4bdf06c28",

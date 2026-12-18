@@ -1,8 +1,8 @@
 {
   "agent": "book7-agent-1",
   "checkpoint_commit": "3d64ceb5b762984f5192ac5e83093daa64d923f6",
-  "assignment_count": 189,
-  "assignment_description": "Tribunal jurisdiction, organization, parties, advocates, procurators, and early contentious process (cc.1400-1516). Plus 2 transferred source-blocked rows from Agent2 in Agent1-owned supplement files. Plus 19 transferred recourse/transfer rows from Agent4 in Agent1Supplement.lean. Plus 24 transferred c.1741-1752 recourse/transfer rows from Agent4 in Agent1Supplement.lean.",
+  "assignment_count": 195,
+  "assignment_description": "Tribunal jurisdiction, organization, parties, advocates, procurators, and early contentious process (cc.1400-1516). Plus 2 transferred source-blocked rows from Agent2 in Agent1-owned supplement files. Plus 19 transferred recourse/transfer rows from Agent4 in Agent1Supplement.lean. Plus 24 transferred c.1741-1752 recourse/transfer rows from Agent4 in Agent1Supplement.lean. Plus 6 archive-unspanned rows transferred from Agent3 for exact source recovery in Agent1Supplement.",
   "stable_ids": [
     "CIC:1400:p1@archive-7eb4bdf06c28",
     "CIC:1400:p1i1@archive-7eb4bdf06c28",
@@ -150,6 +150,12 @@
     "CIC:1515:main@archive-7eb4bdf06c28",
     "CIC:1572:maini4@archive-unspanned",
     "CIC:1622:maini6@archive-unspanned",
+    "CIC:1675:p1@archive-unspanned",
+    "CIC:1675:p2@archive-unspanned",
+    "CIC:1677:p3@archive-unspanned",
+    "CIC:1677:p4@archive-unspanned",
+    "CIC:1684:p1@archive-unspanned",
+    "CIC:1684:p2@archive-unspanned",
     "CIC:1732:main@archive-7eb4bdf06c28",
     "CIC:1733:p1@archive-7eb4bdf06c28",
     "CIC:1733:p2@archive-7eb4bdf06c28",
@@ -5388,6 +5394,186 @@
         "Transferred to Agent1; retain Agent4 draft only"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1675:p1@archive-unspanned",
+      "canon": 1675,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1675.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1675:p2@archive-unspanned",
+      "canon": 1675,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1675.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1677:p3@archive-unspanned",
+      "canon": 1677,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1677.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1677:p4@archive-unspanned",
+      "canon": 1677,
+      "clause": "p4",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1677.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1684:p1@archive-unspanned",
+      "canon": 1684,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1684.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1684:p2@archive-unspanned",
+      "canon": 1684,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": null,
+      "english_text": null,
+      "source_reference": {
+        "url": null,
+        "sha256": null,
+        "coordinate": null,
+        "start": null,
+        "end": null,
+        "clause_text_sha256": null,
+        "source_transcription_status": "no_unique_exact_clause_span",
+        "alignment_status": null,
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1684.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Recover a unique exact clause span from the pinned local source witness; do not infer offsets.",
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for exact source-span recovery; do not infer absent Latin text",
+        "Transferred to Agent1 for exact source recovery; preserve blocker history"
+      ],
+      "source_or_mapping_blocker": "No unique exact Latin clause span was recovered from the pinned witness.",
       "assigned_to": "book7-agent-1"
     }
   ],
