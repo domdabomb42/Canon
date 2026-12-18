@@ -14,10 +14,10 @@
     "complete": 208
   },
   "assignment_counts": {
-    "book7-agent-1": 165,
+    "book7-agent-1": 189,
     "book7-agent-2": 192,
     "book7-agent-3": 164,
-    "book7-agent-4": 57
+    "book7-agent-4": 33
   },
   "clauses": [
     {
@@ -19134,10 +19134,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1741:maini1@archive-7eb4bdf06c28",
@@ -19161,10 +19162,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1741:maini2@archive-7eb4bdf06c28",
@@ -19188,10 +19190,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1741:maini3@archive-7eb4bdf06c28",
@@ -19215,10 +19218,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1741:maini4@archive-7eb4bdf06c28",
@@ -19242,10 +19246,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1741:maini5@archive-7eb4bdf06c28",
@@ -19269,10 +19274,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1741.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1742:p1@archive-7eb4bdf06c28",
@@ -19324,10 +19330,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1742.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1743:main@archive-7eb4bdf06c28",
@@ -19351,10 +19358,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1743.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1744:p1@archive-7eb4bdf06c28",
@@ -19378,10 +19386,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1744.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1744:p2@archive-7eb4bdf06c28",
@@ -19405,10 +19414,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1744.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1745:main@archive-7eb4bdf06c28",
@@ -19432,10 +19442,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1745.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1745:maini1@archive-7eb4bdf06c28",
@@ -19459,10 +19470,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1745.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1745:maini2@archive-7eb4bdf06c28",
@@ -19486,10 +19498,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1745.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1745:maini3@archive-7eb4bdf06c28",
@@ -19513,10 +19526,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1745.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1746:main@archive-7eb4bdf06c28",
@@ -19540,10 +19554,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1746.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1747:p1@archive-7eb4bdf06c28",
@@ -19567,10 +19582,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1747.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1747:p2@archive-7eb4bdf06c28",
@@ -19594,10 +19610,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1747.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1747:p3@archive-7eb4bdf06c28",
@@ -19621,10 +19638,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1747.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1748:main@archive-7eb4bdf06c28",
@@ -19648,10 +19666,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1748.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1749:main@archive-7eb4bdf06c28",
@@ -19675,10 +19694,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1749.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1750:main@archive-7eb4bdf06c28",
@@ -19702,10 +19722,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1750.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1751:p1@archive-7eb4bdf06c28",
@@ -19729,10 +19750,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1751.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1751:p2@archive-7eb4bdf06c28",
@@ -19756,10 +19778,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1751.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1752:main@archive-7eb4bdf06c28",
@@ -19783,10 +19806,11 @@
       "lean_module": "CanonLaw/BookVII/Canon1752.lean",
       "lean_declarations": [],
       "outstanding_requirements": [
-        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count."
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for supplementary recourse/transfer formalization"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
-      "assigned_to": "book7-agent-4"
+      "assigned_to": "book7-agent-1"
     },
     {
       "stable_id": "CIC:1675:main@CIC:1675:whole:mitis_iudex_2015",

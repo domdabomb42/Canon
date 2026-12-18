@@ -1,8 +1,8 @@
 {
   "agent": "book7-agent-1",
   "checkpoint_commit": "3d64ceb5b762984f5192ac5e83093daa64d923f6",
-  "assignment_count": 165,
-  "assignment_description": "Tribunal jurisdiction, organization, parties, advocates, procurators, and early contentious process (cc.1400-1516). Plus 2 transferred source-blocked rows from Agent2 in Agent1-owned supplement files. Plus 19 transferred recourse/transfer rows from Agent4 in Agent1Supplement.lean.",
+  "assignment_count": 189,
+  "assignment_description": "Tribunal jurisdiction, organization, parties, advocates, procurators, and early contentious process (cc.1400-1516). Plus 2 transferred source-blocked rows from Agent2 in Agent1-owned supplement files. Plus 19 transferred recourse/transfer rows from Agent4 in Agent1Supplement.lean. Plus 24 transferred c.1741-1752 recourse/transfer rows from Agent4 in Agent1Supplement.lean.",
   "stable_ids": [
     "CIC:1400:p1@archive-7eb4bdf06c28",
     "CIC:1400:p1i1@archive-7eb4bdf06c28",
@@ -168,7 +168,31 @@
     "CIC:1737:p2@archive-7eb4bdf06c28",
     "CIC:1737:p3@archive-7eb4bdf06c28",
     "CIC:1738:main@archive-7eb4bdf06c28",
-    "CIC:1739:main@archive-7eb4bdf06c28"
+    "CIC:1739:main@archive-7eb4bdf06c28",
+    "CIC:1741:main@archive-7eb4bdf06c28",
+    "CIC:1741:maini1@archive-7eb4bdf06c28",
+    "CIC:1741:maini2@archive-7eb4bdf06c28",
+    "CIC:1741:maini3@archive-7eb4bdf06c28",
+    "CIC:1741:maini4@archive-7eb4bdf06c28",
+    "CIC:1741:maini5@archive-7eb4bdf06c28",
+    "CIC:1742:p2@archive-7eb4bdf06c28",
+    "CIC:1743:main@archive-7eb4bdf06c28",
+    "CIC:1744:p1@archive-7eb4bdf06c28",
+    "CIC:1744:p2@archive-7eb4bdf06c28",
+    "CIC:1745:main@archive-7eb4bdf06c28",
+    "CIC:1745:maini1@archive-7eb4bdf06c28",
+    "CIC:1745:maini2@archive-7eb4bdf06c28",
+    "CIC:1745:maini3@archive-7eb4bdf06c28",
+    "CIC:1746:main@archive-7eb4bdf06c28",
+    "CIC:1747:p1@archive-7eb4bdf06c28",
+    "CIC:1747:p2@archive-7eb4bdf06c28",
+    "CIC:1747:p3@archive-7eb4bdf06c28",
+    "CIC:1748:main@archive-7eb4bdf06c28",
+    "CIC:1749:main@archive-7eb4bdf06c28",
+    "CIC:1750:main@archive-7eb4bdf06c28",
+    "CIC:1751:p1@archive-7eb4bdf06c28",
+    "CIC:1751:p2@archive-7eb4bdf06c28",
+    "CIC:1752:main@archive-7eb4bdf06c28"
   ],
   "clauses": [
     {
@@ -4666,6 +4690,702 @@
         "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
         "Transferred to Agent1 for supplementary recourse/transfer formalization; preserve Agent4 draft",
         "Transferred to Agent1 for recourse/transfer supplement; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:main@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Causae, ob quas parochus a sua paroecia legitime amoveri potest, hae praesertim sunt:",
+      "english_text": "The causes for which a pastor can be removed legitimately from his parish are especially the following:",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 116763,
+        "end": 116848,
+        "clause_text_sha256": "f5cebcda8349620471d9ffeedaecfb608835f3abbae03555d6ad43cb39c48128",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:maini1@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "maini1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "modus agendi qui ecclesiasticae communioni grave detrimentum vel perturbationem afferat;",
+      "english_text": "a manner of acting which brings grave detriment or disturbance to ecclesiastical communion;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 116852,
+        "end": 116940,
+        "clause_text_sha256": "7f24b36861fb7e33ab58f66d984b2a606a8690e3da05e5a98c90979a014e5b33",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:maini2@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "maini2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "imperitia aut permanens mentis vel corporis infirmitas, quae parochum suis muneribus utiliter obeundis imparem reddunt;",
+      "english_text": "ineptitude or a permanent infirmity of mind or body which renders the pastor unable to fulfill his functions usefully;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 116944,
+        "end": 117063,
+        "clause_text_sha256": "7c6d8bd7ed6c6a59402e1300483c1b5bab3ffbde077c07bfa21828fddf2b2f52",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:maini3@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "maini3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "bonae existimationis amissio penes probos et graves paroecianos vel aversio in parochum, quae praevideantur non brevi cessaturae;",
+      "english_text": "loss of a good reputation among upright and responsible parishioners or an aversion to the pastor which it appears will not cease in a brief time;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 117067,
+        "end": 117196,
+        "clause_text_sha256": "29a704ac09cdbb73fe7672376912e1bec63b07652b0a90219ee5ecdf6e9ba4a2",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:maini4@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "maini4",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "gravis neglectus vel violatio officiorum paroecialium quae post monitionem persistat;",
+      "english_text": "grave neglect or violation of parochial duties which persists after a warning;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 117200,
+        "end": 117285,
+        "clause_text_sha256": "f44348e8c87ae76ad32d713f7222c9f1f59293d6de6ab9c55a3e10911da77797",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1741:maini5@archive-7eb4bdf06c28",
+      "canon": 1741,
+      "clause": "maini5",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "mala rerum temporalium administratio cum gravi Ecclesiae damno, quoties huic malo aliud remedium afferi nequeat.",
+      "english_text": "poor administration of temporal affairs with grave damage to the Church whenever another remedy to this harm cannot be found.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 117289,
+        "end": 117401,
+        "clause_text_sha256": "b4f3e64e631c1f2b77ff2551348195982e620617507dff9fd94e771dd5e11634",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1741.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1742:p2@archive-7eb4bdf06c28",
+      "canon": 1742,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "De parochis qui sunt sodales instituti religiosi aut societatis vitae apostolicae, servetur praescriptum can. 682, § 2.",
+      "english_text": "The prescript of can. 682, §2 is to be observed for pastors who are members of a religious institute or a society of apostolic life.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 117804,
+        "end": 117923,
+        "clause_text_sha256": "a00d4bd4a5b6bbcd8ef1d8870fc116537cac2f09e9bc256164a962b879dd0cee",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1742.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1743:main@archive-7eb4bdf06c28",
+      "canon": 1743,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Renuntiatio a parocho fieri potest non solum pure et simpliciter, sed etiam sub condicione, dummodo haec ab Episcopo legitime acceptari possit et reapse acceptetur.",
+      "english_text": "A pastor can submit a resignation not only purely and simply but also conditionally, provided that the bishop can accept it legitimately and actually does accept it.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 117936,
+        "end": 118100,
+        "clause_text_sha256": "e57255751156e4a79d34ad164ae0bc0501bde80236508bb361659af22d3f26f3",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1743.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1744:p1@archive-7eb4bdf06c28",
+      "canon": 1744,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si parochus intra praestitutos dies non responderit, Episcopus iteret invitationem prorogando tempus utile ad respondendum.",
+      "english_text": "If the pastor has not responded within the prescribed days, the bishop is to repeat the invitation and extend the useful time to respond.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118118,
+        "end": 118241,
+        "clause_text_sha256": "c5a5117c85f0738254cd0cb8dc848ff253458438fd1277600750bd18dd089eea",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1744.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1744:p2@archive-7eb4bdf06c28",
+      "canon": 1744,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si Episcopo constiterit parochum alteram invitationem recepisse, non autem respondisse etsi nullo impedimento detentum, aut si parochus renuntiationem nullis adductis motivis recuset, Episcopus decretum amotionis ferat.",
+      "english_text": "If the bishop establishes that the pastor received the second invitation but did not respond even though not prevented by any impediment, or if the pastor refuses to resign without giving any reasons, the bishop is to issue a decree of removal.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118247,
+        "end": 118466,
+        "clause_text_sha256": "e8ec77ee95a666e7f7183d585a5b8c9f89e1595ab09356b0e6550a472c49f744",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1744.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1745:main@archive-7eb4bdf06c28",
+      "canon": 1745,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si vero parochus causam adductam eiusque rationes oppugnet, motiva allegans quae insufficientia Episcopo videantur, hic ut valide agat:",
+      "english_text": "If the pastor opposes the cause given and its reasons and alleges reasons which seem insufficient to the bishop, the bishop, in order to act validly, is:",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118479,
+        "end": 118614,
+        "clause_text_sha256": "7218350ea945f7b17098a3bc54402b932fcec7cfb5635e11d1a551f6c3fed96f",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1745.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1745:maini1@archive-7eb4bdf06c28",
+      "canon": 1745,
+      "clause": "maini1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "invitet illum ut, inspectis actis, suas impugnationes in relatione scripta colligat, immo probationes in contrarium, si quas habeat, afferat;",
+      "english_text": "to invite the pastor to organize his objections in a written report after he has inspected the acts, and offer any proofs he has to the contrary;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118618,
+        "end": 118759,
+        "clause_text_sha256": "00a1c9702f5250ea014eb76bd0c071a2ff6000472865254eca9ec3278263bdae",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1745.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1745:maini2@archive-7eb4bdf06c28",
+      "canon": 1745,
+      "clause": "maini2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "deinde, completa, si opus sit, instructione, una cum iisdem parochis de quibus in can. 1742, § 1, nisi alii propter illorum impossibilitatem sint designandi, rem perpendat;",
+      "english_text": "when any necessary instruction is completed, to consider the matter together with the same pastors mentioned in can. 1742, §1, unless others must be designated because those pastors are unavailable;",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118763,
+        "end": 118935,
+        "clause_text_sha256": "57da172ad5984beb517f3ea4d0d06d4b8d1b4e018b64ae3f6a2166edfefedd75",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1745.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1745:maini3@archive-7eb4bdf06c28",
+      "canon": 1745,
+      "clause": "maini3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "tandem statuat utrum parochus sit amovendus necne, et mox decretum de re ferat.",
+      "english_text": "finally, to establish whether the pastor must be removed or not and promptly to issue a decree on the matter.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 118939,
+        "end": 119018,
+        "clause_text_sha256": "21978bf8e060cdc5889d03a48e2f48194d9c4a7a144aa5474074b70d12072bde",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1745.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1746:main@archive-7eb4bdf06c28",
+      "canon": 1746,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Amoto parocho, Episcopus consulat sive assignatione alius officii, si ad hoc idoneus sit, sive pensione, prout casus ferat et adiuncta permittant.",
+      "english_text": "After the pastor has been removed, the bishop is to make provision either for an assignment to some other office, if he is suitable for this, or for a pension as the case warrants and circumstances permit.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 119031,
+        "end": 119177,
+        "clause_text_sha256": "497c693fb248f029a46fde997574153942775c3672031995d289d748db2908f5",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1746.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1747:p1@archive-7eb4bdf06c28",
+      "canon": 1747,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Parochus amotus debet a parochi munere exercendo abstinere, quam primum liberam relinquere paroecialem domum, et omnia quae ad paroeciam pertinent ei tradere, cui Episcopus paroeciam commiserit.",
+      "english_text": "The removed pastor must refrain from exercising the function of pastor, vacate the rectory as soon as possible, and hand over everything belonging to the parish to the person to whom the bishop has entrusted the parish.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 119195,
+        "end": 119389,
+        "clause_text_sha256": "557add2b29cc9b7f36b8e76428723f6119e3da06cf760aa74ea201d731f84fbf",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1747.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1747:p2@archive-7eb4bdf06c28",
+      "canon": 1747,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si autem de infirmo agatur, qui e paroeciali domo sine incommodo nequeat alio transferri, Episcopus eidem relinquat eius usum etiam exclusivum, eadem necessitate durante.",
+      "english_text": "If, however, the man is sick and cannot be transferred elsewhere from the rectory without inconvenience, the bishop is to leave him the use, even exclusive use, of the rectory while this necessity lasts.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 119395,
+        "end": 119565,
+        "clause_text_sha256": "ba08bd1760dd1b3f31914879ae3014e37d8036e942ccb3127cd17e29e9332f41",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1747.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1747:p3@archive-7eb4bdf06c28",
+      "canon": 1747,
+      "clause": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Pendente recursu adversus amotionis decretum, Episcopus non potest novum parochum nominare, sed per administratorem paroecialem interim provideat.",
+      "english_text": "While recourse against a decree of removal is pending, the bishop cannot appoint a new pastor, but is to provide a parochial administrator in the meantime.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 119571,
+        "end": 119717,
+        "clause_text_sha256": "3f8bebdc07a41a045717b3c4c527579386e25615bcc72fdf265eeb28e0baf0d4",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1747.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1748:main@archive-7eb4bdf06c28",
+      "canon": 1748,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si bonum animarum vel Ecclesiae necessitas aut utilitas postulet, ut parochus a sua, quam utiliter regit, ad aliam paroeciam aut ad aliud officium transferatur, Episcopus eidem translationem scripto proponat ac suadeat ut pro Dei atque animarum amore consentiat.",
+      "english_text": "If the good of souls or the necessity or advantage of the Church demands that a pastor be transferred from a parish which he is governing usefully to another parish or another office, the bishop is to propose the transfer to him in writing and persuade him to consent to it out of love of God and souls.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 119785,
+        "end": 120047,
+        "clause_text_sha256": "75eaefa78dd34659263957ebcc8bbbcf3a88ce481d34d470209979088fe07b25",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1748.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1749:main@archive-7eb4bdf06c28",
+      "canon": 1749,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Si parochus consilio ac suasionibus Episcopi obsequi non intendat, rationes in scriptis exponat.",
+      "english_text": "If the pastor does not intend to submit to the counsel and persuasions of the bishop, he is to explain the reasons in writing.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 120060,
+        "end": 120156,
+        "clause_text_sha256": "b3e2effe650266590c37ed46bfea62f13f436aae05cdfb9b9751129879744d07",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1749.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1750:main@archive-7eb4bdf06c28",
+      "canon": 1750,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Episcopus, si, non obstantibus allatis rationibus, iudicet a proposito non esse recedendum, cum duobus parochis ad normam can. 1742, § 1 selectis, rationes perpendat quae translationi faveant vel obstent; quod si exinde translationem peragendam censeat, paternas exhortationes parocho iteret.",
+      "english_text": "Notwithstanding the reasons alleged, if the bishop decides not to withdraw from his proposal, he is to consider the reasons which favor or oppose the transfer with two pastors selected according to the norm of can. 1742, §1. If he then decides to implement the transfer, however, he is to repeat the paternal exhortations to the pastor.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 120169,
+        "end": 120461,
+        "clause_text_sha256": "993a4b2cd7624b9a18ddbb8024d5e497f33406edf77c7c82f642be17d7d17263",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1750.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1751:p1@archive-7eb4bdf06c28",
+      "canon": 1751,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "His peractis, si adhuc et parochus renuat et Episcopus putet translationem esse faciendam, hic decretum translationis ferat, statuens paroeciam, elapso praefinito tempore, esse vacaturam.",
+      "english_text": "When this has been done, if the pastor still refuses and the bishop thinks that the transfer must be made, he is to issue a decree of transfer, establishing that the parish will be vacant after the lapse of a set time.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 120479,
+        "end": 120666,
+        "clause_text_sha256": "c55da2b29608f5a61b0741884144ae29d5c49ff070c38db2598224a977c4640c",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1751.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1751:p2@archive-7eb4bdf06c28",
+      "canon": 1751,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "Hoc tempore inutiliter transacto, paroeciam vacantem declaret.",
+      "english_text": "If this period of time has passed without action, he is to declare the parish vacant.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 120672,
+        "end": 120734,
+        "clause_text_sha256": "22f8a75ca555ad093f8dbf469e2b12d09c8be0ed835ed701ce96969065bb5817",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1751.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
+      ],
+      "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
+      "assigned_to": "book7-agent-1"
+    },
+    {
+      "stable_id": "CIC:1752:main@archive-7eb4bdf06c28",
+      "canon": 1752,
+      "clause": "main",
+      "version_track": "pinned_archive_page_witness",
+      "status": "unstarted",
+      "latin_text": "In causis translationis applicentur praescripta canonis 1747, servata aequitate canonica et prae oculis habita salute animarum, quae in Ecclesia suprema semper lex esse debet.",
+      "english_text": "In cases of transfer the prescripts of can. 1747 are to be applied, canonical equity is to be observed, and the salvation of souls, which must always be the supreme law in the Church, is to be kept before one’s eyes.",
+      "source_reference": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 120747,
+        "end": 120922,
+        "clause_text_sha256": "44df0b7133055c68ab1b2857c06e46a053fcb5458cbdeaaf0dfbadf0fe7a8ecc",
+        "source_transcription_status": "exact_clause_span_hash_verified",
+        "alignment_status": "unreviewed_same_id",
+        "source_version": null
+      },
+      "lean_module": "CanonLaw/BookVII/Canon1752.lean",
+      "lean_declarations": [],
+      "outstanding_requirements": [
+        "Create a clause-specific substantive model and proved theorem(s); generated candidate gates alone do not count.",
+        "Transferred to Agent1 for recourse/transfer adequacy review and supplementary formalization; preserve Agent4 draft",
+        "Transferred to Agent1; retain Agent4 draft only"
       ],
       "source_or_mapping_blocker": "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.",
       "assigned_to": "book7-agent-1"
