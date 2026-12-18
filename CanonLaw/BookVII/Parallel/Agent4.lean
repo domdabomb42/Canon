@@ -53,6 +53,18 @@ theorem canon1654p2_known_nullity_forces_abstention_and_referral
   cases defect <;> simp [executorDisposition] at h <;> simp_all
 theorem canon1654p2_no_known_defect_permits_ordinary_execution
     (h : executorDisposition false = .carryOut) : executorDisposition false = .carryOut := h
+structure ExecutorReferral where
+  abstainsFromExecution : Bool
+  referredToOriginalTribunal : Bool
+  partiesInformed : Bool
+  deriving DecidableEq, Repr
+def exceptionReferralComplete (knownNullOrManifestlyUnjust : Bool) (r : ExecutorReferral) : Prop :=
+  knownNullOrManifestlyUnjust = true ->
+    r.abstainsFromExecution = true /\ r.referredToOriginalTribunal = true /\ r.partiesInformed = true
+theorem canon1654p2_known_null_or_manifest_injustice_requires_abstention_referral_and_notice
+    (knownDefect : Bool) (r : ExecutorReferral) (h : exceptionReferralComplete knownDefect r)
+    (known : knownDefect = true) :
+    r.abstainsFromExecution = true /\ r.referredToOriginalTribunal = true /\ r.partiesInformed = true := h known
 
 /- c.1655 -/
 def realJudgmentTransferred (realAction awardedToActor resJudicata : Bool) : Bool :=
@@ -74,6 +86,8 @@ theorem canon1655p2_fourteen_days_is_too_short : Not (personalPerformanceDeadlin
   simp [personalPerformanceDeadlineValid]
 
 theorem canon1655p2_six_months_is_allowed : personalPerformanceDeadlineValid 180 := by
+  constructor <;> omega
+theorem canon1655p2_fifteen_day_lower_boundary_is_allowed : personalPerformanceDeadlineValid 15 := by
   constructor <;> omega
 
 theorem canon1655p2_more_than_six_months_is_too_long (days : Nat) (h : 180 < days) :
@@ -114,6 +128,7 @@ theorem canon1657_first_instance_oral_process_uses_one_judge
 /- c.1658: the source-specific additions to the c.1504 libellus requirements
 are modeled separately from general admissibility. -/
 structure OralLibellusFacts where
+  generalCan1504RequirementsMet : Bool
   givesBasisOfPetitions : Bool
   factStatementBrief : Bool
   factStatementComplete : Bool
@@ -125,6 +140,7 @@ structure OralLibellusFacts where
   deriving DecidableEq, Repr
 
 def oralLibellusAdditionsComplete (l : OralLibellusFacts) : Prop :=
+  l.generalCan1504RequirementsMet = true /\
   l.givesBasisOfPetitions = true /\
   l.factStatementBrief = true /\ l.factStatementComplete = true /\ l.factStatementClear = true /\
   l.identifiesUnavailableEvidence = true /\ l.identifiesEvidenceForImmediateCollection = true /\
@@ -132,24 +148,24 @@ def oralLibellusAdditionsComplete (l : OralLibellusFacts) : Prop :=
 
 theorem canon1658p1_libellus_contains_every_additional_statutory_requirement
     (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
-    l.givesBasisOfPetitions = true /\ l.identifiesUnavailableEvidence = true /\
+    l.generalCan1504RequirementsMet = true /\ l.givesBasisOfPetitions = true /\ l.identifiesUnavailableEvidence = true /\
     l.attachesGroundingDocuments = true := by
-  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+  exact And.intro h.1 (And.intro h.2.1 (And.intro h.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1))
 
 theorem canon1658p1i1_libellus_facts_are_brief_complete_and_clear
     (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
     l.factStatementBrief = true /\ l.factStatementComplete = true /\ l.factStatementClear = true :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
 
 theorem canon1658p1i2_unavailable_proof_is_identified_for_prompt_collection
     (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
     l.identifiesUnavailableEvidence = true /\ l.identifiesEvidenceForImmediateCollection = true :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  And.intro h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
 
 theorem canon1658p2_grounding_documents_are_attached_authentically
     (l : OralLibellusFacts) (h : oralLibellusAdditionsComplete l) :
     l.attachesGroundingDocuments = true /\ l.documentsAreAuthenticCopies = true :=
-  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  And.intro h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2
 
 /- c.1659: all day counts are elapsed days supplied under the applicable
 calendar. These are not a claim that the source's days are working days. -/
@@ -166,6 +182,10 @@ theorem canon1659p1_order_issues_within_three_days_after_conditions
 
 theorem canon1659p1_fourth_day_is_late
     (conciliation foundation : Bool) : oralCitationOrderTimely conciliation foundation 4 = false := by
+  cases conciliation <;> cases foundation <;> rfl
+theorem canon1659p1_third_day_boundary_is_timely
+    (conciliation foundation : Bool) : oralCitationOrderTimely conciliation foundation 3 =
+      (conciliation && foundation) := by
   cases conciliation <;> cases foundation <;> rfl
 
 theorem canon1659p1_respondent_has_up_to_fifteen_days
@@ -219,6 +239,7 @@ theorem canon1661p2_written_statement_must_precede_hearing_by_three_days
   simpa [writtenPartyStatementTimely] using h
 
 theorem canon1661p2_two_days_is_insufficient : writtenPartyStatementTimely 2 = false := by rfl
+theorem canon1661p2_three_day_boundary_is_sufficient : writtenPartyStatementTimely 3 = true := by rfl
 
 /- cc.1662-1667 hearing order and evidentiary record -/
 inductive OralHearingStage where
@@ -238,6 +259,12 @@ def evidenceTakenAtOralHearing (hearing : Bool) : Bool := hearing
 
 theorem canon1663p1_proof_is_collected_at_hearing
     (hearing : Bool) (h : evidenceTakenAtOralHearing hearing = true) : hearing = true := h
+def evidenceCollectionValid (hearing canon1418Exception : Bool) : Bool := hearing || canon1418Exception
+theorem canon1663p1_off_hearing_evidence_requires_canon1418_exception
+    (exception : Bool) (h : evidenceCollectionValid false exception = true) : exception = true := by
+  simpa [evidenceCollectionValid] using h
+theorem canon1663p1_hearing_collection_needs_no_separate_exception :
+    evidenceCollectionValid true false = true := by rfl
 
 def attendanceAtOtherExaminationAllowed (partyOrAdvocate : Bool) : Bool := partyOrAdvocate
 
