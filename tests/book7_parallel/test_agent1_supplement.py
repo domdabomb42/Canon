@@ -204,3 +204,44 @@ def test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits()
         assert canon_text(1675, 1676).count(chr(0xA7)) == 0
         assert len(re.findall(chr(0xA7) + r" [12]\.", canon_text(1677, 1678))) == 2
         assert canon_text(1684, 1685).count(chr(0xA7)) == 0
+
+
+MARRIAGE_PROCESS_TRANSFERRED = {
+    "CIC:1692:p1@archive-7eb4bdf06c28": ["Canon1692SeparationDecision", "canon1692p1EcclesiasticalDecisionAvailable", "canon1692p1_unbaptized_case_outside_this_route", "canon1692p1_particular_law_alternative_qualifies_route"],
+    "CIC:1692:p2@archive-7eb4bdf06c28": ["canon1692p2CivilForumPermission", "canon1692p2_no_civil_eligibility_no_permission", "canon1692p2_circumstances_must_be_weighed"],
+    "CIC:1692:p3@archive-7eb4bdf06c28": ["canon1692p3InitialCivilForumReferralDuty", "canon1692p3_not_only_civil_effects_no_referral_duty", "canon1692p3_referral_preserves_paragraph2_requirement"],
+    "CIC:1699:p1@archive-7eb4bdf06c28": ["canon1699p1CompetentBishop", "canon1699p1InstructionDuty", "canon1699p1_wrongBishop_no_instruction_duty", "canon1699p1_unfounded_petition_no_instruction_trigger"],
+    "CIC:1699:p2@archive-7eb4bdf06c28": ["canon1699p2ConsultApostolicSeeDuty", "canon1699p2_special_difficulty_requires_consultation", "canon1699p2_no_special_difficulty_no_duty"],
+    "CIC:1699:p3@archive-7eb4bdf06c28": ["canon1699p3RecourseAvailable", "canon1699p3_rejection_opens_recourse", "canon1699p3_no_rejection_no_recourse_from_this_rule"],
+    "CIC:1700:p1@archive-7eb4bdf06c28": ["Canon1700Instructor", "canon1700p1OrdinaryEntrustmentAvailable", "canon1700p1_c1681_exception_blocks_ordinary_entrustment", "canon1700p1_no_same_marriage_nullity_allows_ordinary_route"],
+    "CIC:1700:p2@archive-7eb4bdf06c28": ["canon1700p2SameTribunalInstruction", "canon1700p2_sameMarriageNullityRequiresSameTribunal", "canon1700p2_differentMarriage_doesNotTriggerSameTribunalRule"],
+    "CIC:1701:p1@archive-7eb4bdf06c28": ["canon1701p1BondDefenderMustIntervene", "canon1701p1_defenderInterventionMandatory"],
+    "CIC:1701:p2@archive-7eb4bdf06c28": ["canon1701p2PatronAdmitted", "canon1701p2ExpertAssistancePermitted", "canon1701p2_patron_exclusion", "canon1701p2_no_difficulty_no_expert_assistance", "canon1701p2_bishop_permission_is_required"],
+    "CIC:1702:main@archive-7eb4bdf06c28": ["Canon1702HearingRecord", "canon1702EachSpouseHeard", "canon1702ProofRulesAppliedWhereCompatible", "canon1702_bothSpousesMustBeHeard", "canon1702_incompatibleEvidenceRuleNotImported"],
+    "CIC:1703:p1@archive-7eb4bdf06c28": ["canon1703p1PublicationOfActsAllowed", "canon1703p1PrudentNoticeRequired", "canon1703p1_no_publication", "canon1703p1_no_serious_obstacle_no_special_notice_duty"],
+    "CIC:1703:p2@archive-7eb4bdf06c28": ["canon1703p2RequestedProofAccessPermitted", "canon1703p2ObservationTimeMayBeSet", "canon1703p2_no_request_no_disclosure_permission", "canon1703p2_no_shown_proof_no_observation_period"],
+    "CIC:1704:p1@archive-7eb4bdf06c28": ["Canon1704DispositionRecord", "canon1704p1ReportAndVotumComplete", "canon1704p1_completedInstructionRequiresActsAndReportAndVotum"],
+    "CIC:1704:p2@archive-7eb4bdf06c28": ["canon1704p2ObservationsInInstructionForum", "canon1704p2VotumBelongsToEntrustingBishop", "canon1704p2ActsAndReportReturned", "canon1704p2_delegation_preserves_votum_and_observations_roles"],
+}
+
+
+def test_fifteen_marriage_process_rows_match_exact_pinned_source_and_declarations():
+    inventory = json.loads((ROOT / "review/stage4/book7-parallel/master-inventory.json").read_text(encoding="utf-8"))
+    rows = {row["stable_id"]: row for row in inventory["clauses"]}
+    sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
+    source = next(s for s in sources if s["sha256"] == WITNESS_SHA)
+    page = pinned_page(source)
+    module = (ROOT / "CanonLaw/BookVII/Parallel/Agent1Supplement.lean").read_text(encoding="utf-8")
+    assert len(MARRIAGE_PROCESS_TRANSFERRED) == 15
+    for stable_id, declarations in MARRIAGE_PROCESS_TRANSFERRED.items():
+        row = rows[stable_id]
+        ref = row["source_reference"]
+        text = row["latin_text"]
+        assert ref["sha256"] == WITNESS_SHA
+        span = exact_span(text, {"start": 0, "end": len(page)}, page, source)
+        assert span is not None and page.count(text) == 1
+        assert (span["start"], span["end"], span["clause_text_sha256"]) == (
+            ref["start"], ref["end"], ref["clause_text_sha256"]
+        )
+        for declaration in declarations:
+            assert re.search(rf"\b(?:def|theorem|inductive|structure)\s+{re.escape(declaration)}\b", module)

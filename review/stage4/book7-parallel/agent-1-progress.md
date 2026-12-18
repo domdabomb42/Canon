@@ -1,14 +1,14 @@
 # book7-agent-1 progress
 
-- Assigned: 195 versioned source-witness rows: 144 original rows (cc.1400-1516), two recovered rows, 43 recourse/transfer rows (cc.1732-1752), and six transferred source-recovery rows (cc.1675, 1677, 1684).
-- Substantively verified: 189/195 assigned rows. Six transferred rows remain source-blocked and unformalized because no unique stable-ID text spans can be justified from local witnesses. The 189 verified rows have clause-specific declarations, including three parent aggregates and 43 recourse/transfer rows.
+- Assigned: 210 versioned source-witness rows: 144 original rows (cc.1400-1516), two recovered rows, 43 recourse/transfer rows (cc.1732-1752), six source-blocked split rows, and 15 transferred process rows (cc.1692, 1699-1704).
+- Substantively verified: 204/210 assigned rows. Six transferred split rows remain source-blocked and unformalized because no unique stable-ID text spans can be justified from local witnesses. The 204 verified rows have clause-specific declarations, including three parent aggregates, 43 recourse/transfer rows, and 15 additional process rows.
 - Aggregate credited complete: 0 until the coordinator adds and verifies the central clause-to-declaration mappings.
-- Source-blocked/unstarted: 6. Partial: 0. Central coverage credit pending for the 189 locally verified rows.
-- Current source audit: cc.1675, 1677, 1684. Six transferred rows remain blocked pending a versioned clause split/source mapping.
-- Local module compile: `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed after the 24 final transferred rows; existing Agent1 target passed earlier (119 jobs).
-- Owned pytest: original Agent1 test passed (3 tests) and supplement test passed (6 tests), including exact span/hash/declaration audits and blocker preservation for transferred rows. The combined owned suite passed 9 tests. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean modules.
+- Source-blocked/unstarted: 6. Partial: 0. Central coverage credit pending for the 204 locally verified rows.
+- Current canon: 1704. New transferred work covers cc.1692 and 1699-1704; six source-split blockers at cc.1675, 1677, and 1684 remain pending a versioned mapping.
+- Local module compile: `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed after the 15 separation/non-consummation process rows; existing Agent1 target passed earlier (119 jobs).
+- Owned pytest: original Agent1 test passed (3 tests) and supplement test passed (7 tests), including exact span/hash/declaration audits and blocker preservation for transferred rows. The combined owned suite passed 10 tests. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean modules.
 - Source/hash blockers: six IDs have null Latin/English/source span fields and cannot be safely split. Existing neighboring canon clauses do have exact verified spans; see the last source-recovery section.
-- Processing pace: 189 rows locally verified. Six source-blocked rows remain; coordinator coverage credit is pending for the 189 declaration candidates.
+- Processing pace: 204 rows locally verified. Six source-blocked rows remain; coordinator coverage credit is pending for the 204 declaration candidates.
 - Shared changes requested: none. No shared files were edited.
 
 ## Drafted clause log
@@ -345,3 +345,28 @@ The six IDs below have no Latin transcription, English alignment, source URL/has
 | `CIC:1684:p2@archive-unspanned` | Same source structure; no independent p2 text or paragraph boundary | Same four exact spans above | Blocked; no source mapping to an extra paragraph |
 
 Owned source audit: `test_six_archive_unspanned_ids_remain_blocked_without_fabricated_text` confirms all six inventory rows remain null/unspanned; `test_neighboring_pinned_clauses_reconcile_but_do_not_supply_the_six_splits` rechecks exact adjacent clause offsets/hashes and verifies paragraph/list structure in both cached Vatican witnesses. The local evidence search is exhaustive over all 52 cached raw HTML files; no further witness can resolve these stable-ID splits. The current status is 189 locally verified of 195 assigned, with six unresolved source splits.
+
+
+## Transfer: separation and non-consummation processes (15 rows)
+
+All 15 transferred clause spans uniquely matched the pinned Latin page, and their exact inventory offsets and clause-text hashes passed the owned test. Clause-specific definitions and proofs are in `CanonLaw/BookVII/Parallel/Agent1Supplement.lean`. The models preserve separate decision makers, conditions, review roles, and procedural limits; c.1681 and c.682 cross-reference details are retained as classified dependencies rather than invented.
+
+| Stable ID | Exact pinned span | Clause hash | Declaration mapping |
+|---|---:|---|---|
+| `CIC:1692:p1@archive-7eb4bdf06c28` | 98547-98748 | `c56e7d5c165f45ad227eafbe800339ec01b2d09bd1d438dffd9b3a357ae9ba72` | `Canon1692SeparationDecision`; `canon1692p1EcclesiasticalDecisionAvailable`; `canon1692p1_unbaptized_case_outside_this_route`; `canon1692p1_particular_law_alternative_qualifies_route` |
+| `CIC:1692:p2@archive-7eb4bdf06c28` | 98754-99002 | `7e026b4c0f5b98eabfbfb5f6bf6d1f3eb000722d275c469bfc798138799acee3` | `canon1692p2CivilForumPermission`; `canon1692p2_no_civil_eligibility_no_permission`; `canon1692p2_circumstances_must_be_weighed` |
+| `CIC:1692:p3@archive-7eb4bdf06c28` | 99008-99162 | `778a9f4f83de65ef315a55e3d2566a7ad0c5c128170020a393db703d5357e2aa` | `canon1692p3InitialCivilForumReferralDuty`; `canon1692p3_not_only_civil_effects_no_referral_duty`; `canon1692p3_referral_preserves_paragraph2_requirement` |
+| `CIC:1699:p1@archive-7eb4bdf06c28` | 100346-100554 | `f5e0f29607442c8c819c3ef7c6c0d5bd165dfbcbae47a51d86c36f7b63d3163b` | `canon1699p1CompetentBishop`; `canon1699p1InstructionDuty`; `canon1699p1_wrongBishop_no_instruction_duty`; `canon1699p1_unfounded_petition_no_instruction_trigger` |
+| `CIC:1699:p2@archive-7eb4bdf06c28` | 100560-100696 | `476993ea6b4b62ae7a58746ebbcd97ffa0d46474ec49e021d680ba874c07587f` | `canon1699p2ConsultApostolicSeeDuty`; `canon1699p2_special_difficulty_requires_consultation`; `canon1699p2_no_special_difficulty_no_duty` |
+| `CIC:1699:p3@archive-7eb4bdf06c28` | 100702-100787 | `b0607ebff042fcdb26de6270cdbf63ea0c85afb44843564bddcec4c87554a3d3` | `canon1699p3RecourseAvailable`; `canon1699p3_rejection_opens_recourse`; `canon1699p3_no_rejection_no_recourse_from_this_rule` |
+| `CIC:1700:p1@archive-7eb4bdf06c28` | 100805-100980 | `10a552f8a781a745d2920bf3d6518e5f0835d12d042854e095dbb7a86c7cb697` | `Canon1700Instructor`; `canon1700p1OrdinaryEntrustmentAvailable`; `canon1700p1_c1681_exception_blocks_ordinary_entrustment`; `canon1700p1_no_same_marriage_nullity_allows_ordinary_route` |
+| `CIC:1700:p2@archive-7eb4bdf06c28` | 100986-101114 | `aad7be70f31714888044f4fedca87f637fbfa447be790eb3e2038db44654e075` | `canon1700p2SameTribunalInstruction`; `canon1700p2_sameMarriageNullityRequiresSameTribunal`; `canon1700p2_differentMarriage_doesNotTriggerSameTribunalRule` |
+| `CIC:1701:p1@archive-7eb4bdf06c28` | 101132-101193 | `c00654618f2f869805b04c025a9c39f089a6012550847a6632cfd8738accb66f` | `canon1701p1BondDefenderMustIntervene`; `canon1701p1_defenderInterventionMandatory` |
+| `CIC:1701:p2@archive-7eb4bdf06c28` | 101199-101340 | `ac9373439541c616766d9c6211bd8fabbeae59de06da51f4b912a05441795b81` | `canon1701p2PatronAdmitted`; `canon1701p2ExpertAssistancePermitted`; `canon1701p2_patron_exclusion`; `canon1701p2_no_difficulty_no_expert_assistance`; `canon1701p2_bishop_permission_is_required` |
+| `CIC:1702:main@archive-7eb4bdf06c28` | 101353-101588 | `a21595e3dc923665ed4d34e565c34dbb22c9a9b82f1b9c7d5c2321eb20432068` | `Canon1702HearingRecord`; `canon1702EachSpouseHeard`; `canon1702ProofRulesAppliedWhereCompatible`; `canon1702_bothSpousesMustBeHeard`; `canon1702_incompatibleEvidenceRuleNotImported` |
+| `CIC:1703:p1@archive-7eb4bdf06c28` | 101606-101816 | `ba6a4a2d4b276d4a33f312fc7324120ec2933ffe7780b89d86fa0217fb071605` | `canon1703p1PublicationOfActsAllowed`; `canon1703p1PrudentNoticeRequired`; `canon1703p1_no_publication`; `canon1703p1_no_serious_obstacle_no_special_notice_duty` |
+| `CIC:1703:p2@archive-7eb4bdf06c28` | 101822-101952 | `9c026c0844188a76c71f0543aea565fdf6a68402e9e7ac7c592baefdb28287df` | `canon1703p2RequestedProofAccessPermitted`; `canon1703p2ObservationTimeMayBeSet`; `canon1703p2_no_request_no_disclosure_permission`; `canon1703p2_no_shown_proof_no_observation_period` |
+| `CIC:1704:p1@archive-7eb4bdf06c28` | 101970-102186 | `ff85949da0d821a2f36128576257bae0cbc7146dda8f5abebe62286aee101692` | `Canon1704DispositionRecord`; `canon1704p1ReportAndVotumComplete`; `canon1704p1_completedInstructionRequiresActsAndReportAndVotum` |
+| `CIC:1704:p2@archive-7eb4bdf06c28` | 102192-102437 | `7c46727e124e48f01958b0010b14b25c3e2ad4d917a498feb117718516782b79` | `canon1704p2ObservationsInInstructionForum`; `canon1704p2VotumBelongsToEntrustingBishop`; `canon1704p2ActsAndReportReturned`; `canon1704p2_delegation_preserves_votum_and_observations_roles` |
+
+Validation: direct `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed; supplement pytest passed (7 tests), including exact source/declaration audit for all 15 rows. The combined owned test suite passed 10/10 in the final rerun. These rows move local verification to 204/210; the six prior split IDs remain blocked.

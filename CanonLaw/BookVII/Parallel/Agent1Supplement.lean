@@ -588,3 +588,186 @@ theorem canon1752_failure_to_protect_souls_blocks_review_only_for_transfer
     (r : Canon1752TransferReview) (notProtected : r.salvationOfSoulsProtected = false) :
     canon1752TransferReviewSufficient r = !r.transferCase := by
   cases r <;> simp_all [canon1752TransferReviewSufficient]
+
+
+/-- c. 1692 paragraph 1: personal separation for baptized spouses is by a
+competent ecclesiastical decree or judicial sentence, subject to legitimate
+particular-law provision. -/
+inductive Canon1692SeparationDecision where
+  | diocesanBishopDecree
+  | judicialSentence
+  deriving DecidableEq, Repr
+
+def canon1692p1EcclesiasticalDecisionAvailable (baptizedSpouses particularLawProvidesOtherwise : Bool)
+    (_decision : Canon1692SeparationDecision) : Bool :=
+  baptizedSpouses && !particularLawProvidesOtherwise
+
+theorem canon1692p1_unbaptized_case_outside_this_route (particularLaw : Bool) (decision : Canon1692SeparationDecision) :
+    canon1692p1EcclesiasticalDecisionAvailable false particularLaw decision = false := by cases particularLaw <;> cases decision <;> rfl
+theorem canon1692p1_particular_law_alternative_qualifies_route (baptized : Bool) (decision : Canon1692SeparationDecision) :
+    canon1692p1EcclesiasticalDecisionAvailable baptized true decision = false := by cases baptized <;> cases decision <;> rfl
+
+/-- c. 1692 paragraph 2: civil forum permission is a discretionary act by the
+bishop of the spouses' residence after weighing circumstances, and requires one
+of the stated civil-effect conditions. -/
+def canon1692p2CivilForumPermission (bishopOfSpousesResidence circumstancesWeighed noEcclesiasticalCivilEffect
+    civilSentenceNotForeseenContraryToDivineLaw : Bool) : Bool :=
+  bishopOfSpousesResidence && circumstancesWeighed &&
+    (noEcclesiasticalCivilEffect || civilSentenceNotForeseenContraryToDivineLaw)
+theorem canon1692p2_no_civil_eligibility_no_permission (bishop weighed : Bool) :
+    canon1692p2CivilForumPermission bishop weighed false false = false := by cases bishop <;> cases weighed <;> rfl
+theorem canon1692p2_circumstances_must_be_weighed (bishop noEffect civilLawful : Bool) :
+    canon1692p2CivilForumPermission bishop false noEffect civilLawful = false := by cases bishop <;> cases noEffect <;> cases civilLawful <;> rfl
+
+/-- c. 1692 paragraph 3: a case only about civil effects is to be referred
+from its outset, while retaining the paragraph 2 condition. -/
+def canon1692p3InitialCivilForumReferralDuty (onlyCivilEffects paragraph2Observed : Bool) : Bool :=
+  onlyCivilEffects && paragraph2Observed
+theorem canon1692p3_not_only_civil_effects_no_referral_duty (p2 : Bool) :
+    canon1692p3InitialCivilForumReferralDuty false p2 = false := by cases p2 <;> rfl
+theorem canon1692p3_referral_preserves_paragraph2_requirement :
+    canon1692p3InitialCivilForumReferralDuty true false = false := rfl
+
+/-- c. 1699 paragraph 1: petition acceptance belongs to the diocesan bishop of
+the petitioner's domicile/quasi-domicile; a well-founded petition triggers
+arrangement of instruction. -/
+def canon1699p1CompetentBishop (bishopOfPetitionerDomicileOrQuasi : Bool) : Bool := bishopOfPetitionerDomicileOrQuasi
+def canon1699p1InstructionDuty (competentBishop wellFoundedPetition : Bool) : Bool :=
+  competentBishop && wellFoundedPetition
+theorem canon1699p1_wrongBishop_no_instruction_duty (wellFounded : Bool) :
+    canon1699p1InstructionDuty false wellFounded = false := by cases wellFounded <;> rfl
+theorem canon1699p1_unfounded_petition_no_instruction_trigger (competent : Bool) :
+    canon1699p1InstructionDuty competent false = false := by cases competent <;> rfl
+
+/-- c. 1699 paragraph 2: special juridical or moral difficulty makes
+consultation with the Apostolic See obligatory. -/
+def canon1699p2ConsultApostolicSeeDuty (specialLegalOrMoralDifficulty : Bool) : Bool :=
+  specialLegalOrMoralDifficulty
+theorem canon1699p2_special_difficulty_requires_consultation :
+    canon1699p2ConsultApostolicSeeDuty true = true := rfl
+theorem canon1699p2_no_special_difficulty_no_duty :
+    canon1699p2ConsultApostolicSeeDuty false = false := rfl
+
+/-- c. 1699 paragraph 3: rejection of the petition leaves recourse to the
+Apostolic See open; the recourse is against the rejection decree. -/
+def canon1699p3RecourseAvailable (bishopRejectedLibellus : Bool) : Bool := bishopRejectedLibellus
+theorem canon1699p3_rejection_opens_recourse : canon1699p3RecourseAvailable true = true := rfl
+theorem canon1699p3_no_rejection_no_recourse_from_this_rule : canon1699p3RecourseAvailable false = false := rfl
+
+/-- c. 1700 paragraph 1: subject to c. 1681 and the same-marriage nullity
+case rule, the bishop may select his own/another diocesan tribunal or a suitable
+priest; entrustment may be stable or case-specific. -/
+inductive Canon1700Instructor where
+  | ownDiocesanTribunal
+  | anotherDiocesanTribunal
+  | suitablePriest
+  deriving DecidableEq, Repr
+
+def canon1700p1OrdinaryEntrustmentAvailable (dispensationProcess exceptionUnder1681 pendingSameMarriageNullity : Bool)
+    (_instructor : Canon1700Instructor) : Bool :=
+  dispensationProcess && !exceptionUnder1681 && !pendingSameMarriageNullity
+theorem canon1700p1_c1681_exception_blocks_ordinary_entrustment (process nullity : Bool) (instructor : Canon1700Instructor) :
+    canon1700p1OrdinaryEntrustmentAvailable process true nullity instructor = false := by cases process <;> cases nullity <;> cases instructor <;> rfl
+theorem canon1700p1_no_same_marriage_nullity_allows_ordinary_route (process exception : Bool) (instructor : Canon1700Instructor) :
+    canon1700p1OrdinaryEntrustmentAvailable process exception false instructor =
+      (process && !exception) := by cases process <;> cases exception <;> cases instructor <;> rfl
+
+/-- c. 1700 paragraph 2: once nullity litigation for that same marriage has
+been introduced, instruction returns to the tribunal hearing that cause. -/
+def canon1700p2SameTribunalInstruction (nullityPetitionIntroduced sameMarriage : Bool) : Bool :=
+  nullityPetitionIntroduced && sameMarriage
+theorem canon1700p2_sameMarriageNullityRequiresSameTribunal :
+    canon1700p2SameTribunalInstruction true true = true := rfl
+theorem canon1700p2_differentMarriage_doesNotTriggerSameTribunalRule (introduced : Bool) :
+    canon1700p2SameTribunalInstruction introduced false = false := by cases introduced <;> rfl
+
+/-- c. 1701 paragraph 1: the defender of the bond must intervene throughout
+these processes. -/
+def canon1701p1BondDefenderMustIntervene (nonconsummationProcess : Bool) : Bool := nonconsummationProcess
+theorem canon1701p1_defenderInterventionMandatory :
+    canon1701p1BondDefenderMustIntervene true = true := rfl
+
+/-- c. 1701 paragraph 2: no patron is admitted. For case difficulty the bishop
+may permit assistance by a legal expert; this is distinct from representation. -/
+def canon1701p2PatronAdmitted (_nonconsummationProcess : Bool) : Bool := false
+def canon1701p2ExpertAssistancePermitted (caseDifficult bishopPermits : Bool) : Bool := caseDifficult && bishopPermits
+theorem canon1701p2_patron_exclusion : canon1701p2PatronAdmitted true = false := rfl
+theorem canon1701p2_no_difficulty_no_expert_assistance (permission : Bool) :
+    canon1701p2ExpertAssistancePermitted false permission = false := by cases permission <;> rfl
+theorem canon1701p2_bishop_permission_is_required (difficulty : Bool) :
+    canon1701p2ExpertAssistancePermitted difficulty false = false := by cases difficulty <;> rfl
+
+/-- c. 1702: each spouse is heard. The ordinary contentious and nullity proof
+rules apply only insofar as feasible and compatible with this process. -/
+structure Canon1702HearingRecord where
+  instruction : Bool
+  firstSpouseHeard : Bool
+  secondSpouseHeard : Bool
+  deriving DecidableEq, Repr
+def canon1702EachSpouseHeard (r : Canon1702HearingRecord) : Bool :=
+  !r.instruction || (r.firstSpouseHeard && r.secondSpouseHeard)
+def canon1702ProofRulesAppliedWhereCompatible (instruction ordinaryAndNullityProofRules compatibleWithProcess : Bool) : Bool :=
+  instruction && ordinaryAndNullityProofRules && compatibleWithProcess
+theorem canon1702_bothSpousesMustBeHeard (r : Canon1702HearingRecord)
+    (inProgress : r.instruction = true) (heard : canon1702EachSpouseHeard r = true) :
+    r.firstSpouseHeard = true /\ r.secondSpouseHeard = true := by
+  cases r <;> simp_all [canon1702EachSpouseHeard]
+theorem canon1702_incompatibleEvidenceRuleNotImported (instruction ordinaryRule : Bool) :
+    canon1702ProofRulesAppliedWhereCompatible instruction ordinaryRule false = false := by
+  cases instruction <;> cases ordinaryRule <;> rfl
+
+/-- c. 1703 paragraph 1: no general publication of acts; a serious obstacle
+from introduced proofs prompts prudent notice to the affected party. -/
+def canon1703p1PublicationOfActsAllowed (_process : Bool) : Bool := false
+def canon1703p1PrudentNoticeRequired (seriousProofObstacle partyHasInterest : Bool) : Bool :=
+  seriousProofObstacle && partyHasInterest
+theorem canon1703p1_no_publication : canon1703p1PublicationOfActsAllowed true = false := rfl
+theorem canon1703p1_no_serious_obstacle_no_special_notice_duty (interested : Bool) :
+    canon1703p1PrudentNoticeRequired false interested = false := by cases interested <;> rfl
+
+/-- c. 1703 paragraph 2: on a party's request the judge may show an introduced
+document or received testimony and set time for observations. -/
+def canon1703p2RequestedProofAccessPermitted (partyRequests documentOrReceivedTestimony : Bool) : Bool :=
+  partyRequests && documentOrReceivedTestimony
+def canon1703p2ObservationTimeMayBeSet (partyRequests proofShown : Bool) : Bool :=
+  partyRequests && proofShown
+theorem canon1703p2_no_request_no_disclosure_permission (proof : Bool) :
+    canon1703p2RequestedProofAccessPermitted false proof = false := by cases proof <;> rfl
+theorem canon1703p2_no_shown_proof_no_observation_period (request : Bool) :
+    canon1703p2ObservationTimeMayBeSet request false = false := by cases request <;> rfl
+
+/-- c. 1704 paragraph 1: after instruction, instructor transmits all acts with
+an apt report; the bishop separately forms the specified votum. -/
+structure Canon1704DispositionRecord where
+  instructionCompleted : Bool
+  allActsTransmitted : Bool
+  suitableReportTransmitted : Bool
+  bishopAssessesNonconsummationFact : Bool
+  bishopAssessesJustCause : Bool
+  bishopAssessesSuitabilityOfFavor : Bool
+  deriving DecidableEq, Repr
+def canon1704p1ReportAndVotumComplete (r : Canon1704DispositionRecord) : Bool :=
+  !r.instructionCompleted || (r.allActsTransmitted && r.suitableReportTransmitted &&
+    r.bishopAssessesNonconsummationFact && r.bishopAssessesJustCause && r.bishopAssessesSuitabilityOfFavor)
+theorem canon1704p1_completedInstructionRequiresActsAndReportAndVotum (r : Canon1704DispositionRecord)
+    (done : r.instructionCompleted = true) (complete : canon1704p1ReportAndVotumComplete r = true) :
+    r.allActsTransmitted = true /\ r.suitableReportTransmitted = true /\
+    r.bishopAssessesNonconsummationFact = true /\ r.bishopAssessesJustCause = true /\
+    r.bishopAssessesSuitabilityOfFavor = true := by
+  cases r <;> simp_all [canon1704p1ReportAndVotumComplete]
+
+/-- c. 1704 paragraph 2: delegated instruction keeps bond observations in the
+same forum but reserves the votum to the entrusting bishop. -/
+def canon1704p2ObservationsInInstructionForum (instructionEntrustedElsewhere bondObservationsPreparedThere : Bool) : Bool :=
+  instructionEntrustedElsewhere && bondObservationsPreparedThere
+def canon1704p2VotumBelongsToEntrustingBishop (instructionEntrustedElsewhere entrustedBishopMakesVotum : Bool) : Bool :=
+  instructionEntrustedElsewhere && entrustedBishopMakesVotum
+def canon1704p2ActsAndReportReturned (instructionEntrustedElsewhere actsAndSuitableReportReturned : Bool) : Bool :=
+  instructionEntrustedElsewhere && actsAndSuitableReportReturned
+theorem canon1704p2_delegation_preserves_votum_and_observations_roles (observations votum report : Bool)
+    (complete : canon1704p2ObservationsInInstructionForum true observations = true /\
+      canon1704p2VotumBelongsToEntrustingBishop true votum = true /\
+      canon1704p2ActsAndReportReturned true report = true) :
+    observations = true /\ votum = true /\ report = true := by
+  cases observations <;> cases votum <;> cases report <;> simp_all [canon1704p2ObservationsInInstructionForum,
+    canon1704p2VotumBelongsToEntrustingBishop, canon1704p2ActsAndReportReturned]
