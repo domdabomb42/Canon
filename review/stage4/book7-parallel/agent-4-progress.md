@@ -231,3 +231,12 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - Known limitations: the assigned archive witness is a pinned Latin webpage transcription, not proof of authoritative current law or a certified translation. Cross-canon reference c.682 Â§2 needs local witness verification. Candidate mathematical models do not establish substantive correctness of actual legal interpretations.
 
 
+
+### c.1699 and c.1701 remediation batch (2026-12-18)
+
+- Revised five retained IDs: `CIC:1699:p1`, `p2`, `p3`, and `CIC:1701:p1`, `p2` (all pinned to `archive-7eb4bdf06c28`).
+- c.1699p1 now types petitioner territory (domicile/quasi-domicile/elsewhere), accepted petition, established foundation, and instruction order. Theorems enforce competence, foundation-gated instruction, reject an elsewhere petition, and reject instruction when foundation is absent.
+- c.1699p2 now distinguishes no special difficulty from special difficulty requiring Apostolic consultation; includes a negative counterexample for an unconsulted difficult case. c.1699p3 now yields a typed Apostolic See appeal remedy only on rejection, and a negative unrejected case.
+- c.1701p1 models an opened dispensation process and invalidates it when the defender of the bond is absent. c.1701p2 rejects a patron while permitting jurist assistance only when exceptional difficulty and episcopal permission both hold; includes a no-permission negative result.
+- Exact source-witness-to-theorem mappings were added for the five IDs. Direct Lean module compile passes (existing warnings only); owned pytest suite passes 4/4. These five are remediation candidates, still not promoted pending full semantic audit.
+- Current canon: c.1701; next c.1703-1705, then c.1707p2 and c.1716 onward as retained. Current retained assignment is 33 IDs after parent reallocations; no full build rerun.

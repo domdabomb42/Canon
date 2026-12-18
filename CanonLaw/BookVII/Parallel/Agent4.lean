@@ -489,22 +489,69 @@ theorem canon1698p2_only_roman_pontiff_grants_dispensation
     (h : mayGrantNonconsummationDispensation authority = true) : authority = .romanPontiff := by
   cases authority <;> simp [mayGrantNonconsummationDispensation] at h <;> simp_all
 
-def domicileBishopCanReceive (bishopHasOratorDomicile : Bool) : Bool := bishopHasOratorDomicile
-def petitionFoundationEstablished (foundation : Bool) : Bool := foundation
+inductive DispensationPetitionerTerritory where
+  | domicile | quasiDomicile | elsewhere
+  deriving DecidableEq, Repr
+def bishopCompetentToReceiveDispensationPetition (territory : DispensationPetitionerTerritory) : Bool :=
+  match territory with
+  | .domicile | .quasiDomicile => true
+  | .elsewhere => false
+structure DispensationPetitionDecision where
+  territory : DispensationPetitionerTerritory
+  foundationOfPetitionEstablished : Bool
+  libellusAccepted : Bool
+  instructionOrdered : Bool
+  deriving DecidableEq, Repr
+def dispensationPetitionDecisionValid (d : DispensationPetitionDecision) : Prop :=
+  (d.libellusAccepted = true -> bishopCompetentToReceiveDispensationPetition d.territory = true) /\
+  (d.instructionOrdered = true -> d.libellusAccepted = true /\ d.foundationOfPetitionEstablished = true)
 theorem canon1699p1_bishop_of_domicile_receives_and_orders_instruction_on_foundation
-    (domicile foundation : Bool) (h : domicileBishopCanReceive domicile = true) : domicile = true := h
+    (d : DispensationPetitionDecision) (h : dispensationPetitionDecisionValid d)
+    (accepted : d.libellusAccepted = true) :
+    bishopCompetentToReceiveDispensationPetition d.territory = true := (h.1 accepted)
 theorem canon1699p1_instruction_order_requires_foundation
-    (foundation : Bool) (h : petitionFoundationEstablished foundation = true) : foundation = true := h
+    (d : DispensationPetitionDecision) (h : dispensationPetitionDecisionValid d)
+    (ordered : d.instructionOrdered = true) :
+    d.libellusAccepted = true /\ d.foundationOfPetitionEstablished = true := (h.2 ordered)
+theorem canon1699p1_petition_from_other_territory_cannot_be_accepted
+    (d : DispensationPetitionDecision) (h : dispensationPetitionDecisionValid d)
+    (elsewhere : d.territory = .elsewhere) : d.libellusAccepted = false := by
+  by_cases accepted : d.libellusAccepted = true
+  · have competent := h.1 accepted
+    rw [elsewhere] at competent
+    simp [bishopCompetentToReceiveDispensationPetition] at competent
+  · cases acceptedValue : d.libellusAccepted <;> simp_all
+theorem canon1699p1_no_instruction_without_foundation
+    (d : DispensationPetitionDecision) (h : dispensationPetitionDecisionValid d)
+    (noFoundation : d.foundationOfPetitionEstablished = false) : d.instructionOrdered = false := by
+  by_cases ordered : d.instructionOrdered = true
+  · have required := h.2 ordered
+    rw [noFoundation] at required
+    simp at required
+  · cases orderedValue : d.instructionOrdered <;> simp_all
 
-def specialDifficultyRequiresApostolicConsultation (specialDifficulty consulted : Bool) : Bool := specialDifficulty && consulted
+def specialDifficultyRequiresApostolicConsultation (specialDifficulty consulted : Bool) : Bool :=
+  !specialDifficulty || consulted
 theorem canon1699p2_special_legal_or_moral_difficulty_triggers_consultation
     (difficulty consulted : Bool) (h : specialDifficultyRequiresApostolicConsultation difficulty consulted = true) :
-    difficulty = true /\ consulted = true := by
+    difficulty = false \/ consulted = true := by
   cases difficulty <;> cases consulted <;> simp [specialDifficultyRequiresApostolicConsultation] at h <;> simp_all
+theorem canon1699p2_unconsulted_special_difficulty_blocks_compliant_processing :
+    specialDifficultyRequiresApostolicConsultation true false = false := by rfl
 
-def rejectionRecourseAvailable (rejected : Bool) : Bool := rejected
+inductive PetitionRejectionRemedy where
+  | noRejectionRecourse | appealToApostolicSee
+  deriving DecidableEq, Repr
+def rejectionRecourseAvailable (rejected : Bool) : PetitionRejectionRemedy :=
+  if rejected then .appealToApostolicSee else .noRejectionRecourse
 theorem canon1699p3_bishop_rejection_allows_appeal_to_apostolic_see
-    (rejected : Bool) (h : rejectionRecourseAvailable rejected = true) : rejected = true := h
+    (rejected : Bool) (h : rejectionRecourseAvailable rejected = .appealToApostolicSee) :
+    rejected = true := by
+  cases rejected <;> simp [rejectionRecourseAvailable] at h <;> simp_all
+theorem canon1699p3_unrejected_petition_has_no_rejection_recoursus
+    (rejected : Bool) (h : rejected = false) :
+    rejectionRecourseAvailable rejected = .noRejectionRecourse := by
+  simp [rejectionRecourseAvailable, h]
 
 inductive DispensationInstructor where
   | ownTribunal | otherDiocesanTribunal | suitablePriest
@@ -520,20 +567,45 @@ theorem canon1700p2_joint_nullity_petition_requires_same_tribunal
     (h : sameTribunalRequired true selected = true) : selected = .ownTribunal := by
   cases selected <;> simp [sameTribunalRequired] at h <;> simp_all
 
-def defenderOfBondParticipates (participates : Bool) : Bool := participates
-def patronAdmittedInDispensation (patron : Bool) : Bool := !patron
-theorem canon1701p1_defender_of_bond_participation_is_mandatory :
-    defenderOfBondParticipates true = true := by rfl
-def dispensationInstructionValid (defenderParticipated : Bool) : Bool := defenderParticipated
+structure DispensationProcessRecord where
+  processOpened : Bool
+  defenderOfBondParticipated : Bool
+  deriving DecidableEq, Repr
+def dispensationInstructionValid (r : DispensationProcessRecord) : Prop :=
+  r.processOpened = true -> r.defenderOfBondParticipated = true
+theorem canon1701p1_defender_of_bond_participation_is_mandatory
+    (r : DispensationProcessRecord) (h : dispensationInstructionValid r)
+    (opened : r.processOpened = true) : r.defenderOfBondParticipated = true := h opened
 theorem canon1701p1_no_dispensation_instruction_valid_without_defender
-    (participated : Bool) (h : dispensationInstructionValid participated = true) : participated = true := h
-theorem canon1701p2_patron_is_not_admitted (patron : Bool)
-    (h : patronAdmittedInDispensation patron = true) : patron = false := by
-  cases patron <;> simp [patronAdmittedInDispensation] at h <;> simp_all
-theorem canon1701p2_ordinary_patron_exclusion_allows_exceptional_jurisconsult_help
-    (difficultCase bishopAllows counselHelps : Bool)
-    (h : difficultCase = true -> bishopAllows = true -> counselHelps = true) :
-    difficultCase = true -> bishopAllows = true -> counselHelps = true := h
+    (r : DispensationProcessRecord) (opened : r.processOpened = true)
+    (absent : r.defenderOfBondParticipated = false) : ¬ dispensationInstructionValid r := by
+  simp [dispensationInstructionValid, opened, absent]
+structure DispensationCounselRequest where
+  patronActsAsAdvocate : Bool
+  exceptionalDifficulty : Bool
+  bishopPermitsJuristAssistance : Bool
+  partyAssistedByJurist : Bool
+  deriving DecidableEq, Repr
+def dispensationCounselValid (r : DispensationCounselRequest) : Prop :=
+  r.patronActsAsAdvocate = false /\
+    (r.partyAssistedByJurist = true ->
+      r.exceptionalDifficulty = true /\ r.bishopPermitsJuristAssistance = true)
+theorem canon1701p2_patron_is_not_admitted
+    (r : DispensationCounselRequest) (h : dispensationCounselValid r) :
+    r.patronActsAsAdvocate = false := h.1
+theorem canon1701p2_jurist_assistance_needs_difficulty_and_bishop_permission
+    (r : DispensationCounselRequest) (h : dispensationCounselValid r)
+    (assisted : r.partyAssistedByJurist = true) :
+    r.exceptionalDifficulty = true /\ r.bishopPermitsJuristAssistance = true := h.2 assisted
+theorem canon1701p2_no_jurist_assistance_when_bishop_did_not_permit
+    (r : DispensationCounselRequest) (h : dispensationCounselValid r)
+    (notPermitted : r.bishopPermitsJuristAssistance = false) :
+    r.partyAssistedByJurist = false := by
+  by_cases assisted : r.partyAssistedByJurist = true
+  · have conditions := h.2 assisted
+    rw [notPermitted] at conditions
+    simp at conditions
+  · cases assistedValue : r.partyAssistedByJurist <;> simp_all
 
 structure DispensationInquiry where
   petitionerHeard : Bool
