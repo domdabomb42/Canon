@@ -266,4 +266,5 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - c.1720 adds explicit review of all evidence and arguments to the two-assessor prerequisite. It keeps defense opportunity conditional on proper summons and non-negligent appearance; missing merits review invalidates the route.
 - c.1723p2 now has an appointment state machine: accused appointment, term expiry, judge appointment, and litis contestatio. Transition proofs prevent starting contestation before either counsel route is complete.
 - Exact source-to-theorem mappings added. Direct Lean module compile passes; owned pytest 4/4. No row promoted pending full review.
-- Current canon: c.1723p2. Remaining retained assignment count reported by coordinator: 33 before this batch, now 25. Next retained clauses: c.1692, 1699–1706, 1700 and c.1722, subject to exact manifest reconciliation.
+- Current canon: c.1723p2. Retained assignment count: 33; this batch revises eight candidates, but none has been promoted, so 33 remain incomplete. Next retained clauses: c.1692, 1699–1706, 1700 and c.1722, subject to exact manifest reconciliation.
+
