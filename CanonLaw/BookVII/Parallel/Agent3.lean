@@ -193,7 +193,8 @@ structure ResIudicataFacts where
   usefulAppealPeriodExpired : Bool
   appellateInstancePerempted : Bool
   appellateInstanceRenounced : Bool
-  definitiveSentenceUnappealable : Bool
+  definitiveSentenceExists : Bool
+  appealExcludedByCanon1629 : Bool
   deriving DecidableEq, Repr
 
 def conformingDoubleSentenceGround (r : ResIudicataFacts) : Bool :=
@@ -204,7 +205,8 @@ def appealTimeExpiredGround (r : ResIudicataFacts) : Bool := r.usefulAppealPerio
 def appellateInstanceClosedGround (r : ResIudicataFacts) : Bool :=
   r.appellateInstancePerempted || r.appellateInstanceRenounced
 
-def definitiveUnappealableGround (r : ResIudicataFacts) : Bool := r.definitiveSentenceUnappealable
+def definitiveUnappealableGround (r : ResIudicataFacts) : Bool :=
+  r.definitiveSentenceExists && r.appealExcludedByCanon1629
 
 def canon1641ResIudicata (r : ResIudicataFacts) : Bool :=
   conformingDoubleSentenceGround r || appealTimeExpiredGround r ||
@@ -248,9 +250,24 @@ theorem canon1641i3_peremption_or_renunciation_closes_appellate_instance
   cases r.appellateInstancePerempted <;> cases r.appellateInstanceRenounced <;>
     simp_all [appellateInstanceClosedGround]
 
-theorem canon1641i3_unappealable_definitive_sentence_establishes_ground
-    (r : ResIudicataFacts) (h : r.definitiveSentenceUnappealable = true) :
-    definitiveUnappealableGround r = true := by simpa [definitiveUnappealableGround] using h
+-- Source witness CIC:1641:maini4@archive-7eb4bdf06c28. This clause span was
+-- recovered as a unique exact substring of the pinned canon text; see the
+-- owned source-span test and progress record.
+theorem canon1641i4_definitive_sentence_without_canon1629_appeal_is_res_iudicata_ground
+    (r : ResIudicataFacts)
+    (hDefinitive : r.definitiveSentenceExists = true)
+    (hNoAppeal : r.appealExcludedByCanon1629 = true) :
+    definitiveUnappealableGround r = true := by
+  simp [definitiveUnappealableGround, hDefinitive, hNoAppeal]
+
+theorem canon1641i4_each_missing_condition_blocks_this_ground
+    (r : ResIudicataFacts)
+    (hDefinitive : r.definitiveSentenceExists = false ∨
+      r.appealExcludedByCanon1629 = false) :
+    definitiveUnappealableGround r = false := by
+  rcases hDefinitive with h | h
+  · simp [definitiveUnappealableGround, h]
+  · simp [definitiveUnappealableGround, h]
 
 
 /-- C. 1642 ?1: res iudicata is firm under law; direct challenge is excluded

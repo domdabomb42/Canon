@@ -82,6 +82,28 @@ class Agent3SourceDeclarationTests(unittest.TestCase):
             self.assertIn(declaration, source)
             self.assertEqual(row["source_reference"]["source_transcription_status"], "exact_clause_span_hash_verified")
 
+    def test_canon_1641_item_four_is_recovered_by_unique_pinned_span(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        from stage4_book4_coverage import exact_span, pinned_page
+
+        sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
+        source = next(s for s in sources if s["url"].endswith("cic_liberVII_la.html"))
+        corpus = json.loads((ROOT / "data/processed/corpus.json").read_text(encoding="utf-8"))
+        canon = next(c for c in corpus["canons"] if int(c["id"]) == 1641)
+        latin = "4 si lata sit sententia definitiva, a qua non datur appellatio ad normam can. 1629."
+        page = pinned_page(source)
+        witness = exact_span(latin, canon["latin"]["source_span"], page, source)
+
+        self.assertEqual(source["sha256"], "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688")
+        self.assertEqual(page.count(latin), 1)
+        self.assertIsNotNone(witness)
+        self.assertEqual(witness["start"], 76780)
+        self.assertEqual(witness["end"], 76863)
+        self.assertEqual(witness["clause_text_sha256"], "083a3a5f221b16e7d99e8270ae81df2364a0a87df41f7a0c032b5254b9407b9a")
+        self.assertEqual(page[witness["start"]:witness["end"]], latin)
+        self.assertIn("canon1641i4_definitive_sentence_without_canon1629_appeal_is_res_iudicata_ground", MODULE.read_text(encoding="utf-8"))
+
     def test_canon_1642_and_1643_source_witnesses_are_mapped(self):
         rows = json.loads(INVENTORY.read_text(encoding="utf-8"))["clauses"]
         by_id = {row["stable_id"]: row for row in rows}
@@ -444,7 +466,7 @@ class Agent3SourceDeclarationTests(unittest.TestCase):
         assignment = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-3.json").read_text(encoding="utf-8"))
         ids = set(assignment["stable_ids"])
         blockers = {
-            "CIC:1641:maini4@archive-unspanned", "CIC:1675:p1@archive-unspanned",
+            "CIC:1675:p1@archive-unspanned",
             "CIC:1675:p2@archive-unspanned", "CIC:1677:p3@archive-unspanned",
             "CIC:1677:p4@archive-unspanned", "CIC:1684:p1@archive-unspanned",
             "CIC:1684:p2@archive-unspanned",

@@ -1,28 +1,33 @@
 # book7-agent-3 progress
 
 - Assigned: 144 incomplete versioned source-witness rows (cc. 1636-1645, 1670-1691).
-- Complete: 137 source-backed versioned rows (all available assigned witnesses, cc. 1636-1645 and 1670-1691).
-- Remaining: 7 assigned rows, all blocked by missing/unspanned local source witnesses listed below.
-- Current canon: 1691 (assigned source-backed clauses complete; seven remote source-span blockers remain).
-- Speed: 137 source-witness rows verified across twenty-three batches; no ETA for seven source blockers pending source recovery.
-- Verification: `python tools/generate_lean.py` succeeds. Shared target `CanonLaw.BookVII.SentenceProcedure` and dependencies build. The initial draft failed compilation and contained inherited `sorry`s; it was preserved at `scratch/Agent3.failed-draft.lean` and replaced for the current tranche. Current `Agent3.lean` compiles directly with `lake env lean`; `python tests/book7_parallel/test_agent3.py` passes (25 tests). Full `lake build`, proof audit, and coordinator source-to-declaration coverage update remain outstanding. The seven source-span gaps below remain blocked.
-- Assignment is archive and 2015 source-versioned; identical text may share a substantive model only where exact Latin text is identical. No source span is inferred.
+- Complete: 138 source-backed versioned rows (including c. 1641 item 4 recovered below, and all available assigned witnesses in cc. 1636-1645 and 1670-1691).
+- Remaining: 6 assigned rows remain blocked by absent archive wording listed below.
+- Combined with the separately logged 20-row transfer batch: 158 formalized of 164 assigned rows; 6 remain source-blocked.
+- Current canon: 1691 (all recoverable assigned source witnesses are formalized; six absent archive spans remain blocked).
+- Speed: 138 source-witness rows verified across twenty-three batches; no ETA for six absent archive witnesses.
+- Verification: the pinned Book VII HTML hash was rechecked; c. 1641 item 4 matched uniquely inside the canon span and its clause hash was verified. `Agent3.lean` compiles directly; `python tests/book7_parallel/test_agent3.py` passes (26 tests). Full checkpoint `lake build` previously passed (1948/1948 jobs); proof audit and coordinator source-to-declaration coverage update remain coordinator-owned.
+- Assignment is archive and 2015 source-versioned; identical text may share a substantive model only where exact Latin text is identical. Any recovered span is accepted only after exact unique matching against hash-verified local bytes.
 
 ## Source-blocked assigned IDs
 
-- `CIC:1641:maini4@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1675:p1@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1675:p2@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1677:p3@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1677:p4@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1684:p1@archive-unspanned`: local clause inventory has no Latin text or exact span.
-- `CIC:1684:p2@archive-unspanned`: local clause inventory has no Latin text or exact span.
+- `CIC:1675:p1@archive-unspanned`: no corresponding clause text in the pinned archive canon span. It contains only the currently printed single-paragraph c. 1675; the assigned English-only p1 is not a source for reconstructed Latin.
+- `CIC:1675:p2@archive-unspanned`: no corresponding clause text in the pinned archive canon span. Same evidence and limitation as p1.
+- `CIC:1677:p3@archive-unspanned`: no corresponding clause text in the pinned archive canon span, which contains only §§ 1–2. No additional paragraph can be uniquely matched.
+- `CIC:1677:p4@archive-unspanned`: no corresponding clause text in the pinned archive canon span, which contains only §§ 1–2. No additional paragraph can be uniquely matched.
+- `CIC:1684:p1@archive-unspanned`: no corresponding clause text in the pinned archive canon span, which contains the libellus clause and items 1–3, not these extra paragraphs.
+- `CIC:1684:p2@archive-unspanned`: no corresponding clause text in the pinned archive canon span, which contains the libellus clause and items 1–3, not these extra paragraphs.
+
+## Recovered source span
+
+`CIC:1641:maini4` was recovered as the exact substring `4 si lata sit sententia definitiva, a qua non datur appellatio ad normam can. 1629.` from the hash-verified pinned Book VII page (`7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688`). It occurs once globally and once within the parent c. 1641 span at normalized offsets 76780–76863; clause text SHA-256 is `083a3a5f221b16e7d99e8270ae81df2364a0a87df41f7a0c032b5254b9407b9a`. The owned test recomputes uniqueness and hash from local pinned bytes.
 
 ## Completed clause log
 
 | Stable ID | Declarations | Verification | Notes |
 |---|---|---|---|
 | `CIC:1636:p1@archive-7eb4bdf06c28` | `canon1636p1_appellant_may_renounce`; `canon1636p1_nonappellant_not_authorized_by_this_clause` | Direct Lean compile and owned source/declaration tests pass | Pinned archive source witness. |
+| `CIC:1641:maini4@archive-7eb4bdf06c28` | `canon1641i4_definitive_sentence_without_canon1629_appeal_is_res_iudicata_ground`; `canon1641i4_each_missing_condition_blocks_this_ground` | Direct Lean compile and exact pinned source-span test pass | Recovered uniquely from the pinned canon span; coordinator should replace prior unspanned inventory ID. |
 | `CIC:1636:p2@archive-7eb4bdf06c28` | `canon1636p2_official_renunciation_requires_appellate_office_and_no_exception`; `canon1636p2_contrary_law_blocks_official_renunciation`; `canon1636p2_nonofficial_appeal_has_no_official_renunciation_gate` | Direct Lean compile and owned source/declaration tests pass | Pinned archive source witness. |
 | `CIC:1637:p1@archive-7eb4bdf06c28` | `canon1637p1_appellant_appeal_benefits_opposite_party`; `canon1637p1_no_appeal_no_derived_benefit` | Direct Lean compile and owned source/declaration tests pass | Pinned archive source witness. |
 | `CIC:1637:p2@archive-7eb4bdf06c28` | `canon1637p2_indivisibility_extends_single_party_challenge`; `canon1637p2_severable_separate_obligation_does_not_trigger_extension`; `canon1637p2_joint_and_several_obligation_extends_challenge` | Direct Lean compile and owned source/declaration tests pass | Pinned archive source witness. |
@@ -164,10 +169,9 @@
 
 | Stable ID | Blocker |
 |---|---|
-| `CIC:1641:maini4@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1675:p1@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1675:p2@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1677:p3@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1677:p4@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1684:p1@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
-| `CIC:1684:p2@archive-unspanned` | No exact local Latin clause span; no source offset or declaration mapping fabricated. |
+| `CIC:1675:p1@archive-unspanned` | No matching Latin clause in the pinned c. 1675 canon span; only the currently printed single paragraph is present. |
+| `CIC:1675:p2@archive-unspanned` | No matching Latin clause in the pinned c. 1675 canon span; only the currently printed single paragraph is present. |
+| `CIC:1677:p3@archive-unspanned` | No matching Latin clause in the pinned c. 1677 span; its exact text contains only §§ 1–2. |
+| `CIC:1677:p4@archive-unspanned` | No matching Latin clause in the pinned c. 1677 span; its exact text contains only §§ 1–2. |
+| `CIC:1684:p1@archive-unspanned` | No matching Latin clause in the pinned c. 1684 span; its exact text contains the libellus requirements and items 1–3 only. |
+| `CIC:1684:p2@archive-unspanned` | No matching Latin clause in the pinned c. 1684 span; its exact text contains the libellus requirements and items 1–3 only. |
