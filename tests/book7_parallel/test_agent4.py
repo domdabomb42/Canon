@@ -1,4 +1,4 @@
-"""Source-version-specific audit for Agent 4's first Book VII tranche."""
+"""Source-version-specific audit for Agent 4's current five-row assignment."""
 import json
 import re
 from pathlib import Path
@@ -43,17 +43,17 @@ IDS_TO_DECLS = {
     f"CIC:1701:p2@{WITNESS}": ["canon1701p2_patron_is_not_admitted", "canon1701p2_jurist_assistance_needs_difficulty_and_bishop_permission", "canon1701p2_no_jurist_assistance_when_bishop_did_not_permit"],
     f"CIC:1703:p2@{WITNESS}": ["canon1703p2_submission_party_may_inspect_filed_proof", "canon1703p2_judge_cannot_disclose_absent_party_submission"],
     f"CIC:1704:p2@{WITNESS}": ["canon1704p2_commissioning_bishop_retains_opinion_duty", "canon1704p2_remote_defender_observations_stay_at_instruction_forum"],
-    f"CIC:1705:p3@{WITNESS}": ["canon1705p3_jurist_review_excludes_bishop_opinion_and_requires_grave_new_matter_for_renewal", "canon1705p3_no_renewed_petition_without_grave_new_matter"],
+    f"CIC:1705:p3@{WITNESS}": ["canon1705p3_jurist_permission_is_limited_to_process_acts", "canon1705p3_permission_does_not_force_actually_inspecting", "canon1705p3_grave_matter_supports_but_does_not_compel_new_petition", "canon1705p3_no_renewal_support_without_grave_new_matter", "canon1705p3_actual_inspection_is_not_a_prerequisite_to_grave_matter_eligibility", "canon1705p3_actual_inspection_permission_requires_tribunal_seat", "canon1705p3_assessment_output_tracks_available_grave_matter"],
     f"CIC:1705:p1@{WITNESS}": ["canon1705p1_acts_opinion_and_defender_observations_transmitted", "canon1705p1_no_submission_omits_either_opinion_or_defender_observations", "canon1705p1_missing_bishop_opinion_blocks_complete_transmission"],
-    f"CIC:1705:p2@{WITNESS}": ["canon1705p2_requested_supplement_communicates_elements_to_bishop", "canon1705p2_no_unspecified_supplement_request"],
-    f"CIC:1706:main@{WITNESS}": ["canon1706_rescript_notice_routes_through_bishop_to_parties_and_both_books", "canon1706_unpromptly_notified_rescript_fails_completion", "canon1706_missing_marriage_register_entry_invalidates_completion"],
+    f"CIC:1705:p2@{WITNESS}": ["canon1705p2_requested_supplement_communicates_elements_to_bishop", "canon1705p2_no_notice_when_requested_elements_are_missing"],
+    f"CIC:1706:main@{WITNESS}": ["canon1706_rescript_notice_routes_through_bishop_to_parties_and_both_books", "canon1706_unpromptly_ordered_parish_notifications_block_completion", "canon1706_missing_marriage_register_entry_blocks_completion"],
     f"CIC:1716:p1@{WITNESS}": ["canon1716p1_required_judicial_confirmation_gives_canonical_force"],
     f"CIC:1716:p2@{WITNESS}": ["canon1716p2_civil_arbitral_challenge_available_in_canonical_forum", "canon1716p2_challenge_forum_is_first_instance_ecclesiastical_judge", "canon1716p2_no_civil_challenge_means_no_parallel_canonical_challenge"],
     f"CIC:1718:p1@{WITNESS}": ["canon1718p1_ordinarius_tests_processability_and_opportunity_and_route"],
     f"CIC:1718:p1i1@{WITNESS}": ["canon1718p1i1_processability_requires_sufficient_collected_elements"],
     f"CIC:1718:p1i2@{WITNESS}": ["canon1718p1i2_process_route_also_requires_pastoral_opportunity"],
     f"CIC:1718:p1i3@{WITNESS}": ["canon1718p1i3_extrajudicial_route_requires_law_permission", "canon1718p1i3_law_prohibition_blocks_extrajudicial_route"],
-    f"CIC:1707:p2@{WITNESS}": ["canon1707p2_absence_alone_never_establishes_death", "canon1707p2_declaration_requires_investigation_evidence_and_moral_certainty"],
+    f"CIC:1707:p2@{WITNESS}": ["canon1707p2_absence_alone_never_establishes_death", "canon1707p2_declaration_requires_investigation_evidence_and_moral_certainty", "canon1707p2_supported_investigation_and_moral_certainty_make_declaration_permitted"],
     f"CIC:1719:main@{WITNESS}": ["canon1719_unnecessary_inquiry_records_kept_in_secret_archive", "canon1719_unnecessary_record_outside_secret_archive_is_invalid"],
     f"CIC:1720:main@{WITNESS}": ["canon1720_entire_extrajudicial_route_requires_defense_review_and_merits_preconditions"],
     f"CIC:1720:maini1@{WITNESS}": ["canon1720i1_accusation_and_evidence_with_defense_opportunity"],
@@ -79,12 +79,21 @@ IDS_TO_DECLS = {
     f"CIC:1751:p2@{WITNESS}": ["canon1751p2_vacancy_declared_after_deadline_elapses", "canon1751p2_declaration_not_before_fixed_deadline", "canon1751p2_deadline_day_is_inclusive_boundary"],
     f"CIC:1752:main@{WITNESS}": ["canon1752_equity_and_salvation_of_souls_constrain_transfer_cases", "canon1752_souls_safety_is_not_dropped_when_equity_applies", "canon1752_pending_recourse_protections_remain_part_of_transfer_compliance"],
 }
+ASSIGNED_IDS = {
+    f"CIC:1705:p1@{WITNESS}", f"CIC:1705:p2@{WITNESS}", f"CIC:1705:p3@{WITNESS}",
+    f"CIC:1706:main@{WITNESS}", f"CIC:1707:p2@{WITNESS}",
+}
+# The historical source map is retained above; this branch now tests the five
+# rows still assigned to Agent4 after coordinator redistribution.
+IDS_TO_DECLS = {stable_id: declarations for stable_id, declarations in IDS_TO_DECLS.items()
+                if stable_id in ASSIGNED_IDS}
 
 
 def test_exact_assignment_ids_and_witness_versions():
     manifest = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-4.json").read_text(encoding="utf-8"))
-    assert len(manifest["stable_ids"]) == 144
-    assert set(IDS_TO_DECLS) <= set(manifest["stable_ids"])
+    assert len(ASSIGNED_IDS) == 5
+    assert ASSIGNED_IDS == set(IDS_TO_DECLS)
+    assert ASSIGNED_IDS <= set(manifest["stable_ids"])
     coverage = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     rows = {row["stable_id"]: row for row in coverage["provisions"]}
     for stable_id in IDS_TO_DECLS:
@@ -106,7 +115,7 @@ def test_every_assigned_id_has_exact_local_latin_witness():
     manifest = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-4.json").read_text(encoding="utf-8"))
     coverage = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     rows = {row["stable_id"]: row for row in coverage["provisions"]}
-    for stable_id in manifest["stable_ids"]:
+    for stable_id in ASSIGNED_IDS:
         row = rows[stable_id]
         witness = row["source_witness"]
         assert stable_id.endswith("@archive-7eb4bdf06c28")
@@ -122,7 +131,7 @@ def test_every_assigned_clause_has_a_clause_specific_declaration_mapping():
     manifest = json.loads((ROOT / "review/stage4/book7-parallel/book7-agent-4.json").read_text(encoding="utf-8"))
     source = (ROOT / "CanonLaw/BookVII/Parallel/Agent4.lean").read_text(encoding="utf-8")
     declared = set(re.findall(r"^theorem\s+(\w+)", source, flags=re.MULTILINE))
-    for stable_id in manifest["stable_ids"]:
+    for stable_id in ASSIGNED_IDS:
         _book, canon, clause_and_witness = stable_id.split(":")
         clause = clause_and_witness.split("@")[0]
         token = clause.replace("main", "")
