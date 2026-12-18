@@ -6,7 +6,7 @@
 - Source-blocked/unstarted: 6. Partial: 0. Central coverage credit pending for the 189 locally verified rows.
 - Current source audit: cc.1675, 1677, 1684. Six transferred rows remain blocked pending a versioned clause split/source mapping.
 - Local module compile: `lake env lean CanonLaw/BookVII/Parallel/Agent1Supplement.lean` passed after the 24 final transferred rows; existing Agent1 target passed earlier (119 jobs).
-- Owned pytest: original Agent1 test passed (3 tests) and supplement test passed (4 tests), including exact span/hash/declaration audits for the transferred rows. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean modules.
+- Owned pytest: original Agent1 test passed (3 tests) and supplement test passed (6 tests), including exact span/hash/declaration audits and blocker preservation for transferred rows. The combined owned suite passed 9 tests. No `sorry`, `admit`, or local `axiom` occurs in the owned Lean modules.
 - Source/hash blockers: six IDs have null Latin/English/source span fields and cannot be safely split. Existing neighboring canon clauses do have exact verified spans; see the last source-recovery section.
 - Processing pace: 189 rows locally verified. Six source-blocked rows remain; coordinator coverage credit is pending for the 189 declaration candidates.
 - Shared changes requested: none. No shared files were edited.
