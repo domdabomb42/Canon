@@ -625,10 +625,26 @@ theorem canon1703p1_grave_obstruction_may_be_prudently_disclosed
     (obstruction disclose : Bool) (h : judgeMayRevealGraveObstruction obstruction disclose = true) :
     obstruction = true /\ disclose = true := by
   cases obstruction <;> cases disclose <;> simp [judgeMayRevealGraveObstruction] at h <;> simp_all
+structure DispensationProofDisclosure where
+  partySubmittedPetition : Bool
+  judgeDisplaysProof : Bool
+  judgeSetsDeductionPeriod : Bool
+  deriving DecidableEq, Repr
+def proofDisclosureValid (d : DispensationProofDisclosure) : Prop :=
+  d.judgeDisplaysProof = true ->
+    d.partySubmittedPetition = true /\ d.judgeSetsDeductionPeriod = true
 theorem canon1703p2_submission_party_may_inspect_filed_proof
-    (petitioned shown timeAllowed : Bool)
-    (h : petitioned = true -> shown = true -> timeAllowed = true) :
-    petitioned = true -> shown = true -> timeAllowed = true := h
+    (d : DispensationProofDisclosure) (h : proofDisclosureValid d)
+    (shown : d.judgeDisplaysProof = true) :
+    d.partySubmittedPetition = true /\ d.judgeSetsDeductionPeriod = true := h shown
+theorem canon1703p2_judge_cannot_disclose_absent_party_submission
+    (d : DispensationProofDisclosure) (h : proofDisclosureValid d)
+    (noSubmission : d.partySubmittedPetition = false) : d.judgeDisplaysProof = false := by
+  by_cases shown : d.judgeDisplaysProof = true
+  · have duties := h shown
+    rw [noSubmission] at duties
+    simp at duties
+  · cases shownValue : d.judgeDisplaysProof <;> simp_all
 
 def instructorDeliversActsAndReport (completed : Bool) : Bool := completed
 theorem canon1704p1_completed_inquiry_sent_to_bishop_with_report
@@ -654,14 +670,26 @@ theorem canon1704p1_report_covers_acts_fact_cause_and_grace_opportunity
       r.bishopVotesOnNonconsummation = true /\ r.bishopVotesOnJustCause = true /\
       r.bishopVotesOnGraceOpportunity = true := by
   exact And.intro h.1 (And.intro h.2.1 (And.intro h.2.2.1 (And.intro h.2.2.2.1 h.2.2.2.2)))
-def commissioningBishopGivesOpinion (bishopCommissioned : Bool) : Bool := bishopCommissioned
+structure ForeignInstructionCompletion where
+  foreignTribunalAssigned : Bool
+  bondObservationsPreparedAtInstructionForum : Bool
+  instructorReportDeliveredToCommissioningBishop : Bool
+  commissioningBishopGivesOpinion : Bool
+  deriving DecidableEq, Repr
+def foreignInstructionCompletionValid (r : ForeignInstructionCompletion) : Prop :=
+  r.foreignTribunalAssigned = true ->
+    r.bondObservationsPreparedAtInstructionForum = true /\
+      r.instructorReportDeliveredToCommissioningBishop = true /\
+      r.commissioningBishopGivesOpinion = true
 theorem canon1704p2_commissioning_bishop_retains_opinion_duty
-    (commissioner : Bool) (h : commissioningBishopGivesOpinion commissioner = true) : commissioner = true := h
+    (r : ForeignInstructionCompletion) (h : foreignInstructionCompletionValid r)
+    (assigned : r.foreignTribunalAssigned = true) :
+    r.instructorReportDeliveredToCommissioningBishop = true /\
+      r.commissioningBishopGivesOpinion = true := (h assigned).2
 theorem canon1704p2_remote_defender_observations_stay_at_instruction_forum
-    (r : DispensationInstructorReport)
-    (h : dispensationReportComplete r)
-    (observationsInRemoteForum : r.remoteDefenderObservationsAtInstructorForum = true) :
-    r.remoteDefenderObservationsAtInstructorForum = true := observationsInRemoteForum
+    (r : ForeignInstructionCompletion) (h : foreignInstructionCompletionValid r)
+    (assigned : r.foreignTribunalAssigned = true) :
+    r.bondObservationsPreparedAtInstructionForum = true := (h assigned).1
 def apostolicSupplementRequired (apostolicRequest supplement : Bool) : Bool := apostolicRequest && supplement
 theorem canon1705p1_acts_opinion_and_defender_observations_transmitted
     (acts opinion defense : Bool) (h : acts && opinion && defense = true) :
@@ -682,12 +710,38 @@ theorem canon1705p2_requested_supplement_is_completed
     (requested supplement : Bool) (h : apostolicSupplementRequired requested supplement = true) :
     requested = true /\ supplement = true := by
   cases requested <;> cases supplement <;> simp [apostolicSupplementRequired] at h <;> simp_all
-theorem canon1705p3_no_merits_inference_from_inconclusive_record
-    (constatInconsummation expertInspectsActs expertViewsBishopOpinion graveNewMatter : Bool)
-    (h : constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false ->
-      graveNewMatter = true) :
-    constatInconsummation = false -> expertInspectsActs = true -> expertViewsBishopOpinion = false ->
-      graveNewMatter = true := h
+structure FailedDispensationPetitionReview where
+  apostolicRescriptDoesNotEstablishNonconsummation : Bool
+  bishopPermittedJuristAssistance : Bool
+  juristInspectsProcessActs : Bool
+  juristInspectsBishopOpinion : Bool
+  graveNewMatterAdduced : Bool
+  renewedPetitionProposed : Bool
+  deriving DecidableEq, Repr
+def failedDispensationReviewValid (r : FailedDispensationPetitionReview) : Prop :=
+  r.apostolicRescriptDoesNotEstablishNonconsummation = true ->
+    r.bishopPermittedJuristAssistance = true ->
+      r.juristInspectsProcessActs = true /\ r.juristInspectsBishopOpinion = false /\
+        (r.renewedPetitionProposed = true -> r.graveNewMatterAdduced = true)
+theorem canon1705p3_jurist_review_excludes_bishop_opinion_and_requires_grave_new_matter_for_renewal
+    (r : FailedDispensationPetitionReview) (h : failedDispensationReviewValid r)
+    (notEstablished : r.apostolicRescriptDoesNotEstablishNonconsummation = true)
+    (assistance : r.bishopPermittedJuristAssistance = true)
+    (renewal : r.renewedPetitionProposed = true) :
+    r.juristInspectsProcessActs = true /\ r.juristInspectsBishopOpinion = false /\
+      r.graveNewMatterAdduced = true := by
+  rcases h notEstablished assistance with ⟨acts, noOpinion, grave⟩
+  exact ⟨acts, noOpinion, grave renewal⟩
+theorem canon1705p3_no_renewed_petition_without_grave_new_matter
+    (r : FailedDispensationPetitionReview) (h : failedDispensationReviewValid r)
+    (notEstablished : r.apostolicRescriptDoesNotEstablishNonconsummation = true)
+    (assistance : r.bishopPermittedJuristAssistance = true)
+    (noGraveMatter : r.graveNewMatterAdduced = false) : r.renewedPetitionProposed = false := by
+  by_cases renewal : r.renewedPetitionProposed = true
+  · have required := (h notEstablished assistance).2.2 renewal
+    rw [noGraveMatter] at required
+    simp at required
+  · cases renewalValue : r.renewedPetitionProposed <;> simp_all
 
 def rescriptNotifiedAndRegistered (notified marriageRegister baptismRegister : Bool) : Bool :=
   notified && marriageRegister && baptismRegister

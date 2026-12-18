@@ -240,3 +240,12 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - c.1701p1 models an opened dispensation process and invalidates it when the defender of the bond is absent. c.1701p2 rejects a patron while permitting jurist assistance only when exceptional difficulty and episcopal permission both hold; includes a no-permission negative result.
 - Exact source-witness-to-theorem mappings were added for the five IDs. Direct Lean module compile passes (existing warnings only); owned pytest suite passes 4/4. These five are remediation candidates, still not promoted pending full semantic audit.
 - Current canon: c.1701; next c.1703-1705, then c.1707p2 and c.1716 onward as retained. Current retained assignment is 33 IDs after parent reallocations; no full build rerun.
+
+### c.1703–1705 clarification batch (2026-12-18)
+
+- Revised three retained IDs: `CIC:1703:p2`, `CIC:1704:p2`, `CIC:1705:p3` (pinned archive witness).
+- c.1703p2 models judicial disclosure as discretionary but, once selected, requires a party submission and a set period for deductions; a negative theorem blocks disclosure when no party submission exists.
+- c.1704p2 models a foreign-tribunal assignment: defender observations are prepared at the instruction forum, the instructor sends the relation to the commissioning bishop, and the commissioning bishop supplies the opinion.
+- c.1705p3 now reflects the exact source route after the Apostolic See does not establish non-consummation: permitted jurist assistance inspects the process acts, excludes the bishop's opinion, and a renewed petition requires grave new matter. A negative theorem blocks renewal without grave new matter.
+- Source-to-declaration mappings added for these IDs. Direct Lean module compile passes and owned pytest passes 4/4. No row promoted pending full adequacy review.
+- Current canon: c.1705. Next retained clauses: c.1707p2 and c.1716, then c.1718–1723.
