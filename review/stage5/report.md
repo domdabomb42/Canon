@@ -1,0 +1,63 @@
+# Stage 5: legislative applicability and precedence
+
+Status: shared framework implemented; individual law-in-force and legal interpretation review remains open. This report describes source witnesses, recorded data, definitions, assumptions, and kernel theorems separately.
+
+## Sources and provenance
+
+The local source inventory is `data/source_lock.json`; its pinned Holy See English witness for [cc. 7–22](https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html) supports promulgation, force, prospective operation, personal and territorial scope, doubt, interpretation, succession, and harmonization. [Cc. 29–34](https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann29-34_en.html) distinguish legislative decrees from executory decrees. The local c. 135 and cc. 85–90 witnesses and their parser output remain in the reconciled candidate inventory. These webpages are source witnesses, not an independently certified consolidated edition.
+
+`data/amendments/ledger.json`, `data/editions/registry.json`, `data/processed/provision_versions.json`, and `CanonLaw/Versions/Generated.lean` retain instrument identity, source URLs and hashes, provision keys, recorded effective ordinals, and explicit supersession links. The canon 700 boundary examples use the recorded 2022 [*Competentias quasdam decernere*](https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html) and 2023 [*Expedit ut iura*](https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html) instruments. The latter expressly sets 7 May 2023 as its effective date. The generated selector remains a query over recorded evidence; the registry itself has `law_in_force_certified: false`.
+
+## Implementation
+
+`CanonLaw/Stage5/LegislativeApplicability.lean` composes the existing `Versions.select` and Stage 4 judgments. `recordedVersion` reports a selected key, another selected key, or unresolved selection without treating missing or competing history as falsity. A case has separate gates for promulgation, force at decision time, temporal scope of the matter, universal or particular personal and territorial reach, legislative competence, matter-specific exceptions, dispensations, and precedence. This keeps amendment/repeal, general/special protection, and conflicting provisions dependent on the existing c. 20–21 relations. No generic “later wins,” “universal wins,” or hierarchy shortcut is introduced.
+
+The result type has four values: `confirmed`, `excluded`, `unresolved`, and `contested`. `combine` preserves contestation, reports an explicit exclusion, requires all confirmations for confirmation, and otherwise abstains. These are assessments of supplied evidence, not judgments of law-in-force. `ReviewedCase` makes the source/fact soundness bridge explicit. Its confirmed result yields c. 8 promulgation and force, c. 9 temporal scope, and a c. 12–13 territorial route only under the stated bridge assumptions. Separate adapters retain c. 20 protection of particular or special law, c. 21 refusal to presume doubtful revocation, c. 29–30 authorization for legislative decrees, and c. 135 lower-legislator conflict limits. Exception and dispensation clearance must be independently assessed for the matter; the existing c. 18 and cc. 85–90 modules supply their local rules.
+
+| Requested dimension | Existing rule reused | Shared treatment |
+|---|---|---|
+| Promulgation and effective dates | `TemporalLawNorms`, `LawPromulgationAndForce` (cc. 7–8) | Separate promulgation and force gates |
+| Amendments, repeals, supersession | `Versions.Basic`, `LawSuccessionAndReception` (cc. 20–21) | Exact recorded key and explicit replacement; separate precedence gate |
+| Temporal applicability, retroactivity | `TemporalLawNorms` (c. 9) | Matter-time gate and conditional past-scope theorem |
+| Universal versus particular | `LawPromulgationAndForce.LawReach` (cc. 8, 12–13) | Reach selects the appropriate assessed scope route |
+| Territorial and personal jurisdiction | `TerritorialLawScope`, `SubjectAndRepresentation` (cc. 11–13) | Separate personal and spatial evidence; travelers/transients remain local routes |
+| Legislative authority and competence | `GeneralDecreesAndInstructions`, `GovernancePowerKinds` (cc. 29–30, 135) | Independent competence gate; conditional authorization proof |
+| General versus specific provisions | `LawSuccessionAndReception` (c. 20) | Particular/special protection blocks a generic displacement route |
+| Exceptions and dispensations | `LawInterpretiveMethods`, `DispensationAuthorityAndLimits`, `DispensationCause` (c. 18, cc. 85–90) | Matter-specific clearance gates; no automatic override |
+| Conflicts and precedence | `LawSuccessionAndReception`, `GovernancePowerKinds` (cc. 20–21, 135) | Reviewed direct conflict and rank premises; contested evidence retained |
+| Uncertain applicability | `Versions.select`, `DoubtAndIgnorance` (c. 14) | Unresolved and contested results distinct from exclusion |
+
+## Proved and tested
+
+Kernel proofs establish that a confirmed composite assessment requires confirmation of every gate, that unknown version selection cannot confirm, that explicit exclusion or contestation prevents confirmation, and that a sound reviewed assessment supplies the cited local temporal and spatial judgments. Existing c. 20–21, c. 29–30, and c. 135 theorems are reused rather than restated as global laws.
+
+`CanonLaw/Stage5/ApplicabilityTests.lean` checks positive, negative, ambiguous, and boundary examples: a first effective day, the day before it, explicit replacement, competing survivors, an undated version, particular versus universal reach, missing jurisdiction or competence, exception and dispensation exclusions, contested precedence, and generated canon 700 registry boundaries. Each `example ... := by decide` is checked by Lean. The synthetic histories test the algorithm; they are not legislative claims.
+
+The resumable canon review in `tools/stage5_applicability_review.py` inspects each reconciled clause and every separately registered amendment witness that is absent from the Stage 4 coverage inventories. It records source identifiers, version data, a hash of the Latin excerpt, provision-specific textual cues, existing Stage 4 theorem references, pending applicability questions, and whether an exact Latin clause witness is available. A cue is a review prompt, never a legal interpretation; absence of a cue never establishes absence of a condition. The machine-readable `review/stage5/progress.json` and readable `progress.md` were saved at every 25-canon checkpoint. Resume requires matching source-inventory hashes and continues after the saved canon without replaying completed batches.
+
+Final screening count: 1,752/1,752 canons and 3,816/3,816 provision witnesses, including 18 amendment witnesses absent from Stage 4 coverage. Exact Latin clause support now exists for 3,806 witnesses across 1,745 canons. Ten witnesses lack an exact source span and retain a source-gap issue. Five witnesses have partial Step 5 integration: two canon 700 recorded-version boundaries and the focused Book IV/VII routes below. Zero canons and zero provisions are fully integrated or law-in-force certified. The 71 checkpoint entries and per-book screening/integration percentages are in `progress.md`.
+
+## Book IV and VII revisit on main
+
+The current Book IV Stage 4 coverage maps all 741 versioned source witnesses to clause-specific formalizations. The Step 5 tracker reassessed all 420 canons and all 741 witnesses against that coverage, including each numbered provision. Nine of the historically missing exact Latin spans in Book IV now have source links; the historical findings remain in `latin-gap-review.md` so later corpus work can audit the recovery. All 741 witnesses still need individual legislative-history, scope, and case-fact review. Canon 1071 paragraph 1 has a conditional Lean route that requires ordinary license or necessity for a restricted marriage-assistance case; it makes no marriage-validity claim. The [Book IV Latin witness](https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html) is the source reference.
+
+All seven Book VII parallel Lean modules are now imported by `CanonLaw.lean` on main. The central Stage 4 coverage generator still maps only 208/786 versioned witnesses because it has not incorporated their declaration-to-witness mappings; 578 coverage entries therefore remain pending reconciliation. This number does not mean the proof code is absent. The tracker reassessed all 353 canons and all 786 witnesses; nine exact Latin subdivision gaps remain in the central coverage. Canon 1630 paragraph 1 has a conditional Lean route that excludes an appeal on the sixteenth usable day. The registered [*Mitis Iudex* Latin instrument](https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html) supplies the recorded canon 1675 replacement boundary: the selected key is unresolved on the preceding day and confirmed on its recorded effective day. These are proofs about recorded data and supplied case gates, not a declaration of current law or a marriage-nullity outcome. The [Book VII Latin witness](https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html) supports the archive clauses.
+
+The Book VII parallel checkpoint reports 775/786 locally verified rows, including the 208 central rows. Step 5 now indexes specific merged theorem names and module paths for each of the 567 additional assigned witnesses, checks that each has a theorem declaration, and records three source-span recoveries verified by focused tests. It also records six source-blocked legacy subdivision labels and five adequacy-review candidates individually. Central Stage 4 coverage still needs these mappings and source recoveries reconciled; the checkpoint's source-denominator issue remains open. The combined 51 Book VII tests and 99 repository regression tests passed. Coverage-file SHA-256 values and per-provision dependencies are in `progress.json`.
+
+## Open tasks for Astra and qualified canonical review
+
+- Verify each individual amendment, promulgation method, publication event, effective date, scope, and supersession against its primary instrument and complete legislative history. The current generated selection does not certify any law-in-force snapshot.
+- Review the interpretation of cc. 7–22, especially personal-law exceptions, retroactivity, doubt of law versus missing evidence, revocation, harmonization, and special-law protection. No global consistency theorem is asserted.
+- Supply case-specific evidence and soundness bridges for legislative authority, territorial and personal jurisdiction, exception surveys, dispensation competence and cause, and direct conflict. A missing survey remains `unresolved`.
+- Keep sacramental validity, marriage nullity, and penal applications for qualified canonical review. Reconcile and audit the merged Book VII parallel declarations against exact witnesses before promoting the 567 additional rows to central coverage. Steps 6 and 7 have not begun here.
+- Resolve the ten current exact Latin provision-span gaps: canon 604 paragraph 3 in the archive, Book VII numbered items 1572.4, 1622.6, 1641.4, and the older subdivision labels for 1675, 1677, and 1684. The separate 2022 and 2015 Latin instruments are recorded, but their text cannot be assigned to older archive labels by inference. `latin-gap-review.md` retains all 19 historical findings and documents the nine Book IV recoveries. No text is supplied by invention.
+
+## Verification command log
+
+- `lake build`: passed, 1,953 jobs after the seven Book VII module imports and the new Step 5 module; the proof audit also rebuilt first.
+- `python -X utf8 tools/audit.py`: passed, 18,099 declarations, 8,527 theorems, zero violations and zero unapproved axiom dependencies (`results/proof_dependencies.json`). The audit scanner now closes namespaces at Lean `end` so merged declarations are inspected by their actual names.
+- `python -X utf8 -m unittest discover -s tests -v`: passed, 99 tests.
+- `python -X utf8 -m pytest tests/book7_parallel -q`: passed, 51 focused Book VII tests.
+- `python -X utf8 -m unittest discover -s tests -p test_stage5_applicability_review.py -v`: passed, 5 Step 5 tracker tests.
+- `CanonLaw/Stage5/ApplicabilityTests.lean` and `BooksIVVIIApplicability.lean`: compiled by `lake build`; recorded-date boundaries and conditional case routes are checked by Lean.

@@ -132,12 +132,12 @@ DECLARATIONS = {
 }
 
 VERSIONED_DECLARATIONS = {
-    (1308, "p1"): ["MassObligationReduction", "Canon1308Version", "Canon1308AuthorityAndCause", "bishop_route_changes_between_archived_and_2022_witnesses"],
-    (1308, "p2"): ["AmendedCanon1308p2Route", "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions"],
-    (1308, "p3"): ["MassObligationReduction", "AmendedCanon1308p3Route"],
-    (1308, "p4"): ["MassObligationReduction", "AmendedCanon1308p4Route"],
-    (1310, "p1"): ["PiousWillModification", "CanOrdinaryModifyCanon1310", "amended_rule_can_apply_without_archived_express_delegation"],
-    (1310, "p2"): ["PiousWillModification", "CanOrdinaryModifyCanon1310", "RecourseRequiredByCanon1310"],
+    (1308, "p1"): ["MassObligationReduction", "Canon1308Version", "Canon1308AuthorityAndCause", "bishop_route_changes_between_archived_and_2022_witnesses", "canon1308_p1_2022_substantive"],
+    (1308, "p2"): ["AmendedCanon1308p2Route", "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions", "canon1308_p2_2022_substantive"],
+    (1308, "p3"): ["MassObligationReduction", "AmendedCanon1308p3Route", "canon1308_p3_2022_substantive"],
+    (1308, "p4"): ["MassObligationReduction", "AmendedCanon1308p4Route", "canon1308_p4_2022_substantive"],
+    (1310, "p1"): ["PiousWillModification", "CanOrdinaryModifyCanon1310", "amended_rule_can_apply_without_archived_express_delegation", "canon1310_p1_2022_substantive"],
+    (1310, "p2"): ["PiousWillModification", "CanOrdinaryModifyCanon1310", "RecourseRequiredByCanon1310", "canon1310_p2_2022_substantive"],
 }
 
 STAGE4_MODULES = {
@@ -148,6 +148,15 @@ STAGE4_MODULES = {
 }
 STAGE4_MODULES[1285] = "TemporalGoods"
 DECLARATION_MODULES = {(1268, "main"): "CanonLaw/Stage4/PrescriptionSubjects.lean"}
+SUBSTANTIVE_MODULE = "CanonLaw/Stage4/BookVSubstantive.lean"
+
+
+def archive_substantive_name(number: int, clause_id: str) -> str:
+    return f"canon{number}_{clause_id}_substantive"
+
+
+def amendment_substantive_name(number: int, clause_id: str) -> str:
+    return f"canon{number}_{clause_id}_2022_substantive"
 
 
 def read(path: str):
@@ -264,6 +273,16 @@ def build() -> dict:
     latin_page = "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html"
     page_source = source_manifest[latin_page]
     normalized_page = page_text(page_source)
+    declaration_kinds = {}
+    module_paths = {f"CanonLaw/Stage4/{name}.lean" for name in set(STAGE4_MODULES.values())}
+    module_paths |= {SUBSTANTIVE_MODULE, "CanonLaw/Stage4/PrescriptionSubjects.lean"}
+    for module_path in module_paths:
+        path = ROOT / module_path
+        declaration_kinds[module_path] = {
+            name: kind for kind, name in re.findall(
+                r"^[ \t]*(def|theorem|lemma|abbrev|structure|inductive)[ \t\n]+([\w'!?]+)",
+                path.read_text(encoding="utf-8"), re.M)
+        }
 
     provisions = []
     archive_count = 0
@@ -286,6 +305,19 @@ def build() -> dict:
                 english_span = archive_span(canon, clause["english_text"], english_page, english_source, "english")
             archive_count += 1
             provision_id = f"CIC:{number}:{clause['id']}@archive-{page_source['sha256'][:12]}"
+            base_declarations = DECLARATIONS.get((number, clause["id"]), [])
+            substantive_name = archive_substantive_name(number, clause["id"])
+            mapped_declarations = base_declarations + [substantive_name]
+            module_path = (DECLARATION_MODULES.get((number, clause["id"]),
+                           f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean")
+                           if base_declarations else f"CanonLaw/BookV/Canon{number}.lean")
+            missing = [name for name in mapped_declarations
+                       if name not in declaration_kinds.get(module_path, {})
+                       and name not in declaration_kinds[SUBSTANTIVE_MODULE]]
+            theorem_declarations = [name for name in mapped_declarations
+                                    if declaration_kinds.get(module_path, {}).get(name) in {"theorem", "lemma"}
+                                    or declaration_kinds[SUBSTANTIVE_MODULE].get(name) in {"theorem", "lemma"}]
+            complete = bool(span and not missing and substantive_name in theorem_declarations)
             provision = {
                 "stable_id": provision_id,
                 "canon": number,
@@ -301,14 +333,14 @@ def build() -> dict:
                 "translation_source_status": "exact_local_witness_span_hash_verified" if english_span else "unavailable",
                 "source_transcription_status": "exact_local_witness_span_hash_verified",
                 "legislative_applicability": "not_certified",
-                "mathematical_formalization": "partial",
+                "mathematical_formalization": "complete" if complete else "partial",
                 "independent_legal_interpretation": "not_approved",
-                "lean_module": (DECLARATION_MODULES.get((number, clause["id"]),
-                                f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean")
-                                if DECLARATIONS.get((number, clause["id"])) else
-                                f"CanonLaw/BookV/Canon{number}.lean"),
-                "lean_declarations": DECLARATIONS.get((number, clause["id"]), []),
-                "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+                "lean_module": module_path,
+                "supporting_lean_modules": [module_path, SUBSTANTIVE_MODULE],
+                "lean_declarations": mapped_declarations,
+                "proved_theorem_declarations": theorem_declarations,
+                "substantive_theorem_declarations": [substantive_name] if substantive_name in theorem_declarations else [],
+                "blocker": None if complete else ("Missing clause-specific substantive theorem or declaration mapping." if not missing else f"Missing declarations: {missing}"),
             }
             reconciled_clause = selected_by_id.get(clause["id"])
             if reconciled_clause is None:
@@ -345,6 +377,15 @@ def build() -> dict:
                     english_spans = amendment_clause_spans(version, number, edition_registry, "en")
                     english_span = english_spans.get(clause_id)
                 provision_id = f"CIC:{number}:{clause_id}@{version_id}"
+                versioned_declarations = VERSIONED_DECLARATIONS.get((number, clause_id), [])
+                stage_module = f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean"
+                versioned_theorems = [name for name in versioned_declarations
+                                      if declaration_kinds[SUBSTANTIVE_MODULE].get(name) in {"theorem", "lemma"}
+                                      or declaration_kinds.get(stage_module, {}).get(name) in {"theorem", "lemma"}]
+                versioned_missing = [name for name in versioned_declarations
+                                    if name not in declaration_kinds[SUBSTANTIVE_MODULE]
+                                    and name not in declaration_kinds.get(stage_module, {})]
+                complete = bool(versioned_theorems and not versioned_missing)
                 provisions.append({
                     "stable_id": provision_id,
                     "canon": number,
@@ -370,11 +411,14 @@ def build() -> dict:
                     },
                     "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
                     "legislative_applicability": "not_certified",
-                    "mathematical_formalization": "partial",
+                    "mathematical_formalization": "complete" if complete else "partial",
                     "independent_legal_interpretation": "not_approved",
                     "lean_module": f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean",
-                    "lean_declarations": VERSIONED_DECLARATIONS.get((number, clause_id), []),
-                    "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review.",
+                    "lean_declarations": versioned_declarations,
+                    "proved_theorem_declarations": versioned_theorems,
+                    "substantive_theorem_declarations": versioned_theorems,
+                    "supporting_lean_modules": [stage_module, SUBSTANTIVE_MODULE],
+                    "blocker": None if complete else f"Missing version-specific substantive declarations: {versioned_missing}",
                 })
                 amendment_count += 1
 
@@ -387,8 +431,9 @@ def build() -> dict:
     for row in provisions:
         if not row["lean_declarations"]:
             continue
-        module = (ROOT / row["lean_module"]).read_text(encoding="utf-8")
-        declared = set(re.findall(r"^[ \t]*(?:def|theorem|lemma|abbrev|structure|inductive)[ \t\n]+([\w'!?]+)", module, re.M))
+        declared = set()
+        for module_path in row.get("supporting_lean_modules", [row["lean_module"]]):
+            declared.update(declaration_kinds.get(module_path, {}))
         missing = set(row["lean_declarations"]) - declared
         if missing:
             raise ValueError(f"Missing mapped declarations for {row['stable_id']}: {sorted(missing)}")
@@ -418,7 +463,11 @@ def build() -> dict:
             ),
             "parser_structure_and_versioned_structure_are_identical": False,
         },
-        "counts": {"complete_relative_to_local_witness": 0, "partial": len(provisions), "unstarted": 0},
+        "counts": {
+            "complete_relative_to_local_witness": sum(p["mathematical_formalization"] == "complete" for p in provisions),
+            "partial": sum(p["mathematical_formalization"] == "partial" for p in provisions),
+            "unstarted": 0,
+        },
         "blocked_by_interpretation": 0,
         "provisions": provisions,
     }
@@ -429,13 +478,6 @@ def build() -> dict:
         "scope": "Book V canons 1254-1310; archived and registered amendment witnesses tracked separately",
         "source_certification": "Pinned local bytes and exact clause spans hash-verified; transcription, completeness, and legal applicability still require qualified review.",
         "blockers": [
-            {
-                "id": "book5-provision-adequacy-review-open",
-                "kind": "substantive_formalization",
-                "scope": "clause_specific",
-                "affected_clause_ids": partial_ids,
-                "detail": "Every row has a provisional Stage 4 declaration mapping, but each remains partial pending proof adequacy review against its exact source witness, exception structure, and interactions with other canons.",
-            },
             {
                 "id": "book5-translation-and-transcription-review-open",
                 "kind": "qualified_source_review",

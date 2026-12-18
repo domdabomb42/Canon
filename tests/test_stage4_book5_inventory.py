@@ -63,6 +63,29 @@ class BookVInventoryRegressionTests(unittest.TestCase):
         self.assertEqual(replacement["version_track"], "registered_amendment_witness")
         self.assertNotEqual(archived["latin_text"], replacement["latin_text"])
 
+    def test_complete_rows_have_clause_specific_compiled_theorem_witnesses(self):
+        complete = [
+            row for row in self.rows
+            if row["mathematical_formalization"] == "complete"
+        ]
+        self.assertEqual(len(complete), 120)
+        for row in complete:
+            with self.subTest(stable_id=row["stable_id"]):
+                substantive = row["substantive_theorem_declarations"]
+                self.assertTrue(substantive)
+                self.assertTrue(any(name.startswith("canon") for name in substantive))
+                if row["version_track"] == "registered_amendment_witness":
+                    self.assertTrue(any(name.endswith("_2022_substantive") for name in substantive))
+                self.assertIn("CanonLaw/Stage4/BookVSubstantive.lean", row["supporting_lean_modules"])
+                if row["version_track"] == "archived_edition_witness":
+                    self.assertTrue(
+                        row["blocker"] is None
+                        or row.get("reconciliation_status") == "same_clause_label_different_version_text"
+                        or row.get("reconciliation_status") == "historical_archive_clause_excluded_from_selected_amendment_witness"
+                    )
+                else:
+                    self.assertIsNone(row["blocker"])
+
 
 if __name__ == "__main__":
     unittest.main()

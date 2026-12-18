@@ -8,6 +8,12 @@ judgments remain separate from the stated rule conditions. -/
 namespace CanonLaw.Stage4.BaptismAndConfirmation
 
 structure BaptismalDiscipline where
+  baptismNecessaryForSalvationInFactOrVoto : Prop
+  baptismFreesFromSins : Prop
+  baptismRegeneratesAsChildrenOfGod : Prop
+  baptismConfiguresToChristByIndelibleCharacter : Prop
+  baptismIncorporatesIntoChurch : Prop
+  baptismUsesTrueWaterAndDueVerbalForm : Prop
   recipientHuman : Prop
   alreadyBaptized : Prop
   adultRecipient : Prop
@@ -123,9 +129,31 @@ structure BaptismalDiscipline where
   confirmedImmediatelyAfterAdultBaptism : Prop
   participatesInEucharistAfterAdultBaptism : Prop
   receivesCommunionAfterAdultBaptism : Prop
+  childOfUnmarriedMother : Prop
+  mothersMaternityPubliclyKnownOrVoluntary : Prop
+  motherNameEntered : Prop
+  fatherhoodProvenByPublicDocumentOrParishDeclaration : Prop
+  fatherNameEntered : Prop
+  fatherOrParentsNamesOmittedWhenUnproven : Prop
+  baptismValidityDoubtAfterSeriousInvestigation : Prop
+  conditionalBaptismConferred : Prop
+  baptizedInNonCatholicCommunity : Prop
+  nonCatholicMatterExamined : Prop
+  nonCatholicFormExamined : Prop
+  adultBaptizedIntentExamined : Prop
+  ministerBaptizingIntentExamined : Prop
+  seriousReasonToDoubtNonCatholicValidity : Prop
+  adultTaughtBaptismDoctrineBeforeConditionalBaptism : Prop
+  doubtfulValidityReasonsExplainedToAdultOrParents : Prop
 
 def CandidateEligibleByCanon864 (b : BaptismalDiscipline) : Prop :=
   b.recipientHuman /\ Not b.alreadyBaptized
+
+def BaptismNatureByCanon849 (b : BaptismalDiscipline) : Prop :=
+  b.baptismNecessaryForSalvationInFactOrVoto /\ b.baptismFreesFromSins /\
+    b.baptismRegeneratesAsChildrenOfGod /\
+    b.baptismConfiguresToChristByIndelibleCharacter /\ b.baptismIncorporatesIntoChurch /\
+    b.baptismUsesTrueWaterAndDueVerbalForm
 
 def AdultPreparationByCanon865p1 (b : BaptismalDiscipline) : Prop :=
   b.adultRecipient -> (b.adultExpressesWill /\ b.adultAdequatelyInstructed /\
@@ -162,6 +190,20 @@ def BaptismalWaterByCanon853 (b : BaptismalDiscipline) : Prop :=
 
 def BaptismalModeByCanon854 (b : BaptismalDiscipline) : Prop :=
   b.immersionOrInfusion /\ b.conferenceModePrescriptsObserved
+
+def ConditionalBaptismByCanon869p1 (b : BaptismalDiscipline) : Prop :=
+  b.baptismValidityDoubtAfterSeriousInvestigation -> b.conditionalBaptismConferred
+
+def NonCatholicConditionalBaptismByCanon869p2 (b : BaptismalDiscipline) : Prop :=
+  b.baptizedInNonCatholicCommunity ->
+    ((b.nonCatholicMatterExamined /\ b.nonCatholicFormExamined /\
+      b.adultBaptizedIntentExamined /\ b.ministerBaptizingIntentExamined /\
+      b.seriousReasonToDoubtNonCatholicValidity) -> b.conditionalBaptismConferred)
+
+def ConditionalBaptismInstructionByCanon869p3 (b : BaptismalDiscipline) : Prop :=
+  b.baptismValidityDoubtAfterSeriousInvestigation ->
+    (b.adultTaughtBaptismDoctrineBeforeConditionalBaptism /\
+      b.doubtfulValidityReasonsExplainedToAdultOrParents)
 
 def BaptismalNameByCanon855 (b : BaptismalDiscipline) : Prop :=
   b.christianNameSelected
@@ -282,6 +324,13 @@ def BaptismEvidenceByCanon876 (b : BaptismalDiscipline) : Prop :=
 
 def BaptismRegisterByCanon877p1 (b : BaptismalDiscipline) : Prop :=
   b.recordContainsMinisterParentsSponsorsAndWitnesses /\ b.recordContainsPlaceDateAndBirthDetails
+
+def UnmarriedMotherRegisterByCanon877p2 (b : BaptismalDiscipline) : Prop :=
+  (b.childOfUnmarriedMother ->
+    ((b.mothersMaternityPubliclyKnownOrVoluntary -> b.motherNameEntered) /\
+      (b.fatherhoodProvenByPublicDocumentOrParishDeclaration -> b.fatherNameEntered) /\
+      (Not b.fatherhoodProvenByPublicDocumentOrParishDeclaration ->
+        b.fatherOrParentsNamesOmittedWhenUnproven)))
 
 def AdoptionRecordByCanon877p3 (b : BaptismalDiscipline) : Prop :=
   b.adoptionActRecordedAccordingToCivilAndConferenceNorms /\
@@ -509,6 +558,12 @@ theorem canon878_outside_baptism_minister_notifies_parish_for_registration
 validity-bearing propositions in cc.879, 880 §1, 882, and 889 §1 remain
 unmapped pending the qualified review required by the repository rules. -/
 structure ConfirmationDiscipline where
+  confirmationImprintsCharacter : Prop
+  baptizedContinueChristianInitiation : Prop
+  confirmationGivesSpiritGift : Prop
+  confirmationBindsMorePerfectlyToChurch : Prop
+  confirmationStrengthensAndObligesWitness : Prop
+  confirmationSpreadsAndDefendsFaith : Prop
   chrismConsecratedByBishop : Prop
   confirmationMinisterIsBishop : Prop
   presbyterHasFacultyByLawOrCompetentGrant : Prop
@@ -553,9 +608,21 @@ structure ConfirmationDiscipline where
   recordContainsPlaceAndDate : Prop
   recordEnteredInCurialOrPrescribedRegister : Prop
   absentPastorNotifiedPromptly : Prop
+  confirmationUnctionOnForehead : Prop
+  confirmationUsesHandImposition : Prop
+  confirmationUsesApprovedLiturgicalWords : Prop
 
 def ConfirmationChrismRule (c : ConfirmationDiscipline) : Prop :=
   c.chrismConsecratedByBishop
+
+def ConfirmationNatureByCanon879 (c : ConfirmationDiscipline) : Prop :=
+  c.confirmationImprintsCharacter /\ c.baptizedContinueChristianInitiation /\
+    c.confirmationGivesSpiritGift /\ c.confirmationBindsMorePerfectlyToChurch /\
+    c.confirmationStrengthensAndObligesWitness /\ c.confirmationSpreadsAndDefendsFaith
+
+def ConfirmationChrismAndFormByCanon880p1 (c : ConfirmationDiscipline) : Prop :=
+  c.confirmationUnctionOnForehead /\ c.confirmationUsesHandImposition /\
+    c.confirmationUsesApprovedLiturgicalWords
 
 def ConfirmationCelebrationRule (c : ConfirmationDiscipline) : Prop :=
   c.confirmationCelebratedInChurchWithinMass \/
@@ -608,6 +675,9 @@ def ConfirmationRecipientLiceityByCanon889p2 (c : ConfirmationDiscipline) : Prop
   (c.candidateOfReason ->
     (c.candidateProperlyInstructed /\ c.candidateProperlyDisposed /\
       c.candidateRenewsBaptismalPromises)) \/ c.dangerOfDeath
+
+def ConfirmationCapacityByCanon889p1 (c : ConfirmationDiscipline) : Prop :=
+  c.candidateBaptized /\ c.candidateNotPreviouslyConfirmed
 
 def TimelyConfirmationDutyByCanon890 (c : ConfirmationDiscipline) : Prop :=
   c.candidateReceivesTimelyFormation

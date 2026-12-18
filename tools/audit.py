@@ -44,9 +44,16 @@ def declarations(files:list[Path])->tuple[list[dict],list[dict]]:
         relative=path.relative_to(ROOT).as_posix()
         violations.extend({'file':relative,**v} for v in inspect_source(text))
         namespace=''
+        scopes=[]
         for line_number,line in enumerate(code_without_comments_or_strings(text).splitlines(),1):
             m=re.match(r'\s*namespace\s+([\w.]+)',line)
-            if m:namespace=m[1]
+            if m:
+                scopes.append(('namespace',namespace))
+                namespace=(namespace+'.' if namespace else '')+m[1]
+            elif re.match(r'\s*section(?:\s+[\w.]+)?\s*$',line):
+                scopes.append(('section',namespace))
+            elif re.match(r'\s*end(?:\s+[\w.]+)?\s*$',line) and scopes:
+                _,namespace=scopes.pop()
             m=DECL.match(line)
             if m and not re.match(r'\s*private\s+',line):
                 found.append({'name':namespace+'.'+m[2] if namespace else m[2],

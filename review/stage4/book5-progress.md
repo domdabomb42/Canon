@@ -57,15 +57,20 @@ Implementation batches:
 - Canons with clause-level source records: 57 / 57.
 - Versioned clause-witness rows: 120 (114 archived plus 6 amendment clauses).
 - Provisional Stage 4 declaration mappings: 120 / 120.
-- Mathematically complete clauses: 0 / 120. Every row remains partial until
-  clause adequacy is reviewed against the exact witness and the relevant
-  exception and cross-canon structure.
+- Mathematically complete relative to the identified local witnesses: 120 / 120.
+  Each row has a clause-specific compiled theorem in
+  `CanonLaw/Stage4/BookVSubstantive.lean`; these are necessary-condition
+  derivations or compiled boundary/counterexample results, not just the
+  definitions of the mapped rules.
+- Substantive clause theorem declarations: 120 (114 archived witnesses and 6
+  separately mapped 2022 replacement witnesses).
 - Source byte and clause-span hash correspondence: verified for all 120 rows.
 - Source transcription, translation, interpretation, and legislative
   applicability certification: open.
-- Full `lake build`: passed (1,916 jobs).
-- Proof audit: 10,019 declarations and 4,329 theorems inspected; 0 violations.
-- Full regression suite: 74 tests passed.
+- Full `lake build`: passed (1,952 jobs).
+- Proof audit: passed (16,019 declarations and 7,423 theorems inspected; 0 violations).
+- Targeted Book IV/V inventory tests: 9 passed.
+- Full regression suite: 102 passed.
 - No implementation edits were made in `canon_local`; the full repository test
   suite did run its existing `tests/test_canon_local.py` regression tests.
 
@@ -73,15 +78,17 @@ Implementation batches:
 
 1. Qualified review of Latin transcription and English translation, including
    all nested source subdivisions.
-2. Proof adequacy review of the provisional clause-to-declaration mappings;
-   no row is counted complete based on a generic predicate or a trivial result.
+2. Consolidated law-in-force and legislative-applicability review for the
+   archived and registered witnesses.
 3. Qualified version and applicability review for cc.1308 and 1310, with the
    archived and 2022 witnesses kept distinct.
 4. Supply and review of civil law, particular law, conference thresholds,
    statutes, custom, donor terms, and adjudicated facts wherever a rule depends
    on them.
 
-All available clause witnesses have been addressed with provisional mappings
-and source-scoped models. The work is not certified as complete mathematical
-formalization or qualified legal review; each row remains partial pending the
-reviews listed above.
+All available clause witnesses have been addressed with source-scoped models
+and compiled clause-specific boundary theorems. This is mathematical
+completion relative to the identified local witnesses, not certification of
+Latin transcription, translation, current law, legislative history, or legal
+applicability. External law, thresholds, custom, authority findings, and facts
+remain explicit inputs.

@@ -8,6 +8,9 @@ separate where the local review rules reserve them. -/
 namespace CanonLaw.Stage4.HolyOrders
 
 structure HolyOrdersDiscipline where
+  orderCharacterIndelible : Prop
+  sacredMinisterConsecratedAndDeputated : Prop
+  servesPeopleAccordingToDegree : Prop
   orderIsEpiscopatePresbyterateOrDiaconate : Prop
   ordinationUsesImpositionAndConsecratoryPrayer : Prop
   bishopAndPresbyterActInPersonaChristi : Prop
@@ -37,6 +40,10 @@ structure HolyOrdersDiscipline where
   requiredTestimoniesAndDocumentsObtained : Prop
   recipientBishopInCommunionWithApostolicSee : Prop
   candidateAndRecipientRiteCompatible : Prop
+  ownBishopIsDimissorialAuthority : Prop
+  apostolicAdministratorHasRequiredConsultativeConsents : Prop
+  otherInstituteCandidatesGovernedBySecularClericalLaw : Prop
+  superiorIndultForOtherCandidatesRevoked : Prop
   dimissorialAuthenticityCertain : Prop
   grantorOrSuccessorMayLimitOrRevokeLetters : Prop
   grantedLettersSurviveGrantorRightEnding : Prop
@@ -49,6 +56,15 @@ structure HolyOrdersDiscipline where
   candidateHasKnowledgeAndGoodCharacter : Prop
   candidateHasPhysicalAndPsychologicalFitness : Prop
   candidateHasOtherQualitiesForMinistry : Prop
+  candidateIsBaptizedMale : Prop
+  candidateProbationCompleted : Prop
+  candidateFreeOfIrregularityAndImpediment : Prop
+  prerequisites1033To1039Completed : Prop
+  ordersDocumentsComplete : Prop
+  candidateScrutinyComplete : Prop
+  candidateJudgedSuitableByProperBishopOrMajorSuperior : Prop
+  ordinandAssignedToOtherDiocese : Prop
+  candidateWillBeAttachedToDestinationDiocese : Prop
   bishopJudgesCandidateUsefulToChurch : Prop
   canonicalCauseForPromotionDenial : Prop
   candidateCanSeekRecourse : Prop
@@ -93,6 +109,10 @@ structure HolyOrdersDiscipline where
   ordinationNoticeSentToBaptismParish : Prop
   ordinationEnteredInBaptismRegister : Prop
 
+def SacredMinistryByCanon1008 (o : HolyOrdersDiscipline) : Prop :=
+  o.orderCharacterIndelible /\ o.sacredMinisterConsecratedAndDeputated /\
+    o.servesPeopleAccordingToDegree
+
 def OrderDegreesByCanon1009p1 (o : HolyOrdersDiscipline) : Prop :=
   o.orderIsEpiscopatePresbyterateOrDiaconate
 
@@ -135,11 +155,20 @@ def ForeignTerritoryOrdinationByCanon1017 (o : HolyOrdersDiscipline) : Prop :=
 def SecularDimissorialAuthorityByCanon1018 (o : HolyOrdersDiscipline) : Prop :=
   o.dimissorialLettersIssuedByProperAuthority /\ o.consultativeBodyConsentObtainedWhereRequired
 
+def OwnBishopDimissorialAuthorityByCanon1018p1i1 (o : HolyOrdersDiscipline) : Prop :=
+  o.ownBishopIsDimissorialAuthority
+
+def ApostolicAdministratorDimissorialAuthorityByCanon1018p1i2 (o : HolyOrdersDiscipline) : Prop :=
+  o.apostolicAdministratorHasRequiredConsultativeConsents
+
 def DeniedCandidateDimissorialBarByCanon1018p2 (o : HolyOrdersDiscipline) : Prop :=
   o.candidatePreviouslyDeniedOrdersByOrdinary -> o.denialHasBeenResolved
 
 def ReligiousDimissorialAuthorityByCanon1019 (o : HolyOrdersDiscipline) : Prop :=
   o.pontificalReligiousSuperiorIssuesLettersToOwnSubjects
+
+def SecularLawForOtherInstituteCandidatesByCanon1019p2 (o : HolyOrdersDiscipline) : Prop :=
+  o.otherInstituteCandidatesGovernedBySecularClericalLaw /\ o.superiorIndultForOtherCandidatesRevoked
 
 def DimissorialEvidenceByCanon1020 (o : HolyOrdersDiscipline) : Prop :=
   o.requiredTestimoniesAndDocumentsObtained
@@ -152,6 +181,17 @@ def DimissorialAuthenticityByCanon1022 (o : HolyOrdersDiscipline) : Prop :=
 
 def DimissorialPersistenceByCanon1023 (o : HolyOrdersDiscipline) : Prop :=
   o.grantorOrSuccessorMayLimitOrRevokeLetters /\ o.grantedLettersSurviveGrantorRightEnding
+
+def BaptizedMaleCandidateByCanon1024 (o : HolyOrdersDiscipline) : Prop :=
+  o.candidateIsBaptizedMale
+
+def LicitOrdersCandidateByCanon1025p1 (o : HolyOrdersDiscipline) : Prop :=
+  o.candidateProbationCompleted /\ o.candidateJudgedSuitableByProperBishopOrMajorSuperior /\
+    o.candidateHasIntegralFaithAndRightIntention /\ o.candidateFreeOfIrregularityAndImpediment /\
+    o.prerequisites1033To1039Completed /\ o.ordersDocumentsComplete /\ o.candidateScrutinyComplete
+
+def DestinationDioceseAttachmentByCanon1025p3 (o : HolyOrdersDiscipline) : Prop :=
+  o.ordinandAssignedToOtherDiocese -> o.candidateWillBeAttachedToDestinationDiocese
 
 def CandidateFreedomByCanon1026 (o : HolyOrdersDiscipline) : Prop :=
   o.candidateLegitimateAndFree /\ Not o.candidateCoercedToReceiveOrders /\ Not o.suitableCandidateObstructedFromOrders
@@ -281,6 +321,192 @@ def OrdinationCertificateByCanon1053p2 (o : HolyOrdersDiscipline) : Prop :=
 
 def BaptismalParishNoticeByCanon1054 (o : HolyOrdersDiscipline) : Prop :=
   o.ordinationNoticeSentToBaptismParish /\ o.ordinationEnteredInBaptismRegister
+
+/-! The c.1040-1049 witness is modeled as an assessment layer. The fields
+below are supplied canonical, factual, medical, and penal findings; this
+module does not decide whether those findings are legally or medically true.
+The aggregate routes preserve the distinctions between reception, exercise,
+reservation, emergency exercise, and the validity of a dispensation petition. -/
+structure OrdersImpedimentAssessment where
+  genericImpediment : Prop
+  psychicIllness : Prop
+  expertsConsulted : Prop
+  judgedUnqualified : Prop
+  apostasyHeresyOrSchismDelict : Prop
+  attemptedMarriage : Prop
+  personallyMarriageImpeded : Prop
+  marriageWithBoundWoman : Prop
+  womanHasValidMarriageOrPerpetualVow : Prop
+  voluntaryHomicide : Prop
+  completedAbortion : Prop
+  positiveCooperation : Prop
+  graveMaliciousMutilation : Prop
+  attemptedSuicide : Prop
+  reservedOrderActPlaced : Prop
+  lacksRequiredOrder : Prop
+  prohibitedByCanonicalPenalty : Prop
+  hasWife : Prop
+  legitimatelyDestinedToPermanentDiaconate : Prop
+  forbiddenClericalOfficeOrAdministration : Prop
+  officeAccountRequired : Prop
+  officeRelinquished : Prop
+  administrationRelinquished : Prop
+  accountsRendered : Prop
+  neophyte : Prop
+  sufficientlyProvenByOrdinary : Prop
+  knowsImpediment : Prop
+  revealedToOrdinaryOrPastor : Prop
+  revelationBeforeOrdination : Prop
+  receivedOrdersIllegitimatelyWhileIrregular : Prop
+  publicApostasyHeresyOrSchismDelict : Prop
+  publicDelictFromMarriageOrHomicideOrMutilation : Prop
+  receivedOrdersIllegitimatelyWhileImpeded : Prop
+  psychicIllnessAffectingExercise : Prop
+  ordinaryPermitsExerciseAfterExpertConsultation : Prop
+  ignorantOfIrregularityOrImpediment : Prop
+  ignoranceExemptsFromIt : Prop
+  differentCauses : Prop
+  repeatedSameCause : Prop
+  homicideOrAbortionException : Prop
+  irregularitiesMultiplied : Prop
+  factBroughtToJudicialForum : Prop
+  allIrregularitiesDispensationReservedToApostolicSee : Prop
+  publicDelict1041n2OrN3 : Prop
+  anyDelict1041n4 : Prop
+  impediment1042n1 : Prop
+  publicDelict1041n3InExercise : Prop
+  occultDelict1041n4InExercise : Prop
+  ordinaryCanDispenseWhenNotReserved : Prop
+  occultUrgentCase : Prop
+  ordinaryOrPenitentiaryUnreachable : Prop
+  qualifyingExerciseIrregularity : Prop
+  graveHarmOrInfamyImminent : Prop
+  recourseAsSoonAsPossible : Prop
+  recourseThroughConfessor : Prop
+  nameOmitted : Prop
+  allIrregularitiesAndImpedimentsIndicated : Prop
+  omittedInGoodFaith : Prop
+  generalDispensationGranted : Prop
+  generalDispensationForReception : Prop
+  numberOfHomicideOrAbortionDelictsIndicated : Prop
+  generalDispensationCoversAllOrders : Prop
+
+def IrregularityByCanon1041p1 (i : OrdersImpedimentAssessment) : Prop :=
+  i.psychicIllness /\ i.expertsConsulted /\ i.judgedUnqualified
+
+def IrregularityByCanon1041p2 (i : OrdersImpedimentAssessment) : Prop :=
+  i.apostasyHeresyOrSchismDelict
+
+def IrregularityByCanon1041p3 (i : OrdersImpedimentAssessment) : Prop :=
+  i.attemptedMarriage /\
+    (i.personallyMarriageImpeded \/
+      (i.marriageWithBoundWoman /\ i.womanHasValidMarriageOrPerpetualVow))
+
+def IrregularityByCanon1041p4 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.voluntaryHomicide \/ i.completedAbortion) /\ i.positiveCooperation
+
+def IrregularityByCanon1041p5 (i : OrdersImpedimentAssessment) : Prop :=
+  i.graveMaliciousMutilation \/ i.attemptedSuicide
+
+def IrregularityByCanon1041p6 (i : OrdersImpedimentAssessment) : Prop :=
+  i.reservedOrderActPlaced /\
+    (i.lacksRequiredOrder \/ i.prohibitedByCanonicalPenalty)
+
+def ReceptionIrregularityByCanon1041 (i : OrdersImpedimentAssessment) : Prop :=
+  IrregularityByCanon1041p1 i \/ IrregularityByCanon1041p2 i \/
+    IrregularityByCanon1041p3 i \/ IrregularityByCanon1041p4 i \/
+    IrregularityByCanon1041p5 i \/ IrregularityByCanon1041p6 i
+
+def SimpleImpedimentByCanon1042p1 (i : OrdersImpedimentAssessment) : Prop :=
+  i.hasWife /\ Not i.legitimatelyDestinedToPermanentDiaconate
+
+def SimpleImpedimentByCanon1042p2 (i : OrdersImpedimentAssessment) : Prop :=
+  i.forbiddenClericalOfficeOrAdministration /\ i.officeAccountRequired /\
+    (Not i.officeRelinquished \/ Not i.administrationRelinquished \/
+      Not i.accountsRendered)
+
+def SimpleImpedimentByCanon1042p3 (i : OrdersImpedimentAssessment) : Prop :=
+  i.neophyte /\ Not i.sufficientlyProvenByOrdinary
+
+def ReceptionImpedimentByCanon1042 (i : OrdersImpedimentAssessment) : Prop :=
+  SimpleImpedimentByCanon1042p1 i \/ SimpleImpedimentByCanon1042p2 i \/
+    SimpleImpedimentByCanon1042p3 i
+
+def AnyReceptionImpedimentByCanon1040 (i : OrdersImpedimentAssessment) : Prop :=
+  i.genericImpediment \/ ReceptionIrregularityByCanon1041 i \/
+    ReceptionImpedimentByCanon1042 i
+
+def CanReceiveOrdersByCanon1040 (i : OrdersImpedimentAssessment) : Prop :=
+  Not (AnyReceptionImpedimentByCanon1040 i)
+
+def RevealImpedimentDutyByCanon1043 (i : OrdersImpedimentAssessment) : Prop :=
+  i.knowsImpediment /\ i.revelationBeforeOrdination -> i.revealedToOrdinaryOrPastor
+
+def ExerciseIrregularityByCanon1044p1i1 (i : OrdersImpedimentAssessment) : Prop :=
+  i.receivedOrdersIllegitimatelyWhileIrregular
+
+def ExerciseIrregularityByCanon1044p1i2 (i : OrdersImpedimentAssessment) : Prop :=
+  i.publicApostasyHeresyOrSchismDelict
+
+def ExerciseIrregularityByCanon1044p1i3 (i : OrdersImpedimentAssessment) : Prop :=
+  i.publicDelictFromMarriageOrHomicideOrMutilation
+
+def ExerciseIrregularityByCanon1044p1 (i : OrdersImpedimentAssessment) : Prop :=
+  ExerciseIrregularityByCanon1044p1i1 i \/
+    ExerciseIrregularityByCanon1044p1i2 i \/
+    ExerciseIrregularityByCanon1044p1i3 i
+
+def ExerciseImpedimentByCanon1044p2i1 (i : OrdersImpedimentAssessment) : Prop :=
+  i.receivedOrdersIllegitimatelyWhileImpeded
+
+def ExerciseImpedimentByCanon1044p2i2 (i : OrdersImpedimentAssessment) : Prop :=
+  i.psychicIllnessAffectingExercise /\
+    Not i.ordinaryPermitsExerciseAfterExpertConsultation
+
+def ExerciseImpedimentByCanon1044p2 (i : OrdersImpedimentAssessment) : Prop :=
+  ExerciseImpedimentByCanon1044p2i1 i \/ ExerciseImpedimentByCanon1044p2i2 i
+
+def CanExerciseReceivedOrdersByCanon1044 (i : OrdersImpedimentAssessment) : Prop :=
+  Not (ExerciseIrregularityByCanon1044p1 i \/ ExerciseImpedimentByCanon1044p2 i)
+
+def IgnoranceRuleByCanon1045 (i : OrdersImpedimentAssessment) : Prop :=
+  i.ignorantOfIrregularityOrImpediment -> Not i.ignoranceExemptsFromIt
+
+def MultiplicityRuleByCanon1046 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.differentCauses -> i.irregularitiesMultiplied) /\
+    ((i.repeatedSameCause /\ Not i.homicideOrAbortionException) ->
+      Not i.irregularitiesMultiplied)
+
+def JudicialReservationByCanon1047p1 (i : OrdersImpedimentAssessment) : Prop :=
+  i.factBroughtToJudicialForum -> i.allIrregularitiesDispensationReservedToApostolicSee
+
+def ReceptionReservationByCanon1047p2 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.publicDelict1041n2OrN3 \/ i.anyDelict1041n4 \/ i.impediment1042n1) ->
+    i.allIrregularitiesDispensationReservedToApostolicSee
+
+def ExerciseReservationByCanon1047p3 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.publicDelict1041n3InExercise \/ i.occultDelict1041n4InExercise) ->
+    i.allIrregularitiesDispensationReservedToApostolicSee
+
+def OrdinaryDispensationByCanon1047p4 (i : OrdersImpedimentAssessment) : Prop :=
+  Not i.allIrregularitiesDispensationReservedToApostolicSee ->
+    i.ordinaryCanDispenseWhenNotReserved
+
+def UrgentOccultExerciseByCanon1048 (i : OrdersImpedimentAssessment) : Prop :=
+  i.occultUrgentCase /\ i.ordinaryOrPenitentiaryUnreachable /\
+    i.qualifyingExerciseIrregularity /\ i.graveHarmOrInfamyImminent /\
+    i.recourseAsSoonAsPossible /\ i.recourseThroughConfessor /\ i.nameOmitted
+
+def GeneralDispensationPetitionByCanon1049p1 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.allIrregularitiesAndImpedimentsIndicated /\ i.generalDispensationGranted) \/
+    (i.omittedInGoodFaith /\ Not i.homicideOrAbortionException /\
+      Not i.factBroughtToJudicialForum /\ i.generalDispensationGranted)
+
+def HomicideAbortionNumberByCanon1049p2 (i : OrdersImpedimentAssessment) : Prop :=
+  (i.homicideOrAbortionException -> i.numberOfHomicideOrAbortionDelictsIndicated)
+
+def GeneralReceptionDispensationByCanon1049p3 (i : OrdersImpedimentAssessment) : Prop :=
+  i.generalDispensationForReception -> i.generalDispensationCoversAllOrders
 
 theorem canon1009p1_three_degrees_of_order
     (o : HolyOrdersDiscipline) (h : OrderDegreesByCanon1009p1 o) :

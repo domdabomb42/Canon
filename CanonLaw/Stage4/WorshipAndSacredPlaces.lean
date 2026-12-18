@@ -80,6 +80,12 @@ structure WorshipDiscipline where
   funeralMassDeniedWhenFuneralDenied : Prop
 
 structure DevotionalDiscipline where
+  blessedMaryFilialVenerationPromoted : Prop
+  blessedMaryIsMotherOfGod : Prop
+  blessedMaryIsMotherOfAllPeople : Prop
+  otherSaintsTrueAuthenticCultPromoted : Prop
+  saintsExampleBuildsFaithful : Prop
+  saintsIntercessionSustainsFaithful : Prop
   publicCultServantCanonizedOrBeatified : Prop
   sacredImagesModerateInNumberAndOrder : Prop
   imagesAvoidUnhealthyWonderOrMisguidedDevotion : Prop
@@ -387,6 +393,11 @@ def FuneralMassByCanon1185 (w : WorshipDiscipline) : Prop :=
 
 def PublicSaintCultByCanon1187 (d : DevotionalDiscipline) : Prop :=
   d.publicCultServantCanonizedOrBeatified
+
+def MarianAndSaintsCultByCanon1186 (d : DevotionalDiscipline) : Prop :=
+  d.blessedMaryFilialVenerationPromoted /\ d.blessedMaryIsMotherOfGod /\
+    d.blessedMaryIsMotherOfAllPeople /\ d.otherSaintsTrueAuthenticCultPromoted /\
+    d.saintsExampleBuildsFaithful /\ d.saintsIntercessionSustainsFaithful
 
 def SacredImageDisplayByCanon1188 (d : DevotionalDiscipline) : Prop :=
   d.sacredImagesModerateInNumberAndOrder /\ d.imagesAvoidUnhealthyWonderOrMisguidedDevotion

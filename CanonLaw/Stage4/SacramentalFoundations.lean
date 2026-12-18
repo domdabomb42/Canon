@@ -7,6 +7,32 @@ as distinct canonical relations. These predicates do not certify a concrete
 sacrament's theological validity. -/
 namespace CanonLaw.Stage4.SacramentalFoundations
 
+structure LiturgicalAuthorityByCanon838 where
+  liturgicalModerationDependsOnChurchAuthority : Prop
+  apostolicSeeOrDiocesanBishopExercisesAuthority : Prop
+  apostolicSeeOrdersUniversalLiturgy : Prop
+  apostolicSeePublishesLiturgicalBooks : Prop
+  apostolicSeeRecognizesConferenceAdaptations : Prop
+  apostolicSeeSupervisesFaithfulObservance : Prop
+  conferencePreparesAndApprovesVernacularTranslations : Prop
+  apostolicSeeConfirmsBeforeRegionalPublication : Prop
+  diocesanBishopGivesNormsWithinCompetence : Prop
+  allSubjectToDiocesanNorms : Prop
+
+def LiturgicalModerationByCanon838p1 (a : LiturgicalAuthorityByCanon838) : Prop :=
+  a.liturgicalModerationDependsOnChurchAuthority /\ a.apostolicSeeOrDiocesanBishopExercisesAuthority
+
+def UniversalLiturgicalAuthorityByCanon838p2 (a : LiturgicalAuthorityByCanon838) : Prop :=
+  a.apostolicSeeOrdersUniversalLiturgy /\ a.apostolicSeePublishesLiturgicalBooks /\
+    a.apostolicSeeRecognizesConferenceAdaptations /\ a.apostolicSeeSupervisesFaithfulObservance
+
+def ConferenceLiturgicalAuthorityByCanon838p3 (a : LiturgicalAuthorityByCanon838) : Prop :=
+  a.conferencePreparesAndApprovesVernacularTranslations /\
+    a.apostolicSeeConfirmsBeforeRegionalPublication
+
+def DiocesanLiturgicalAuthorityByCanon838p4 (a : LiturgicalAuthorityByCanon838) : Prop :=
+  a.diocesanBishopGivesNormsWithinCompetence /\ a.allSubjectToDiocesanNorms
+
 inductive SacramentKind where
   | baptism | confirmation | eucharist | penance | anointing | orders | matrimony
   deriving DecidableEq, Repr
@@ -307,6 +333,54 @@ theorem canon843p2_pastoral_office_includes_evangilization_and_catechesis
     (r : SacramentalRequestByCanon843) (h : SacramentalPreparationDuty r)
     (office : r.pastorOrFaithfulFulfillsPreparatoryOffice) :
     r.recipientPreparedByEvangelizationAndCatechesis := h office
+
+structure SacramentalAccessByCanon844 where
+  catholicMinister : Prop
+  catholicFaithfulRecipient : Prop
+  nonCatholicMinister : Prop
+  nonCatholicMinisterSacramentValid : Prop
+  ministerAdministersLicitly : Prop
+  recipientReceivesLicitly : Prop
+  physicalOrMoralImpossibility : Prop
+  necessityOrTrueSpiritualAdvantage : Prop
+  dangerOfErrorAvoided : Prop
+  dangerOfIndifferentismAvoided : Prop
+  eligiblePenanceEucharistOrAnointing : Prop
+  easternChurchWithoutFullCommunion : Prop
+  recipientSeeksOnOwnAccord : Prop
+  recipientProperlyDisposed : Prop
+  apostolicSeeJudgesOtherChurchEquivalent : Prop
+  dangerOfDeath : Prop
+  graveNecessityJudgedByBishopOrConference : Prop
+  cannotApproachOwnCommunityMinister : Prop
+  recipientManifestsCatholicSacramentalFaith : Prop
+  bishopOrConferenceIssuesGeneralNorms : Prop
+  interestedNonCatholicAuthorityConsulted : Prop
+  casesUnderParagraphsTwoThroughFour : Prop
+
+def CatholicOnlySacramentalLiceityByCanon844p1 (a : SacramentalAccessByCanon844) : Prop :=
+  (a.ministerAdministersLicitly -> (a.catholicMinister /\ a.catholicFaithfulRecipient)) /\
+    (a.recipientReceivesLicitly -> (a.catholicFaithfulRecipient /\ a.catholicMinister))
+
+def NonCatholicMinisterReceptionByCanon844p2 (a : SacramentalAccessByCanon844) : Prop :=
+  (a.physicalOrMoralImpossibility /\ a.necessityOrTrueSpiritualAdvantage /\
+    a.dangerOfErrorAvoided /\ a.dangerOfIndifferentismAvoided /\
+    a.eligiblePenanceEucharistOrAnointing /\ a.nonCatholicMinister /\
+    a.nonCatholicMinisterSacramentValid) -> a.recipientReceivesLicitly
+
+def EasternChurchCatholicMinisterByCanon844p3 (a : SacramentalAccessByCanon844) : Prop :=
+  (a.easternChurchWithoutFullCommunion /\ a.recipientSeeksOnOwnAccord /\
+    a.recipientProperlyDisposed) -> a.ministerAdministersLicitly
+
+def OtherChristianDangerReceptionByCanon844p4 (a : SacramentalAccessByCanon844) : Prop :=
+  ((a.dangerOfDeath \/ a.graveNecessityJudgedByBishopOrConference) /\
+    a.cannotApproachOwnCommunityMinister /\ a.recipientSeeksOnOwnAccord /\
+    a.recipientManifestsCatholicSacramentalFaith /\ a.recipientProperlyDisposed) ->
+      a.ministerAdministersLicitly
+
+def NonCatholicConsultationByCanon844p5 (a : SacramentalAccessByCanon844) : Prop :=
+  (a.casesUnderParagraphsTwoThroughFour /\ a.bishopOrConferenceIssuesGeneralNorms) ->
+    a.interestedNonCatholicAuthorityConsulted
 
 structure ApprovedRitualByCanon846 where
   approvedLiturgicalBook : Prop

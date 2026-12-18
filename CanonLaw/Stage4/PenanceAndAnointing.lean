@@ -97,9 +97,88 @@ structure PenanceDiscipline where
   recipientMayBeDead : Prop
   recipientAskedAtLeastImplicitlyWhileComposMentis : Prop
   recipientObstinatelyPersistsInManifestGraveSin : Prop
+  confessionMinisterIsLegitimate : Prop
+  absolutionImpartedBySameMinister : Prop
+  forgivenessForPostBaptismSins : Prop
+  reconciliationWithChurch : Prop
+  graveSinsCurrentlyCannotBeConfessed : Prop
+  facultyGivenByLawOrCompetentAuthority : Prop
+  facultyGrantConformsToCanon969 : Prop
+  cardinalOrBishopHasWorldwideFacultyByLaw : Prop
+  diocesanBishopHasNotDeniedFaculty : Prop
+  habitualFacultyByOfficeOrOrdinaryGrant : Prop
+  habitualFacultyWorldwideNotDenied : Prop
+  instituteOfficeOrSuperiorGrantProvidesFaculty : Prop
+  majorSuperiorHasNotDeniedFacultyToSubjects : Prop
+  localOrdinaryOrPenitentiaryOrPastorHasOfficeFaculty : Prop
+  officeFacultyWithinJurisdiction : Prop
+  clericalPontificalInstituteSuperior : Prop
+  superiorHasExecutiveGovernancePower : Prop
+  houseSubjectsAndResidentsWithinScope : Prop
+  canon630BoundaryObserved : Prop
+  localOrdinaryGrantsAnyFaithfulFaculty : Prop
+  religiousPresbyterHasSuperiorPermission : Prop
+  religiousSuperiorGrantsHouseFaculty : Prop
+  properOrdinaryHeardBeforeGrant : Prop
+  habitualFacultyGranted : Prop
+  facultyGrantedForIndefinitePeriod : Prop
+  facultyGrantedForDefinitePeriod : Prop
+  habitualFacultyGrantedInWriting : Prop
+  facultyRevokedByGrantingOrdinary : Prop
+  graveCauseForFacultyRevocation : Prop
+  facultyRevokedByOtherOrdinary : Prop
+  facultyLostEverywhereAfterGrantingOrdinaryRevocation : Prop
+  facultyLostInRevokingTerritory : Prop
+  revokingOrdinaryNotifiesProperOrdinaryOrSuperior : Prop
+  facultyRevokedByProperMajorSuperior : Prop
+  facultyLostForInstituteSubjectsEverywhere : Prop
+  facultyRevokedByOtherCompetentSuperior : Prop
+  facultyLostForThatSuperiorsSubjects : Prop
+  facultyCeasesByLossOfOffice : Prop
+  facultyCeasesByExcardination : Prop
+  facultyCeasesByLossOfDomicile : Prop
+  priestInDangerOfDeath : Prop
+  priestWithoutFacultyCanAbsolveInDanger : Prop
+  accompliceAbsolutionInSixthCommandment : Prop
+  accompliceAbsolutionIsInvalid : Prop
+  dangerOfDeathExceptionForAccomplice : Prop
+  confessorActsAsJudgeAndPhysician : Prop
+  confessorMinistersJusticeAndMercyForHonorAndSalvation : Prop
+  confessorFollowsMagisteriumDoctrine : Prop
+  confessorFollowsCompetentAuthorityNorms : Prop
+  falseDenunciationOfInnocentConfessor : Prop
+  falseDenunciationFormallyRetracted : Prop
+  readyToRepairDenunciationDamages : Prop
+  indulgenceTemporalPunishmentRemitted : Prop
+  sinsGuiltAlreadyForgiven : Prop
+  indulgenceRecipientProperlyDisposed : Prop
+  indulgenceDefinedConditionsObserved : Prop
+  churchDispensesTreasuryAuthoritatively : Prop
+  indulgenceIsPartialOrPlenary : Prop
+  partialTemporalPunishmentRemission : Prop
+  plenaryTemporalPunishmentRemission : Prop
+  dangerouslyIllFaithful : Prop
+  churchCommendsIllToSufferingAndGlorifiedLord : Prop
+  anointingUsesOil : Prop
+  anointingUsesPrescribedWords : Prop
+  anointingFollowsPrescribedOrderAndManner : Prop
+  anointingNecessity : Prop
+  singleAnointingPerformed : Prop
+  anointingUsesForeheadOrOtherPart : Prop
+  entireAnointingFormulaProffered : Prop
+  ministerUsesOwnHand : Prop
+  graveReasonForInstrument : Prop
 
 def IndividualConfessionByCanon960 (p : PenanceDiscipline) : Prop :=
   p.confessionIndividualAndIntegral /\ p.ordinaryReconciliationUsesIndividualConfession
+
+def SacramentalReconciliationByCanon959 (p : PenanceDiscipline) : Prop :=
+  p.confessionMinisterIsLegitimate /\ p.penitentContriteAndResolvesAmendment /\
+    p.absolutionImpartedBySameMinister /\ p.forgivenessForPostBaptismSins /\
+    p.reconciliationWithChurch
+
+def PenanceMinisterByCanon965 (p : PenanceDiscipline) : Prop :=
+  p.confessionMinisterIsPriest
 
 def GraveSinConfessionByCanon988p1 (p : PenanceDiscipline) : Prop :=
   p.graveSinsRecalledAfterDiligentExamination /\ p.graveSinsAfterBaptismUnremittedAndUnaccused /\
@@ -126,6 +205,10 @@ def BishopNecessityJudgmentByCanon961p2 (p : PenanceDiscipline) : Prop :=
 def GeneralAbsolutionDispositionByCanon962 (p : PenanceDiscipline) : Prop :=
   p.penitentDisposedForGeneralAbsolution /\ p.penitentIntendsIndividualLaterConfession
 
+def GeneralAbsolutionValidityByCanon962p1 (p : PenanceDiscipline) : Prop :=
+  p.penitentDisposedForGeneralAbsolution /\ p.penitentIntendsIndividualLaterConfession /\
+    p.graveSinsCurrentlyCannotBeConfessed
+
 def LaterConfessionByCanon963 (p : PenanceDiscipline) : Prop :=
   p.laterIndividualConfessionBeforeAnotherGeneralAbsolution \/
     p.justCausePreventsIndividualConfessionAfterGeneralAbsolution
@@ -149,6 +232,114 @@ def ConfessionOutsideConfessionalByCanon964p3 (p : PenanceDiscipline) : Prop :=
 
 def ConfessorFacultyByCanon966 (p : PenanceDiscipline) : Prop :=
   p.confessionMinisterIsPriest /\ p.priestHasConfessionalFaculty /\ p.confessorExercisesFacultyWithinScope
+
+def FacultyGrantByCanon966p2 (p : PenanceDiscipline) : Prop :=
+  p.facultyGivenByLawOrCompetentAuthority /\ p.facultyGrantConformsToCanon969
+
+def CardinalOrBishopFacultyByCanon967p1 (p : PenanceDiscipline) : Prop :=
+  p.cardinalOrBishopHasWorldwideFacultyByLaw /\ p.diocesanBishopHasNotDeniedFaculty
+
+def HabitualConfessorWorldwideFacultyByCanon967p2 (p : PenanceDiscipline) : Prop :=
+  p.habitualFacultyByOfficeOrOrdinaryGrant /\ p.habitualFacultyWorldwideNotDenied
+
+def InstituteHouseConfessorFacultyByCanon967p3 (p : PenanceDiscipline) : Prop :=
+  p.instituteOfficeOrSuperiorGrantProvidesFaculty /\ p.majorSuperiorHasNotDeniedFacultyToSubjects
+
+def OfficeConfessorFacultyByCanon968p1 (p : PenanceDiscipline) : Prop :=
+  p.localOrdinaryOrPenitentiaryOrPastorHasOfficeFaculty /\ p.officeFacultyWithinJurisdiction
+
+def ReligiousSuperiorConfessorFacultyByCanon968p2 (p : PenanceDiscipline) : Prop :=
+  p.clericalPontificalInstituteSuperior /\ p.superiorHasExecutiveGovernancePower /\
+    p.houseSubjectsAndResidentsWithinScope /\ p.canon630BoundaryObserved
+
+def OrdinaryConfessorGrantByCanon969p1 (p : PenanceDiscipline) : Prop :=
+  p.localOrdinaryGrantsAnyFaithfulFaculty /\ p.religiousPresbyterHasSuperiorPermission
+
+def ReligiousSuperiorGrantByCanon969p2 (p : PenanceDiscipline) : Prop :=
+  p.religiousSuperiorGrantsHouseFaculty
+
+def PriorOrdinaryConsultationByCanon971 (p : PenanceDiscipline) : Prop :=
+  p.habitualFacultyGranted -> p.properOrdinaryHeardBeforeGrant
+
+def FacultyDurationByCanon972 (p : PenanceDiscipline) : Prop :=
+  p.facultyGrantedForIndefinitePeriod \/ p.facultyGrantedForDefinitePeriod
+
+def WrittenHabitualFacultyByCanon973 (p : PenanceDiscipline) : Prop :=
+  p.habitualFacultyGranted -> p.habitualFacultyGrantedInWriting
+
+def FacultyRevocationByCanon974p1 (p : PenanceDiscipline) : Prop :=
+  p.facultyRevokedByGrantingOrdinary -> p.graveCauseForFacultyRevocation
+
+def FacultyTerritorialEffectByCanon974p2 (p : PenanceDiscipline) : Prop :=
+  (p.facultyRevokedByGrantingOrdinary -> p.facultyLostEverywhereAfterGrantingOrdinaryRevocation) /\
+    (p.facultyRevokedByOtherOrdinary -> p.facultyLostInRevokingTerritory)
+
+def RevocationNotificationByCanon974p3 (p : PenanceDiscipline) : Prop :=
+  p.revokingOrdinaryNotifiesProperOrdinaryOrSuperior
+
+def SuperiorRevocationByCanon974p4 (p : PenanceDiscipline) : Prop :=
+  (p.facultyRevokedByProperMajorSuperior -> p.facultyLostForInstituteSubjectsEverywhere) /\
+    (p.facultyRevokedByOtherCompetentSuperior -> p.facultyLostForThatSuperiorsSubjects)
+
+def FacultyCessationByCanon975 (p : PenanceDiscipline) : Prop :=
+  p.facultyCeasesByLossOfOffice \/ p.facultyCeasesByExcardination \/ p.facultyCeasesByLossOfDomicile
+
+def DangerAbsolutionByCanon976 (p : PenanceDiscipline) : Prop :=
+  p.priestInDangerOfDeath -> p.priestWithoutFacultyCanAbsolveInDanger
+
+def AccompliceAbsolutionBoundaryByCanon977 (p : PenanceDiscipline) : Prop :=
+  p.accompliceAbsolutionInSixthCommandment ->
+    (p.accompliceAbsolutionIsInvalid \/ p.dangerOfDeathExceptionForAccomplice)
+
+def ConfessorRoleByCanon978p1 (p : PenanceDiscipline) : Prop :=
+  p.confessorActsAsJudgeAndPhysician /\
+    p.confessorMinistersJusticeAndMercyForHonorAndSalvation
+
+def ConfessorNormsByCanon978p2 (p : PenanceDiscipline) : Prop :=
+  p.confessorFollowsMagisteriumDoctrine /\ p.confessorFollowsCompetentAuthorityNorms
+
+def FalseDenunciationByCanon982 (p : PenanceDiscipline) : Prop :=
+  p.falseDenunciationOfInnocentConfessor ->
+    (p.falseDenunciationFormallyRetracted /\ p.readyToRepairDenunciationDamages)
+
+def ConfessionalKnowledgeProtectionByCanon984p1 (p : PenanceDiscipline) : Prop :=
+  p.confessorDoesNotUseConfessionalKnowledgeToPenitentHarm
+
+def ConfessionalGovernanceBoundaryByCanon984p2 (p : PenanceDiscipline) : Prop :=
+  p.authorityDoesNotUseConfessionalKnowledgeInGovernance
+
+def IndulgenceDefinitionByCanon992 (p : PenanceDiscipline) : Prop :=
+  p.indulgenceTemporalPunishmentRemitted /\ p.sinsGuiltAlreadyForgiven /\
+    p.indulgenceRecipientProperlyDisposed /\ p.indulgenceDefinedConditionsObserved /\
+    p.churchDispensesTreasuryAuthoritatively
+
+def IndulgenceDegreeByCanon993 (p : PenanceDiscipline) : Prop :=
+  p.indulgenceIsPartialOrPlenary /\
+    (p.partialTemporalPunishmentRemission \/ p.plenaryTemporalPunishmentRemission)
+
+def AnointingSacramentByCanon998 (p : PenanceDiscipline) : Prop :=
+  p.dangerouslyIllFaithful /\ p.churchCommendsIllToSufferingAndGlorifiedLord /\
+    p.anointingUsesOil /\ p.anointingUsesPrescribedWords
+
+def AnointingOilBlessingByCanon999 (p : PenanceDiscipline) : Prop :=
+  p.presbyterEquivalentToDiocesanBishopBlessesOil \/ p.presbyterInNecessityBlessesOilDuringAnointing
+
+def AnointingOilBlessingHeadingByCanon999 (p : PenanceDiscipline) : Prop :=
+  AnointingOilBlessingByCanon999 p
+
+def AnointingFormByCanon1000p1 (p : PenanceDiscipline) : Prop :=
+  (p.anointingFollowsPrescribedOrderAndManner /\ p.anointingUsesPrescribedWords) \/
+    (p.anointingNecessity /\ p.singleAnointingPerformed /\
+      p.anointingUsesForeheadOrOtherPart /\ p.entireAnointingFormulaProffered)
+
+def AnointingMinisterHandByCanon1000p2 (p : PenanceDiscipline) : Prop :=
+  p.ministerUsesOwnHand \/ p.graveReasonForInstrument
+
+def AnointingMinisterValidityByCanon1003p1 (p : PenanceDiscipline) : Prop :=
+  p.anointingMinisterIsPriest
+
+def AnointingExclusionByCanon1007 (p : PenanceDiscipline) : Prop :=
+  Not p.recipientObstinatelyPersistsInManifestGraveSin
 
 def SuitableConfessorByCanon970 (p : PenanceDiscipline) : Prop :=
   p.confessorSuitableByExamOrOtherEvidence
@@ -191,9 +382,6 @@ def AnnualGraveConfessionByCanon989 (p : PenanceDiscipline) : Prop :=
 
 def IndulgenceApplicationByCanon994 (p : PenanceDiscipline) : Prop :=
   p.faithfulCanApplyIndulgenceToSelfOrDeceased
-
-def AnointingOilBlessingByCanon999 (p : PenanceDiscipline) : Prop :=
-  p.presbyterEquivalentToDiocesanBishopBlessesOil \/ p.presbyterInNecessityBlessesOilDuringAnointing
 
 def OilBlessingByCanon999maini1 (p : PenanceDiscipline) : Prop :=
   p.presbyterEquivalentToDiocesanBishopBlessesOil

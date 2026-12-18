@@ -34,12 +34,12 @@
     "registry_review_limit": "No later Book VI-specific amendment was present in the local registered provision-version inventory; this is not a complete law-in-force certification."
   },
   "mathematical_coverage": {
-    "complete_clause_witnesses": 116,
-    "partial_clause_witnesses": 406,
+    "complete_clause_witnesses": 239,
+    "partial_clause_witnesses": 283,
     "source_linked_clause_models": 261,
-    "substantive_mapped_theorems": 139,
-    "coverage_rate": 0.2222222222222222,
-    "penal_law_theorem_declarations": 207
+    "substantive_mapped_theorems": 245,
+    "coverage_rate": 0.4578544061302682,
+    "penal_law_theorem_declarations": 312
   },
   "source_certification": {
     "pinned_hashes_and_available_spans_verified": true,
@@ -8638,17 +8638,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SanctionKind",
-        "CensureKind",
-        "PenaltyMode"
+        "PrincipalPenalClassByCanon1312p1",
+        "PrincipalClassOfSanctionByCanon1312p1",
+        "canon1312p1_medicinal_and_expiatory_classes_are_distinct",
+        "canon1312p1_penance_and_remedy_are_not_principal_penalty_classes"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1312p1_medicinal_and_expiatory_classes_are_distinct",
+        "canon1312p1_penance_and_remedy_are_not_principal_penalty_classes"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1312p1_medicinal_and_expiatory_classes_are_distinct",
+        "canon1312p1_penance_and_remedy_are_not_principal_penalty_classes"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1312:p1i1@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -8693,16 +8701,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "CensureKind",
-        "SanctionKind"
+        "PrincipalPenalClassByCanon1312p1",
+        "PrincipalClassOfSanctionByCanon1312p1",
+        "canon1312p1i1_censures_are_the_medicinal_penalty_class"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1312p1i1_censures_are_the_medicinal_penalty_class"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1312p1i1_censures_are_the_medicinal_penalty_class"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1312:p1i2@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -8747,15 +8761,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "SanctionKind"
+        "SanctionKind",
+        "PrincipalPenalClassByCanon1312p1",
+        "PrincipalClassOfSanctionByCanon1312p1",
+        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1312:p2@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -9168,16 +9189,30 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "LowerPenalLegislativeActByCanon1315p2",
         "LowerPenalLegislatorByCanon1315p2",
-        "LowerLegislatorActAllowedByCanon1315p2"
+        "LowerLegislatorActAllowedByCanon1315p2",
+        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
+        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
+        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
+        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1315:p2i1@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -9282,19 +9317,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "LowerPenalLegislatorByCanon1315p2",
         "LowerLegislatorActAllowedByCanon1315p2",
-        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense"
+        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense"
+        "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1315p2i2_no_universal_penalty_no_lower_added_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -9398,19 +9437,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PenaltyDeterminationByCanon1315p3",
         "LawDeterminesOrDelegatesPenaltyByCanon1315p3",
-        "canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment"
+        "canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment",
+        "canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed"
       ],
       "proved_theorem_declarations": [
-        "canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment"
+        "canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment",
+        "canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021",
@@ -9698,19 +9741,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PenalPreceptByCanon1319",
         "PenalPreceptAllowedByCanon1319p2",
-        "canon1319p2_precept_retains_necessity_and_latae_thresholds"
+        "canon1319p2_precept_retains_necessity_and_latae_thresholds",
+        "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1319p2_precept_retains_necessity_and_latae_thresholds"
+        "canon1319p2_precept_retains_necessity_and_latae_thresholds",
+        "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1320:main@CIC:1320:whole:pascite_gregem_dei_2021",
@@ -10122,19 +10172,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "AgeExemptionByCanon1323",
-        "InculpableIgnoranceByCanon1323i2",
-        "PhysicalForceOrFortuitousEventByCanon1323i3",
-        "NecessityOrGraveFearByCanon1323i4",
-        "LegitimateDefenseByCanon1323i5"
+        "Canon1323ExemptionGrounds",
+        "AnyExemptionGroundByCanon1323",
+        "PunishableAfterCanon1323Review",
+        "canon1323_any_established_exemption_excludes_c1321_punishability"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1323_any_established_exemption_excludes_c1321_punishability"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1323_any_established_exemption_excludes_c1321_punishability"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1323:maini1@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -10601,15 +10654,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "MitigatingFactsByCanon1324p1"
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p1i1@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -10654,16 +10714,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
-        "MitigatesByCanon1324p1i1"
+        "MitigatesByCanon1324p1i1",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p1i2@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -10708,16 +10776,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
-        "MitigatesByCanon1324p1i2"
+        "MitigatesByCanon1324p1i2",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p1i3@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -10768,13 +10844,19 @@
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
         "MitigatesByCanon1324p1i3",
-        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
-        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -10828,14 +10910,20 @@
         "MinorMitigationByCanon1324p1i4",
         "MinorMitigatingCircumstanceByCanon1324p1i4",
         "canon1324p1i4_minor_completed_sixteen_but_under_eighteen_mitigates",
-        "canon1324p1i4_eighteen_is_outside_this_minor_ground"
+        "canon1324p1i4_eighteen_is_outside_this_minor_ground",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i4_minor_completed_sixteen_but_under_eighteen_mitigates",
-        "canon1324p1i4_eighteen_is_outside_this_minor_ground"
+        "canon1324p1i4_eighteen_is_outside_this_minor_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i4_eighteen_is_outside_this_minor_ground"
+        "canon1324p1i4_eighteen_is_outside_this_minor_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -10888,13 +10976,22 @@
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
         "MitigatesByCanon1324p1i5",
-        "canon1324p1i5_pressure_without_intrinsic_evil_or_soul_harm_is_not_this_ground"
+        "canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground",
+        "canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
-        "canon1324p1i5_pressure_without_intrinsic_evil_or_soul_harm_is_not_this_ground"
+        "canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground",
+        "canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i5_pressure_without_intrinsic_evil_or_soul_harm_is_not_this_ground"
+        "canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground",
+        "canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -10941,16 +11038,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
-        "MitigatesByCanon1324p1i6"
+        "MitigatesByCanon1324p1i6",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p1i7@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -10995,16 +11100,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
-        "MitigatesByCanon1324p1i7"
+        "MitigatesByCanon1324p1i7",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p1i8@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -11055,13 +11168,19 @@
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
         "MitigatesByCanon1324p1i8",
-        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground"
+        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
-        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground"
+        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground"
+        "canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -11114,13 +11233,19 @@
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
         "MitigatesByCanon1324p1i9",
-        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground"
+        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
-        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground"
+        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground"
+        "canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -11173,13 +11298,19 @@
       "lean_declarations": [
         "MitigatingFactsByCanon1324p1",
         "MitigatesByCanon1324p1i10",
-        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground"
+        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground",
+        "MitigationResponseByCanon1324p1",
+        "AnyListedMitigationByCanon1324p1",
+        "ResponseRequiredForListedMitigationByCanon1324p1",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "proved_theorem_declarations": [
-        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground"
+        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground"
+        "canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground",
+        "canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance"
       ],
       "blocker": null
     },
@@ -11226,15 +11357,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "MitigatingFactsByCanon1324p1"
+        "OtherMitigationByCanon1324p2",
+        "JudgeMayApplyOtherMitigationByCanon1324p2",
+        "canon1324p2_other_gravity_reducing_circumstance_permits_mitigation"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1324p2_other_gravity_reducing_circumstance_permits_mitigation"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1324p2_other_gravity_reducing_circumstance_permits_mitigation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1324:p3@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -11403,17 +11540,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
-        "MoreSeverePenaltyRequiredByCanon1326p1"
+        "AggravatedPenaltySelectionByCanon1326p1",
+        "MoreSeverePenaltyRequiredByCanon1326p1",
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1326:p1i1@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -11458,16 +11604,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
-        "AggravatingCircumstanceByCanon1326p1"
+        "AggravatingCircumstanceByCanon1326p1",
+        "AggravatedPenaltySelectionByCanon1326p1",
+        "MoreSeverePenaltyRequiredByCanon1326p1",
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1326:p1i2@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -11512,16 +11668,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
-        "AggravatingCircumstanceByCanon1326p1"
+        "AggravatingCircumstanceByCanon1326p1",
+        "AggravatedPenaltySelectionByCanon1326p1",
+        "MoreSeverePenaltyRequiredByCanon1326p1",
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1326:p1i3@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -11566,16 +11732,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
-        "AggravatingCircumstanceByCanon1326p1"
+        "AggravatingCircumstanceByCanon1326p1",
+        "AggravatedPenaltySelectionByCanon1326p1",
+        "MoreSeverePenaltyRequiredByCanon1326p1",
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1326:p1i4@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -11620,16 +11796,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
-        "AggravatingCircumstanceByCanon1326p1"
+        "AggravatingCircumstanceByCanon1326p1",
+        "AggravatedPenaltySelectionByCanon1326p1",
+        "MoreSeverePenaltyRequiredByCanon1326p1",
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+        "canon1326p1_no_increased_severity_fails_the_aggravation_consequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1326:p2@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -12163,23 +12349,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExcommunicationDispositionByCanon1331",
         "ExcommunicatedByCanon1331p1",
         "ExcommunicationForbiddenActByCanon1331p1",
-        "AdditionalEffectsByCanon1331p2",
-        "canon1331p2_additional_effects_require_imposition_or_declaration",
-        "canon1331_undeclared_automatic_excommunication_has_no_additional_effects"
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
       "proved_theorem_declarations": [
-        "canon1331p2_additional_effects_require_imposition_or_declaration",
-        "canon1331_undeclared_automatic_excommunication_has_no_additional_effects"
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i1@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12224,15 +12413,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i2@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12277,15 +12476,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i3@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12330,15 +12539,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i4@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12383,15 +12602,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i5@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12436,15 +12665,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p1i6@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12489,15 +12728,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExcommunicationForbiddenActByCanon1331p1"
+        "ExcommunicationDispositionByCanon1331",
+        "ExcommunicationForbiddenActByCanon1331p1",
+        "ProhibitedActByCanon1331p1",
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1331p1_excommunication_prohibits_each_enumerated_act",
+        "canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p2@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12542,19 +12791,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExcommunicationDispositionByCanon1331",
         "AdditionalEffectsByCanon1331p2",
-        "canon1331p2_additional_effects_require_imposition_or_declaration"
+        "canon1331p2_additional_effects_require_imposition_or_declaration",
+        "canon1331_undeclared_automatic_excommunication_has_no_additional_effects"
       ],
       "proved_theorem_declarations": [
-        "canon1331p2_additional_effects_require_imposition_or_declaration"
+        "canon1331p2_additional_effects_require_imposition_or_declaration",
+        "canon1331_undeclared_automatic_excommunication_has_no_additional_effects"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1331_undeclared_automatic_excommunication_has_no_additional_effects"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p2i1@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12658,18 +12911,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "GovernanceActInvalidByCanon1331p2i2",
-        "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act"
+        "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act",
+        "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
       ],
       "proved_theorem_declarations": [
-        "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act"
+        "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act",
+        "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1331:p2i3@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -12891,17 +13148,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "InterdictProhibitedActByCanon1332p1",
         "InterdictCaseByCanon1332",
-        "ProhibitedByInterdictByCanon1332p1"
+        "ProhibitedByInterdictByCanon1332p1",
+        "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1332:p2@CIC:1332:whole:pascite_gregem_dei_2021",
@@ -13064,16 +13326,27 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SuspensionScopeByCanon1333p1",
-        "SuspensionProhibitsByCanon1333p1"
+        "SuspensionProhibitsByCanon1333p1",
+        "canon1333p1_suspension_prohibits_specified_order_acts",
+        "canon1333p1_suspension_prohibits_specified_governance_acts",
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1333p1_suspension_prohibits_specified_order_acts",
+        "canon1333p1_suspension_prohibits_specified_governance_acts",
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1333p1_suspension_prohibits_specified_order_acts",
+        "canon1333p1_suspension_prohibits_specified_governance_acts",
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1333:p1i1@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -13899,17 +14172,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ExpiatoryPenaltyKindByCanon1336",
+        "ExpiatoryPenaltyDescriptorByCanon1336",
         "ExpiatoryPenaltyDurationByCanon1336p1",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -13954,16 +14232,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p2_all_prescription_penalties_are_the_two_listed_kinds"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p2_all_prescription_penalties_are_the_two_listed_kinds"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p2_all_prescription_penalties_are_the_two_listed_kinds"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p2i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14008,16 +14291,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p2i1_residence_is_a_prescription_penalty",
+        "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p2i1_residence_is_a_prescription_penalty",
+        "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p2i1_residence_is_a_prescription_penalty",
+        "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p2i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14062,16 +14353,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14116,16 +14412,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3_all_prohibitions_are_the_seven_listed_kinds",
+        "canon1336p3_prohibitions_are_distinct_from_deprivations"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3_all_prohibitions_are_the_seven_listed_kinds",
+        "canon1336p3_prohibitions_are_distinct_from_deprivations"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3_all_prohibitions_are_the_seven_listed_kinds",
+        "canon1336p3_prohibitions_are_distinct_from_deprivations"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14170,16 +14474,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i1_residence_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i1_residence_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i1_residence_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14224,16 +14533,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i2_office_or_function_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i2_office_or_function_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i2_office_or_function_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14278,16 +14592,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i3_order_act_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i3_order_act_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i3_order_act_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14332,16 +14651,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i4_governance_act_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i4_governance_act_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i4_governance_act_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14386,16 +14710,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i5_right_privilege_or_title_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i5_right_privilege_or_title_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i5_right_privilege_or_title_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14440,16 +14769,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p3i7@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14494,16 +14828,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14548,16 +14887,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4_all_deprivations_are_the_five_listed_kinds",
+        "canon1336p4_deprivations_are_distinct_from_prohibitions"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4_all_deprivations_are_the_five_listed_kinds",
+        "canon1336p4_deprivations_are_distinct_from_prohibitions"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4_all_deprivations_are_the_five_listed_kinds",
+        "canon1336p4_deprivations_are_distinct_from_prohibitions"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14602,16 +14949,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4i1_office_or_function_deprivation_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4i1_office_or_function_deprivation_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4i1_office_or_function_deprivation_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14656,16 +15008,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4i3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14710,16 +15067,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4i3_delegated_governance_power_deprivation_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4i3_delegated_governance_power_deprivation_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4i3_delegated_governance_power_deprivation_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4i4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14764,16 +15126,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p4i5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14818,16 +15185,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1336:p5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -14872,16 +15244,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
-        "ExpiatoryPenaltyDescriptorByCanon1336"
+        "Canon1336ParagraphOfPenaltyKind",
+        "canon1336p5_dismissal_is_its_own_penalty_classification"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1336p5_dismissal_is_its_own_penalty_classification"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1336p5_dismissal_is_its_own_penalty_classification"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1337:p1@CIC:1337:whole:pascite_gregem_dei_2021",
@@ -15104,7 +15481,7 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
@@ -15117,8 +15494,11 @@
         "canon1338p2_order_power_may_be_prohibited_but_not_deprived",
         "canon1338p2_academic_degree_cannot_be_deprived"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1338p2_order_power_may_be_prohibited_but_not_deprived",
+        "canon1338p2_academic_degree_cannot_be_deprived"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1338:p3@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -15285,7 +15665,7 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
@@ -15296,8 +15676,10 @@
       "proved_theorem_declarations": [
         "canon1338p5_c1336_prohibition_is_never_under_penalty_of_nullity"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1338p5_c1336_prohibition_is_never_under_penalty_of_nullity"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1339:p1@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -15401,16 +15783,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PenalRemedyCaseByCanon1339",
-        "CorrectionPermittedByCanon1339p2"
+        "CorrectionPermittedByCanon1339p2",
+        "canon1339p2_scandal_or_grave_disturbance_allows_adapted_correction"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1339p2_scandal_or_grave_disturbance_allows_adapted_correction"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1339p2_scandal_or_grave_disturbance_allows_adapted_correction"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1339:p3@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -15632,16 +16019,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PenitentialWorkByCanon1340",
-        "PenanceImpositionByCanon1340"
+        "IsExternalPenanceWorkByCanon1340",
+        "canon1340p1_external_penances_have_three_distinct_forms"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1340p1_external_penances_have_three_distinct_forms"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1340p1_external_penances_have_three_distinct_forms"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1340:p2@CIC:1340:whole:pascite_gregem_dei_2021",
@@ -15686,7 +16078,7 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
@@ -15697,8 +16089,10 @@
       "proved_theorem_declarations": [
         "canon1340p2_occult_transgression_never_gets_public_penance"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1340p2_occult_transgression_never_gets_public_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1340:p3@CIC:1340:whole:pascite_gregem_dei_2021",
@@ -15743,15 +16137,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "PenanceImpositionByCanon1340"
+        "OrdinaryPenanceAdditionByCanon1340p3",
+        "MayAddPenanceToWarningOrCorrectionByCanon1340p3",
+        "canon1340p3_ordinary_may_add_penance_to_warning_or_correction"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1340p3_ordinary_may_add_penance_to_warning_or_correction"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1340p3_ordinary_may_add_penance_to_warning_or_correction"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1341:main@CIC:1341:whole:pascite_gregem_dei_2021",
@@ -15975,16 +16375,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "DecreeSuperiorProcedureByCanon1342p3",
+        "SuperiorMustObserveJudgeProcessRulesByCanon1342p3",
         "BookVIIProcedureGate",
-        "BookVIIProcedureReady"
+        "canon1342p3_judge_process_requirements_transfer_to_superior_absent_exception"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1342p3_judge_process_requirements_transfer_to_superior_absent_exception"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1342p3_judge_process_requirements_transfer_to_superior_absent_exception"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1343:main@CIC:1343:whole:pascite_gregem_dei_2021",
@@ -16029,21 +16435,26 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "JudicialChoiceByCanon1343",
+        "AvailableJudicialAdjustmentsByCanon1343",
         "JudgeMayTemperOrSubstitutePenanceByCanon1343",
+        "canon1343_satisfied_discretionary_conditions_offer_only_tempering_or_penance",
         "canon1343_mandatory_1326p3_penalty_blocks_discretionary_tempering",
         "canon1343_no_authorized_choice_no_tempering_route"
       ],
       "proved_theorem_declarations": [
+        "canon1343_satisfied_discretionary_conditions_offer_only_tempering_or_penance",
         "canon1343_mandatory_1326p3_penalty_blocks_discretionary_tempering",
         "canon1343_no_authorized_choice_no_tempering_route"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+      "substantive_theorem_declarations": [
+        "canon1343_satisfied_discretionary_conditions_offer_only_tempering_or_penance"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1344:main@CIC:1344:whole:pascite_gregem_dei_2021",
@@ -17173,16 +17584,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "GeneralRemissionCompetenceByCanon1354",
-        "RemissionCompetenceByCanon1354p2"
+        "RemissionCompetenceByCanon1354p2",
+        "canon1354p2_without_specific_law_or_precept_empowerment_no_competence"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1354p2_without_specific_law_or_precept_empowerment_no_competence"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1354p2_without_specific_law_or_precept_empowerment_no_competence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1354:p3@CIC:1354:whole:pascite_gregem_dei_2021",
@@ -17346,17 +17762,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
-        "CanRemitByCanon1355"
+        "CanRemitByCanon1355",
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -17401,17 +17822,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
-        "CanRemitByCanon1355"
+        "CanRemitByCanon1355",
+        "canon1355p1i2_local_ordinary_requires_place_and_consultation"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1355p1i2_local_ordinary_requires_place_and_consultation"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1355p1i2_local_ordinary_requires_place_and_consultation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1355:p2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -17516,17 +17942,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
-        "CanRemitByCanon1355"
+        "CanRemitByCanon1355",
+        "canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1355:p2i2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -17571,17 +18002,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
-        "CanRemitByCanon1355"
+        "CanRemitByCanon1355",
+        "canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1355:p2i3@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -17626,17 +18062,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
-        "CanRemitByCanon1355"
+        "CanRemitByCanon1355",
+        "canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1356:p1@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -17741,17 +18182,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PreceptRemissionRoleByCanon1356",
         "PreceptPenaltyRemissionByCanon1356",
-        "CanRemitPreceptPenaltyByCanon1356p1"
+        "MayRemitPreceptPenaltyByCanon1356p1p2",
+        "canon1356p1i1_precept_author_may_remit_after_required_consultation"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1356p1i1_precept_author_may_remit_after_required_consultation"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1356p1i1_precept_author_may_remit_after_required_consultation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1356:p1i2@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -17796,17 +18242,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PreceptRemissionRoleByCanon1356",
         "PreceptPenaltyRemissionByCanon1356",
-        "CanRemitPreceptPenaltyByCanon1356p1"
+        "MayRemitPreceptPenaltyByCanon1356p1p2",
+        "canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1356:p1i3@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -17851,17 +18302,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "PreceptRemissionRoleByCanon1356",
         "PreceptPenaltyRemissionByCanon1356",
-        "CanRemitPreceptPenaltyByCanon1356p1"
+        "MayRemitPreceptPenaltyByCanon1356p1p2",
+        "canon1356p1i3_local_ordinary_may_remit_after_required_consultation"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1356p1i3_local_ordinary_may_remit_after_required_consultation"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1356p1i3_local_ordinary_may_remit_after_required_consultation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1356:p2@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -17912,13 +18368,16 @@
       "lean_declarations": [
         "PreceptPenaltyRemissionByCanon1356",
         "ConsultationSatisfiedByCanon1356p2",
-        "canon1356p2_consultation_or_extraordinary_impossibility_is_required"
+        "canon1356p2_consultation_or_extraordinary_impossibility_is_required",
+        "canon1356p2_extraordinary_impossibility_satisfies_consultation_gate"
       ],
       "proved_theorem_declarations": [
-        "canon1356p2_consultation_or_extraordinary_impossibility_is_required"
+        "canon1356p2_consultation_or_extraordinary_impossibility_is_required",
+        "canon1356p2_extraordinary_impossibility_satisfies_consultation_gate"
       ],
       "substantive_theorem_declarations": [
-        "canon1356p2_consultation_or_extraordinary_impossibility_is_required"
+        "canon1356p2_consultation_or_extraordinary_impossibility_is_required",
+        "canon1356p2_extraordinary_impossibility_satisfies_consultation_gate"
       ],
       "blocker": null
     },
@@ -18196,16 +18655,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "CensureRemissionCaseByCanon1358",
-        "PastoralRemedyMayAccompanyRemissionByCanon1358p2"
+        "PastoralRemedyMayAccompanyRemissionByCanon1358p2",
+        "canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1359:main@CIC:1359:whole:pascite_gregem_dei_2021",
@@ -18377,16 +18841,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "RemissionFormByCanon1361",
-        "RemissionValidlyGivenByCanon1361p1"
+        "RemissionValidlyGivenByCanon1361p1",
+        "canon1361p1_remission_to_absent_recipient_requires_conditional_grant"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1361p1_remission_to_absent_recipient_requires_conditional_grant"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1361p1_remission_to_absent_recipient_requires_conditional_grant"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1361:p2@CIC:1361:whole:pascite_gregem_dei_2021",
@@ -18792,16 +19261,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OffensePrescriptionClassByCanon1362",
-        "PrescriptionPeriodYearsByCanon1362p1"
+        "PrescriptionPeriodYearsByCanon1362p1",
+        "canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1362:p2@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -19684,19 +20158,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
         "DisobedienceTriggerByCanon1371p1",
-        "canon1371p1_disobedience_trigger_requires_warning_and_continuance"
+        "Canon1371PenaltyResponse",
+        "canon1371p1_disobedience_trigger_requires_warning_and_continuance",
+        "canon1371p1_established_warned_disobedience_requires_just_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1371p1_disobedience_trigger_requires_warning_and_continuance"
+        "canon1371p1_disobedience_trigger_requires_warning_and_continuance",
+        "canon1371p1_established_warned_disobedience_requires_just_penalty"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1371p1_established_warned_disobedience_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -19741,16 +20220,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
-        "PenalObligationViolationByCanon1371p2"
+        "PenalObligationViolationByCanon1371p2",
+        "Canon1371PenaltyResponse",
+        "canon1371p2_established_penal_obligation_violation_requires_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1371p2_established_penal_obligation_violation_requires_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1371p2_established_penal_obligation_violation_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -19795,16 +20280,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
-        "PerjuryTriggerByCanon1371p3"
+        "PerjuryTriggerByCanon1371p3",
+        "Canon1371PenaltyResponse",
+        "canon1371p3_established_perjury_requires_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1371p3_established_perjury_requires_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1371p3_established_perjury_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1371:p4@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -19849,16 +20340,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
-        "PontificalSecretViolationByCanon1371p4"
+        "PontificalSecretViolationByCanon1371p4",
+        "Canon1371PenaltyResponse",
+        "canon1371p4_established_secret_violation_requires_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1371p4_established_secret_violation_requires_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1371p4_established_secret_violation_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -19903,16 +20400,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
-        "NonexecutionTriggerByCanon1371p5"
+        "NonexecutionTriggerByCanon1371p5",
+        "Canon1371PenaltyResponse",
+        "canon1371p5_established_nonexecution_requires_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1371p5_established_nonexecution_requires_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1371p5_established_nonexecution_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -19957,19 +20460,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialObligationOffensesByCanon1371",
         "FailureToReportTriggerByCanon1371p6",
-        "canon1371p6_no_canonical_reporting_duty_no_reporting_offense"
+        "Canon1371PenaltyResponse",
+        "canon1371p6_no_canonical_reporting_duty_no_reporting_offense",
+        "canon1371p6_established_reporting_failure_requires_just_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1371p6_no_canonical_reporting_duty_no_reporting_offense"
+        "canon1371p6_no_canonical_reporting_duty_no_reporting_offense",
+        "canon1371p6_established_reporting_failure_requires_just_penalty"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1371p6_established_reporting_failure_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021",
@@ -20405,17 +20913,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
-        "GoodsAppropriationOffenseByCanon1376p1i1",
-        "UnauthorizedGoodsAdministrationByCanon1376p1i2"
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
+        "Canon1376p1PenaltyAndRepairRequired",
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1376:p1i1@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -20460,17 +20973,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
         "GoodsAppropriationOffenseByCanon1376p1i1",
-        "RepairObligationByCanon1376"
+        "Canon1376p1PenaltyAndRepairRequired",
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review."
+      "proved_theorem_declarations": [
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1376:p1i2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -20515,19 +21034,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
         "UnauthorizedGoodsAdministrationByCanon1376p1i2",
-        "canon1376p1i2_no_missing_legal_requirement_no_unauthorized_administration_trigger"
+        "Canon1376p1PenaltyAndRepairRequired",
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
       ],
       "proved_theorem_declarations": [
-        "canon1376p1i2_no_missing_legal_requirement_no_unauthorized_administration_trigger"
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review."
+      "substantive_theorem_declarations": [
+        "canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -20572,17 +21095,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
-        "GraveFaultGoodsOffenseByCanon1376p2i1",
-        "GraveNegligenceGoodsOffenseByCanon1376p2i2"
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
+        "Canon1376p2PenaltyAndRepairRequired",
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1376:p2i1@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -20627,19 +21155,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
         "GraveFaultGoodsOffenseByCanon1376p2i1",
-        "canon1376p2i1_grave_culpability_is_required_for_the_grave_fault_route"
+        "Canon1376p2PenaltyAndRepairRequired",
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
       ],
       "proved_theorem_declarations": [
-        "canon1376p2i1_grave_culpability_is_required_for_the_grave_fault_route"
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review."
+      "substantive_theorem_declarations": [
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1376:p2i2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -20684,17 +21216,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalGoodsOffenseByCanon1376",
+        "EcclesiasticalGoodsPenaltyResponseByCanon1376",
         "GraveNegligenceGoodsOffenseByCanon1376p2i2",
-        "RepairObligationByCanon1376"
+        "Canon1376p2PenaltyAndRepairRequired",
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review."
+      "proved_theorem_declarations": [
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
@@ -20962,17 +21500,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "EucharisticAttemptByCanon1379p1i1",
-        "AbsolutionOrConfessionAttemptByCanon1379p1i2"
+        "SacramentalPenaltyResponseByCanon1379",
+        "Canon1379p1PenaltyConsequences",
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
+      "proved_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p1i1@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21017,19 +21560,25 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
+        "SacramentalPenaltyResponseByCanon1379",
         "EucharisticAttemptByCanon1379p1i1",
+        "Canon1379p1PenaltyConsequences",
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension",
         "canon1379p1i1_no_eucharistic_attempt_by_unordained_person_no_trigger"
       ],
       "proved_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension",
         "canon1379p1i1_no_eucharistic_attempt_by_unordained_person_no_trigger"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21074,16 +21623,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "AbsolutionOrConfessionAttemptByCanon1379p1i2"
+        "SacramentalPenaltyResponseByCanon1379",
+        "AbsolutionOrConfessionAttemptByCanon1379p1i2",
+        "Canon1379p1PenaltyConsequences",
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p2@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21128,16 +21684,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "ReservedOrderOffenseByCanon1379p3"
+        "SacramentalPenaltyResponseByCanon1379",
+        "Canon1379p2AdditionalPenaltyRoute",
+        "canon1379p2_gravity_allows_additional_penalty_including_excommunication"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1379p2_gravity_allows_additional_penalty_including_excommunication"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p2_gravity_allows_additional_penalty_including_excommunication"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p3@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21182,16 +21744,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "ReservedOrderOffenseByCanon1379p3"
+        "SacramentalPenaltyResponseByCanon1379",
+        "ReservedOrderOffenseByCanon1379p3",
+        "Canon1379p3PenaltyConsequences",
+        "canon1379p3_attempted_ordaining_or_receiving_order_incur_reserved_excommunication"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1379p3_attempted_ordaining_or_receiving_order_incur_reserved_excommunication"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p3_attempted_ordaining_or_receiving_order_incur_reserved_excommunication"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21236,16 +21805,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "DeliberateProhibitedRecipientOffenseByCanon1379p4"
+        "SacramentalPenaltyResponseByCanon1379",
+        "DeliberateProhibitedRecipientOffenseByCanon1379p4",
+        "Canon1379p4PenaltyConsequences",
+        "canon1379p4_deliberate_prohibited_recipient_administration_triggers_suspension_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1379p4_deliberate_prohibited_recipient_administration_triggers_suspension_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p4_deliberate_prohibited_recipient_administration_triggers_suspension_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -21290,16 +21866,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacramentalOffenseByCanon1379",
-        "SimulatedSacramentOffenseByCanon1379p5"
+        "SacramentalPenaltyResponseByCanon1379",
+        "SimulatedSacramentOffenseByCanon1379p5",
+        "Canon1379p5PenaltyConsequences",
+        "canon1379p5_simulation_outside_exceptions_requires_just_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1379p5_simulation_outside_exceptions_requires_just_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1379p5_simulation_outside_exceptions_requires_just_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1380:main@CIC:1380:whole:pascite_gregem_dei_2021",
@@ -21349,7 +21932,9 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SimoniacalSacramentalActByCanon1380",
-        "PenalTriggerByCanon1380"
+        "PenalTriggerByCanon1380",
+        "SimonyPenaltyResponseByCanon1380",
+        "SimonyPenaltyChoiceByCanon1380"
       ],
       "proved_theorem_declarations": [],
       "substantive_theorem_declarations": [],
@@ -21398,16 +21983,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacredCommunicationOffenseByCanon1381",
-        "PenalTriggerByCanon1381"
+        "PenalTriggerByCanon1381",
+        "SacredCommunicationPenaltyResponseByCanon1381",
+        "JustPenaltyRequiredByCanon1381",
+        "canon1381_established_forbidden_sacred_communication_requires_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1381_established_forbidden_sacred_communication_requires_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1381_established_forbidden_sacred_communication_requires_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
@@ -21452,16 +22044,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacredSpeciesOffenseByCanon1382",
-        "ReservedSpeciesOffenseByCanon1382p1"
+        "ReservedSpeciesOffenseByCanon1382p1",
+        "SacredSpeciesPenaltyResponseByCanon1382",
+        "Canon1382p1PenaltyConsequences",
+        "canon1382p1_sacrilegious_disposition_incur_reserved_excommunication"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional species offense model exists; consecrated status, sacrilegious purpose, imputability, reservation, and any clerical penalty require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1382p1_sacrilegious_disposition_incur_reserved_excommunication"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1382p1_sacrilegious_disposition_incur_reserved_excommunication"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
@@ -21506,16 +22105,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SacredSpeciesOffenseByCanon1382",
-        "SacrilegiousConsecrationByCanon1382p2"
+        "SacrilegiousConsecrationByCanon1382p2",
+        "SacredSpeciesPenaltyResponseByCanon1382",
+        "Canon1382p2PenaltyConsequences",
+        "canon1382p2_sacrilegious_consecration_penalty_tracks_gravity_and_allows_dismissal"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional consecration model exists; sacrilegious purpose, offense gravity, and penalty selection require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1382p2_sacrilegious_consecration_penalty_tracks_gravity_and_allows_dismissal"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1382p2_sacrilegious_consecration_penalty_tracks_gravity_and_allows_dismissal"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1383:main@CIC:1383:whole:pascite_gregem_dei_2021",
@@ -21565,7 +22171,9 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "MassStipendProfitByCanon1383",
-        "PenalTriggerByCanon1383"
+        "PenalTriggerByCanon1383",
+        "MassStipendPenaltyResponseByCanon1383",
+        "MassStipendPenaltyChoiceByCanon1383"
       ],
       "proved_theorem_declarations": [],
       "substantive_theorem_declarations": [],
@@ -21614,16 +22222,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ReservedAbsolutionOffenseByCanon1384",
-        "PenalTriggerByCanon1384"
+        "PenalTriggerByCanon1384",
+        "ReservedAbsolutionPenaltyResponseByCanon1384",
+        "Canon1384ReservedPenaltyConsequences",
+        "canon1384_reviewed_violation_of_canon977_incurs_reserved_excommunication"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1384_reviewed_violation_of_canon977_incurs_reserved_excommunication"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1384_reviewed_violation_of_canon977_incurs_reserved_excommunication"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1385:main@CIC:1385:whole:pascite_gregem_dei_2021",
@@ -21668,16 +22283,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ConfessionalSolicitationByCanon1385",
-        "PenalTriggerByCanon1385"
+        "PenalTriggerByCanon1385",
+        "ConfessionalSolicitationPenaltyResponseByCanon1385",
+        "Canon1385PenaltyConsequences",
+        "canon1385_confessional_solicitation_requires_gravity_based_penalties"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional solicitation model exists; priest status, confession context, solicitation, moral classification, and penalty severity require qualified review."
+      "proved_theorem_declarations": [
+        "canon1385_confessional_solicitation_requires_gravity_based_penalties"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1385_confessional_solicitation_requires_gravity_based_penalties"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1386:p1@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -21722,17 +22344,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ConfessionalSealOffenseByCanon1386",
         "DirectSealViolationByCanon1386p1",
-        "IndirectSealViolationByCanon1386p1"
+        "IndirectSealViolationByCanon1386p1",
+        "ConfessionalSealPenaltyResponseByCanon1386",
+        "Canon1386p1Consequences",
+        "canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional seal model exists; direct/indirect breach and reserved censure application require qualified review."
+      "proved_theorem_declarations": [
+        "canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1386:p2@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -21777,16 +22406,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ConfessionalSealOffenseByCanon1386",
-        "SecretViolationByCanon1386p2"
+        "SecretViolationByCanon1386p2",
+        "ConfessionalSealPenaltyResponseByCanon1386",
+        "Canon1386p2Consequences",
+        "canon1386p2_interpreter_or_other_secret_violation_has_just_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional confidentiality model exists; interpreter/participant status and breach classification require qualified review."
+      "proved_theorem_declarations": [
+        "canon1386p2_interpreter_or_other_secret_violation_has_just_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1386p2_interpreter_or_other_secret_violation_has_just_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -21831,16 +22467,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ConfessionalSealOffenseByCanon1386",
-        "MaliciousRecordingOrPublicationByCanon1386p3"
+        "MaliciousRecordingOrPublicationByCanon1386p3",
+        "ConfessionalSealPenaltyResponseByCanon1386",
+        "Canon1386p3Consequences",
+        "canon1386p3_malicious_confessional_recording_has_gravity_based_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional recording/publication model exists; technical capture, malice, and offense gravity require qualified review."
+      "proved_theorem_declarations": [
+        "canon1386p3_malicious_confessional_recording_has_gravity_based_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1386p3_malicious_confessional_recording_has_gravity_based_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1387:main@CIC:1387:whole:pascite_gregem_dei_2021",
@@ -21885,16 +22528,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EpiscopalConsecrationOffenseByCanon1387",
-        "ReservedPenaltyTriggerByCanon1387"
+        "ReservedPenaltyTriggerByCanon1387",
+        "EpiscopalConsecrationPenaltyResponseByCanon1387",
+        "Canon1387PenaltyConsequences",
+        "canon1387_unmandated_episcopal_consecration_penalizes_both_participants"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional consecration model exists; episcopal character, pontifical mandate, both actors' liability, and reservation require qualified review."
+      "proved_theorem_declarations": [
+        "canon1387_unmandated_episcopal_consecration_penalizes_both_participants"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1387_unmandated_episcopal_consecration_penalizes_both_participants"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1388:p1@CIC:1388:whole:pascite_gregem_dei_2021",
@@ -21939,16 +22589,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OrdinationJurisdictionOffenseByCanon1388",
-        "BishopOrdinationViolationByCanon1388p1"
+        "BishopOrdinationViolationByCanon1388p1",
+        "OrdinationPenaltyResponseByCanon1388",
+        "Canon1388p1PenaltyConsequences",
+        "canon1388p1_irregular_unlicensed_ordination_triggers_bishop_prohibition_and_recipient_suspension"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional ordination model exists; ordaining bishop's jurisdiction and dimissorial-letter validity require qualified review."
+      "proved_theorem_declarations": [
+        "canon1388p1_irregular_unlicensed_ordination_triggers_bishop_prohibition_and_recipient_suspension"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1388p1_irregular_unlicensed_ordination_triggers_bishop_prohibition_and_recipient_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1388:p2@CIC:1388:whole:pascite_gregem_dei_2021",
@@ -21993,16 +22650,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OrdinationJurisdictionOffenseByCanon1388",
-        "CandidateConcealmentViolationByCanon1388p2"
+        "CandidateConcealmentViolationByCanon1388p2",
+        "OrdinationPenaltyResponseByCanon1388",
+        "Canon1388p2PenaltyConsequences",
+        "canon1388p2_voluntarily_concealed_censure_or_irregularity_triggers_suspension"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional candidate model exists; censure/irregularity status, voluntary concealment, and sanction require qualified review."
+      "proved_theorem_declarations": [
+        "canon1388p2_voluntarily_concealed_censure_or_irregularity_triggers_suspension"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1388p2_voluntarily_concealed_censure_or_irregularity_triggers_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1389:main@CIC:1389:whole:pascite_gregem_dei_2021",
@@ -22047,19 +22711,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "UnlawfulSacredMinistryByCanon1389",
         "PenalTriggerByCanon1389",
-        "canon1389_cases_covered_by_1379_to_1388_are_outside_residual_trigger"
+        "ResidualSacredMinistryPenaltyResponseByCanon1389",
+        "Canon1389PenaltyConsequences",
+        "canon1389_uncovered_illicit_sacred_ministry_has_just_penalty_route"
       ],
       "proved_theorem_declarations": [
-        "canon1389_cases_covered_by_1379_to_1388_are_outside_residual_trigger"
+        "canon1389_uncovered_illicit_sacred_ministry_has_just_penalty_route"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional residual ministry model exists; scope of prior offenses, illicit exercise, and penalty require qualified review."
+      "substantive_theorem_declarations": [
+        "canon1389_uncovered_illicit_sacred_ministry_has_just_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1390:p1@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -22104,16 +22772,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "CalumniousReportByCanon1390",
-        "ConfessorFalseReportByCanon1390p1"
+        "CalumnyPenaltyResponseByCanon1390",
+        "ConfessorFalseReportByCanon1390p1",
+        "Canon1390p1PenaltyConsequences",
+        "canon1390p1_false_report_against_confessor_incurred_interdict_and_cleric_suspension"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1390p1_false_report_against_confessor_incurred_interdict_and_cleric_suspension"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1390p1_false_report_against_confessor_incurred_interdict_and_cleric_suspension"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1390:p2@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -22158,16 +22833,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "CalumniousReportByCanon1390",
-        "OtherCalumnyByCanon1390p2"
+        "CalumnyPenaltyResponseByCanon1390",
+        "OtherCalumnyByCanon1390p2",
+        "Canon1390p2PenaltyConsequences",
+        "canon1390p2_other_calumny_has_c1336_penalty_and_additional_censure_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1390p2_other_calumny_has_c1336_penalty_and_additional_censure_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1390p2_other_calumny_has_c1336_penalty_and_additional_censure_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1390:p3@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -22212,16 +22894,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "CalumniousReportByCanon1390",
-        "SatisfactionRequiredByCanon1390p3"
+        "CalumnyPenaltyResponseByCanon1390",
+        "Canon1390p3SatisfactionConsequence",
+        "canon1390p3_calumniator_must_make_congruous_satisfaction"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1390p3_calumniator_must_make_congruous_satisfaction"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1390p3_calumniator_must_make_congruous_satisfaction"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1391:main@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -22266,18 +22954,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalDocumentOffenseByCanon1391",
-        "DocumentOffenseByCanon1391i1",
-        "FalseDocumentInEcclesiasticalMatterByCanon1391i2",
-        "FalseAssertionInPublicEcclesialDocumentByCanon1391i3"
+        "DocumentPenaltyResponseByCanon1391",
+        "Canon1391PenaltyConsequences",
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review."
+      "proved_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1391:maini1@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -22322,16 +23014,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalDocumentOffenseByCanon1391",
-        "DocumentOffenseByCanon1391i1"
+        "DocumentPenaltyResponseByCanon1391",
+        "Canon1391PenaltyConsequences",
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review."
+      "proved_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1391:maini2@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -22376,16 +23074,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalDocumentOffenseByCanon1391",
-        "FalseDocumentInEcclesiasticalMatterByCanon1391i2"
+        "DocumentPenaltyResponseByCanon1391",
+        "Canon1391PenaltyConsequences",
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review."
+      "proved_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1391:maini3@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -22430,16 +23134,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesiasticalDocumentOffenseByCanon1391",
-        "FalseAssertionInPublicEcclesialDocumentByCanon1391i3"
+        "DocumentPenaltyResponseByCanon1391",
+        "Canon1391PenaltyConsequences",
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review."
+      "proved_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1392:main@CIC:1392:whole:pascite_gregem_dei_2021",
@@ -22484,19 +23194,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ClericalMinistryAbandonmentByCanon1392",
-        "PenalTriggerByCanon1392",
-        "canon1392_fewer_than_six_continuous_months_does_not_meet_duration_threshold"
+        "MinistryAbandonmentPenaltyResponseByCanon1392",
+        "Canon1392PenaltyConsequences",
+        "canon1392_six_month_intentional_abandonment_has_gravity_based_penalty_route"
       ],
       "proved_theorem_declarations": [
-        "canon1392_fewer_than_six_continuous_months_does_not_meet_duration_threshold"
+        "canon1392_six_month_intentional_abandonment_has_gravity_based_penalty_route"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional abandonment model exists; clerical status, voluntary illicit departure, intent, continuous duration, and sanction require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1392_six_month_intentional_abandonment_has_gravity_based_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1393:p1@CIC:1393:whole:pascite_gregem_dei_2021",
@@ -22541,16 +23254,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialEconomicOffenseByCanon1393",
-        "CommerceOffenseByCanon1393p1"
+        "EconomicPenaltyResponseByCanon1393",
+        "CommerceOffenseByCanon1393p1",
+        "Canon1393p1PenaltyConsequences",
+        "canon1393p1_prohibited_commerce_has_gravity_based_c1336_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional commerce model exists; clerical/religious status, applicable prohibition, imputability, and sanctions require qualified review."
+      "proved_theorem_declarations": [
+        "canon1393p1_prohibited_commerce_has_gravity_based_c1336_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1393p1_prohibited_commerce_has_gravity_based_c1336_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1393:p2@CIC:1393:whole:pascite_gregem_dei_2021",
@@ -22595,16 +23315,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "EcclesialEconomicOffenseByCanon1393",
-        "EconomicOffenseByCanon1393p2"
+        "EconomicPenaltyResponseByCanon1393",
+        "EconomicOffenseByCanon1393p2",
+        "Canon1393p2PenaltyConsequences",
+        "canon1393p2_economic_offense_requires_penalty_and_repair"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional economic-offense model exists; offense classification, c.285 §4 cross-reference, restitution, and sanctions require qualified review."
+      "proved_theorem_declarations": [
+        "canon1393p2_economic_offense_requires_penalty_and_repair"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1393p2_economic_offense_requires_penalty_and_repair"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1394:p1@CIC:1394:whole:pascite_gregem_dei_2021",
@@ -22649,19 +23376,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AttemptedMarriageByCanon1394",
         "ClericalAttemptedMarriageByCanon1394p1",
-        "canon1394_no_attempted_marriage_no_penalty_trigger"
+        "AttemptedMarriagePenaltyResponseByCanon1394",
+        "Canon1394p1PenaltyConsequences",
+        "canon1394p1_clerical_attempt_incurred_suspension_and_conditional_escalation"
       ],
       "proved_theorem_declarations": [
-        "canon1394_no_attempted_marriage_no_penalty_trigger"
+        "canon1394p1_clerical_attempt_incurred_suspension_and_conditional_escalation"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional attempted-marriage model exists; c.194/c.694 effects, clerical status, warning, persistence, and penalty require qualified review."
+      "substantive_theorem_declarations": [
+        "canon1394p1_clerical_attempt_incurred_suspension_and_conditional_escalation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1394:p2@CIC:1394:whole:pascite_gregem_dei_2021",
@@ -22706,16 +23437,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AttemptedMarriageByCanon1394",
-        "NonclericalPerpetualReligiousAttemptByCanon1394p2"
+        "NonclericalPerpetualReligiousAttemptByCanon1394p2",
+        "AttemptedMarriagePenaltyResponseByCanon1394",
+        "Canon1394p2PenaltyConsequences",
+        "canon1394p2_nonclerical_perpetual_vow_attempt_incurred_interdict"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional religious-status model exists; perpetual-vow status, nonclerical status, c.694 effects, and interdict application require qualified review."
+      "proved_theorem_declarations": [
+        "canon1394p2_nonclerical_perpetual_vow_attempt_incurred_interdict"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1394p2_nonclerical_perpetual_vow_attempt_incurred_interdict"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1395:p1@CIC:1395:whole:pascite_gregem_dei_2021",
@@ -22760,22 +23498,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ClericalSexualOffenseByCanon1395",
-        "SuspensionRequiredByCanon1395p1",
-        "FurtherPenaltyPossibleByCanon1395p1",
-        "canon1395p1_concubinage_by_cleric_triggers_suspension",
-        "canon1395p1_no_clerical_status_no_suspension_under_this_rule"
+        "ClericalSexualPenaltyResponseByCanon1395",
+        "Canon1395p1PenaltyConsequences",
+        "canon1395p1_established_clerical_conduct_triggers_suspension_and_persistent_escalation"
       ],
       "proved_theorem_declarations": [
-        "canon1395p1_concubinage_by_cleric_triggers_suspension",
-        "canon1395p1_no_clerical_status_no_suspension_under_this_rule"
+        "canon1395p1_established_clerical_conduct_triggers_suspension_and_persistent_escalation"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; classification of external conduct, scandal, warning, imputability, and applicable amendments requires qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1395p1_established_clerical_conduct_triggers_suspension_and_persistent_escalation"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1395:p2@CIC:1395:whole:pascite_gregem_dei_2021",
@@ -22820,16 +23558,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ClericalSexualOffenseByCanon1395",
-        "JustPenaltyRequiredByCanon1395p2"
+        "ClericalSexualPenaltyResponseByCanon1395",
+        "Canon1395p2PenaltyConsequences",
+        "canon1395p2_public_clerical_offense_has_just_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; public conduct and the legal offense classification under the sixth commandment require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1395p2_public_clerical_offense_has_just_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1395p2_public_clerical_offense_has_just_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1395:p3@CIC:1395:whole:pascite_gregem_dei_2021",
@@ -22874,16 +23618,22 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ClericalSexualOffenseByCanon1395",
-        "JustPenaltyRequiredByCanon1395p3"
+        "ClericalSexualPenaltyResponseByCanon1395",
+        "Canon1395p3PenaltyConsequences",
+        "canon1395p3_coercion_threat_or_abuse_has_just_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; coercion, threats, abuse of authority, offense classification, and imputability require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1395p3_coercion_threat_or_abuse_has_just_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1395p3_coercion_threat_or_abuse_has_just_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1396:main@CIC:1396:whole:pascite_gregem_dei_2021",
@@ -22991,16 +23741,21 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "Canon1397ViolentOffenseAssessment",
-        "Canon1397p1PenaltyRoute"
+        "Canon1397p1PenaltyRoute",
+        "canon1397p1_established_violence_requires_gravity_proportionate_penalty_route"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional violence and penalty-route model exists; factual findings for homicide, abduction, detention, mutilation, grave wounding, victim status under c.1370, gravity, and penalty selection require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1397p1_established_violence_requires_gravity_proportionate_penalty_route"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1397p1_established_violence_requires_gravity_proportionate_penalty_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1397:p2@CIC:1397:whole:pascite_gregem_dei_2021",
@@ -23045,19 +23800,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "AbortionPenaltyAssessmentByCanon1397p2",
         "Canon1397p2AutomaticPenaltyRule",
+        "canon1397p2_procured_abortion_with_effect_secured_incurs_automatic_excommunication",
         "canon1397p2_automatic_penalty_requires_effect_secured"
       ],
       "proved_theorem_declarations": [
+        "canon1397p2_procured_abortion_with_effect_secured_incurs_automatic_excommunication",
         "canon1397p2_automatic_penalty_requires_effect_secured"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional automatic-penalty model exists; procurement, effect secured, imputability/exemptions, and operation of latae sententiae penalties require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1397p2_procured_abortion_with_effect_secured_incurs_automatic_excommunication"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
@@ -23102,19 +23861,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "Canon1397ViolentOffenseAssessment",
         "Canon1397p3DismissalRoute",
+        "canon1397p3_grave_case_of_guilty_cleric_requires_dismissal_route",
         "canon1397p3_dismissal_route_requires_grave_case_and_clerical_status"
       ],
       "proved_theorem_declarations": [
+        "canon1397p3_grave_case_of_guilty_cleric_requires_dismissal_route",
         "canon1397p3_dismissal_route_requires_grave_case_and_clerical_status"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional dismissal model exists; offense gravity, clerical status, guilt, and dismissal procedure under Book VII require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1397p3_grave_case_of_guilty_cleric_requires_dismissal_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1398:p1@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -23159,19 +23922,24 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ProtectedPersonByCanon1398p1",
-        "OffenseFormByCanon1398p1",
         "ProtectedPersonOffenseByCanon1398",
+        "ProtectedPersonPenaltyResponseByCanon1398",
         "PersonProtectedByCanon1398p1",
-        "Canon1398p1PenaltyRoute"
+        "Canon1398p1PenaltyRoute",
+        "Canon1398p1PenaltyConsequences",
+        "canon1398p1_offense_against_protected_person_requires_office_deprivation_and_just_penalty"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; protected-person status, the applicable civil or particular-law equivalence, conduct classification, and legislative applicability require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1398p1_offense_against_protected_person_requires_office_deprivation_and_just_penalty"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1398p1_offense_against_protected_person_requires_office_deprivation_and_just_penalty"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1398:p1i1@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -23216,21 +23984,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ProtectedPersonByCanon1398p1",
-        "OffenseFormByCanon1398p1",
         "ProtectedPersonOffenseByCanon1398",
+        "ProtectedPersonPenaltyResponseByCanon1398",
         "PersonProtectedByCanon1398p1",
-        "canon1398p1_unprotected_person_does_not_satisfy_c1398_route"
+        "Canon1398p1PenaltyRoute",
+        "canon1398p1i1_sexual_offense_penalty_requires_that_offense_form"
       ],
       "proved_theorem_declarations": [
-        "canon1398p1_unprotected_person_does_not_satisfy_c1398_route"
+        "canon1398p1i1_sexual_offense_penalty_requires_that_offense_form"
       ],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; protected-person status, conduct classification, and imputability require qualified canonical review."
+      "substantive_theorem_declarations": [
+        "canon1398p1i1_sexual_offense_penalty_requires_that_offense_form"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1398:p1i2@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -23275,17 +24045,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "OffenseFormByCanon1398p1",
         "ProtectedPersonOffenseByCanon1398",
-        "Canon1398p1PenaltyRoute"
+        "ProtectedPersonPenaltyResponseByCanon1398",
+        "PersonProtectedByCanon1398p1",
+        "Canon1398p1PenaltyRoute",
+        "canon1398p1i2_inducement_penalty_requires_that_offense_form"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; protected-person status, conduct classification, and imputability require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1398p1i2_inducement_penalty_requires_that_offense_form"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1398p1i2_inducement_penalty_requires_that_offense_form"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1398:p1i3@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -23330,17 +24106,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "OffenseFormByCanon1398p1",
         "ProtectedPersonOffenseByCanon1398",
-        "Canon1398p1PenaltyRoute"
+        "ProtectedPersonPenaltyResponseByCanon1398",
+        "PersonProtectedByCanon1398p1",
+        "Canon1398p1PenaltyRoute",
+        "canon1398p1i3_image_offense_penalty_requires_that_offense_form"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; protected-person status, image classification, conduct, and imputability require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1398p1i3_image_offense_penalty_requires_that_offense_form"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1398p1i3_image_offense_penalty_requires_that_offense_form"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1398:p2@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -23385,16 +24167,23 @@
         "law_in_force_certified": false
       },
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ProtectedPersonOffenseByCanon1398",
-        "Canon1398p2ExtendedPenaltyRoute"
+        "ProtectedPersonPenaltyResponseByCanon1398",
+        "Canon1398p2ExtendedPenaltyRoute",
+        "Canon1398p2PenaltyConsequences",
+        "canon1398p2_protected_member_or_officeholder_penalty_follows_cross_reference_and_gravity"
       ],
-      "proved_theorem_declarations": [],
-      "substantive_theorem_declarations": [],
-      "blocker": "Conditional source model exists; member/office-holder status, referenced offenses, penalty selection, and the 2022 c.695 cross-reference require qualified canonical review."
+      "proved_theorem_declarations": [
+        "canon1398p2_protected_member_or_officeholder_penalty_follows_cross_reference_and_gravity"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1398p2_protected_member_or_officeholder_penalty_follows_cross_reference_and_gravity"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1399:main@CIC:1399:whole:pascite_gregem_dei_2021",

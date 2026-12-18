@@ -6,6 +6,17 @@ until qualified theological review. -/
 namespace CanonLaw.Stage4.Eucharist
 
 structure EucharisticDiscipline where
+  christContainedOfferedReceived : Prop
+  churchLivesAndGrowsByEucharist : Prop
+  eucharisticSacrificeSummitAndSource : Prop
+  eucharistSignifiesAndEffectsPeopleUnity : Prop
+  eucharistBuildsBodyOfChrist : Prop
+  otherSacramentsAndApostolateOrderedToEucharist : Prop
+  celebrationChristActionThroughPriest : Prop
+  christOffersHimselfToFather : Prop
+  faithfulUnitedWithOffering : Prop
+  christGivesSpiritualFood : Prop
+  validlyOrdainedPriestMinister : Prop
   faithfulHonorEucharist : Prop
   faithfulParticipateActively : Prop
   faithfulReceiveFrequentlyAndDevoutly : Prop
@@ -21,6 +32,8 @@ structure EucharisticDiscipline where
   celebrantUnknownToChurchRector : Prop
   celebrantHasRecentCommendatoryLetter : Prop
   celebrantKnownReliableByRector : Prop
+  priestPreparesByPrayer : Prop
+  priestGivesThanksAfterCelebration : Prop
   priestCelebratesFrequently : Prop
   dailyCelebrationCommended : Prop
   priestCelebratesMoreThanOnceToday : Prop
@@ -34,6 +47,7 @@ structure EucharisticDiscipline where
   deaconOrLayperson : Prop
   actReservedToCelebratingPriest : Prop
   catholicConcelebrationWithNonCatholicMinister : Prop
+  viaticumMinisterHasPastorVicarChaplainOrSuperiorOffice : Prop
   ministerIsBishopPresbyterOrDeacon : Prop
   extraordinaryMinisterDulyDeputized : Prop
   ordinaryViaticumMinisterAvailable : Prop
@@ -50,6 +64,7 @@ structure EucharisticDiscipline where
   parentsAndPastorEnsurePreparation : Prop
   confessionPrecedesFirstCommunion : Prop
   recipientSubjectToDeclaredOrImposedCensure : Prop
+  recipientExcommunicatedOrInterdictedAfterPenalty : Prop
   recipientObstinatelyPersistsInManifestGraveSin : Prop
   graveSinConscience : Prop
   priorSacramentalConfession : Prop
@@ -67,6 +82,7 @@ structure EucharisticDiscipline where
   foodBeforeLaterCelebration : Prop
   elderlyOrIllOrCaregiver : Prop
   foodTakenWithinHour : Prop
+  recipientMayReceiveDespiteFast : Prop
   faithfulCommunicatesAtLeastAnnually : Prop
   paschalTimeObserved : Prop
   justCauseForAnnualCommunionOutsidePaschalTime : Prop
@@ -186,6 +202,21 @@ def EucharisticHonorByCanon898 (e : EucharisticDiscipline) : Prop :=
   e.faithfulHonorEucharist /\ e.faithfulParticipateActively /\
     e.faithfulReceiveFrequentlyAndDevoutly /\ e.faithfulAdoreEucharist
 
+def EucharisticCulmenAndSourceByCanon897 (e : EucharisticDiscipline) : Prop :=
+  e.christContainedOfferedReceived /\ e.churchLivesAndGrowsByEucharist /\
+    e.eucharisticSacrificeSummitAndSource /\ e.eucharistSignifiesAndEffectsPeopleUnity /\
+    e.eucharistBuildsBodyOfChrist /\ e.otherSacramentsAndApostolateOrderedToEucharist
+
+def EucharisticChristActionByCanon899p1 (e : EucharisticDiscipline) : Prop :=
+  e.celebrationChristActionThroughPriest /\ e.christOffersHimselfToFather /\
+    e.faithfulUnitedWithOffering /\ e.christGivesSpiritualFood
+
+def ValidlyOrdainedEucharisticMinisterByCanon900p1 (e : EucharisticDiscipline) : Prop :=
+  e.validlyOrdainedPriestMinister
+
+def PriestEucharisticPreparationByCanon909 (e : EucharisticDiscipline) : Prop :=
+  e.priestPreparesByPrayer /\ e.priestGivesThanksAfterCelebration
+
 def EucharisticAssemblyByCanon899p2 (e : EucharisticDiscipline) : Prop :=
   e.assemblyLedByBishopOrAuthorizedPresbyter /\ e.attendeesParticipateAccordingToOrder
 
@@ -212,8 +243,9 @@ def MultipleMassLimitByCanon905p1 (e : EucharisticDiscipline) : Prop :=
   e.priestCelebratesMoreThanOnceToday -> e.multipleCelebrationPermittedByLaw
 
 def MultipleMassExceptionByCanon905p2 (e : EucharisticDiscipline) : Prop :=
-  e.localOrdinaryGrantsSecondOrThirdMass /\ e.priestShortage /\ e.justCauseForSecondMass /\
-    e.pastoralNecessityForThirdMassOnSundayOrHolyDay
+  (e.localOrdinaryGrantsSecondOrThirdMass /\ e.priestShortage /\ e.justCauseForSecondMass) \/
+    (e.localOrdinaryGrantsSecondOrThirdMass /\ e.priestShortage /\
+      e.pastoralNecessityForThirdMassOnSundayOrHolyDay)
 
 def EucharistWithFaithfulByCanon906 (e : EucharisticDiscipline) : Prop :=
   e.atLeastOneFaithfulParticipates \/ e.justAndReasonableCauseWithoutFaithful
@@ -231,7 +263,7 @@ def ExtraordinaryCommunionMinisterByCanon910p2 (e : EucharisticDiscipline) : Pro
   e.extraordinaryMinisterDulyDeputized
 
 def ViaticumOrdinaryMinisterByCanon911p1 (e : EucharisticDiscipline) : Prop :=
-  e.ordinaryViaticumMinisterAvailable -> e.viaticumMinisterHasDutyAndRight
+  e.viaticumMinisterHasPastorVicarChaplainOrSuperiorOffice /\ e.viaticumMinisterHasDutyAndRight
 
 def ViaticumNecessityByCanon911p2 (e : EucharisticDiscipline) : Prop :=
   e.necessityOrPresumedPermission /\ e.laterNoticeToResponsiblePastorOrSuperior
@@ -250,7 +282,7 @@ def FirstCommunionFormationByCanon914 (e : EucharisticDiscipline) : Prop :=
   e.parentsAndPastorEnsurePreparation /\ e.confessionPrecedesFirstCommunion
 
 def CommunionExclusionByCanon915 (e : EucharisticDiscipline) : Prop :=
-  Not e.recipientSubjectToDeclaredOrImposedCensure /\
+  Not e.recipientExcommunicatedOrInterdictedAfterPenalty /\
     Not e.recipientObstinatelyPersistsInManifestGraveSin
 
 def GraveSinCommunionByCanon916 (e : EucharisticDiscipline) : Prop :=
@@ -271,7 +303,7 @@ def CelebrantFastExceptionByCanon919p2 (e : EucharisticDiscipline) : Prop :=
   e.priestCelebratesTwiceOrThreeTimesToday -> e.foodBeforeLaterCelebration
 
 def HealthFastExceptionByCanon919p3 (e : EucharisticDiscipline) : Prop :=
-  (e.elderlyOrIllOrCaregiver /\ e.foodTakenWithinHour) -> True
+  (e.elderlyOrIllOrCaregiver /\ e.foodTakenWithinHour) -> e.recipientMayReceiveDespiteFast
 
 def AnnualCommunionByCanon920p1 (e : EucharisticDiscipline) : Prop :=
   e.faithfulCommunicatesAtLeastAnnually
@@ -295,6 +327,18 @@ def CommunionRiteByCanon923 (e : EucharisticDiscipline) : Prop :=
 def CommunionSpeciesByCanon925 (e : EucharisticDiscipline) : Prop :=
   e.communionUnderBreadSpecies \/ e.communionUnderBothSpeciesAllowedByLiturgicalLaw \/
     e.necessityCommunionUnderWineSpecies
+
+def EucharisticMatterByCanon924p1 (e : EucharisticDiscipline) : Prop :=
+  e.breadAndWineUsed /\ e.waterMixedWithWine
+
+def EucharisticBreadByCanon924p2 (e : EucharisticDiscipline) : Prop :=
+  e.breadIsWheat /\ e.breadIsFresh /\ e.breadUncorrupted
+
+def EucharisticWineByCanon924p3 (e : EucharisticDiscipline) : Prop :=
+  e.wineIsNaturalGrape /\ e.wineUncorrupted
+
+def EucharisticConsecrationBoundaryByCanon927 (e : EucharisticDiscipline) : Prop :=
+  e.matterConsecratedTogetherWithinEucharisticCelebration
 
 def UnleavenedBreadByCanon926 (e : EucharisticDiscipline) : Prop :=
   e.latinRiteUsesUnleavenedBread

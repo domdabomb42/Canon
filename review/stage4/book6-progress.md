@@ -14,11 +14,14 @@ Updated: 2026-12-18
 ## Formalization and coverage
 
 - Source-linked clause models: 261.
-- Complete under the substantive-proof gate: 116/522 (22.2%); partial: 406.
-- Substantive mapped theorem declarations: 139.
+- Complete under the substantive-proof gate: 239/522 (45.8%); partial: 283.
+- Revised 2021 clauses mathematically complete: 239/261 (91.6%); remaining revised clauses partial: 22. Archive witnesses remain distinct and are not counted as revised-law implementations.
+- Substantive mapped theorem declarations: 245.
 - Wrappers that merely restate an assumed norm are tracked as source-linked, not complete.
 - Penal procedure is kept dependent on explicit Book VII predicates; no procedural validity is assumed.
 
 ## Verification
 
-Verification will be updated after each implementation batch. See `book6-blockers.json` for clause-specific source, interpretation, and procedure blockers.
+Verified: `lake build` passed (1,949 jobs); `python tools/audit.py` checked 14,732 declarations with 0 violations; the full regression suite passed (97 tests in 424.04 seconds); the Book VI source-to-declaration validator regenerated 522 versioned witness rows and verified all registered revised clause mappings. Standalone `lake env lean CanonLaw/Stage4/PenalLaw.lean` also compiled. See `book6-blockers.json` for the exact partial clauses and source, interpretation, and procedure blockers.
+
+These checks establish kernel-checked consequences relative to the identified local witnesses. They do not certify transcription beyond the verified hashes/spans, English translation, offense facts, culpability, applicable law in an individual case, or Book VII procedural validity.

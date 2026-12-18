@@ -109,6 +109,63 @@ structure MarriagePreparation where
   femalePartyAge : Nat
   conferenceSetsHigherLicitnessMarriageAge : Prop
   partiesMeetHigherConferenceAge : Prop
+  sufficientUseOfReason : Prop
+  graveDefectOfDiscretionOfJudgment : Prop
+  cannotAssumeEssentialMarriageObligations : Prop
+  knowsMarriageIsPermanentPartnership : Prop
+  knowsMarriageIsOrderedToProcreation : Prop
+  ignoranceOfMarriageNature : Prop
+  afterPuberty : Prop
+  errorAboutPerson : Prop
+  errorAboutQuality : Prop
+  qualityDirectlyAndPrincipallyIntended : Prop
+  deceivedByDolusToObtainConsent : Prop
+  otherPartyQualityGravelyPerturbsConjugalLife : Prop
+  errorAboutUnityIndissolubilityOrSacramentalDignity : Prop
+  errorDeterminesWill : Prop
+  knowledgeOrOpinionOfNullity : Prop
+  consentExcludedByNullityKnowledge : Prop
+  wordsOrSignsUsedAtCelebration : Prop
+  internalConsentConformsToWordsOrSigns : Prop
+  positivelyExcludesMarriage : Prop
+  positivelyExcludesEssentialElement : Prop
+  positivelyExcludesEssentialProperty : Prop
+  consentVitiated : Prop
+  futureConditionAttached : Prop
+  pastOrPresentConditionAttached : Prop
+  conditionSubjectExists : Prop
+  writtenOrdinaryPermissionForCondition : Prop
+  marriageValid : Prop
+  marriageInvalid : Prop
+  externalForceOrGraveFear : Prop
+  compelledToChooseMarriageToEscape : Prop
+  antecedentPerpetualImpotence : Prop
+  impotenceAbsoluteOrRelative : Prop
+  impotenceDoubtful : Prop
+  marriageImpeded : Prop
+  marriageNullityDeclared : Prop
+  sterility : Prop
+  marriageProhibited : Prop
+  priorMarriageBond : Prop
+  priorMarriageNullityOrDissolutionCertain : Prop
+  onePartyCatholicOrReceived : Prop
+  otherPartyUnbaptized : Prop
+  disparityDispensationConditionsFulfilled : Prop
+  disparityDispensationGranted : Prop
+  baptismCommonlyHeldOrDoubtful : Prop
+  certainOneBaptizedOtherNot : Prop
+  sacredOrderMarriageImpediment : Prop
+  publicPerpetualVowChastityImpediment : Prop
+  womanAbductedOrDetainedForMarriage : Prop
+  womanChoosesFreelyAfterSafeSeparation : Prop
+  causedSpouseDeathToMarrySpecificPerson : Prop
+  mutuallyCooperatedInSpouseDeath : Prop
+  consentGiven : Prop
+  consentRevoked : Prop
+  impedimentOrFormDefect : Prop
+  consentPresumedPersistent : Prop
+  apostolicOrOrdinaryRecourseUnavailable : Prop
+  emergencyConvalidationDispensationGranted : Prop
 
 /-! Kinship degrees are consumed from `KinshipEffects.BloodRelatedAtDegree`,
 whose lineage inputs must already satisfy the Book I `ValidatedLine` checks. -/
@@ -125,6 +182,9 @@ structure MarriageKinshipAssessment where
   publicOrNotoriousConcubinage : Prop
   publicHonestyFirstDegreeDirectRelation : Prop
   legalAdoptionDirectOrSecondCollateralRelation : Prop
+  repeatedSameConsanguinityCause : Prop
+  consanguinityImpedimentNotMultiplied : Prop
+  marriagePermittedDespiteConsanguinityDoubt : Prop
 
 structure MarriageFormDiscipline where
   interpreterUsedAtMarriage : Prop
@@ -157,6 +217,38 @@ structure MarriageFormDiscipline where
   marriageHasCatholicBaptizedOrReceivedParty : Prop
   canonicalFormRequirementAppliesInArchiveVersion : Prop
   canonicalFormRequirementAppliesInRegisteredAmendedVersion : Prop
+  partiesPresentTogetherInPersonOrByProxy : Prop
+  consentExpressedInWords : Prop
+  cannotSpeak : Prop
+  consentExpressedByEquivalentSigns : Prop
+  specialMandateForSpecificPerson : Prop
+  proxyDesignatedByMandator : Prop
+  proxyActsPersonally : Prop
+  mandateSignedByMandator : Prop
+  mandateSignedByPastorOrdinaryOrDelegatedPriest : Prop
+  twoWitnessesSignMandate : Prop
+  mandateIsCivillyAuthentic : Prop
+  mandatorCannotWrite : Prop
+  incapacityNotedInMandate : Prop
+  additionalWitnessSignsMandate : Prop
+  mandateRevokedBeforeProxyContract : Prop
+  mandatorBecameAmentBeforeProxyContract : Prop
+  marriageInvalid : Prop
+  assistantIsCompetentUnderCanon1108 : Prop
+  assistantAssistsMarriage : Prop
+  twoWitnessesPresent : Prop
+  assistantNotRestrictedByCanon1109 : Prop
+  assistantActsByOfficeWithinTerritory : Prop
+  atLeastOnePartyLatinRite : Prop
+  competentAssistantCannotBePresentOrApproached : Prop
+  trueMarriageIntended : Prop
+  dangerOfDeath : Prop
+  foreseeableContinuationForOneMonth : Prop
+  onlyPriestAssistsEasternOrMixedEasternMarriage : Prop
+  ordinaryGrantsPriestFacultyForEasternMarriage : Prop
+  easternChurchWithoutFullCommunionRequestsMarriage : Prop
+  noValidityOrLiceityObstacle : Prop
+  priestNotifiesNonCatholicAuthorityIfPrudent : Prop
 
 structure MarriageFollowupDiscipline where
   bothPartiesCatholicOrOneCatholicAndOtherBaptized : Prop
@@ -192,6 +284,15 @@ structure MarriageFollowupDiscipline where
   marriageFormDifficultyIsGrave : Prop
   localOrdinaryDispensesCanonicalFormCaseByCase : Prop
   otherOrdinaryConsultedForFormDispensation : Prop
+  mixedMarriageUsesCanon1108Form : Prop
+  easternRiteNonCatholicParty : Prop
+  canonicalFormObservedForLiceity : Prop
+  sacredMinisterPresentForValidity : Prop
+  otherLegalRequirementsObserved : Prop
+  twoBaptizedPersons : Prop
+  onePartyCatholicOrReceived : Prop
+  otherPartyNonFullCommunion : Prop
+  expressPermissionFromCompetentAuthority : Prop
   secondReligiousConsentCeremonyOccurs : Prop
   secondCeremonyIsForbidden : Prop
   spiritualAidProvidedToCatholicSpouseAndChildren : Prop
@@ -207,6 +308,129 @@ structure MarriageFollowupDiscipline where
   christianMarriageStrengthensSpousesForStateDuties : Prop
   spousesHaveEqualRightsAndDutiesInLifePartnership : Prop
   parentsProvidePhysicalSocialCulturalMoralReligiousEducation : Prop
+
+structure MarriageDissolutionDiscipline where
+  ratifiedAndConsummated : Prop
+  deathOccurred : Prop
+  humanPowerDissolution : Prop
+  otherCauseDissolution : Prop
+  nonConsummatedBaptizedOrMixed : Prop
+  justCauseForPontiffDissolution : Prop
+  petitionByOneOrBothParties : Prop
+  pontiffDissolutionGranted : Prop
+  bothPartiesNonBaptized : Prop
+  convertedPartyReceivedBaptism : Prop
+  newMarriageContracted : Prop
+  nonBaptizedPartyDeparts : Prop
+  paulinePrivilegeDissolvesMarriage : Prop
+  doesNotWishBaptism : Prop
+  doesNotWishPeacefulCohabitation : Prop
+  convertedPartyCausedJustDeparture : Prop
+  interrogationDone : Prop
+  questionedAboutBaptism : Prop
+  questionedAboutPeacefulCohabitation : Prop
+  otherPartyWishesBaptism : Prop
+  otherPartyWishesPeacefulCohabitation : Prop
+  interrogationAfterBaptism : Prop
+  graveCauseForPreBaptismException : Prop
+  ordinaryPermitsPreBaptismOrDispenses : Prop
+  processShowsInterrogationImpossibleOrUseless : Prop
+  ordinaryOfConvertedPartyActs : Prop
+  responsePeriodGrantedIfRequested : Prop
+  silenceWarnedAsNegative : Prop
+  prescribedFormCannotBeObserved : Prop
+  privateInterrogationDone : Prop
+  externalForumRecordsInterrogationAndOutcome : Prop
+  rightToNewMarriage : Prop
+  newPartnerIsCatholic : Prop
+  interrogationNegativeOrLegitimateOmission : Prop
+  initialPeacefulCohabitation : Prop
+  laterDepartureWithoutJustCause : Prop
+  graveCauseForNonCatholicPartner : Prop
+  ordinaryAllowsNonCatholicPartner : Prop
+  mixedMarriageNormsObserved : Prop
+  multipleNonBaptizedSpouses : Prop
+  baptizedInCatholicChurch : Prop
+  hardToRemainWithFirstSpouse : Prop
+  oneSpouseRetainedOthersDismissed : Prop
+  postBaptismMarriageUsesLegitimateForm : Prop
+  otherLawAndMixedMarriageNormsObserved : Prop
+  dismissedSpousesSupported : Prop
+  captivityOrPersecution : Prop
+  cannotRestoreCohabitation : Prop
+  otherPartyMayHaveReceivedBaptism : Prop
+  newMarriageAfterCaptivity : Prop
+  prescriptOfCanon1141Preserved : Prop
+  doubtfulFaithCase : Prop
+  favorOfFaithLawApplied : Prop
+  commonLifePreserved : Prop
+  legitimateCauseExcusesSeparation : Prop
+  adulteryOccurred : Prop
+  innocentSpouseDidNotCondone : Prop
+  innocentSpouseConsentedCausedOrAlsoCommittedAdultery : Prop
+  rightToSeverConjugalLife : Prop
+  certaintyOfAdultery : Prop
+  maritalRelationsAfterCertainty : Prop
+  sixMonthsCohabitationWithoutRecourse : Prop
+  tacitCondonationEstablished : Prop
+  voluntarySeparation : Prop
+  separationCauseIntroducedWithinSixMonths : Prop
+  competentAuthorityInvestigatedAndCounseled : Prop
+  graveMentalOrPhysicalDanger : Prop
+  commonLifeTooDifficult : Prop
+  separationByOrdinaryDecree : Prop
+  dangerInDelay : Prop
+  separationBySpouseAuthority : Prop
+  causeOfSeparationCeased : Prop
+  commonLifeRestored : Prop
+  authorityEstablishedContinuedSeparation : Prop
+
+structure MarriageConvalidationDiscipline where
+  dirimentImpedimentExists : Prop
+  impedimentCeasedOrDispensed : Prop
+  consciousPartyRenewsConsent : Prop
+  initialConsentGiven : Prop
+  initialConsentNotRevoked : Prop
+  renewalRequiredForValidity : Prop
+  renewalIsNewActOfWill : Prop
+  renewingPartyKnowsOrThinksMarriageNull : Prop
+  publicImpediment : Prop
+  bothPartiesRenewInCanonicalForm : Prop
+  bothPartiesRenewConsent : Prop
+  impedimentCannotBeProven : Prop
+  consciousPartyRenewsPrivatelyAndSecretly : Prop
+  otherPartyPerseveresInConsent : Prop
+  bothPartiesKnowImpediment : Prop
+  defectOfConsentExists : Prop
+  nonConsentingPartyNowConsents : Prop
+  otherConsentPerseveres : Prop
+  consentDefectCannotBeProven : Prop
+  consentDefectCanBeProven : Prop
+  canonicalFormUsedForRenewal : Prop
+  formDefectExists : Prop
+  marriageContractedAnewInCanonicalForm : Prop
+  competentAuthorityGrantsSanation : Prop
+  sanationWithoutRenewalOfConsent : Prop
+  impedimentDispensedForSanation : Prop
+  canonicalFormDispensedForSanation : Prop
+  canonicalEffectsRetroactive : Prop
+  sanationGrantedAtMomentOfFavor : Prop
+  otherProvisionExcludesRetroactivity : Prop
+  partiesProbablyWishToPersevere : Prop
+  consentLackingFromBeginning : Prop
+  consentRevokedAfterBeginning : Prop
+  consentGivenAfterBeginning : Prop
+  sanationFromLaterConsentMoment : Prop
+  bothConsentsPersevere : Prop
+  naturalOrDivineImpediment : Prop
+  naturalOrDivineImpedimentCeased : Prop
+  partiesKnowSanation : Prop
+  graveCauseForSanation : Prop
+  apostolicSeeCanGrantSanation : Prop
+  diocesanBishopCanGrantSanation : Prop
+  individualCase : Prop
+  mixedMarriageConditionsFulfilled : Prop
+  dispensationReservedToApostolicSee : Prop
 
 def MarriageConsentAndNatureByCanon1055 (m : MarriagePreparation) : Prop :=
   m.spousesAreManAndWoman /\ m.lifePartnershipDirectedToSpousesGood /\
@@ -406,10 +630,11 @@ def CollateralConsanguinityByCanon1091p2 (k : MarriageKinshipAssessment) : Prop 
       k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.collateral degree /\ degree ≤ 4
 
 def ConsanguinityCountByCanon1091p3 (k : MarriageKinshipAssessment) : Prop :=
-  k.consanguinityCausesNotMultiplied
+  k.repeatedSameConsanguinityCause -> k.consanguinityImpedimentNotMultiplied
 
 def ConsanguinityDoubtByCanon1091p4 (k : MarriageKinshipAssessment) : Prop :=
-  (k.doubtDirectBloodRelation \/ k.doubtSecondDegreeCollateralRelation)
+  (k.doubtDirectBloodRelation \/ k.doubtSecondDegreeCollateralRelation) ->
+    Not k.marriagePermittedDespiteConsanguinityDoubt
 
 def DirectAffinityByCanon1092 (k : MarriageKinshipAssessment) : Prop :=
   k.affinityInDirectLine /\ k.validMarriageProducesAffinity
@@ -420,6 +645,147 @@ def PublicHonestyByCanon1093 (k : MarriageKinshipAssessment) : Prop :=
 
 def AdoptionKinshipByCanon1094 (k : MarriageKinshipAssessment) : Prop :=
   k.legalAdoptionDirectOrSecondCollateralRelation
+
+def ImmediateMarriageDispensationByCanon1080p1 (m : MarriagePreparation) : Prop :=
+  (m.marriageFullyPreparedForCelebration /\ m.delayRisksProbableGraveEvil /\
+    m.competentAuthorityCannotBeReachedInTime) ->
+    (Not m.impedimentFromSacredOrderOrPontificalPerpetualVow /\
+      m.emergencyDispensationGranted)
+
+def MarriageConvalidationDispensationByCanon1080p2 (m : MarriagePreparation) : Prop :=
+  (m.delayRisksProbableGraveEvil /\ m.apostolicOrOrdinaryRecourseUnavailable) ->
+    m.emergencyConvalidationDispensationGranted
+
+def ImpotenceByCanon1084p1 (m : MarriagePreparation) : Prop :=
+  (m.antecedentPerpetualImpotence /\ m.impotenceAbsoluteOrRelative) ->
+    m.marriageInvalid
+
+def DoubtfulImpotenceByCanon1084p2 (m : MarriagePreparation) : Prop :=
+  m.impotenceDoubtful -> (Not m.marriageImpeded /\ Not m.marriageNullityDeclared)
+
+def SterilityByCanon1084p3 (m : MarriagePreparation) : Prop :=
+  m.sterility -> (Not m.marriageProhibited /\ Not m.marriageInvalid)
+
+def PriorBondByCanon1085p1 (m : MarriagePreparation) : Prop :=
+  m.priorMarriageBond -> m.marriageInvalid
+
+def UnestablishedPriorBondByCanon1085p2 (m : MarriagePreparation) : Prop :=
+  Not m.priorMarriageNullityOrDissolutionCertain -> Not m.marriageValid
+
+def DisparityOfCultByCanon1086p1 (m : MarriagePreparation) : Prop :=
+  (m.onePartyCatholicOrReceived /\ m.otherPartyUnbaptized) -> m.marriageInvalid
+
+def DisparityOfCultDispensationByCanon1086p2 (m : MarriagePreparation) : Prop :=
+  m.disparityDispensationGranted -> m.disparityDispensationConditionsFulfilled
+
+def DisparityOfCultDoubtByCanon1086p3 (m : MarriagePreparation) : Prop :=
+  m.baptismCommonlyHeldOrDoubtful -> Not m.certainOneBaptizedOtherNot
+
+def SacredOrderMarriageAttemptByCanon1087 (m : MarriagePreparation) : Prop :=
+  m.sacredOrderMarriageImpediment -> m.marriageInvalid
+
+def PerpetualVowMarriageAttemptByCanon1088 (m : MarriagePreparation) : Prop :=
+  m.publicPerpetualVowChastityImpediment -> m.marriageInvalid
+
+def AbductionMarriageByCanon1089 (m : MarriagePreparation) : Prop :=
+  m.womanAbductedOrDetainedForMarriage -> m.womanChoosesFreelyAfterSafeSeparation
+
+def SpouseKillingMarriageByCanon1090p1 (m : MarriagePreparation) : Prop :=
+  m.causedSpouseDeathToMarrySpecificPerson -> m.marriageInvalid
+
+def MutualSpouseKillingMarriageByCanon1090p2 (m : MarriagePreparation) : Prop :=
+  m.mutuallyCooperatedInSpouseDeath -> m.marriageInvalid
+
+def ConsentPersistenceByCanon1107 (m : MarriagePreparation) : Prop :=
+  (m.consentGiven /\ m.impedimentOrFormDefect) ->
+    (Not m.consentRevoked -> m.consentPresumedPersistent)
+
+def IncapacityByCanon1095 (m : MarriagePreparation) : Prop :=
+  Not m.sufficientUseOfReason \/ m.graveDefectOfDiscretionOfJudgment \/
+    m.cannotAssumeEssentialMarriageObligations
+
+def MarriageCapacityByCanon1095 (m : MarriagePreparation) : Prop :=
+  Not (IncapacityByCanon1095 m)
+
+def MinimumMarriageKnowledgeByCanon1096p1 (m : MarriagePreparation) : Prop :=
+  m.knowsMarriageIsPermanentPartnership /\ m.knowsMarriageIsOrderedToProcreation
+
+def IgnoranceAfterPubertyByCanon1096p2 (m : MarriagePreparation) : Prop :=
+  m.afterPuberty -> Not m.ignoranceOfMarriageNature
+
+def ErrorAboutPersonByCanon1097p1 (m : MarriagePreparation) : Prop :=
+  m.errorAboutPerson -> m.marriageInvalid
+
+def ErrorAboutQualityByCanon1097p2 (m : MarriagePreparation) : Prop :=
+  (m.errorAboutQuality /\ Not m.qualityDirectlyAndPrincipallyIntended) ->
+    Not m.marriageInvalid
+
+def DolusByCanon1098 (m : MarriagePreparation) : Prop :=
+  (m.deceivedByDolusToObtainConsent /\
+    m.otherPartyQualityGravelyPerturbsConjugalLife) -> m.marriageInvalid
+
+def EssentialPropertyErrorByCanon1099 (m : MarriagePreparation) : Prop :=
+  (m.errorAboutUnityIndissolubilityOrSacramentalDignity /\
+    Not m.errorDeterminesWill) -> Not m.consentVitiated
+
+def NullityKnowledgeByCanon1100 (m : MarriagePreparation) : Prop :=
+  m.knowledgeOrOpinionOfNullity -> Not m.consentExcludedByNullityKnowledge
+
+def InternalConsentPresumptionByCanon1101p1 (m : MarriagePreparation) : Prop :=
+  m.wordsOrSignsUsedAtCelebration -> m.internalConsentConformsToWordsOrSigns
+
+def PositiveExclusionByCanon1101p2 (m : MarriagePreparation) : Prop :=
+  (m.positivelyExcludesMarriage \/ m.positivelyExcludesEssentialElement \/
+    m.positivelyExcludesEssentialProperty) -> m.marriageInvalid
+
+def FutureConditionByCanon1102p1 (m : MarriagePreparation) : Prop :=
+  m.futureConditionAttached -> m.marriageInvalid
+
+def PastOrPresentConditionByCanon1102p2 (m : MarriagePreparation) : Prop :=
+  m.pastOrPresentConditionAttached ->
+    ((m.conditionSubjectExists -> m.marriageValid) /\
+      (Not m.conditionSubjectExists -> Not m.marriageValid))
+
+def ConditionLiceityByCanon1102p3 (m : MarriagePreparation) : Prop :=
+  m.pastOrPresentConditionAttached -> m.writtenOrdinaryPermissionForCondition
+
+def ForceOrFearByCanon1103 (m : MarriagePreparation) : Prop :=
+  (m.externalForceOrGraveFear /\ m.compelledToChooseMarriageToEscape) ->
+    m.marriageInvalid
+
+def PresenceByCanon1104p1 (f : MarriageFormDiscipline) : Prop :=
+  f.partiesPresentTogetherInPersonOrByProxy
+
+def ConsentExpressionByCanon1104p2 (f : MarriageFormDiscipline) : Prop :=
+  (Not f.cannotSpeak -> f.consentExpressedInWords) /\
+    (f.cannotSpeak -> f.consentExpressedByEquivalentSigns)
+
+def ProxyMandateByCanon1105p1 (f : MarriageFormDiscipline) : Prop :=
+  f.specialMandateForSpecificPerson /\ f.proxyDesignatedByMandator /\
+    f.proxyActsPersonally
+
+def ProxyMandateFormByCanon1105p2 (f : MarriageFormDiscipline) : Prop :=
+  f.mandateSignedByMandator /\
+    (f.mandateSignedByPastorOrdinaryOrDelegatedPriest \/
+      f.twoWitnessesSignMandate \/ f.mandateIsCivillyAuthentic)
+
+def ProxyMandateWritingIncapacityByCanon1105p3 (f : MarriageFormDiscipline) : Prop :=
+  f.mandatorCannotWrite ->
+    (f.incapacityNotedInMandate /\ f.additionalWitnessSignsMandate)
+
+def ProxyMandateRevocationByCanon1105p4 (f : MarriageFormDiscipline) : Prop :=
+  (f.mandateRevokedBeforeProxyContract \/ f.mandatorBecameAmentBeforeProxyContract) ->
+    f.marriageInvalid
+
+def OrdinaryMarriageFormByCanon1108p1 (f : MarriageFormDiscipline) : Prop :=
+  f.assistantIsCompetentUnderCanon1108 /\ f.assistantAssistsMarriage /\ f.twoWitnessesPresent
+
+def LocalOrdinaryOrPastorAssistanceByCanon1109 (f : MarriageFormDiscipline) : Prop :=
+  f.assistantNotRestrictedByCanon1109 /\ f.assistantActsByOfficeWithinTerritory /\
+    f.atLeastOnePartyLatinRite
+
+def EasternMarriagePriestOnlyByCanon1108p3 (f : MarriageFormDiscipline) : Prop :=
+  f.onlyPriestAssistsEasternOrMixedEasternMarriage
 
 def MarriageInterpreterByCanon1106 (f : MarriageFormDiscipline) : Prop :=
   f.interpreterUsedAtMarriage -> f.pastorKnowsInterpreterTrustworthy
@@ -456,6 +822,15 @@ def MarriagePlaceByCanon1115 (f : MarriageFormDiscipline) : Prop :=
 
 def EmergencyMarriageAssistanceByCanon1116p2 (f : MarriageFormDiscipline) : Prop :=
   f.priestOrDeaconAvailableToAttendEmergencyMarriage -> f.priestOrDeaconCalledToWitnessEmergencyMarriage
+
+def WitnessOnlyMarriageByCanon1116p1 (f : MarriageFormDiscipline) : Prop :=
+  f.competentAssistantCannotBePresentOrApproached /\ f.trueMarriageIntended /\
+    f.twoWitnessesPresent /\ (f.dangerOfDeath \/ f.foreseeableContinuationForOneMonth)
+
+def EasternMarriageFacultyByCanon1116p3 (f : MarriageFormDiscipline) : Prop :=
+  (f.ordinaryGrantsPriestFacultyForEasternMarriage /\
+    f.easternChurchWithoutFullCommunionRequestsMarriage /\ f.noValidityOrLiceityObstacle) /\
+    f.priestNotifiesNonCatholicAuthorityIfPrudent
 
 def CanonicalFormByCanon1117Archive (f : MarriageFormDiscipline) : Prop :=
   f.marriageHasCatholicBaptizedOrReceivedParty -> f.canonicalFormRequirementAppliesInArchiveVersion
@@ -508,6 +883,10 @@ def MixedMarriageLicenseByCanon1125 (f : MarriageFollowupDiscipline) : Prop :=
     (f.localOrdinaryGrantsMixedMarriageLicense /\ f.catholicPartyPromisesAvoidFaithLossAndCatholicUpbringing /\
       f.nonCatholicPartyInformedOfCatholicPromise /\ f.bothPartiesInstructedAboutEssentialProperties)
 
+def MixedMarriagePermissionByCanon1124 (f : MarriageFollowupDiscipline) : Prop :=
+  (f.twoBaptizedPersons /\ f.onePartyCatholicOrReceived /\ f.otherPartyNonFullCommunion) ->
+    f.expressPermissionFromCompetentAuthority
+
 def MixedMarriageCauseByCanon1125main (f : MarriageFollowupDiscipline) : Prop :=
   f.onePartyCatholicAndOtherBaptizedNonCatholic -> f.justAndReasonableCauseForMixedMarriagePermission
 
@@ -527,6 +906,12 @@ def MixedFormDispensationByCanon1127p2 (f : MarriageFollowupDiscipline) : Prop :
   f.marriageFormDifficultyIsGrave ->
     (f.localOrdinaryDispensesCanonicalFormCaseByCase /\ f.otherOrdinaryConsultedForFormDispensation)
 
+def MixedMarriageFormByCanon1127p1 (f : MarriageFollowupDiscipline) : Prop :=
+  f.mixedMarriageUsesCanon1108Form /\
+    (f.easternRiteNonCatholicParty ->
+      (f.canonicalFormObservedForLiceity /\ f.sacredMinisterPresentForValidity /\
+        f.otherLegalRequirementsObserved))
+
 def DoubleReligiousCeremonyByCanon1127p3 (f : MarriageFollowupDiscipline) : Prop :=
   f.secondReligiousConsentCeremonyOccurs -> f.secondCeremonyIsForbidden
 
@@ -542,6 +927,12 @@ def SecretMarriageByCanon1130 (f : MarriageFollowupDiscipline) : Prop :=
 def SecretMarriageProcessByCanon1131 (f : MarriageFollowupDiscipline) : Prop :=
   f.investigationDoneSecretly /\ f.secretMaintainedByOrdinaryAssistantWitnessesAndSpouses
 
+def SecretMarriageInvestigationByCanon1131maini1 (f : MarriageFollowupDiscipline) : Prop :=
+  f.investigationDoneSecretly
+
+def SecretMarriageSecrecyByCanon1131maini2 (f : MarriageFollowupDiscipline) : Prop :=
+  f.secretMaintainedByOrdinaryAssistantWitnessesAndSpouses
+
 def SecretDutyExceptionByCanon1132 (f : MarriageFollowupDiscipline) : Prop :=
   f.graveScandalOrInjuryThreatensMarriageSanctity -> f.secretDutyCeasesByLawfulNotification
 
@@ -556,6 +947,161 @@ def EqualSpousalRightsByCanon1135 (f : MarriageFollowupDiscipline) : Prop :=
 
 def ParentalEducationDutyByCanon1136 (f : MarriageFollowupDiscipline) : Prop :=
   f.parentsProvidePhysicalSocialCulturalMoralReligiousEducation
+
+def RatumConsummatumByCanon1141 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.ratifiedAndConsummated ->
+    (d.deathOccurred \/ (Not d.humanPowerDissolution /\ Not d.otherCauseDissolution))
+
+def PontificalDissolutionByCanon1142 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.nonConsummatedBaptizedOrMixed /\ d.justCauseForPontiffDissolution /\
+    d.petitionByOneOrBothParties) -> d.pontiffDissolutionGranted
+
+def PaulinePrivilegeByCanon1143p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.bothPartiesNonBaptized /\ d.convertedPartyReceivedBaptism /\ d.newMarriageContracted /\
+    d.nonBaptizedPartyDeparts) -> d.paulinePrivilegeDissolvesMarriage
+
+def PaulineDepartureByCanon1143p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.doesNotWishBaptism \/ d.doesNotWishPeacefulCohabitation) /\
+    Not d.convertedPartyCausedJustDeparture
+
+def PaulineInterrogationByCanon1144p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.interrogationDone -> (d.questionedAboutBaptism /\ d.questionedAboutPeacefulCohabitation)
+
+def PaulineInterrogationExceptionByCanon1144p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.graveCauseForPreBaptismException ->
+    (d.ordinaryPermitsPreBaptismOrDispenses /\
+      d.processShowsInterrogationImpossibleOrUseless)
+
+def PaulineInterrogationAuthorityByCanon1145p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.ordinaryOfConvertedPartyActs ->
+    (d.responsePeriodGrantedIfRequested /\ d.silenceWarnedAsNegative)
+
+def PrivatePaulineInterrogationByCanon1145p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.prescribedFormCannotBeObserved -> d.privateInterrogationDone
+
+def ExternalPaulineRecordByCanon1145p3 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.interrogationDone -> d.externalForumRecordsInterrogationAndOutcome
+
+def PaulineNewMarriageRightByCanon1146 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.rightToNewMarriage /\ d.newPartnerIsCatholic
+
+def PaulineNewMarriageByCanon1146maini1 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.interrogationNegativeOrLegitimateOmission -> d.rightToNewMarriage
+
+def PaulineNewMarriageByCanon1146maini2 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.initialPeacefulCohabitation /\ d.laterDepartureWithoutJustCause) -> d.rightToNewMarriage
+
+def PaulineNonCatholicMarriageByCanon1147 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.graveCauseForNonCatholicPartner ->
+    (d.ordinaryAllowsNonCatholicPartner /\ d.mixedMarriageNormsObserved)
+
+def MultipleSpouseBaptismByCanon1148p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.multipleNonBaptizedSpouses /\ d.baptizedInCatholicChurch /\
+    d.hardToRemainWithFirstSpouse) -> d.oneSpouseRetainedOthersDismissed
+
+def MultipleSpouseFormByCanon1148p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.oneSpouseRetainedOthersDismissed ->
+    (d.postBaptismMarriageUsesLegitimateForm /\ d.otherLawAndMixedMarriageNormsObserved)
+
+def DismissedSpouseSupportByCanon1148p3 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.oneSpouseRetainedOthersDismissed -> d.dismissedSpousesSupported
+
+def CaptivityMarriageByCanon1149 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.captivityOrPersecution /\ d.cannotRestoreCohabitation /\
+    d.otherPartyMayHaveReceivedBaptism) ->
+      (d.newMarriageAfterCaptivity /\ d.prescriptOfCanon1141Preserved)
+
+def FavorOfFaithByCanon1150 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.doubtfulFaithCase -> d.favorOfFaithLawApplied
+
+def CommonLifeDutyByCanon1151 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.commonLifePreserved \/ d.legitimateCauseExcusesSeparation
+
+def AdulterySeparationByCanon1152p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.adulteryOccurred /\ d.innocentSpouseDidNotCondone /\
+    Not d.innocentSpouseConsentedCausedOrAlsoCommittedAdultery) ->
+      d.rightToSeverConjugalLife
+
+def TacitCondonationByCanon1152p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.maritalRelationsAfterCertainty \/ d.sixMonthsCohabitationWithoutRecourse) ->
+    d.tacitCondonationEstablished
+
+def SeparationCauseByCanon1152p3 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.voluntarySeparation ->
+    (d.separationCauseIntroducedWithinSixMonths /\ d.competentAuthorityInvestigatedAndCounseled)
+
+def GraveDangerSeparationByCanon1153p1 (d : MarriageDissolutionDiscipline) : Prop :=
+  (d.graveMentalOrPhysicalDanger \/ d.commonLifeTooDifficult) ->
+    (d.separationByOrdinaryDecree \/ (d.dangerInDelay /\ d.separationBySpouseAuthority))
+
+def RestoredCommonLifeByCanon1153p2 (d : MarriageDissolutionDiscipline) : Prop :=
+  d.causeOfSeparationCeased -> (d.commonLifeRestored \/ d.authorityEstablishedContinuedSeparation)
+
+def DirimentConvalidationByCanon1156p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.dirimentImpedimentExists -> (c.impedimentCeasedOrDispensed /\ c.consciousPartyRenewsConsent)
+
+def ConvalidationRenewalDutyByCanon1156p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  (c.initialConsentGiven /\ c.initialConsentNotRevoked) -> c.renewalRequiredForValidity
+
+def NewConsentActByCanon1157 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.renewalIsNewActOfWill /\ c.renewingPartyKnowsOrThinksMarriageNull
+
+def PublicImpedimentConvalidationByCanon1158p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.publicImpediment -> c.bothPartiesRenewInCanonicalForm
+
+def UnprovableImpedimentConvalidationByCanon1158p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  (c.impedimentCannotBeProven ->
+    (c.consciousPartyRenewsPrivatelyAndSecretly /\ c.otherPartyPerseveresInConsent)) /\
+    (c.bothPartiesKnowImpediment -> c.bothPartiesRenewConsent)
+
+def ConsentDefectConvalidationByCanon1159p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.defectOfConsentExists -> (c.nonConsentingPartyNowConsents /\ c.otherConsentPerseveres)
+
+def UnprovableConsentDefectByCanon1159p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.consentDefectCannotBeProven -> c.consciousPartyRenewsPrivatelyAndSecretly
+
+def ProvableConsentDefectByCanon1159p3 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.consentDefectCanBeProven -> c.canonicalFormUsedForRenewal
+
+def FormDefectConvalidationByCanon1160 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.formDefectExists -> c.marriageContractedAnewInCanonicalForm
+
+def RadicalSanationByCanon1161p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.competentAuthorityGrantsSanation /\ c.sanationWithoutRenewalOfConsent /\
+    (c.dirimentImpedimentExists -> c.impedimentDispensedForSanation) /\
+    (c.formDefectExists -> c.canonicalFormDispensedForSanation) /\ c.canonicalEffectsRetroactive
+
+def RadicalSanationTimingByCanon1161p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.sanationGrantedAtMomentOfFavor /\
+    (Not c.otherProvisionExcludesRetroactivity -> c.canonicalEffectsRetroactive)
+
+def RadicalSanationPerseveranceByCanon1161p3 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.competentAuthorityGrantsSanation -> c.partiesProbablyWishToPersevere
+
+def SanationConsentBarByCanon1162p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  (c.consentLackingFromBeginning \/ c.consentRevokedAfterBeginning) ->
+    Not c.competentAuthorityGrantsSanation
+
+def LaterConsentSanationByCanon1162p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  (c.consentLackingFromBeginning /\ c.consentGivenAfterBeginning) -> c.sanationFromLaterConsentMoment
+
+def SanationPerseveringConsentByCanon1163p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  (c.dirimentImpedimentExists \/ c.formDefectExists) -> c.bothConsentsPersevere
+
+def NaturalDivineSanationByCanon1163p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.naturalOrDivineImpediment -> c.naturalOrDivineImpedimentCeased
+
+def GraveCauseSanationByCanon1164 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.competentAuthorityGrantsSanation -> c.graveCauseForSanation
+
+def ApostolicSanationByCanon1165p1 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.apostolicSeeCanGrantSanation
+
+def DiocesanSanationByCanon1165p2 (c : MarriageConvalidationDiscipline) : Prop :=
+  c.diocesanBishopCanGrantSanation ->
+    (c.individualCase /\ c.mixedMarriageConditionsFulfilled /\
+      Not c.dispensationReservedToApostolicSee /\
+      (Not c.naturalOrDivineImpediment \/ c.naturalOrDivineImpedimentCeased))
 
 theorem canon1074_public_impediment_is_provable_externally
     (m : MarriagePreparation) (h : PublicImpedimentByCanon1074 m) :
@@ -636,11 +1182,12 @@ theorem canon1091p2_collateral_blood_kinship_is_explicitly_classified
 
 theorem canon1091p3_repeated_cause_does_not_multiply_consanguinity
     (k : MarriageKinshipAssessment) (h : ConsanguinityCountByCanon1091p3 k) :
-    k.consanguinityCausesNotMultiplied := h
+    k.repeatedSameConsanguinityCause -> k.consanguinityImpedimentNotMultiplied := h
 
 theorem canon1091p4_direct_or_second_degree_doubt_blocks_permission
     (k : MarriageKinshipAssessment) (h : ConsanguinityDoubtByCanon1091p4 k) :
-    k.doubtDirectBloodRelation \/ k.doubtSecondDegreeCollateralRelation := h
+    (k.doubtDirectBloodRelation \/ k.doubtSecondDegreeCollateralRelation) ->
+      Not k.marriagePermittedDespiteConsanguinityDoubt := h
 
 theorem canon1092_affinity_is_derived_from_marriage_and_direct_line
     (k : MarriageKinshipAssessment) (h : DirectAffinityByCanon1092 k) :

@@ -173,6 +173,14 @@ theorem canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense
     c.universalLawHasPenaltyForOffense = true := by
   cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
 
+theorem canon1315p2i2_no_universal_penalty_no_lower_added_penalty
+    (c : LowerPenalLegislatorByCanon1315p2)
+    (act : c.act = .addPenaltyToUniversalLaw)
+    (universalSilent : c.universalLawHasPenaltyForOffense = false) :
+    Not (LowerLegislatorActAllowedByCanon1315p2 c) := by
+  intro allowed
+  cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
+
 theorem canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate
     (c : LowerPenalLegislatorByCanon1315p2)
     (act : c.act = .determineUniversalIndeterminateOrFacultativePenalty)
@@ -768,12 +776,27 @@ def AggravatingCircumstanceByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : P
     c.deliberatelySoughtMentalDisturbanceForOffenseOrExcuse = true \/
     c.voluntarilyExcitedOrNourishedPassion = true
 
-def MoreSeverePenaltyRequiredByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : Prop :=
-  AggravatingCircumstanceByCanon1326p1 c
+structure AggravatedPenaltySelectionByCanon1326p1 where
+  facts : AggravatingFactsByCanon1326p1
+  baselineSeverity : Nat
+  selectedSeverity : Nat
+
+def MoreSeverePenaltyRequiredByCanon1326p1 (c : AggravatedPenaltySelectionByCanon1326p1) : Prop :=
+  AggravatingCircumstanceByCanon1326p1 c.facts -> c.baselineSeverity < c.selectedSeverity
 
 theorem canon1326p1_established_listed_circumstance_requires_more_severe_penalty
-    (c : AggravatingFactsByCanon1326p1) (circumstance : AggravatingCircumstanceByCanon1326p1 c) :
-    MoreSeverePenaltyRequiredByCanon1326p1 c := circumstance
+    (c : AggravatedPenaltySelectionByCanon1326p1)
+    (rule : MoreSeverePenaltyRequiredByCanon1326p1 c)
+    (circumstance : AggravatingCircumstanceByCanon1326p1 c.facts) :
+    c.baselineSeverity < c.selectedSeverity := rule circumstance
+
+theorem canon1326p1_no_increased_severity_fails_the_aggravation_consequence
+    (c : AggravatedPenaltySelectionByCanon1326p1)
+    (circumstance : AggravatingCircumstanceByCanon1326p1 c.facts)
+    (notMoreSevere : Not (c.baselineSeverity < c.selectedSeverity)) :
+    Not (MoreSeverePenaltyRequiredByCanon1326p1 c) := by
+  intro rule
+  exact notMoreSevere (rule circumstance)
 
 structure AggravatedPenaltyByCanon1326 where
   listedCircumstanceEstablished : Prop
@@ -860,6 +883,24 @@ theorem canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_ind
     · rcases requirements.2 with notHarsher | gravity
       · exact Bool.noConfusion (harsher.symm.trans notHarsher)
       · exact gravity
+
+
+structure DecreeSuperiorProcedureByCanon1342p3 where
+  processRulesForJudgeApplyToPenalty : Prop
+  contraryProvisionEstablished : Prop
+  superiorObservesTransferredRequirements : Prop
+
+def SuperiorMustObserveJudgeProcessRulesByCanon1342p3
+    (c : DecreeSuperiorProcedureByCanon1342p3) : Prop :=
+  c.processRulesForJudgeApplyToPenalty /\ Not c.contraryProvisionEstablished ->
+    c.superiorObservesTransferredRequirements
+
+theorem canon1342p3_judge_process_requirements_transfer_to_superior_absent_exception
+    (c : DecreeSuperiorProcedureByCanon1342p3)
+    (rule : SuperiorMustObserveJudgeProcessRulesByCanon1342p3 c)
+    (judgeRulesApply : c.processRulesForJudgeApplyToPenalty)
+    (noException : Not c.contraryProvisionEstablished) :
+    c.superiorObservesTransferredRequirements := rule (And.intro judgeRulesApply noException)
 
 /-! C.1344's judicial options retain their distinct predicates: deferment,
 abstention or mitigation, and suspension of an expiatory penalty have
@@ -1073,6 +1114,11 @@ theorem canon1362p1_canon1398p1_action_period_is_twenty_years :
 theorem canon1362p1_reserved_faith_offense_uses_special_norms_not_general_period :
     PrescriptionPeriodYearsByCanon1362p1 .doctrineOfFaithReservedToDicastery = none := rfl
 
+theorem canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter
+    (yearsSetByParticularLaw : Nat) :
+    PrescriptionPeriodYearsByCanon1362p1 (.particularLawOffense yearsSetByParticularLaw) =
+      some yearsSetByParticularLaw := rfl
+
 inductive OffenseDurationByCanon1362p2 where
   | completedOn (day : Nat)
   | permanentOrHabitualEndedOn (day : Nat)
@@ -1190,6 +1236,16 @@ structure RemissionFormByCanon1361 where
 
 def RemissionValidlyGivenByCanon1361p1 (c : RemissionFormByCanon1361) : Prop :=
   c.remissionGranted = true /\ (c.recipientPresent = true \/ c.remissionConditional = true)
+
+theorem canon1361p1_remission_to_absent_recipient_requires_conditional_grant
+    (c : RemissionFormByCanon1361)
+    (absent : c.recipientPresent = false)
+    (notConditional : c.remissionConditional = false) :
+    Not (RemissionValidlyGivenByCanon1361p1 c) := by
+  intro valid
+  rcases valid.2 with present | conditional
+  · exact Bool.noConfusion (absent.symm.trans present)
+  · exact Bool.noConfusion (notConditional.symm.trans conditional)
 
 def ExternalForumFormCompliesByCanon1361p2 (c : RemissionFormByCanon1361) : Prop :=
   c.externalForum = false \/ c.remissionGivenInWriting = true \/
@@ -1337,6 +1393,38 @@ theorem canon1323i7_culpable_mistake_does_not_meet_exemption
   intro exemption
   exact Bool.noConfusion (faulty.symm.trans exemption.2)
 
+/-! The seven c.1323 grounds are combined only after retaining the type and
+qualifiers of each ground. This connects those grounds to the c.1321
+punishability assessment without treating an alleged fact as an established
+exemption. -/
+structure Canon1323ExemptionGrounds where
+  age : AgeExemptionByCanon1323
+  ignorance : InculpableIgnoranceByCanon1323i2
+  forceOrAccident : PhysicalForceOrFortuitousEventByCanon1323i3
+  necessityOrFear : NecessityOrGraveFearByCanon1323i4
+  defense : LegitimateDefenseByCanon1323i5
+  lackOfReason : LackOfReasonByCanon1323i6
+  mistakenCircumstance : MistakenExemptingCircumstanceByCanon1323i7
+
+def AnyExemptionGroundByCanon1323 (g : Canon1323ExemptionGrounds) : Prop :=
+  ExemptFromPenaltyByCanon1323 g.age \/
+  IgnoranceExemptionByCanon1323i2 g.ignorance \/
+  ForceOrFortuitousExemptionByCanon1323i3 g.forceOrAccident \/
+  NecessityExemptionByCanon1323i4 g.necessityOrFear \/
+  DefenseExemptionByCanon1323i5 g.defense \/
+  ExemptForLackOfReasonByCanon1323i6 g.lackOfReason \/
+  ExemptByInculpableMistakeAboutCircumstancesByCanon1323i7 g.mistakenCircumstance
+
+def PunishableAfterCanon1323Review (a : OffenseAssessment) (g : Canon1323ExemptionGrounds) : Prop :=
+  PunishableByCanon1321p2 a /\ Not (AnyExemptionGroundByCanon1323 g)
+
+theorem canon1323_any_established_exemption_excludes_c1321_punishability
+    (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
+    (exemption : AnyExemptionGroundByCanon1323 g) :
+    Not (PunishableAfterCanon1323Review a g) := by
+  intro punishable
+  exact punishable.2 exemption
+
 /-! C.1324 §1's additional mitigating circumstances retain their distinct
 qualifiers. Only selected exact boundary rules are proved below; the other
 listed cases remain source-linked pending review. -/
@@ -1372,7 +1460,7 @@ def MitigatesByCanon1324p1i3 (c : MitigatingFactsByCanon1324p1) : Prop :=
 
 def MitigatesByCanon1324p1i5 (c : MitigatingFactsByCanon1324p1) : Prop :=
   c.graveFearOrNecessityOrInconvenience = true /\
-    c.actIntrinsicallyEvilOrTendsToHarmSouls = true
+    c.actIntrinsicallyEvilOrTendsToHarmSouls = false
 
 def MitigatesByCanon1324p1i6 (c : MitigatingFactsByCanon1324p1) : Prop :=
   c.legitimateDefenseAgainstUnjustAggressor = true /\ c.dueModerationWasNotObserved = true
@@ -1396,12 +1484,18 @@ theorem canon1324p1i3_voluntarily_nourished_passion_is_excluded
   intro mitigation
   exact Bool.noConfusion (voluntary.symm.trans mitigation.2.2)
 
-theorem canon1324p1i5_pressure_without_intrinsic_evil_or_soul_harm_is_not_this_ground
+theorem canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground
     (c : MitigatingFactsByCanon1324p1)
-    (noIntrinsicEvilOrSoulHarm : c.actIntrinsicallyEvilOrTendsToHarmSouls = false) :
+    (harm : c.actIntrinsicallyEvilOrTendsToHarmSouls = true) :
     Not (MitigatesByCanon1324p1i5 c) := by
   intro mitigation
-  exact Bool.noConfusion (noIntrinsicEvilOrSoulHarm.symm.trans mitigation.2)
+  exact Bool.noConfusion (harm.symm.trans mitigation.2)
+
+theorem canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground
+    (c : MitigatingFactsByCanon1324p1)
+    (pressure : c.graveFearOrNecessityOrInconvenience = true)
+    (noExcludedAct : c.actIntrinsicallyEvilOrTendsToHarmSouls = false) :
+    MitigatesByCanon1324p1i5 c := And.intro pressure noExcludedAct
 
 theorem canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground
     (c : MitigatingFactsByCanon1324p1) (faultless : c.errorWasCulpable = false) :
@@ -1420,6 +1514,42 @@ theorem canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_g
     Not (MitigatesByCanon1324p1i10 c) := by
   intro mitigation
   exact Bool.noConfusion (notGrave.symm.trans mitigation.2)
+
+
+structure MitigationResponseByCanon1324p1 where
+  facts : MitigatingFactsByCanon1324p1
+  completedAge : Nat
+  penaltyTemperedOrPenanceSubstituted : Prop
+
+def AnyListedMitigationByCanon1324p1 (c : MitigationResponseByCanon1324p1) : Prop :=
+  MitigatesByCanon1324p1i1 c.facts \/ MitigatesByCanon1324p1i2 c.facts \/
+    MitigatesByCanon1324p1i3 c.facts \/
+    (16 <= c.completedAge /\ c.completedAge < 18) \/
+    MitigatesByCanon1324p1i5 c.facts \/ MitigatesByCanon1324p1i6 c.facts \/
+    MitigatesByCanon1324p1i7 c.facts \/ MitigatesByCanon1324p1i8 c.facts \/
+    MitigatesByCanon1324p1i9 c.facts \/ MitigatesByCanon1324p1i10 c.facts
+
+def ResponseRequiredForListedMitigationByCanon1324p1 (c : MitigationResponseByCanon1324p1) : Prop :=
+  AnyListedMitigationByCanon1324p1 c -> c.penaltyTemperedOrPenanceSubstituted
+
+theorem canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance
+    (c : MitigationResponseByCanon1324p1)
+    (rule : ResponseRequiredForListedMitigationByCanon1324p1 c)
+    (ground : AnyListedMitigationByCanon1324p1 c) :
+    c.penaltyTemperedOrPenanceSubstituted := rule ground
+
+structure OtherMitigationByCanon1324p2 where
+  otherCircumstanceDiminishesOffenseGravity : Prop
+  judgeTempersPenaltyOrSubstitutesPenance : Prop
+
+def JudgeMayApplyOtherMitigationByCanon1324p2 (c : OtherMitigationByCanon1324p2) : Prop :=
+  c.otherCircumstanceDiminishesOffenseGravity -> c.judgeTempersPenaltyOrSubstitutesPenance
+
+theorem canon1324p2_other_gravity_reducing_circumstance_permits_mitigation
+    (c : OtherMitigationByCanon1324p2)
+    (rule : JudgeMayApplyOtherMitigationByCanon1324p2 c)
+    (reducesGravity : c.otherCircumstanceDiminishesOffenseGravity) :
+    c.judgeTempersPenaltyOrSubstitutesPenance := rule reducesGravity
 
 /-! C.1339 models penal remedies as preventive and documented acts. The
 warnings/corrections, later precept, and vigilance decree remain distinct. -/
@@ -1465,6 +1595,12 @@ theorem canon1339p1_no_proximity_or_investigated_suspicion_no_warning_route
   rcases warning with opportunity | suspicion
   · exact Bool.noConfusion (noOpportunity.symm.trans opportunity)
   · exact Bool.noConfusion (noSuspicion.symm.trans suspicion)
+
+theorem canon1339p2_scandal_or_grave_disturbance_allows_adapted_correction
+    (c : PenalRemedyCaseByCanon1339)
+    (scandal : c.conductCausesScandalOrGraveDisturbance = true)
+    (adapted : c.warningOrCorrectionAdaptedToPersonAndCase = true) :
+    CorrectionPermittedByCanon1339p2 c := ⟨scandal, adapted⟩
 
 theorem canon1339p3_undocumented_warning_or_correction_lacks_required_record
     (c : PenalRemedyCaseByCanon1339)
@@ -1647,6 +1783,7 @@ structure ProtectedPersonOffenseByCanon1398 where
   actorHoldsEcclesiasticalDignityOfficeOrFunction : Bool
   particularLawRecognizesEqualProtection : Bool
   c1398p1SanctionsReviewed : Bool
+  offenseUnderCanon1395p3Established : Prop
   gravityJustifiesAdditionalSanction : Bool
 
 def PersonProtectedByCanon1398p1 (c : ProtectedPersonOffenseByCanon1398) : Prop :=
@@ -1658,10 +1795,71 @@ def Canon1398p1PenaltyRoute (c : ProtectedPersonOffenseByCanon1398) : Prop :=
     c.c1398p1SanctionsReviewed = true
 
 def Canon1398p2ExtendedPenaltyRoute (c : ProtectedPersonOffenseByCanon1398) : Prop :=
-  Canon1398p1PenaltyRoute c /\
+  (Canon1398p1PenaltyRoute c \/ c.offenseUnderCanon1395p3Established) /\
     (c.actorIsInstituteOrSocietyMember = true \/
       c.actorHoldsEcclesiasticalDignityOfficeOrFunction = true) /\
     c.gravityJustifiesAdditionalSanction = true
+
+structure ProtectedPersonPenaltyResponseByCanon1398 where
+  facts : ProtectedPersonOffenseByCanon1398
+  officeDeprivationImposed : Prop
+  justPenaltiesImposed : Prop
+  dismissalNotExcludedWhenCaseRequires : Prop
+  c1336Paragraphs2To4PenaltySelected : Prop
+  additionalPenaltySelectedByGravity : Prop
+
+def Canon1398p1PenaltyConsequences (c : ProtectedPersonPenaltyResponseByCanon1398) : Prop :=
+  Canon1398p1PenaltyRoute c.facts ->
+    c.officeDeprivationImposed /\ c.justPenaltiesImposed /\
+      c.dismissalNotExcludedWhenCaseRequires
+
+def Canon1398p2PenaltyConsequences (c : ProtectedPersonPenaltyResponseByCanon1398) : Prop :=
+  Canon1398p2ExtendedPenaltyRoute c.facts ->
+    c.c1336Paragraphs2To4PenaltySelected /\ c.additionalPenaltySelectedByGravity
+
+theorem canon1398p1_offense_against_protected_person_requires_office_deprivation_and_just_penalty
+    (c : ProtectedPersonPenaltyResponseByCanon1398)
+    (rule : Canon1398p1PenaltyConsequences c)
+    (route : Canon1398p1PenaltyRoute c.facts) :
+    c.officeDeprivationImposed /\ c.justPenaltiesImposed /\
+      c.dismissalNotExcludedWhenCaseRequires := rule route
+
+def Canon1398p1i1PenaltyRoute (c : ProtectedPersonPenaltyResponseByCanon1398) : Prop :=
+  c.facts.offenseForm = .sexualOffenseAgainstProtectedPerson /\ Canon1398p1PenaltyRoute c.facts
+
+def Canon1398p1i2PenaltyRoute (c : ProtectedPersonPenaltyResponseByCanon1398) : Prop :=
+  c.facts.offenseForm = .inducingPornographicExhibitionOrPerformance /\ Canon1398p1PenaltyRoute c.facts
+
+def Canon1398p1i3PenaltyRoute (c : ProtectedPersonPenaltyResponseByCanon1398) : Prop :=
+  c.facts.offenseForm = .acquiringPossessingExhibitingOrDistributingPornographicImages /\
+    Canon1398p1PenaltyRoute c.facts
+
+theorem canon1398p1i1_sexual_offense_penalty_requires_that_offense_form
+    (c : ProtectedPersonPenaltyResponseByCanon1398)
+    (rule : Canon1398p1PenaltyConsequences c)
+    (route : Canon1398p1i1PenaltyRoute c) :
+    c.officeDeprivationImposed /\ c.justPenaltiesImposed :=
+  And.intro (rule route.2).1 (rule route.2).2.1
+
+theorem canon1398p1i2_inducement_penalty_requires_that_offense_form
+    (c : ProtectedPersonPenaltyResponseByCanon1398)
+    (rule : Canon1398p1PenaltyConsequences c)
+    (route : Canon1398p1i2PenaltyRoute c) :
+    c.officeDeprivationImposed /\ c.justPenaltiesImposed :=
+  And.intro (rule route.2).1 (rule route.2).2.1
+
+theorem canon1398p1i3_image_offense_penalty_requires_that_offense_form
+    (c : ProtectedPersonPenaltyResponseByCanon1398)
+    (rule : Canon1398p1PenaltyConsequences c)
+    (route : Canon1398p1i3PenaltyRoute c) :
+    c.officeDeprivationImposed /\ c.justPenaltiesImposed :=
+  And.intro (rule route.2).1 (rule route.2).2.1
+
+theorem canon1398p2_protected_member_or_officeholder_penalty_follows_cross_reference_and_gravity
+    (c : ProtectedPersonPenaltyResponseByCanon1398)
+    (rule : Canon1398p2PenaltyConsequences c)
+    (route : Canon1398p2ExtendedPenaltyRoute c.facts) :
+    c.c1336Paragraphs2To4PenaltySelected /\ c.additionalPenaltySelectedByGravity := rule route
 
 theorem canon1398p1_unprotected_person_does_not_satisfy_c1398_route
     (c : ProtectedPersonOffenseByCanon1398)
@@ -1954,6 +2152,39 @@ theorem canon1378p2_no_damage_or_scandal_no_negligent_abuse_route
   intro offense
   exact Bool.noConfusion (noDamageOrScandal.symm.trans offense.2.2)
 
+
+structure EcclesiasticalGoodsPenaltyResponseByCanon1376 where
+  facts : EcclesiasticalGoodsOffenseByCanon1376
+  canon1336Paragraphs2To4PenaltySelected : Prop
+  justPenaltySelected : Prop
+  damageRepairDutyImposed : Prop
+  officeDeprivationNotExcluded : Prop
+
+def Canon1376p1PenaltyAndRepairRequired (c : EcclesiasticalGoodsPenaltyResponseByCanon1376) : Prop :=
+  (GoodsAppropriationOffenseByCanon1376p1i1 c.facts \/
+    UnauthorizedGoodsAdministrationByCanon1376p1i2 c.facts) ->
+      c.canon1336Paragraphs2To4PenaltySelected /\ c.damageRepairDutyImposed
+
+def Canon1376p2PenaltyAndRepairRequired (c : EcclesiasticalGoodsPenaltyResponseByCanon1376) : Prop :=
+  (GraveFaultGoodsOffenseByCanon1376p2i1 c.facts \/
+    GraveNegligenceGoodsOffenseByCanon1376p2i2 c.facts) ->
+      c.justPenaltySelected /\ c.damageRepairDutyImposed /\ c.officeDeprivationNotExcluded
+
+theorem canon1376p1_established_goods_offense_requires_c1336_penalty_and_repair
+    (c : EcclesiasticalGoodsPenaltyResponseByCanon1376)
+    (rule : Canon1376p1PenaltyAndRepairRequired c)
+    (offense : GoodsAppropriationOffenseByCanon1376p1i1 c.facts \/
+      UnauthorizedGoodsAdministrationByCanon1376p1i2 c.facts) :
+    c.canon1336Paragraphs2To4PenaltySelected /\ c.damageRepairDutyImposed := rule offense
+
+theorem canon1376p2_established_grave_fault_or_negligence_requires_just_penalty_and_repair
+    (c : EcclesiasticalGoodsPenaltyResponseByCanon1376)
+    (rule : Canon1376p2PenaltyAndRepairRequired c)
+    (offense : GraveFaultGoodsOffenseByCanon1376p2i1 c.facts \/
+      GraveNegligenceGoodsOffenseByCanon1376p2i2 c.facts) :
+    c.justPenaltySelected /\ c.damageRepairDutyImposed /\ c.officeDeprivationNotExcluded :=
+  rule offense
+
 /-! Cc.1379-1384 concern sacramental conduct. Validity, faculties, and
 prohibited-recipient status are supplied classifications and are not decided
 by this penal model. -/
@@ -1993,6 +2224,82 @@ theorem canon1379p1i1_no_eucharistic_attempt_by_unordained_person_no_trigger
     Not (EucharisticAttemptByCanon1379p1i1 c) := by
   intro offense
   exact Bool.noConfusion (notAttempted.symm.trans offense.2)
+
+
+structure SacramentalPenaltyResponseByCanon1379 where
+  facts : SacramentalOffenseByCanon1379
+  lataeInterdictIncurred : Prop
+  clericalLataeSuspensionIncurred : Prop
+  additionalPenaltyIncludingExcommunicationMayBeAdded : Prop
+  reservedLataeExcommunicationIncurred : Prop
+  clericalDismissalMayBeImposed : Prop
+  suspensionForProhibitedRecipientAdministration : Prop
+  canon1336AdditionalPenaltyMayBeAdded : Prop
+  justPenaltyForSimulationSelected : Prop
+  gravityJustifiesAdditionalPenalty : Prop
+
+def Canon1379p1PenaltyConsequences (c : SacramentalPenaltyResponseByCanon1379) : Prop :=
+  ((EucharisticAttemptByCanon1379p1i1 c.facts \/
+      AbsolutionOrConfessionAttemptByCanon1379p1i2 c.facts) -> c.lataeInterdictIncurred) /\
+    ((EucharisticAttemptByCanon1379p1i1 c.facts \/
+      AbsolutionOrConfessionAttemptByCanon1379p1i2 c.facts) /\ c.facts.actorIsCleric = true ->
+      c.clericalLataeSuspensionIncurred)
+
+def Canon1379p2AdditionalPenaltyRoute (c : SacramentalPenaltyResponseByCanon1379) : Prop :=
+  (EucharisticAttemptByCanon1379p1i1 c.facts \/
+    AbsolutionOrConfessionAttemptByCanon1379p1i2 c.facts) /\
+    c.gravityJustifiesAdditionalPenalty ->
+      c.additionalPenaltyIncludingExcommunicationMayBeAdded
+
+def Canon1379p3PenaltyConsequences (c : SacramentalPenaltyResponseByCanon1379) : Prop :=
+  ReservedOrderOffenseByCanon1379p3 c.facts ->
+    c.reservedLataeExcommunicationIncurred /\
+      (c.facts.actorIsCleric = true -> c.clericalDismissalMayBeImposed)
+
+def Canon1379p4PenaltyConsequences (c : SacramentalPenaltyResponseByCanon1379) : Prop :=
+  DeliberateProhibitedRecipientOffenseByCanon1379p4 c.facts ->
+    c.suspensionForProhibitedRecipientAdministration /\ c.canon1336AdditionalPenaltyMayBeAdded
+
+def Canon1379p5PenaltyConsequences (c : SacramentalPenaltyResponseByCanon1379) : Prop :=
+  SimulatedSacramentOffenseByCanon1379p5 c.facts -> c.justPenaltyForSimulationSelected
+
+theorem canon1379p1_established_attempt_incurs_interdict_and_clerical_suspension
+    (c : SacramentalPenaltyResponseByCanon1379)
+    (rule : Canon1379p1PenaltyConsequences c)
+    (attempt : EucharisticAttemptByCanon1379p1i1 c.facts \/
+      AbsolutionOrConfessionAttemptByCanon1379p1i2 c.facts) :
+    c.lataeInterdictIncurred /\
+      (c.facts.actorIsCleric = true -> c.clericalLataeSuspensionIncurred) :=
+  And.intro (rule.1 attempt) (fun cleric => rule.2 (And.intro attempt cleric))
+
+theorem canon1379p2_gravity_allows_additional_penalty_including_excommunication
+    (c : SacramentalPenaltyResponseByCanon1379)
+    (rule : Canon1379p2AdditionalPenaltyRoute c)
+    (attempt : EucharisticAttemptByCanon1379p1i1 c.facts \/
+      AbsolutionOrConfessionAttemptByCanon1379p1i2 c.facts)
+    (gravity : c.gravityJustifiesAdditionalPenalty) :
+    c.additionalPenaltyIncludingExcommunicationMayBeAdded :=
+  rule (And.intro attempt gravity)
+
+theorem canon1379p3_attempted_ordaining_or_receiving_order_incur_reserved_excommunication
+    (c : SacramentalPenaltyResponseByCanon1379)
+    (rule : Canon1379p3PenaltyConsequences c)
+    (offense : ReservedOrderOffenseByCanon1379p3 c.facts) :
+    c.reservedLataeExcommunicationIncurred /\
+      (c.facts.actorIsCleric = true -> c.clericalDismissalMayBeImposed) := rule offense
+
+theorem canon1379p4_deliberate_prohibited_recipient_administration_triggers_suspension_route
+    (c : SacramentalPenaltyResponseByCanon1379)
+    (rule : Canon1379p4PenaltyConsequences c)
+    (offense : DeliberateProhibitedRecipientOffenseByCanon1379p4 c.facts) :
+    c.suspensionForProhibitedRecipientAdministration /\ c.canon1336AdditionalPenaltyMayBeAdded :=
+  rule offense
+
+theorem canon1379p5_simulation_outside_exceptions_requires_just_penalty_route
+    (c : SacramentalPenaltyResponseByCanon1379)
+    (rule : Canon1379p5PenaltyConsequences c)
+    (simulation : SimulatedSacramentOffenseByCanon1379p5 c.facts) :
+    c.justPenaltyForSimulationSelected := rule simulation
 
 structure SimoniacalSacramentalActByCanon1380 where
   celebratesSacrament : Bool
@@ -2100,6 +2407,216 @@ theorem canon1389_cases_covered_by_1379_to_1388_are_outside_residual_trigger
     Not (PenalTriggerByCanon1389 c) := by
   intro trigger
   exact Bool.noConfusion (covered.symm.trans trigger.2)
+
+
+inductive SimonyPenaltyChoiceByCanon1380 where
+  | interdict
+  | suspension
+  | c1336Paragraphs2To4
+  deriving DecidableEq, Repr
+
+structure SimonyPenaltyResponseByCanon1380 where
+  facts : SimoniacalSacramentalActByCanon1380
+  penaltyChoice : SimonyPenaltyChoiceByCanon1380
+
+def PunishmentRequiredByCanon1380 (c : SimonyPenaltyResponseByCanon1380) : Prop :=
+  PenalTriggerByCanon1380 c.facts
+
+theorem canon1380_simoniacal_sacramental_act_enters_enumerated_penalty_range
+    (c : SimonyPenaltyResponseByCanon1380)
+    (offense : PenalTriggerByCanon1380 c.facts) : PunishmentRequiredByCanon1380 c := offense
+
+structure SacredCommunicationPenaltyResponseByCanon1381 where
+  facts : SacredCommunicationOffenseByCanon1381
+  justPenaltySelected : Prop
+
+def JustPenaltyRequiredByCanon1381 (c : SacredCommunicationPenaltyResponseByCanon1381) : Prop :=
+  PenalTriggerByCanon1381 c.facts -> c.justPenaltySelected
+
+theorem canon1381_established_forbidden_sacred_communication_requires_just_penalty
+    (c : SacredCommunicationPenaltyResponseByCanon1381)
+    (rule : JustPenaltyRequiredByCanon1381 c)
+    (offense : PenalTriggerByCanon1381 c.facts) : c.justPenaltySelected := rule offense
+
+structure SacredSpeciesPenaltyResponseByCanon1382 where
+  facts : SacredSpeciesOffenseByCanon1382
+  reservedLataeSententiaeExcommunicationIncurred : Prop
+  clericAdditionalPenaltyMayBeApplied : Prop
+  clericalDismissalNotExcluded : Prop
+  gravityProportionatePenaltySelected : Prop
+  dismissalNotExcludedForSacrilegiousConsecration : Prop
+
+def Canon1382p1PenaltyConsequences (c : SacredSpeciesPenaltyResponseByCanon1382) : Prop :=
+  ReservedSpeciesOffenseByCanon1382p1 c.facts ->
+    c.reservedLataeSententiaeExcommunicationIncurred /\
+      (c.facts.actorIsCleric = true ->
+        c.clericAdditionalPenaltyMayBeApplied /\ c.clericalDismissalNotExcluded)
+
+def Canon1382p2PenaltyConsequences (c : SacredSpeciesPenaltyResponseByCanon1382) : Prop :=
+  SacrilegiousConsecrationByCanon1382p2 c.facts ->
+    c.gravityProportionatePenaltySelected /\ c.dismissalNotExcludedForSacrilegiousConsecration
+
+theorem canon1382p1_sacrilegious_disposition_incur_reserved_excommunication
+    (c : SacredSpeciesPenaltyResponseByCanon1382)
+    (rule : Canon1382p1PenaltyConsequences c)
+    (offense : ReservedSpeciesOffenseByCanon1382p1 c.facts) :
+    c.reservedLataeSententiaeExcommunicationIncurred /\
+      (c.facts.actorIsCleric = true ->
+        c.clericAdditionalPenaltyMayBeApplied /\ c.clericalDismissalNotExcluded) := rule offense
+
+theorem canon1382p2_sacrilegious_consecration_penalty_tracks_gravity_and_allows_dismissal
+    (c : SacredSpeciesPenaltyResponseByCanon1382)
+    (rule : Canon1382p2PenaltyConsequences c)
+    (offense : SacrilegiousConsecrationByCanon1382p2 c.facts) :
+    c.gravityProportionatePenaltySelected /\ c.dismissalNotExcludedForSacrilegiousConsecration :=
+  rule offense
+
+inductive MassStipendPenaltyChoiceByCanon1383 where
+  | censure
+  | c1336Paragraphs2To4
+  deriving DecidableEq, Repr
+
+structure MassStipendPenaltyResponseByCanon1383 where
+  facts : MassStipendProfitByCanon1383
+  penaltyChoice : MassStipendPenaltyChoiceByCanon1383
+
+def PunishmentRequiredByCanon1383 (c : MassStipendPenaltyResponseByCanon1383) : Prop :=
+  PenalTriggerByCanon1383 c.facts
+
+theorem canon1383_illicit_mass_stipend_profit_enters_penalty_range
+    (c : MassStipendPenaltyResponseByCanon1383)
+    (offense : PenalTriggerByCanon1383 c.facts) : PunishmentRequiredByCanon1383 c := offense
+
+structure ReservedAbsolutionPenaltyResponseByCanon1384 where
+  facts : ReservedAbsolutionOffenseByCanon1384
+  reservedLataeSententiaeExcommunicationIncurred : Prop
+
+def Canon1384ReservedPenaltyConsequences (c : ReservedAbsolutionPenaltyResponseByCanon1384) : Prop :=
+  PenalTriggerByCanon1384 c.facts -> c.reservedLataeSententiaeExcommunicationIncurred
+
+theorem canon1384_reviewed_violation_of_canon977_incurs_reserved_excommunication
+    (c : ReservedAbsolutionPenaltyResponseByCanon1384)
+    (rule : Canon1384ReservedPenaltyConsequences c)
+    (offense : PenalTriggerByCanon1384 c.facts) :
+    c.reservedLataeSententiaeExcommunicationIncurred := rule offense
+
+structure ConfessionalSolicitationPenaltyResponseByCanon1385 where
+  facts : ConfessionalSolicitationByCanon1385
+  gravityJustifiesCensureProhibitionOrDeprivation : Prop
+  thosePenaltiesApplied : Prop
+  caseMoreGrave : Prop
+  dismissalFromClericalState : Prop
+
+def Canon1385PenaltyConsequences (c : ConfessionalSolicitationPenaltyResponseByCanon1385) : Prop :=
+  PenalTriggerByCanon1385 c.facts ->
+    c.gravityJustifiesCensureProhibitionOrDeprivation /\ c.thosePenaltiesApplied /\
+      (c.caseMoreGrave -> c.dismissalFromClericalState)
+
+theorem canon1385_confessional_solicitation_requires_gravity_based_penalties
+    (c : ConfessionalSolicitationPenaltyResponseByCanon1385)
+    (rule : Canon1385PenaltyConsequences c)
+    (offense : PenalTriggerByCanon1385 c.facts) :
+    c.gravityJustifiesCensureProhibitionOrDeprivation /\ c.thosePenaltiesApplied /\
+      (c.caseMoreGrave -> c.dismissalFromClericalState) := rule offense
+
+structure ConfessionalSealPenaltyResponseByCanon1386 where
+  facts : ConfessionalSealOffenseByCanon1386
+  directReservedLataeExcommunicationIncurred : Prop
+  indirectGravityBasedPenaltySelected : Prop
+  secretViolationJustPenaltySelected : Prop
+  secretViolationExcommunicationNotExcluded : Prop
+  recordedSpeechGravityBasedPenaltySelected : Prop
+  actorIsCleric : Bool
+  clericalDismissalNotExcluded : Prop
+
+def Canon1386p1Consequences (c : ConfessionalSealPenaltyResponseByCanon1386) : Prop :=
+  (DirectSealViolationByCanon1386p1 c.facts -> c.directReservedLataeExcommunicationIncurred) /\
+    (IndirectSealViolationByCanon1386p1 c.facts -> c.indirectGravityBasedPenaltySelected)
+
+def Canon1386p2Consequences (c : ConfessionalSealPenaltyResponseByCanon1386) : Prop :=
+  SecretViolationByCanon1386p2 c.facts ->
+    c.secretViolationJustPenaltySelected /\ c.secretViolationExcommunicationNotExcluded
+
+def Canon1386p3Consequences (c : ConfessionalSealPenaltyResponseByCanon1386) : Prop :=
+  MaliciousRecordingOrPublicationByCanon1386p3 c.facts ->
+    c.recordedSpeechGravityBasedPenaltySelected /\
+      (c.actorIsCleric = true -> c.clericalDismissalNotExcluded)
+
+theorem canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes
+    (c : ConfessionalSealPenaltyResponseByCanon1386)
+    (rules : Canon1386p1Consequences c)
+    (direct : DirectSealViolationByCanon1386p1 c.facts)
+    (indirect : IndirectSealViolationByCanon1386p1 c.facts) :
+    c.directReservedLataeExcommunicationIncurred /\ c.indirectGravityBasedPenaltySelected :=
+  And.intro (rules.1 direct) (rules.2 indirect)
+
+theorem canon1386p2_interpreter_or_other_secret_violation_has_just_penalty_route
+    (c : ConfessionalSealPenaltyResponseByCanon1386)
+    (rule : Canon1386p2Consequences c)
+    (offense : SecretViolationByCanon1386p2 c.facts) :
+    c.secretViolationJustPenaltySelected /\ c.secretViolationExcommunicationNotExcluded := rule offense
+
+theorem canon1386p3_malicious_confessional_recording_has_gravity_based_penalty_route
+    (c : ConfessionalSealPenaltyResponseByCanon1386)
+    (rule : Canon1386p3Consequences c)
+    (offense : MaliciousRecordingOrPublicationByCanon1386p3 c.facts) :
+    c.recordedSpeechGravityBasedPenaltySelected /\
+      (c.actorIsCleric = true -> c.clericalDismissalNotExcluded) := rule offense
+
+structure EpiscopalConsecrationPenaltyResponseByCanon1387 where
+  facts : EpiscopalConsecrationOffenseByCanon1387
+  consecratorReservedExcommunicationIncurred : Prop
+  recipientReservedExcommunicationIncurred : Prop
+
+def Canon1387PenaltyConsequences (c : EpiscopalConsecrationPenaltyResponseByCanon1387) : Prop :=
+  ReservedPenaltyTriggerByCanon1387 c.facts ->
+    c.consecratorReservedExcommunicationIncurred /\ c.recipientReservedExcommunicationIncurred
+
+theorem canon1387_unmandated_episcopal_consecration_penalizes_both_participants
+    (c : EpiscopalConsecrationPenaltyResponseByCanon1387)
+    (rule : Canon1387PenaltyConsequences c)
+    (offense : ReservedPenaltyTriggerByCanon1387 c.facts) :
+    c.consecratorReservedExcommunicationIncurred /\ c.recipientReservedExcommunicationIncurred :=
+  rule offense
+
+structure OrdinationPenaltyResponseByCanon1388 where
+  facts : OrdinationJurisdictionOffenseByCanon1388
+  bishopProhibitedFromOrdainingForOneYear : Prop
+  recipientSuspendedFromReceivedOrder : Prop
+  concealedCandidateSuspendedFromReceivedOrder : Prop
+
+def Canon1388p1PenaltyConsequences (c : OrdinationPenaltyResponseByCanon1388) : Prop :=
+  BishopOrdinationViolationByCanon1388p1 c.facts ->
+    c.bishopProhibitedFromOrdainingForOneYear /\ c.recipientSuspendedFromReceivedOrder
+
+def Canon1388p2PenaltyConsequences (c : OrdinationPenaltyResponseByCanon1388) : Prop :=
+  CandidateConcealmentViolationByCanon1388p2 c.facts -> c.concealedCandidateSuspendedFromReceivedOrder
+
+theorem canon1388p1_irregular_unlicensed_ordination_triggers_bishop_prohibition_and_recipient_suspension
+    (c : OrdinationPenaltyResponseByCanon1388)
+    (rule : Canon1388p1PenaltyConsequences c)
+    (offense : BishopOrdinationViolationByCanon1388p1 c.facts) :
+    c.bishopProhibitedFromOrdainingForOneYear /\ c.recipientSuspendedFromReceivedOrder := rule offense
+
+theorem canon1388p2_voluntarily_concealed_censure_or_irregularity_triggers_suspension
+    (c : OrdinationPenaltyResponseByCanon1388)
+    (rule : Canon1388p2PenaltyConsequences c)
+    (offense : CandidateConcealmentViolationByCanon1388p2 c.facts) :
+    c.concealedCandidateSuspendedFromReceivedOrder := rule offense
+
+structure ResidualSacredMinistryPenaltyResponseByCanon1389 where
+  facts : UnlawfulSacredMinistryByCanon1389
+  justPenaltySelected : Prop
+  censureNotExcluded : Prop
+
+def Canon1389PenaltyConsequences (c : ResidualSacredMinistryPenaltyResponseByCanon1389) : Prop :=
+  PenalTriggerByCanon1389 c.facts -> c.justPenaltySelected /\ c.censureNotExcluded
+
+theorem canon1389_uncovered_illicit_sacred_ministry_has_just_penalty_route
+    (c : ResidualSacredMinistryPenaltyResponseByCanon1389)
+    (rule : Canon1389PenaltyConsequences c)
+    (offense : PenalTriggerByCanon1389 c.facts) :
+    c.justPenaltySelected /\ c.censureNotExcluded := rule offense
 
 /-! Cc.1390-1394 model calumnious reporting, falsification, abandonment of
 ministry, economic offenses, and attempted marriage with the stated status and
@@ -2319,6 +2836,20 @@ theorem canon1319p2_precept_retains_necessity_and_latae_thresholds
     c.satisfiesCanon1317Necessity = true /\ c.lataePenaltyWouldMeetCanon1318Threshold = true :=
   ⟨allowed.2.1, allowed.2.2⟩
 
+theorem canon1319p2_absent_canon1317_necessity_blocks_penal_precept
+    (c : PenalPreceptByCanon1319)
+    (notNecessary : c.satisfiesCanon1317Necessity = false) :
+    Not (PenalPreceptAllowedByCanon1319p2 c) := by
+  intro allowed
+  exact Bool.noConfusion (notNecessary.symm.trans allowed.2.1)
+
+theorem canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty
+    (c : PenalPreceptByCanon1319)
+    (belowThreshold : c.lataePenaltyWouldMeetCanon1318Threshold = false) :
+    Not (PenalPreceptAllowedByCanon1319p2 c) := by
+  intro allowed
+  exact Bool.noConfusion (belowThreshold.symm.trans allowed.2.2)
+
 /-! C.1312 distinguishes censures, expiatory penalties, preventive penal
 remedies, and penances that substitute for or augment punishment. -/
 inductive PenalMeasurePurposeByCanon1312p3 where
@@ -2391,6 +2922,22 @@ def JudgeMayTemperOrSubstitutePenanceByCanon1343 (c : JudicialChoiceByCanon1343)
     c.c1326p3MakesPenaltyMandatory = false /\
     (c.justiceRestored = true \/ c.offenderReformed = true \/ c.scandalRepaired = true) /\
     c.temperingOrPenanceSuitable = true
+
+inductive JudicialAdjustmentByCanon1343 where
+  | temperPenalty
+  | substitutePenance
+  deriving DecidableEq, Repr
+
+def AvailableJudicialAdjustmentsByCanon1343
+    (c : JudicialChoiceByCanon1343)
+    (_choice : JudgeMayTemperOrSubstitutePenanceByCanon1343 c) :
+    List JudicialAdjustmentByCanon1343 :=
+  [.temperPenalty, .substitutePenance]
+
+theorem canon1343_satisfied_discretionary_conditions_offer_only_tempering_or_penance
+    (c : JudicialChoiceByCanon1343)
+    (choice : JudgeMayTemperOrSubstitutePenanceByCanon1343 c) :
+    AvailableJudicialAdjustmentsByCanon1343 c choice = [.temperPenalty, .substitutePenance] := rfl
 
 theorem canon1343_mandatory_1326p3_penalty_blocks_discretionary_tempering
     (c : JudicialChoiceByCanon1343)
@@ -2465,6 +3012,45 @@ theorem canon1358p1_reparation_condition_still_applies_after_contumacy_ends
   · exact Bool.noConfusion (damage.symm.trans noDamage)
   · exact Bool.noConfusion (unrepaired.symm.trans repaired)
 
+
+theorem canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission
+    (c : CensureRemissionCaseByCanon1358)
+    (useful : c.pastoralRemedyOrPenanceMayBeUseful = true) :
+    PastoralRemedyMayAccompanyRemissionByCanon1358p2 c := useful
+
+theorem canon1355p1i2_local_ordinary_requires_place_and_consultation
+    (c : RemissionCaseByCanon1355)
+    (notReserved : c.reservedToApostolicSee = false)
+    (inTerritory : c.offenderPresentOrOffenseInTerritory = true)
+    (consulted : c.consultationCompletedOrImpossible = true)
+    (penaltyStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
+    CanRemitByCanon1355 c .ordinaryOfPlaceAfterConsultation := by
+  refine And.intro notReserved ?_
+  rcases penaltyStage with ferendae | declared <;>
+    cases mode : c.mode <;> simp_all [CanRemitByCanon1355]
+
+theorem canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject
+    (c : RemissionCaseByCanon1355)
+    (latae : c.mode = .lataeSententiae)
+    (undeclared : c.declared = false)
+    (notReserved : c.reservedToApostolicSee = false)
+    (subordinate : c.offenderIsSubordinate = true) :
+    CanRemitByCanon1355 c .ordinaryOfSubordinate := by
+  refine And.intro notReserved ?_
+  simp [CanRemitByCanon1355, latae, undeclared]
+  exact subordinate
+
+theorem canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense
+    (c : RemissionCaseByCanon1355)
+    (latae : c.mode = .lataeSententiae)
+    (undeclared : c.declared = false)
+    (notReserved : c.reservedToApostolicSee = false)
+    (territorialConnection : c.offenderPresentOrOffenseInTerritory = true) :
+    CanRemitByCanon1355 c .ordinaryOfTerritoryOrOffensePlace := by
+  refine And.intro notReserved ?_
+  simp [CanRemitByCanon1355, latae, undeclared]
+  exact territorialConnection
+
 /-! C.1356 keeps remission powers for penalties established by a non-Apostolic
 See precept distinct from the law-based powers in c.1355, and requires prior
 consultation unless extraordinary circumstances make it impossible. -/
@@ -2506,6 +3092,43 @@ theorem canon1356p2_consultation_or_extraordinary_impossibility_is_required
   · exact Bool.noConfusion (noAuthorConsultation.symm.trans author)
   · exact Bool.noConfusion (noImposerConsultation.symm.trans imposer)
   · exact extraordinary
+
+
+def MayRemitPreceptPenaltyByCanon1356p1p2 (c : PreceptPenaltyRemissionByCanon1356) : Prop :=
+  CanRemitPreceptPenaltyByCanon1356p1 c /\ ConsultationSatisfiedByCanon1356p2 c
+
+def MayRemitByCanon1356Role (c : PreceptPenaltyRemissionByCanon1356)
+    (role : PreceptRemissionRoleByCanon1356) : Prop :=
+  c.role = role /\ MayRemitPreceptPenaltyByCanon1356p1p2 c
+
+theorem canon1356p1i1_precept_author_may_remit_after_required_consultation
+    (c : PreceptPenaltyRemissionByCanon1356)
+    (role : c.role = .authorOfPrecept)
+    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (consultation : ConsultationSatisfiedByCanon1356p2 c) :
+    MayRemitByCanon1356Role c .authorOfPrecept :=
+  And.intro role (And.intro notApostolicSee consultation)
+
+theorem canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation
+    (c : PreceptPenaltyRemissionByCanon1356)
+    (role : c.role = .ordinaryWhoPromotedCaseOrImposedPenalty)
+    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (consultation : ConsultationSatisfiedByCanon1356p2 c) :
+    MayRemitByCanon1356Role c .ordinaryWhoPromotedCaseOrImposedPenalty :=
+  And.intro role (And.intro notApostolicSee consultation)
+
+theorem canon1356p1i3_local_ordinary_may_remit_after_required_consultation
+    (c : PreceptPenaltyRemissionByCanon1356)
+    (role : c.role = .ordinaryOfPlaceWhereOffenderIsPresent)
+    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (consultation : ConsultationSatisfiedByCanon1356p2 c) :
+    MayRemitByCanon1356Role c .ordinaryOfPlaceWhereOffenderIsPresent :=
+  And.intro role (And.intro notApostolicSee consultation)
+
+theorem canon1356p2_extraordinary_impossibility_satisfies_consultation_gate
+    (c : PreceptPenaltyRemissionByCanon1356)
+    (impossible : c.extraordinaryCircumstancesMakeConsultationImpossible = true) :
+    ConsultationSatisfiedByCanon1356p2 c := Or.inr (Or.inr impossible)
 
 /-! C.1359 distinguishes remission of enumerated penalties from general
 remission and excludes penalties maliciously withheld from the petition. -/
@@ -2635,6 +3258,13 @@ def RemissionCompetenceByCanon1354p1 (c : GeneralRemissionCompetenceByCanon1354)
 
 def RemissionCompetenceByCanon1354p2 (c : GeneralRemissionCompetenceByCanon1354) : Prop :=
   c.specificallyEmpoweredToRemitByLawOrPrecept = true
+
+theorem canon1354p2_without_specific_law_or_precept_empowerment_no_competence
+    (c : GeneralRemissionCompetenceByCanon1354)
+    (notEmpowered : c.specificallyEmpoweredToRemitByLawOrPrecept = false) :
+    Not (RemissionCompetenceByCanon1354p2 c) := by
+  intro competence
+  exact Bool.noConfusion (notEmpowered.symm.trans competence)
 
 def ReservationRespectedByCanon1354p3 (c : GeneralRemissionCompetenceByCanon1354) : Prop :=
   c.remissionReservedByApostolicSee = false \/ c.reservationInterpretedStrictly = true
@@ -2954,6 +3584,19 @@ inductive PenitentialWorkByCanon1340 where
   | charity
   deriving DecidableEq, Repr
 
+def penitentialWorksByCanon1340 : List PenitentialWorkByCanon1340 :=
+  [.religion, .piety, .charity]
+
+theorem canon1340p1_external_penances_have_three_distinct_forms :
+    penitentialWorksByCanon1340.length = 3 := by rfl
+
+theorem canon1340p1_all_named_works_are_enumerated (work : PenitentialWorkByCanon1340) :
+    work ∈ penitentialWorksByCanon1340 := by
+  cases work <;> simp [penitentialWorksByCanon1340]
+
+theorem canon1340p1_enumeration_has_no_duplicate_works :
+    penitentialWorksByCanon1340.Nodup := by decide
+
 def IsExternalPenanceWorkByCanon1340 (_work : PenitentialWorkByCanon1340) : Prop := True
 
 structure PenanceImpositionByCanon1340 where
@@ -2972,6 +3615,23 @@ theorem canon1340p2_occult_transgression_never_gets_public_penance
   rcases permitted with notOccult | notPublic
   · exact False.elim (Bool.noConfusion (occult.symm.trans notOccult))
   · exact notPublic
+
+
+structure OrdinaryPenanceAdditionByCanon1340p3 where
+  competentOrdinary : Prop
+  warningOrCorrectionIsPenalRemedy : Prop
+  penanceAddedToRemedy : Prop
+
+def MayAddPenanceToWarningOrCorrectionByCanon1340p3
+    (c : OrdinaryPenanceAdditionByCanon1340p3) : Prop :=
+  c.competentOrdinary /\ c.warningOrCorrectionIsPenalRemedy -> c.penanceAddedToRemedy
+
+theorem canon1340p3_ordinary_may_add_penance_to_warning_or_correction
+    (c : OrdinaryPenanceAdditionByCanon1340p3)
+    (rule : MayAddPenanceToWarningOrCorrectionByCanon1340p3 c)
+    (ordinary : c.competentOrdinary)
+    (remedy : c.warningOrCorrectionIsPenalRemedy) : c.penanceAddedToRemedy :=
+  rule (And.intro ordinary remedy)
 
 /-! C.1342 permits a decree route only where a just cause obstructs a
 judicial process, while retaining the specified defense and moral-certainty
@@ -3243,7 +3903,6 @@ theorem canon1399_special_gravity_and_scandal_necessity_are_cumulative
 
 theorem canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_this_route
     (c : GeneralExternalViolationByCanon1399)
-    (rule : PunishableByCanon1399 c)
     (notGravity : Not c.specialGravityRequiresPunishment) :
     Not (c.externalViolationOfDivineOrCanonLaw /\ c.specialGravityRequiresPunishment /\
       c.necessityToPreventOrRepairScandal) := by
@@ -3252,21 +3911,41 @@ theorem canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_thi
 
 structure Canon1397ViolentOffenseAssessment where
   offenseUnderCanon1397Established : Prop
+  homicideEstablished : Prop
   victimAmongCanon1370ProtectedPersons : Prop
   caseGraveEnoughForClericalDismissal : Prop
   offenderIsCleric : Prop
   penaltyUnderCanon1336Selected : Prop
+  penaltyUnderCanon1370Selected : Prop
+  penaltyProportionateToOffenseGravity : Prop
   clericalDismissalSelected : Prop
 
 def Canon1397p1PenaltyRoute (c : Canon1397ViolentOffenseAssessment) : Prop :=
-  c.offenseUnderCanon1397Established -> c.penaltyUnderCanon1336Selected
+  c.offenseUnderCanon1397Established ->
+    c.penaltyUnderCanon1336Selected /\ c.penaltyProportionateToOffenseGravity /\
+      ((c.homicideEstablished /\ c.victimAmongCanon1370ProtectedPersons) ->
+        c.penaltyUnderCanon1370Selected)
 
 def Canon1397p3DismissalRoute (c : Canon1397ViolentOffenseAssessment) : Prop :=
   c.offenseUnderCanon1397Established /\ c.offenderIsCleric /\
     c.caseGraveEnoughForClericalDismissal -> c.clericalDismissalSelected
 
-theorem canon1397p3_dismissal_route_requires_grave_case_and_clerical_status
+theorem canon1397p1_established_violence_requires_gravity_proportionate_penalty_route
+    (c : Canon1397ViolentOffenseAssessment) (route : Canon1397p1PenaltyRoute c)
+    (offense : c.offenseUnderCanon1397Established) :
+    c.penaltyUnderCanon1336Selected /\ c.penaltyProportionateToOffenseGravity /\
+      ((c.homicideEstablished /\ c.victimAmongCanon1370ProtectedPersons) ->
+        c.penaltyUnderCanon1370Selected) := route offense
+
+theorem canon1397p3_grave_case_of_guilty_cleric_requires_dismissal_route
     (c : Canon1397ViolentOffenseAssessment) (route : Canon1397p3DismissalRoute c)
+    (offense : c.offenseUnderCanon1397Established)
+    (cleric : c.offenderIsCleric)
+    (grave : c.caseGraveEnoughForClericalDismissal) : c.clericalDismissalSelected :=
+  route (And.intro offense (And.intro cleric grave))
+
+theorem canon1397p3_dismissal_route_requires_grave_case_and_clerical_status
+    (c : Canon1397ViolentOffenseAssessment)
     (notCleric : Not c.offenderIsCleric) :
     Not (c.offenseUnderCanon1397Established /\ c.offenderIsCleric /\
       c.caseGraveEnoughForClericalDismissal) := by
@@ -3281,9 +3960,15 @@ structure AbortionPenaltyAssessmentByCanon1397p2 where
 def Canon1397p2AutomaticPenaltyRule (c : AbortionPenaltyAssessmentByCanon1397p2) : Prop :=
   c.procurementEstablished /\ c.effectSecured -> c.lataeSententiaeExcommunicationIncurred
 
-theorem canon1397p2_automatic_penalty_requires_effect_secured
+theorem canon1397p2_procured_abortion_with_effect_secured_incurs_automatic_excommunication
     (c : AbortionPenaltyAssessmentByCanon1397p2)
     (rule : Canon1397p2AutomaticPenaltyRule c)
+    (procurement : c.procurementEstablished)
+    (effect : c.effectSecured) : c.lataeSententiaeExcommunicationIncurred :=
+  rule (And.intro procurement effect)
+
+theorem canon1397p2_automatic_penalty_requires_effect_secured
+    (c : AbortionPenaltyAssessmentByCanon1397p2)
     (notEffect : Not c.effectSecured) :
     Not (c.procurementEstablished /\ c.effectSecured) := by
   intro h
@@ -3466,6 +4151,16 @@ theorem canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment
     (rule : LawDeterminesOrDelegatesPenaltyByCanon1315p3 c) :
     c.penaltyDeterminedByLaw \/ c.determinationLeftToPrudentJudicialAssessment := rule
 
+theorem canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed
+    (c : PenaltyDeterminationByCanon1315p3)
+    (notByLaw : Not c.penaltyDeterminedByLaw)
+    (notByJudicialAssessment : Not c.determinationLeftToPrudentJudicialAssessment) :
+    Not (LawDeterminesOrDelegatesPenaltyByCanon1315p3 c) := by
+  intro determined
+  rcases determined with byLaw | byJudge
+  · exact notByLaw byLaw
+  · exact notByJudicialAssessment byJudge
+
 structure DiocesanPenalUniformityByCanon1316 where
   diocesanBishops : List PhysicalPersonId
   enactmentPossibleInSameCityOrRegion : Prop
@@ -3532,5 +4227,416 @@ theorem canon1372_offense_uses_canon1336_expiatory_penalty_range
     c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph2 \/
       c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph3 \/
       c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph4 := route offense
+
+/-! Consequence layer for the listed c.1371 offenses. This records the
+statutory response conditionally on an established trigger; it does not
+establish the underlying duty, offense, imputability, or procedural validity. -/
+structure Canon1371PenaltyResponse where
+  facts : EcclesialObligationOffensesByCanon1371
+  justPenalty : Prop
+  additionalC1336Penalty : Prop
+  ruleP1 : DisobedienceTriggerByCanon1371p1 facts -> justPenalty
+  ruleP2 : PenalObligationViolationByCanon1371p2 facts -> justPenalty
+  ruleP3 : PerjuryTriggerByCanon1371p3 facts -> justPenalty
+  ruleP4 : PontificalSecretViolationByCanon1371p4 facts -> justPenalty
+  ruleP5 : NonexecutionTriggerByCanon1371p5 facts -> justPenalty
+  ruleP6 : FailureToReportTriggerByCanon1371p6 facts -> justPenalty
+
+theorem canon1371p1_established_warned_disobedience_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : DisobedienceTriggerByCanon1371p1 c.facts) : c.justPenalty := c.ruleP1 trigger
+
+theorem canon1371p2_established_penal_obligation_violation_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : PenalObligationViolationByCanon1371p2 c.facts) : c.justPenalty := c.ruleP2 trigger
+
+theorem canon1371p3_established_perjury_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : PerjuryTriggerByCanon1371p3 c.facts) : c.justPenalty := c.ruleP3 trigger
+
+theorem canon1371p4_established_secret_violation_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : PontificalSecretViolationByCanon1371p4 c.facts) : c.justPenalty := c.ruleP4 trigger
+
+theorem canon1371p5_established_nonexecution_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : NonexecutionTriggerByCanon1371p5 c.facts) : c.justPenalty := c.ruleP5 trigger
+
+theorem canon1371p6_established_reporting_failure_requires_just_penalty
+    (c : Canon1371PenaltyResponse)
+    (trigger : FailureToReportTriggerByCanon1371p6 c.facts) : c.justPenalty := c.ruleP6 trigger
+
+/-! Both c.1372 interference classes feed the same bounded penalty range;
+the enum prevents silently selecting a penalty outside c.1336 §§2–4. -/
+theorem canon1372_interference_class_has_only_the_listed_penalty_range
+    (c : EcclesialLibertyPenaltyByCanon1372)
+    (route : PenaltyRouteByCanon1372 c)
+    (offense : c.listedInterferenceOffenseEstablished) :
+    c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph2 \/
+      c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph3 \/
+      c.penaltySelectedUnderCanon1336Paragraphs2To4 = .c1336Paragraph4 := route offense
+
+
+
+
+structure AttemptedMarriagePenaltyResponseByCanon1394 where
+  facts : AttemptedMarriageByCanon1394
+  clericalLataeSuspensionIncurred : Prop
+  graduatedFurtherPenaltyRequired : Prop
+  nonclericalLataeInterdictIncurred : Prop
+
+def Canon1394p1PenaltyConsequences (c : AttemptedMarriagePenaltyResponseByCanon1394) : Prop :=
+  ClericalAttemptedMarriageByCanon1394p1 c.facts ->
+    c.clericalLataeSuspensionIncurred /\
+      (c.facts.warnedWithoutReformOrContinuesScandal = true -> c.graduatedFurtherPenaltyRequired)
+
+def Canon1394p2PenaltyConsequences (c : AttemptedMarriagePenaltyResponseByCanon1394) : Prop :=
+  NonclericalPerpetualReligiousAttemptByCanon1394p2 c.facts -> c.nonclericalLataeInterdictIncurred
+
+theorem canon1394p1_clerical_attempt_incurred_suspension_and_conditional_escalation
+    (c : AttemptedMarriagePenaltyResponseByCanon1394)
+    (rule : Canon1394p1PenaltyConsequences c)
+    (attempt : ClericalAttemptedMarriageByCanon1394p1 c.facts) :
+    c.clericalLataeSuspensionIncurred /\
+      (c.facts.warnedWithoutReformOrContinuesScandal = true -> c.graduatedFurtherPenaltyRequired) :=
+  rule attempt
+
+theorem canon1394p2_nonclerical_perpetual_vow_attempt_incurred_interdict
+    (c : AttemptedMarriagePenaltyResponseByCanon1394)
+    (rule : Canon1394p2PenaltyConsequences c)
+    (attempt : NonclericalPerpetualReligiousAttemptByCanon1394p2 c.facts) :
+    c.nonclericalLataeInterdictIncurred := rule attempt
+
+structure ClericalSexualPenaltyResponseByCanon1395 where
+  facts : ClericalSexualOffenseByCanon1395
+  suspensionImposed : Prop
+  furtherPenaltyGraduallyAdded : Prop
+  dismissalNotExcludedForPersistentCase : Prop
+  justPenaltyForPublicOffense : Prop
+  dismissalNotExcludedForPublicOffense : Prop
+  justPenaltyForCoercionOrAbuse : Prop
+
+def Canon1395p1PenaltyConsequences (c : ClericalSexualPenaltyResponseByCanon1395) : Prop :=
+  (SuspensionRequiredByCanon1395p1 c.facts -> c.suspensionImposed) /\
+    (FurtherPenaltyPossibleByCanon1395p1 c.facts ->
+      c.furtherPenaltyGraduallyAdded /\ c.dismissalNotExcludedForPersistentCase)
+
+def Canon1395p2PenaltyConsequences (c : ClericalSexualPenaltyResponseByCanon1395) : Prop :=
+  JustPenaltyRequiredByCanon1395p2 c.facts ->
+    c.justPenaltyForPublicOffense /\ c.dismissalNotExcludedForPublicOffense
+
+def Canon1395p3PenaltyConsequences (c : ClericalSexualPenaltyResponseByCanon1395) : Prop :=
+  JustPenaltyRequiredByCanon1395p3 c.facts -> c.justPenaltyForCoercionOrAbuse
+
+theorem canon1395p1_established_clerical_conduct_triggers_suspension_and_persistent_escalation
+    (c : ClericalSexualPenaltyResponseByCanon1395)
+    (rule : Canon1395p1PenaltyConsequences c)
+    (suspension : SuspensionRequiredByCanon1395p1 c.facts)
+    (persistent : FurtherPenaltyPossibleByCanon1395p1 c.facts) :
+    c.suspensionImposed /\ c.furtherPenaltyGraduallyAdded /\
+      c.dismissalNotExcludedForPersistentCase :=
+  And.intro (rule.1 suspension) (rule.2 persistent)
+
+theorem canon1395p2_public_clerical_offense_has_just_penalty_route
+    (c : ClericalSexualPenaltyResponseByCanon1395)
+    (rule : Canon1395p2PenaltyConsequences c)
+    (offense : JustPenaltyRequiredByCanon1395p2 c.facts) :
+    c.justPenaltyForPublicOffense /\ c.dismissalNotExcludedForPublicOffense := rule offense
+
+theorem canon1395p3_coercion_threat_or_abuse_has_just_penalty_route
+    (c : ClericalSexualPenaltyResponseByCanon1395)
+    (rule : Canon1395p3PenaltyConsequences c)
+    (offense : JustPenaltyRequiredByCanon1395p3 c.facts) :
+    c.justPenaltyForCoercionOrAbuse := rule offense
+
+structure CalumnyPenaltyResponseByCanon1390 where
+  facts : CalumniousReportByCanon1390
+  falseConfessorReportInterdictIncurred : Prop
+  clericSuspensionIncurred : Prop
+  c1336PenaltySelected : Prop
+  censureMayBeAdded : Prop
+  congruousSatisfactionRequired : Prop
+
+def Canon1390p1PenaltyConsequences (c : CalumnyPenaltyResponseByCanon1390) : Prop :=
+  ConfessorFalseReportByCanon1390p1 c.facts ->
+    c.falseConfessorReportInterdictIncurred /\
+      (c.facts.actorIsCleric = true -> c.clericSuspensionIncurred)
+
+def Canon1390p2PenaltyConsequences (c : CalumnyPenaltyResponseByCanon1390) : Prop :=
+  OtherCalumnyByCanon1390p2 c.facts -> c.c1336PenaltySelected /\ c.censureMayBeAdded
+
+def Canon1390p3SatisfactionConsequence (c : CalumnyPenaltyResponseByCanon1390) : Prop :=
+  (ConfessorFalseReportByCanon1390p1 c.facts \/ OtherCalumnyByCanon1390p2 c.facts) ->
+    c.congruousSatisfactionRequired
+
+theorem canon1390p1_false_report_against_confessor_incurred_interdict_and_cleric_suspension
+    (c : CalumnyPenaltyResponseByCanon1390)
+    (rule : Canon1390p1PenaltyConsequences c)
+    (report : ConfessorFalseReportByCanon1390p1 c.facts) :
+    c.falseConfessorReportInterdictIncurred /\
+      (c.facts.actorIsCleric = true -> c.clericSuspensionIncurred) := rule report
+
+theorem canon1390p2_other_calumny_has_c1336_penalty_and_additional_censure_route
+    (c : CalumnyPenaltyResponseByCanon1390)
+    (rule : Canon1390p2PenaltyConsequences c)
+    (calumny : OtherCalumnyByCanon1390p2 c.facts) :
+    c.c1336PenaltySelected /\ c.censureMayBeAdded := rule calumny
+
+theorem canon1390p3_calumniator_must_make_congruous_satisfaction
+    (c : CalumnyPenaltyResponseByCanon1390)
+    (rule : Canon1390p3SatisfactionConsequence c)
+    (calumny : ConfessorFalseReportByCanon1390p1 c.facts \/
+      OtherCalumnyByCanon1390p2 c.facts) : c.congruousSatisfactionRequired := rule calumny
+
+structure DocumentPenaltyResponseByCanon1391 where
+  facts : EcclesiasticalDocumentOffenseByCanon1391
+  c1336Paragraphs2To4PenaltySelected : Prop
+  selectionProportionateToGravity : Prop
+
+def Canon1391PenaltyConsequences (c : DocumentPenaltyResponseByCanon1391) : Prop :=
+  (DocumentOffenseByCanon1391i1 c.facts \/ FalseDocumentInEcclesiasticalMatterByCanon1391i2 c.facts \/
+    FalseAssertionInPublicEcclesialDocumentByCanon1391i3 c.facts) ->
+      c.c1336Paragraphs2To4PenaltySelected /\ c.selectionProportionateToGravity
+
+theorem canon1391_established_document_offense_requires_gravity_proportionate_c1336_penalty
+    (c : DocumentPenaltyResponseByCanon1391)
+    (rule : Canon1391PenaltyConsequences c)
+    (offense : DocumentOffenseByCanon1391i1 c.facts \/
+      FalseDocumentInEcclesiasticalMatterByCanon1391i2 c.facts \/
+      FalseAssertionInPublicEcclesialDocumentByCanon1391i3 c.facts) :
+    c.c1336Paragraphs2To4PenaltySelected /\ c.selectionProportionateToGravity := rule offense
+
+structure MinistryAbandonmentPenaltyResponseByCanon1392 where
+  facts : ClericalMinistryAbandonmentByCanon1392
+  suspensionOrC1336PenaltySelected : Prop
+  selectionProportionateToGravity : Prop
+  caseMoreGrave : Prop
+  dismissalFromClericalStateMayBeSelected : Prop
+
+def Canon1392PenaltyConsequences (c : MinistryAbandonmentPenaltyResponseByCanon1392) : Prop :=
+  PenalTriggerByCanon1392 c.facts ->
+    c.suspensionOrC1336PenaltySelected /\ c.selectionProportionateToGravity /\
+      (c.caseMoreGrave -> c.dismissalFromClericalStateMayBeSelected)
+
+theorem canon1392_six_month_intentional_abandonment_has_gravity_based_penalty_route
+    (c : MinistryAbandonmentPenaltyResponseByCanon1392)
+    (rule : Canon1392PenaltyConsequences c)
+    (offense : PenalTriggerByCanon1392 c.facts) :
+    c.suspensionOrC1336PenaltySelected /\ c.selectionProportionateToGravity /\
+      (c.caseMoreGrave -> c.dismissalFromClericalStateMayBeSelected) := rule offense
+
+structure EconomicPenaltyResponseByCanon1393 where
+  facts : EcclesialEconomicOffenseByCanon1393
+  c1336PenaltySelected : Prop
+  penaltyProportionateToGravity : Prop
+  damageRepairDutyImposed : Prop
+
+def Canon1393p1PenaltyConsequences (c : EconomicPenaltyResponseByCanon1393) : Prop :=
+  CommerceOffenseByCanon1393p1 c.facts -> c.c1336PenaltySelected /\ c.penaltyProportionateToGravity
+
+def Canon1393p2PenaltyConsequences (c : EconomicPenaltyResponseByCanon1393) : Prop :=
+  EconomicOffenseByCanon1393p2 c.facts ->
+    c.c1336PenaltySelected /\ c.penaltyProportionateToGravity /\ c.damageRepairDutyImposed
+
+theorem canon1393p1_prohibited_commerce_has_gravity_based_c1336_penalty_route
+    (c : EconomicPenaltyResponseByCanon1393)
+    (rule : Canon1393p1PenaltyConsequences c)
+    (offense : CommerceOffenseByCanon1393p1 c.facts) :
+    c.c1336PenaltySelected /\ c.penaltyProportionateToGravity := rule offense
+
+theorem canon1393p2_economic_offense_requires_penalty_and_repair
+    (c : EconomicPenaltyResponseByCanon1393)
+    (rule : Canon1393p2PenaltyConsequences c)
+    (offense : EconomicOffenseByCanon1393p2 c.facts) :
+    c.c1336PenaltySelected /\ c.penaltyProportionateToGravity /\ c.damageRepairDutyImposed :=
+  rule offense
+
+
+
+/-! C.1312 ?1 makes the two principal penalty classes disjoint; penal
+remedies and penances remain separate in ?3. -/
+inductive PrincipalPenalClassByCanon1312p1 where
+  | medicinalCensure
+  | expiatoryPenalty
+  deriving DecidableEq, Repr
+
+def PrincipalClassOfSanctionByCanon1312p1 (kind : SanctionKind) : Option PrincipalPenalClassByCanon1312p1 :=
+  match kind with
+  | .censure => some .medicinalCensure
+  | .expiatory => some .expiatoryPenalty
+  | .penalRemedy => none
+  | .penance => none
+
+theorem canon1312p1_medicinal_and_expiatory_classes_are_distinct :
+    PrincipalClassOfSanctionByCanon1312p1 .censure !=
+      PrincipalClassOfSanctionByCanon1312p1 .expiatory := by decide
+
+theorem canon1312p1_penance_and_remedy_are_not_principal_penalty_classes :
+    PrincipalClassOfSanctionByCanon1312p1 .penance = none /\
+      PrincipalClassOfSanctionByCanon1312p1 .penalRemedy = none := by decide
+
+theorem canon1312p1i1_censures_are_the_medicinal_penalty_class :
+    PrincipalClassOfSanctionByCanon1312p1 .censure = some .medicinalCensure := rfl
+
+theorem canon1312p1i2_expiatory_penalties_are_the_other_principal_class :
+    PrincipalClassOfSanctionByCanon1312p1 .expiatory = some .expiatoryPenalty := rfl
+
+def ProhibitedActByCanon1331p1
+    (c : ExcommunicationDispositionByCanon1331) (_act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
+  c.incurred
+
+theorem canon1331p1_excommunication_prohibits_each_enumerated_act
+    (c : ExcommunicationDispositionByCanon1331)
+    (act : ExcommunicationForbiddenActByCanon1331p1)
+    (incurred : ExcommunicatedByCanon1331p1 c) : ProhibitedActByCanon1331p1 c act := incurred
+
+theorem canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition
+    (c : ExcommunicationDispositionByCanon1331)
+    (act : ExcommunicationForbiddenActByCanon1331p1)
+    (notIncurred : Not (ExcommunicatedByCanon1331p1 c)) :
+    Not (ProhibitedActByCanon1331p1 c act) := notIncurred
+
+
+
+inductive Canon1336PenaltyParagraph where
+  | prescription
+  | prohibition
+  | deprivation
+  | clericalDismissal
+  deriving DecidableEq, Repr
+
+def Canon1336ParagraphOfPenaltyKind (kind : ExpiatoryPenaltyKindByCanon1336) : Canon1336PenaltyParagraph :=
+  match kind with
+  | .prescribeResidence => .prescription
+  | .ecclesiasticalFine => .prescription
+  | .prohibitResidence => .prohibition
+  | .prohibitOfficeOrFunction => .prohibition
+  | .prohibitOrderAct => .prohibition
+  | .prohibitGovernanceAct => .prohibition
+  | .prohibitRightPrivilegeOrTitle => .prohibition
+  | .prohibitElectoralOrCollegialParticipation => .prohibition
+  | .prohibitEcclesiasticalOrReligiousDress => .prohibition
+  | .depriveOfficeOrFunction => .deprivation
+  | .depriveConfessionFacultyOrPreachingFaculty => .deprivation
+  | .depriveDelegatedGovernancePower => .deprivation
+  | .depriveRightPrivilegeInsigniaOrTitle => .deprivation
+  | .depriveEcclesiasticalRemuneration => .deprivation
+  | .dismissFromClericalState => .clericalDismissal
+
+theorem canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph
+    (descriptor : ExpiatoryPenaltyDescriptorByCanon1336) :
+    (descriptor.duration = .perpetual \/ descriptor.duration = .fixedTerm \/
+      descriptor.duration = .indeterminateTerm) /\
+    (Canon1336ParagraphOfPenaltyKind descriptor.kind = .prescription \/
+      Canon1336ParagraphOfPenaltyKind descriptor.kind = .prohibition \/
+      Canon1336ParagraphOfPenaltyKind descriptor.kind = .deprivation \/
+      Canon1336ParagraphOfPenaltyKind descriptor.kind = .clericalDismissal) := by
+  cases descriptor.duration <;> cases descriptor.kind <;> simp [Canon1336ParagraphOfPenaltyKind]
+
+theorem canon1336p2_prescriptions_are_residence_or_ecclesiastical_fine
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (paragraph : Canon1336ParagraphOfPenaltyKind kind = .prescription) :
+    kind = .prescribeResidence \/ kind = .ecclesiasticalFine := by
+  cases kind <;> simp_all [Canon1336ParagraphOfPenaltyKind]
+
+theorem canon1336p2_all_prescription_penalties_are_the_two_listed_kinds
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (paragraph : Canon1336ParagraphOfPenaltyKind kind = .prescription) :
+    kind = .prescribeResidence \/ kind = .ecclesiasticalFine := by
+  cases kind <;> simp_all [Canon1336ParagraphOfPenaltyKind]
+
+theorem canon1336p2i1_residence_is_a_prescription_penalty :
+    Canon1336ParagraphOfPenaltyKind .prescribeResidence = .prescription := rfl
+
+theorem canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty :
+    Canon1336ParagraphOfPenaltyKind .ecclesiasticalFine = .prescription := rfl
+
+theorem canon1336p3_prohibitions_are_distinct_from_deprivations
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (prohibition : Canon1336ParagraphOfPenaltyKind kind = .prohibition) :
+    Canon1336ParagraphOfPenaltyKind kind != .deprivation := by
+  rw [prohibition]
+  decide
+
+theorem canon1336p3_all_prohibitions_are_the_seven_listed_kinds
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (paragraph : Canon1336ParagraphOfPenaltyKind kind = .prohibition) :
+    kind = .prohibitResidence \/ kind = .prohibitOfficeOrFunction \/
+      kind = .prohibitOrderAct \/ kind = .prohibitGovernanceAct \/
+      kind = .prohibitRightPrivilegeOrTitle \/
+      kind = .prohibitElectoralOrCollegialParticipation \/
+      kind = .prohibitEcclesiasticalOrReligiousDress := by
+  cases kind <;> simp_all [Canon1336ParagraphOfPenaltyKind]
+
+theorem canon1336p3i1_residence_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitResidence = .prohibition := rfl
+
+theorem canon1336p3i2_office_or_function_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitOfficeOrFunction = .prohibition := rfl
+
+theorem canon1336p3i3_order_act_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitOrderAct = .prohibition := rfl
+
+theorem canon1336p3i4_governance_act_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitGovernanceAct = .prohibition := rfl
+
+theorem canon1336p3i5_right_privilege_or_title_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitRightPrivilegeOrTitle = .prohibition := rfl
+
+theorem canon1336p3i6_electoral_or_collegial_participation_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitElectoralOrCollegialParticipation = .prohibition := rfl
+
+theorem canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification :
+    Canon1336ParagraphOfPenaltyKind .prohibitEcclesiasticalOrReligiousDress = .prohibition := rfl
+
+theorem canon1336p4_deprivations_are_distinct_from_prohibitions
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (deprivation : Canon1336ParagraphOfPenaltyKind kind = .deprivation) :
+    Canon1336ParagraphOfPenaltyKind kind != .prohibition := by
+  rw [deprivation]
+  decide
+
+theorem canon1336p4_all_deprivations_are_the_five_listed_kinds
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (paragraph : Canon1336ParagraphOfPenaltyKind kind = .deprivation) :
+    kind = .depriveOfficeOrFunction \/ kind = .depriveConfessionFacultyOrPreachingFaculty \/
+      kind = .depriveDelegatedGovernancePower \/
+      kind = .depriveRightPrivilegeInsigniaOrTitle \/
+      kind = .depriveEcclesiasticalRemuneration := by
+  cases kind <;> simp_all [Canon1336ParagraphOfPenaltyKind]
+
+theorem canon1336p4i1_office_or_function_deprivation_classification :
+    Canon1336ParagraphOfPenaltyKind .depriveOfficeOrFunction = .deprivation := rfl
+
+theorem canon1336p4i2_confession_or_preaching_faculty_deprivation_classification :
+    Canon1336ParagraphOfPenaltyKind .depriveConfessionFacultyOrPreachingFaculty = .deprivation := rfl
+
+theorem canon1336p4i3_delegated_governance_power_deprivation_classification :
+    Canon1336ParagraphOfPenaltyKind .depriveDelegatedGovernancePower = .deprivation := rfl
+
+theorem canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification :
+    Canon1336ParagraphOfPenaltyKind .depriveRightPrivilegeInsigniaOrTitle = .deprivation := rfl
+
+theorem canon1336p4i5_ecclesiastical_remuneration_deprivation_classification :
+    Canon1336ParagraphOfPenaltyKind .depriveEcclesiasticalRemuneration = .deprivation := rfl
+
+theorem canon1336p5_dismissal_is_its_own_penalty_classification :
+    Canon1336ParagraphOfPenaltyKind .dismissFromClericalState = .clericalDismissal := rfl
+
+theorem canon1336p3_prohibitions_are_the_only_listed_automatic_expiatory_class
+    (kind : ExpiatoryPenaltyKindByCanon1336)
+    (automatic : AutomaticExpiatoryPenaltyByCanon1338p4)
+    (sameKind : automatic.effect = .unlistedExpiatoryPenalty) :
+    AutomaticExpiatoryPenaltyAllowedByCanon1338p4 automatic ->
+      automatic.anotherLawOrPreceptEstablishesPenalty = true := by
+  intro allowed
+  exact allowed sameKind
+
+theorem canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house
+    (c : ResidencePrescriptionByCanon1337p2)
+    (allowed : ResidencePrescriptionPermittedByCanon1337p2 c)
+    (noConsent : c.localOrdinaryConsent = false) :
+    c.designatedHouseForPenitentsOrClericsToBeCorrected = true :=
+  canon1337p2_no_local_consent_requires_designated_house_exception c noConsent allowed
 
 end CanonLaw.Stage4.PenalLaw

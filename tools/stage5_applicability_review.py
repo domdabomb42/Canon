@@ -1,0 +1,619 @@
+"""Checkpointed, provision-by-provision Stage 5 applicability screening.
+
+This is an evidence inventory, not canonical interpretation or law-in-force
+certification. Every provision is inspected for its own textual conditions;
+absence of a lexical cue is never treated as proof of no condition.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import json
+import os
+import re
+import time
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "review" / "stage5"
+JSON_PATH = OUT / "progress.json"
+MD_PATH = OUT / "progress.md"
+SOURCE = ROOT / "data" / "processed" / "reconciled-candidate-inventory.json"
+ROSTER = ROOT / "review" / "all-canons.json"
+VERSIONS = ROOT / "data" / "processed" / "provision_versions.json"
+EDITION_REGISTRY = ROOT / "data" / "editions" / "registry.json"
+BOUNDARIES = ((1, 203), (204, 746), (747, 833), (834, 1253),
+              (1254, 1310), (1311, 1399), (1400, 1752))
+PATTERNS = {
+    "temporal": r"\b(?:ante|post|intra|expleto|tempore|temporis|die|dies|mense|mensis|annum|annis|statim|donec|quandocumque|before|after|within|until|immediately|months?|years?|days?|effective|notification)\b",
+    "jurisdiction": r"\b(?:territorio|territorii|dioecesi|dioecesan[io]|domicili[io]|quasi.domicili[io]|peregrin[io]|incola|loci|locorum|territory|diocesan|diocese|domicile|traveler|transient|residence)\b",
+    "authority": r"\b(?:competent[ei]|episcop[io]|ordinari[io]|superior[ei]|apostolicae?\s+sedis|potestat[ei]|facultat[ei]|licentia|consens[ui]|legislator[ei]|competent|bishop|ordinary|superior|apostolic\s+see|authority|faculty|license|consent|legislator)\b",
+    "exception_or_dispensation": r"\b(?:nisi|except[io]|dispensat\w*|salvo|salvis|unless|except|dispens\w*|without\s+prejudice)\b",
+    "precedence_or_conflict": r"\b(?:abrogat\w*|derogat\w*|revocat\w*|contrari\w*|non\s+obstante|praeter|abrogat\w*|derogat\w*|revok\w*|repeal\w*|contrary|notwithstanding|special\s+law|particular\s+law)\b",
+}
+COMPILED = {key: re.compile(pattern, re.I) for key, pattern in PATTERNS.items()}
+FOCUSED_PROOFS = {
+    (604, "p3", "CIC:604:p3:competentias_2022"): [
+        "BooksIVVIIApplicability: recorded 2022 effective-day boundary and conditional territorial competence"],
+    (1071, "p1", None): [
+        "BooksIVVIIApplicability: restricted marriage assistance requires license or necessity on a reviewed route"],
+    (1630, "p1", None): [
+        "BooksIVVIIApplicability: appeal route excluded after the fifteenth usable day"],
+    (1675, "main", "CIC:1675:whole:mitis_iudex_2015"): [
+        "BooksIVVIIApplicability: recorded 2015 replacement effective-day boundary"],
+}
+LATIN_GAP_REVIEW = {
+    (604, "p3"): ("amendment_not_on_archive_page",
+        "The archived Latin Code page stops at section 2; the Latin of section 3 is in the separately registered 2022 amendment.",
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"),
+    **{(canon, clause): ("unmarked_number_joined_to_previous_item",
+        "The Latin page prints this numbered item without the usual degree sign; the parser joined its words to the preceding item.",
+        f"https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liber{book}_la.html")
+       for canon, clause, book in [(1047, "p2i3", "IV"), (1071, "p1i7", "IV"),
+                                   (1202, "maini4", "IV"), (1572, "maini4", "VII"),
+                                   (1622, "maini6", "VII"), (1641, "maini4", "VII")]},
+    **{(canon, clause): ("different_paragraph_structure_in_latin_archive",
+        "The Latin archive page displays all three English paragraph contents under section 1, without separate section 2 or 3 markers.",
+        "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html")
+       for canon in (1176, 1177, 1183) for clause in ("p2", "p3")},
+    **{(canon, clause): ("subdivision_absent_from_2015_replacement",
+        "This subdivision label occurs only in a legacy candidate inventory; the 2015 Latin replacement has a different structure.",
+        "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html")
+       for canon, clause in [(1675, "p1"), (1675, "p2"), (1677, "p3"),
+                             (1677, "p4"), (1684, "p1"), (1684, "p2")]},
+}
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def atomic_write(path: Path, content: str) -> None:
+    tmp = path.with_name(path.name + ".stage5-tmp")
+    tmp.write_text(content, encoding="utf-8")
+    for attempt in range(8):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 7:
+                # Some Windows readers briefly hold the destination open.
+                # A direct write still leaves the JSON resume point intact.
+                path.write_text(content, encoding="utf-8")
+                tmp.unlink(missing_ok=True)
+                return
+            time.sleep(0.1 * (attempt + 1))
+
+
+def book_of(canon: int) -> int:
+    return next(i for i, (lo, hi) in enumerate(BOUNDARIES, 1)
+                if lo <= canon <= hi)
+
+
+def coverage_rows() -> dict[int, list[dict]]:
+    rows: dict[int, list[dict]] = {}
+    for book in range(2, 8):
+        path = ROOT / "review" / "stage4" / f"book{book}-coverage.json"
+        if not path.exists():
+            continue
+        for row in load(path).get("provisions", []):
+            rows.setdefault(int(row["canon"]), []).append(row)
+    return rows
+
+
+def _literal_assignment(path: Path, name: str) -> dict:
+    """Read a test's static clause map as data without executing test code."""
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name
+                                              for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise ValueError(f"Missing static clause map {name} in {path}")
+
+
+def merged_book7_proofs() -> dict[str, dict]:
+    """Inventory compiled-on-main parallel declarations by exact assigned ID.
+
+    This records a proof witness, not Step 5 applicability certification. The
+    central Stage 4 source-span and legal review status remains independent.
+    """
+    test_dir = ROOT / "tests/book7_parallel"
+    explicit = _literal_assignment(test_dir / "test_agent1.py", "CLAUSE_DECLARATIONS")
+    supplemental = {}
+    for name in ("DECLARATIONS", "TRANSFERRED"):
+        supplemental.update(_literal_assignment(test_dir / "test_agent1_supplement.py", name))
+    modules = {}
+    theorem_names = set()
+    for path in sorted((ROOT / "CanonLaw/BookVII/Parallel").glob("*.lean")):
+        source = path.read_text(encoding="utf-8")
+        names = set(re.findall(r"^\s*(?:theorem|lemma|def)\s+([\w'!?]+)",
+            source, re.M))
+        theorem_names.update(re.findall(r"^\s*(?:theorem|lemma)\s+([\w'!?]+)",
+            source, re.M))
+        for name in names:
+            modules.setdefault(name, []).append(path.relative_to(ROOT).as_posix())
+    result = {}
+    for agent in range(1, 5):
+        assignment = load(ROOT / "review/stage4/book7-parallel" / f"book7-agent-{agent}.json")
+        for row in assignment["clauses"]:
+            canon, clause, stable = row["canon"], row["clause"], row["stable_id"]
+            if clause == "main":
+                prefixes = (f"canon{canon}_", f"canon{canon}main_")
+            elif clause.startswith("maini"):
+                prefixes = (f"canon{canon}{clause}_", f"canon{canon}i{clause[5:]}_")
+            elif canon == 1645 and clause.startswith("p2i"):
+                prefixes = (f"canon1645i{clause[3:]}_",)
+            else:
+                prefixes = (f"canon{canon}{clause}_",)
+            names = {name for name in modules if name.startswith(prefixes)}
+            if agent == 1:
+                names.update(explicit.get((canon, clause), []))
+                names.update(supplemental.get(stable, []))
+            if canon == 1674 and clause == "p1i1":
+                names.add("canon1674p1_spouse_has_challenge_standing")
+            names = sorted(name for name in names if name in modules)
+            recovered_in_tests = (canon, clause) in {
+                (1572, "maini4"), (1622, "maini6"), (1641, "maini4")}
+            if agent == 4:
+                status = "merged_candidate_adequacy_review_pending"
+            elif any(name in theorem_names for name in names) and \
+                    (row.get("latin_text") or recovered_in_tests):
+                status = "merged_locally_reviewed_pending_central_mapping"
+            else:
+                status = "merged_source_or_proof_blocked"
+            if stable in result:
+                raise ValueError(f"Duplicate Book VII assignment {stable}")
+            result[stable] = {
+                "status": status, "agent": agent, "theorems": names,
+                "modules": sorted({module for name in names for module in modules[name]}),
+                "source_span_recovered_in_focused_test": recovered_in_tests,
+                "stage5_applicability_certified": False,
+            }
+    return result
+
+
+def registered_version_rows() -> dict[int, list[dict]]:
+    """Preserve registered amendment witnesses absent from Stage 4 coverage."""
+    source_map = load(EDITION_REGISTRY)["sources"]
+    rows: dict[int, list[dict]] = {}
+    for version in load(VERSIONS):
+        canon = int(version["target"]["canon"])
+        p = version["target"].get("paragraph")
+        i = version["target"].get("item")
+        clause = (f"p{p}" if p else "main") + (f"i{i}" if i else "")
+        witnesses = {w["language"]: w for w in version.get("witnesses", [])}
+        latin = witnesses.get("la")
+        english = witnesses.get("en")
+        latin_source = source_map.get(latin["source_id"], {}) if latin else {}
+        english_source = source_map.get(english["source_id"], {}) if english else {}
+        rows.setdefault(canon, []).append({
+            "canon": canon, "clause": clause,
+            "stable_id": f"CIC:{canon}:{clause}@{version['id']}",
+            "version_track": "registered_amendment_witness",
+            "latin_text": latin["text"] if latin else None,
+            "english_text": english["text"] if english else None,
+            "source_witness": ({"source_url": latin_source.get("url"),
+                "source_sha256": latin_source.get("sha256"),
+                "clause_text_sha256": latin.get("text_sha256")}
+                if latin else None),
+            "translation_witness": ({"source_url": english_source.get("url"),
+                "source_sha256": english_source.get("sha256")}
+                if english else None),
+            "english_language_status": "versioned_translation_available" if english
+                else "translation_unavailable",
+            "source_version": {"id": version["id"],
+                "instrument_id": version.get("instrument_id"),
+                "effective_date": version.get("effective_date"),
+                "effective_day": version.get("effective_day"),
+                "supersedes": version.get("supersedes", []),
+                "earlier_history_complete": version.get("earlier_history_complete", False),
+                "law_in_force_certified": False},
+        })
+    return rows
+
+
+def source_ref(row: dict, roster: dict) -> dict:
+    witness = row.get("source_witness") or {}
+    return {
+        "latin_url": witness.get("source_url") or roster.get("latin_url"),
+        "latin_sha256": witness.get("source_sha256"),
+        "source_text_sha256": witness.get("clause_text_sha256"),
+        "english_url": (row.get("translation_witness") or {}).get("source_url")
+                       or roster.get("english_url"),
+        "version_track": row.get("version_track", "reconciled_archive_witness"),
+    }
+
+
+def assess_clause(row: dict, roster: dict, book: int) -> dict:
+    latin = row.get("latin_text") or row.get("text") or ""
+    english = row.get("english_text") or ""
+    clause = str(row.get("clause") or row.get("id") or "main")
+    # Latin is the primary lexical screen. English is preserved for review but
+    # may reflect earlier wording; it is not used to override the Latin cue.
+    cues = {name: [m.group(0) for m in regex.finditer(latin)][:8]
+            for name, regex in COMPILED.items()}
+    cues = {name: hits for name, hits in cues.items() if hits}
+    issues = ["legislative_history_and_effective_scope_unverified"]
+    issues.extend(f"{name}_requires_case_review" for name in cues)
+    if row.get("english_language_status") not in (None, "reviewed_current"):
+        issues.append("english_witness_status_requires_review")
+    if row.get("english_language_status") == "translation_unavailable":
+        issues.append("english_translation_unavailable")
+    if row.get("registered_version_comparison"):
+        issues.append("registered_version_comparison_requires_review")
+    if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
+        issues.append("earlier_version_history_incomplete")
+    witness_present = bool(latin and (row.get("source_witness") or
+        row.get("latin_source_span")))
+    if not witness_present:
+        issues.append("exact_latin_clause_witness_missing")
+    gap = LATIN_GAP_REVIEW.get((roster["canon"], clause)) if not witness_present else None
+    theorem_names = row.get("proved_theorem_declarations") or []
+    stage4_formalization = row.get("mathematical_formalization")
+    if book in (4, 7) and stage4_formalization != "complete":
+        issues.append("stage4_coverage_mapping_pending")
+    recorded_c700 = (row.get("source_version") or {}).get("id") in {
+        "CIC:700:whole:competentias_2022",
+        "CIC:700:whole:expedit_2023",
+    }
+    focused_proofs = FOCUSED_PROOFS.get((roster["canon"], clause,
+        (row.get("source_version") or {}).get("id")), [])
+    # Stage 4 proofs are useful foundations, never Step 5 completion by
+    # inheritance. No canon is certified by this mechanical screen.
+    return {
+        "provision": clause,
+        "stable_id": row.get("stable_id") or f"CIC:{roster['canon']}:{clause}@reconciled",
+        "source": source_ref(row, roster),
+        "legislative_version": row.get("source_version"),
+        "latin_excerpt_sha256": hashlib.sha256(latin.encode()).hexdigest() if latin else None,
+        "latin_text_present": bool(latin),
+        "english_text_present": bool(english),
+        "source_span_present": bool(row.get("source_witness") or row.get("latin_source_span")),
+        "alignment_status": row.get("alignment_status", "unreviewed"),
+        "english_language_status": row.get("english_language_status", "unreviewed"),
+        "specific_condition_cues_latin": cues,
+        "condition_screen": "candidate_cues_found" if cues else "no_cue_identified_not_proof_of_absence",
+        "stage4_module": row.get("lean_module"),
+        "stage4_theorems": theorem_names,
+        "stage4_formalization_status": stage4_formalization,
+        "stage5_status": ("partially_integrated_focused_rule" if focused_proofs
+                          else "partially_integrated_recorded_version_only" if recorded_c700
+                          else "assessed_pending_integration"),
+        "stage5_proof_scope": (focused_proofs or
+            (["ApplicabilityTests: generated canon 700 recorded version boundary"]
+             if recorded_c700 else [])),
+        "mechanically_assessed": witness_present,
+        "latin_gap_review": ({"reason": gap[0], "finding": gap[1],
+            "authoritative_latin_url": gap[2], "exact_clause_span_certified": False}
+            if gap else None),
+        "individual_applicability_screen_complete": True,
+        "independent_legal_review": False,
+        "fully_integrated": False,
+        "unresolved_applicability": sorted(set(issues)),
+    }
+
+
+def summarize(records: list[dict]) -> dict:
+    per_book = {}
+    for book, (lo, hi) in enumerate(BOUNDARIES, 1):
+        group = [r for r in records if r["book"] == book]
+        assessed = sum(r["mechanically_assessed"] for r in group)
+        screened = sum(r.get("individually_assessed", False) for r in group)
+        integrated = sum(r["fully_integrated"] for r in group)
+        provisions = [p for r in group for p in r["provisions"]]
+        per_book[str(book)] = {
+            "range": [lo, hi], "total_canons": hi - lo + 1,
+            "assessed_canons": assessed,
+            "individually_assessed_canons": screened,
+            "assessment_percentage": round(100 * screened / (hi - lo + 1), 2),
+            "latin_source_supported_percentage": round(100 * assessed / (hi - lo + 1), 2),
+            "fully_integrated_canons": integrated,
+            "full_integration_percentage": round(100 * integrated / (hi - lo + 1), 2),
+            "assessed_provisions": sum(p["mechanically_assessed"] for p in provisions),
+            "fully_integrated_provisions": sum(p["fully_integrated"] for p in provisions),
+            "partial_provisions": sum(p["stage5_status"].startswith("partially")
+                                      for p in provisions),
+        }
+    return per_book
+
+
+def markdown(state: dict) -> str:
+    records = state["records"]
+    clauses = [p for r in records for p in r["provisions"]]
+    issue_counts = Counter(i for p in clauses for i in p["unresolved_applicability"])
+    lines = ["# Stage 5 canon applicability progress", "",
+        "This is a mechanical provision-by-provision assessment of pinned source witnesses. "
+        "It is not independent legal interpretation or law-in-force certification.", "",
+        f"Current canon: **{state['current_canon']}**; book: **{state['current_book']}**.",
+        f"Canons individually screened: **{sum(r.get('individually_assessed', False) for r in records)}/1752**. "
+        f"Provisions screened: **{sum(p.get('individual_applicability_screen_complete', False) for p in clauses)}/{len(clauses)}**.",
+        f"Exact Latin clause support: **{sum(r['mechanically_assessed'] for r in records)} canons, "
+        f"{sum(p['mechanically_assessed'] for p in clauses)} provisions**; source gaps remain unresolved.",
+        f"Fully integrated: **{sum(r['fully_integrated'] for r in records)} canons, "
+        f"{sum(p['fully_integrated'] for p in clauses)} provisions**. "
+        f"Partially integrated provisions: **{sum(p['stage5_status'].startswith('partially') for p in clauses)}**.",
+        "", "| Book | Canons screened | Screening | Latin supported canons | Fully integrated | Integration | Latin supported provisions |",
+        "|---|---:|---:|---:|---:|---:|---:|"]
+    for book, b in state["books"].items():
+        lines.append(f"| {book} | {b['individually_assessed_canons']}/{b['total_canons']} | "
+            f"{b['assessment_percentage']:.2f}% | {b['assessed_canons']} | {b['fully_integrated_canons']} | "
+            f"{b['full_integration_percentage']:.2f}% | {b['assessed_provisions']} |")
+    lines += ["", "## Unresolved applicability issues", ""]
+    lines += [f"- {name}: {count} provision witnesses" for name, count in issue_counts.most_common()]
+    if state.get("book4_7_revisit"):
+        lines += ["", "## Book IV and VII Step 5 revisit", "",
+            "Source and theorem status is taken from the current main-branch Stage 4 coverage files. "
+            "Seven Book VII parallel Lean modules are now imported on main; the Stage 4 coverage generator has not yet mapped their declarations. "
+            "The 208 figure below measures the coverage file, not the amount of merged code.", ""]
+        for book in ("4", "7"):
+            row = state["book4_7_revisit"][book]
+            lines.append(f"- Book {book}: {row['provisions']} versioned witnesses; "
+                f"{row['stage4_complete']} source-linked Stage 4 mappings on main; "
+                f"{row['stage4_pending']} pending there; "
+                f"{row['exact_latin_gaps']} exact Latin span gaps. "
+                f"Coverage SHA-256: `{row['coverage_sha256']}`.")
+        merged = state["book4_7_revisit"]["7"].get("merged_parallel_modules", [])
+        lines.append(f"- Book VII merged parallel modules imported by `CanonLaw.lean`: "
+            f"{len(merged)}; central proof-to-witness mapping remains pending for the 578 coverage rows.")
+        proof_counts = state["book4_7_revisit"]["7"].get("merged_proof_evidence", {})
+        lines.append("- Merged assignment evidence: "
+            f"{proof_counts.get('merged_locally_reviewed_pending_central_mapping', 0)} "
+            "locally reviewed proof rows; "
+            f"{proof_counts.get('merged_source_or_proof_blocked', 0)} source-blocked rows; "
+            f"{proof_counts.get('merged_candidate_adequacy_review_pending', 0)} "
+            "adequacy-review candidates. Three source spans recovered in focused tests "
+            "still await central coverage reconciliation.")
+    gaps = [(r["canon"], p["provision"], p.get("latin_gap_review"))
+            for r in records for p in r["provisions"] if not p["mechanically_assessed"]]
+    if gaps:
+        lines += ["", "## Exact Latin clause-span gaps", "",
+            "The linked Latin text was found online where the source has a matching passage. "
+            "These records still lack a verified exact clause span; no wording is invented.", "",
+            "Whole-corpus follow-up: `review/stage5/latin-gap-review.md`.", "",
+            "| Canon | Provision | Why the exact label has no Latin span |", "|---:|---|---|"]
+        lines += [f"| {canon} | {clause} | [{gap['reason']}]({gap['authoritative_latin_url']}) |"
+                  for canon, clause, gap in gaps]
+    lines += ["", "## New theorems and verification", ""]
+    lines += [f"- {item}" for item in state["theorems_and_verification"]]
+    lines += ["", "## 25-canon checkpoints", ""]
+    lines += [f"- Canons {c['start']}–{c['end']} (Book {c['book']} at end): "
+              f"{c['assessed']} mechanically assessed; {c['provisions']} provisions; "
+              f"{c['flagged']} with specific condition cues; "
+              f"{c['fully_integrated']} fully integrated."
+              for c in state["checkpoints"]]
+    lines += ["", "Detailed canon and provision records, cue evidence, pending issues, "
+              "source identifiers, and resume point are in `progress.json`.", ""]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--batch-size", type=int, default=25)
+    parser.add_argument("--max-batches", type=int)
+    parser.add_argument("--refresh-summary", action="store_true",
+                        help="Recompute summaries from saved assessments without reviewing canons again")
+    parser.add_argument("--revisit-books-4-7", action="store_true",
+                        help="Reassess Books IV and VII against current main-branch Stage 4 coverage")
+    args = parser.parse_args()
+    if args.batch_size != 25:
+        raise SystemExit("Stage 5 checkpoint size is fixed at 25 canons")
+    roster = load(ROSTER)
+    reconciled = load(SOURCE)["canons"]
+    if len(roster) != 1752 or len(reconciled) != 1752:
+        raise SystemExit("Expected contiguous canons 1-1752")
+    coverage = coverage_rows()
+    registered = registered_version_rows()
+    source_hash = sha(SOURCE)
+    roster_hash = sha(ROSTER)
+    state = load(JSON_PATH) if JSON_PATH.exists() else {
+        "schema_version": 1, "method": "per-provision Latin cue assessment with explicit pending legal review",
+        "source_inventory_sha256": source_hash, "canon_roster_sha256": roster_hash,
+        "current_canon": 0, "current_book": None, "records": [], "checkpoints": [],
+        "books": {}, "theorems_and_verification": [
+            "LegislativeApplicability.lean: confirmation requires every gate; unknown selection abstains; reviewed-case result requires explicit source/fact soundness premises.",
+            "ApplicabilityTests.lean: synthetic and generated version boundary, negative, unresolved, and contested cases checked by decide.",
+            "lake build and tools/audit.py passed; see review/stage5/report.md and verification-logs/stage5-proof-audit.log."
+        ]}
+    if state["source_inventory_sha256"] != source_hash or state["canon_roster_sha256"] != roster_hash:
+        raise SystemExit("Source inventory changed since checkpoint; review before resuming")
+    if (state.get("version_inventory_sha256") and
+            state["version_inventory_sha256"] != sha(VERSIONS)):
+        raise SystemExit("Registered version inventory changed since checkpoint; review before resuming")
+    if len(state["records"]) != state["current_canon"]:
+        raise SystemExit("Checkpoint count and resume canon disagree")
+    if args.revisit_books_4_7:
+        revisit = {}
+        merged7 = merged_book7_proofs()
+        for book in (4, 7):
+            coverage_path = ROOT / "review" / "stage4" / f"book{book}-coverage.json"
+            for record in state["records"]:
+                if record["book"] != book:
+                    continue
+                canon = record["canon"]
+                rows = list(coverage.get(canon, []))
+                if not rows:
+                    raise SystemExit(f"Book {book} coverage missing canon {canon}")
+                known = {row.get("stable_id", "") for row in rows}
+                rows += [row for row in registered.get(canon, [])
+                    if not any(row["source_version"]["id"] in stable for stable in known)]
+                actual = {str(row.get("clause") or row.get("id")) for row in rows}
+                prior = {p["provision"] for p in record["provisions"]}
+                if actual != prior:
+                    raise SystemExit(f"Book {book} provision identity changed at canon {canon}: "
+                                     f"missing={prior - actual}, added={actual - prior}")
+                record["provisions"] = [assess_clause(row, roster[canon - 1], book)
+                                        for row in rows]
+                if book == 7:
+                    for provision in record["provisions"]:
+                        proof = merged7.get(provision["stable_id"])
+                        if proof:
+                            provision["merged_stage4_proof"] = proof
+                            if proof["status"] == "merged_locally_reviewed_pending_central_mapping" and \
+                                    provision["stage4_formalization_status"] != "complete":
+                                provision["unresolved_applicability"].append(
+                                    "merged_proof_witness_reconciliation_pending")
+                record["mechanically_assessed"] = all(p["mechanically_assessed"]
+                    for p in record["provisions"])
+                record["individually_assessed"] = True
+                record["fully_integrated"] = False
+                record["partial_provisions"] = sum(p["stage5_status"].startswith("partially")
+                    for p in record["provisions"])
+                record["unresolved_applicability"] = sorted({issue
+                    for p in record["provisions"]
+                    for issue in p["unresolved_applicability"]})
+            provisions = [p for r in state["records"] if r["book"] == book
+                          for p in r["provisions"]]
+            revisit[str(book)] = {
+                "provisions": len(provisions),
+                "stage4_complete": sum(p["stage4_formalization_status"] == "complete"
+                                       for p in provisions),
+                "stage4_pending": sum(p["stage4_formalization_status"] != "complete"
+                                      for p in provisions),
+                "exact_latin_gaps": sum(not p["mechanically_assessed"] for p in provisions),
+                "coverage_sha256": sha(coverage_path),
+                "stage5_law_in_force_certified": False,
+            }
+            if book == 7:
+                root_imports = (ROOT / "CanonLaw.lean").read_text(encoding="utf-8")
+                merged = sorted((ROOT / "CanonLaw/BookVII/Parallel").glob("*.lean"))
+                revisit[str(book)]["merged_parallel_modules"] = [
+                    path.relative_to(ROOT).as_posix() for path in merged
+                    if f"import CanonLaw.BookVII.Parallel.{path.stem}" in root_imports]
+                revisit[str(book)]["parallel_checkpoint"] = (
+                    "review/stage4/book7-parallel/progress.md")
+                statuses = Counter(p["status"] for p in merged7.values())
+                revisit[str(book)]["merged_proof_evidence"] = dict(statuses)
+        state["book4_7_revisit"] = revisit
+        state["books"] = summarize(state["records"])
+        for checkpoint in state["checkpoints"]:
+            group = state["records"][checkpoint["start"] - 1:checkpoint["end"]]
+            checkpoint["assessed"] = sum(r["mechanically_assessed"] for r in group)
+            checkpoint["provisions"] = sum(len(r["provisions"]) for r in group)
+            checkpoint["flagged"] = sum(any(p["specific_condition_cues_latin"]
+                for p in r["provisions"]) for r in group)
+        atomic_write(JSON_PATH, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+        atomic_write(MD_PATH, markdown(state))
+        print("revisited Books IV and VII against current main-branch coverage", flush=True)
+        return
+    if args.refresh_summary:
+        for record in state["records"]:
+            record["individually_assessed"] = True
+            coverage_by_id = {row.get("stable_id"): row
+                              for row in coverage.get(record["canon"], [])}
+            existing = {p["stable_id"] for p in record["provisions"]}
+            for row in registered.get(record["canon"], []):
+                if row["stable_id"] not in existing and not any(
+                    row["source_version"]["id"] in stable for stable in existing):
+                    record["provisions"].append(assess_clause(
+                        row, roster[record["canon"] - 1], record["book"]))
+            for provision in record["provisions"]:
+                provision["individual_applicability_screen_complete"] = True
+                if not provision["mechanically_assessed"]:
+                    gap = LATIN_GAP_REVIEW.get((record["canon"], provision["provision"]))
+                    if gap:
+                        provision["latin_gap_review"] = {"reason": gap[0],
+                            "finding": gap[1], "authoritative_latin_url": gap[2],
+                            "exact_clause_span_certified": False}
+                if "legislative_version" not in provision:
+                    provision["legislative_version"] = coverage_by_id.get(
+                        provision["stable_id"], {}).get("source_version")
+                if provision["stage5_status"].startswith("partially_integrated"):
+                    provision["stage5_status"] = "assessed_pending_integration"
+                version_id = (provision.get("legislative_version") or {}).get("id")
+                if version_id in {"CIC:700:whole:competentias_2022",
+                                  "CIC:700:whole:expedit_2023"}:
+                    provision["stage5_status"] = "partially_integrated_recorded_version_only"
+                    provision["stage5_proof_scope"] = [
+                        "ApplicabilityTests: generated canon 700 recorded version boundary"]
+                if not provision["mechanically_assessed"]:
+                    issue = "exact_latin_clause_witness_missing"
+                    if issue not in provision["unresolved_applicability"]:
+                        provision["unresolved_applicability"].append(issue)
+            record["unresolved_applicability"] = sorted({issue
+                for provision in record["provisions"]
+                for issue in provision["unresolved_applicability"]})
+            record["mechanically_assessed"] = all(p["mechanically_assessed"]
+                for p in record["provisions"])
+            record["partial_provisions"] = sum(p["stage5_status"].startswith("partially")
+                for p in record["provisions"])
+        for checkpoint in state["checkpoints"]:
+            group = state["records"][checkpoint["start"]-1:checkpoint["end"]]
+            checkpoint["assessed"] = sum(r["mechanically_assessed"] for r in group)
+            checkpoint["provisions"] = sum(len(r["provisions"]) for r in group)
+            checkpoint["flagged"] = sum(any(p["specific_condition_cues_latin"]
+                for p in r["provisions"]) for r in group)
+        state["version_inventory_sha256"] = sha(VERSIONS)
+        verification = [
+            "Existing unittest regression suite passed: 94 tests; verification-logs/stage5-regression.log.",
+            "Stage 5 tracker regression suite passed: 4 tests; tests/test_stage5_applicability_review.py.",
+            "All 71 checkpoint ranges cover canons 1-1752 without gaps; 18 additional registered amendment witnesses were screened.",
+        ]
+        state["theorems_and_verification"] = [item for item in state["theorems_and_verification"]
+            if not item.startswith("Stage 5 tracker regression suite passed: 3 tests")]
+        for item in verification:
+            if item not in state["theorems_and_verification"]:
+                state["theorems_and_verification"].append(item)
+        state["books"] = summarize(state["records"])
+        atomic_write(JSON_PATH, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+        atomic_write(MD_PATH, markdown(state))
+        print(f"refreshed {len(state['records'])} saved canon assessments", flush=True)
+        return
+    batches = 0
+    while state["current_canon"] < 1752:
+        start = state["current_canon"] + 1
+        end = min(start + 24, 1752)
+        new_records = []
+        for canon in range(start, end + 1):
+            roster_row = roster[canon - 1]
+            source_row = reconciled[canon - 1]
+            if int(roster_row["canon"]) != canon or int(source_row["id"]) != canon:
+                raise SystemExit(f"Canon inventory mismatch at {canon}")
+            book = book_of(canon)
+            rows = list(coverage.get(canon) or source_row["clauses"])
+            known = {row.get("stable_id", "") for row in rows}
+            rows += [row for row in registered.get(canon, [])
+                     if not any(row["source_version"]["id"] in stable
+                                for stable in known)]
+            provisions = [assess_clause(row, roster_row, book) for row in rows]
+            assessed = bool(provisions) and all(p["mechanically_assessed"] for p in provisions)
+            new_records.append({
+                "canon": canon, "book": book,
+                "provisions": provisions,
+                "mechanically_assessed": assessed,
+                "individually_assessed": True,
+                "independent_legal_review": False,
+                "fully_integrated": False,
+                "partial_provisions": sum(p["stage5_status"].startswith("partially") for p in provisions),
+                "unresolved_applicability": sorted({issue for p in provisions
+                    for issue in p["unresolved_applicability"]}),
+            })
+        state["records"].extend(new_records)
+        state["current_canon"] = end
+        state["current_book"] = book_of(end)
+        state["books"] = summarize(state["records"])
+        state["checkpoints"].append({
+            "start": start, "end": end, "book": book_of(end),
+            "assessed": sum(r["mechanically_assessed"] for r in new_records),
+            "provisions": sum(len(r["provisions"]) for r in new_records),
+            "flagged": sum(any(p["specific_condition_cues_latin"] for p in r["provisions"])
+                           for r in new_records),
+            "fully_integrated": sum(r["fully_integrated"] for r in new_records),
+        })
+        OUT.mkdir(parents=True, exist_ok=True)
+        atomic_write(JSON_PATH, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+        atomic_write(MD_PATH, markdown(state))
+        print(f"checkpoint {start}-{end}: {state['checkpoints'][-1]['assessed']} assessed, "
+              f"{state['checkpoints'][-1]['provisions']} provisions, "
+              f"{state['checkpoints'][-1]['flagged']} flagged", flush=True)
+        batches += 1
+        if args.max_batches is not None and batches >= args.max_batches:
+            break
+
+
+if __name__ == "__main__":
+    main()

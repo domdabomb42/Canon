@@ -20,6 +20,7 @@ import CanonLaw.Stage4.TemporalGoods
 import CanonLaw.Stage4.EcclesiasticalAdministration
 import CanonLaw.Stage4.Alienation
 import CanonLaw.Stage4.PiousFoundations
+import CanonLaw.Stage4.BookVSubstantive
 import CanonLaw.Stage4.TeachingAuthority
 import CanonLaw.Stage4.EducationAndPublication
 import CanonLaw.Stage4.PeopleOfGod
@@ -88,6 +89,7 @@ import CanonLaw.Stage4.DecreeInvestigation
 import CanonLaw.Stage4.AdministrativeExecution
 import CanonLaw.Stage4.DispensationTerritory
 import CanonLaw.Stage4.DispensationAuthorityAndLimits
+import CanonLaw.Stage5.LegislativeApplicability
 import CanonLaw.Stage4.DispensationClericalGuard
 import CanonLaw.Stage4.DispensationCause
 import CanonLaw.Stage4.PrivilegeDestruction
@@ -167,6 +169,7 @@ import CanonLaw.Stage4.GroupPresentationAlternativeRule
 import CanonLaw.Stage4.GroupPresentationRoutes
 import CanonLaw.Stage4.GroupPresentationAftermath
 import CanonLaw.Stage4.SacramentalFoundations
+import CanonLaw.Stage4.BookIVSubstantive
 import CanonLaw.Stage4.BaptismAndConfirmation
 import CanonLaw.Stage4.Eucharist
 import CanonLaw.Stage4.PenanceAndAnointing
@@ -177,6 +180,8 @@ import CanonLaw.Stage4.PenalLaw
 import CanonLaw.Stage4.ProceduralFramework
 import CanonLaw.BookVII.ProceduralRules
 import CanonLaw.BookVII.SentenceProcedure
+import CanonLaw.Stage5.ApplicabilityTests
+import CanonLaw.Stage5.BooksIVVIIApplicability
 import CanonLaw.BookVII.Parallel.Agent1
 import CanonLaw.BookVII.Parallel.Agent1Supplement
 import CanonLaw.BookVII.Parallel.Agent2

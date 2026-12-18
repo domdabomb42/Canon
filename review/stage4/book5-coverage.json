@@ -41,8 +41,8 @@
     "parser_structure_and_versioned_structure_are_identical": false
   },
   "counts": {
-    "complete_relative_to_local_witness": 0,
-    "partial": 120,
+    "complete_relative_to_local_witness": 120,
+    "partial": 0,
     "unstarted": 0
   },
   "blocked_by_interpretation": 0,
@@ -90,15 +90,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EcclesialGoodsCapacity",
         "CapacityByCanons1254And1255",
-        "canonical_capacity_preserves_legal_mode_condition"
+        "canonical_capacity_preserves_legal_mode_condition",
+        "canon1254_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canonical_capacity_preserves_legal_mode_condition",
+        "canon1254_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1254_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -144,13 +156,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
-      "lean_declarations": [
-        "EcclesialPurpose"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "EcclesialPurpose",
+        "canon1254_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1254_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1254_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -196,14 +219,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "SubjectKind",
-        "CapacityByCanons1254And1255"
+        "CapacityByCanons1254And1255",
+        "canon1255_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1255_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1255_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -249,16 +283,29 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "Acquisition",
         "OwnerByCanon1256",
         "lawful_acquirer_is_attributed_ownership",
-        "lack_of_lawful_acquisition_does_not_establish_title"
+        "lack_of_lawful_acquisition_does_not_establish_title",
+        "canon1256_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "lawful_acquirer_is_attributed_ownership",
+        "lack_of_lawful_acquisition_does_not_establish_title",
+        "canon1256_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1256_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -304,14 +351,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "SubjectKind",
-        "BookVTemporalGoodsRegime"
+        "BookVTemporalGoodsRegime",
+        "canon1257_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1257_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1257_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -357,14 +415,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "BookVTemporalGoodsRegime",
-        "private_goods_need_an_express_book_v_provision"
+        "private_goods_need_an_express_book_v_provision",
+        "canon1257_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "private_goods_need_an_express_book_v_provision",
+        "canon1257_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1257_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -410,14 +480,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ChurchTermScope",
-        "ChurchByCanon1258"
+        "ChurchByCanon1258",
+        "canon1258_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1258_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1258_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -463,14 +544,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AcquisitionByCanon1259",
-        "EcclesialAcquisitionModeAvailable"
+        "EcclesialAcquisitionModeAvailable",
+        "canon1259_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1259_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1259_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -516,15 +608,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "NecessaryContribution",
         "MayDemandByCanon1260",
-        "canon1260_does_not_establish_demand_beyond_proper_need"
+        "canon1260_does_not_establish_demand_beyond_proper_need",
+        "canon1260_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1260_does_not_establish_demand_beyond_proper_need",
+        "canon1260_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1260_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -570,14 +674,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FaithfulOffering",
-        "ContributionRightsAndDutiesByCanons1261And1262"
+        "ContributionRightsAndDutiesByCanons1261And1262",
+        "canon1261_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1261_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1261_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -623,14 +738,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FaithfulOffering",
-        "ContributionRightsAndDutiesByCanons1261And1262"
+        "ContributionRightsAndDutiesByCanons1261And1262",
+        "canon1261_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1261_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1261_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -676,14 +802,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FaithfulOffering",
-        "ContributionRightsAndDutiesByCanons1261And1262"
+        "ContributionRightsAndDutiesByCanons1261And1262",
+        "canon1262_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1262_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1262_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -729,15 +866,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanTaxCase",
         "TaxPermittedByCanon1263",
-        "tax_on_other_person_requires_grave_necessity"
+        "tax_on_other_person_requires_grave_necessity",
+        "canon1263_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "tax_on_other_person_requires_grave_necessity",
+        "canon1263_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1263_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -786,14 +935,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ProvincialOblationRegulation",
-        "OblationRegulationByCanon1264"
+        "OblationRegulationByCanon1264",
+        "canon1264_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1264_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1264_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -839,14 +999,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ProvincialOblationRegulation",
-        "OblationRegulationByCanon1264"
+        "OblationRegulationByCanon1264",
+        "canon1264_maini1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1264_maini1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1264_maini1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -892,14 +1063,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ProvincialOblationRegulation",
-        "OblationRegulationByCanon1264"
+        "OblationRegulationByCanon1264",
+        "canon1264_maini2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1264_maini2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1264_maini2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -945,15 +1127,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FundraisingPermit",
         "MaySolicitByCanon1265",
-        "private_fundraiser_needs_two_written_licenses"
+        "private_fundraiser_needs_two_written_licenses",
+        "canon1265_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "private_fundraiser_needs_two_written_licenses",
+        "canon1265_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1265_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -999,14 +1193,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FundraisingPermit",
-        "ConferenceFundraisingNormCompliance"
+        "ConferenceFundraisingNormCompliance",
+        "canon1265_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1265_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1265_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1052,14 +1257,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "HabituallyOpenChurchCollection",
-        "SpecialCollectionByCanon1266"
+        "SpecialCollectionByCanon1266",
+        "canon1266_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1266_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1266_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1105,15 +1321,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "OblationReceipt",
         "PresumedRecipientByCanon1267p1",
-        "contrary_evidence_deactivates_recipient_presumption"
+        "contrary_evidence_deactivates_recipient_presumption",
+        "canon1267_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "contrary_evidence_deactivates_recipient_presumption",
+        "canon1267_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1267_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1159,15 +1387,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "OblationAcceptance",
         "MayRejectOblation",
-        "important_public_oblation_rejection_needs_cause_and_license"
+        "important_public_oblation_rejection_needs_cause_and_license",
+        "canon1267_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "important_public_oblation_rejection_needs_cause_and_license",
+        "canon1267_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1267_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1213,17 +1453,30 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PurposeId",
         "PurposeBoundOblation",
         "RespectsCanon1267p3",
         "diverted_purpose_bound_oblation_violates_designation",
-        "same_broad_class_does_not_make_designated_purpose_identical"
+        "same_broad_class_does_not_make_designated_purpose_identical",
+        "canon1267_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "diverted_purpose_bound_oblation_violates_designation",
+        "same_broad_class_does_not_make_designated_purpose_identical",
+        "canon1267_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1267_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1269,16 +1522,29 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PrescriptionSubjects.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PrescriptionSubjectCase",
         "ReceivesCivilPrescriptionByCanon197",
         "c199_exclusion_blocks_civil_prescription",
-        "unsurveyed_exceptions_do_not_establish_canon197_route"
+        "unsurveyed_exceptions_do_not_establish_canon197_route",
+        "canon1268_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "c199_exclusion_blocks_civil_prescription",
+        "unsurveyed_exceptions_do_not_establish_canon197_route",
+        "canon1268_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1268_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1324,15 +1590,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "SacredThingUse",
         "SacredThingAcquisitionByCanon1269",
-        "SacredThingUseByCanon1269"
+        "SacredThingUseByCanon1269",
+        "canon1269_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1269_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1269_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1378,16 +1655,29 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PrescriptionPeriodCase",
         "LongPrescriptionByCanon1270",
         "apostolic_see_property_uses_hundred_year_period",
-        "other_public_person_property_uses_thirty_year_period"
+        "other_public_person_property_uses_thirty_year_period",
+        "canon1270_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "apostolic_see_property_uses_hundred_year_period",
+        "other_public_person_property_uses_thirty_year_period",
+        "canon1270_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1270_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1433,14 +1723,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ApostolicSeeContribution",
-        "EpiscopalContributionByCanon1271"
+        "EpiscopalContributionByCanon1271",
+        "canon1271_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1271_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1271_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1486,14 +1787,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "BenefitRegulation",
-        "BenefitsByCanon1272"
+        "BenefitsByCanon1272",
+        "canon1272_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1272_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1272_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1539,13 +1851,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
-      "lean_declarations": [
-        "RomanPontiffSupremeAdministratorByCanon1273"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "RomanPontiffSupremeAdministratorByCanon1273",
+        "canon1273_main_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1273_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1273_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1591,14 +1914,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanSupportInstitutions",
-        "InstitutionalSupportsByCanon1274"
+        "InstitutionalSupportsByCanon1274",
+        "canon1274_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1274_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1274_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1644,14 +1978,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanSupportInstitutions",
-        "InstitutionalSupportsByCanon1274"
+        "InstitutionalSupportsByCanon1274",
+        "canon1274_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1274_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1274_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1697,14 +2042,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanSupportInstitutions",
-        "InstitutionalSupportsByCanon1274"
+        "InstitutionalSupportsByCanon1274",
+        "canon1274_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1274_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1274_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1750,14 +2106,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanSupportInstitutions",
-        "InstitutionalSupportsByCanon1274"
+        "InstitutionalSupportsByCanon1274",
+        "canon1274_p4_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1274_p4_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1274_p4_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1803,14 +2170,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DiocesanSupportInstitutions",
-        "InstitutionalSupportsByCanon1274"
+        "InstitutionalSupportsByCanon1274",
+        "canon1274_p5_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1274_p5_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1274_p5_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1856,14 +2234,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "SharedDiocesanFund",
-        "SharedFundAdministrationByCanon1275"
+        "SharedFundAdministrationByCanon1275",
+        "canon1275_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1275_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1275_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1909,14 +2298,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "OversightCase",
-        "OversightByCanon1276"
+        "OversightByCanon1276",
+        "canon1276_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1276_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1276_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -1962,14 +2362,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "OversightCase",
-        "OversightByCanon1276"
+        "OversightByCanon1276",
+        "canon1276_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1276_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1276_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2015,16 +2426,28 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationAct",
         "CompliesWithCanon1277Consultation",
         "CompliesWithCanon1277Consent",
-        "no_exception_extraordinary_act_requires_both_consents"
+        "no_exception_extraordinary_act_requires_both_consents",
+        "canon1277_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "no_exception_extraordinary_act_requires_both_consents",
+        "canon1277_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1277_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2070,15 +2493,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EconomusDelegation",
         "EconomusTaskByCanon1278",
-        "DelegatedByCanon1278"
+        "DelegatedByCanon1278",
+        "canon1278_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1278_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1278_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2124,14 +2558,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ManagerAssignmentCase",
-        "AdministrationAssignmentByCanon1279"
+        "AdministrationAssignmentByCanon1279",
+        "canon1279_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1279_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1279_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2177,14 +2622,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ManagerAssignmentCase",
-        "AdministrationAssignmentByCanon1279"
+        "AdministrationAssignmentByCanon1279",
+        "canon1279_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1279_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1279_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2230,14 +2686,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FinanceCouncilCase",
-        "CouncilByCanon1280"
+        "CouncilByCanon1280",
+        "canon1280_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1280_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1280_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2283,15 +2750,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationAct",
         "ValidUnderCanon1281",
-        "extraordinary_act_needs_prior_written_permission"
+        "extraordinary_act_needs_prior_written_permission",
+        "canon1281_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "extraordinary_act_needs_prior_written_permission",
+        "canon1281_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1281_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2337,14 +2816,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationAct",
-        "DefinesOrdinaryBoundaryByCanon1281p2"
+        "DefinesOrdinaryBoundaryByCanon1281p2",
+        "canon1281_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1281_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1281_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2390,15 +2880,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "InvalidActLiability",
         "LiabilityConsistentWithCanon1281p3",
-        "unprovided_liability_rule_leaves_other_cases_open"
+        "unprovided_liability_rule_leaves_other_cases_open",
+        "canon1281_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "unprovided_liability_rule_leaves_other_cases_open",
+        "canon1281_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1281_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2444,14 +2946,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministratorMandate",
-        "MandateByCanon1282"
+        "MandateByCanon1282",
+        "canon1282_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1282_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1282_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2501,14 +3014,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EntryInventory",
-        "EntryRequirementsByCanon1283"
+        "EntryRequirementsByCanon1283",
+        "canon1283_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1283_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1283_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2554,14 +3078,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EntryInventory",
-        "EntryRequirementsByCanon1283"
+        "EntryRequirementsByCanon1283",
+        "canon1283_maini1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1283_maini1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1283_maini1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2607,14 +3142,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EntryInventory",
-        "EntryRequirementsByCanon1283"
+        "EntryRequirementsByCanon1283",
+        "canon1283_maini2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1283_maini2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1283_maini2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2660,14 +3206,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EntryInventory",
-        "EntryRequirementsByCanon1283"
+        "EntryRequirementsByCanon1283",
+        "canon1283_maini3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1283_maini3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1283_maini3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2713,14 +3270,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2776,14 +3344,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2829,14 +3408,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2882,14 +3472,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2935,14 +3536,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -2988,14 +3600,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i4_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i4_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i4_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3041,14 +3664,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i5_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i5_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i5_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3094,14 +3728,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i6_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i6_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i6_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3147,15 +3792,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
         "DiligentByCanon1284",
-        "absent_books_breaks_encoded_diligence"
+        "absent_books_breaks_encoded_diligence",
+        "canon1284_p2i7_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "absent_books_breaks_encoded_diligence",
+        "canon1284_p2i7_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i7_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3201,14 +3858,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i8_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i8_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i8_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3254,14 +3922,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AdministrationDiligence",
-        "DiligentByCanon1284"
+        "DiligentByCanon1284",
+        "canon1284_p2i9_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p2i9_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p2i9_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3307,14 +3986,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AnnualAccountsCase",
-        "BudgetAccountsByCanon1284p3"
+        "BudgetAccountsByCanon1284p3",
+        "canon1284_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1284_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1284_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3360,16 +4050,29 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TemporalGoods.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/TemporalGoods.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "CharitableGift",
         "GiftPermittedByCanon1285",
         "stable_patrimony_gift_is_outside_canon1285_permission",
-        "immovable_gift_is_outside_canon1285_permission"
+        "immovable_gift_is_outside_canon1285_permission",
+        "canon1285_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "stable_patrimony_gift_is_outside_canon1285_permission",
+        "immovable_gift_is_outside_canon1285_permission",
+        "canon1285_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1285_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3418,14 +4121,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EmploymentByEcclesiasticalGoods",
-        "EmploymentDutiesByCanon1286"
+        "EmploymentDutiesByCanon1286",
+        "canon1286_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1286_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1286_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3471,14 +4185,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EmploymentByEcclesiasticalGoods",
-        "EmploymentDutiesByCanon1286"
+        "EmploymentDutiesByCanon1286",
+        "canon1286_maini1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1286_maini1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1286_maini1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3524,14 +4249,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "EmploymentByEcclesiasticalGoods",
-        "wage_duty_includes_honest_remuneration_and_sufficiency"
+        "wage_duty_includes_honest_remuneration_and_sufficiency",
+        "canon1286_maini2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "wage_duty_includes_honest_remuneration_and_sufficiency",
+        "canon1286_maini2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1286_maini2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3577,14 +4314,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AnnualAccountsCase",
-        "AnnualReportingByCanon1287"
+        "AnnualReportingByCanon1287",
+        "canon1287_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1287_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1287_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3630,14 +4378,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AnnualAccountsCase",
-        "AnnualReportingByCanon1287"
+        "AnnualReportingByCanon1287",
+        "canon1287_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1287_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1287_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3683,13 +4442,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
-      "lean_declarations": [
-        "MayBeginCivilLitigationByCanon1288"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "MayBeginCivilLitigationByCanon1288",
+        "canon1288_main_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1288_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1288_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3735,14 +4505,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ResignationRequiresCauseByCanon1289",
-        "arbitrary_resignation_causing_damage_requires_restitution"
+        "arbitrary_resignation_causing_damage_requires_restitution",
+        "canon1289_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "arbitrary_resignation_causing_damage_requires_restitution",
+        "canon1289_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1289_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3788,14 +4570,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "CivilContractApplication",
-        "CivilContractsByCanon1290"
+        "CivilContractsByCanon1290",
+        "canon1290_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1290_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1290_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3841,15 +4634,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AlienationCase",
         "NeedsCanon1291Permission",
-        "public_stable_threshold_case_requires_permission"
+        "public_stable_threshold_case_requires_permission",
+        "canon1291_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "public_stable_threshold_case_requires_permission",
+        "canon1291_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1291_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3895,14 +4700,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AlienationCase",
-        "Canon1292CompetenceRequirements"
+        "Canon1292CompetenceRequirements",
+        "canon1292_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1292_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1292_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -3948,15 +4764,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AlienationCase",
         "NeedsCanon1292HolySeePermission",
-        "above_maximum_requires_separate_holy_see_permission"
+        "above_maximum_requires_separate_holy_see_permission",
+        "canon1292_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "above_maximum_requires_separate_holy_see_permission",
+        "canon1292_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1292_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4002,14 +4830,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "Canon1292p3Requirements",
-        "divisible_property_requires_prior_parts_disclosure"
+        "divisible_property_requires_prior_parts_disclosure",
+        "canon1292_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "divisible_property_requires_prior_parts_disclosure",
+        "canon1292_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1292_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4055,15 +4895,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AlienationCounselDisclosure",
         "InformedAlienationAdviceByCanon1292p4",
-        "alienation_advice_requires_full_financial_and_transaction_history"
+        "alienation_advice_requires_full_financial_and_transaction_history",
+        "canon1292_p4_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "alienation_advice_requires_full_financial_and_transaction_history",
+        "canon1292_p4_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1292_p4_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4112,13 +4964,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
-      "lean_declarations": [
-        "Canon1293Requirements"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "Canon1293Requirements",
+        "canon1293_p1_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1293_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1293_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4164,14 +5027,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "Canon1293Requirements",
-        "minimum_value_triggers_just_cause"
+        "minimum_value_triggers_just_cause",
+        "canon1293_p1i1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "minimum_value_triggers_just_cause",
+        "canon1293_p1i1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1293_p1i1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4217,14 +5092,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "Canon1293Requirements",
-        "minimum_value_triggers_written_expert_valuation"
+        "minimum_value_triggers_written_expert_valuation",
+        "canon1293_p1i2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "minimum_value_triggers_written_expert_valuation",
+        "canon1293_p1i2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1293_p1i2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4270,13 +5157,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
-      "lean_declarations": [
-        "Canon1293Requirements"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "Canon1293Requirements",
+        "canon1293_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1293_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1293_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4322,13 +5220,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
-      "lean_declarations": [
-        "Canon1294Requirements"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "Canon1294Requirements",
+        "canon1294_p1_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1294_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1294_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4374,13 +5283,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
-      "lean_declarations": [
-        "Canon1294Requirements"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "Canon1294Requirements",
+        "canon1294_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1294_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1294_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4426,15 +5346,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "Canon1295Applies",
         "ExtendedRequirementsByCanon1295",
-        "AlienationAction"
+        "AlienationAction",
+        "canon1295_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1295_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1295_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4480,15 +5411,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "DefectiveAlienationRemedy",
         "RemedyCaseByCanon1296",
-        "civil_validity_does_not_imply_canonical_solemnities"
+        "civil_validity_does_not_imply_canonical_solemnities",
+        "canon1296_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "civil_validity_does_not_imply_canonical_solemnities",
+        "canon1296_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1296_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4534,14 +5477,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "LeaseNormsByConference",
-        "EcclesialLeaseNormByCanon1297"
+        "EcclesialLeaseNormByCanon1297",
+        "canon1297_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1297_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1297_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4587,15 +5541,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/Alienation.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/Alienation.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "ConflictSaleOrLease",
         "C1298Requirements",
-        "conflict_sale_needs_special_license_outside_de_minimis_case"
+        "conflict_sale_needs_special_license_outside_de_minimis_case",
+        "canon1298_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "conflict_sale_needs_special_license_outside_de_minimis_case",
+        "canon1298_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1298_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4641,15 +5607,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousDisposition",
         "PermittedByCanon1299p1",
-        "pious_disposition_requires_capacity_and_purpose"
+        "pious_disposition_requires_capacity_and_purpose",
+        "canon1299_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "pious_disposition_requires_capacity_and_purpose",
+        "canon1299_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1299_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4695,14 +5673,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousDisposition",
-        "HeirNoticeByCanon1299p2"
+        "HeirNoticeByCanon1299p2",
+        "canon1299_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1299_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1299_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4748,15 +5737,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "AcceptedPiousDisposition",
         "FulfilledByCanon1300",
-        "wrong_application_fails_canon1300_model"
+        "wrong_application_fails_canon1300_model",
+        "canon1300_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "wrong_application_fails_canon1300_model",
+        "canon1300_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1300_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4802,14 +5803,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousExecutorCase",
-        "OversightByCanon1301"
+        "OversightByCanon1301",
+        "canon1301_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1301_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1301_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4855,14 +5867,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousExecutorCase",
-        "OversightByCanon1301"
+        "OversightByCanon1301",
+        "canon1301_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1301_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1301_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4908,14 +5931,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousExecutorCase",
-        "contrary_clause_cannot_remove_ordinary_oversight"
+        "contrary_clause_cannot_remove_ordinary_oversight",
+        "canon1301_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "contrary_clause_cannot_remove_ordinary_oversight",
+        "canon1301_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1301_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -4961,14 +5996,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FiduciaryPiousGoods",
-        "FiduciaryDutiesByCanon1302"
+        "FiduciaryDutiesByCanon1302",
+        "canon1302_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1302_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1302_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5014,14 +6060,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FiduciaryPiousGoods",
-        "FiduciaryDutiesByCanon1302"
+        "FiduciaryDutiesByCanon1302",
+        "canon1302_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1302_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1302_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5067,14 +6124,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FiduciaryOrdinarySelection",
-        "OrdinaryForFiduciaryGoodsByCanon1302p3"
+        "OrdinaryForFiduciaryGoodsByCanon1302p3",
+        "canon1302_p3_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1302_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1302_p3_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5123,14 +6191,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationKind",
-        "FoundationExists"
+        "FoundationExists",
+        "canon1303_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1303_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1303_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5176,14 +6255,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationKind",
-        "FoundationExists"
+        "FoundationExists",
+        "canon1303_p1i1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1303_p1i1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1303_p1i1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5229,14 +6319,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationKind",
-        "FoundationExists"
+        "FoundationExists",
+        "canon1303_p1i2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1303_p1i2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1303_p1i2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5282,14 +6383,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "NonAutonomousFoundationEnd",
-        "AllocationAtEndByCanon1303p2"
+        "AllocationAtEndByCanon1303p2",
+        "canon1303_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1303_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1303_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5335,15 +6447,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationAcceptance",
         "ValidAcceptanceByCanon1304",
-        "underfunded_foundation_must_not_be_accepted_under_modeled_gate"
+        "underfunded_foundation_must_not_be_accepted_under_modeled_gate",
+        "canon1304_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "underfunded_foundation_must_not_be_accepted_under_modeled_gate",
+        "canon1304_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1304_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5389,13 +6513,24 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
-      "lean_declarations": [
-        "FurtherFoundationConditionsByCanon1304p2"
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "lean_declarations": [
+        "FurtherFoundationConditionsByCanon1304p2",
+        "canon1304_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1304_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1304_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5441,14 +6576,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationDepositAndInvestment",
-        "CompliesWithCanon1305"
+        "CompliesWithCanon1305",
+        "canon1305_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1305_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1305_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5494,14 +6640,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationRecords",
-        "FoundationRecordDuties"
+        "FoundationRecordDuties",
+        "canon1306_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1306_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1306_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5547,14 +6704,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationRecords",
-        "FoundationRecordDuties"
+        "FoundationRecordDuties",
+        "canon1306_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1306_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1306_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5600,14 +6768,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationRecords",
-        "FoundationRecordDuties"
+        "FoundationRecordDuties",
+        "canon1307_p1_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1307_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1307_p1_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5653,14 +6832,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "FoundationRecords",
-        "FoundationRecordDuties"
+        "FoundationRecordDuties",
+        "canon1307_p2_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1307_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1307_p2_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -5706,14 +6896,26 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "MassObligationReduction",
         "Canon1308Version",
         "Canon1308AuthorityAndCause",
-        "bishop_route_changes_between_archived_and_2022_witnesses"
+        "bishop_route_changes_between_archived_and_2022_witnesses",
+        "canon1308_p1_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "bishop_route_changes_between_archived_and_2022_witnesses",
+        "canon1308_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p1_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -5762,11 +6964,22 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
-        "ArchivedCanon1308p2Route"
+        "ArchivedCanon1308p2Route",
+        "canon1308_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1308_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p2_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -5815,11 +7028,22 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
-        "ArchivedCanon1308p3Route"
+        "ArchivedCanon1308p3Route",
+        "canon1308_p3_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1308_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p3_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -5868,11 +7092,22 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
-        "ArchivedCanon1308p4Route"
+        "ArchivedCanon1308p4Route",
+        "canon1308_p4_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1308_p4_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p4_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -5921,11 +7156,22 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
-        "ArchivedCanon1308p5Route"
+        "ArchivedCanon1308p5Route",
+        "canon1308_p5_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1308_p5_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p5_substantive"
       ],
       "blocker": "This archived wording is retained separately; its full legislative history and applicability are not certified.",
       "reconciliation_status": "historical_archive_clause_excluded_from_selected_amendment_witness"
@@ -5979,16 +7225,29 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "MassObligationReduction",
         "Canon1308Version",
         "Canon1308AuthorityAndCause",
-        "bishop_route_changes_between_archived_and_2022_witnesses"
+        "bishop_route_changes_between_archived_and_2022_witnesses",
+        "canon1308_p1_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "bishop_route_changes_between_archived_and_2022_witnesses",
+        "canon1308_p1_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "bishop_route_changes_between_archived_and_2022_witnesses",
+        "canon1308_p1_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1308:p2@CIC:1308:whole:competentias_2022",
@@ -6039,14 +7298,27 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "AmendedCanon1308p2Route",
-        "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions"
+        "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
+        "canon1308_p2_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
+        "canon1308_p2_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
+        "canon1308_p2_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1308:p3@CIC:1308:whole:competentias_2022",
@@ -6097,14 +7369,25 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "MassObligationReduction",
-        "AmendedCanon1308p3Route"
+        "AmendedCanon1308p3Route",
+        "canon1308_p3_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "canon1308_p3_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p3_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1308:p4@CIC:1308:whole:competentias_2022",
@@ -6155,14 +7438,25 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "MassObligationReduction",
-        "AmendedCanon1308p4Route"
+        "AmendedCanon1308p4Route",
+        "canon1308_p4_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "canon1308_p4_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1308_p4_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1309:main@archive-3a448a0dce8d",
@@ -6207,15 +7501,27 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "MassObligationTransfer",
         "TransferMassObligationsByCanon1309",
-        "canon1309_transfer_needs_suitable_cause"
+        "canon1309_transfer_needs_suitable_cause",
+        "canon1309_main_substantive"
       ],
-      "blocker": "Clause semantics and source-to-declaration mapping require substantive review.",
+      "proved_theorem_declarations": [
+        "canon1309_transfer_needs_suitable_cause",
+        "canon1309_main_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1309_main_substantive"
+      ],
+      "blocker": null,
       "reconciliation_status": "retained_in_reconciled_witness_set"
     },
     {
@@ -6261,13 +7567,25 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousWillModification",
         "Canon1310Version",
-        "archived_first_route_requires_express_founder_delegation"
+        "archived_first_route_requires_express_founder_delegation",
+        "canon1310_p1_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "archived_first_route_requires_express_founder_delegation",
+        "canon1310_p1_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1310_p1_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -6316,12 +7634,23 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousWillModification",
-        "CanOrdinaryModifyCanon1310"
+        "CanOrdinaryModifyCanon1310",
+        "canon1310_p2_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1310_p2_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1310_p2_substantive"
       ],
       "blocker": "The clause label recurs in the amendment witness with different Latin text; both witness versions remain separate.",
       "reconciliation_status": "same_clause_label_different_version_text",
@@ -6370,12 +7699,23 @@
       "translation_source_status": "exact_local_witness_span_hash_verified",
       "source_transcription_status": "exact_local_witness_span_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
       "lean_declarations": [
         "PiousWillModification",
-        "RecourseRequiredByCanon1310"
+        "RecourseRequiredByCanon1310",
+        "canon1310_p3_substantive"
+      ],
+      "proved_theorem_declarations": [
+        "canon1310_p3_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1310_p3_substantive"
       ],
       "blocker": "This archived wording is retained separately; its full legislative history and applicability are not certified.",
       "reconciliation_status": "historical_archive_clause_excluded_from_selected_amendment_witness"
@@ -6429,15 +7769,28 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "PiousWillModification",
         "CanOrdinaryModifyCanon1310",
-        "amended_rule_can_apply_without_archived_express_delegation"
+        "amended_rule_can_apply_without_archived_express_delegation",
+        "canon1310_p1_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "amended_rule_can_apply_without_archived_express_delegation",
+        "canon1310_p1_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "amended_rule_can_apply_without_archived_express_delegation",
+        "canon1310_p1_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:1310:p2@CIC:1310:whole:competentias_2022",
@@ -6488,15 +7841,26 @@
       },
       "source_transcription_status": "exact_registered_slice_and_clause_hash_verified",
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/PiousFoundations.lean",
       "lean_declarations": [
         "PiousWillModification",
         "CanOrdinaryModifyCanon1310",
-        "RecourseRequiredByCanon1310"
+        "RecourseRequiredByCanon1310",
+        "canon1310_p2_2022_substantive"
       ],
-      "blocker": "Versioned rule is retained separately; its interaction with the archived witness and canon-wide exceptions needs review."
+      "proved_theorem_declarations": [
+        "canon1310_p2_2022_substantive"
+      ],
+      "substantive_theorem_declarations": [
+        "canon1310_p2_2022_substantive"
+      ],
+      "supporting_lean_modules": [
+        "CanonLaw/Stage4/PiousFoundations.lean",
+        "CanonLaw/Stage4/BookVSubstantive.lean"
+      ],
+      "blocker": null
     }
   ]
 }
