@@ -410,12 +410,37 @@ theorem canon1692p1_baptized_spouse_separation_requires_ecclesial_route_unless_l
     localOverride = false /\ ordinaryCanons = true := by
   cases d <;> simp [ecclesialSeparationRouteAllowed] at h <;> simp_all
 
+inductive BaptizedSpouseSeparationAuthority where
+  | diocesanBishopDecree | judgeSentence | legitimateParticularLawRoute
+  deriving DecidableEq, Repr
+def baptizedSpouseSeparationAuthorityAllowed
+    (bothSpousesBaptized legitimateParticularProvision : Bool)
+    (authority : BaptizedSpouseSeparationAuthority) : Bool :=
+  bothSpousesBaptized &&
+    (if legitimateParticularProvision then authority = .legitimateParticularLawRoute
+     else authority = .diocesanBishopDecree || authority = .judgeSentence)
+theorem canon1692p1_baptized_spouses_use_lawful_authority_route
+    (particularLaw : Bool) (authority : BaptizedSpouseSeparationAuthority)
+    (h : baptizedSpouseSeparationAuthorityAllowed true particularLaw authority = true) :
+    (particularLaw = true -> authority = .legitimateParticularLawRoute) /\
+      (particularLaw = false -> authority = .diocesanBishopDecree \/ authority = .judgeSentence) := by
+  cases authority <;> cases particularLaw <;>
+    simp [baptizedSpouseSeparationAuthorityAllowed] at h <;> simp_all
+theorem canon1692p1_unbaptized_case_not_in_this_special_route
+    (particularLaw : Bool) (authority : BaptizedSpouseSeparationAuthority) :
+    baptizedSpouseSeparationAuthorityAllowed false particularLaw authority = false := by
+  cases authority <;> cases particularLaw <;> rfl
+
 theorem canon1692p2_civil_forum_needs_bishop_and_compatible_decision
-    (civilEffect incompatible bishopPermission : Bool)
-    (h : civilForumPermission civilEffect incompatible bishopPermission = true) :
-    (civilEffect = false \/ incompatible = true) /\ bishopPermission = true := by
-  cases civilEffect <;> cases incompatible <;> cases bishopPermission <;>
+    (ecclesialEffect notContraryToDivineLaw bishopPermission : Bool)
+    (h : civilForumPermission ecclesialEffect notContraryToDivineLaw bishopPermission = true) :
+    (ecclesialEffect = false \/ notContraryToDivineLaw = true) /\ bishopPermission = true := by
+  cases ecclesialEffect <;> cases notContraryToDivineLaw <;> cases bishopPermission <;>
     simp [civilForumPermission] at h <;> simp_all
+theorem canon1692p2_absent_bishop_permission_blocks_civil_forum
+    (ecclesialEffect notContrary : Bool) :
+    civilForumPermission ecclesialEffect notContrary false = false := by
+  cases ecclesialEffect <;> cases notContrary <;> rfl
 theorem canon1692p2_no_civil_effect_does_not_require_divine_law_compatibility
     (bishopPermission : Bool) :
     civilForumPermission true false bishopPermission = false \/
@@ -428,6 +453,10 @@ theorem canon1692p3_civil_effects_case_is_referred_from_the_beginning
     (civilEffects permitted : Bool) (h : civilEffectsReferredInitially civilEffects permitted = true) :
     civilEffects = true /\ permitted = true := by
   cases civilEffects <;> cases permitted <;> simp [civilEffectsReferredInitially] at h <;> simp_all
+theorem canon1692p3_mere_civil_effects_do_not_bypass_permission_requirement
+    (permission : Bool)
+    (h : civilEffectsReferredInitially true permission = true) : permission = true := by
+  simpa [civilEffectsReferredInitially] using h
 
 def ordinarySeparationProcessRequested (partyRequestsOrdinary promoterRequestsOrdinary : Bool) : Bool :=
   partyRequestsOrdinary || promoterRequestsOrdinary

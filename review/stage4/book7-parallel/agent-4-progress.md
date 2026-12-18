@@ -268,3 +268,10 @@ Current canon: c.1752. All 144 assignment IDs have source-backed draft declarati
 - Exact source-to-theorem mappings added. Direct Lean module compile passes; owned pytest 4/4. No row promoted pending full review.
 - Current canon: c.1723p2. Retained assignment count: 33; this batch revises eight candidates, but none has been promoted, so 33 remain incomplete. Next retained clauses: c.1692, 1699–1706, 1700 and c.1722, subject to exact manifest reconciliation.
 
+
+### Ownership update after parent redistribution (2026-12-18)
+
+- Parent reassigned the exact 15-ID c.1692/1699–1704 block to Agent1 and 13-ID c.1716/1718–1723 block to Agent2. These are frozen; all prior work remains preserved. Current Agent4 ownership is five IDs only: `CIC:1705:p1-p3`, `CIC:1706:main`, `CIC:1707:p2`.
+- Pre-hold c.1692:p1-p3 edits were made and validated before the transfer message; committed separately here as transfer-pending. Do not count them as complete. They add baptized-spouse authority routing, correct the civil-forum condition to use a decision not contrary to divine law, and prohibit permission-free referral.
+- Current retained candidates: c.1705p1/p2 prior drafts; c.1705p3 reviewed in commit `94b2898`; c.1706 source declarations from earlier draft; c.1707p2 strengthened in commit `51f4c3a` to require investigation, evidentiary basis, and moral certainty and reject long absence alone. All five remain incomplete pending final audit.
+- Recent direct compilation and pytest passed 4/4 before the hold. No full build rerun. Current canon for remaining retained work: c.1705p1; next c.1705p2, c.1706, c.1707p2.
