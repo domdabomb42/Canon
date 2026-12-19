@@ -4,8 +4,8 @@ This is a mechanical provision-by-provision assessment of pinned source witnesse
 
 Current canon: **1752**; book: **7**.
 Canons individually screened: **1752/1752**. Provisions screened: **3770/3770**.
-Exact Latin clause support: **1752 canons, 3770 provisions**; source gaps remain unresolved.
-Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: **5**.
+Verified clause-level Latin evidence: **1752 canons, 3770 provisions**; **3296** have exact coordinates and **474** have a matching clause hash without coordinates. Source gaps remain unresolved.
+Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: **6**.
 
 | Book | Canons screened | Screening | Latin supported canons | Fully integrated | Integration | Latin supported provisions |
 |---|---:|---:|---:|---:|---:|---:|
@@ -20,13 +20,14 @@ Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: *
 ## Unresolved applicability issues
 
 - legislative_history_and_effective_scope_unverified: 3770 provision witnesses
-- english_witness_status_requires_review: 1980 provision witnesses
+- english_witness_status_requires_review: 2698 provision witnesses
 - authority_requires_case_review: 720 provision witnesses
 - exception_or_dispensation_requires_case_review: 637 provision witnesses
 - jurisdiction_requires_case_review: 502 provision witnesses
+- clause_hash_verified_without_source_coordinates: 474 provision witnesses
 - temporal_requires_case_review: 438 provision witnesses
 - earlier_version_history_incomplete: 381 provision witnesses
-- english_translation_unavailable: 218 provision witnesses
+- english_translation_unavailable: 224 provision witnesses
 - precedence_or_conflict_requires_case_review: 142 provision witnesses
 
 ## Book IV and VII Step 5 revisit
@@ -37,6 +38,13 @@ Source and theorem status is taken from the current main-branch Stage 4 coverage
 - Book 7: 786 versioned witnesses; 786 source-linked Stage 4 mappings on main; 0 pending there; 0 exact Latin span gaps. Coverage SHA-256: `67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888`.
 - Book VII merged parallel modules imported by `CanonLaw.lean`: 7; central proof-to-witness mapping has been regenerated.
 - Merged assignment evidence: 567 locally reviewed proof rows; 6 source-blocked rows; 5 adequacy-review candidates. Three source spans recovered in focused tests are now reconciled in the central Book VII inventory.
+
+## Source inventory change review
+
+Source inventory SHA-256 changed from `0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39` to `1e9a3fe9e91b4090a4b12430b006d36607603de7221195d0ba09c3570defb93d` after source reconciliation.
+All 3770 saved identities were reassessed; Latin text hash changes: 0; Latin source page hash changes: 0.
+English witness changes are recorded separately and do not certify translation quality or law in force.
+- CIC:1685:main@archive-7eb4bdf06c28: English text hash `f7ba54c43bff6727f97f0dd7651737662dafbaddb2e4c96aad9b4f6c19e62732` to `92cf216d9ca2cd88d1a85275192309d7b68e27d6a878a4d45d7d77c06fe9318c`; The earlier embedded c.1685 notification/register text was replaced by the translation under the revised Briefer Process heading.
 
 ## New theorems and verification
 
@@ -52,6 +60,9 @@ Source and theorem status is taken from the current main-branch Stage 4 coverage
 - Focused Book VII parallel pytest passed: 51 tests.
 - Step 5 tracker unittest passed: 5 tests.
 - Book VII merged proof inventory: 567 assigned source-relative theorem rows indexed; 6 source-blocked legacy labels and 5 adequacy candidates retained; 3 span recoveries await central coverage.
+- Existing unittest regression suite passed: 94 tests; verification-logs/stage5-regression.log.
+- Prior repository-wide regression checkpoint: 94 tests passed before exact-source-witness hardening; verification-logs/stage5-regression.log.
+- Current source-witness regression run: 10 tests passed (9 Stage 5 evidence-gate tests and 1 source-parser test); verification-logs/stage5-source-witness-regression.log.
 
 ## 25-canon checkpoints
 

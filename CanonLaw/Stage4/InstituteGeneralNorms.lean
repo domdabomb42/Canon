@@ -37,7 +37,15 @@ structure InstituteNorms where
   virginInChurchService : Prop
   newFormOfConsecratedLife : Prop
   newFormReservedToApostolicSee : Prop
+  newGiftOfConsecratedLifeEntrustedToChurch : Prop
+  diocesanBishopDiscernsNewConsecratedLifeGift : Prop
+  promotersOfNewConsecratedLifeGiftExist : Prop
+  diocesanBishopAssistsNewGiftPromoters : Prop
+  proposalExpressedAsWellAsPossible : Prop
+  proposalProtectedBySuitableStatutes : Prop
+  generalNormsAppliedToProposalAndStatutes : Prop
   aggregationByCompetentAggregatingAuthority : Prop
+  aggregatedInstituteCanonicalAutonomyPreserved : Prop
   partDivisionByCompetentAuthority : Prop
   instituteFusionOrUnion : Prop
   fusionOrUnionReservedToApostolicSee : Prop
@@ -122,8 +130,17 @@ def ConsecratedVirginByCanon604p1 (i : InstituteNorms) : Prop :=
 def NewFormByCanon605 (i : InstituteNorms) : Prop :=
   i.newFormOfConsecratedLife → i.newFormReservedToApostolicSee
 
+def NewGiftDiscernmentByCanon605 (i : InstituteNorms) : Prop :=
+  i.newGiftOfConsecratedLifeEntrustedToChurch ->
+    i.diocesanBishopDiscernsNewConsecratedLifeGift
+
+def NewGiftPromoterAssistanceByCanon605 (i : InstituteNorms) : Prop :=
+  i.promotersOfNewConsecratedLifeGiftExist ->
+    (i.diocesanBishopAssistsNewGiftPromoters /\ i.proposalExpressedAsWellAsPossible /\
+      i.proposalProtectedBySuitableStatutes /\ i.generalNormsAppliedToProposalAndStatutes)
+
 def AggregationByCanon580 (i : InstituteNorms) : Prop :=
-  i.aggregationByCompetentAggregatingAuthority
+  i.aggregationByCompetentAggregatingAuthority /\ i.aggregatedInstituteCanonicalAutonomyPreserved
 
 def InstituteDivisionByCanon581 (i : InstituteNorms) : Prop :=
   i.partDivisionByCompetentAuthority
@@ -230,8 +247,27 @@ theorem new_forms_of_consecrated_life_are_reserved_to_apostolic_see
     (i : InstituteNorms) (h : NewFormByCanon605 i)
     (newForm : i.newFormOfConsecratedLife) : i.newFormReservedToApostolicSee := h newForm
 
+theorem canon605_diocesan_bishop_discerns_new_entrusted_gift
+    (i : InstituteNorms) (h : NewGiftDiscernmentByCanon605 i)
+    (newGift : i.newGiftOfConsecratedLifeEntrustedToChurch) :
+    i.diocesanBishopDiscernsNewConsecratedLifeGift := h newGift
+
+theorem canon605_bishop_assists_promoters_and_protects_proposals
+    (i : InstituteNorms) (h : NewGiftPromoterAssistanceByCanon605 i)
+    (promoters : i.promotersOfNewConsecratedLifeGiftExist) :
+    i.diocesanBishopAssistsNewGiftPromoters /\ i.proposalExpressedAsWellAsPossible /\
+      i.proposalProtectedBySuitableStatutes /\ i.generalNormsAppliedToProposalAndStatutes :=
+  h promoters
+
 theorem canon580_aggregation_is_governed_by_aggregating_institute_competence
-    (i : InstituteNorms) (h : AggregationByCanon580 i) : i.aggregationByCompetentAggregatingAuthority := h
+    (i : InstituteNorms) (h : AggregationByCanon580 i) :
+    i.aggregationByCompetentAggregatingAuthority /\ i.aggregatedInstituteCanonicalAutonomyPreserved := h
+
+theorem canon580_aggregation_without_preserved_autonomy_fails
+    (i : InstituteNorms) (missing : Not i.aggregatedInstituteCanonicalAutonomyPreserved) :
+    Not (AggregationByCanon580 i) := by
+  intro h
+  exact missing h.2
 
 theorem canon581_institute_parts_are_reconfigured_by_competent_authority
     (i : InstituteNorms) (h : InstituteDivisionByCanon581 i) : i.partDivisionByCompetentAuthority := h

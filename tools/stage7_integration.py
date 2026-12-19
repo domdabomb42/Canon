@@ -44,7 +44,8 @@ def source_reference_map(interactions: list[dict]) -> tuple[dict, list[dict]]:
         deps = item.get("dependencies_by_canon", {})
         canons = sorted(int(c) for c in item.get("referenced_canons", []))
         targets = item.get("candidate_target_rules", [])
-        if item.get("kind") == "theorem":
+        validation = validate_stage7_endpoint(item)
+        if item.get("kind") == "theorem" and validation["valid"]:
             for source_canon, source_names in deps.items():
                 for target_canon, target_names in deps.items():
                     if source_canon == target_canon:
@@ -61,8 +62,13 @@ def source_reference_map(interactions: list[dict]) -> tuple[dict, list[dict]]:
             "books": sorted({book_of(c) for c in canons}),
             "cross_book": len({book_of(c) for c in canons}) > 1,
             "dependencies_by_canon": deps,
-            "status": "integrated" if item["kind"] == "theorem" else "partial",
+            "status": (
+                "integrated" if item["kind"] == "theorem" and validation["valid"]
+                else "partial" if item["kind"] != "theorem" and validation["valid"]
+                else "blocked"
+            ),
             "qualification": "Lean theorem mapping; source transcription and legal correctness remain uncertified",
+            "endpoint_validation": validation,
         })
     return exact, normalized
 
@@ -113,26 +119,60 @@ def lean_dependency_graph_summary() -> dict:
 
 
 @lru_cache(maxsize=None)
-def lean_declaration_availability(constant: str) -> dict:
-    """Check whether a proposed target name is declared in its Lean module."""
+def lean_declaration_availability(constant: str, file_hint: str | None = None) -> dict:
+    """Check an exact declaration in its recorded Lean file and namespace."""
     parts = constant.split(".")
     if len(parts) < 3 or parts[0] != "CanonLaw":
         return {"constant": constant, "declared": False, "lean_file": None, "declaration_kind": None}
-    relative = Path(*parts[:-1]).with_suffix(".lean")
+    relative = Path(file_hint) if file_hint else Path(*parts[:-1]).with_suffix(".lean")
     path = ROOT / relative
     if not path.is_file():
         return {"constant": constant, "declared": False, "lean_file": None, "declaration_kind": None}
     name = re.escape(parts[-1])
+    namespace = re.escape(".".join(parts[:-1]))
     pattern = re.compile(
         rf"^\s*(?:(?:private|protected|noncomputable|unsafe)\s+)*(def|theorem|lemma|opaque|axiom|structure|inductive|class|abbrev)\s+{name}(?:\s|$)",
         re.MULTILINE,
     )
-    match = pattern.search(path.read_text(encoding="utf-8"))
+    source = path.read_text(encoding="utf-8")
+    namespace_match = re.search(rf"^\s*namespace\s+{namespace}\s*$", source, re.MULTILINE)
+    match = pattern.search(source, namespace_match.end() if namespace_match else 0) if namespace_match else None
     return {
         "constant": constant,
         "declared": match is not None,
         "lean_file": relative.as_posix() if match else None,
         "declaration_kind": match.group(1) if match else None,
+    }
+
+
+def validate_stage7_endpoint(item: dict) -> dict:
+    """Require an exact declared endpoint and declared rule dependencies.
+
+    Stage 7's hand-authored registry rows are claims about compiled Lean
+    declarations. Validate the exact constant, source file, declaration kind,
+    and every named canon-rule endpoint before retaining an integrated label.
+    This is a declaration/link check; Lake compilation and legal correctness
+    remain separate checks.
+    """
+    endpoint = lean_declaration_availability(item["declaration"], item.get("file"))
+    dependencies = sorted({
+        constant
+        for constants in item.get("dependencies_by_canon", {}).values()
+        for constant in constants
+    })
+    dependency_availability = [lean_declaration_availability(c) for c in dependencies]
+    file_matches = endpoint["lean_file"] == item.get("file")
+    endpoint_has_expected_kind = endpoint["declared"] and endpoint["declaration_kind"] == item.get("kind")
+    dependencies_declared = all(row["declared"] for row in dependency_availability)
+    valid = endpoint_has_expected_kind and file_matches and dependencies_declared and bool(dependencies)
+    return {
+        "valid": valid,
+        "endpoint": endpoint,
+        "expected_file": item.get("file"),
+        "file_matches": file_matches,
+        "dependencies_declared": dependencies_declared,
+        "dependency_availability": dependency_availability,
+        "meaning": "Exact Lean endpoint and named rule dependencies are present; compilation and substantive correctness are assessed separately.",
     }
 
 
@@ -1369,6 +1409,15 @@ def build() -> dict:
             ("CanonLaw.Stage7.ConfirmationRegisterIntegration.ordination_register_positive_case", "Concrete local recordkeeping gates only; no ordination-validity or source-certification conclusion."),
         ]
     ])
+    for declaration in stage7_declarations:
+        validation = validate_stage7_endpoint(declaration)
+        declaration["endpoint_validation"] = validation
+        if declaration["status"] == "integrated" and not validation["valid"]:
+            declaration["status"] = "blocked"
+            declaration["disposition"] = (
+                "The prior integrated label is withheld because the exact theorem endpoint, "
+                "declared file, or named canon-rule endpoint did not validate."
+            )
     interactions.extend(stage7_declarations)
     dependencies.append({
         "dependency_id": "stage2-interaction-booki-bookvi-age-penalty-boundary",

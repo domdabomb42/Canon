@@ -66,13 +66,17 @@ structure ConferenceDecree where
   diocesanBishopCompetenceRemains : Prop
   conferenceActsInNameOfAllBishops : Prop
   everyDiocesanBishopConsents : Prop
+  generalDecreeHasForceOfLaw : Prop
 
 def DecreeCompetenceByCanon455p1 (c : ConferenceDecree) : Prop :=
   c.universalLawPrescribesCompetence ∨ c.specialSeeMandate
 
 def DecreeValidityByCanon455p2 (c : ConferenceDecree) : Prop :=
-  (c.plenaryMeeting ∧ c.atLeastTwoThirdsApproval ∧ c.holySeeRecognition) →
-    c.generalDecreeValidlyEnacted
+  c.generalDecreeValidlyEnacted → And c.plenaryMeeting c.atLeastTwoThirdsApproval
+
+def DecreeForceByCanon455p2 (c : ConferenceDecree) : Prop :=
+  c.generalDecreeHasForceOfLaw →
+    And c.generalDecreeValidlyEnacted (And c.holySeeRecognition c.promulgatedAsStatutesProvide)
 
 def DecreeEffectByCanon455p3 (c : ConferenceDecree) : Prop :=
   c.generalDecreeValidlyEnacted →
@@ -90,11 +94,28 @@ theorem conference_general_decrees_need_universal_authorization_or_special_manda
     (c : ConferenceDecree) (h : DecreeCompetenceByCanon455p1 c) :
     c.universalLawPrescribesCompetence ∨ c.specialSeeMandate := h
 
-theorem conference_general_decree_validity_requires_two_thirds_and_recognition
+theorem conference_general_decree_valid_adoption_requires_plenary_two_thirds_vote
     (c : ConferenceDecree) (h : DecreeValidityByCanon455p2 c)
-    (plenary : c.plenaryMeeting) (vote : c.atLeastTwoThirdsApproval)
-    (recognition : c.holySeeRecognition) : c.generalDecreeValidlyEnacted :=
-  h ⟨plenary, vote, recognition⟩
+    (validlyEnacted : c.generalDecreeValidlyEnacted) :
+    And c.plenaryMeeting c.atLeastTwoThirdsApproval := h validlyEnacted
+
+theorem canon455p2_force_requires_valid_vote_recognition_and_promulgation
+    (c : ConferenceDecree) (h : DecreeForceByCanon455p2 c)
+    (force : c.generalDecreeHasForceOfLaw) :
+    And c.generalDecreeValidlyEnacted (And c.holySeeRecognition c.promulgatedAsStatutesProvide) :=
+  h force
+
+theorem canon455p2_missing_recognition_blocks_force
+    (c : ConferenceDecree) (h : DecreeForceByCanon455p2 c)
+    (missing : Not c.holySeeRecognition) : Not c.generalDecreeHasForceOfLaw := by
+  intro force
+  exact missing (h force).2.1
+
+theorem canon455p2_missing_promulgation_blocks_force
+    (c : ConferenceDecree) (h : DecreeForceByCanon455p2 c)
+    (missing : Not c.promulgatedAsStatutesProvide) : Not c.generalDecreeHasForceOfLaw := by
+  intro force
+  exact missing (h force).2.2
 
 theorem canon455p3_conference_determines_decree_promulgation_and_effective_time
     (c : ConferenceDecree) (h : DecreeEffectByCanon455p3 c)
@@ -198,7 +219,10 @@ structure DiocesanVicar where
   bishopCoordinatesVicars : Prop
   importantAffairsReported : Prop
   mandateExpired : Prop
-  removedOrResigned : Prop
+  resignationEffective : Prop
+  removalNotifiedToVicar : Prop
+  episcopalSeeVacant : Prop
+  canon406Or409VacancyExceptionApplies : Prop
   diocesanBishopFunctionSuspended : Prop
   vicarPowerSuspended : Prop
   powerCeased : Prop
@@ -220,7 +244,8 @@ def VicarAppointmentByCanon477p1 (c : DiocesanVicar) : Prop :=
   c.freelyAppointedByBishop ∧ c.freelyRemovableByBishop
 
 def VicarCessationByCanon481p1 (c : DiocesanVicar) : Prop :=
-  (c.mandateExpired ∨ c.removedOrResigned) → c.powerCeased
+  (c.mandateExpired ∨ c.resignationEffective ∨ c.removalNotifiedToVicar ∨
+    (c.episcopalSeeVacant ∧ ¬ c.canon406Or409VacancyExceptionApplies)) → c.powerCeased
 
 def VicarSuspensionByCanon481p2 (c : DiocesanVicar) : Prop :=
   c.diocesanBishopFunctionSuspended → c.vicarPowerSuspended
@@ -235,7 +260,14 @@ theorem episcopal_vicar_scope_is_bishop_determined_part_or_subject
 
 theorem vicar_power_ends_with_expiry_removal_or_resignation
     (c : DiocesanVicar) (h : VicarCessationByCanon481p1 c)
-    (ending : c.mandateExpired ∨ c.removedOrResigned) : c.powerCeased := h ending
+    (ending : c.mandateExpired ∨ c.resignationEffective ∨ c.removalNotifiedToVicar ∨
+      (c.episcopalSeeVacant ∧ ¬ c.canon406Or409VacancyExceptionApplies)) : c.powerCeased := h ending
+
+theorem canon481p1_canon406409_exception_blocks_vacancy_trigger
+    (c : DiocesanVicar)
+    (exception : c.canon406Or409VacancyExceptionApplies) :
+    ¬ (c.episcopalSeeVacant ∧ ¬ c.canon406Or409VacancyExceptionApplies) := by
+  exact fun h => h.2 exception
 
 theorem vicar_qualification_requires_priesthood_age_learning_and_reputation
     (c : DiocesanVicar) (h : VicarQualificationByCanon478p1 c) :

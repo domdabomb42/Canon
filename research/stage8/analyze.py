@@ -25,6 +25,17 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def _prefix_formula_variables(node, prefix: str):
+    """Give each theorem instance independent opaque atoms in a solver case."""
+    if isinstance(node, list):
+        return [_prefix_formula_variables(x, prefix) for x in node]
+    if not isinstance(node, dict):
+        return node
+    if set(node) == {"var"}:
+        return {"var": prefix + node["var"]}
+    return {key: _prefix_formula_variables(value, prefix) for key, value in node.items()}
+
+
 def load_book_inputs():
     sources = {}
     for book in range(1, 8):
@@ -41,11 +52,13 @@ def load_book_inputs():
 
 
 def adapt_registries():
-    """Read Stage 7 and Stage 5 metadata without promoting it to solver facts."""
+    """Load Stage 7 theorem schemas only after their Lean certificates pass."""
     stage7_path = ROOT / "review/stage7/integration-registry.json"
+    stage7_mapping_path = HERE / "results/stage7-mappings.json"
     legacy_path = ROOT / "results/unified_formalization_registry.json"
     stage5_path = ROOT / "review/stage5/progress.json"
     stage7 = read(stage7_path) if stage7_path.is_file() else None
+    stage7_mapping = read(stage7_mapping_path) if stage7_mapping_path.is_file() else None
     legacy = read(legacy_path) if legacy_path.is_file() else None
     stage5 = read(stage5_path) if stage5_path.is_file() else None
     deps = stage7.get("dependencies", []) if stage7 else []
@@ -74,15 +87,81 @@ def adapt_registries():
                     "fully_integrated": provision.get("fully_integrated"),
                     "evidence_field_presence": {key: key in provision for key in [
                         "unresolved_applicability", "independent_legal_review", "fully_integrated"]}})
-    registry = {"stage7": {"status": "available_registry_metadata_only" if stage7 else "unavailable",
+    current_registry_hash = sha(stage7_path) if stage7 else None
+    mapping_fresh = bool(stage7_mapping and stage7 and
+        stage7_mapping.get("stage7_registry_sha256") == current_registry_hash and
+        stage7_mapping.get("certificate_compilation") == "passed")
+    mappings_by_name = {row.get("declaration"): row
+        for row in (stage7_mapping or {}).get("mappings", [])}
+    exact_integrations = {row.get("declaration"): row
+        for row in (stage7 or {}).get("existing_cross_canon_integrations", [])
+        if row.get("kind") == "theorem" and row.get("status") == "integrated"
+        and row.get("endpoint_validation", {}).get("valid")}
+    dependency_by_id = {row.get("dependency_id"): row for row in deps}
+    stage7_solver_rules = []
+    if mapping_fresh:
+        for dependency_handoff in stage7_mapping.get("dependency_handoff", []):
+            dependency = dependency_by_id.get(dependency_handoff.get("dependency_id"))
+            if not dependency or dependency.get("status") != "integrated":
+                continue
+            for theorem in dependency_handoff.get("kernel_verified_schemas", []):
+                mapping = mappings_by_name.get(theorem)
+                endpoint = exact_integrations.get(theorem)
+                if not mapping or not endpoint or mapping.get("proof_correspondence") != "lean_kernel_verified":
+                    continue
+                declaration_inventory = mapping.get("declaration_inventory", {})
+                source_file = ROOT / declaration_inventory.get("file", "")
+                if (not source_file.is_file() or
+                        sha(source_file) != declaration_inventory.get("sha256") or
+                        declaration_inventory.get("file") != endpoint.get("file")):
+                    continue
+                prefix = f"s7_{dependency['dependency_id']}_{mapping['mapping_id'][:8]}_"
+                variables = {prefix + name: spec
+                    for name, spec in mapping.get("solver_variables", {}).items()}
+                atom_map = {atom["id"]: prefix + atom["variable"]
+                    for atom in mapping.get("atoms", [])}
+                stage7_solver_rules.append({
+                    "id": f"{dependency['dependency_id']}:{mapping['mapping_id']}",
+                    "source": theorem,
+                    "verification": "lean_verified",
+                    "role": "constraint",
+                    "formula": _prefix_formula_variables(mapping.get("formula"), prefix),
+                    "variables": variables,
+                    "dependency_id": dependency["dependency_id"],
+                    "source_rule": dependency.get("source_rule"),
+                    "target_rules": dependency.get("candidate_target_rules", []),
+                    "source_canon": dependency.get("source_canon"),
+                    "target_canon": dependency.get("target_canon"),
+                    "exact_endpoint": {
+                        "declaration": theorem,
+                        "file": endpoint.get("file"),
+                        "sha256": declaration_inventory.get("sha256"),
+                        "kernel_correspondence": mapping["proof_correspondence"],
+                    },
+                    "atom_namespaced": True,
+                    "atom_map": atom_map,
+                    "epistemic_scope": mapping.get("epistemic_scope"),
+                })
+    verified_dependency_ids = {row["dependency_id"] for row in stage7_solver_rules}
+    registry = {"stage7": {"status": (
+        "available_proof_backed_theorem_schemas" if mapping_fresh and stage7_solver_rules
+        else "available_registry_metadata_only" if stage7 else "unavailable"),
         "path": stage7_path.relative_to(ROOT).as_posix() if stage7 else None,
         "sha256": sha(stage7_path) if stage7 else None,
+        "mapping_path": stage7_mapping_path.relative_to(ROOT).as_posix() if stage7_mapping else None,
+        "mapping_sha256": sha(stage7_mapping_path) if stage7_mapping else None,
+        "mapping_registry_hash_matches": mapping_fresh,
         "schema_version": stage7.get("schema_version") if stage7 else None,
         "scope": stage7.get("scope", {}) if stage7 else {},
         "dependency_counts": counts, "observed_dependency_statuses": statuses,
         "integrated_theorem_links": sum(x.get("status") == "integrated" for x in deps),
         "external_premises": len(stage7.get("external_premises", [])) if stage7 else 0,
-        "solver_rules_from_registry": 0,
+        "exact_integrated_theorem_endpoints": len(exact_integrations),
+        "kernel_verified_correspondence_certificates": sum(
+            row.get("proof_correspondence") == "lean_kernel_verified" for row in mappings_by_name.values()),
+        "abstained_theorem_endpoints": (stage7_mapping or {}).get("abstained_theorem_endpoints", 0),
+        "proof_backed_dependency_rows": len(verified_dependency_ids),
+        "solver_rules_from_registry": len(stage7_solver_rules),
         "legacy_unified_registry": {"path": legacy_path.relative_to(ROOT).as_posix() if legacy else None,
             "sha256": sha(legacy_path) if legacy else None,
             "status": "legacy_formalization_metadata_only" if legacy else "unavailable"}},
@@ -96,6 +175,7 @@ def adapt_registries():
                                 for s in sorted({p.get("stage5_status") for p in stage5_rows})}}}
     adapters = {"stage7_dependencies": deps,
         "stage7_integrations": stage7.get("existing_cross_canon_integrations", []) if stage7 else [],
+        "stage7_solver_rules": stage7_solver_rules,
         "stage7_external_premises": stage7.get("external_premises", []) if stage7 else [],
         "stage5_provisions": stage5_rows,
         "interpretation": "Registry theorem links and Stage 5 status are preserved as metadata; neither becomes a solver premise or legal prerequisite automatically."}

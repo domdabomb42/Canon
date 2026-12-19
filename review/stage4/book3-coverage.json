@@ -15,7 +15,7 @@
     "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 162,
+    "stage4_module_theorem_declarations": 163,
     "distinct_theorems_mapped_to_source_witnesses": 136
   },
   "provisions": [
@@ -2035,14 +2035,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionToMarginalizedSatisfied",
-        "MissionToNonbelieversSatisfied",
-        "gospel_mission_includes_poor_and_marginalized"
+        "GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1",
+        "canon771p1_gospel_mission_includes_faithful_lacking_ordinary_care"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "gospel_mission_includes_poor_and_marginalized"
+        "canon771p1_gospel_mission_includes_faithful_lacking_ordinary_care"
       ]
     },
     {
@@ -6651,13 +6650,14 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "SuitableStudentsForHigherStudy",
-        "higher_study_candidates_must_have_aptitude"
+        "HigherStudyCandidateByCanon819",
+        "HigherStudyDutyByCanon819",
+        "canon819_required_study_is_conditioned_on_church_good_and_listed_qualities"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "higher_study_candidates_must_have_aptitude"
+        "canon819_required_study_is_conditioned_on_church_good_and_listed_qualities"
       ]
     },
     {
@@ -7663,13 +7663,14 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
+        "ReligiousWorkInChurchGateFromFacts",
         "ReligiousWorkInChurchGate",
-        "religious_work_shown_in_church_requires_approval_or_license"
+        "canon827p4_religion_or_moral_publication_in_church_needs_approval"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "religious_work_shown_in_church_requires_approval_or_license"
+        "canon827p4_religion_or_moral_publication_in_church_needs_approval"
       ]
     },
     {

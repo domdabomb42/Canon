@@ -216,6 +216,41 @@ def PresbyterAgeByCanon1031p1 (o : HolyOrdersDiscipline) : Prop :=
   o.presbyterateCandidateAgeAtLeastTwentyFive /\ o.presbyterateCandidateSufficientlyMature /\
     o.sixMonthsBetweenDiaconateAndPresbyterate
 
+structure PresbyterateCandidateDiaconateAdmissionByCanon1031p1 where
+  admittedToDiaconate : Prop
+  ageYearsAtAdmission : Nat
+
+def DiaconateAdmissionMinimumAgeByCanon1031p1
+    (c : PresbyterateCandidateDiaconateAdmissionByCanon1031p1) : Prop :=
+  c.admittedToDiaconate -> c.ageYearsAtAdmission >= 23
+
+theorem canon1031p1_diaconate_admission_requires_completed_twenty_third_year
+    (c : PresbyterateCandidateDiaconateAdmissionByCanon1031p1)
+    (h : DiaconateAdmissionMinimumAgeByCanon1031p1 c)
+    (admitted : c.admittedToDiaconate) : c.ageYearsAtAdmission >= 23 := h admitted
+
+theorem canon1031p1_age_twenty_two_candidate_cannot_be_admitted
+    (c : PresbyterateCandidateDiaconateAdmissionByCanon1031p1)
+    (age : c.ageYearsAtAdmission = 22)
+    (admitted : c.admittedToDiaconate) :
+    Not (DiaconateAdmissionMinimumAgeByCanon1031p1 c) := by
+  intro compliant
+  have too_young : (22 : Nat) >= 23 := by simpa [age] using compliant admitted
+  exact (by decide : Not ((22 : Nat) >= 23)) too_young
+
+theorem canon1031p1_age_twenty_three_candidate_satisfies_admission_minimum
+    (c : PresbyterateCandidateDiaconateAdmissionByCanon1031p1)
+    (age : c.ageYearsAtAdmission = 23) :
+    DiaconateAdmissionMinimumAgeByCanon1031p1 c := by
+  intro _admitted
+  simp [age]
+
+theorem canon1031p1_age_twenty_two_does_not_meet_diaconate_minimum : Not (22 >= 23) := by
+  decide
+
+theorem canon1031p1_age_twenty_three_meets_diaconate_minimum : 23 >= 23 := by
+  decide
+
 def PermanentDeaconAgeByCanon1031p2 (o : HolyOrdersDiscipline) : Prop :=
   (o.permanentDeaconCandidateMarried ->
     (o.permanentDeaconMarriedAgeAtLeastThirtyFive /\ o.permanentDeaconCandidateHasWifeConsent)) /\

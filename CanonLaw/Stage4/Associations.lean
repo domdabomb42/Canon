@@ -28,6 +28,9 @@ structure AssociationFoundation where
   distinctFromInstitutesAndSocieties : Prop
   worksTowardPurpose : Prop
   faithfulJoinRecommendedAssociation : Prop
+  associationErectedByCompetentEcclesiasticalAuthority : Prop
+  associationPraisedByCompetentEcclesiasticalAuthority : Prop
+  associationCommendedByCompetentEcclesiasticalAuthority : Prop
   privateAgreement : Prop
   foundedByMembers : Prop
   competentAuthorityErection : Prop
@@ -46,8 +49,13 @@ def AssociationNatureByCanon298p1 (c : AssociationFoundation) : Prop :=
   c.christianFaithful ∧ c.distinctFromInstitutesAndSocieties ∧
     c.membersMayBeClericOrLay ∧ c.commonEndeavor ∧ c.worksTowardPurpose
 
+def CompetentlyFavoredAssociationByCanon298p2 (c : AssociationFoundation) : Prop :=
+  c.associationErectedByCompetentEcclesiasticalAuthority ∨
+    (c.associationPraisedByCompetentEcclesiasticalAuthority ∨
+      c.associationCommendedByCompetentEcclesiasticalAuthority)
+
 def RecommendedAssociationByCanon298p2 (c : AssociationFoundation) : Prop :=
-  c.faithfulJoinRecommendedAssociation
+  c.faithfulJoinRecommendedAssociation ∧ CompetentlyFavoredAssociationByCanon298p2 c
 
 theorem canonical_association_is_distinct_from_consecrated_institute
     (c : AssociationFoundation) (h : AssociationNatureByCanon298p1 c) :
@@ -55,7 +63,7 @@ theorem canonical_association_is_distinct_from_consecrated_institute
 
 theorem faithful_are_directed_to_join_competently_commended_associations
     (c : AssociationFoundation) (h : RecommendedAssociationByCanon298p2 c) :
-    c.faithfulJoinRecommendedAssociation := h
+    c.faithfulJoinRecommendedAssociation ∧ CompetentlyFavoredAssociationByCanon298p2 c := h
 
 def PrivateFoundationByCanon299p1 (c : AssociationFoundation) : Prop :=
   (c.christianFaithful ∧ c.privateAgreement ∧ c.foundedByMembers ∧ c.commonEndeavor) →
@@ -318,6 +326,9 @@ structure ErectionCompetenceCase where
   apostolicPrivilegeReservesErection : Prop
   associationLocatedInDiocese : Prop
   diocesanBishopWrittenConsent : Prop
+  associationProperToReligiousInstitute : Prop
+  sameHouseOrAttachedChurch : Prop
+  bishopConsentForInstituteHouseErection : Prop
   publicErectionValid : Prop
 
 def ErectorByCanon312p1 (c : ErectionCompetenceCase) : Prop :=
@@ -328,17 +339,22 @@ def ErectorByCanon312p1 (c : ErectionCompetenceCase) : Prop :=
       ¬ c.apostolicPrivilegeReservesErection
 
 def DiocesanConsentByCanon312p2 (c : ErectionCompetenceCase) : Prop :=
-  (c.publicErectionValid ∧ c.associationLocatedInDiocese) → c.diocesanBishopWrittenConsent
+  (c.publicErectionValid ∧ c.associationLocatedInDiocese) →
+    (c.diocesanBishopWrittenConsent ∨
+      (c.associationProperToReligiousInstitute ∧ c.sameHouseOrAttachedChurch ∧
+        c.bishopConsentForInstituteHouseErection))
 
 theorem diocesan_association_erection_is_not_by_administrator
     (c : ErectionCompetenceCase) (h : ErectorByCanon312p1 c)
     (diocesan : c.scope = .diocesan) : ¬ c.diocesanAdministratorActs := by
   cases c.scope <;> simp_all [ErectorByCanon312p1]
 
-theorem valid_public_association_erection_requires_written_diocesan_consent
+theorem valid_public_association_erection_requires_written_consent_or_house_exception
     (c : ErectionCompetenceCase) (h : DiocesanConsentByCanon312p2 c)
     (valid : c.publicErectionValid) (inside : c.associationLocatedInDiocese) :
-    c.diocesanBishopWrittenConsent := h ⟨valid, inside⟩
+    c.diocesanBishopWrittenConsent ∨
+      (c.associationProperToReligiousInstitute ∧ c.sameHouseOrAttachedChurch ∧
+        c.bishopConsentForInstituteHouseErection) := h ⟨valid, inside⟩
 
 theorem universal_association_erection_belongs_to_holy_see
     (c : ErectionCompetenceCase) (h : ErectorByCanon312p1 c)

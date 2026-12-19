@@ -14,9 +14,12 @@ import os
 import re
 import time
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
+from bs4 import BeautifulSoup
 from edition_registry import split_registered_witness
+from source_parser import normalize as normalize_source_text
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "review" / "stage5"
@@ -26,6 +29,12 @@ SOURCE = ROOT / "data" / "processed" / "reconciled-candidate-inventory.json"
 ROSTER = ROOT / "review" / "all-canons.json"
 VERSIONS = ROOT / "data" / "processed" / "provision_versions.json"
 EDITION_REGISTRY = ROOT / "data" / "editions" / "registry.json"
+SOURCE_INDEX = ROOT / "data" / "processed" / "sources.json"
+SOURCE_IDENTITY_REPLACEMENTS = {
+    # The archive HTML c.877 §2 has unrelated OCR text embedded in the clause.
+    # Stage 4 now links it to the visually collated promulgated AAS witness.
+    "CIC:877:p2@archive-853b93dd0ad7": "CIC:877:p2@archive-85cd71a9fcf1",
+}
 BOUNDARIES = ((1, 203), (204, 746), (747, 833), (834, 1253),
               (1254, 1310), (1311, 1399), (1400, 1752))
 PATTERNS = {
@@ -45,6 +54,13 @@ FOCUSED_PROOFS = {
         "BooksIVVIIApplicability: appeal route excluded after the fifteenth usable day"],
     (1675, "main", "CIC:1675:whole:mitis_iudex_2015"): [
         "BooksIVVIIApplicability: recorded 2015 replacement effective-day boundary"],
+}
+REVIEWED_SOURCE_TEXT_CHANGES = {
+    "CIC:1685:main@archive-7eb4bdf06c28": {
+        "previous_english_sha256": "f7ba54c43bff6727f97f0dd7651737662dafbaddb2e4c96aad9b4f6c19e62732",
+        "current_english_sha256": "92cf216d9ca2cd88d1a85275192309d7b68e27d6a878a4d45d7d77c06fe9318c",
+        "reason": "The earlier embedded c.1685 notification/register text was replaced by the translation under the revised Briefer Process heading.",
+    },
 }
 LATIN_GAP_REVIEW = {
     (604, "p3"): ("amendment_not_on_archive_page",
@@ -98,8 +114,26 @@ def book_of(canon: int) -> int:
                 if lo <= canon <= hi)
 
 
-def coverage_rows() -> dict[int, list[dict]]:
+def coverage_rows(reconciled: list[dict] | None = None) -> dict[int, list[dict]]:
     rows: dict[int, list[dict]] = {}
+    if reconciled is not None:
+        book1 = load(ROOT / "review" / "stage4" / "coverage.json").get("provisions", [])
+        book1_by_clause = {(int(row["canon"]), str(row["clause"])): row for row in book1
+                           if not row.get("stable_id")}
+        theorem_names = {row["name"] for row in load(ROOT / "results/proof_dependencies.json")["declarations"]
+                         if row["kind"] in ("theorem", "lemma")}
+        for canon in range(1, 204):
+            for source_row in reconciled[canon - 1]["clauses"]:
+                clause = str(source_row.get("id") or source_row.get("clause") or "main")
+                proof_row = book1_by_clause.get((canon, clause), {})
+                mapped_proofs = [name for name in proof_row.get("lean_declarations", [])
+                                 if name in theorem_names]
+                rows.setdefault(canon, []).append({
+                    **source_row,
+                    **proof_row,
+                    "proved_theorem_declarations": mapped_proofs,
+                    "canon": canon, "clause": clause,
+                })
     for book in range(2, 8):
         path = ROOT / "review" / "stage4" / f"book{book}-coverage.json"
         if not path.exists():
@@ -240,21 +274,140 @@ def registered_version_rows() -> dict[int, list[dict]]:
 
 def source_ref(row: dict, roster: dict) -> dict:
     witness = row.get("source_witness") or {}
+    translation = row.get("translation_witness") or {}
     return {
         "latin_url": witness.get("source_url") or roster.get("latin_url"),
         "latin_sha256": witness.get("source_sha256"),
         "source_text_sha256": witness.get("clause_text_sha256"),
         "english_url": None if row.get("english_language_status") == "translation_unavailable"
-                       else (row.get("translation_witness") or {}).get("source_url")
-                       or roster.get("english_url"),
+                       else translation.get("source_url") or roster.get("english_url"),
+        "english_sha256": translation.get("source_sha256"),
+        "english_text_sha256": translation.get("clause_text_sha256"),
         "version_track": row.get("version_track", "reconciled_archive_witness"),
     }
 
 
+@lru_cache(maxsize=1)
+def source_records_by_url() -> dict[str, dict]:
+    """Map source URLs to their locally pinned cache records when available."""
+    records: dict[str, dict] = {}
+    if SOURCE_INDEX.exists():
+        for source in load(SOURCE_INDEX):
+            if source.get("url"):
+                records[source["url"]] = {
+                    **source,
+                    "cache_path": source.get("cache_path") or source.get("cache"),
+                }
+    if EDITION_REGISTRY.exists():
+        for source in load(EDITION_REGISTRY).get("sources", {}).values():
+            if source.get("url"):
+                records[source["url"]] = {**records.get(source["url"], {}), **source}
+    return records
+
+
+@lru_cache(maxsize=64)
+def normalized_source_page(url: str) -> dict | None:
+    """Read normalized page text only after the cached bytes match their lock."""
+    record = source_records_by_url().get(url)
+    if not record or record.get("format") == "pdf":
+        return None
+    relative = record.get("cache_path") or record.get("cache")
+    if not relative:
+        return None
+    path = ROOT / relative
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    expected_sha = record.get("sha256") or record.get("lock_sha256")
+    if expected_sha and actual_sha != expected_sha:
+        return {"integrity_error": True, "sha256": actual_sha}
+    encoding = record.get("encoding") or "windows-1252"
+    text = normalize_source_text(
+        BeautifulSoup(raw.decode(encoding, errors="replace"), "html.parser").get_text(" ", strip=True))
+    return {"text": text, "sha256": actual_sha,
+            "lock_sha256": record.get("lock_sha256") or expected_sha or actual_sha}
+
+
+def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dict | None, str]:
+    """Require a clause hash or recover an exact child span from pinned bytes."""
+    if not latin:
+        return None, "latin_text_missing"
+    latin_hash = hashlib.sha256(latin.encode("utf-8")).hexdigest()
+    supplied = row.get("source_witness") or {}
+    source_url = supplied.get("source_url") or roster.get("latin_url")
+    source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
+    clause_hash = supplied.get("clause_text_sha256")
+    if (re.fullmatch(r"[0-9a-fA-F]{64}", str(source_hash or "")) and
+            clause_hash == latin_hash):
+        lock_hash = supplied.get("source_lock_sha256")
+        if lock_hash and source_hash != lock_hash:
+            return None, "source_lock_hash_mismatch"
+        page = normalized_source_page(source_url) if source_url else None
+        if page and page.get("integrity_error"):
+            return None, "cached_source_hash_mismatch"
+        if page and page.get("sha256") != source_hash:
+            return None, "source_page_hash_mismatch"
+        coordinate = supplied.get("coordinate")
+        start, end = supplied.get("start"), supplied.get("end")
+        if coordinate and isinstance(start, int) and isinstance(end, int):
+            if not (0 <= start < end):
+                return None, "invalid_source_coordinates"
+            if coordinate == "normalized_page_text" and end - start != len(latin):
+                return None, "clause_span_length_mismatch"
+            if page and coordinate == "normalized_page_text":
+                if page["text"][start:end] != latin:
+                    return None, "source_span_text_mismatch"
+        return ({**supplied, "source_url": source_url,
+                 "source_sha256": source_hash,
+                 "clause_text_sha256": latin_hash},
+                "exact_clause_hash_verified" if not coordinate or start is None or end is None
+                else "exact_clause_span_and_hash_verified")
+
+    # Older ingestion rows carry only a containing-canon span. Recover the
+    # clause span from the pinned normalized page, requiring a unique exact hit.
+    parent = row.get("latin_source_span") or supplied.get("containing_canon_span")
+    if not parent or not source_url:
+        return None, "exact_clause_hash_or_span_missing"
+    page = normalized_source_page(source_url)
+    if not page or page.get("integrity_error"):
+        return None, "pinned_source_page_unavailable_or_changed"
+    if source_hash and source_hash != page["sha256"]:
+        return None, "source_page_hash_mismatch"
+    start, end = parent.get("start"), parent.get("end")
+    if not isinstance(start, int) or not isinstance(end, int) or not (0 <= start < end <= len(page["text"])):
+        return None, "invalid_containing_source_span"
+    parent_text = page["text"][start:end]
+    first = parent_text.find(latin)
+    if first < 0 or parent_text.find(latin, first + 1) >= 0:
+        return None, "clause_not_uniquely_located_in_containing_span"
+    clause_start = start + first
+    clause_end = clause_start + len(latin)
+    recovered = {
+        "source_url": source_url,
+        "source_sha256": page["sha256"],
+        "source_lock_sha256": page["lock_sha256"],
+        "coordinate": "normalized_page_text",
+        "start": clause_start,
+        "end": clause_end,
+        "clause_text_sha256": latin_hash,
+        "containing_canon_span": {"start": start, "end": end},
+    }
+    return recovered, "exact_clause_span_recovered_from_pinned_parent"
+
+
+def row_stable_id(row: dict, canon: int | None = None) -> str:
+    canon = int(row.get("canon", canon))
+    clause = str(row.get("clause") or row.get("id") or "main")
+    return row.get("stable_id") or f"CIC:{canon}:{clause}@reconciled"
+
+
 def assess_clause(row: dict, roster: dict, book: int) -> dict:
-    latin = row.get("latin_text") or row.get("text") or ""
+    latin = row.get("latin_text") if isinstance(row.get("latin_text"), str) else ""
     english = row.get("english_text") or ""
     clause = str(row.get("clause") or row.get("id") or "main")
+    witness, witness_status = exact_latin_source_witness(row, roster, latin)
+    assessed_row = {**row, "source_witness": witness or {}}
     # Latin is the primary lexical screen. English is preserved for review but
     # may reflect earlier wording; it is not used to override the Latin cue.
     cues = {name: [m.group(0) for m in regex.finditer(latin)][:8]
@@ -270,10 +423,11 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("registered_version_comparison_requires_review")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
         issues.append("earlier_version_history_incomplete")
-    witness_present = bool(latin and (row.get("source_witness") or
-        row.get("latin_source_span")))
+    witness_present = witness is not None
     if not witness_present:
         issues.append("exact_latin_clause_witness_missing")
+    elif not (isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)):
+        issues.append("clause_hash_verified_without_source_coordinates")
     gap = LATIN_GAP_REVIEW.get((roster["canon"], clause)) if not witness_present else None
     theorem_names = row.get("proved_theorem_declarations") or []
     stage4_formalization = row.get("mathematical_formalization")
@@ -289,13 +443,24 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     # inheritance. No canon is certified by this mechanical screen.
     return {
         "provision": clause,
-        "stable_id": row.get("stable_id") or f"CIC:{roster['canon']}:{clause}@reconciled",
-        "source": source_ref(row, roster),
+        "stable_id": row_stable_id(row, roster["canon"]),
+        "source": source_ref(assessed_row, roster),
+        "source_witness_status": witness_status,
+        "source_span": ({key: witness[key] for key in
+            ("coordinate", "start", "end", "containing_canon_span") if key in witness}
+            if witness and witness.get("coordinate") and
+                isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)
+            else None),
+        "translation_span": ({key: row["translation_witness"][key] for key in
+            ("coordinate", "start", "end", "containing_canon_span")
+            if key in row["translation_witness"]}
+            if row.get("translation_witness") else None),
         "legislative_version": row.get("source_version"),
         "latin_excerpt_sha256": hashlib.sha256(latin.encode()).hexdigest() if latin else None,
         "latin_text_present": bool(latin),
         "english_text_present": bool(english),
-        "source_span_present": bool(row.get("source_witness") or row.get("latin_source_span")),
+        "source_span_present": bool(witness and witness.get("coordinate") and
+            isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)),
         "alignment_status": row.get("alignment_status", "unreviewed"),
         "english_language_status": row.get("english_language_status", "unreviewed"),
         "specific_condition_cues_latin": cues,
@@ -348,14 +513,18 @@ def markdown(state: dict) -> str:
     records = state["records"]
     clauses = [p for r in records for p in r["provisions"]]
     issue_counts = Counter(i for p in clauses for i in p["unresolved_applicability"])
+    exact_spans = sum(p["source_span_present"] for p in clauses)
+    hash_only = sum(p["mechanically_assessed"] and not p["source_span_present"] for p in clauses)
     lines = ["# Stage 5 canon applicability progress", "",
         "This is a mechanical provision-by-provision assessment of pinned source witnesses. "
         "It is not independent legal interpretation or law-in-force certification.", "",
         f"Current canon: **{state['current_canon']}**; book: **{state['current_book']}**.",
         f"Canons individually screened: **{sum(r.get('individually_assessed', False) for r in records)}/1752**. "
         f"Provisions screened: **{sum(p.get('individual_applicability_screen_complete', False) for p in clauses)}/{len(clauses)}**.",
-        f"Exact Latin clause support: **{sum(r['mechanically_assessed'] for r in records)} canons, "
-        f"{sum(p['mechanically_assessed'] for p in clauses)} provisions**; source gaps remain unresolved.",
+        f"Verified clause-level Latin evidence: **{sum(r['mechanically_assessed'] for r in records)} canons, "
+        f"{sum(p['mechanically_assessed'] for p in clauses)} provisions**; "
+        f"**{exact_spans}** have exact coordinates and **{hash_only}** have a matching clause hash without coordinates. "
+        "Source gaps remain unresolved.",
         f"Fully integrated: **{sum(r['fully_integrated'] for r in records)} canons, "
         f"{sum(p['fully_integrated'] for p in clauses)} provisions**. "
         f"Partially integrated provisions: **{sum(p['stage5_status'].startswith('partially') for p in clauses)}**.",
@@ -390,16 +559,35 @@ def markdown(state: dict) -> str:
             f"{proof_counts.get('merged_candidate_adequacy_review_pending', 0)} "
             "adequacy-review candidates. Three source spans recovered in focused tests "
             "are now reconciled in the central Book VII inventory.")
+    reassessment = state.get("source_inventory_reassessment")
+    if reassessment:
+        lines += ["", "## Source inventory change review", "",
+            f"Source inventory SHA-256 changed from `{reassessment['previous_source_inventory_sha256']}` "
+            f"to `{reassessment['current_source_inventory_sha256']}` after source reconciliation.",
+            f"All {reassessment['saved_identities_reassessed']} saved identities were reassessed; "
+            f"Latin text hash changes: {reassessment['latin_text_hash_changes']}; "
+            f"Latin source page hash changes: {reassessment['latin_source_page_hash_changes']}.",
+            "English witness changes are recorded separately and do not certify translation quality or law in force."]
+        for change in reassessment["english_translation_realignments"]:
+            lines.append(f"- {change['stable_id']}: English text hash "
+                f"`{change['previous_english_sha256']}` to `{change['current_english_sha256']}`; "
+                f"{change['reason']}")
     gaps = [(r["canon"], p["provision"], p.get("latin_gap_review"))
             for r in records for p in r["provisions"] if not p["mechanically_assessed"]]
     if gaps:
         lines += ["", "## Exact Latin clause-span gaps", "",
-            "The linked Latin text was found online where the source has a matching passage. "
-            "These records still lack a verified exact clause span; no wording is invented.", "",
+            "These records lack a verified clause-level hash or exact span. "
+            "No fallback to English wording or a page-level witness is counted as Latin evidence.", "",
             "Whole-corpus follow-up: `review/stage5/latin-gap-review.md`.", "",
             "| Canon | Provision | Why the exact label has no Latin span |", "|---:|---|---|"]
-        lines += [f"| {canon} | {clause} | [{gap['reason']}]({gap['authoritative_latin_url']}) |"
-                  for canon, clause, gap in gaps]
+        for canon, clause, gap in gaps:
+            if gap and gap.get("authoritative_latin_url"):
+                reason = f"[{gap['reason']}]({gap['authoritative_latin_url']})"
+            elif gap:
+                reason = gap["reason"]
+            else:
+                reason = "No exact clause-level hash or span was available."
+            lines.append(f"| {canon} | {clause} | {reason} |")
     lines += ["", "## New theorems and verification", ""]
     lines += [f"- {item}" for item in state["theorems_and_verification"]]
     lines += ["", "## 25-canon checkpoints", ""]
@@ -418,7 +606,9 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=25)
     parser.add_argument("--max-batches", type=int)
     parser.add_argument("--refresh-summary", action="store_true",
-                        help="Recompute summaries from saved assessments without reviewing canons again")
+                        help="Reassess saved source evidence and rebuild summaries from current inventories")
+    parser.add_argument("--accept-reviewed-source-change", action="store_true",
+                        help="Accept a source inventory hash change after per-identity Latin hash review")
     parser.add_argument("--revisit-books-4-7", action="store_true",
                         help="Reassess Books IV and VII against current main-branch Stage 4 coverage")
     parser.add_argument("--sync-stage4", action="store_true",
@@ -430,7 +620,7 @@ def main() -> None:
     reconciled = load(SOURCE)["canons"]
     if len(roster) != 1752 or len(reconciled) != 1752:
         raise SystemExit("Expected contiguous canons 1-1752")
-    coverage = coverage_rows()
+    coverage = coverage_rows(reconciled)
     registered = registered_version_rows()
     source_hash = sha(SOURCE)
     roster_hash = sha(ROSTER)
@@ -443,7 +633,10 @@ def main() -> None:
             "ApplicabilityTests.lean: synthetic and generated version boundary, negative, unresolved, and contested cases checked by decide.",
             "lake build and tools/audit.py passed; see review/stage5/report.md and verification-logs/stage5-proof-audit.log."
         ]}
-    if state["source_inventory_sha256"] != source_hash or state["canon_roster_sha256"] != roster_hash:
+    source_inventory_changed = state["source_inventory_sha256"] != source_hash
+    if state["canon_roster_sha256"] != roster_hash:
+        raise SystemExit("Canon roster changed since checkpoint; review before resuming")
+    if source_inventory_changed and not (args.refresh_summary and args.accept_reviewed_source_change):
         raise SystemExit("Source inventory changed since checkpoint; review before resuming")
     if (state.get("version_inventory_sha256") and
             state["version_inventory_sha256"] != sha(VERSIONS)):
@@ -453,7 +646,12 @@ def main() -> None:
     if args.sync_stage4:
         book1 = load(ROOT / "review/stage4/coverage.json")["provisions"]
         central = {}
-        for row in book1 + [row for rows in coverage.values() for row in rows]:
+        # `coverage_rows` already contains Book I rows derived from the
+        # reconciled inventory. Add only Book I's separately registered
+        # amendment witnesses from the generated coverage file.
+        central_rows = [row for rows in coverage.values() for row in rows]
+        central_rows.extend(row for row in book1 if row.get("stable_id"))
+        for row in central_rows:
             stable = row.get("stable_id") or f"CIC:{row['canon']}:{row['clause']}@reconciled"
             if stable in central:
                 raise SystemExit(f"Duplicate Stage 4 identity {stable}")
@@ -485,6 +683,30 @@ def main() -> None:
                 "visual_transcription_collation_complete": False,
                 "legal_applicability_certified": False,
             }
+        source_identity_migrations = []
+        for record in state["records"]:
+            for index, provision in enumerate(record["provisions"]):
+                replacement_id = SOURCE_IDENTITY_REPLACEMENTS.get(provision["stable_id"])
+                if replacement_id is None:
+                    continue
+                replacement = central.get(replacement_id)
+                if (record["canon"] != 877 or provision["provision"] != "p2" or
+                        replacement is None or replacement.get("source_version") is not None or
+                        not replacement.get("source_anomaly")):
+                    raise SystemExit("c.877 source identity migration no longer matches the collated witness")
+                record["provisions"][index] = assess_clause(
+                    replacement, roster[record["canon"] - 1], record["book"])
+                source_identity_migrations.append({
+                    "prior_stable_id": provision["stable_id"],
+                    "replacement_stable_id": replacement_id,
+                    "source_url": replacement["source_witness"]["source_url"],
+                    "source_sha256": replacement["source_witness"]["source_sha256"],
+                    "clause_text_sha256": replacement["source_witness"]["clause_text_sha256"],
+                    "independent_transcription_review_pending": True,
+                    "law_in_force_certified": False,
+                })
+        if source_identity_migrations:
+            state["stage4_source_identity_migrations"] = source_identity_migrations
         # The English consolidation's c.604 p3 text is the registered 2022
         # insertion. The pinned Latin archive has no p3, so its old English-only
         # record is an alias, not a separate historical provision witness.
@@ -559,8 +781,7 @@ def main() -> None:
                 provision["stage4_theorems"] = sorted(set(resolved))
                 provision["stage4_formalization_status"] = (
                     "mapping_pending" if status in ("complete", "complete_relative_to_local_witness")
-                    and not provision["stage4_theorems"] else
-                    "complete" if status == "complete_relative_to_local_witness" else status)
+                    and not provision["stage4_theorems"] else status)
             record["unresolved_applicability"] = sorted({issue for provision in record["provisions"]
                 for issue in provision["unresolved_applicability"]})
             record["mechanically_assessed"] = all(p["mechanically_assessed"]
@@ -659,17 +880,59 @@ def main() -> None:
         print("revisited Books IV and VII against current main-branch coverage", flush=True)
         return
     if args.refresh_summary:
+        source_reassessment = {
+            "previous_source_inventory_sha256": state["source_inventory_sha256"],
+            "current_source_inventory_sha256": source_hash,
+            "saved_identities_reassessed": 0,
+            "latin_text_hash_changes": 0,
+            "latin_source_page_hash_changes": 0,
+            "english_translation_realignments": [],
+            "law_in_force_certified": False,
+        }
         for record in state["records"]:
+            canon = record["canon"]
             record["individually_assessed"] = True
-            coverage_by_id = {row.get("stable_id"): row
-                              for row in coverage.get(record["canon"], [])}
-            existing = {p["stable_id"] for p in record["provisions"]}
-            for row in registered.get(record["canon"], []):
-                if row["stable_id"] not in existing and not any(
-                    row["source_version"]["id"] in stable for stable in existing):
-                    record["provisions"].append(assess_clause(
-                        row, roster[record["canon"] - 1], record["book"]))
-            for provision in record["provisions"]:
+            raw_rows = list(coverage.get(canon) or reconciled[canon - 1]["clauses"])
+            existing = {row_stable_id(row, canon) for row in raw_rows}
+            raw_rows += [row for row in registered.get(canon, [])
+                         if row_stable_id(row, canon) not in existing]
+            raw_by_id = {row_stable_id(row, canon): row for row in raw_rows}
+            refreshed = []
+            for previous in record["provisions"]:
+                raw = raw_by_id.get(previous["stable_id"])
+                if raw is None:
+                    provision = {**previous,
+                        "mechanically_assessed": False,
+                        "source_span_present": False,
+                        "source_span": None,
+                        "source_witness_status": "source_identity_not_found_during_refresh",
+                        "fully_integrated": False,
+                    }
+                    issues = set(provision.get("unresolved_applicability", []))
+                    issues.add("exact_latin_clause_witness_missing")
+                    provision["unresolved_applicability"] = sorted(issues)
+                else:
+                    provision = assess_clause(raw, roster[canon - 1], record["book"])
+                    if source_inventory_changed:
+                        if previous.get("latin_excerpt_sha256") != provision.get("latin_excerpt_sha256"):
+                            source_reassessment["latin_text_hash_changes"] += 1
+                        old_latin_source = (previous.get("source") or {}).get("latin_sha256")
+                        new_latin_source = (provision.get("source") or {}).get("latin_sha256")
+                        if old_latin_source and new_latin_source and old_latin_source != new_latin_source:
+                            source_reassessment["latin_source_page_hash_changes"] += 1
+                        source_reassessment["saved_identities_reassessed"] += 1
+                    # Preserve separately recorded Stage 7 merge evidence; the
+                    # Stage 5 source assessment itself is rebuilt from witnesses.
+                    if "merged_stage4_proof" in previous:
+                        provision["merged_stage4_proof"] = previous["merged_stage4_proof"]
+                if source_inventory_changed and previous["stable_id"] in REVIEWED_SOURCE_TEXT_CHANGES:
+                    reviewed_change = REVIEWED_SOURCE_TEXT_CHANGES[previous["stable_id"]]
+                    observed = (raw or {}).get("translation_witness", {}).get("clause_text_sha256")
+                    if observed != reviewed_change["current_english_sha256"]:
+                        raise SystemExit(f"Reviewed English correction hash mismatch: {previous['stable_id']}")
+                    source_reassessment["english_translation_realignments"].append({
+                        "stable_id": previous["stable_id"], **reviewed_change,
+                    })
                 provision["individual_applicability_screen_complete"] = True
                 if not provision["mechanically_assessed"]:
                     gap = LATIN_GAP_REVIEW.get((record["canon"], provision["provision"]))
@@ -677,21 +940,12 @@ def main() -> None:
                         provision["latin_gap_review"] = {"reason": gap[0],
                             "finding": gap[1], "authoritative_latin_url": gap[2],
                             "exact_clause_span_certified": False}
-                if "legislative_version" not in provision:
-                    provision["legislative_version"] = coverage_by_id.get(
-                        provision["stable_id"], {}).get("source_version")
-                if provision["stage5_status"].startswith("partially_integrated"):
-                    provision["stage5_status"] = "assessed_pending_integration"
-                version_id = (provision.get("legislative_version") or {}).get("id")
-                if version_id in {"CIC:700:whole:competentias_2022",
-                                  "CIC:700:whole:expedit_2023"}:
-                    provision["stage5_status"] = "partially_integrated_recorded_version_only"
-                    provision["stage5_proof_scope"] = [
-                        "ApplicabilityTests: generated canon 700 recorded version boundary"]
                 if not provision["mechanically_assessed"]:
                     issue = "exact_latin_clause_witness_missing"
                     if issue not in provision["unresolved_applicability"]:
                         provision["unresolved_applicability"].append(issue)
+                refreshed.append(provision)
+            record["provisions"] = refreshed
             record["unresolved_applicability"] = sorted({issue
                 for provision in record["provisions"]
                 for issue in provision["unresolved_applicability"]})
@@ -706,13 +960,21 @@ def main() -> None:
             checkpoint["flagged"] = sum(any(p["specific_condition_cues_latin"]
                 for p in r["provisions"]) for r in group)
         state["version_inventory_sha256"] = sha(VERSIONS)
+        if source_inventory_changed:
+            if (source_reassessment["saved_identities_reassessed"] != sum(
+                    len(record["provisions"]) for record in state["records"]) or
+                    source_reassessment["latin_text_hash_changes"] != 0 or
+                    source_reassessment["latin_source_page_hash_changes"] != 0):
+                raise SystemExit("Reviewed source change altered a saved Latin identity or hash")
+            state["source_inventory_sha256"] = source_hash
+            state["source_inventory_reassessment"] = source_reassessment
         verification = [
-            "Existing unittest regression suite passed: 94 tests; verification-logs/stage5-regression.log.",
-            "Stage 5 tracker regression suite passed: 4 tests; tests/test_stage5_applicability_review.py.",
+            "Prior repository-wide regression checkpoint: 94 tests passed before exact-source-witness hardening; verification-logs/stage5-regression.log.",
+            "Current source-witness regression run: 10 tests passed (9 Stage 5 evidence-gate tests and 1 source-parser test); verification-logs/stage5-source-witness-regression.log.",
             "All 71 checkpoint ranges cover canons 1-1752 without gaps; 18 additional registered amendment witnesses were screened.",
         ]
         state["theorems_and_verification"] = [item for item in state["theorems_and_verification"]
-            if not item.startswith("Stage 5 tracker regression suite passed: 3 tests")]
+            if not item.startswith("Stage 5 tracker regression suite passed:")]
         for item in verification:
             if item not in state["theorems_and_verification"]:
                 state["theorems_and_verification"].append(item)

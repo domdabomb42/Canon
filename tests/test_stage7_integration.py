@@ -45,6 +45,19 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         self.assertTrue(all(p["status"] == "external" for p in self.registry["external_premises"]))
         self.assertEqual(len(self.registry["existing_cross_canon_integrations"]), 130)
         self.assertEqual(self.registry["integration_declaration_counts"], {"integrated": 126, "partial": 4})
+        integrations = self.registry["existing_cross_canon_integrations"]
+        self.assertTrue(all("endpoint_validation" in row for row in integrations))
+        self.assertTrue(all(
+            row["endpoint_validation"]["valid"]
+            for row in integrations if row["status"] == "integrated"
+        ))
+        stage7 = [row for row in integrations if row["declaration"].startswith("CanonLaw.Stage7.")]
+        self.assertTrue(stage7)
+        self.assertTrue(all(row["endpoint_validation"]["valid"] for row in stage7))
+        self.assertTrue(all(
+            row["endpoint_validation"]["endpoint"]["lean_file"] == row["file"]
+            for row in stage7
+        ))
         bridges = [d for d in self.registry["dependencies"] if d["dependency_id"].startswith("stage7-")]
         self.assertEqual(len(bridges), 2)
         self.assertTrue(all(d["status"] == "integrated" and d["cross_book"] for d in bridges))
@@ -294,7 +307,18 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         pious = (ROOT / "CanonLaw/Stage7/PiousGoodsIntegration.lean").read_text(encoding="utf-8")
         self.assertIn("pious_donation_oversight_and_execution_route", pious)
         self.assertIn("contrary_clause_does_not_remove_oversight_or_executor_competence", pious)
+        self.assertIn("sameOrdinary", pious)
+        self.assertIn("sameDisposition", pious)
         self.assertNotRegex(pious, r"\b(sorry|admit|axiom)\b")
+        marriage = (ROOT / "CanonLaw/Stage7/MarriageRegisterIntegration.lean").read_text(encoding="utf-8")
+        self.assertIn("sameParty", marriage)
+        self.assertIn("sameMarriage", marriage)
+        self.assertNotRegex(marriage, r"\b(sorry|admit|axiom)\b")
+        confirmation_register = (ROOT / "CanonLaw/Stage7/ConfirmationRegisterIntegration.lean").read_text(encoding="utf-8")
+        self.assertIn("samePerson", confirmation_register)
+        self.assertIn("sameEvent", confirmation_register)
+        self.assertIn("sameParish", confirmation_register)
+        self.assertNotRegex(confirmation_register, r"\b(sorry|admit|axiom)\b")
         consent = (ROOT / "CanonLaw/Stage7/ConsentProcedureIntegration.lean").read_text(encoding="utf-8")
         self.assertIn("canon127_group_consent_supplies_canon627_condition", consent)
         self.assertIn("absent_majority_blocks_dependent_consent_condition", consent)
@@ -314,6 +338,8 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         execution = (ROOT / "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean").read_text(encoding="utf-8")
         self.assertIn("issued_decree_does_not_defeat_execution_prescription", execution)
         self.assertIn("expired_execution_counterexample", execution)
+        self.assertIn("sameDecree", execution)
+        self.assertIn("sameJudgment", execution)
         self.assertNotRegex(execution, r"\b(sorry|admit|axiom)\b")
         finance = (ROOT / "CanonLaw/Stage7/FinanceOfficerIntegration.lean").read_text(encoding="utf-8")
         self.assertIn("appointed_officer_delegation_and_accounting_route", finance)
@@ -329,6 +355,10 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         self.assertNotRegex(alienation, r"\b(sorry|admit|axiom)\b")
         root = (ROOT / "CanonLaw.lean").read_text(encoding="utf-8")
         self.assertIn("import CanonLaw.Stage7.PenalIntegration", root)
+        penal = (ROOT / "CanonLaw/Stage7/PenalIntegration.lean").read_text(encoding="utf-8")
+        self.assertIn("sameOffender", penal)
+        self.assertIn("sameOffense", penal)
+        self.assertNotRegex(penal, r"\b(sorry|admit|axiom)\b")
 
 
 if __name__ == "__main__":

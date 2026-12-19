@@ -140,9 +140,31 @@ structure CatholicDesignationCase where
 def CatholicNameGateByCanon216 (c : CatholicDesignationCase) : Prop :=
   c.claimsCatholicName → c.competentAuthorityConsent
 
+structure ApostolicActionScopeByCanon216 where
+  faithfulParticipatesInEcclesialMission : Prop
+  initiativeAccordingToStateAndCondition : Prop
+  rightToPromoteOrSustainApostolicAction : Prop
+
+def ScopedApostolicActionRightByCanon216 (a : ApostolicActionScopeByCanon216) : Prop :=
+  (a.faithfulParticipatesInEcclesialMission ∧ a.initiativeAccordingToStateAndCondition) →
+    a.rightToPromoteOrSustainApostolicAction
+
+theorem canon216_faithful_may_promote_or_sustain_scoped_apostolic_action
+    (a : ApostolicActionScopeByCanon216)
+    (h : ScopedApostolicActionRightByCanon216 a)
+    (faithful : a.faithfulParticipatesInEcclesialMission)
+    (withinStateAndCondition : a.initiativeAccordingToStateAndCondition) :
+    a.rightToPromoteOrSustainApostolicAction := h ⟨faithful, withinStateAndCondition⟩
+
 theorem apostolic_initiative_does_not_authorize_catholic_name
     (c : CatholicDesignationCase) (h : CatholicNameGateByCanon216 c)
     (claimsName : c.claimsCatholicName) : c.competentAuthorityConsent := h claimsName
+
+theorem canon216_missing_consent_blocks_catholic_name_claim
+    (c : CatholicDesignationCase) (h : CatholicNameGateByCanon216 c)
+    (missing : Not c.competentAuthorityConsent) : Not c.claimsCatholicName := by
+  intro claimsName
+  exact missing (h claimsName)
 
 structure ChristianEducationRight where
   faithful : Prop

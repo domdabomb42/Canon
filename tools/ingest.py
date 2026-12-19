@@ -71,7 +71,7 @@ def source_bounds(url: str) -> tuple[int,int,str]:
 
 def parse_canons(data: bytes, url: str) -> dict[str,dict]:
     low,high,language=source_bounds(url)
-    return {identifier:select(variants,language)
+    return {identifier:select(variants,language,identifier)
             for identifier,variants in candidates(data,low,high,language).items()}
 
 def amendment_index(index: BeautifulSoup) -> list[dict]:

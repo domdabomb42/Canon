@@ -550,6 +550,8 @@ structure EpiscopalPastoralCare where
   residentsAndTemporaryVisitors : Prop
   specialLifeConditionLimitsOrdinaryPastoralCare : Prop
   apostolicSpiritExtendedToLimitedAccessFaithful : Prop
+  faithfulWhoHaveCeasedReligiousPractice : Prop
+  apostolicSpiritExtendedToThoseWhoHaveCeasedPractice : Prop
   differentRiteFaithfulInDiocese : Prop
   sameRitePriestsOrParishesProvided : Prop
   episcopalVicarForRiteProvided : Prop
@@ -581,7 +583,9 @@ def EpiscopalPastoralInclusivityByCanon383p1 (p : EpiscopalPastoralCare) : Prop 
   p.entrustedToBishop → (p.faithfulOfEveryAgeConditionAndNationality ∧ p.residentsAndTemporaryVisitors)
 
 def EpiscopalPastoralOutreachByCanon383p1 (p : EpiscopalPastoralCare) : Prop :=
-  p.specialLifeConditionLimitsOrdinaryPastoralCare → p.apostolicSpiritExtendedToLimitedAccessFaithful
+  (p.specialLifeConditionLimitsOrdinaryPastoralCare → p.apostolicSpiritExtendedToLimitedAccessFaithful) ∧
+    (p.faithfulWhoHaveCeasedReligiousPractice →
+      p.apostolicSpiritExtendedToThoseWhoHaveCeasedPractice)
 
 def DifferentRitePastoralProvisionByCanon383p2 (p : EpiscopalPastoralCare) : Prop :=
   p.differentRiteFaithfulInDiocese → (p.sameRitePriestsOrParishesProvided ∨ p.episcopalVicarForRiteProvided)
@@ -619,7 +623,12 @@ theorem canon383p1_bishop_cares_for_all_faithful_including_temporary_residents
 theorem canon383p1_bishop_extends_apostolic_care_to_faithful_limited_in_ordinary_access
     (p : EpiscopalPastoralCare) (h : EpiscopalPastoralOutreachByCanon383p1 p)
     (condition : p.specialLifeConditionLimitsOrdinaryPastoralCare) :
-    p.apostolicSpiritExtendedToLimitedAccessFaithful := h condition
+    p.apostolicSpiritExtendedToLimitedAccessFaithful := h.1 condition
+
+theorem canon383p1_bishop_extends_apostolic_care_to_faithful_who_left_practice
+    (p : EpiscopalPastoralCare) (h : EpiscopalPastoralOutreachByCanon383p1 p)
+    (departed : p.faithfulWhoHaveCeasedReligiousPractice) :
+    p.apostolicSpiritExtendedToThoseWhoHaveCeasedPractice := h.2 departed
 
 theorem canon383p2_different_rite_faithful_receive_rite_appropriate_pastoral_care
     (p : EpiscopalPastoralCare) (h : DifferentRitePastoralProvisionByCanon383p2 p)
@@ -725,6 +734,7 @@ structure BishopDisciplineAndVisitation where
   commonDisciplinePromoted : Prop
   ecclesiasticalLawsUrged : Prop
   abusesPrevented : Prop
+  bishopExercisesVigilanceToPreventAbuses : Prop
   wordAndSacramentAbusesMonitored : Prop
   worshipAndGoodsAbusesMonitored : Prop
   apostolateWorksFostered : Prop
@@ -769,7 +779,7 @@ def CommonDisciplineByCanon392p1 (b : BishopDisciplineAndVisitation) : Prop :=
   b.bishop -> And b.commonDisciplinePromoted b.ecclesiasticalLawsUrged
 
 def AbuseVigilanceByCanon392p2 (b : BishopDisciplineAndVisitation) : Prop :=
-  b.bishop -> And b.abusesPrevented
+  b.bishop -> And b.bishopExercisesVigilanceToPreventAbuses
     (And b.wordAndSacramentAbusesMonitored b.worshipAndGoodsAbusesMonitored)
 
 def ApostolateCoordinationByCanon394p1 (b : BishopDisciplineAndVisitation) : Prop :=
@@ -824,7 +834,7 @@ theorem canon392p1_bishop_promotes_common_discipline_and_urges_law
 
 theorem canon392p2_bishop_monitors_discipline_abuses_across_named_fields
     (b : BishopDisciplineAndVisitation) (h : AbuseVigilanceByCanon392p2 b)
-    (bishop : b.bishop) : And b.abusesPrevented
+    (bishop : b.bishop) : And b.bishopExercisesVigilanceToPreventAbuses
       (And b.wordAndSacramentAbusesMonitored b.worshipAndGoodsAbusesMonitored) := h bishop
 
 theorem canon394p1_apostolic_works_are_fostered_coordinated_and_respected

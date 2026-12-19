@@ -35,6 +35,15 @@ class Book2InventoryRegressionTests(unittest.TestCase):
         self.assertFalse(amendment["source_version"]["earlier_history_complete"])
         self.assertFalse(amendment["source_version"]["law_in_force_certified"])
 
+    def test_canon463p1_headnote_maps_both_summons_and_attendance_content(self):
+        row = next(r for r in self.rows if r["canon"] == 463 and r["clause"] == "p1"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("canon463p1_required_clergy_laity_and_local_superiors_are_called",
+                      row["proved_theorem_declarations"])
+        self.assertIn("mandatory_synod_member_attends_unless_legitimately_impeded",
+                      row["proved_theorem_declarations"])
+        self.assertIn("enumeration lead-in", row["source_context_note"].lower())
+
     def test_archive_page_spans_match_locked_bytes_and_clause_hashes(self):
         pages = {}
         for row in self.rows:
@@ -135,6 +144,115 @@ class Book2InventoryRegressionTests(unittest.TestCase):
             self.assertEqual(new["mathematical_formalization"], "complete")
             self.assertTrue(new["version_specific_model"]["registered_slice_hash_verified"])
             self.assertFalse(new["source_version"]["law_in_force_certified"])
+
+    def test_c580_and_c605_models_cover_the_sampled_source_conditions(self):
+        c580 = self.by_id["CIC:580:main@archive-be259afe3e25"]
+        self.assertIn("salva semper canonica autonomia instituti aggregati", c580["latin_text"])
+        self.assertEqual(c580["mathematical_formalization"], "complete")
+        self.assertIn("canon580_aggregation_is_governed_by_aggregating_institute_competence",
+                      c580["proved_theorem_declarations"])
+        self.assertIn("canon580_aggregation_without_preserved_autonomy_fails",
+                      c580["proved_theorem_declarations"])
+
+        c605 = self.by_id["CIC:605:main@archive-be259afe3e25"]
+        for source_condition in (
+            "nova vitae consecratae dona",
+            "Ecclesiae concredita discernere",
+            "adiuvent promotores",
+            "aptisque statutis protegant",
+            "generalibus normis",
+        ):
+            with self.subTest(source_condition=source_condition):
+                self.assertIn(source_condition, c605["latin_text"])
+        self.assertEqual(c605["mathematical_formalization"], "complete")
+        self.assertIn("canon605_diocesan_bishop_discerns_new_entrusted_gift",
+                      c605["proved_theorem_declarations"])
+        self.assertIn("canon605_bishop_assists_promoters_and_protects_proposals",
+                      c605["proved_theorem_declarations"])
+        for row in (c580, c605):
+            self.assertEqual(row["source_transcription_status"], "exact_clause_span_hash_verified")
+            self.assertEqual(row["legislative_applicability"], "not_certified")
+            self.assertEqual(row["english_language_status"], "language_unverified")
+
+    def test_c455_valid_adoption_and_force_of_law_are_separate(self):
+        row = next(r for r in self.rows if r["canon"] == 455 and r["clause"] == "p2"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("ut valide ferantur", row["latin_text"])
+        self.assertIn("vim obligandi non obtinent", row["latin_text"])
+        self.assertIn("legitime promulgata", row["latin_text"])
+        self.assertIn("DecreeValidityByCanon455p2", row["lean_declarations"])
+        self.assertIn("DecreeForceByCanon455p2", row["lean_declarations"])
+        for declaration in (
+            "conference_general_decree_valid_adoption_requires_plenary_two_thirds_vote",
+            "canon455p2_force_requires_valid_vote_recognition_and_promulgation",
+            "canon455p2_missing_recognition_blocks_force",
+            "canon455p2_missing_promulgation_blocks_force",
+        ):
+            with self.subTest(declaration=declaration):
+                self.assertIn(declaration, row["proved_theorem_declarations"])
+        self.assertEqual(row["legislative_applicability"], "not_certified")
+
+    def test_c515_p2_covers_parish_suppression_change_and_prior_hearing(self):
+        row = next(r for r in self.rows if r["canon"] == 515 and r["clause"] == "p2"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("Paroecias erigere, supprimere", row["latin_text"])
+        self.assertIn("notabiliter innovet", row["latin_text"])
+        self.assertIn("audito consilio presbyterali", row["latin_text"])
+        self.assertIn("ParishChangeCompetenceAndConsultationByCanon515p2",
+                      row["lean_declarations"])
+        self.assertIn("canon515p2_missing_presbyteral_hearing_blocks_compliant_parish_change",
+                      row["proved_theorem_declarations"])
+
+    def test_c481_c563_and_c643_preserve_sampled_exceptions_and_conditions(self):
+        c481 = next(r for r in self.rows if r["canon"] == 481 and r["clause"] == "p1"
+                    and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("canon481p1_canon406409_exception_blocks_vacancy_trigger",
+                      c481["proved_theorem_declarations"])
+
+        c563 = next(r for r in self.rows if r["canon"] == 563 and r["clause"] == "main"
+                    and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("canon563_local_ordinary_removes_rector_for_just_cause",
+                      c563["proved_theorem_declarations"])
+        self.assertIn("canon563_removal_preserves_canon682p2_when_applicable",
+                      c563["proved_theorem_declarations"])
+
+        c643 = next(r for r in self.rows if r["canon"] == 643 and r["clause"] == "p1i3"
+                    and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("Canon643BondImpedimentByCanon643p1i3", c643["lean_declarations"])
+        self.assertIn("canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684",
+                      c643["proved_theorem_declarations"])
+
+    def test_c216_maps_scoped_apostolic_action_right_separately_from_name_consent(self):
+        row = next(r for r in self.rows if r["canon"] == 216 and r["clause"] == "main"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("ius habent", row["latin_text"])
+        self.assertIn("secundum suum quisque statum et condicionem", row["latin_text"])
+        self.assertIn("nomen catholicum", row["latin_text"])
+        self.assertIn("ScopedApostolicActionRightByCanon216", row["lean_declarations"])
+        self.assertIn("canon216_faithful_may_promote_or_sustain_scoped_apostolic_action",
+                      row["proved_theorem_declarations"])
+        self.assertIn("canon216_missing_consent_blocks_catholic_name_claim",
+                      row["proved_theorem_declarations"])
+
+    def test_c528p2_maps_the_full_pastoral_and_liturgical_duty_list(self):
+        row = next(r for r in self.rows if r["canon"] == 528 and r["clause"] == "p2"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        for source_phrase in (
+            "centrum sit congregationis fidelium paroecialis",
+            "frequenter ad sanctissimae Eucharistiae et paenitentiae sacramenta accedant",
+            "orationem etiam in familiis",
+            "conscie et actuose partem habeant in sacra liturgia",
+            "sub auctoritate Episcopi dioecesani",
+            "ne abusus irrepant",
+        ):
+            with self.subTest(source_phrase=source_phrase):
+                self.assertIn(source_phrase, row["latin_text"])
+        self.assertIn("ParishEucharisticPastoralCareByCanon528p2", row["lean_declarations"])
+        self.assertIn("canon528p2_pastor_promotes_devout_sacramental_and_active_liturgical_life",
+                      row["proved_theorem_declarations"])
+        self.assertIn("canon528p2_missing_vigilance_against_abuses_blocks_complete_pastoral_duty",
+                      row["proved_theorem_declarations"])
+        self.assertEqual(row["legislative_applicability"], "not_certified")
 
 
 if __name__ == "__main__":

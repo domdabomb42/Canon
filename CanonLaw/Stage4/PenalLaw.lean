@@ -5590,6 +5590,189 @@ theorem canon1386p3_1983_malicious_capture_or_publication_has_penalty_route
     (offense : MaliciousRecordingOrPublicationByCanon1386p3 facts) :
     OriginalSealConsequenceByCanon1386 facts := .maliciousRecording offense
 
+/-! Version-specific original 1983 mappings. These remain separate from the
+registered revised-code canons whose numbers changed in the 2021 reform. -/
+
+structure OriginalEcclesiasticalBriberyByCanon1386 where
+  giftOrPromiseOffered : Bool
+  recipientExercisesEcclesiasticalOffice : Bool
+  purposeIsIllicitActOrOmission : Bool
+  giftOrPromiseAccepted : Bool
+
+def OriginalBriberyOfferByCanon1386 (c : OriginalEcclesiasticalBriberyByCanon1386) : Prop :=
+  c.giftOrPromiseOffered = true /\
+    c.recipientExercisesEcclesiasticalOffice = true /\
+    c.purposeIsIllicitActOrOmission = true
+
+def OriginalBriberyAcceptanceByCanon1386 (c : OriginalEcclesiasticalBriberyByCanon1386) : Prop :=
+  c.giftOrPromiseAccepted = true /\
+    c.recipientExercisesEcclesiasticalOffice = true /\
+    c.purposeIsIllicitActOrOmission = true
+
+inductive OriginalBriberyConsequenceByCanon1386
+    (facts : OriginalEcclesiasticalBriberyByCanon1386) : Prop where
+  | giverJustPenalty : OriginalBriberyOfferByCanon1386 facts ->
+      OriginalBriberyConsequenceByCanon1386 facts
+  | recipientJustPenalty : OriginalBriberyAcceptanceByCanon1386 facts ->
+      OriginalBriberyConsequenceByCanon1386 facts
+
+theorem canon1386_1983_illicit_office_gift_or_promise_has_penalty_route
+    (facts : OriginalEcclesiasticalBriberyByCanon1386)
+    (offense : OriginalBriberyOfferByCanon1386 facts) :
+    OriginalBriberyConsequenceByCanon1386 facts := .giverJustPenalty offense
+
+theorem canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route
+    (facts : OriginalEcclesiasticalBriberyByCanon1386)
+    (offense : OriginalBriberyAcceptanceByCanon1386 facts) :
+    OriginalBriberyConsequenceByCanon1386 facts := .recipientJustPenalty offense
+
+inductive OriginalSolicitationPenaltyKindByCanon1387 where
+  | suspension
+  | prohibition
+  | privation
+  deriving DecidableEq, Repr
+
+structure OriginalConfessionalSolicitationByCanon1387 where
+  actorIsPriest : Bool
+  duringOrOnOccasionOrPretextOfConfession : Bool
+  solicitsPenitentToSinAgainstSixthCommandment : Bool
+
+def OriginalSolicitationOffenseByCanon1387
+    (c : OriginalConfessionalSolicitationByCanon1387) : Prop :=
+  c.actorIsPriest = true /\
+    c.duringOrOnOccasionOrPretextOfConfession = true /\
+    c.solicitsPenitentToSinAgainstSixthCommandment = true
+
+structure OriginalSolicitationGravityAssessmentByCanon1387 where
+  selectedPenalty : OriginalSolicitationPenaltyKindByCanon1387
+  selectionFollowsDelictGravity : Bool
+
+inductive OriginalSolicitationPenaltyConsequenceByCanon1387
+    (facts : OriginalConfessionalSolicitationByCanon1387) :
+    OriginalSolicitationPenaltyKindByCanon1387 -> Prop where
+  | byDelictGravity (kind : OriginalSolicitationPenaltyKindByCanon1387)
+      (offense : OriginalSolicitationOffenseByCanon1387 facts)
+      (gravitySelection : Bool) (selectionValid : gravitySelection = true) :
+      OriginalSolicitationPenaltyConsequenceByCanon1387 facts kind
+
+inductive OriginalSolicitationDismissalConsequenceByCanon1387
+    (facts : OriginalConfessionalSolicitationByCanon1387) : Prop where
+  | graverCaseRequiresDismissal : OriginalSolicitationOffenseByCanon1387 facts ->
+      (graveCase : Bool) -> graveCase = true ->
+      OriginalSolicitationDismissalConsequenceByCanon1387 facts
+
+theorem canon1387_1983_solicitation_has_gravity_selected_penalty_route
+    (facts : OriginalConfessionalSolicitationByCanon1387)
+    (offense : OriginalSolicitationOffenseByCanon1387 facts)
+    (assessment : OriginalSolicitationGravityAssessmentByCanon1387)
+    (gravitySelection : assessment.selectionFollowsDelictGravity = true) :
+    OriginalSolicitationPenaltyConsequenceByCanon1387 facts assessment.selectedPenalty :=
+  .byDelictGravity assessment.selectedPenalty offense
+    assessment.selectionFollowsDelictGravity gravitySelection
+
+theorem canon1387_1983_graver_solicitation_case_requires_clerical_dismissal
+    (facts : OriginalConfessionalSolicitationByCanon1387)
+    (offense : OriginalSolicitationOffenseByCanon1387 facts)
+    (graveCase : Bool) (grave : graveCase = true) :
+    OriginalSolicitationDismissalConsequenceByCanon1387 facts :=
+  .graverCaseRequiresDismissal offense graveCase grave
+
+structure OriginalConfessionalSealOffenseByCanon1388 where
+  actorIsConfessor : Bool
+  directlyViolatesSacramentalSeal : Bool
+  indirectlyViolatesSacramentalSeal : Bool
+  isInterpreterOrCanon983p2Person : Bool
+  violatesConfessionalSecret : Bool
+
+def OriginalDirectSealViolationByCanon1388p1
+    (c : OriginalConfessionalSealOffenseByCanon1388) : Prop :=
+  c.actorIsConfessor = true /\ c.directlyViolatesSacramentalSeal = true
+
+def OriginalIndirectSealViolationByCanon1388p1
+    (c : OriginalConfessionalSealOffenseByCanon1388) : Prop :=
+  c.actorIsConfessor = true /\ c.indirectlyViolatesSacramentalSeal = true
+
+def OriginalSecretViolationByCanon1388p2
+    (c : OriginalConfessionalSealOffenseByCanon1388) : Prop :=
+  c.isInterpreterOrCanon983p2Person = true /\ c.violatesConfessionalSecret = true
+
+inductive OriginalSealPenaltyKindByCanon1388p1 where
+  | lataeSententiaeExcommunicationReservedToApostolicSee
+  | gravityBasedPenalty
+  deriving DecidableEq, Repr
+
+inductive OriginalSealConsequenceByCanon1388p1
+    (facts : OriginalConfessionalSealOffenseByCanon1388) :
+    OriginalSealPenaltyKindByCanon1388p1 -> Prop where
+  | directViolationIncursReservedExcommunication :
+      OriginalDirectSealViolationByCanon1388p1 facts ->
+      OriginalSealConsequenceByCanon1388p1 facts
+        .lataeSententiaeExcommunicationReservedToApostolicSee
+  | indirectViolationPunishedByGravity :
+      OriginalIndirectSealViolationByCanon1388p1 facts ->
+      (gravityAssessment : Bool) -> gravityAssessment = true ->
+      OriginalSealConsequenceByCanon1388p1 facts .gravityBasedPenalty
+
+theorem canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route
+    (facts : OriginalConfessionalSealOffenseByCanon1388)
+    (offense : OriginalDirectSealViolationByCanon1388p1 facts) :
+    OriginalSealConsequenceByCanon1388p1 facts
+      .lataeSententiaeExcommunicationReservedToApostolicSee :=
+  .directViolationIncursReservedExcommunication offense
+
+theorem canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route
+    (facts : OriginalConfessionalSealOffenseByCanon1388)
+    (offense : OriginalIndirectSealViolationByCanon1388p1 facts)
+    (gravityAssessment : Bool) (gravity : gravityAssessment = true) :
+    OriginalSealConsequenceByCanon1388p1 facts .gravityBasedPenalty :=
+  .indirectViolationPunishedByGravity offense gravityAssessment gravity
+
+inductive OriginalSecretViolationPenaltyKindByCanon1388p2 where
+  | otherJustPenalty
+  | excommunication
+  deriving DecidableEq, Repr
+
+inductive OriginalSecretViolationConsequenceByCanon1388p2
+    (facts : OriginalConfessionalSealOffenseByCanon1388) :
+    OriginalSecretViolationPenaltyKindByCanon1388p2 -> Prop where
+  | otherJustPenalty : OriginalSecretViolationByCanon1388p2 facts ->
+      OriginalSecretViolationConsequenceByCanon1388p2 facts .otherJustPenalty
+  | excommunicationNotExcluded : OriginalSecretViolationByCanon1388p2 facts ->
+      OriginalSecretViolationConsequenceByCanon1388p2 facts .excommunication
+
+theorem canon1388p2_1983_secret_violation_has_just_penalty_route
+    (facts : OriginalConfessionalSealOffenseByCanon1388)
+    (offense : OriginalSecretViolationByCanon1388p2 facts) :
+    OriginalSecretViolationConsequenceByCanon1388p2 facts .otherJustPenalty := .otherJustPenalty offense
+
+theorem canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty
+    (facts : OriginalConfessionalSealOffenseByCanon1388)
+    (offense : OriginalSecretViolationByCanon1388p2 facts) :
+    OriginalSecretViolationConsequenceByCanon1388p2 facts .excommunication :=
+  .excommunicationNotExcluded offense
+
+structure OriginalClericalCommerceByCanon1392 where
+  actorIsClericOrReligious : Bool
+  engagesInTradeOrCommerce : Bool
+  contraryToCanonicalPrescriptions : Bool
+
+def OriginalCommerceOffenseByCanon1392 (c : OriginalClericalCommerceByCanon1392) : Prop :=
+  c.actorIsClericOrReligious = true /\ c.engagesInTradeOrCommerce = true /\
+    c.contraryToCanonicalPrescriptions = true
+
+inductive OriginalCommerceConsequenceByCanon1392
+    (facts : OriginalClericalCommerceByCanon1392) : Prop where
+  | penaltyAccordingToDelictGravity : OriginalCommerceOffenseByCanon1392 facts ->
+      (gravityAssessment : Bool) -> gravityAssessment = true ->
+      OriginalCommerceConsequenceByCanon1392 facts
+
+theorem canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route
+    (facts : OriginalClericalCommerceByCanon1392)
+    (offense : OriginalCommerceOffenseByCanon1392 facts)
+    (gravityAssessment : Bool) (gravity : gravityAssessment = true) :
+    OriginalCommerceConsequenceByCanon1392 facts :=
+  .penaltyAccordingToDelictGravity offense gravityAssessment gravity
+
 inductive OriginalConsecrationConsequenceByCanon1387
     (facts : EpiscopalConsecrationOffenseByCanon1387) : Prop where
   | bothParticipants : ReservedPenaltyTriggerByCanon1387 facts →

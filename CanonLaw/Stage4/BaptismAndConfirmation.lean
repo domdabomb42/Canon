@@ -130,9 +130,13 @@ structure BaptismalDiscipline where
   participatesInEucharistAfterAdultBaptism : Prop
   receivesCommunionAfterAdultBaptism : Prop
   childOfUnmarriedMother : Prop
-  mothersMaternityPubliclyKnownOrVoluntary : Prop
+  motherMaternityPubliclyEstablished : Prop
+  motherVoluntarilyRequestsNameEntry : Prop
+  motherRequestInWriting : Prop
+  motherRequestBeforeTwoWitnesses : Prop
   motherNameEntered : Prop
-  fatherhoodProvenByPublicDocumentOrParishDeclaration : Prop
+  fatherPaternityProvenByPublicDocument : Prop
+  fatherDeclarationBeforePastorAndTwoWitnesses : Prop
   fatherNameEntered : Prop
   fatherOrParentsNamesOmittedWhenUnproven : Prop
   baptismValidityDoubtAfterSeriousInvestigation : Prop
@@ -196,9 +200,10 @@ def ConditionalBaptismByCanon869p1 (b : BaptismalDiscipline) : Prop :=
 
 def NonCatholicConditionalBaptismByCanon869p2 (b : BaptismalDiscipline) : Prop :=
   b.baptizedInNonCatholicCommunity ->
-    ((b.nonCatholicMatterExamined /\ b.nonCatholicFormExamined /\
-      b.adultBaptizedIntentExamined /\ b.ministerBaptizingIntentExamined /\
-      b.seriousReasonToDoubtNonCatholicValidity) -> b.conditionalBaptismConferred)
+    (b.conditionalBaptismConferred ->
+      (b.nonCatholicMatterExamined /\ b.nonCatholicFormExamined /\
+        b.adultBaptizedIntentExamined /\ b.ministerBaptizingIntentExamined /\
+        b.seriousReasonToDoubtNonCatholicValidity))
 
 def ConditionalBaptismInstructionByCanon869p3 (b : BaptismalDiscipline) : Prop :=
   b.baptismValidityDoubtAfterSeriousInvestigation ->
@@ -325,11 +330,19 @@ def BaptismEvidenceByCanon876 (b : BaptismalDiscipline) : Prop :=
 def BaptismRegisterByCanon877p1 (b : BaptismalDiscipline) : Prop :=
   b.recordContainsMinisterParentsSponsorsAndWitnesses /\ b.recordContainsPlaceDateAndBirthDetails
 
+def MotherNameEntryConditionByCanon877p2 (b : BaptismalDiscipline) : Prop :=
+  b.motherMaternityPubliclyEstablished \/
+    (b.motherVoluntarilyRequestsNameEntry /\
+      (b.motherRequestInWriting \/ b.motherRequestBeforeTwoWitnesses))
+
+def FatherPaternityProofByCanon877p2 (b : BaptismalDiscipline) : Prop :=
+  b.fatherPaternityProvenByPublicDocument \/ b.fatherDeclarationBeforePastorAndTwoWitnesses
+
 def UnmarriedMotherRegisterByCanon877p2 (b : BaptismalDiscipline) : Prop :=
   (b.childOfUnmarriedMother ->
-    ((b.mothersMaternityPubliclyKnownOrVoluntary -> b.motherNameEntered) /\
-      (b.fatherhoodProvenByPublicDocumentOrParishDeclaration -> b.fatherNameEntered) /\
-      (Not b.fatherhoodProvenByPublicDocumentOrParishDeclaration ->
+    ((MotherNameEntryConditionByCanon877p2 b -> b.motherNameEntered) /\
+      (FatherPaternityProofByCanon877p2 b -> b.fatherNameEntered) /\
+      (Not (FatherPaternityProofByCanon877p2 b) ->
         b.fatherOrParentsNamesOmittedWhenUnproven)))
 
 def AdoptionRecordByCanon877p3 (b : BaptismalDiscipline) : Prop :=
@@ -607,6 +620,7 @@ structure ConfirmationDiscipline where
   recordContainsMinisterParentsSponsors : Prop
   recordContainsPlaceAndDate : Prop
   recordEnteredInCurialOrPrescribedRegister : Prop
+  baptismPlaceParishNotifiedForRegisterAnnotation : Prop
   absentPastorNotifiedPromptly : Prop
   confirmationUnctionOnForehead : Prop
   confirmationUsesHandImposition : Prop
@@ -701,7 +715,8 @@ def ConfirmationProofByCanon894 (c : ConfirmationDiscipline) : Prop :=
 
 def ConfirmationRegisterByCanon895 (c : ConfirmationDiscipline) : Prop :=
   c.recordContainsMinisterParentsSponsors /\ c.recordContainsPlaceAndDate /\
-    c.recordEnteredInCurialOrPrescribedRegister
+    c.recordEnteredInCurialOrPrescribedRegister /\
+    c.baptismPlaceParishNotifiedForRegisterAnnotation
 
 def ConfirmationNoticeByCanon896 (c : ConfirmationDiscipline) : Prop :=
   c.absentPastorNotifiedPromptly
@@ -801,10 +816,11 @@ theorem canon894_confirmation_proof_uses_baptismal_evidence_rule
     (c : ConfirmationDiscipline) (h : ConfirmationProofByCanon894 c) :
     c.confirmationProvedUnderCanon876 := h
 
-theorem canon895_confirmation_register_has_core_fields_and_location
+theorem canon895_register_and_baptism_parish_notice_cover_all_stated_records
     (c : ConfirmationDiscipline) (h : ConfirmationRegisterByCanon895 c) :
     c.recordContainsMinisterParentsSponsors /\ c.recordContainsPlaceAndDate /\
-      c.recordEnteredInCurialOrPrescribedRegister := h
+      c.recordEnteredInCurialOrPrescribedRegister /\
+      c.baptismPlaceParishNotifiedForRegisterAnnotation := h
 
 theorem canon896_confirmation_notice_reaches_absent_pastor
     (c : ConfirmationDiscipline) (h : ConfirmationNoticeByCanon896 c) :

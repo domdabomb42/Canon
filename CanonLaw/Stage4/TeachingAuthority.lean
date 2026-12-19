@@ -303,7 +303,9 @@ structure PreachingAudience where
   entrustedFaithful : Prop
   savingTruthProposed : Prop
   humanDignityAndSocialTeachingProposed : Prop
-  poorOrMarginalized : Prop
+  faithfulDueToLifeCondition : Prop
+  ordinaryPastoralCareInsufficient : Prop
+  ordinaryPastoralCareAbsent : Prop
   nonBelieverInTerritory : Prop
   gospelReached : Prop
   adaptedToAudience : Prop
@@ -321,8 +323,10 @@ def PreachingContentByCanon768 (x : PreachingAudience) : Prop :=
 def HumanDignitySocialDoctrineByCanon768 (x : PreachingAudience) : Prop :=
   x.humanDignityAndSocialDoctrineTaught
 
-def MissionToMarginalizedSatisfied (x : PreachingAudience) : Prop :=
-  x.poorOrMarginalized → x.gospelReached
+def GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
+    (x : PreachingAudience) : Prop :=
+  (x.faithfulDueToLifeCondition /\
+    (x.ordinaryPastoralCareInsufficient \/ x.ordinaryPastoralCareAbsent)) -> x.gospelReached
 
 def MissionToNonbelieversSatisfied (x : PreachingAudience) : Prop :=
   x.nonBelieverInTerritory → x.gospelReached
@@ -335,9 +339,12 @@ theorem preaching_proposes_magisterial_human_dignity_and_social_teaching
     (x : PreachingAudience) (h : HumanDignitySocialDoctrineByCanon768 x) :
     x.humanDignityAndSocialDoctrineTaught := h
 
-theorem gospel_mission_includes_poor_and_marginalized
-    (x : PreachingAudience) (rule : MissionToMarginalizedSatisfied x)
-    (poor : x.poorOrMarginalized) : x.gospelReached := rule poor
+theorem canon771p1_gospel_mission_includes_faithful_lacking_ordinary_care
+    (x : PreachingAudience)
+    (rule : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 x)
+    (careDeficit : x.faithfulDueToLifeCondition /\
+      (x.ordinaryPastoralCareInsufficient \/ x.ordinaryPastoralCareAbsent)) :
+    x.gospelReached := rule careDeficit
 
 theorem nonbeliever_in_territory_is_within_gospel_reach_duty
     (x : PreachingAudience) (h : MissionToNonbelieversSatisfied x)

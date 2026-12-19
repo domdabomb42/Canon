@@ -12,12 +12,15 @@ import re
 import sys
 from pathlib import Path
 
+import pymupdf
+
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
+from book6_1983_witnesses import normalize_fragment  # noqa: E402
 
 MODULES = {
     "SacramentalFoundations": ROOT / "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -57,7 +60,8 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (845, "p2"): ["ConditionalConferralByCanon845p2", "canon845p2_prudent_residual_doubt_uses_conditional_conferral"],
     (846, "p1"): ["ApprovedBooksAndNoPrivateAlterationByCanon846p1", "canon846p1_minister_may_not_add_omit_or_change_approved_rite"],
     (846, "p2"): ["MinisterUsesProperRiteByCanon846p2", "canon846p2_minister_observes_own_rite"],
-    (847, "p1"): ["SacredOilUseByCanon847p1", "canon847p1_old_oil_is_confined_to_necessity_exception"],
+    (847, "p1"): ["SacredOilUseByCanon847p1", "canon847p1_old_oil_is_confined_to_necessity_exception",
+        "canon847p1_non_old_oil_must_be_recent"],
     (847, "p2"): ["SacredOilCustodyByCanon847p2", "canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils"],
     (848, "main"): ["SacramentalOfferingRule", "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid"],
     (850, "main"): ["BaptismalOrderByCanon850", "canon850_approved_order_is_default_and_necessity_retains_essentials"],
@@ -94,7 +98,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (868, "p2"): ["InfantBaptismDangerByCanon868p2", "canon868p2_danger_case_allows_infant_baptism_even_over_parental_objection"],
     (868, "p3"): ["NonCatholicInfantBaptismByCanon868p3", "canon868p3_non_catholic_infant_route_requires_request_and_no_access"],
     (869, "p1"): ["ConditionalBaptismByCanon869p1", "canon869p1_without_serious_investigation_doubt_route_fails"],
-    (869, "p2"): ["NonCatholicConditionalBaptismByCanon869p2", "canon869p2_non_catholic_validity_doubt_without_route_fails"],
+    (869, "p2"): ["NonCatholicConditionalBaptismByCanon869p2", "canon869p2_conditional_action_requires_all_listed_checks", "canon869p2_non_catholic_without_conditional_action_satisfies_boundary"],
     (869, "p3"): ["ConditionalBaptismInstructionByCanon869p3", "canon869p3_remaining_doubt_without_instruction_fails"],
     (870, "main"): ["UnknownBaptismByCanon870", "canon870_foundling_is_baptized_when_prior_baptism_remains_unknown"],
     (872, "main"): ["SponsorOfficeByCanon872", "canon872_sponsor_supports_initiation_and_baptismal_life"],
@@ -109,7 +113,10 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (875, "main"): ["BaptismProofByCanon875", "canon875_baptismal_witness_supports_proof_without_sponsor"],
     (876, "main"): ["BaptismEvidenceByCanon876", "canon876_nonprejudicial_reliable_witness_or_adult_oath_can_prove_baptism"],
     (877, "p1"): ["BaptismRegisterByCanon877p1", "canon877p1_baptism_register_records_identity_ministry_and_place_time"],
-    (877, "p2"): ["UnmarriedMotherRegisterByCanon877p2", "canon877p2_unproven_parentage_is_not_entered"],
+    (877, "p2"): ["UnmarriedMotherRegisterByCanon877p2", "canon877p2_unproven_parentage_is_not_entered",
+                    "canon877p2_mother_name_required_when_maternity_is_public_or_exact_request_is_made",
+                    "canon877p2_mother_request_requires_written_form_or_two_witnesses",
+                    "canon877p2_father_name_only_when_paternity_is_proved_by_stated_route"],
     (877, "p3"): ["AdoptionRecordByCanon877p3", "canon877p3_adoption_record_observes_civil_and_conference_norms"],
     (878, "main"): ["OutsideMinisterNotificationByCanon878", "canon878_outside_baptism_minister_notifies_parish_for_registration"],
     (879, "main"): ["ConfirmationNatureByCanon879", "canon879_missing_confirmation_character_blocks_confirmation_model"],
@@ -136,7 +143,9 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (893, "p1"): ["ConfirmationSponsorEligibilityByCanon893p1", "canon893p1_confirmation_sponsor_uses_baptismal_qualifications"],
     (893, "p2"): ["BaptismalSponsorPreferenceByCanon893p2", "canon893p2_baptismal_sponsor_is_preferred"],
     (894, "main"): ["ConfirmationProofByCanon894", "canon894_confirmation_proof_uses_baptismal_evidence_rule"],
-    (895, "main"): ["ConfirmationRegisterByCanon895", "canon895_confirmation_register_has_core_fields_and_location"],
+    (895, "main"): ["ConfirmationRegisterByCanon895",
+        "canon895_register_and_baptism_parish_notice_cover_all_stated_records",
+        "canon895_missing_baptism_parish_notice_blocks_complete_register"],
     (896, "main"): ["ConfirmationNoticeByCanon896", "canon896_confirmation_notice_reaches_absent_pastor"],
     (897, "main"): ["EucharisticCulmenAndSourceByCanon897", "canon897_missing_eucharistic_presence_blocks_culmen_model"],
     (898, "main"): ["EucharisticHonorByCanon898", "canon898_honor_includes_participation_reception_and_adoration"],
@@ -218,8 +227,16 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (948, "main"): ["OneMassPerIntentionByCanon948", "canon948_separate_stipends_are_applied_to_separate_intentions"],
     (949, "main"): ["LostStipendObligationByCanon949", "canon949_lost_stipend_without_fault_does_not_erase_mass_duty"],
     (950, "main"): ["UnspecifiedStipendCountByCanon950", "canon950_unspecified_mass_count_uses_local_stipend_unless_intent_differs"],
-    (951, "p1"): ["MultipleStipendMassesByCanon951", "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses"],
-    (951, "p2"): ["MultipleStipendMassesByCanon951", "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses"],
+    (951, "p1"): ["MultipleStipendMassesByCanon951",
+        "MultipleMassStipendApplicationAndDestinationByCanon951p1",
+        "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses",
+        "canon951p1_multiple_masses_preserve_intention_and_disposition_rules",
+        "canon951p1_missing_ordinary_destination_blocks_non_nativity_compliance",
+        "canon951p1_multiple_stipends_without_single_stipend_exception_fails"],
+    (951, "p2"): ["MultipleStipendMassesByCanon951",
+        "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses",
+        "canon951p2_second_concelebration_no_stipend_direct",
+        "canon951p2_second_concelebration_with_stipend_fails"],
     (952, "p1"): ["StipendRateByCanon952", "canon952_rate_decree_precedes_custom_and_binds_religious_members"],
     (952, "p2"): ["StipendRateByCanon952", "canon952_rate_decree_precedes_custom_and_binds_religious_members"],
     (952, "p3"): ["StipendRateByCanon952", "canon952_rate_decree_precedes_custom_and_binds_religious_members"],
@@ -343,7 +360,12 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1028, "main"): ["OrderInstructionByCanon1028", "canon1028_candidates_learn_order_and_its_obligations_before_promotion"],
     (1029, "main"): ["CandidateQualitiesByCanon1029", "canon1029_promotion_requires_integral_qualities"],
     (1030, "main"): ["RestrictionToPresbyterateByCanon1030", "canon1030_promotion_denial_has_canonical_cause_and_recoursable_route"],
-    (1031, "p1"): ["PresbyterAgeByCanon1031p1", "canon1031p1_presbyterate_age_maturity_and_interval_are_separate"],
+    (1031, "p1"): ["PresbyterAgeByCanon1031p1", "PresbyterateCandidateDiaconateAdmissionByCanon1031p1",
+        "DiaconateAdmissionMinimumAgeByCanon1031p1",
+        "canon1031p1_presbyterate_age_maturity_and_interval_are_separate",
+        "canon1031p1_diaconate_admission_requires_completed_twenty_third_year",
+        "canon1031p1_age_twenty_two_does_not_meet_diaconate_minimum",
+        "canon1031p1_age_twenty_three_meets_diaconate_minimum"],
     (1031, "p2"): ["PermanentDeaconAgeByCanon1031p2", "PermanentDeaconAgeProfile", "MeetsPermanentDeaconAgeByCanon1031p2", "canon1031p2_permanent_deacon_age_depends_on_marital_status", "canon1031p2_married_candidate_meets_age_and_consent", "canon1031p2_unmarried_candidate_meets_age"],
     (1031, "p3"): ["ConferenceHigherAgeByCanon1031p3", "canon1031p3_conference_higher_age_rule_is_observed"],
     (1031, "p4"): ["ReservedAgeDispensationByCanon1031p4", "canon1031p4_missing_apostolic_dispensation_blocks_age_exception"],
@@ -513,7 +535,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1172, "p2"): ["ExorcistQualificationByCanon1172p2", "canon1172p2_exorcist_must_be_priest_with_required_qualities"],
     (1173, "main"): ["LiturgyOfHoursByCanon1173", "canon1173_church_prays_and_praises_through_liturgy_of_hours"],
     (1174, "p1"): ["HoursObligationByCanon1174p1", "canon1174p1_hours_bind_clerics_and_constitution_bound_members"],
-    (1174, "p2"): ["HoursParticipationByCanon1174p2", "canon1174p2_other_faithful_are_invited_as_circumstances_permit"],
+    (1174, "p2"): ["HoursParticipationByCanon1174p2", "canon1174p2_other_faithful_are_invited_as_circumstances_permit", "canon1174p2_missing_invitation_when_circumstances_permit_fails", "canon1174p2_does_not_require_invitation_when_circumstances_do_not_permit"],
     (1175, "main"): ["HoursTimingByCanon1175", "canon1175_hours_are_prayed_at_their_true_time_when_possible"],
     (1176, "p1"): ["FuneralEligibilityAndRiteByCanon1176", "canon1176_faithful_dead_receive_funeral_rites_with_burial_custom_preserved"],
     (1177, "p1"): ["FuneralPlaceByCanon1177p1", "canon1177p1_funeral_location_respects_parish_default_and_proper_selection"],
@@ -645,6 +667,9 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
     "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
     "canon847p1_old_oil_is_confined_to_necessity_exception",
+    "canon847p1_non_old_oil_must_be_recent",
+    "canon1031p1_age_twenty_two_candidate_cannot_be_admitted",
+    "canon1031p1_age_twenty_three_candidate_satisfies_admission_minimum",
     "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
     "canon1073_no_prohibition_over_unrelated_nonresident",
     "canon841_validity_rulemaking_is_reserved_separately",
@@ -708,9 +733,13 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon868p3_missing_petition_blocks_non_catholic_route",
     "canon849_missing_true_water_or_verbal_form_blocks_baptism_model",
     "canon869p1_without_serious_investigation_doubt_route_fails",
-    "canon869p2_non_catholic_validity_doubt_without_route_fails",
+    "canon869p2_conditional_action_requires_all_listed_checks",
+    "canon869p2_non_catholic_without_conditional_action_satisfies_boundary",
     "canon869p3_remaining_doubt_without_instruction_fails",
     "canon877p2_unproven_parentage_is_not_entered",
+    "canon877p2_mother_name_required_when_maternity_is_public_or_exact_request_is_made",
+    "canon877p2_mother_request_requires_written_form_or_two_witnesses",
+    "canon877p2_father_name_only_when_paternity_is_proved_by_stated_route",
     "canon879_missing_confirmation_character_blocks_confirmation_model",
     "canon880p1_missing_confirmation_form_blocks_chrism_form",
     "canon889p1_unbaptized_or_previously_confirmed_candidate_is_excluded",
@@ -770,6 +799,8 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon893p1_missing_canon874_conformity_blocks_sponsor",
     "canon893p2_missing_baptismal_sponsor_preference_blocks_preference",
     "canon894_missing_confirmation_proof_blocks_proof_route",
+    "canon895_register_and_baptism_parish_notice_cover_all_stated_records",
+    "canon895_missing_baptism_parish_notice_blocks_complete_register",
     "canon895_missing_confirmation_register_identity_blocks_register",
     "canon896_missing_prompt_notice_blocks_confirmation_notice",
     "canon898_missing_eucharistic_honor_blocks_honor_rule",
@@ -833,6 +864,7 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon949_unfulfilled_mass_without_stipend_loss_fails",
     "canon950_unspecified_mass_without_rate_or_intention_fails",
     "canon951p1_multiple_stipends_without_single_stipend_exception_fails",
+    "canon951p1_missing_ordinary_destination_blocks_non_nativity_compliance",
     "canon951p2_second_concelebration_with_stipend_fails",
     "canon952p1_decree_rate_with_excess_demand_fails",
     "canon952p2_without_decree_missing_custom_rate_fails",
@@ -1560,7 +1592,7 @@ SUBSTANTIVE_EXTRA = {
     (868, "p2"): ["canon868p2_danger_without_licit_baptism_fails"],
     (868, "p3"): ["canon868p3_missing_petition_blocks_non_catholic_route"],
     (869, "p1"): ["canon869p1_without_serious_investigation_doubt_route_fails"],
-    (869, "p2"): ["canon869p2_non_catholic_validity_doubt_without_route_fails"],
+    (869, "p2"): ["canon869p2_conditional_action_requires_all_listed_checks", "canon869p2_non_catholic_without_conditional_action_satisfies_boundary"],
     (869, "p3"): ["canon869p3_remaining_doubt_without_instruction_fails"],
     (870, "main"): ["canon870_unknown_baptism_without_baptism_fails"],
     (871, "main"): ["canon871_living_fetus_without_baptism_fails"],
@@ -1603,7 +1635,9 @@ SUBSTANTIVE_EXTRA = {
     (893, "p1"): ["canon893p1_missing_canon874_conformity_blocks_sponsor"],
     (893, "p2"): ["canon893p2_missing_baptismal_sponsor_preference_blocks_preference"],
     (894, "main"): ["canon894_missing_confirmation_proof_blocks_proof_route"],
-    (895, "main"): ["canon895_missing_confirmation_register_identity_blocks_register"],
+    (895, "main"): ["canon895_register_and_baptism_parish_notice_cover_all_stated_records",
+        "canon895_missing_baptism_parish_notice_blocks_complete_register",
+        "canon895_missing_confirmation_register_identity_blocks_register"],
     (896, "main"): ["canon896_missing_prompt_notice_blocks_confirmation_notice"],
     (897, "main"): ["canon897_missing_eucharistic_presence_blocks_culmen_model"],
     (898, "main"): ["canon898_missing_eucharistic_honor_blocks_honor_rule"],
@@ -1808,7 +1842,12 @@ SUBSTANTIVE_EXTRA = {
     (1028, "main"): ["canon1028_missing_instruction_blocks_order_promotion"],
     (1029, "main"): ["canon1029_missing_integral_faith_blocks_candidate_qualities"],
     (1030, "main"): ["canon1030_missing_recoursable_route_blocks_restriction_rule"],
-    (1031, "p1"): ["canon1031p1_missing_presbyterate_age_blocks_promotion"],
+    (1031, "p1"): ["canon1031p1_missing_presbyterate_age_blocks_promotion",
+        "canon1031p1_diaconate_admission_requires_completed_twenty_third_year",
+        "canon1031p1_age_twenty_two_does_not_meet_diaconate_minimum",
+        "canon1031p1_age_twenty_three_meets_diaconate_minimum",
+        "canon1031p1_age_twenty_two_candidate_cannot_be_admitted",
+        "canon1031p1_age_twenty_three_candidate_satisfies_admission_minimum"],
     (1031, "p3"): ["canon1031p3_higher_conference_age_without_requirement_fails"],
     (1031, "p4"): ["canon1031p4_missing_apostolic_dispensation_blocks_age_exception"],
     (1032, "p1"): ["canon1032p1p2_missing_philosophy_theology_blocks_formation"],
@@ -2153,6 +2192,38 @@ def exact_span(text: str, parent: dict, page: str, source: dict) -> dict | None:
             "containing_canon_span": {"start": start, "end": end}}
 
 
+def promulgated_1983_canon877p2(registry: dict) -> tuple[str, dict]:
+    """Recover c.877 §2 from the promulgated AAS PDF, not corrupted archive HTML."""
+    source = registry["sources"]["cic_1983_promulgated_aas"]
+    path = ROOT / source["cache_path"]
+    raw = path.read_bytes()
+    actual = digest(raw)
+    lock_source = read("data/source_lock.json")["sources"].get(source["url"])
+    if (actual != source["sha256"] or lock_source is None or
+            actual != lock_source.get("sha256")):
+        raise ValueError("Promulgated 1983 AAS source hash mismatch")
+    with pymupdf.open(path) as pdf:
+        page = normalize_fragment(pdf[190].get_text())
+    start = page.find("Si de filio agatur e matre non nupta nato")
+    next_paragraph = page.find("\u00a7 3.", start)
+    if start < 0 or next_paragraph < 0:
+        raise ValueError("Promulgated 1983 AAS c.877 §2 bounds were not recovered")
+    latin = page[start:next_paragraph].strip()
+    if not latin.endswith("indicatione."):
+        raise ValueError("Promulgated 1983 AAS c.877 §2 does not end at the expected source boundary")
+    canon_start = 0  # c.877 §1 begins on the preceding AAS page.
+    canon_end = page.find("Can. 878", start)
+    witness = {
+        "source_url": source["url"], "source_sha256": actual,
+        "source_lock_sha256": actual, "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 190, "printed_page": 160,
+        "page_text_sha256": digest(page), "start": start, "end": start + len(latin),
+        "clause_text_sha256": digest(latin),
+        "containing_canon_span": {"start": canon_start, "end": canon_end},
+    }
+    return latin, witness
+
+
 def recover_known_split(canon_number: int, clause_id: str, selected: dict, canon: dict) -> tuple[dict, dict | None]:
     """Correct one noisy item-marker split only from the pinned parent text.
     Final acceptance still requires a unique exact page span and matching hash.
@@ -2300,9 +2371,44 @@ def build() -> dict:
                 span = exact_span(text, edition["source_span"], pages[url], sources[url])
                 if span: parent_spans[lang] = span
                 else: errors.append(f"{lang} clause text has no unique exact source span")
+            source_anomaly = None
+            if (n, cid) == (877, "p2"):
+                old_latin = selected["latin_text"]
+                old_latin_witness = parent_spans.get("la")
+                corrected_latin, aas_witness = promulgated_1983_canon877p2(registry)
+                selected = dict(selected)
+                selected["latin_text"] = corrected_latin
+                parent_spans["la"] = aas_witness
+                source_anomaly = {
+                    "classification": "pinned_archive_latin_page_contains_unrelated_embedded_text",
+                    "original_archive_text": old_latin,
+                    "original_archive_witness": old_latin_witness,
+                    "resolution_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+                    "resolution_page_zero_based": 190,
+                    "resolution_printed_page": 160,
+                    "agent_visual_collation": {
+                        "pdf_page_zero_based": 190, "printed_page": 160,
+                        "date": "2026-12-19",
+                        "normalized_clause_sha256": aas_witness["clause_text_sha256"],
+                        "limit": "Agent visual comparison of the rendered AAS page; independent transcription and canonical review remain pending.",
+                    },
+                }
             decls = DECLARATIONS.get((n, cid), []) + SUBSTANTIVE_EXTRA.get((n, cid), [])
             mod = module_for(n)
             available = {**declarations[mod], **declarations["BookIVSubstantive"]}
+            primary_module = f"CanonLaw/Stage4/{mod}.lean"
+            declaration_locations = []
+            for name in dict.fromkeys(decls):
+                if name in declarations[mod]:
+                    location = primary_module
+                    kind = declarations[mod][name]
+                elif name in declarations["BookIVSubstantive"]:
+                    location = "CanonLaw/Stage4/BookIVSubstantive.lean"
+                    kind = declarations["BookIVSubstantive"][name]
+                else:
+                    continue
+                declaration_locations.append({"name": name, "module": location, "kind": kind})
+            supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
             theorem_decls = [x for x in decls if available.get(x) in {"theorem", "lemma"}]
             missing = [x for x in decls if x not in available]
             source_linked = bool(parent_spans.get("la") and theorem_decls and not missing)
@@ -2319,14 +2425,21 @@ def build() -> dict:
             rows.append({"stable_id": f"CIC:{n}:{cid}@archive-{sh}", "canon": n, "clause": cid,
                 "version_track": "pinned_archive_page_witness", "latin_text": selected.get("latin_text"),
                 "english_text": selected.get("english_text"), "source_witness": parent_spans.get("la"),
-                "translation_witness": parent_spans.get("en"), "alignment_status": selected.get("alignment_status"),
-                "source_transcription_status": "exact_clause_span_hash_verified" if parent_spans.get("la") else "unverified_clause_span",
+                "translation_witness": parent_spans.get("en"),
+                "alignment_status": ("promulgated_AAS_Latin_text;_English_alignment_unreviewed"
+                    if source_anomaly else selected.get("alignment_status")),
+                "source_transcription_status": (
+                    "promulgated_AAS_page_visually_collated_clause_span_hash_verified_independent_review_pending"
+                    if source_anomaly else
+                    "exact_clause_span_hash_verified" if parent_spans.get("la") else "unverified_clause_span"),
                 "source_inventory_snapshot_verified": reconciled.get("snapshot_verified"),
                 "legislative_applicability": "not_certified", "mathematical_formalization": "complete" if complete else "partial",
                 "source_linked_clause_model": source_linked,
-                "lean_module": f"CanonLaw/Stage4/{mod}.lean", "lean_declarations": decls,
+                "lean_module": primary_module, "supporting_lean_modules": supporting_modules,
+                "lean_declarations": decls, "declaration_locations": declaration_locations,
                 "proved_theorem_declarations": theorem_decls, "substantive_theorem_declarations": substantive_decls,
-                "blocker": blocker})
+                "blocker": blocker, "source_anomaly": source_anomaly,
+                "agent_visual_collation": (source_anomaly or {}).get("agent_visual_collation")})
             if split_recovery:
                 rows[-1]["source_split_recovery"] = split_recovery
     registered = []
@@ -2342,6 +2455,18 @@ def build() -> dict:
             instrument = registry["instruments"][version["instrument_id"]]
             versioned_decls = VERSIONED_AMENDMENT_DECLARATIONS.get((version["id"], clause["clause"]), [])
             versioned_kinds = {**kinds, **declarations["BookIVSubstantive"]}
+            declaration_locations = []
+            for name in dict.fromkeys(decls + versioned_decls):
+                if name in kinds:
+                    location = f"CanonLaw/Stage4/{mod}.lean"
+                    kind = kinds[name]
+                elif name in declarations["BookIVSubstantive"]:
+                    location = "CanonLaw/Stage4/BookIVSubstantive.lean"
+                    kind = declarations["BookIVSubstantive"][name]
+                else:
+                    continue
+                declaration_locations.append({"name": name, "module": location, "kind": kind})
+            supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
             versioned_theorems = [x for x in versioned_decls if versioned_kinds.get(x) in {"theorem", "lemma"}]
             complete = bool(versioned_theorems and not [x for x in versioned_decls if x not in versioned_kinds])
             registered.append({"stable_id": f"CIC:{key[0]}:{clause['clause']}@{version['id']}",
@@ -2356,7 +2481,8 @@ def build() -> dict:
                     "supersedes": version.get("supersedes", []), "law_in_force_certified": False},
                 "legislative_applicability": "not_certified", "mathematical_formalization": "complete" if complete else "partial",
                 "source_linked_clause_model": bool(theorem_decls and not [x for x in decls if x not in kinds]),
-                "lean_module": f"CanonLaw/Stage4/{mod}.lean", "lean_declarations": decls + versioned_decls,
+                "lean_module": f"CanonLaw/Stage4/{mod}.lean", "supporting_lean_modules": supporting_modules,
+                "lean_declarations": decls + versioned_decls, "declaration_locations": declaration_locations,
                 "proved_theorem_declarations": versioned_theorems,
                 "substantive_theorem_declarations": versioned_theorems,
                 "blocker": None if complete else f"No explicit version-specific theorem mapping for {version['id']}:{clause['clause']}; archive declarations are not inherited."})

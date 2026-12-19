@@ -22,10 +22,20 @@ class PipelineTests(unittest.TestCase):
 
     def test_locked_source_bytes_and_exact_canon_ids(self):
         lock=json.loads((ROOT/'data/source_lock.json').read_text(encoding='utf-8'))['sources']
-        self.assertEqual(len(lock),52)
-        for url,entry in lock.items():
+        html_sources={url:entry for url,entry in lock.items() if entry['role'] in {'canon_page','index'}}
+        self.assertEqual(len(html_sources),52)
+        for url,entry in html_sources.items():
             path=ROOT/'data/raw'/(hashlib.sha256(url.encode()).hexdigest()[:16]+'.html')
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),entry['sha256'],url)
+        aas_url='https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf'
+        aas_entry=lock[aas_url]
+        self.assertEqual(aas_entry['role'],'promulgated_1983_code_source')
+        edition_sources=json.loads((ROOT/'data/editions/registry.json').read_text(encoding='utf-8'))['sources']
+        edition_source=edition_sources['cic_1983_promulgated_aas']
+        self.assertEqual(edition_source['url'],aas_url)
+        self.assertEqual(edition_source['sha256'],aas_entry['sha256'])
+        aas_path=ROOT/edition_source['cache_path']
+        self.assertEqual(hashlib.sha256(aas_path.read_bytes()).hexdigest(),aas_entry['sha256'])
         self.assertEqual(list(map(int,self.by_id)),list(range(1,1753)))
 
     def test_all_selected_witnesses_have_source_spans(self):

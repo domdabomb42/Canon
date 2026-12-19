@@ -12,8 +12,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1043,
-    "distinct_mapped_theorems": 1022
+    "stage4_module_theorem_declarations": 1060,
+    "distinct_mapped_theorems": 1039
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -965,10 +965,15 @@
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
         "CatholicNameGateByCanon216",
-        "apostolic_initiative_does_not_authorize_catholic_name"
+        "ScopedApostolicActionRightByCanon216",
+        "canon216_faithful_may_promote_or_sustain_scoped_apostolic_action",
+        "apostolic_initiative_does_not_authorize_catholic_name",
+        "canon216_missing_consent_blocks_catholic_name_claim"
       ],
       "proved_theorem_declarations": [
-        "apostolic_initiative_does_not_authorize_catholic_name"
+        "canon216_faithful_may_promote_or_sustain_scoped_apostolic_action",
+        "apostolic_initiative_does_not_authorize_catholic_name",
+        "canon216_missing_consent_blocks_catholic_name_claim"
       ],
       "blocker": null
     },
@@ -10105,10 +10110,10 @@
       "lean_module": "CanonLaw/Stage4/Associations.lean",
       "lean_declarations": [
         "DiocesanConsentByCanon312p2",
-        "valid_public_association_erection_requires_written_diocesan_consent"
+        "valid_public_association_erection_requires_written_consent_or_house_exception"
       ],
       "proved_theorem_declarations": [
-        "valid_public_association_erection_requires_written_diocesan_consent"
+        "valid_public_association_erection_requires_written_consent_or_house_exception"
       ],
       "blocker": null
     },
@@ -17409,10 +17414,12 @@
       "lean_declarations": [
         "EpiscopalPastoralInclusivityByCanon383p1",
         "canon383p1_bishop_cares_for_all_faithful_including_temporary_residents",
-        "EpiscopalPastoralOutreachByCanon383p1"
+        "EpiscopalPastoralOutreachByCanon383p1",
+        "canon383p1_bishop_extends_apostolic_care_to_faithful_who_left_practice"
       ],
       "proved_theorem_declarations": [
-        "canon383p1_bishop_cares_for_all_faithful_including_temporary_residents"
+        "canon383p1_bishop_cares_for_all_faithful_including_temporary_residents",
+        "canon383p1_bishop_extends_apostolic_care_to_faithful_who_left_practice"
       ],
       "blocker": null
     },
@@ -24969,10 +24976,17 @@
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
         "DecreeValidityByCanon455p2",
-        "conference_general_decree_validity_requires_two_thirds_and_recognition"
+        "DecreeForceByCanon455p2",
+        "conference_general_decree_valid_adoption_requires_plenary_two_thirds_vote",
+        "canon455p2_force_requires_valid_vote_recognition_and_promulgation",
+        "canon455p2_missing_recognition_blocks_force",
+        "canon455p2_missing_promulgation_blocks_force"
       ],
       "proved_theorem_declarations": [
-        "conference_general_decree_validity_requires_two_thirds_and_recognition"
+        "conference_general_decree_valid_adoption_requires_plenary_two_thirds_vote",
+        "canon455p2_force_requires_valid_vote_recognition_and_promulgation",
+        "canon455p2_missing_recognition_blocks_force",
+        "canon455p2_missing_promulgation_blocks_force"
       ],
       "blocker": null
     },
@@ -25706,13 +25720,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "SynodRequiredParticipantsByCanon463p1",
+        "canon463p1_required_clergy_laity_and_local_superiors_are_called",
         "SynodMandatoryAttendanceByCanon463",
         "mandatory_synod_member_attends_unless_legitimately_impeded"
       ],
       "proved_theorem_declarations": [
+        "canon463p1_required_clergy_laity_and_local_superiors_are_called",
         "mandatory_synod_member_attends_unless_legitimately_impeded"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_context_note": "Enumeration lead-in: the immediate p1i1-p1i9 list supplies the required member classes. Coverage separately maps the complete call list and the general attendance duty; the two predicates are not a proof about an identified person across structures."
     },
     {
       "stable_id": "CIC:463:p1i1@archive-be259afe3e25",
@@ -27667,10 +27685,12 @@
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
         "VicarCessationByCanon481p1",
-        "vicar_power_ends_with_expiry_removal_or_resignation"
+        "vicar_power_ends_with_expiry_removal_or_resignation",
+        "canon481p1_canon406409_exception_blocks_vacancy_trigger"
       ],
       "proved_theorem_declarations": [
-        "vicar_power_ends_with_expiry_removal_or_resignation"
+        "vicar_power_ends_with_expiry_removal_or_resignation",
+        "canon481p1_canon406409_exception_blocks_vacancy_trigger"
       ],
       "blocker": null
     },
@@ -31587,10 +31607,16 @@
       "lean_module": "CanonLaw/Stage4/ParochialMinistry.lean",
       "lean_declarations": [
         "ParishErectionByCanon515p2",
-        "parish_erection_is_competence_of_diocesan_bishop"
+        "ParishChangeCaseByCanon515p2",
+        "ParishChangeCompetenceAndConsultationByCanon515p2",
+        "parish_erection_is_competence_of_diocesan_bishop",
+        "canon515p2_parish_changes_require_bishop_and_prior_presbyteral_hearing",
+        "canon515p2_missing_presbyteral_hearing_blocks_compliant_parish_change"
       ],
       "proved_theorem_declarations": [
-        "parish_erection_is_competence_of_diocesan_bishop"
+        "parish_erection_is_competence_of_diocesan_bishop",
+        "canon515p2_parish_changes_require_bishop_and_prior_presbyteral_hearing",
+        "canon515p2_missing_presbyteral_hearing_blocks_compliant_parish_change"
       ],
       "blocker": null
     },
@@ -32817,11 +32843,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ParochialMinistry.lean",
       "lean_declarations": [
-        "WordAndEucharistByCanon528",
-        "pastor_proclaims_word_and_centers_parish_assembly_on_eucharist"
+        "ParishEucharisticPastoralCareByCanon528p2",
+        "canon528p2_pastor_promotes_devout_sacramental_and_active_liturgical_life",
+        "canon528p2_missing_vigilance_against_abuses_blocks_complete_pastoral_duty"
       ],
       "proved_theorem_declarations": [
-        "pastor_proclaims_word_and_centers_parish_assembly_on_eucharist"
+        "canon528p2_pastor_promotes_devout_sacramental_and_active_liturgical_life",
+        "canon528p2_missing_vigilance_against_abuses_blocks_complete_pastoral_duty"
       ],
       "blocker": null
     },
@@ -36842,10 +36870,12 @@
       "lean_module": "CanonLaw/Stage4/ParochialMinistry.lean",
       "lean_declarations": [
         "RectorRemovalByCanon563",
-        "canon563_local_ordinary_removes_rector_for_just_cause"
+        "canon563_local_ordinary_removes_rector_for_just_cause",
+        "canon563_removal_preserves_canon682p2_when_applicable"
       ],
       "proved_theorem_declarations": [
-        "canon563_local_ordinary_removes_rector_for_just_cause"
+        "canon563_local_ordinary_removes_rector_for_just_cause",
+        "canon563_removal_preserves_canon682p2_when_applicable"
       ],
       "blocker": null
     },
@@ -37871,10 +37901,12 @@
       "lean_module": "CanonLaw/Stage4/InstituteGeneralNorms.lean",
       "lean_declarations": [
         "AggregationByCanon580",
-        "canon580_aggregation_is_governed_by_aggregating_institute_competence"
+        "canon580_aggregation_is_governed_by_aggregating_institute_competence",
+        "canon580_aggregation_without_preserved_autonomy_fails"
       ],
       "proved_theorem_declarations": [
-        "canon580_aggregation_is_governed_by_aggregating_institute_competence"
+        "canon580_aggregation_is_governed_by_aggregating_institute_competence",
+        "canon580_aggregation_without_preserved_autonomy_fails"
       ],
       "blocker": null
     },
@@ -39831,10 +39863,16 @@
       "lean_module": "CanonLaw/Stage4/InstituteGeneralNorms.lean",
       "lean_declarations": [
         "NewFormByCanon605",
-        "new_forms_of_consecrated_life_are_reserved_to_apostolic_see"
+        "NewGiftDiscernmentByCanon605",
+        "NewGiftPromoterAssistanceByCanon605",
+        "new_forms_of_consecrated_life_are_reserved_to_apostolic_see",
+        "canon605_diocesan_bishop_discerns_new_entrusted_gift",
+        "canon605_bishop_assists_promoters_and_protects_proposals"
       ],
       "proved_theorem_declarations": [
-        "new_forms_of_consecrated_life_are_reserved_to_apostolic_see"
+        "new_forms_of_consecrated_life_are_reserved_to_apostolic_see",
+        "canon605_diocesan_bishop_discerns_new_entrusted_gift",
+        "canon605_bishop_assists_promoters_and_protects_proposals"
       ],
       "blocker": null
     },
@@ -40811,10 +40849,12 @@
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
         "SoleHouseSuppressionByCanon616p2",
-        "canon616p2_suppression_of_only_institute_house_is_reserved_to_see"
+        "canon616p2_suppression_of_only_institute_house_is_reserved_to_see",
+        "canon616p2_goods_of_suppressed_only_house_are_determined_by_see"
       ],
       "proved_theorem_declarations": [
-        "canon616p2_suppression_of_only_institute_house_is_reserved_to_see"
+        "canon616p2_suppression_of_only_institute_house_is_reserved_to_see",
+        "canon616p2_goods_of_suppressed_only_house_are_determined_by_see"
       ],
       "blocker": null
     },
@@ -43654,10 +43694,11 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "InvalidAdmissionByCanon643p1",
-        "invalid_novitiate_impediment_precludes_valid_admission"
+        "Canon643BondImpedimentByCanon643p1i3",
+        "canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684"
       ],
       "proved_theorem_declarations": [
-        "invalid_novitiate_impediment_precludes_valid_admission"
+        "canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684"
       ],
       "blocker": null
     },

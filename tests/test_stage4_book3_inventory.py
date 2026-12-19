@@ -66,6 +66,31 @@ class Book3InventoryRegressionTests(unittest.TestCase):
         expected = {c["id"]: c["text"] for c in rebuilt["clauses"]}
         self.assertEqual(expected["p2"], amended["latin_text"])
 
+    def test_canon771p1_uses_pastoral_care_deficit_condition(self):
+        row = next(r for r in self.rows if r["canon"] == 771 and r["clause"] == "p1"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("ob vitae suae condicionem", row["latin_text"])
+        self.assertIn("non satis fruantur", row["latin_text"])
+        self.assertIn("GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1",
+                      row["lean_declarations"])
+        self.assertNotIn("MissionToNonbelieversSatisfied", row["lean_declarations"])
+
+    def test_canon819_preserves_good_condition_and_all_candidate_qualifications(self):
+        row = next(r for r in self.rows if r["canon"] == 819 and r["clause"] == "main"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("bonum id requirat", row["latin_text"])
+        self.assertIn("indole, virtute et ingenio praestantes", row["latin_text"])
+        self.assertIn("HigherStudyDutyByCanon819", row["lean_declarations"])
+        self.assertNotIn("SuitableStudentsForHigherStudy", row["lean_declarations"])
+
+    def test_canon827p4_scope_uses_religion_or_morals_topic_condition(self):
+        row = next(r for r in self.rows if r["canon"] == 827 and r["clause"] == "p4"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("religionis aut morum tractantia", row["latin_text"])
+        self.assertIn("ReligiousWorkInChurchGateFromFacts", row["lean_declarations"])
+        self.assertIn("canon827p4_religion_or_moral_publication_in_church_needs_approval",
+                      row["proved_theorem_declarations"])
+
     def test_every_complete_witness_maps_to_an_elaborated_theorem(self):
         for row in self.rows:
             with self.subTest(stable_id=row["stable_id"]):

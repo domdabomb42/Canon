@@ -40,13 +40,14 @@
     "historical_exact_text_proof_reuse_witnesses": 11,
     "historical_clause_exact_text_proof_reuse_witnesses": 6,
     "historical_direct_version_specific_witnesses": 190,
-    "historical_agent_visually_collated_witnesses": 194,
+    "historical_agent_visually_collated_witnesses": 195,
     "source_linked_clause_models": 462,
-    "substantive_mapped_theorems": 566,
+    "substantive_mapped_theorems": 567,
     "assumed_rule_mapped_theorems": 0,
     "assumed_consequence_mapped_theorems": 0,
+    "external_judgment_premise_theorems": 4,
     "coverage_rate": 1.0,
-    "penal_law_theorem_declarations": 720
+    "penal_law_theorem_declarations": 729
   },
   "source_certification": {
     "pinned_hashes_and_available_spans_verified": true,
@@ -11423,26 +11424,24 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ConfessionalSealOffenseByCanon1386",
-        "OriginalSealConsequenceByCanon1386",
-        "canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
-        "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
-        "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
-        "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"
+        "OriginalEcclesiasticalBriberyByCanon1386",
+        "OriginalBriberyOfferByCanon1386",
+        "OriginalBriberyAcceptanceByCanon1386",
+        "OriginalBriberyConsequenceByCanon1386",
+        "canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+        "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"
       ],
       "proved_theorem_declarations": [
-        "canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
-        "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
-        "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
-        "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"
+        "canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+        "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"
       ],
       "substantive_theorem_declarations": [
-        "canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
-        "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
-        "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
-        "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"
+        "canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+        "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"
       ],
       "blocker": null,
+      "interpretive_review_note": "Original 1983 text concerns gifts or promises intended to induce illicit action or omission by an ecclesiastical office-holder, and acceptance of such offers; source transcription, offense classification, and penal interpretation need independent and qualified review.",
+      "case_facts_required": true,
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
@@ -11450,10 +11449,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
-          "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
-          "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
-          "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"
+          "canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+          "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"
         ]
       }
     },
@@ -11496,17 +11493,43 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "EpiscopalConsecrationOffenseByCanon1387",
-        "OriginalConsecrationConsequenceByCanon1387",
-        "canon1387_1983_unmandated_consecration_triggers_penalty_for_both"
+        "OriginalConfessionalSolicitationByCanon1387",
+        "OriginalSolicitationOffenseByCanon1387",
+        "OriginalSolicitationPenaltyKindByCanon1387",
+        "OriginalSolicitationGravityAssessmentByCanon1387",
+        "OriginalSolicitationPenaltyConsequenceByCanon1387",
+        "OriginalSolicitationDismissalConsequenceByCanon1387",
+        "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+        "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"
       ],
       "proved_theorem_declarations": [
-        "canon1387_1983_unmandated_consecration_triggers_penalty_for_both"
+        "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+        "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"
       ],
       "substantive_theorem_declarations": [
-        "canon1387_1983_unmandated_consecration_triggers_penalty_for_both"
+        "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+        "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"
       ],
       "blocker": null,
+      "interpretive_review_note": "Original 1983 text concerns solicitation in the context of confession; gravity-based penalty selection and the graver-case dismissal condition need qualified canonical review.",
+      "case_facts_required": true,
+      "external_judgment_premises": [
+        {
+          "theorem": "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+          "inputs": [
+            "assessment.selectedPenalty",
+            "assessment.selectionFollowsDelictGravity = true"
+          ],
+          "epistemic_status": "explicit premise; not derived or certified by Lean"
+        },
+        {
+          "theorem": "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal",
+          "inputs": [
+            "graveCase = true"
+          ],
+          "epistemic_status": "explicit premise; not derived or certified by Lean"
+        }
+      ],
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
@@ -11514,7 +11537,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1387_1983_unmandated_consecration_triggers_penalty_for_both"
+          "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+          "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"
         ]
       }
     },
@@ -11557,17 +11581,34 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "OrdinationJurisdictionOffenseByCanon1388",
-        "OriginalOrdinationConsequenceByCanon1388p1",
-        "canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"
+        "OriginalConfessionalSealOffenseByCanon1388",
+        "OriginalDirectSealViolationByCanon1388p1",
+        "OriginalIndirectSealViolationByCanon1388p1",
+        "OriginalSealPenaltyKindByCanon1388p1",
+        "OriginalSealConsequenceByCanon1388p1",
+        "canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+        "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"
       ],
       "proved_theorem_declarations": [
-        "canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"
+        "canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+        "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"
       ],
       "substantive_theorem_declarations": [
-        "canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"
+        "canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+        "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"
       ],
       "blocker": null,
+      "interpretive_review_note": "Original 1983 text concerns direct or indirect violation of the sacramental seal; offense classification, reservation, gravity, and penal application need qualified canonical review.",
+      "case_facts_required": true,
+      "external_judgment_premises": [
+        {
+          "theorem": "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route",
+          "inputs": [
+            "gravityAssessment = true"
+          ],
+          "epistemic_status": "explicit premise; not derived or certified by Lean"
+        }
+      ],
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
@@ -11575,7 +11616,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"
+          "canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+          "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"
         ]
       }
     },
@@ -11618,17 +11660,24 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "OrdinationJurisdictionOffenseByCanon1388",
-        "OriginalCandidateConsequenceByCanon1388p2",
-        "canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"
+        "OriginalConfessionalSealOffenseByCanon1388",
+        "OriginalSecretViolationByCanon1388p2",
+        "OriginalSecretViolationPenaltyKindByCanon1388p2",
+        "OriginalSecretViolationConsequenceByCanon1388p2",
+        "canon1388p2_1983_secret_violation_has_just_penalty_route",
+        "canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"
+        "canon1388p2_1983_secret_violation_has_just_penalty_route",
+        "canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty"
       ],
       "substantive_theorem_declarations": [
-        "canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"
+        "canon1388p2_1983_secret_violation_has_just_penalty_route",
+        "canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty"
       ],
       "blocker": null,
+      "interpretive_review_note": "Original 1983 text concerns secrecy violations by interpreters and persons in c.983 §2; role, breach, and penalty classification need qualified canonical review.",
+      "case_facts_required": true,
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "de76bbd7a5c0301bcb6a035af02104e805f7f3ba03fa0e13322f0e7063b474e3",
@@ -11636,7 +11685,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"
+          "canon1388p2_1983_secret_violation_has_just_penalty_route",
+          "canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty"
         ]
       }
     },
@@ -12226,16 +12276,29 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "ClericalMinistryAbandonmentByCanon1392",
-        "canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"
+        "OriginalClericalCommerceByCanon1392",
+        "OriginalCommerceOffenseByCanon1392",
+        "OriginalCommerceConsequenceByCanon1392",
+        "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route"
       ],
       "proved_theorem_declarations": [
-        "canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"
+        "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route"
       ],
       "substantive_theorem_declarations": [
-        "canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"
+        "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route"
       ],
       "blocker": null,
+      "interpretive_review_note": "Original 1983 text concerns clerics or religious engaged in commerce contrary to canonical prescriptions; the applicable prohibitions, gravity assessment, and penal interpretation need qualified canonical review.",
+      "case_facts_required": true,
+      "external_judgment_premises": [
+        {
+          "theorem": "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route",
+          "inputs": [
+            "gravityAssessment = true"
+          ],
+          "epistemic_status": "explicit premise; not derived or certified by Lean"
+        }
+      ],
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "907d9db05fd2adfa8d0eb1422a5dd301936a591889bfbd38a23c894d778a054f",
@@ -12243,7 +12306,7 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"
+          "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route"
         ]
       }
     },
@@ -12876,7 +12939,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021",
@@ -12957,7 +13022,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1312:p1@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -13025,7 +13092,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1312:p1i1@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -13090,7 +13159,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1312:p1i2@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -13155,7 +13226,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1312:p2@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -13219,7 +13292,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1312:p3@CIC:1312:whole:pascite_gregem_dei_2021",
@@ -13284,7 +13359,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1313:p1@CIC:1313:whole:pascite_gregem_dei_2021",
@@ -13351,7 +13428,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1313:p2@CIC:1313:whole:pascite_gregem_dei_2021",
@@ -13414,7 +13493,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1314:main@CIC:1314:whole:pascite_gregem_dei_2021",
@@ -13489,7 +13570,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p1@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13559,7 +13642,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p2@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13632,7 +13717,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p2i1@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13697,7 +13784,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p2i2@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13763,7 +13852,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13827,7 +13918,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1315:p3@CIC:1315:whole:pascite_gregem_dei_2021",
@@ -13910,7 +14003,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021",
@@ -13978,7 +14073,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1317:main@CIC:1317:whole:pascite_gregem_dei_2021",
@@ -14042,7 +14139,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1318:main@CIC:1318:whole:pascite_gregem_dei_2021",
@@ -14110,7 +14209,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1319:p1@CIC:1319:whole:pascite_gregem_dei_2021",
@@ -14177,7 +14278,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1319:p2@CIC:1319:whole:pascite_gregem_dei_2021",
@@ -14246,7 +14349,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1320:main@CIC:1320:whole:pascite_gregem_dei_2021",
@@ -14310,7 +14415,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1321:p1@CIC:1321:whole:pascite_gregem_dei_2021",
@@ -14377,7 +14484,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021",
@@ -14445,7 +14554,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1321:p3@CIC:1321:whole:pascite_gregem_dei_2021",
@@ -14511,7 +14622,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1321:p4@CIC:1321:whole:pascite_gregem_dei_2021",
@@ -14578,7 +14691,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1322:main@CIC:1322:whole:pascite_gregem_dei_2021",
@@ -14643,7 +14758,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:main@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -14708,7 +14825,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini1@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -14775,7 +14894,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini2@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -14841,7 +14962,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini3@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -14905,7 +15028,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini4@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -14971,7 +15096,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini5@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -15035,7 +15162,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini6@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -15099,7 +15228,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1323:maini7@CIC:1323:whole:pascite_gregem_dei_2021",
@@ -15165,7 +15296,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15234,7 +15367,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i1@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15303,7 +15438,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i2@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15372,7 +15509,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i3@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15441,7 +15580,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i4@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15510,7 +15651,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i5@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15579,7 +15722,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i6@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15648,7 +15793,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i7@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15717,7 +15864,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i8@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15786,7 +15935,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i9@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15855,7 +16006,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p1i10@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15924,7 +16077,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p2@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -15988,7 +16143,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1324:p3@CIC:1324:whole:pascite_gregem_dei_2021",
@@ -16055,7 +16212,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1325:main@CIC:1325:whole:pascite_gregem_dei_2021",
@@ -16122,7 +16281,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p1@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16192,7 +16353,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p1i1@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16262,7 +16425,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p1i2@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16332,7 +16497,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p1i3@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16402,7 +16569,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p1i4@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16472,7 +16641,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p2@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16538,7 +16709,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1326:p3@CIC:1326:whole:pascite_gregem_dei_2021",
@@ -16604,7 +16777,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1327:main@CIC:1327:whole:pascite_gregem_dei_2021",
@@ -16670,7 +16845,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1328:p1@CIC:1328:whole:pascite_gregem_dei_2021",
@@ -16738,7 +16915,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1328:p2@CIC:1328:whole:pascite_gregem_dei_2021",
@@ -16821,7 +17000,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1329:p1@CIC:1329:whole:pascite_gregem_dei_2021",
@@ -16885,7 +17066,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1329:p2@CIC:1329:whole:pascite_gregem_dei_2021",
@@ -16949,7 +17132,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1330:main@CIC:1330:whole:pascite_gregem_dei_2021",
@@ -17013,7 +17198,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17082,7 +17269,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i1@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17150,7 +17339,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i2@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17218,7 +17409,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i3@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17286,7 +17479,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i4@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17354,7 +17549,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i5@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17422,7 +17619,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p1i6@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17490,7 +17689,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17556,7 +17757,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2i1@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17620,7 +17823,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2i2@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17685,7 +17890,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2i3@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17749,7 +17956,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2i4@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17813,7 +18022,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1331:p2i5@CIC:1331:whole:pascite_gregem_dei_2021",
@@ -17877,7 +18088,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1332:p1@CIC:1332:whole:pascite_gregem_dei_2021",
@@ -17942,7 +18155,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1332:p2@CIC:1332:whole:pascite_gregem_dei_2021",
@@ -18006,7 +18221,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1332:p3@CIC:1332:whole:pascite_gregem_dei_2021",
@@ -18070,7 +18287,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p1@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18140,7 +18359,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p1i1@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18204,7 +18425,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p1i2@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18268,7 +18491,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p1i3@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18332,7 +18557,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18396,7 +18623,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p3@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18464,7 +18693,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p3i1@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18528,7 +18759,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p3i2@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18592,7 +18825,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p3i3@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18658,7 +18893,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1333:p4@CIC:1333:whole:pascite_gregem_dei_2021",
@@ -18724,7 +18961,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1334:p1@CIC:1334:whole:pascite_gregem_dei_2021",
@@ -18791,7 +19030,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1334:p2@CIC:1334:whole:pascite_gregem_dei_2021",
@@ -18855,7 +19096,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1335:p1@CIC:1335:whole:pascite_gregem_dei_2021",
@@ -18922,7 +19165,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1335:p2@CIC:1335:whole:pascite_gregem_dei_2021",
@@ -18989,7 +19234,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19054,7 +19301,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19118,7 +19367,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p2i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19185,7 +19436,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p2i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19249,7 +19502,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19316,7 +19571,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19380,7 +19637,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19444,7 +19703,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19508,7 +19769,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19572,7 +19835,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19636,30 +19901,27 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
       "canon": 1336,
       "clause": "p3i6",
       "version_track": "registered_2021_replacement_witness",
-      "latin_text": "fruendi voce activa vel passiva in electionibus canonicis vel pa rtem habendi cum iure ferendi suffragium in consiliis vel collegiis ecclesialibus;",
+      "latin_text": "fruendi voce activa vel passiva in electionibus canonicis vel partem habendi cum iure ferendi suffragium in consiliis vel collegiis ecclesialibus;",
       "english_text": "against enjoying an active or passive voice in canonical elections or taking part with a right to vote in ecclesial councils or colleges;",
       "source_witness": {
         "source_id": "pascite_2021_la",
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
         "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
-        "coordinate": "normalized_registered_block_text_slices",
-        "clause_text_sha256": "fbe6ee842b86fb152148c82bd63cd8592042acd5114feb42aaa7bad85a9bd6b3",
-        "slices": [
-          {
-            "paragraph_index": 4,
-            "start": 2571,
-            "end": 2718,
-            "text_sha256": "fbe6ee842b86fb152148c82bd63cd8592042acd5114feb42aaa7bad85a9bd6b3",
-            "registered_slice_sha256": "7e4173f8b7eb8a126ea2223320b1c73ad851a8e47b341ef58bd297b02a551da2"
-          }
-        ]
+        "coordinate": "normalized_pymupdf_page_text",
+        "page_zero_based": 4,
+        "page_text_sha256": "2dda0914723187389fd4c956de5625ca9c7daa2c27864c40072bf35fa9a3d68e",
+        "start": 2545,
+        "end": 2691,
+        "clause_text_sha256": "a5213023938ac53ded58f0c03335f7e16b31892176068cafc5c1320893a036ef"
       },
       "translation_witness": {
         "text": "against enjoying an active or passive voice in canonical elections or taking part with a right to vote in ecclesial councils or colleges;",
@@ -19670,7 +19932,7 @@
         "language_status": "language_unverified"
       },
       "alignment_status": "registered_bilingual_unreviewed",
-      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "source_transcription_status": "registered_PyMuPDF_pdf_page_span_hash_verified_agent_visually_collated_independent_review_pending",
       "source_version": {
         "id": "CIC:1336:whole:pascite_gregem_dei_2021",
         "instrument_id": "pascite_gregem_dei_2021",
@@ -19700,7 +19962,42 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": {
+        "classification": "pypdf_text_extractor_inserted_internal_space_in_partem",
+        "previous_extraction_text": "fruendi voce activa vel passiva in electionibus canonicis vel pa rtem habendi cum iure ferendi suffragium in consiliis vel collegiis ecclesialibus;",
+        "previous_extraction_witness": {
+          "source_id": "pascite_2021_la",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "coordinate": "normalized_registered_block_text_slices",
+          "clause_text_sha256": "fbe6ee842b86fb152148c82bd63cd8592042acd5114feb42aaa7bad85a9bd6b3",
+          "slices": [
+            {
+              "paragraph_index": 4,
+              "start": 2571,
+              "end": 2718,
+              "text_sha256": "fbe6ee842b86fb152148c82bd63cd8592042acd5114feb42aaa7bad85a9bd6b3",
+              "registered_slice_sha256": "7e4173f8b7eb8a126ea2223320b1c73ad851a8e47b341ef58bd297b02a551da2"
+            }
+          ]
+        },
+        "resolution_extractor": "PyMuPDF page text, checked against the rendered official PDF page",
+        "agent_visual_collation": {
+          "pdf_page_zero_based": 4,
+          "printed_page": 5,
+          "date": "2026-12-19",
+          "normalized_clause_sha256": "a5213023938ac53ded58f0c03335f7e16b31892176068cafc5c1320893a036ef",
+          "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending."
+        }
+      },
+      "agent_visual_collation": {
+        "pdf_page_zero_based": 4,
+        "printed_page": 5,
+        "date": "2026-12-19",
+        "normalized_clause_sha256": "a5213023938ac53ded58f0c03335f7e16b31892176068cafc5c1320893a036ef",
+        "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending."
+      }
     },
     {
       "stable_id": "CIC:1336:p3i7@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19764,7 +20061,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19831,7 +20130,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4i1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19895,7 +20196,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4i2@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19959,7 +20262,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4i3@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -20023,7 +20328,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4i4@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -20087,7 +20394,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p4i5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -20151,7 +20460,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1336:p5@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -20215,7 +20526,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1337:p1@CIC:1337:whole:pascite_gregem_dei_2021",
@@ -20280,7 +20593,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
@@ -20344,7 +20659,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1338:p1@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -20408,7 +20725,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1338:p2@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -20475,7 +20794,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1338:p3@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -20542,7 +20863,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1338:p4@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -20607,7 +20930,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1338:p5@CIC:1338:whole:pascite_gregem_dei_2021",
@@ -20671,7 +20996,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1339:p1@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -20735,7 +21062,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1339:p2@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -20799,7 +21128,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1339:p3@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -20863,7 +21194,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1339:p4@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -20927,7 +21260,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1339:p5@CIC:1339:whole:pascite_gregem_dei_2021",
@@ -20991,7 +21326,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1340:p1@CIC:1340:whole:pascite_gregem_dei_2021",
@@ -21061,7 +21398,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1340:p2@CIC:1340:whole:pascite_gregem_dei_2021",
@@ -21125,7 +21464,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1340:p3@CIC:1340:whole:pascite_gregem_dei_2021",
@@ -21189,7 +21530,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1341:main@CIC:1341:whole:pascite_gregem_dei_2021",
@@ -21257,7 +21600,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1342:p1@CIC:1342:whole:pascite_gregem_dei_2021",
@@ -21321,7 +21666,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1342:p2@CIC:1342:whole:pascite_gregem_dei_2021",
@@ -21385,7 +21732,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
@@ -21452,7 +21801,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1343:main@CIC:1343:whole:pascite_gregem_dei_2021",
@@ -21521,7 +21872,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1344:main@CIC:1344:whole:pascite_gregem_dei_2021",
@@ -21586,7 +21939,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1344:maini1@CIC:1344:whole:pascite_gregem_dei_2021",
@@ -21650,7 +22005,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1344:maini2@CIC:1344:whole:pascite_gregem_dei_2021",
@@ -21714,7 +22071,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1344:maini3@CIC:1344:whole:pascite_gregem_dei_2021",
@@ -21781,7 +22140,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
@@ -21856,7 +22217,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1346:p1@CIC:1346:whole:pascite_gregem_dei_2021",
@@ -21919,7 +22282,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1346:p2@CIC:1346:whole:pascite_gregem_dei_2021",
@@ -21983,7 +22348,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1347:p1@CIC:1347:whole:pascite_gregem_dei_2021",
@@ -22047,7 +22414,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1347:p2@CIC:1347:whole:pascite_gregem_dei_2021",
@@ -22111,7 +22480,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1348:main@CIC:1348:whole:pascite_gregem_dei_2021",
@@ -22175,7 +22546,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1349:main@CIC:1349:whole:pascite_gregem_dei_2021",
@@ -22245,7 +22618,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1350:p1@CIC:1350:whole:pascite_gregem_dei_2021",
@@ -22312,7 +22687,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1350:p2@CIC:1350:whole:pascite_gregem_dei_2021",
@@ -22376,7 +22753,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1351:main@CIC:1351:whole:pascite_gregem_dei_2021",
@@ -22442,7 +22821,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1352:p1@CIC:1352:whole:pascite_gregem_dei_2021",
@@ -22506,7 +22887,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1352:p2@CIC:1352:whole:pascite_gregem_dei_2021",
@@ -22570,7 +22953,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1353:main@CIC:1353:whole:pascite_gregem_dei_2021",
@@ -22636,7 +23021,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
@@ -22700,7 +23087,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1354:p2@CIC:1354:whole:pascite_gregem_dei_2021",
@@ -22764,7 +23153,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1354:p3@CIC:1354:whole:pascite_gregem_dei_2021",
@@ -22828,7 +23219,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p1@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -22893,7 +23286,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p1i1@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -22958,7 +23353,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -23023,7 +23420,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -23088,7 +23487,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p2i1@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -23153,7 +23554,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p2i2@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -23218,7 +23621,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1355:p2i3@CIC:1355:whole:pascite_gregem_dei_2021",
@@ -23283,7 +23688,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1356:p1@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -23348,7 +23755,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1356:p1i1@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -23413,7 +23822,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1356:p1i2@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -23478,7 +23889,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1356:p1i3@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -23543,7 +23956,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1356:p2@CIC:1356:whole:pascite_gregem_dei_2021",
@@ -23610,7 +24025,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1357:p1@CIC:1357:whole:pascite_gregem_dei_2021",
@@ -23683,7 +24100,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional confessional-remission model exists; the c.508/c.976 conditions, faculties, grave hardship, and sacramental-forum application require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1357:p2@CIC:1357:whole:pascite_gregem_dei_2021",
@@ -23748,7 +24167,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional model exists; the confessionary referral, reincidence, penance, and urgent scandal/damage-repair consequences require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1357:p3@CIC:1357:whole:pascite_gregem_dei_2021",
@@ -23812,7 +24233,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional model exists; application after danger ceases under c.976 requires qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
@@ -23879,7 +24302,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1358:p2@CIC:1358:whole:pascite_gregem_dei_2021",
@@ -23943,7 +24368,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1359:main@CIC:1359:whole:pascite_gregem_dei_2021",
@@ -24010,7 +24437,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1360:main@CIC:1360:whole:pascite_gregem_dei_2021",
@@ -24080,7 +24509,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1361:p1@CIC:1361:whole:pascite_gregem_dei_2021",
@@ -24144,7 +24575,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1361:p2@CIC:1361:whole:pascite_gregem_dei_2021",
@@ -24208,7 +24641,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1361:p3@CIC:1361:whole:pascite_gregem_dei_2021",
@@ -24272,7 +24707,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
@@ -24340,7 +24777,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p1@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24404,7 +24843,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24468,7 +24909,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p1i2@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24535,7 +24978,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p1i3@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24599,7 +25044,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p2@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24666,7 +25113,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1362:p3@CIC:1362:whole:pascite_gregem_dei_2021",
@@ -24738,7 +25187,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
@@ -24804,7 +25255,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
@@ -24868,7 +25321,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1364:p1@CIC:1364:whole:pascite_gregem_dei_2021",
@@ -24933,7 +25388,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1364:p2@CIC:1364:whole:pascite_gregem_dei_2021",
@@ -24997,7 +25454,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1365:main@CIC:1365:whole:pascite_gregem_dei_2021",
@@ -25062,7 +25521,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; doctrinal classification under cc.750 and 752, pertinacity, admonition, and the legal effect require qualified theological and canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1366:main@CIC:1366:whole:pascite_gregem_dei_2021",
@@ -25127,7 +25588,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the act's legal characterization and application of the censure require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021",
@@ -25196,7 +25659,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; parental/guardian status, transfer, religious classification, imputability, and penalty selection require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1368:main@CIC:1368:whole:pascite_gregem_dei_2021",
@@ -25264,7 +25729,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; public context, blasphemy, grave moral harm, insult, incitement, and penalty classification require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1369:main@CIC:1369:whole:pascite_gregem_dei_2021",
@@ -25332,7 +25799,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; sacred status, profanation, imputability, and penalty determination require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1370:p1@CIC:1370:whole:pascite_gregem_dei_2021",
@@ -25398,7 +25867,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1370:p2@CIC:1370:whole:pascite_gregem_dei_2021",
@@ -25464,7 +25935,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1370:p3@CIC:1370:whole:pascite_gregem_dei_2021",
@@ -25530,7 +26003,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p1@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25598,7 +26073,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25663,7 +26140,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25728,7 +26207,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p4@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25793,7 +26274,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25858,7 +26341,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
@@ -25925,7 +26410,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the underlying command, penal obligation, secrecy duty, execution duty, reporting obligation, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021",
@@ -25990,7 +26477,9 @@
       "blocker": null,
       "interpretive_review_note": "Penalty range is represented, but each offense fact, applicable imputability, and proportional selection under c.1336 ??2?4 require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1372:maini1@CIC:1372:whole:pascite_gregem_dei_2021",
@@ -26054,7 +26543,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1372:maini2@CIC:1372:whole:pascite_gregem_dei_2021",
@@ -26118,7 +26609,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1373:main@CIC:1373:whole:pascite_gregem_dei_2021",
@@ -26182,7 +26675,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; public incitement, target, motive, and penalty classification require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
@@ -26246,7 +26741,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional offense model exists; the association's purpose, membership, promotion/directing, and penalty require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1375:p1@CIC:1375:whole:pascite_gregem_dei_2021",
@@ -26310,7 +26807,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional office-usurpation model exists; office status, legitimacy, imputability, and penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1375:p2@CIC:1375:whole:pascite_gregem_dei_2021",
@@ -26374,7 +26873,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional retention model exists; deprivation/cessation, illegality, and equivalence to usurpation require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p1@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26439,7 +26940,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p1i1@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26503,7 +27006,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p1i2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26567,7 +27072,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26632,7 +27139,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p2i1@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26696,7 +27205,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1376:p2i2@CIC:1376:whole:pascite_gregem_dei_2021",
@@ -26760,7 +27271,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional property-offense model exists; ecclesiastical ownership, required consent/licence/validity formalities, culpability, damage, and restitution require qualified canonical and financial review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
@@ -26825,7 +27338,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional bribery model exists; office/function, unlawful intended act or omission, value transfer, imputability, and restitution need qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
@@ -26889,7 +27404,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional excessive-charge model exists; established offerings/amounts and personal-benefit classification require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
@@ -26953,7 +27470,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional abuse-of-power model exists; whether the conduct is otherwise provided for and penalty proportionality require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
@@ -27017,7 +27536,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional negligent-abuse model exists; culpability, illicitness, harm/scandal, and reparation require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27082,7 +27603,9 @@
       "blocker": null,
       "interpretive_review_note": null,
       "case_facts_required": false,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p1i1@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27146,7 +27669,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27210,7 +27735,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p2@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27274,7 +27801,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p3@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27338,7 +27867,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27402,7 +27933,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
@@ -27466,7 +27999,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; ordination status, sacramental validity/faculty, prohibited recipients, c.1384 exceptions, imputability, and sanctions require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1380:main@CIC:1380:whole:pascite_gregem_dei_2021",
@@ -27530,7 +28065,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
@@ -27594,7 +28131,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
@@ -27658,7 +28197,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional species offense model exists; consecrated status, sacrilegious purpose, imputability, reservation, and any clerical penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
@@ -27722,7 +28263,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional consecration model exists; sacrilegious purpose, offense gravity, and penalty selection require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1383:main@CIC:1383:whole:pascite_gregem_dei_2021",
@@ -27805,7 +28348,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1384:main@CIC:1384:whole:pascite_gregem_dei_2021",
@@ -27875,7 +28420,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional sacramental-offense model exists; sacramental classification, prohibited status, imputability, and penalty require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1385:main@CIC:1385:whole:pascite_gregem_dei_2021",
@@ -27950,7 +28497,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional solicitation model exists; priest status, confession context, solicitation, moral classification, and penalty severity require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1386:p1@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -28021,7 +28570,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional seal model exists; direct/indirect breach and reserved censure application require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1386:p2@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -28091,7 +28642,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional confidentiality model exists; interpreter/participant status and breach classification require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021",
@@ -28164,7 +28717,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional recording/publication model exists; technical capture, malice, and offense gravity require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1387:main@CIC:1387:whole:pascite_gregem_dei_2021",
@@ -28240,7 +28795,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional consecration model exists; episcopal character, pontifical mandate, both actors' liability, and reservation require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1388:p1@CIC:1388:whole:pascite_gregem_dei_2021",
@@ -28312,7 +28869,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional ordination model exists; ordaining bishop's jurisdiction and dimissorial-letter validity require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1388:p2@CIC:1388:whole:pascite_gregem_dei_2021",
@@ -28384,7 +28943,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional candidate model exists; censure/irregularity status, voluntary concealment, and sanction require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1389:main@CIC:1389:whole:pascite_gregem_dei_2021",
@@ -28454,7 +29015,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional residual ministry model exists; scope of prior offenses, illicit exercise, and penalty require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1390:p1@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -28524,7 +29087,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1390:p2@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -28597,7 +29162,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1390:p3@CIC:1390:whole:pascite_gregem_dei_2021",
@@ -28673,7 +29240,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1391:main@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -28742,7 +29311,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1391:maini1@CIC:1391:whole:pascite_gregem_dei_2021",
@@ -28806,6 +29377,8 @@
       "interpretive_review_note": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review.",
       "case_facts_required": true,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "9c57ad2f65c6052459ba731c15d9abe343cb245342a5f7217ad405964ef6ec81",
@@ -28880,6 +29453,8 @@
       "interpretive_review_note": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review.",
       "case_facts_required": true,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "73975987ecc088aefc13ab9fa8f48c1194e7790161d65e7d516e97d6722db60b",
@@ -28954,6 +29529,8 @@
       "interpretive_review_note": "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review.",
       "case_facts_required": true,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "ba15a2263d07349a802971c60d2115f9ffaedce3e71791417ed13d01ea30f801",
@@ -29036,7 +29613,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional abandonment model exists; clerical status, voluntary illicit departure, intent, continuous duration, and sanction require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1393:p1@CIC:1393:whole:pascite_gregem_dei_2021",
@@ -29104,7 +29683,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional commerce model exists; clerical/religious status, applicable prohibition, imputability, and sanctions require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1393:p2@CIC:1393:whole:pascite_gregem_dei_2021",
@@ -29179,7 +29760,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional economic-offense model exists; offense classification, c.285 §4 cross-reference, restitution, and sanctions require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1394:p1@CIC:1394:whole:pascite_gregem_dei_2021",
@@ -29254,7 +29837,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional attempted-marriage model exists; c.194/c.694 effects, clerical status, warning, persistence, and penalty require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1394:p2@CIC:1394:whole:pascite_gregem_dei_2021",
@@ -29327,7 +29912,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional religious-status model exists; perpetual-vow status, nonclerical status, c.694 effects, and interdict application require qualified review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1395:p1@CIC:1395:whole:pascite_gregem_dei_2021",
@@ -29391,6 +29978,8 @@
       "interpretive_review_note": "Conditional source model exists; classification of external conduct, scandal, warning, imputability, and applicable amendments requires qualified canonical review.",
       "case_facts_required": true,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "9d6eb0aadf7ab96dab2a57c88b48c0e7f12193b6e8814c65e551513262dd93d5",
@@ -29469,7 +30058,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; public conduct and the legal offense classification under the sixth commandment require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1395:p3@CIC:1395:whole:pascite_gregem_dei_2021",
@@ -29542,7 +30133,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; coercion, threats, abuse of authority, offense classification, and imputability require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1396:main@CIC:1396:whole:pascite_gregem_dei_2021",
@@ -29607,6 +30200,8 @@
       "interpretive_review_note": null,
       "case_facts_required": false,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "1e9a655cdf23e376d947c103d6529c01953b6522583645e904e007f790b35a60",
@@ -29693,7 +30288,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional violence and penalty-route model exists; factual findings for homicide, abduction, detention, mutilation, grave wounding, victim status under c.1370, gravity, and penalty selection require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1397:p2@CIC:1397:whole:pascite_gregem_dei_2021",
@@ -29766,7 +30363,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional automatic-penalty model exists; procurement, effect secured, imputability/exemptions, and operation of latae sententiae penalties require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
@@ -29839,7 +30438,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional dismissal model exists; offense gravity, clerical status, guilt, and dismissal procedure under Book VII require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1398:p1@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -29910,7 +30511,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; protected-person status, the applicable civil or particular-law equivalence, conduct classification, and legislative applicability require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1398:p1i1@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -29981,7 +30584,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; protected-person status, conduct classification, and imputability require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1398:p1i2@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -30052,7 +30657,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; protected-person status, conduct classification, and imputability require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1398:p1i3@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -30126,7 +30733,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; protected-person status, image classification, conduct, and imputability require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1398:p2@CIC:1398:whole:pascite_gregem_dei_2021",
@@ -30201,7 +30810,9 @@
       "blocker": null,
       "interpretive_review_note": "Conditional source model exists; member/office-holder status, referenced offenses, penalty selection, and the 2022 c.695 cross-reference require qualified canonical review.",
       "case_facts_required": true,
-      "external_legal_certification": "pending_individual_amendment_and_effective_date_review"
+      "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null
     },
     {
       "stable_id": "CIC:1399:main@CIC:1399:whole:pascite_gregem_dei_2021",
@@ -30269,6 +30880,8 @@
       "interpretive_review_note": null,
       "case_facts_required": false,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+      "source_anomaly": null,
+      "agent_visual_collation": null,
       "historical_clause_proof_reuse": {
         "basis": "exact_clause_Latin_text_and_clause_hash_match",
         "original_clause_sha256": "e4fed5a89ad4221e82b80e9a9e978d125fce6b4dff976a5a70c0808a5fa43f60",

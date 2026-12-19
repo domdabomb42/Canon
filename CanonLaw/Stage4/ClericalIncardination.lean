@@ -310,15 +310,19 @@ theorem recall_requires_cause_and_observance_of_agreement_and_equity
 structure AdministratorIncardinationLimit where
   seeVacantForYear : Prop
   collegeOfConsultorsConsents : Prop
-  administratorGrantsIncardinationOrMigration : Prop
+  administratorGrantsExcardination : Prop
+  administratorGrantsIncardination : Prop
+  administratorGrantsMigrationPermission : Prop
 
 def AdministratorLimitByCanon272 (c : AdministratorIncardinationLimit) : Prop :=
-  c.administratorGrantsIncardinationOrMigration →
+  (c.administratorGrantsExcardination ∨
+    (c.administratorGrantsIncardination ∨ c.administratorGrantsMigrationPermission)) →
     (c.seeVacantForYear ∧ c.collegeOfConsultorsConsents)
 
 theorem diocesan_administrator_needs_year_vacancy_and_consent
     (c : AdministratorIncardinationLimit) (h : AdministratorLimitByCanon272 c)
-    (act : c.administratorGrantsIncardinationOrMigration) :
+    (act : c.administratorGrantsExcardination ∨
+      (c.administratorGrantsIncardination ∨ c.administratorGrantsMigrationPermission)) :
     c.seeVacantForYear ∧ c.collegeOfConsultorsConsents := h act
 
 end CanonLaw.Stage4.ClericalIncardination

@@ -262,6 +262,7 @@ structure ReligiousLife where
   founderAndDonorRightsPreservedOnSuppression : Prop
   onlyHouseOfInstitute : Prop
   apostolicSeeSuppressesOnlyHouse : Prop
+  apostolicSeeDeterminesOnlyHouseGoods : Prop
   suiIurisHouseSuppressedByGeneralChapter : Prop
   suiIurisNunsMonastery : Prop
   apostolicSeeSuppressesNunsMonastery : Prop
@@ -313,7 +314,8 @@ def OrdinaryHouseSuppressionByCanon616p1 (r : ReligiousLife) : Prop :=
     r.properLawDisposesOfSuppressedHouseGoods ∧ r.founderAndDonorRightsPreservedOnSuppression
 
 def SoleHouseSuppressionByCanon616p2 (r : ReligiousLife) : Prop :=
-  r.onlyHouseOfInstitute → r.apostolicSeeSuppressesOnlyHouse
+  r.onlyHouseOfInstitute →
+    (r.apostolicSeeSuppressesOnlyHouse ∧ r.apostolicSeeDeterminesOnlyHouseGoods)
 
 def SuiIurisHouseSuppressionByCanon616p3 (r : ReligiousLife) : Prop :=
   r.houseOfCanonsOrMonksSuiIuris → r.suiIurisHouseSuppressedByGeneralChapter
@@ -394,7 +396,12 @@ theorem canon616p1_house_suppression_consults_bishop_and_preserves_donor_rights
 
 theorem canon616p2_suppression_of_only_institute_house_is_reserved_to_see
     (r : ReligiousLife) (h : SoleHouseSuppressionByCanon616p2 r)
-    (onlyHouse : r.onlyHouseOfInstitute) : r.apostolicSeeSuppressesOnlyHouse := h onlyHouse
+    (onlyHouse : r.onlyHouseOfInstitute) : r.apostolicSeeSuppressesOnlyHouse := (h onlyHouse).1
+
+theorem canon616p2_goods_of_suppressed_only_house_are_determined_by_see
+    (r : ReligiousLife) (h : SoleHouseSuppressionByCanon616p2 r)
+    (onlyHouse : r.onlyHouseOfInstitute) : r.apostolicSeeDeterminesOnlyHouseGoods :=
+  (h onlyHouse).2
 
 theorem canon616p3_sui_iuris_house_suppression_belongs_to_general_chapter
     (r : ReligiousLife) (h : SuiIurisHouseSuppressionByCanon616p3 r)

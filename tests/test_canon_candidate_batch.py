@@ -4,7 +4,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class CandidateBatchTests(unittest.TestCase):
     def test_fixtures(self):
         if not shutil.which("lake"): self.skipTest("Lean/Lake unavailable; full verifier remains fail-closed")
-        for fixture in ['canon4_semantics.lean','canon_rule_cases.lean','mutation_witnesses.lean','books_ii_vii_cases.lean']:
+        for fixture in ['canon4_semantics.lean','canon_rule_cases.lean','mutation_witnesses.lean',
+                        'books_ii_vii_cases.lean','book6_versioned_remediation_cases.lean']:
             with self.subTest(fixture=fixture):
                 r=subprocess.run(['lake','env','lean','tests/fixtures/'+fixture],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
                 self.assertEqual(r.returncode,0,r.stdout+r.stderr)

@@ -89,16 +89,23 @@ theorem canon869p1_without_serious_investigation_doubt_route_fails
   intro h
   exact missing (h doubt)
 
-theorem canon869p2_non_catholic_validity_doubt_without_route_fails
+theorem canon869p2_conditional_action_requires_all_listed_checks
     (b : BaptismalDiscipline)
     (nonCatholic : b.baptizedInNonCatholicCommunity)
-    (conditions : b.nonCatholicMatterExamined /\ b.nonCatholicFormExamined /\
+    (rule : NonCatholicConditionalBaptismByCanon869p2 b)
+    (conditionalAction : b.conditionalBaptismConferred) :
+    b.nonCatholicMatterExamined /\ b.nonCatholicFormExamined /\
       b.adultBaptizedIntentExamined /\ b.ministerBaptizingIntentExamined /\
-      b.seriousReasonToDoubtNonCatholicValidity)
-    (missing : Not b.conditionalBaptismConferred) :
-    Not (NonCatholicConditionalBaptismByCanon869p2 b) := by
-  intro h
-  exact missing ((h nonCatholic) conditions)
+      b.seriousReasonToDoubtNonCatholicValidity :=
+  rule nonCatholic conditionalAction
+
+theorem canon869p2_non_catholic_without_conditional_action_satisfies_boundary
+    (b : BaptismalDiscipline)
+    (nonCatholic : b.baptizedInNonCatholicCommunity)
+    (noConditionalAction : Not b.conditionalBaptismConferred) :
+    NonCatholicConditionalBaptismByCanon869p2 b := by
+  intro _ conditionalAction
+  exact False.elim (noConditionalAction conditionalAction)
 
 theorem canon869p3_remaining_doubt_without_instruction_fails
     (b : BaptismalDiscipline)
@@ -111,11 +118,34 @@ theorem canon869p3_remaining_doubt_without_instruction_fails
 theorem canon877p2_unproven_parentage_is_not_entered
     (b : BaptismalDiscipline)
     (child : b.childOfUnmarriedMother)
-    (notProven : Not b.fatherhoodProvenByPublicDocumentOrParishDeclaration)
+    (notProven : Not (FatherPaternityProofByCanon877p2 b))
     (missing : Not b.fatherOrParentsNamesOmittedWhenUnproven) :
     Not (UnmarriedMotherRegisterByCanon877p2 b) := by
   intro h
   exact missing ((h child).2.2 notProven)
+
+theorem canon877p2_mother_name_required_when_maternity_is_public_or_exact_request_is_made
+    (b : BaptismalDiscipline)
+    (child : b.childOfUnmarriedMother)
+    (condition : MotherNameEntryConditionByCanon877p2 b)
+    (rule : UnmarriedMotherRegisterByCanon877p2 b) :
+    b.motherNameEntered :=
+  (rule child).1 condition
+
+theorem canon877p2_mother_request_requires_written_form_or_two_witnesses
+    (b : BaptismalDiscipline)
+    (request : b.motherVoluntarilyRequestsNameEntry)
+    (writtenOrWitnessed : b.motherRequestInWriting \/ b.motherRequestBeforeTwoWitnesses) :
+    MotherNameEntryConditionByCanon877p2 b := by
+  exact Or.inr ⟨request, writtenOrWitnessed⟩
+
+theorem canon877p2_father_name_only_when_paternity_is_proved_by_stated_route
+    (b : BaptismalDiscipline)
+    (child : b.childOfUnmarriedMother)
+    (proof : FatherPaternityProofByCanon877p2 b)
+    (rule : UnmarriedMotherRegisterByCanon877p2 b) :
+    b.fatherNameEntered :=
+  ((rule child).2.1) proof
 
 theorem canon879_missing_confirmation_character_blocks_confirmation_model
     (c : ConfirmationDiscipline)
@@ -832,6 +862,13 @@ theorem canon895_missing_confirmation_register_identity_blocks_register
     Not (ConfirmationRegisterByCanon895 c) := by
   intro h
   exact missing h.1
+
+theorem canon895_missing_baptism_parish_notice_blocks_complete_register
+    (c : ConfirmationDiscipline)
+    (missing : Not c.baptismPlaceParishNotifiedForRegisterAnnotation) :
+    Not (ConfirmationRegisterByCanon895 c) := by
+  intro h
+  exact missing h.2.2.2
 
 theorem canon896_missing_prompt_notice_blocks_confirmation_notice
     (c : ConfirmationDiscipline)
@@ -3141,8 +3178,10 @@ theorem canon1174p1_missing_hours_obligation_blocks_route
 
 theorem canon1174p2_missing_invitation_blocks_faithful_participation
     (w : WorshipDiscipline)
-    (missing : Not w.otherFaithfulInvitedToHoursAsCircumstancesPermit) :
-    Not (HoursParticipationByCanon1174p2 w) := missing
+    (circumstancesPermit : w.circumstancesPermitOtherFaithfulToParticipateInHours)
+    (missing : Not w.otherFaithfulInvitedToHours) :
+    Not (HoursParticipationByCanon1174p2 w) :=
+  canon1174p2_missing_invitation_when_circumstances_permit_fails w circumstancesPermit missing
 
 theorem canon1175_missing_true_time_blocks_hours_route
     (w : WorshipDiscipline)

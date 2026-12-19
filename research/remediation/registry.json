@@ -107,7 +107,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1207 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the c. 1207 boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass."
     },
     {
       "registry_id": "BASE-S4-003",
@@ -149,7 +150,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1049 source model remains in HolyOrders; generated coverage now identifies the c. 1049 theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass; penal-law interpretation remains outside this disposition."
     },
     {
       "registry_id": "BASE-S4-004",
@@ -435,7 +437,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1279 source model remains in EcclesiasticalAdministration; generated Book V coverage now identifies the clause theorem in BookVSubstantive. The per-declaration module mapping and Book V regression pass."
     },
     {
       "registry_id": "BASE-S4-009",
@@ -591,7 +594,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 528 §2 now maps the full documented pastoral list: devout sacramental life, frequent Eucharist and penance, family prayer, active liturgical participation, moderation under the diocesan bishop, and vigilance against abuses. Targeted Book II build, source-mapping regression, and boundary fixture passed; applicability remains uncertified."
     },
     {
       "registry_id": "BASE-S4-012",
@@ -654,9 +658,9 @@
       "finding_ids": [
         "ST4-020"
       ],
-      "root_cause_class": "source_requirement_omission_or_narrowing",
-      "root_cause_summary": "The second-concelebrated-Mass formula omits other source qualifications and exceptions.",
-      "remediation_disposition": "repair_formula_and_add_boundary_regressions",
+      "root_cause_class": "baseline_semantic_finding_not_confirmed_source_link_gap_repaired",
+      "root_cause_summary": "The exact c. 951 §2 source says a priest concelebrating a second Mass on the same day cannot receive a stipend for it under any title; the existing source predicate already expresses that condition. The baseline's claim that additional exceptions were omitted is not substantiated by this clause. Its referenced direct theorem was absent from the frozen Eucharist module.",
+      "remediation_disposition": "repair_direct_source_theorem_link_and_reaudit_semantic_claim",
       "baseline_source_status": "source_reviewed",
       "baseline_evidence": "The second-concelebrated-Mass formula omits other source qualifications and exceptions.",
       "source_witness": {
@@ -696,7 +700,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "source_reassessment_no_semantic_patch_required_pending_full_reaudit",
+      "remediation_evidence": "Pinned Latin clause hash/span rechecked; predicate trigger and no-stipend consequence match the clause; added direct source-module theorem and exact-source regression. Unusual liturgical scheduling and law-in-force status remain unresolved."
     },
     {
       "registry_id": "BASE-S4-014",
@@ -1019,7 +1024,8 @@
         }
       ],
       "batch": "S4-B01",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1170 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the recipient-boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass."
     },
     {
       "registry_id": "BASE-S4-021",
@@ -1453,7 +1459,8 @@
         }
       ],
       "batch": "S4-B02",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 605 now models diocesan-bishop discernment of entrusted gifts and assistance to promoters, including proposal expression, suitable statutes, and use of general norms; targeted module build and Book II inventory regression passed. Applicability and English alignment remain unverified."
     },
     {
       "registry_id": "BASE-S4-029",
@@ -1955,7 +1962,8 @@
         }
       ],
       "batch": "S4-B02",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 895 register predicate now includes the notice to the parish of baptism; generated coverage and boundary theorem updated."
     },
     {
       "registry_id": "BASE-S4-039",
@@ -2687,7 +2695,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1169 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the minister/reservation theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass."
     },
     {
       "registry_id": "BASE-S4-053",
@@ -2869,7 +2878,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 847 predicate now requires recent oil when old oil is not used and limits old-oil use to necessity; positive and negative Lean cases pass."
     },
     {
       "registry_id": "BASE-S4-057",
@@ -3077,7 +3087,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 771 §1 trigger now uses life condition plus insufficient or absent ordinary pastoral care; wrong poor-or-marginalized proxy removed, and p1 no longer links the p2 model."
     },
     {
       "registry_id": "BASE-S4-061",
@@ -3320,7 +3331,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "The c. 1241 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the ownership-boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass."
     },
     {
       "registry_id": "BASE-S4-066",
@@ -3558,7 +3570,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 819 now conditions the sending duty on institutional good, the listed candidates' outstanding qualities, and destination to a university or ecclesiastical faculty; targeted build and source omission fixture passed."
     },
     {
       "registry_id": "BASE-S4-071",
@@ -3724,7 +3737,7 @@
       "finding_ids": [],
       "root_cause_class": "source_capture_anomaly",
       "root_cause_summary": "Pinned source capture contains an extraction/source anomaly that requires comparison with the authoritative witness.",
-      "remediation_disposition": "investigate_individually_and_preserve_unresolved_until_evidence_suffices",
+      "remediation_disposition": "migrate_to_corrected_pinned_1983_AAS_witness_and_recheck_clause",
       "baseline_source_status": "source_reviewed_source_anomaly_pending_source_check",
       "baseline_evidence": "The source-first review records a qualified-review, source-pair, fragment, historical-version, or source-anomaly limit; no pass is assigned without resolving it.",
       "source_witness": {
@@ -3762,7 +3775,8 @@
         }
       ],
       "batch": "S4-B03",
-      "disposition_status": "open"
+      "disposition_status": "source_witness_correction_verified_independent_review_pending",
+      "remediation_evidence": "The c.877 §2 witness now points to the pinned 1983 AAS PDF (SHA-256 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3), with exact clause span/hash recorded in regenerated Book IV and Stage 5 data. Independent transcription and canonical review remain pending."
     },
     {
       "registry_id": "BASE-S4-075",
@@ -3970,7 +3984,8 @@
         }
       ],
       "batch": "S4-B04",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 580 now requires both competent aggregating-institute authority and preservation of the aggregated institute's canonical autonomy; a negative boundary theorem, targeted build, and Book II inventory regression passed."
     },
     {
       "registry_id": "BASE-S4-079",
@@ -4645,7 +4660,8 @@
         }
       ],
       "batch": "S4-B04",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 455 §2 now separates valid adoption by plenary two-thirds vote from force of law, which also requires recognition and legitimate promulgation; recognition/promulgation boundary theorems and Book II inventory regression passed. Vote denominator and legislative applicability remain uncertified."
     },
     {
       "registry_id": "BASE-S4-092",
@@ -4696,7 +4712,8 @@
         }
       ],
       "batch": "S4-B04",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 827 §4 now gates church/oratory display, sale, or distribution of works treating religion or morals on competent ecclesiastical approval; positive and boundary fixture cases and targeted build passed."
     },
     {
       "registry_id": "BASE-S4-093",
@@ -4991,7 +5008,8 @@
         }
       ],
       "batch": "S4-B04",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 515 §2 now covers parish erection, suppression, and notable alteration by the diocesan bishop after hearing the presbyteral council; missing-hearing boundary, targeted build, fixture, and Book II inventory regression passed."
     },
     {
       "registry_id": "BASE-S4-099",
@@ -5839,7 +5857,8 @@
         }
       ],
       "batch": "S4-B05",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 951 §1 now represents application to offered intentions, the one-stipend rule with Nativity exception, Ordinary-prescribed destinations for remaining stipends, and extrinsic-title remuneration. Targeted Book IV build, source regression, and boundary fixture passed; the source-first moral/administrative review remains deferred."
     },
     {
       "registry_id": "BASE-S4-112",
@@ -5893,7 +5912,8 @@
         }
       ],
       "batch": "S4-B05",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 869 §2 conditional-action direction corrected; targeted Lean build and inventory regression passed."
     },
     {
       "registry_id": "BASE-S4-113",
@@ -6121,7 +6141,8 @@
         }
       ],
       "batch": "S4-B05",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 216 now models the faithful's scoped right to promote or sustain apostolic action separately from the competent-consent condition for using the Catholic name; targeted fixture and Book II source-mapping regression passed."
     },
     {
       "registry_id": "BASE-S4-117",
@@ -6177,7 +6198,8 @@
         }
       ],
       "batch": "S4-B05",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Stage 4 c. 1031 §1 now includes the completed-23-years threshold before diaconate admission for candidates destined to presbyterate, with numeric 22/23 boundary theorems and targeted Book IV build, fixture, and inventory regression passed. Applicability remains uncertified."
     },
     {
       "registry_id": "BASE-S4-118",
@@ -7239,7 +7261,8 @@
         }
       ],
       "batch": "S4-B06",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Original 1983 c. 1392 mapped to prohibited clerical/religious commerce; revised 2021 abandonment model remains on its revised witness. Targeted build, source mapping test, and case fixture passed."
     },
     {
       "registry_id": "BASE-S4-136",
@@ -8179,7 +8202,8 @@
         }
       ],
       "batch": "S4-B06",
-      "disposition_status": "open"
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit",
+      "remediation_evidence": "Original 1983 c. 1388 seal provisions mapped to version-specific direct/indirect seal and secrecy models; revised 2021 ordination model remains separate. Targeted build, source mapping test, and case fixture passed."
     },
     {
       "registry_id": "BASE-S5-001",
@@ -8921,7 +8945,7 @@
       ],
       "root_cause_class": "amendment_translation_identity_mismatch",
       "root_cause_summary": "Registered Latin c.1685 is paired with English c.1687 wording.",
-      "remediation_disposition": "repair_pairing_or_mark_translation_unavailable",
+      "remediation_disposition": "pair_registered_english_to_c1685_or_mark_unavailable",
       "baseline_source_status": "registered_bilingual_unreviewed",
       "baseline_evidence": "The registered Latin c.1685 text is paired with an English text from the c.1687 notification/register rule; translation pairing is materially wrong, though applicability remains unconfirmed.",
       "source_witness": null,
@@ -8929,7 +8953,8 @@
       "module_or_declaration": null,
       "linked_declarations": [],
       "batch": "S5-B02",
-      "disposition_status": "open"
+      "disposition_status": "translation_pairing_corrected_alignment_review_pending",
+      "remediation_evidence": "The c.1685 English pairing was corrected to its revised Briefer Process text. The Stage 5 record retains unresolved translation alignment, earlier legislative history, and law-in-force status; independent translation review remains pending."
     },
     {
       "registry_id": "BASE-S5-035",
@@ -9363,7 +9388,7 @@
       ],
       "root_cause_class": "language_and_exact_span_provenance_gate",
       "root_cause_summary": "English fallback populates the Latin screening input and page-level witness presence is treated as an exact Latin span.",
-      "remediation_disposition": "fail_closed_latin_span_gate_and_regenerate",
+      "remediation_disposition": "enforce_latin_exact_span_gate_and_preserve_translation_gap",
       "baseline_source_status": "english_only",
       "baseline_evidence": "English-only text is stored as the Latin fallback while a Latin page-level witness object makes mechanically_assessed true; no exact Latin clause span exists.",
       "source_witness": null,
@@ -9371,7 +9396,8 @@
       "module_or_declaration": null,
       "linked_declarations": [],
       "batch": "S5-B03",
-      "disposition_status": "open"
+      "disposition_status": "fail_closed_patch_regression_verified_fresh_independent_review_pending",
+      "remediation_evidence": "The Latin-only gate and fail-closed fallback regressions pass (9 Stage 5 tests). The prior sampled rows were excluded from the fresh probability sample, so this is targeted regression evidence, not a fresh independent semantic pass."
     },
     {
       "registry_id": "BASE-S5-055",
@@ -9673,7 +9699,7 @@
       ],
       "root_cause_class": "language_and_exact_span_provenance_gate",
       "root_cause_summary": "English fallback populates the Latin screening input and page-level witness presence is treated as an exact Latin span.",
-      "remediation_disposition": "fail_closed_latin_span_gate_and_regenerate",
+      "remediation_disposition": "enforce_latin_exact_span_gate_and_preserve_translation_gap",
       "baseline_source_status": "english_only",
       "baseline_evidence": "English-only text is stored as the Latin fallback while a Latin page-level witness object makes mechanically_assessed true; no exact Latin clause span exists.",
       "source_witness": null,
@@ -9681,7 +9707,8 @@
       "module_or_declaration": null,
       "linked_declarations": [],
       "batch": "S5-B03",
-      "disposition_status": "open"
+      "disposition_status": "fail_closed_patch_regression_verified_fresh_independent_review_pending",
+      "remediation_evidence": "The Latin-only gate and fail-closed fallback regressions pass (9 Stage 5 tests). The prior sampled rows were excluded from the fresh probability sample, so this is targeted regression evidence, not a fresh independent semantic pass."
     },
     {
       "registry_id": "BASE-S5-069",
@@ -10391,7 +10418,8 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "batch": "S7-B01",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "registry_id": "BASE-S7-021",
@@ -10595,7 +10623,8 @@
         "CanonLaw.Stage7.PiousGoodsIntegration.pious_legacy_positive_case"
       ],
       "batch": "S7-B02",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "registry_id": "BASE-S7-030",
@@ -11197,7 +11226,8 @@
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "batch": "S7-B03",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "registry_id": "BASE-S7-057",
@@ -11291,7 +11321,8 @@
         "CanonLaw.Stage7.ConfirmationRegisterIntegration.ordination_register_positive_case"
       ],
       "batch": "S7-B03",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "registry_id": "BASE-S7-061",
@@ -11319,7 +11350,8 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "batch": "S7-B03",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "registry_id": "BASE-S7-062",
@@ -13521,7 +13553,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13537,7 +13569,8 @@
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-2480a3bdb76acd26-2",
@@ -13556,7 +13589,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13572,7 +13605,8 @@
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-2480a3bdb76acd26-3",
@@ -13591,7 +13625,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13607,7 +13641,8 @@
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-2480a3bdb76acd26-4",
@@ -13626,7 +13661,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13642,7 +13677,8 @@
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-116f2bb64e706738-1",
@@ -13661,7 +13697,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13675,7 +13711,8 @@
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-116f2bb64e706738-2",
@@ -13694,7 +13731,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13708,7 +13745,8 @@
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-116f2bb64e706738-3",
@@ -13727,7 +13765,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13741,7 +13779,8 @@
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-116f2bb64e706738-4",
@@ -13760,7 +13799,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13774,7 +13813,8 @@
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-1",
@@ -13793,7 +13833,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13805,7 +13845,8 @@
         "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-2",
@@ -13824,7 +13865,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13836,7 +13877,8 @@
         "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-3",
@@ -13855,7 +13897,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13867,7 +13909,8 @@
         "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-4",
@@ -13886,7 +13929,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13898,7 +13941,8 @@
         "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage7-bridge-bookvi-bookvii-penal-1",
@@ -13917,7 +13961,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13933,7 +13977,8 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage7-bridge-bookvi-bookvii-penal-2",
@@ -13952,7 +13997,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -13968,7 +14013,8 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage7-bridge-bookvi-bookvii-penal-3",
@@ -13987,7 +14033,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14003,7 +14049,8 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage7-bridge-bookvi-bookvii-penal-4",
@@ -14022,7 +14069,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14038,7 +14085,8 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-d684c53d14fe0ea9-1",
@@ -14057,7 +14105,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14073,7 +14121,8 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-d684c53d14fe0ea9-2",
@@ -14092,7 +14141,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14108,7 +14157,8 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-d684c53d14fe0ea9-3",
@@ -14127,7 +14177,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14143,7 +14193,8 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     },
     {
       "registry_id": "BASE-E2E-E2E-stage2-d684c53d14fe0ea9-4",
@@ -14162,7 +14213,7 @@
       ],
       "root_cause_class": "stage7_to_stage8_execution_handoff_missing",
       "root_cause_summary": "The scenario cannot execute a composed cross-canon solver rule because the Stage 7 registry adapter imports zero rules.",
-      "remediation_disposition": "rerun_original_scenario_after_proof_backed_handoff",
+      "remediation_disposition": "rerun_stage7_stage8_handoff_keep_legal_conclusion_withheld",
       "baseline_source_status": "integrated",
       "baseline_evidence": "Stage 8 adapter/handoff",
       "source_witness": null,
@@ -14178,7 +14229,8 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "batch": "E2E-B01",
-      "disposition_status": "open"
+      "disposition_status": "handoff_rerun_passed_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
     }
   ],
   "systematic_findings": [
@@ -14190,7 +14242,8 @@
       "affected_sample_rows": 33,
       "absent_declaration_total": 37,
       "evidence": "stage4-link-audit.json; frozen module hashes in implementations-manifest.json",
-      "disposition_status": "open"
+      "disposition_status": "current_declaration_provenance_verified_pending_full_reaudit",
+      "remediation_evidence": "The immutable baseline found 37 absent declaration mentions across 33 sample rows in their primary modules. Current Book IV/V coverage maps all 33 rows to clause-specific compiled theorems and now records each declaration's defining module; the regression verified every mapped theorem exists at its recorded path. Forty-three theorem references are in supporting substantive modules rather than the primary model module. Full audit re-evaluation remains pending."
     },
     {
       "stage": 4,
@@ -14199,7 +14252,8 @@
       "title": "c.877 §2 pinned witness contains unrelated embedded text",
       "affected_sample_rows": 1,
       "evidence": "Raw Book IV Latin page hash and local raw capture; source anomaly deferred pending source-owner review.",
-      "disposition_status": "open"
+      "disposition_status": "source_witness_correction_verified_independent_review_pending",
+      "remediation_evidence": "The c.877 §2 witness now points to the pinned 1983 AAS PDF (SHA-256 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3), with exact clause span/hash recorded in regenerated Book IV and Stage 5 data. Independent transcription and canonical review remain pending."
     },
     {
       "stage": 5,
@@ -14210,7 +14264,8 @@
       "estimated_candidate_scope": 13,
       "scope_basis": "The frozen reconciled inventory has 15 raw clauses with latin_text=null, nonempty English text, and alignment_status=english_only. Matching by canon and provision to the frozen final Stage 5 progress confirms 13 rows still marked english_only with mechanically_assessed=true, source_span_present=true, and no latin_gap_review. Two candidates were excluded from the confirmed scope because the final progress row reflects a recovered split or registered bilingual amendment. The assessor source path uses latin_text or text and treats any source_witness object as Latin witness support.",
       "evidence": "tools/stage5_applicability_review.py: assess_clause; frozen current-baseline reconciled inventory and Stage 5 progress.",
-      "disposition_status": "open"
+      "disposition_status": "fail_closed_patch_regression_verified_independent_review_pending",
+      "remediation_evidence": "The Latin-only gate and fail-closed fallback regressions pass (9 Stage 5 tests). The prior sampled rows were excluded from the fresh probability sample, so this is targeted regression evidence, not a fresh independent semantic pass."
     },
     {
       "stage": 5,
@@ -14219,7 +14274,8 @@
       "title": "Mitis Iudex c.1685 paired English text is from another provision",
       "affected_sample_rows": 1,
       "evidence": "Stage 5 sample text hash and official Latin Motu Proprio c.1685 versus the paired Book VII English archive text.",
-      "disposition_status": "open"
+      "disposition_status": "translation_pairing_corrected_alignment_review_pending",
+      "remediation_evidence": "The c.1685 English pairing was corrected to its revised Briefer Process text. The Stage 5 record retains unresolved translation alignment, earlier legislative history, and law-in-force status; independent translation review remains pending."
     },
     {
       "stage": 7,
@@ -14227,7 +14283,8 @@
       "severity": "MAJOR",
       "title": "Integrated registry row lacks exact theorem/endpoint",
       "evidence": "Sampled exact declaration and endpoint checks.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "stage": 7,
@@ -14235,7 +14292,8 @@
       "severity": "MINOR",
       "title": "Pious-goods bridge identity fields are not consumed by predicates",
       "evidence": "CanonLaw/Stage7/PiousGoodsIntegration.lean: shared IDs exist in case record but predicates take Boolean fields only.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "stage": 7,
@@ -14243,7 +14301,8 @@
       "severity": "MINOR",
       "title": "Shared-case IDs are not independently reconciled in some bridges",
       "evidence": "Sampled bridge structures use one case object; external identifiers remain context metadata rather than theorem premises.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_expert_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. The generated registry contains 126 exact endpoints; the Stage 8 bridge kernel-verified 125 correspondence certificates and abstained on one. This does not certify source meaning or legal conclusions."
     },
     {
       "stage": 8,
@@ -14251,7 +14310,8 @@
       "severity": "MAJOR",
       "title": "Missing Lean correspondence certificate",
       "evidence": "Selected mapping certificate field and generated correspondence inventory.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_source_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. Current artifacts compile and qualify solver outputs; opaque atoms remain unasserted and unsupported mappings remain abstentions."
     },
     {
       "stage": 8,
@@ -14259,7 +14319,8 @@
       "severity": "CRITICAL",
       "title": "Opaque proposition asserted as evidence",
       "evidence": "Selected mapping atom fact_asserted field.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_source_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. Current artifacts compile and qualify solver outputs; opaque atoms remain unasserted and unsupported mappings remain abstentions."
     },
     {
       "stage": 8,
@@ -14267,7 +14328,8 @@
       "severity": "MINOR",
       "title": "Solver result qualification is unclear",
       "evidence": "Selected mapping solver_check epistemic_status.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_source_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. Current artifacts compile and qualify solver outputs; opaque atoms remain unasserted and unsupported mappings remain abstentions."
     },
     {
       "stage": 8,
@@ -14275,7 +14337,8 @@
       "severity": "MAJOR",
       "title": "Stage 7 registry is not an executable solver input",
       "evidence": "research/stage8/results/adapters.json reports solver_rules_from_registry=0; integration registry is metadata only.",
-      "disposition_status": "open"
+      "disposition_status": "post_remediation_structural_sample_clear_source_review_pending",
+      "remediation_evidence": "The v2 60-item random and 20-item high-risk sample found no detectable structural failure. Current artifacts compile and qualify solver outputs; opaque atoms remain unasserted and unsupported mappings remain abstentions."
     },
     {
       "stage": "E2E",
@@ -14283,7 +14346,29 @@
       "severity": "MAJOR",
       "title": "Stage 7 integrated theorems are not executable through Stage 8",
       "evidence": "Stage 8 adapter reports solver_rules_from_registry=0. Individual Stage 8 component mappings cannot stand in for the missing bridge mapping.",
-      "disposition_status": "open"
+      "disposition_status": "handoff_regression_verified_source_clause_link_open",
+      "remediation_evidence": "All 20 original and 20 new sampled-endpoint Stage 7-to-Stage 8 handoffs executed. Inputs were synthetic or absent, no legal conclusions were emitted, and the 40 scenarios did not establish exact source-rule-to-clause identity."
+    },
+    {
+      "stage": 4,
+      "finding_id": "REMED-ST4-1983-NUMBERING-1386-1387",
+      "severity": "MAJOR",
+      "title": "Historical 1983 Book VI numbering maps to revised-code subject matter",
+      "affected_sample_rows": 2,
+      "additional_non_sampled_rows": 3,
+      "baseline_finding_ids": [
+        "ST4-002",
+        "ST4-003"
+      ],
+      "scope": [
+        "CIC:1386:main@1983-aas-85cd71a9fcf1",
+        "CIC:1387:main@1983-aas-85cd71a9fcf1",
+        "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1388:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1392:main@1983-aas-85cd71a9fcf1"
+      ],
+      "evidence": "Pinned 1983 AAS clause hashes, source-specific models and theorem mappings, Book VI coverage regeneration, and Lean boundary fixture; transcription and qualified penal-law review remain pending.",
+      "disposition_status": "targeted_patch_verified_pending_full_reaudit"
     }
   ],
   "counts": {
@@ -14312,7 +14397,18 @@
       }
     },
     "stage4_random_unresolved": 71,
-    "original_e2e_scenarios": 20
+    "original_e2e_scenarios": 20,
+    "by_disposition_status_after_postremediation_review": {
+      "open": 121,
+      "targeted_patch_verified_pending_full_reaudit": 22,
+      "baseline_pass_needs_regression": 237,
+      "source_reassessment_no_semantic_patch_required_pending_full_reaudit": 1,
+      "source_witness_correction_verified_independent_review_pending": 1,
+      "translation_pairing_corrected_alignment_review_pending": 1,
+      "fail_closed_patch_regression_verified_fresh_independent_review_pending": 2,
+      "post_remediation_sample_clear_expert_review_pending": 5,
+      "handoff_rerun_passed_source_clause_link_open": 20
+    }
   },
   "batch_sizes": {
     "S4-B01": 25,
@@ -14333,5 +14429,38 @@
     "S8-B02": 25,
     "S8-B03": 25,
     "S8-B04": 5
-  }
+  },
+  "completed_postremediation_audit": {
+    "report": "research/spot-check-v2/report.md",
+    "summary": "research/spot-check-v2/summary.json",
+    "items": "research/spot-check-v2/item-assessments.json",
+    "seed": 20261220,
+    "sample_size": 390,
+    "structural_failures": 0,
+    "legal_certifications": 0,
+    "end_to_end_handoffs_executed": 40,
+    "full_legal_conclusions": 0,
+    "baseline_immutable": true,
+    "confidence_intervals_cover": "detectable source/link/certificate structural failures only"
+  },
+  "source_and_version_updates": [
+    {
+      "stable_id": "CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
+      "change": "Corrected the PyPDF split artifact using the pinned official PDF and a visually checked page slice; updated source hashes and clause provenance.",
+      "status": "local_witness_correction_verified_independent_transcription_review_pending",
+      "legal_status": "effective date is recorded, but earlier history and law-in-force certification remain incomplete"
+    },
+    {
+      "stable_ids": [
+        "CIC:1679:main@archive-7eb4bdf06c28",
+        "CIC:1681:main@archive-7eb4bdf06c28",
+        "CIC:1682:p1@archive-7eb4bdf06c28",
+        "CIC:1682:p2@archive-7eb4bdf06c28",
+        "CIC:1686:main@archive-7eb4bdf06c28"
+      ],
+      "change": "Marked paired archive English as earlier wording where it does not match current Mitis Iudex Latin; no replacement English wording was invented.",
+      "status": "translation_alignment_review_pending",
+      "legal_status": "earlier legislative history and applicability remain unverified"
+    }
+  ]
 }

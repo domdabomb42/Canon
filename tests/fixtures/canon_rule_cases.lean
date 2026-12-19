@@ -10311,14 +10311,16 @@ example : CanonLaw.BookII.Canon562.churchCareDuty false true = false := by decid
 example : CanonLaw.BookII.Canon562.churchCareDuty true false = false := by decide
 example : CanonLaw.BookII.Canon562.churchCareDuty true true = true := by decide
 -- Canon 563, rectorRemovalGate: explicit positive/negative and boundary cases.
-example : CanonLaw.BookII.Canon563.rectorRemovalGate false false false = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate false false true = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate false true false = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate false true true = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate true false false = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate true false true = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate true true false = false := by decide
-example : CanonLaw.BookII.Canon563.rectorRemovalGate true true true = true := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate false false false false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate false false true false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate false true false false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate false true true false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true false false false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true false true false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true true false false false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true true true false false = true := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true true true true false = false := by decide
+example : CanonLaw.BookII.Canon563.rectorRemovalGate true true true true true = true := by decide
 -- Canon 564, chaplainClassification: explicit positive/negative and boundary cases.
 example : CanonLaw.BookII.Canon564.chaplainClassification false false = false := by decide
 example : CanonLaw.BookII.Canon564.chaplainClassification false true = false := by decide

@@ -28,6 +28,30 @@ def ParishDefinitionByCanon515p1 (p : ParishStatus) : Prop :=
 def ParishErectionByCanon515p2 (p : ParishStatus) : Prop :=
   p.erectedByDiocesanBishop
 
+structure ParishChangeCaseByCanon515p2 where
+  parishErectedSuppressedOrNotablyAltered : Prop
+  diocesanBishopIsActor : Prop
+  presbyteralCouncilHeardBeforeChange : Prop
+
+def ParishChangeCompetenceAndConsultationByCanon515p2
+    (p : ParishChangeCaseByCanon515p2) : Prop :=
+  p.parishErectedSuppressedOrNotablyAltered ->
+    And p.diocesanBishopIsActor p.presbyteralCouncilHeardBeforeChange
+
+theorem canon515p2_parish_changes_require_bishop_and_prior_presbyteral_hearing
+    (p : ParishChangeCaseByCanon515p2)
+    (h : ParishChangeCompetenceAndConsultationByCanon515p2 p)
+    (change : p.parishErectedSuppressedOrNotablyAltered) :
+    And p.diocesanBishopIsActor p.presbyteralCouncilHeardBeforeChange := h change
+
+theorem canon515p2_missing_presbyteral_hearing_blocks_compliant_parish_change
+    (p : ParishChangeCaseByCanon515p2)
+    (change : p.parishErectedSuppressedOrNotablyAltered)
+    (missing : Not p.presbyteralCouncilHeardBeforeChange) :
+    Not (ParishChangeCompetenceAndConsultationByCanon515p2 p) := by
+  intro compliant
+  exact missing (compliant change).2
+
 def ParishPersonalityByCanon515p3 (p : ParishStatus) : Prop :=
   p.legitimatelyErected → p.parishJuridicPersonByLaw
 
@@ -597,6 +621,9 @@ structure ChurchRectorRules where
   worshipAndChurchMaintenanceProvided : Prop
   localOrdinaryAuthorityObserved : Prop
   justCauseForRemoval : Prop
+  localOrdinaryUsesPrudentJudgmentForRemoval : Prop
+  canon682p2Applies : Prop
+  canon682p2Preserved : Prop
   localOrdinaryRemovesRector : Prop
 
 def RectorDefinitionByCanon556 (r : ChurchRectorRules) : Prop :=
@@ -627,7 +654,9 @@ def RectorDutiesByCanon562 (r : ChurchRectorRules) : Prop :=
   r.worshipAndChurchMaintenanceProvided ∧ r.localOrdinaryAuthorityObserved
 
 def RectorRemovalByCanon563 (r : ChurchRectorRules) : Prop :=
-  r.localOrdinaryRemovesRector → r.justCauseForRemoval
+  (r.localOrdinaryRemovesRector →
+    (r.justCauseForRemoval ∧ r.localOrdinaryUsesPrudentJudgmentForRemoval)) ∧
+    (r.canon682p2Applies → r.canon682p2Preserved)
 
 theorem canon556_rector_cares_for_nonparochial_nonreligious_house_church
     (r : ChurchRectorRules) (h : RectorDefinitionByCanon556 r) :
@@ -667,7 +696,12 @@ theorem canon562_rector_provides_worship_and_maintenance_under_ordinary
 
 theorem canon563_local_ordinary_removes_rector_for_just_cause
     (r : ChurchRectorRules) (h : RectorRemovalByCanon563 r)
-    (removed : r.localOrdinaryRemovesRector) : r.justCauseForRemoval := h removed
+    (removed : r.localOrdinaryRemovesRector) :
+    r.justCauseForRemoval ∧ r.localOrdinaryUsesPrudentJudgmentForRemoval := h.1 removed
+
+theorem canon563_removal_preserves_canon682p2_when_applicable
+    (r : ChurchRectorRules) (h : RectorRemovalByCanon563 r)
+    (applicable : r.canon682p2Applies) : r.canon682p2Preserved := h.2 applicable
 
 structure Chaplaincy where
   priest : Prop
@@ -787,6 +821,12 @@ theorem just_cause_allows_local_ordinary_to_remove_chaplain
 structure ParishPastoralDuties where
   wordOfGodProclaimedInItsEntirety : Prop
   eucharistCenterOfParishAssembly : Prop
+  faithfulNourishedByDevoutSacramentalCelebration : Prop
+  faithfulFrequentlyApproachEucharistAndPenance : Prop
+  faithfulLedToPrayerInFamilies : Prop
+  faithfulConsciouslyAndActivelyParticipateInLiturgy : Prop
+  pastorModeratesParishLiturgyUnderBishopAuthority : Prop
+  pastorWatchesAgainstLiturgicalAbuses : Prop
   pastorKnowsFaithfulEntrusted : Prop
   pastorVisitsFaithful : Prop
   layRoleRecognizedAndPromoted : Prop
@@ -817,6 +857,12 @@ structure ParishPastoralDuties where
 
 def WordAndEucharistByCanon528 (d : ParishPastoralDuties) : Prop :=
   d.wordOfGodProclaimedInItsEntirety ∧ d.eucharistCenterOfParishAssembly
+
+def ParishEucharisticPastoralCareByCanon528p2 (d : ParishPastoralDuties) : Prop :=
+  d.eucharistCenterOfParishAssembly ∧ d.faithfulNourishedByDevoutSacramentalCelebration ∧
+    d.faithfulFrequentlyApproachEucharistAndPenance ∧ d.faithfulLedToPrayerInFamilies ∧
+    d.faithfulConsciouslyAndActivelyParticipateInLiturgy ∧
+    d.pastorModeratesParishLiturgyUnderBishopAuthority ∧ d.pastorWatchesAgainstLiturgicalAbuses
 
 def PastoralKnowledgeByCanon529p1 (d : ParishPastoralDuties) : Prop :=
   d.pastorKnowsFaithfulEntrusted ∧ d.pastorVisitsFaithful
@@ -856,6 +902,20 @@ def AdministratorRestraintByCanon540p2 (d : ParishPastoralDuties) : Prop :=
 theorem pastor_proclaims_word_and_centers_parish_assembly_on_eucharist
     (d : ParishPastoralDuties) (h : WordAndEucharistByCanon528 d) :
     d.wordOfGodProclaimedInItsEntirety ∧ d.eucharistCenterOfParishAssembly := h
+
+theorem canon528p2_pastor_promotes_devout_sacramental_and_active_liturgical_life
+    (d : ParishPastoralDuties) (h : ParishEucharisticPastoralCareByCanon528p2 d) :
+    d.eucharistCenterOfParishAssembly ∧ d.faithfulNourishedByDevoutSacramentalCelebration ∧
+      d.faithfulFrequentlyApproachEucharistAndPenance ∧ d.faithfulLedToPrayerInFamilies ∧
+      d.faithfulConsciouslyAndActivelyParticipateInLiturgy ∧
+      d.pastorModeratesParishLiturgyUnderBishopAuthority ∧ d.pastorWatchesAgainstLiturgicalAbuses := h
+
+theorem canon528p2_missing_vigilance_against_abuses_blocks_complete_pastoral_duty
+    (d : ParishPastoralDuties)
+    (missing : Not d.pastorWatchesAgainstLiturgicalAbuses) :
+    Not (ParishEucharisticPastoralCareByCanon528p2 d) := by
+  intro duties
+  exact missing duties.2.2.2.2.2.2
 
 theorem pastor_knows_and_visits_faithful_entrusted_to_care
     (d : ParishPastoralDuties) (h : PastoralKnowledgeByCanon529p1 d) :

@@ -15,8 +15,12 @@ namespace CanonLaw.Stage7.PenalIntegration
 open CanonLaw.Ontology
 
 structure PenalMatter where
-  offender : PhysicalPersonId
-  offense : EventId
+  canon1720Offender : PhysicalPersonId
+  canon1321Offender : PhysicalPersonId
+  canon1342Offender : PhysicalPersonId
+  canon1720Offense : EventId
+  canon1321Delict : EventId
+  canon1342Delict : EventId
   completedYears : Nat
   externalViolation : Bool
   graveImputability : Bool
@@ -70,59 +74,79 @@ c.1720 procedure gate. Other c.1342 requirements remain explicit; this is a
 necessary local gate, not a guilt, penalty, or lawfulness judgment. -/
 theorem c1720_procedure_supplies_c1342_procedure_premise
     (m : PenalMatter)
+    (sameOffender : m.canon1720Offender = m.canon1342Offender)
+    (sameOffense : m.canon1720Offense = m.canon1342Delict)
     (reasons : m.justReasonsAgainstTrial = true)
     (defense : m.defenseObserved = true)
     (certainty : m.moralCertainty = true)
     (ready : Canon1720DecreeProcedureReady m = true) :
-    Canon1342NecessaryDecreeGate m = true := by
-  simp [Canon1342NecessaryDecreeGate,
+    m.canon1720Offender = m.canon1342Offender ∧
+      m.canon1720Offense = m.canon1342Delict ∧
+      Canon1342NecessaryDecreeGate m = true := by
+  exact ⟨sameOffender, sameOffense, by simp [Canon1342NecessaryDecreeGate,
     CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate,
-    reasons, defense, certainty, ready]
+    reasons, defense, certainty, ready]⟩
 
 /-- c.1720 procedural readiness alone does not satisfy c.1342's independent
 just-reasons condition. -/
 theorem c1720_ready_without_just_reasons_fails_c1342_gate
     (m : PenalMatter)
+    (sameOffender : m.canon1720Offender = m.canon1342Offender)
+    (sameOffense : m.canon1720Offense = m.canon1342Delict)
     (notJustified : m.justReasonsAgainstTrial = false)
     (defense : m.defenseObserved = true)
     (certainty : m.moralCertainty = true)
     (ready : Canon1720DecreeProcedureReady m = true) :
-    Canon1720DecreeProcedureReady m = true ∧
+    m.canon1720Offender = m.canon1342Offender ∧
+      m.canon1720Offense = m.canon1342Delict ∧
+      Canon1720DecreeProcedureReady m = true ∧
       Canon1342NecessaryDecreeGate m = false := by
-  constructor
-  · exact ready
-  · simp [Canon1342NecessaryDecreeGate,
+  exact ⟨sameOffender, sameOffense, ⟨ready, by
+    simp [Canon1342NecessaryDecreeGate,
       CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate,
-      notJustified, defense, certainty, ready]
+      notJustified, defense, certainty, ready]⟩⟩
 
 theorem decree_procedure_readiness_requires_external_violation
-    (m : PenalMatter) (ready : Canon1720DecreeProcedureReady m = true) :
-    m.externalViolation = true := by
+    (m : PenalMatter)
+    (sameOffender : m.canon1720Offender = m.canon1321Offender)
+    (sameOffense : m.canon1720Offense = m.canon1321Delict)
+    (ready : Canon1720DecreeProcedureReady m = true) :
+    m.canon1720Offender = m.canon1321Offender ∧
+      m.canon1720Offense = m.canon1321Delict ∧
+      m.externalViolation = true := by
   have certain : m.delictCertain = true := by
     simp [Canon1720DecreeProcedureReady,
       CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate] at ready
     exact ready.1.1.1.2
-  exact m.certaintyEntailsExternalViolation certain
+  exact ⟨sameOffender, sameOffense, m.certaintyEntailsExternalViolation certain⟩
 
 /-- Procedural readiness does not supply grave imputability: the Book VI
 necessary threshold can fail while the Book VII procedure gate is satisfied. -/
 theorem procedure_ready_does_not_establish_grave_imputability
-    (m : PenalMatter) (ready : Canon1720DecreeProcedureReady m = true)
+    (m : PenalMatter)
+    (sameOffender : m.canon1720Offender = m.canon1321Offender)
+    (sameOffense : m.canon1720Offense = m.canon1321Delict)
+    (ready : Canon1720DecreeProcedureReady m = true)
     (notGrave : m.graveImputability = false) :
-    Canon1720DecreeProcedureReady m = true ∧
+    m.canon1720Offender = m.canon1321Offender ∧
+      m.canon1720Offense = m.canon1321Delict ∧
+      Canon1720DecreeProcedureReady m = true ∧
       Canon1321NecessaryThreshold m = false := by
-  constructor
-  · exact ready
-  · simp [Canon1321NecessaryThreshold,
+  exact ⟨sameOffender, sameOffense, ready, by simp [Canon1321NecessaryThreshold,
       CanonLaw.BookVI.Canon1321.punishmentNecessaryGate, notGrave]
+      ⟩
 
 /-- Concrete counterexample on a single identified matter: external violation
 and procedural prerequisites hold, but grave imputability is absent, so the
 Book VI necessary threshold fails. -/
 theorem same_matter_procedure_without_liability_threshold :
     let m : PenalMatter := {
-      offender := ⟨"offender-1"⟩
-      offense := ⟨"offense-1"⟩
+      canon1720Offender := ⟨"offender-1"⟩
+      canon1321Offender := ⟨"offender-1"⟩
+      canon1342Offender := ⟨"offender-1"⟩
+      canon1720Offense := ⟨"offense-1"⟩
+      canon1321Delict := ⟨"offense-1"⟩
+      canon1342Delict := ⟨"offense-1"⟩
       completedYears := 30
       externalViolation := true
       graveImputability := false
@@ -141,7 +165,9 @@ theorem same_matter_procedure_without_liability_threshold :
       moralCertainty := true
       certaintyEntailsExternalViolation := fun _ => rfl
     }
-    Canon1720DecreeProcedureReady m = true ∧
+    m.canon1720Offender = m.canon1321Offender ∧
+      m.canon1720Offense = m.canon1321Delict ∧
+      Canon1720DecreeProcedureReady m = true ∧
       Canon1321NecessaryThreshold m = false ∧
       AutomaticPenaltyScreen m = false := by
   decide

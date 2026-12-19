@@ -34,7 +34,8 @@ structure WorshipDiscipline where
   churchCelebratesLiturgyOfHours : Prop
   clericBoundToHoursUnderCanon276 : Prop
   consecratedMemberBoundByConstitutions : Prop
-  otherFaithfulInvitedToHoursAsCircumstancesPermit : Prop
+  circumstancesPermitOtherFaithfulToParticipateInHours : Prop
+  otherFaithfulInvitedToHours : Prop
   trueTimeOfEachHourObservedWhenPossible : Prop
   faithfulDeadGivenFuneralAccordingToLaw : Prop
   funeralUsesApprovedLiturgicalNorms : Prop
@@ -330,7 +331,7 @@ def HoursObligationByCanon1174p1 (w : WorshipDiscipline) : Prop :=
   w.clericBoundToHoursUnderCanon276 /\ w.consecratedMemberBoundByConstitutions
 
 def HoursParticipationByCanon1174p2 (w : WorshipDiscipline) : Prop :=
-  w.otherFaithfulInvitedToHoursAsCircumstancesPermit
+  w.circumstancesPermitOtherFaithfulToParticipateInHours → w.otherFaithfulInvitedToHours
 
 def HoursTimingByCanon1175 (w : WorshipDiscipline) : Prop :=
   w.trueTimeOfEachHourObservedWhenPossible
@@ -781,7 +782,22 @@ theorem canon1174p1_hours_bind_clerics_and_constitution_bound_members
 
 theorem canon1174p2_other_faithful_are_invited_as_circumstances_permit
     (w : WorshipDiscipline) (h : HoursParticipationByCanon1174p2 w) :
-    w.otherFaithfulInvitedToHoursAsCircumstancesPermit := h
+    w.circumstancesPermitOtherFaithfulToParticipateInHours → w.otherFaithfulInvitedToHours := h
+
+theorem canon1174p2_missing_invitation_when_circumstances_permit_fails
+    (w : WorshipDiscipline)
+    (circumstancesPermit : w.circumstancesPermitOtherFaithfulToParticipateInHours)
+    (missing : Not w.otherFaithfulInvitedToHours) :
+    Not (HoursParticipationByCanon1174p2 w) := by
+  intro compliant
+  exact missing (compliant circumstancesPermit)
+
+theorem canon1174p2_does_not_require_invitation_when_circumstances_do_not_permit
+    (w : WorshipDiscipline)
+    (noCircumstances : Not w.circumstancesPermitOtherFaithfulToParticipateInHours) :
+    HoursParticipationByCanon1174p2 w := by
+  intro circumstancesPermit
+  exact False.elim (noCircumstances circumstancesPermit)
 
 theorem canon1175_hours_are_prayed_at_their_true_time_when_possible
     (w : WorshipDiscipline) (h : HoursTimingByCanon1175 w) :

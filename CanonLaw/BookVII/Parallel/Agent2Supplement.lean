@@ -1,6 +1,7 @@
 import CanonLaw.BookVII.ProceduralRules
 import CanonLaw.BookVII.Canon1428
 import CanonLaw.Stage4.PenalLaw
+import CanonLaw.Core.Acts
 
 /-! Source-relative supplement for the 21 penal-procedure witnesses transferred
 from Agent 4. Facts (such as prudence, a consent, proof of innocence, or an
@@ -296,10 +297,13 @@ def selectedPenalRouteCompliesWithCanon1342
 
 theorem canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards
     (p : CanonLaw.Stage4.PenalLaw.DecreePenaltyPrerequisitesByCanon1342)
+    (canon1728Proceeding canon1342Proceeding : CanonLaw.Ontology.EventId)
+    (sameProceeding : canon1728Proceeding = canon1342Proceeding)
     (routeOK : selectedPenalRouteCompliesWithCanon1342 .extrajudicial p) :
-    p.accusationAndEvidenceCommunicated = true ∧
-      p.defenseOpportunityProvided = true ∧ p.decreeIssuerHasMoralCertainty = true := by
-  exact ⟨routeOK.2.1, routeOK.2.2.1, routeOK.2.2.2.1⟩
+    canon1728Proceeding = canon1342Proceeding ∧
+      p.accusationAndEvidenceCommunicated = true ∧
+        p.defenseOpportunityProvided = true ∧ p.decreeIssuerHasMoralCertainty = true := by
+  exact ⟨sameProceeding, ⟨routeOK.2.1, routeOK.2.2.1, routeOK.2.2.2.1⟩⟩
 
 theorem canon1728p1_nature_obstruction_blocks_residual_general_norm
     (title publicGood available : Bool) :

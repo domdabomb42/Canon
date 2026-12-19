@@ -1,6 +1,7 @@
 import Lean
 @STAGE4_IMPORTS@
 @BOOKVII_IMPORTS@
+@INTEGRATION_IMPORTS@
 
 open Lean Elab Command
 open Lean.Meta
@@ -198,4 +199,16 @@ run_cmd do
     let row? ← liftTermElabM do stage8TheoremRecord env n
     if let some row := row? then rows := rows.push row
   liftIO <| IO.FS.writeFile "research/stage8/results/book7-lean-theorems.json"
+    (Json.arr rows).compress
+
+run_cmd do
+  let stage8CrossCanonTheoremNames : Array Name := #[
+@INTEGRATION_THEOREM_NAMES@
+  ]
+  let env ← getEnv
+  let mut rows := #[]
+  for n in stage8CrossCanonTheoremNames do
+    let row? ← liftTermElabM do stage8TheoremRecord env n
+    if let some row := row? then rows := rows.push row
+  liftIO <| IO.FS.writeFile "research/stage8/results/cross-canon-linked-theorems.json"
     (Json.arr rows).compress

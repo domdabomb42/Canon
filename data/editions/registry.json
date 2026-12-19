@@ -191,6 +191,14 @@
       "encoding": "utf-8",
       "page_language": "it",
       "block_selector": "*"
+    },
+    "cic_1983_promulgated_aas": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "cache_path": "data/editions/book6_1983_aas.pdf",
+      "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "page_language": "la",
+      "encoding": "utf-8",
+      "format": "pdf"
     }
   },
   "instruments": {

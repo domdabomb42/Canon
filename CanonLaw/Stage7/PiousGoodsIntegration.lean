@@ -12,9 +12,11 @@ namespace CanonLaw.Stage7.PiousGoodsIntegration
 open CanonLaw.Ontology
 
 structure PiousGoodsCase where
-  ordinary : PhysicalPersonId
+  canon325Ordinary : PhysicalPersonId
+  canon1301Ordinary : PhysicalPersonId
   association : JuridicPersonId
-  disposition : EventId
+  canon325DonationOrLegacy : EventId
+  canon1301Disposition : EventId
   privateAssociation : Bool
   piousDonationOrLegacy : Bool
   ordinaryCompetent : Bool
@@ -41,54 +43,66 @@ def ContraryExecutorClauseEffectByCanon1301 (c : PiousGoodsCase) : Bool :=
 oversight composes with c.1301's ordinary executor competence and oversight. -/
 theorem pious_donation_oversight_and_execution_route
     (c : PiousGoodsCase)
+    (sameOrdinary : c.canon325Ordinary = c.canon1301Ordinary)
+    (sameDisposition : c.canon325DonationOrLegacy = c.canon1301Disposition)
     (privateAssoc : c.privateAssociation = true)
     (donation : c.piousDonationOrLegacy = true)
     (ordinary : c.ordinaryCompetent = true)
     (disposition : c.piousDisposition = true) :
-    OversightByCanon325 c = true ∧
+    c.canon325Ordinary = c.canon1301Ordinary ∧
+      c.canon325DonationOrLegacy = c.canon1301Disposition ∧
+      OversightByCanon325 c = true ∧
       ExecutorCompetenceByCanon1301 c = true ∧
       ExecutionOversightByCanon1301 c = true := by
-  simp [OversightByCanon325,
+  exact ⟨sameOrdinary, sameDisposition, by simp [OversightByCanon325,
     CanonLaw.BookII.Canon325.piousGoodsOrdinaryOversight,
     ExecutorCompetenceByCanon1301,
     CanonLaw.BookV.Canon1301.ordinaryExecutorCompetence,
     ExecutionOversightByCanon1301,
     CanonLaw.BookV.Canon1301.ordinaryExecutionOversightDuty,
-    privateAssoc, donation, ordinary, disposition]
+    privateAssoc, donation, ordinary, disposition]⟩
 
 /-- A contrary testamentary stipulation has no effect on ordinary executor
 rights in this c.1301 model and does not remove the separate c.325 oversight. -/
 theorem contrary_clause_does_not_remove_oversight_or_executor_competence
     (c : PiousGoodsCase)
+    (sameOrdinary : c.canon325Ordinary = c.canon1301Ordinary)
+    (sameDisposition : c.canon325DonationOrLegacy = c.canon1301Disposition)
     (privateAssoc : c.privateAssociation = true)
     (donation : c.piousDonationOrLegacy = true)
     (ordinary : c.ordinaryCompetent = true)
     (disposition : c.piousDisposition = true)
     (contrary : c.contraryStipulationToExecutorRight = true) :
-    OversightByCanon325 c = true ∧
+    c.canon325Ordinary = c.canon1301Ordinary ∧
+      c.canon325DonationOrLegacy = c.canon1301Disposition ∧
+      OversightByCanon325 c = true ∧
       ExecutorCompetenceByCanon1301 c = true ∧
       ContraryExecutorClauseEffectByCanon1301 c = true := by
-  simp [OversightByCanon325,
+  exact ⟨sameOrdinary, sameDisposition, by simp [OversightByCanon325,
     CanonLaw.BookII.Canon325.piousGoodsOrdinaryOversight,
     ExecutorCompetenceByCanon1301,
     CanonLaw.BookV.Canon1301.ordinaryExecutorCompetence,
     ContraryExecutorClauseEffectByCanon1301,
     CanonLaw.BookV.Canon1301.contraryTestamentClauseEffect,
-    privateAssoc, donation, ordinary, disposition, contrary]
+    privateAssoc, donation, ordinary, disposition, contrary]⟩
 
 /-- Concrete positive same-disposition case. -/
 theorem pious_legacy_positive_case :
     let c : PiousGoodsCase := {
-      ordinary := ⟨"local-ordinary-1"⟩
+      canon325Ordinary := ⟨"local-ordinary-1"⟩
+      canon1301Ordinary := ⟨"local-ordinary-1"⟩
       association := ⟨"private-association-1"⟩
-      disposition := ⟨"pious-legacy-1"⟩
+      canon325DonationOrLegacy := ⟨"pious-legacy-1"⟩
+      canon1301Disposition := ⟨"pious-legacy-1"⟩
       privateAssociation := true
       piousDonationOrLegacy := true
       ordinaryCompetent := true
       piousDisposition := true
       contraryStipulationToExecutorRight := false
     }
-    OversightByCanon325 c = true ∧
+    c.canon325Ordinary = c.canon1301Ordinary ∧
+      c.canon325DonationOrLegacy = c.canon1301Disposition ∧
+      OversightByCanon325 c = true ∧
       ExecutorCompetenceByCanon1301 c = true ∧
       ExecutionOversightByCanon1301 c = true := by
   decide

@@ -11,6 +11,84 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "research" / "spot-check"
 OUT = Path(__file__).resolve().parent
 
+REMEDIATION_OVERRIDES = {
+    "BASE-S4-038": "Stage 4 c. 895 register predicate now includes the notice to the parish of baptism; generated coverage and boundary theorem updated.",
+    "BASE-S4-056": "Stage 4 c. 847 predicate now requires recent oil when old oil is not used and limits old-oil use to necessity; positive and negative Lean cases pass.",
+    "BASE-S4-028": "Stage 4 c. 605 now models diocesan-bishop discernment of entrusted gifts and assistance to promoters, including proposal expression, suitable statutes, and use of general norms; targeted module build and Book II inventory regression passed. Applicability and English alignment remain unverified.",
+    "BASE-S4-070": "Stage 4 c. 819 now conditions the sending duty on institutional good, the listed candidates' outstanding qualities, and destination to a university or ecclesiastical faculty; targeted build and source omission fixture passed.",
+    "BASE-S4-078": "Stage 4 c. 580 now requires both competent aggregating-institute authority and preservation of the aggregated institute's canonical autonomy; a negative boundary theorem, targeted build, and Book II inventory regression passed.",
+    "BASE-S4-092": "Stage 4 c. 827 §4 now gates church/oratory display, sale, or distribution of works treating religion or morals on competent ecclesiastical approval; positive and boundary fixture cases and targeted build passed.",
+    "BASE-S4-091": "Stage 4 c. 455 §2 now separates valid adoption by plenary two-thirds vote from force of law, which also requires recognition and legitimate promulgation; recognition/promulgation boundary theorems and Book II inventory regression passed. Vote denominator and legislative applicability remain uncertified.",
+    "BASE-S4-098": "Stage 4 c. 515 §2 now covers parish erection, suppression, and notable alteration by the diocesan bishop after hearing the presbyteral council; missing-hearing boundary, targeted build, fixture, and Book II inventory regression passed.",
+    "BASE-S4-116": "Stage 4 c. 216 now models the faithful's scoped right to promote or sustain apostolic action separately from the competent-consent condition for using the Catholic name; targeted fixture and Book II source-mapping regression passed.",
+    "BASE-S4-002": "The c. 1207 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the c. 1207 boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass.",
+    "BASE-S4-003": "The c. 1049 source model remains in HolyOrders; generated coverage now identifies the c. 1049 theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass; penal-law interpretation remains outside this disposition.",
+    "BASE-S4-008": "The c. 1279 source model remains in EcclesiasticalAdministration; generated Book V coverage now identifies the clause theorem in BookVSubstantive. The per-declaration module mapping and Book V regression pass.",
+    "BASE-S4-020": "The c. 1170 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the recipient-boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass.",
+    "BASE-S4-052": "The c. 1169 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the minister/reservation theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass.",
+    "BASE-S4-065": "The c. 1241 source model remains in WorshipAndSacredPlaces; generated coverage now identifies the ownership-boundary theorem in BookIVSubstantive. The per-declaration module mapping and immutable-link regression pass.",
+    "BASE-S4-011": "Stage 4 c. 528 §2 now maps the full documented pastoral list: devout sacramental life, frequent Eucharist and penance, family prayer, active liturgical participation, moderation under the diocesan bishop, and vigilance against abuses. Targeted Book II build, source-mapping regression, and boundary fixture passed; applicability remains uncertified.",
+    "BASE-S4-111": "Stage 4 c. 951 §1 now represents application to offered intentions, the one-stipend rule with Nativity exception, Ordinary-prescribed destinations for remaining stipends, and extrinsic-title remuneration. Targeted Book IV build, source regression, and boundary fixture passed; the source-first moral/administrative review remains deferred.",
+    "BASE-S4-117": "Stage 4 c. 1031 §1 now includes the completed-23-years threshold before diaconate admission for candidates destined to presbyterate, with numeric 22/23 boundary theorems and targeted Book IV build, fixture, and inventory regression passed. Applicability remains uncertified.",
+    "BASE-S4-060": "Stage 4 c. 771 §1 trigger now uses life condition plus insufficient or absent ordinary pastoral care; wrong poor-or-marginalized proxy removed, and p1 no longer links the p2 model.",
+    "BASE-S4-112": "Stage 4 c. 869 §2 conditional-action direction corrected; targeted Lean build and inventory regression passed.",
+    "BASE-S4-135": "Original 1983 c. 1392 mapped to prohibited clerical/religious commerce; revised 2021 abandonment model remains on its revised witness. Targeted build, source mapping test, and case fixture passed.",
+    "BASE-S4-150": "Original 1983 c. 1388 seal provisions mapped to version-specific direct/indirect seal and secrecy models; revised 2021 ordination model remains separate. Targeted build, source mapping test, and case fixture passed.",
+    "BASE-S7-020": "Stage 7 c.535/c.1133 marriage-register bridge now separates the baptismal-status subject and recorded event from the secret-marriage party and event; the combined route requires explicit person and marriage-event equalities.",
+    "BASE-S7-029": "Stage 7 c.325/c.1301 pious-goods bridge now separates each canon's Ordinary and disposition identifiers; combined oversight/execution theorems require explicit Ordinary and disposition equalities.",
+    "BASE-S7-056": "Stage 7 c.1363/c.1651 execution bridge now separates each canon's execution-decree and judgment identifiers; composition requires explicit decree and judgment equalities.",
+    "BASE-S7-060": "Stage 7 c.1054/c.535 ordination-record bridge now separates each canon's subject, event, and baptismal-parish identifiers; composition requires all three equalities.",
+    "BASE-S7-061": "Stage 7 c.1720/c.1321 penal bridge now separates each canon's offender and offense identifiers; the cross-canon results require explicit identity equalities and preserve factual/legal limits.",
+}
+
+PATCH_STATUS = "targeted_patch_verified_pending_full_reaudit"
+
+REASSESSMENT_OVERRIDES = {
+    "BASE-S4-013": {
+        "root_cause_class": "baseline_semantic_finding_not_confirmed_source_link_gap_repaired",
+        "root_cause_summary": "The exact c. 951 §2 source says a priest concelebrating a second Mass on the same day cannot receive a stipend for it under any title; the existing source predicate already expresses that condition. The baseline's claim that additional exceptions were omitted is not substantiated by this clause. Its referenced direct theorem was absent from the frozen Eucharist module.",
+        "remediation_disposition": "repair_direct_source_theorem_link_and_reaudit_semantic_claim",
+        "disposition_status": "source_reassessment_no_semantic_patch_required_pending_full_reaudit",
+        "remediation_evidence": "Pinned Latin clause hash/span rechecked; predicate trigger and no-stipend consequence match the clause; added direct source-module theorem and exact-source regression. Unusual liturgical scheduling and law-in-force status remain unresolved.",
+    }
+}
+
+SYSTEMATIC_REASSESSMENT_OVERRIDES = {
+    "ST4-028": {
+        "disposition_status": "current_declaration_provenance_verified_pending_full_reaudit",
+        "remediation_evidence": "The immutable baseline found 37 absent declaration mentions across 33 sample rows in their primary modules. Current Book IV/V coverage maps all 33 rows to clause-specific compiled theorems and now records each declaration's defining module; the regression verified every mapped theorem exists at its recorded path. Forty-three theorem references are in supporting substantive modules rather than the primary model module. Full audit re-evaluation remains pending.",
+    },
+    "ST7-001": {
+        "disposition_status": PATCH_STATUS,
+        "remediation_evidence": "Stage 7 registry generation now checks each integration declaration in its recorded Lean file and namespace, validates declaration kind and named rule endpoints, and withholds integrated status on failure. All 126 integrated registry rows passed the exact endpoint gate; 6 focused registry tests and the full 1,986-job Lake build passed. Full independent re-audit remains pending.",
+    },
+    "ST7-002": {
+        "disposition_status": PATCH_STATUS,
+        "remediation_evidence": "The c.325/c.1301 bridge now carries separate Ordinary and disposition IDs and requires explicit equality premises in both joint theorems; the positive case uses matching IDs. The touched module built, the Stage 7 registry tests passed, and full re-audit remains pending.",
+    },
+    "ST7-003": {
+        "disposition_status": PATCH_STATUS,
+        "remediation_evidence": "Sampled c.535/c.1133, c.1054/c.535, c.1363/c.1651, and c.1720/c.1321 bridges now use separate side-specific person/event/parish/decree/judgment/offender/offense IDs and require explicit equality premises for the relevant composition. The related c.1728/c.1342 bridge now also requires equality of separate penal-proceeding event IDs. The sampled modules built, six Stage 7 registry tests and the full 1,986-job Lake build passed; full re-audit remains pending.",
+    }
+}
+
+ADDITIONAL_SYSTEMATIC_FINDINGS = [{
+    "stage": 4,
+    "finding_id": "REMED-ST4-1983-NUMBERING-1386-1387",
+    "severity": "MAJOR",
+    "title": "Historical 1983 Book VI numbering maps to revised-code subject matter",
+    "affected_sample_rows": 2,
+    "additional_non_sampled_rows": 3,
+    "baseline_finding_ids": ["ST4-002", "ST4-003"],
+    "scope": ["CIC:1386:main@1983-aas-85cd71a9fcf1",
+              "CIC:1387:main@1983-aas-85cd71a9fcf1",
+              "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+              "CIC:1388:p2@1983-aas-85cd71a9fcf1",
+              "CIC:1392:main@1983-aas-85cd71a9fcf1"],
+    "evidence": "Pinned 1983 AAS clause hashes, source-specific models and theorem mappings, Book VI coverage regeneration, and Lean boundary fixture; transcription and qualified penal-law review remain pending.",
+    "disposition_status": PATCH_STATUS,
+}]
+
 
 def read(name: str):
     return json.loads((BASE / name).read_text(encoding="utf-8-sig"))
@@ -180,6 +258,20 @@ def main():
             "batch": f"E2E-B{(e2e_index - 1) // 25 + 1:02d}",
             "disposition_status": "open",
         })
+    for row in rows:
+        evidence = REMEDIATION_OVERRIDES.get(row["registry_id"])
+        if evidence:
+            row["disposition_status"] = PATCH_STATUS
+            row["remediation_evidence"] = evidence
+        reassessment = REASSESSMENT_OVERRIDES.get(row["registry_id"])
+        if reassessment:
+            row.update(reassessment)
+    catalog.extend(item for item in ADDITIONAL_SYSTEMATIC_FINDINGS
+                   if item["finding_id"] not in {entry["finding_id"] for entry in catalog})
+    for finding in catalog:
+        reassessment = SYSTEMATIC_REASSESSMENT_OVERRIDES.get(finding.get("finding_id"))
+        if reassessment:
+            finding.update(reassessment)
     bundle = {
         "schema_version": 1,
         "baseline_audit_commit": "53c56088295e2920cd000ef4103185d14175d7bb",
@@ -201,7 +293,7 @@ def main():
     }
     (OUT / "registry.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with (OUT / "registry.csv").open("w", newline="", encoding="utf-8-sig") as f:
-        fields = ["registry_id", "stage", "category", "sample_id", "book", "canon", "provision", "baseline_score", "finding_ids", "root_cause_class", "root_cause_summary", "remediation_disposition", "baseline_source_status", "module_or_declaration", "batch", "disposition_status"]
+        fields = ["registry_id", "stage", "category", "sample_id", "book", "canon", "provision", "baseline_score", "finding_ids", "root_cause_class", "root_cause_summary", "baseline_evidence", "remediation_disposition", "remediation_evidence", "baseline_source_status", "module_or_declaration", "batch", "disposition_status"]
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for row in rows:

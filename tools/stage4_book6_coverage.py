@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -21,7 +22,9 @@ from stage4_book4_coverage import (  # noqa: E402
 )
 from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
-from book6_1983_witnesses import build as build_1983_witnesses  # noqa: E402
+from book6_1983_witnesses import (  # noqa: E402
+    build as build_1983_witnesses, normalize_fragment,
+)
 
 MODULE = ROOT / "CanonLaw/Stage4/PenalLaw.lean"
 
@@ -537,20 +540,29 @@ _HISTORICAL_DIRECT_BATCHES[(1399, "main")] = (
      "canon1399_1983_missing_either_condition_blocks_residual_punishment"])
 _HISTORICAL_DIRECT_BATCHES.update({
     (1386, "main"): ("de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
-        ["ConfessionalSealOffenseByCanon1386", "OriginalSealConsequenceByCanon1386"],
-        ["canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
-         "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
-         "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
-         "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"]),
+        ["OriginalEcclesiasticalBriberyByCanon1386", "OriginalBriberyOfferByCanon1386",
+         "OriginalBriberyAcceptanceByCanon1386", "OriginalBriberyConsequenceByCanon1386"],
+        ["canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+         "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"]),
     (1387, "main"): ("636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
-        ["EpiscopalConsecrationOffenseByCanon1387", "OriginalConsecrationConsequenceByCanon1387"],
-        ["canon1387_1983_unmandated_consecration_triggers_penalty_for_both"]),
+        ["OriginalConfessionalSolicitationByCanon1387", "OriginalSolicitationOffenseByCanon1387",
+         "OriginalSolicitationPenaltyKindByCanon1387", "OriginalSolicitationGravityAssessmentByCanon1387",
+         "OriginalSolicitationPenaltyConsequenceByCanon1387",
+         "OriginalSolicitationDismissalConsequenceByCanon1387"],
+        ["canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+         "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"]),
     (1388, "p1"): ("0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
-        ["OrdinationJurisdictionOffenseByCanon1388", "OriginalOrdinationConsequenceByCanon1388p1"],
-        ["canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"]),
+        ["OriginalConfessionalSealOffenseByCanon1388", "OriginalDirectSealViolationByCanon1388p1",
+         "OriginalIndirectSealViolationByCanon1388p1", "OriginalSealPenaltyKindByCanon1388p1",
+         "OriginalSealConsequenceByCanon1388p1"],
+        ["canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+         "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"]),
     (1388, "p2"): ("de76bbd7a5c0301bcb6a035af02104e805f7f3ba03fa0e13322f0e7063b474e3",
-        ["OrdinationJurisdictionOffenseByCanon1388", "OriginalCandidateConsequenceByCanon1388p2"],
-        ["canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"]),
+        ["OriginalConfessionalSealOffenseByCanon1388", "OriginalSecretViolationByCanon1388p2",
+         "OriginalSecretViolationPenaltyKindByCanon1388p2",
+         "OriginalSecretViolationConsequenceByCanon1388p2"],
+        ["canon1388p2_1983_secret_violation_has_just_penalty_route",
+         "canon1388p2_1983_secret_violation_allows_excommunication_or_other_just_penalty"]),
     (1389, "p1"): ("4aa1c080f7a3c91ea046a24183264f83d2bc06115e6f02c8c53473ead677f9d7",
         ["OriginalPowerAbuseByCanon1389p1", "OriginalAdditionalPenaltyAvailableByCanon1389p1",
          "OriginalOfficeDeprivationAvailableByCanon1389p1"],
@@ -576,7 +588,9 @@ _HISTORICAL_DIRECT_BATCHES.update({
     (1391, "maini3"): ("ba15a2263d07349a802971c60d2115f9ffaedce3e71791417ed13d01ea30f801",
         ["EcclesiasticalDocumentOffenseByCanon1391"], ["canon1391i3_1983_false_assertion_route_requires_public_ecclesial_document"]),
     (1392, "main"): ("907d9db05fd2adfa8d0eb1422a5dd301936a591889bfbd38a23c894d778a054f",
-        ["ClericalMinistryAbandonmentByCanon1392"], ["canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"]),
+        ["OriginalClericalCommerceByCanon1392", "OriginalCommerceOffenseByCanon1392",
+         "OriginalCommerceConsequenceByCanon1392"],
+        ["canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route"]),
     (1393, "main"): ("217699c2a77c91956c5a038dd7174b6ba5d5ddbde278f3e480bd13c57c4de540",
         ["EcclesialEconomicOffenseByCanon1393"], ["canon1393_1983_economic_offense_routes_preserve_distinct_activity_and_harm_conditions"]),
     (1394, "p1"): ("9a7d3fb6901aaae7bdf7d1dc63b8fc90180e65aad10568282eec484e9b31eac0",
@@ -1734,10 +1748,45 @@ def registered_clauses(version: dict, registry: dict) -> list[dict]:
         reconstructed_clause = " ".join(reconstructed_pieces)
         if reconstructed_clause != clause["text"]:
             raise ValueError(f"Registered clause source slices do not reconstruct: {version['id']} {clause['id']}")
-        output.append({"clause": clause["id"], "latin_text": clause["text"],
-                       "source_witness": {"source_id": witness["source_id"], "source_url": source["url"],
+        source_witness = {"source_id": witness["source_id"], "source_url": source["url"],
                            "source_sha256": source["sha256"], "coordinate": "normalized_registered_block_text_slices",
-                           "clause_text_sha256": digest(clause["text"]), "slices": pieces}})
+                           "clause_text_sha256": digest(clause["text"]), "slices": pieces}
+        recovered = None
+        if (version["id"] == "CIC:1336:whole:pascite_gregem_dei_2021" and
+                clause["id"] == "p3i6"):
+            raw = (ROOT / source["cache_path"]).read_bytes()
+            if digest(raw) != source["sha256"]:
+                raise ValueError("Pascite Latin PDF source hash mismatch during alternate extraction")
+            with pymupdf.open(ROOT / source["cache_path"]) as pdf:
+                page = normalize_fragment(pdf[4].get_text())
+            clause_start = page.find("fruendi voce activa vel passiva in electionibus canonicis vel")
+            anchor = page.find("ecclesialibus;", clause_start)
+            if clause_start < 0 or anchor < 0:
+                raise ValueError("Pascite c.1336 §3 n.6 alternate PDF text span was not recovered")
+            corrected_latin = page[clause_start:anchor + len("ecclesialibus;")].strip()
+            previous = source_witness
+            previous_text = clause["text"]
+            source_witness = {
+                "source_id": witness["source_id"], "source_url": source["url"],
+                "source_sha256": source["sha256"], "coordinate": "normalized_pymupdf_page_text",
+                "page_zero_based": 4, "page_text_sha256": digest(page),
+                "start": clause_start, "end": clause_start + len(corrected_latin),
+                "clause_text_sha256": digest(corrected_latin),
+            }
+            recovered = {
+                "classification": "pypdf_text_extractor_inserted_internal_space_in_partem",
+                "previous_extraction_text": previous_text,
+                "previous_extraction_witness": previous,
+                "resolution_extractor": "PyMuPDF page text, checked against the rendered official PDF page",
+                "agent_visual_collation": {
+                    "pdf_page_zero_based": 4, "printed_page": 5,
+                    "date": "2026-12-19", "normalized_clause_sha256": digest(corrected_latin),
+                    "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending.",
+                },
+            }
+            clause = {**clause, "text": corrected_latin}
+        output.append({"clause": clause["id"], "latin_text": clause["text"],
+                       "source_witness": source_witness, "source_anomaly": recovered})
     return output
 
 
@@ -1755,6 +1804,32 @@ def registered_translation(version: dict, registry: dict, clause: dict) -> dict 
     return {"text": translation, "source_id": witness["source_id"], "source_url": source["url"],
             "source_sha256": source["sha256"], "text_sha256": digest(translation),
             "language_status": "language_unverified"}
+
+
+HISTORICAL_DIRECT_REVIEW_NOTES: dict[tuple[int, str], str] = {
+    (1386, "main"): "Original 1983 text concerns gifts or promises intended to induce illicit action or omission by an ecclesiastical office-holder, and acceptance of such offers; source transcription, offense classification, and penal interpretation need independent and qualified review.",
+    (1387, "main"): "Original 1983 text concerns solicitation in the context of confession; gravity-based penalty selection and the graver-case dismissal condition need qualified canonical review.",
+    (1388, "p1"): "Original 1983 text concerns direct or indirect violation of the sacramental seal; offense classification, reservation, gravity, and penal application need qualified canonical review.",
+    (1388, "p2"): "Original 1983 text concerns secrecy violations by interpreters and persons in c.983 §2; role, breach, and penalty classification need qualified canonical review.",
+    (1392, "main"): "Original 1983 text concerns clerics or religious engaged in commerce contrary to canonical prescriptions; the applicable prohibitions, gravity assessment, and penal interpretation need qualified canonical review.",
+}
+
+HISTORICAL_EXTERNAL_JUDGMENT_PREMISES: dict[tuple[int, str], dict[str, list[str]]] = {
+    (1387, "main"): {
+        "canon1387_1983_solicitation_has_gravity_selected_penalty_route": [
+            "assessment.selectedPenalty", "assessment.selectionFollowsDelictGravity = true"],
+        "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal": [
+            "graveCase = true"],
+    },
+    (1388, "p1"): {
+        "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route": [
+            "gravityAssessment = true"],
+    },
+    (1392, "main"): {
+        "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route": [
+            "gravityAssessment = true"],
+    },
+}
 
 
 def _decl_kinds() -> dict[str, str]:
@@ -1862,7 +1937,9 @@ def build() -> dict:
                 "source_witness": clause["source_witness"],
                 "translation_witness": translation,
                 "alignment_status": "registered_bilingual_unreviewed" if translation else "registered_latin_only",
-                "source_transcription_status": "registered_slice_and_clause_hash_verified",
+                "source_transcription_status": (
+                    "registered_PyMuPDF_pdf_page_span_hash_verified_agent_visually_collated_independent_review_pending"
+                    if clause.get("source_anomaly") else "registered_slice_and_clause_hash_verified"),
                 "source_version": {
                     "id": version["id"], "instrument_id": version["instrument_id"],
                     "operation": version.get("operation"),
@@ -1884,6 +1961,8 @@ def build() -> dict:
                 "interpretive_review_note": QUALIFIED_REVIEW_NOTES.get(key),
                 "case_facts_required": bool(key in QUALIFIED_REVIEW_NOTES),
                 "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+                "source_anomaly": clause.get("source_anomaly"),
+                "agent_visual_collation": (clause.get("source_anomaly") or {}).get("agent_visual_collation"),
             }
             replacement_rows.append(row)
     archived_by_canon: dict[int, dict[str, dict]] = {}
@@ -1942,6 +2021,14 @@ def build() -> dict:
         original["source_linked_clause_model"] = True
         original["mathematical_formalization"] = "complete"
         original["blocker"] = None
+        if key in HISTORICAL_DIRECT_REVIEW_NOTES:
+            original["interpretive_review_note"] = HISTORICAL_DIRECT_REVIEW_NOTES[key]
+            original["case_facts_required"] = True
+        if key in HISTORICAL_EXTERNAL_JUDGMENT_PREMISES:
+            original["external_judgment_premises"] = [
+                {"theorem": theorem, "inputs": inputs,
+                 "epistemic_status": "explicit premise; not derived or certified by Lean"}
+                for theorem, inputs in HISTORICAL_EXTERNAL_JUDGMENT_PREMISES[key].items()]
         original["historical_direct_proof"] = {
             "basis": "version_specific_original_1983_clause_model",
             "original_clause_sha256": proof["clause_sha256"],
@@ -2021,6 +2108,8 @@ def build() -> dict:
             "substantive_mapped_theorems": len({n for r in rows for n in r["substantive_theorem_declarations"]}),
             "assumed_rule_mapped_theorems": len({n for r in rows for n in r.get("assumed_rule_theorem_declarations", [])}),
             "assumed_consequence_mapped_theorems": len({n for r in rows for n in r.get("assumed_consequence_theorem_declarations", [])}),
+            "external_judgment_premise_theorems": len({
+                item["theorem"] for r in rows for item in r.get("external_judgment_premises", [])}),
             "coverage_rate": complete_count / len(rows),
             "penal_law_theorem_declarations": sum(k in {"theorem", "lemma"} for k in kinds.values()),
         },
@@ -2122,6 +2211,7 @@ Updated: 2026-12-19
 - Substantive mapped theorem declarations: {c['substantive_mapped_theorems']}.
 - Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: {c['assumed_rule_mapped_theorems']}.
 - Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: {c['assumed_consequence_mapped_theorems']}.
+- Historical theorem routes with explicit but externally unverified gravity/severity judgments: {c['external_judgment_premise_theorems']}. These inputs are theorem premises; Lean does not establish the canonical classification or case facts.
 - Wrappers that merely restate an assumed norm are tracked as source-linked, not complete.
 - Penal procedure is kept dependent on explicit Book VII predicates; no procedural validity is assumed.
 

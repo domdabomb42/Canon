@@ -97,10 +97,33 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 with self.subTest(stable_id=row["stable_id"]):
                     self.assertEqual(row["latin_text"], clause["latin_text"])
                     self.assertEqual(row["source_witness"], clause["source_witness"])
+                    if row["source_witness"]["coordinate"] == "normalized_pymupdf_page_text":
+                        witness = row["source_witness"]
+                        source = self.registry["sources"][witness["source_id"]]
+                        self.assertEqual(witness["source_url"], source["url"])
+                        self.assertEqual(witness["source_sha256"], source["sha256"])
+                        with pymupdf.open(ROOT / source["cache_path"]) as pdf:
+                            page = normalize_fragment(pdf[witness["page_zero_based"]].get_text())
+                        self.assertEqual(digest(page), witness["page_text_sha256"])
+                        text = page[witness["start"]:witness["end"]]
+                        self.assertEqual(text, row["latin_text"])
+                        self.assertEqual(digest(text), witness["clause_text_sha256"])
+                        continue
                     pieces = clause["source_witness"]["slices"]
                     self.assertTrue(pieces)
                     self.assertEqual(hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest(),
                                      clause["source_witness"]["clause_text_sha256"])
+
+    def test_canon1336_p3i6_uses_correct_word_from_visual_pdf_source(self):
+        row = self.by_id["CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021"]
+        self.assertIn("partem habendi", row["latin_text"])
+        self.assertNotIn("pa rtem", row["latin_text"])
+        self.assertEqual(row["source_witness"]["coordinate"], "normalized_pymupdf_page_text")
+        self.assertEqual(row["agent_visual_collation"]["pdf_page_zero_based"], 4)
+        anomaly = row["source_anomaly"]
+        self.assertIn("pa rtem", anomaly["previous_extraction_text"])
+        self.assertIn("independent transcription and canonical review remain pending",
+                      anomaly["agent_visual_collation"]["limit"])
 
     def test_2022_c695_amendment_is_separate_external_dependency(self):
         dependency = self.coverage["external_cross_book_dependencies"][0]
@@ -398,6 +421,70 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             row = self.by_id[f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"]
             self.assertEqual(row["mathematical_formalization"], "complete")
             self.assertTrue(row["substantive_theorem_declarations"])
+
+    def test_historical_1386_to_1388_and_1392_keep_the_original_numbering(self):
+        expected = {
+            (1386, "main"): {
+                "OriginalEcclesiasticalBriberyByCanon1386",
+                "OriginalBriberyConsequenceByCanon1386",
+            },
+            (1387, "main"): {
+                "OriginalConfessionalSolicitationByCanon1387",
+                "OriginalSolicitationPenaltyConsequenceByCanon1387",
+                "OriginalSolicitationDismissalConsequenceByCanon1387",
+            },
+            (1388, "p1"): {
+                "OriginalConfessionalSealOffenseByCanon1388",
+                "OriginalSealConsequenceByCanon1388p1",
+            },
+            (1388, "p2"): {
+                "OriginalConfessionalSealOffenseByCanon1388",
+                "OriginalSecretViolationConsequenceByCanon1388p2",
+            },
+            (1392, "main"): {
+                "OriginalClericalCommerceByCanon1392",
+                "OriginalCommerceConsequenceByCanon1392",
+            },
+        }
+        forbidden = {
+            (1386, "main"): {"ConfessionalSealOffenseByCanon1386"},
+            (1387, "main"): {"EpiscopalConsecrationOffenseByCanon1387"},
+            (1388, "p1"): {"OrdinationJurisdictionOffenseByCanon1388"},
+            (1388, "p2"): {"OrdinationJurisdictionOffenseByCanon1388"},
+            (1392, "main"): {"ClericalMinistryAbandonmentByCanon1392"},
+        }
+        original_rows = {
+            (row["canon"], row["clause"]): row for row in self.rows
+            if row["version_track"] == "pinned_1983_archive_witness"
+        }
+        for key, declarations in expected.items():
+            row = original_rows[key]
+            with self.subTest(canon_clause=key):
+                self.assertTrue(declarations <= set(row["lean_declarations"]))
+                self.assertTrue(row["substantive_theorem_declarations"])
+                self.assertTrue(row.get("interpretive_review_note"))
+                self.assertFalse(forbidden[key] & set(row["lean_declarations"]))
+
+        for key, theorem in {
+            (1387, "main"): "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+            (1388, "p1"): "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route",
+            (1392, "main"): "canon1392_1983_prohibited_clerical_commerce_has_gravity_based_penalty_route",
+        }.items():
+            row = original_rows[key]
+            premises = {item["theorem"]: item for item in row["external_judgment_premises"]}
+            self.assertIn(theorem, premises)
+            self.assertEqual(premises[theorem]["epistemic_status"],
+                             "explicit premise; not derived or certified by Lean")
+
+        revised_rows = {
+            (row["canon"], row["clause"]): row for row in self.rows
+            if row["version_track"] == "registered_2021_replacement_witness"
+        }
+        self.assertIn("Canon1387Directive", revised_rows[(1387, "main")]["lean_declarations"])
+        self.assertIn("Canon1388ParticipantCases",
+                      revised_rows[(1388, "p1")]["lean_declarations"])
+        self.assertIn("ClericalMinistryAbandonmentByCanon1392",
+                      revised_rows[(1392, "main")]["lean_declarations"])
 
     def test_revised_book_six_has_no_unfinished_mathematical_rows(self):
         self.assertEqual(len(self.rows), 462)

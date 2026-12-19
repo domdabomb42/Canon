@@ -11,8 +11,10 @@ namespace CanonLaw.Stage7.ExecutionPrescriptionIntegration
 open CanonLaw.Ontology
 
 structure DecreeExecutionCase where
-  decree : EventId
-  judgment : EventId
+  canon1651Decree : EventId
+  canon1363ExecutionDecree : EventId
+  canon1651Judgment : EventId
+  canon1363ResJudicataJudgment : EventId
   issued : Bool
   executionDecreeNotNotified : Bool
   applicablePeriodExpiredSinceResJudicata : Bool
@@ -33,42 +35,54 @@ def ExecutionRouteByCanons1363And1651 (c : DecreeExecutionCase) : Bool :=
 prescription conditions; the two procedural predicates remain separate. -/
 theorem issued_decree_does_not_defeat_execution_prescription
     (c : DecreeExecutionCase)
+    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
+    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
     (issued : c.issued = true)
     (notNotified : c.executionDecreeNotNotified = true)
     (periodExpired : c.applicablePeriodExpiredSinceResJudicata = true) :
-    ExecutoryDecreeGateByCanon1651 c = true ∧
+    c.canon1651Decree = c.canon1363ExecutionDecree ∧
+      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
+      ExecutoryDecreeGateByCanon1651 c = true ∧
       ExecutionPrescriptionByCanon1363 c = true ∧
       ExecutionRouteByCanons1363And1651 c = false := by
-  simp [ExecutoryDecreeGateByCanon1651,
+  exact ⟨sameDecree, sameJudgment, by simp [ExecutoryDecreeGateByCanon1651,
     CanonLaw.BookVII.Canon1651.executionDecreeGate,
     ExecutionPrescriptionByCanon1363,
     CanonLaw.BookVI.Canon1363.executionPrescriptionGate,
-    ExecutionRouteByCanons1363And1651, issued, notNotified, periodExpired]
+    ExecutionRouteByCanons1363And1651, issued, notNotified, periodExpired]⟩
 
 /-- If the decree is executory and the applicable period has not expired,
 the combined local route is not blocked by c.1363. -/
 theorem current_period_preserves_modeled_execution_route
     (c : DecreeExecutionCase)
+    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
+    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
     (issued : c.issued = true)
     (periodCurrent : c.applicablePeriodExpiredSinceResJudicata = false) :
-    ExecutionPrescriptionByCanon1363 c = false ∧
+    c.canon1651Decree = c.canon1363ExecutionDecree ∧
+      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
+      ExecutionPrescriptionByCanon1363 c = false ∧
       ExecutionRouteByCanons1363And1651 c = true := by
-  simp [ExecutoryDecreeGateByCanon1651,
+  exact ⟨sameDecree, sameJudgment, by simp [ExecutoryDecreeGateByCanon1651,
     CanonLaw.BookVII.Canon1651.executionDecreeGate,
     ExecutionPrescriptionByCanon1363,
     CanonLaw.BookVI.Canon1363.executionPrescriptionGate,
-    ExecutionRouteByCanons1363And1651, issued, periodCurrent]
+    ExecutionRouteByCanons1363And1651, issued, periodCurrent]⟩
 
 /-- Concrete prescription counterexample despite an issued decree. -/
 theorem expired_execution_counterexample :
     let c : DecreeExecutionCase := {
-      decree := ⟨"executory-decree-1"⟩
-      judgment := ⟨"final-judgment-1"⟩
+      canon1651Decree := ⟨"executory-decree-1"⟩
+      canon1363ExecutionDecree := ⟨"executory-decree-1"⟩
+      canon1651Judgment := ⟨"final-judgment-1"⟩
+      canon1363ResJudicataJudgment := ⟨"final-judgment-1"⟩
       issued := true
       executionDecreeNotNotified := true
       applicablePeriodExpiredSinceResJudicata := true
     }
-    ExecutoryDecreeGateByCanon1651 c = true ∧
+    c.canon1651Decree = c.canon1363ExecutionDecree ∧
+      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
+      ExecutoryDecreeGateByCanon1651 c = true ∧
       ExecutionPrescriptionByCanon1363 c = true ∧
       ExecutionRouteByCanons1363And1651 c = false := by
   decide

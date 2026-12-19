@@ -1,7 +1,7 @@
 {
   "files": {
     "latin_witness.json": {
-      "matches_current_source": true,
+      "matches_current_source": false,
       "sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39",
       "source": "data/processed/reconciled-candidate-inventory.json"
     },

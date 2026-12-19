@@ -175,6 +175,9 @@ structure EucharisticDiscipline where
   contraryDonorIntentionLegitimatelyPresumed : Prop
   numberOfMassesNotSpecified : Prop
   priestCelebratesMultipleStipendedMassesToday : Prop
+  priestMayApplyEachMassToItsOfferedIntention : Prop
+  remainingStipendsEntrustedToOrdinaryPrescribedEnds : Prop
+  extrinsicTitleRemunerationMayBeReceived : Prop
   nativityExceptionApplies : Prop
   priestKeepsOnlyOneStipendExceptNativity : Prop
   secondConcelebratedMassSameDay : Prop
@@ -458,6 +461,15 @@ def MultipleStipendMassesByCanon951 (e : EucharisticDiscipline) : Prop :=
   (e.priestCelebratesMultipleStipendedMassesToday ->
     (e.priestKeepsOnlyOneStipendExceptNativity \/ e.nativityExceptionApplies)) /\
   (e.secondConcelebratedMassSameDay -> Not e.stipendReceivedForSecondConcelebration)
+
+def MultipleMassStipendApplicationAndDestinationByCanon951p1
+    (e : EucharisticDiscipline) : Prop :=
+  e.priestCelebratesMultipleStipendedMassesToday ->
+    And e.priestMayApplyEachMassToItsOfferedIntention
+      (And (Or e.nativityExceptionApplies
+        (And e.priestKeepsOnlyOneStipendExceptNativity
+          e.remainingStipendsEntrustedToOrdinaryPrescribedEnds))
+        e.extrinsicTitleRemunerationMayBeReceived)
 
 def StipendRateByCanon952 (e : EucharisticDiscipline) : Prop :=
   (e.provincialBishopsSetStipendByDecree -> Not e.priestDemandsMoreThanSetAmount) /\
@@ -756,6 +768,32 @@ theorem canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses
     (e.priestCelebratesMultipleStipendedMassesToday ->
       (e.priestKeepsOnlyOneStipendExceptNativity \/ e.nativityExceptionApplies)) /\
     (e.secondConcelebratedMassSameDay -> Not e.stipendReceivedForSecondConcelebration) := h
+
+theorem canon951p1_multiple_masses_preserve_intention_and_disposition_rules
+    (e : EucharisticDiscipline)
+    (h : MultipleMassStipendApplicationAndDestinationByCanon951p1 e)
+    (multiple : e.priestCelebratesMultipleStipendedMassesToday) :
+    And e.priestMayApplyEachMassToItsOfferedIntention
+      (And (Or e.nativityExceptionApplies
+        (And e.priestKeepsOnlyOneStipendExceptNativity
+          e.remainingStipendsEntrustedToOrdinaryPrescribedEnds))
+        e.extrinsicTitleRemunerationMayBeReceived) := h multiple
+
+theorem canon951p1_missing_ordinary_destination_blocks_non_nativity_compliance
+    (e : EucharisticDiscipline)
+    (multiple : e.priestCelebratesMultipleStipendedMassesToday)
+    (notNativity : Not e.nativityExceptionApplies)
+    (missingDestination : Not e.remainingStipendsEntrustedToOrdinaryPrescribedEnds) :
+    Not (MultipleMassStipendApplicationAndDestinationByCanon951p1 e) := by
+  intro compliant
+  rcases (compliant multiple).2.1 with nativity | ordinaryDay
+  · exact notNativity nativity
+  · exact missingDestination ordinaryDay.2
+
+theorem canon951p2_second_concelebration_no_stipend_direct
+    (e : EucharisticDiscipline) (h : MultipleStipendMassesByCanon951 e)
+    (second : e.secondConcelebratedMassSameDay) :
+    Not e.stipendReceivedForSecondConcelebration := h.2 second
 
 theorem canon952_rate_decree_precedes_custom_and_binds_religious_members
     (e : EucharisticDiscipline) (h : StipendRateByCanon952 e) :

@@ -1,4 +1,4 @@
-"""Extract elaborated Stage 4 Prop-valued definitions from Lean's environment."""
+"""Extract elaborated Stage 4 definitions and cross-canon theorems from Lean."""
 from __future__ import annotations
 
 import json
@@ -41,6 +41,14 @@ def generate_source() -> tuple[Path, list[dict]]:
             if not found:
                 unresolved.append({"stable_id": p.get("stable_id"), "canon": p.get("canon"),
                     "clause": p.get("clause"), "modules": paths, "declaration": short})
+    integration_registry = json.loads(
+        (ROOT / "review/stage7/integration-registry.json").read_text(encoding="utf-8")
+    )
+    integration_rows = [row for row in integration_registry.get("existing_cross_canon_integrations", [])
+        if row.get("kind") == "theorem" and row.get("status") == "integrated"
+        and row.get("endpoint_validation", {}).get("valid")]
+    integration_names = sorted({row["declaration"] for row in integration_rows})
+    integration_files = sorted({row["file"] for row in integration_rows})
     mapping_path = HERE / "results/definition-mappings.json"
     current = json.loads(mapping_path.read_text(encoding="utf-8")) if mapping_path.exists() else {}
     missing_names = {r.get("declaration") for r in current.get("provision_mappings", [])
@@ -78,10 +86,15 @@ def generate_source() -> tuple[Path, list[dict]]:
         for p in book7_modules)
     book7_name_text = ",\n".join(f'  `{n}' for n in sorted(book7_names))
     stage4_theorem_text = ",\n".join(f'  `{n}' for n in stage4_theorem_names)
+    integration_imports = "\n".join("import " + Path(p).with_suffix("").as_posix().replace("/", ".")
+        for p in integration_files)
+    integration_name_text = ",\n".join(f'  `{n}' for n in integration_names)
     template = (HERE / "LeanExtractTemplate.lean.in").read_text(encoding="utf-8")
     source = (template.replace("@STAGE4_IMPORTS@", imports).replace("@STAGE4_DECLARATIONS@", names)
         .replace("@BOOKVII_IMPORTS@", book7_imports).replace("@BOOKVII_THEOREM_NAMES@", book7_name_text)
-        .replace("@STAGE4_THEOREM_NAMES@", stage4_theorem_text))
+        .replace("@STAGE4_THEOREM_NAMES@", stage4_theorem_text)
+        .replace("@INTEGRATION_IMPORTS@", integration_imports)
+        .replace("@INTEGRATION_THEOREM_NAMES@", integration_name_text))
     generated = HERE / "generated/ExtractDefinitions.lean"
     generated.parent.mkdir(parents=True, exist_ok=True)
     generated.write_text(source, encoding="utf-8")
@@ -101,6 +114,18 @@ def generate_source() -> tuple[Path, list[dict]]:
         "linked_constructor_count": len(stage4_constructor_names),
         "unresolved_or_non_theorem_declarations": missing_unresolved},
         ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    import hashlib
+    (HERE / "results/cross-canon-link-audit.json").write_text(json.dumps({
+        "stage7_registry_sha256": hashlib.sha256(
+            (ROOT / "review/stage7/integration-registry.json").read_bytes()).hexdigest(),
+        "integrated_exact_theorem_rows": len(integration_rows),
+        "unique_theorem_declarations": integration_names,
+        "unique_theorem_count": len(integration_names),
+        "modules": integration_files,
+        "all_endpoints_passed_registry_validation": all(
+            row.get("endpoint_validation", {}).get("valid") for row in integration_rows),
+        "kernel_correspondence_verified": False,
+    }, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return generated, defs
 
 
@@ -115,9 +140,11 @@ def extract(timeout: int = 600) -> dict:
     records = json.loads(output.read_text(encoding="utf-8"))
     book7_records = json.loads((HERE / "results/book7-lean-theorems.json").read_text(encoding="utf-8"))
     stage4_theorem_records = json.loads((HERE / "results/stage4-linked-theorems.json").read_text(encoding="utf-8"))
+    integration_theorem_records = json.loads((HERE / "results/cross-canon-linked-theorems.json").read_text(encoding="utf-8"))
     return {"source_declarations": len(definitions), "prop_valued_definitions": len(records),
             "book7_theorem_type_records": len(book7_records),
             "stage4_linked_theorem_type_records": len(stage4_theorem_records),
+            "cross_canon_linked_theorem_type_records": len(integration_theorem_records),
             "lean_environment": "elaborated declaration values", "extractor_sha256": __import__("hashlib").sha256(generated.read_bytes()).hexdigest(),
             "records": records}
 

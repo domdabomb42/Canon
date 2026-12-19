@@ -261,6 +261,11 @@
       "sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
       "role": "canon_page",
       "language": "la"
+    },
+    "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf": {
+      "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "role": "promulgated_1983_code_source",
+      "language": "la"
     }
   }
 }

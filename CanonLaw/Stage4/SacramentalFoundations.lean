@@ -436,14 +436,19 @@ structure SacredOilUseByCanon847 where
 
 def SacredOilUseByCanon847p1 (o : SacredOilUseByCanon847) : Prop :=
   o.oilOfOliveOrOtherPlant /\ o.oilConsecratedOrBlessedByBishop /\
-  (o.ministerUsesOldOil -> o.necessityForOlderOil /\ Not o.oilIsRecent)
+  (o.ministerUsesOldOil -> o.necessityForOlderOil) /\
+  (Not o.ministerUsesOldOil -> o.oilIsRecent)
 
 def SacredOilCustodyByCanon847p2 (o : SacredOilUseByCanon847) : Prop :=
   o.pastorObtainsOilFromOwnBishop /\ o.pastorStoresOilDecentlyAndCarefully
 
 theorem canon847p1_old_oil_is_confined_to_necessity_exception
     (o : SacredOilUseByCanon847) (h : SacredOilUseByCanon847p1 o)
-    (usesOld : o.ministerUsesOldOil) : o.necessityForOlderOil /\ Not o.oilIsRecent := h.2.2 usesOld
+    (usesOld : o.ministerUsesOldOil) : o.necessityForOlderOil := h.2.2.1 usesOld
+
+theorem canon847p1_non_old_oil_must_be_recent
+    (o : SacredOilUseByCanon847) (h : SacredOilUseByCanon847p1 o)
+    (notOld : Not o.ministerUsesOldOil) : o.oilIsRecent := h.2.2.2 notOld
 
 theorem canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils
     (o : SacredOilUseByCanon847) (h : SacredOilCustodyByCanon847p2 o) :

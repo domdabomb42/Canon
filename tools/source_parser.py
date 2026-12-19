@@ -108,7 +108,7 @@ def candidates(data: bytes, lower: int, upper: int, language: str) -> dict[str, 
     return out
 
 
-def select(variants: list[dict], language: str) -> dict:
+def select(variants: list[dict], language: str, canon: str | None = None) -> dict:
     eligible = [v for v in variants if not v['editorial_not_canon']]
     if language == 'en':
         # The English web edition sometimes prints a new Latin witness and an old
@@ -119,9 +119,20 @@ def select(variants: list[dict], language: str) -> dict:
     # editorial or historical fragment (notably canon 699 §2).
     chosen = max(eligible, key=lambda v:(len(set(re.findall(r'§\s*(\d+)\b',v['text']))),
                                          v['version_hint']=='marked_new',len(v['text']))) if eligible else None
+    # The consolidated English page retains an earlier c.1685 text under the
+    # Documentary Process heading after the revised text under the Briefer Process heading.
+    heading_selected = []
+    if language == 'en' and str(canon) == '1685':
+        heading_selected = [v for v in eligible if
+            'briefer matrimonial process before the bishop' in
+                v.get('hierarchy', {}).get('article', '').lower()]
+    if len(heading_selected) == 1:
+        chosen = heading_selected[0]
     return {'text':chosen['text'] if chosen else None,
             'selected_marked_new':chosen['marked_new'] if chosen else False,
             'selected_variant':variants.index(chosen) if chosen else None,
+            'selection_basis':('source_heading_identifies_revised_canon' if len(heading_selected) == 1
+                               else 'completeness_version_hint_and_length'),
             'variants':variants,
             'selection_status':('selected_page_witness' if chosen else 'no_witness'),
             'witness_language_status':('mixed_or_untranslated' if chosen and language=='en' and language_score(chosen['text'])<0 else 'language_unverified'),

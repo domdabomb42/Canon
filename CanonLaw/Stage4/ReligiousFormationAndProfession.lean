@@ -15,6 +15,8 @@ structure NovitiateAdmission where
   ageAtLeastSeventeen : Prop
   marriageContinues : Prop
   boundByOtherConsecratedBond : Prop
+  incorporatedInSocietyOfApostolicLife : Prop
+  transferExceptionUnderCanon684 : Prop
   forceOrGraveFearOrMalice : Prop
   materialFactConcealed : Prop
   extraProperLawImpediment : Prop
@@ -37,9 +39,15 @@ def AdmissionQualityByCanon642 (c : NovitiateAdmission) : Prop :=
   c.candidateSuitable ∧ c.candidateHealthAdequate ∧ c.candidateCharacterSuitable ∧ c.candidateMatureEnough
 
 def InvalidAdmissionByCanon643p1 (c : NovitiateAdmission) : Prop :=
-  (¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨ c.boundByOtherConsecratedBond ∨
+  (¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
+    ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+      ¬ c.transferExceptionUnderCanon684) ∨
     c.forceOrGraveFearOrMalice ∨ c.materialFactConcealed ∨ c.extraProperLawImpediment) →
     ¬ c.validlyAdmitted
+
+def Canon643BondImpedimentByCanon643p1i3 (c : NovitiateAdmission) : Prop :=
+  (c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+    ¬ c.transferExceptionUnderCanon684
 
 def ClericConsultationByCanon644 (c : NovitiateAdmission) : Prop :=
   (c.secularCleric ∧ c.majorSuperiorAdmits) → c.properOrdinaryConsulted
@@ -79,9 +87,18 @@ theorem canon645p4_superior_may_request_necessary_confidential_information
 
 theorem invalid_novitiate_impediment_precludes_valid_admission
     (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
-    (impediment : ¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨ c.boundByOtherConsecratedBond ∨
+    (impediment : ¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
+      ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+        ¬ c.transferExceptionUnderCanon684) ∨
       c.forceOrGraveFearOrMalice ∨ c.materialFactConcealed ∨ c.extraProperLawImpediment) :
     ¬ c.validlyAdmitted := h impediment
+
+theorem canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
+    (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
+    (bondOrIncorporation : c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife)
+    (notTransfer : ¬ c.transferExceptionUnderCanon684) :
+    ¬ c.validlyAdmitted :=
+  h (Or.inr (Or.inr (Or.inl ⟨bondOrIncorporation, notTransfer⟩)))
 
 theorem secular_cleric_admission_consults_proper_ordinary
     (c : NovitiateAdmission) (h : ClericConsultationByCanon644 c)

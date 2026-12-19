@@ -56,6 +56,9 @@ def build() -> dict:
     special_decls = set(special_declaration_paths)
     parallel_mappings = assignment_mappings()
     clause_models = {
+        (1400, "p1"): ["canon1400p1_person_right_or_juridic_fact_is_judiciable",
+                        "canon1400p1i1_right_and_juridic_fact_have_distinct_scope",
+                        "canon1400p1i2_delict_jurisdiction_requires_penalty_object"],
         (1675, "p1"): ["canon1675p1_1983_postmortem_challenge_bar_requires_all_three_conditions"],
         (1675, "p2"): ["canon1675p2_1983_pending_case_death_routes_to_canon1518"],
         (1677, "p3"): ["canon1677p3_1983_doubt_formula_requires_question_and_challenged_ground"],
@@ -338,7 +341,23 @@ def build() -> dict:
         ("CIC:1691:whole:mitis_iudex_2015", "p2"): ["canon1691_nullity_case_excludes_oral_contentious"],
     }
     pages: dict[str, str] = {}
+    english_pages: dict[str, str] = {}
     archive, registered = [], []
+    # Some archive English pages predate a registered Latin amendment while
+    # the paired archive Latin page already contains the revised text. Keep
+    # that English as historical wording metadata, never as a translation of
+    # the current Latin clause. The registered bilingual witness remains the
+    # current-version English source.
+    def clause_key(text: str | None) -> str:
+        return re.sub(r"\W+", " ", (text or "").casefold()).strip()
+
+    registered_pairs: dict[tuple[int, str], tuple[dict, dict | None, str]] = {}
+    for version in versions:
+        canon_number = int(version["target"]["canon"])
+        for registered_clause in registered_clauses(version, registry):
+            translation = registered_translation(version, registry, registered_clause)
+            key = (canon_number, clause_key(registered_clause["latin_text"]))
+            registered_pairs[key] = (version, registered_clause, translation)
     for n in range(1400, 1753):
         if n not in cb or n not in rb:
             raise ValueError(f"Missing local Book VII source inventory for canon {n}")
@@ -348,6 +367,10 @@ def build() -> dict:
         url = edition.get("url")
         if url and url not in pages:
             pages[url] = pinned_page(sources[url])
+        english_edition = canon.get("english", {})
+        english_url = english_edition.get("url")
+        if english_url and english_url not in english_pages:
+            english_pages[english_url] = pinned_page(sources[english_url])
         for clause in canon["clauses"]:
             cid = clause["id"]
             original_aas = ORIGINAL_AAS_WITNESSES.get((n, cid))
@@ -364,6 +387,27 @@ def build() -> dict:
                     raise ValueError(f"Recovered split hash mismatch {n}:{cid}")
             witness = ((original_aas or {}).get("source_witness") if original_aas else
                        exact_span(latin, edition.get("source_span", {}), pages[url], sources[url]) if latin and url else None)
+            english_text = None if original_aas else (selected or {}).get("english_text")
+            english_source = sources.get(english_url) if english_url else None
+            english_parent_span = (selected or {}).get("english_source_span") or \
+                english_edition.get("source_span", {})
+            translation_witness = (exact_span(english_text, english_parent_span,
+                english_pages[english_url], english_source)
+                if english_text and english_source and english_parent_span and
+                   english_url in english_pages else None)
+            current_pair = registered_pairs.get((n, clause_key(latin)))
+            earlier_english_wording = None
+            earlier_translation_witness = None
+            current_translation_version = None
+            if current_pair and english_text:
+                current_version, _, current_translation = current_pair
+                if (current_translation and
+                        clause_key(english_text) != clause_key(current_translation["text"])):
+                    earlier_english_wording = english_text
+                    earlier_translation_witness = translation_witness
+                    current_translation_version = current_version["id"]
+                    english_text = None
+                    translation_witness = None
             module = f"Canon{n}"
             mapped = clause_models.get((n, cid), [])
             mapped = [name for name in mapped if name in special_decls]
@@ -377,13 +421,22 @@ def build() -> dict:
             archive.append({
                 "stable_id": f"CIC:{n}:{cid}@archive-{(witness or {}).get('source_sha256', 'unspanned')[:12]}",
                 "canon": n, "clause": cid, "version_track": "pinned_archive_page_witness",
-                "latin_text": latin, "english_text": None if original_aas else (selected or {}).get("english_text"),
+                "latin_text": latin, "english_text": english_text,
                 "source_witness": witness,
+                "translation_witness": translation_witness,
+                "english_earlier_wording": earlier_english_wording,
+                "earlier_translation_witness": earlier_translation_witness,
+                "current_translation_version": current_translation_version,
+                "english_language_status": (
+                    "earlier_wording_not_aligned_to_current_latin" if earlier_english_wording else
+                    (selected or {}).get("english_language_status") if english_text else
+                    "translation_unavailable"),
                 "source_transcription_status": ("OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending"
                     if original_aas else "exact_clause_span_hash_verified" if witness else "no_unique_exact_clause_span"),
                 "agent_visual_collation": (original_aas or {}).get("agent_visual_collation"),
                 "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
-                    if original_aas else (selected or {}).get("alignment_status")),
+                    if original_aas else "archive_English_earlier_wording;_see_registered_current_version_translation"
+                    if earlier_english_wording else (selected or {}).get("alignment_status")),
                 "source_inventory_snapshot_verified": reconciled.get("snapshot_verified", False),
                 "mathematical_formalization": "complete" if complete else ("partial" if mapped else "unstarted"),
                 "source_linked_clause_model": bool(mapped and witness),
@@ -393,6 +446,10 @@ def build() -> dict:
                                             for name in mapped}),
                 "lean_declarations": mapped, "proved_theorem_declarations": mapped,
                 "substantive_theorem_declarations": mapped,
+                "source_context_note": (
+                    "Enumeration lead-in: the immediately following p1i1-p1i2 clauses define the listed trial objects; "
+                    "this row is assessed with both child clauses, not as an independent object category."
+                    if (n, cid) == (1400, "p1") else None),
                 "blocker": None if complete else ("No unique exact Latin clause span was recovered from the pinned witness." if not witness else
                     "No audited clause-specific substantive theorem mapping; existing generated candidate gates are not counted as complete.")
             })

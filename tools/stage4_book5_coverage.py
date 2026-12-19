@@ -317,6 +317,18 @@ def build() -> dict:
             theorem_declarations = [name for name in mapped_declarations
                                     if declaration_kinds.get(module_path, {}).get(name) in {"theorem", "lemma"}
                                     or declaration_kinds[SUBSTANTIVE_MODULE].get(name) in {"theorem", "lemma"}]
+            declaration_locations = []
+            for name in dict.fromkeys(mapped_declarations):
+                if name in declaration_kinds.get(module_path, {}):
+                    location = module_path
+                    kind = declaration_kinds[module_path][name]
+                elif name in declaration_kinds[SUBSTANTIVE_MODULE]:
+                    location = SUBSTANTIVE_MODULE
+                    kind = declaration_kinds[SUBSTANTIVE_MODULE][name]
+                else:
+                    continue
+                declaration_locations.append({"name": name, "module": location, "kind": kind})
+            supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
             complete = bool(span and not missing and substantive_name in theorem_declarations)
             provision = {
                 "stable_id": provision_id,
@@ -336,8 +348,9 @@ def build() -> dict:
                 "mathematical_formalization": "complete" if complete else "partial",
                 "independent_legal_interpretation": "not_approved",
                 "lean_module": module_path,
-                "supporting_lean_modules": [module_path, SUBSTANTIVE_MODULE],
+                "supporting_lean_modules": supporting_modules,
                 "lean_declarations": mapped_declarations,
+                "declaration_locations": declaration_locations,
                 "proved_theorem_declarations": theorem_declarations,
                 "substantive_theorem_declarations": [substantive_name] if substantive_name in theorem_declarations else [],
                 "blocker": None if complete else ("Missing clause-specific substantive theorem or declaration mapping." if not missing else f"Missing declarations: {missing}"),
@@ -385,6 +398,17 @@ def build() -> dict:
                 versioned_missing = [name for name in versioned_declarations
                                     if name not in declaration_kinds[SUBSTANTIVE_MODULE]
                                     and name not in declaration_kinds.get(stage_module, {})]
+                versioned_locations = []
+                for name in dict.fromkeys(versioned_declarations):
+                    if name in declaration_kinds.get(stage_module, {}):
+                        location = stage_module
+                        kind = declaration_kinds[stage_module][name]
+                    elif name in declaration_kinds[SUBSTANTIVE_MODULE]:
+                        location = SUBSTANTIVE_MODULE
+                        kind = declaration_kinds[SUBSTANTIVE_MODULE][name]
+                    else:
+                        continue
+                    versioned_locations.append({"name": name, "module": location, "kind": kind})
                 complete = bool(versioned_theorems and not versioned_missing)
                 provisions.append({
                     "stable_id": provision_id,
@@ -415,9 +439,10 @@ def build() -> dict:
                     "independent_legal_interpretation": "not_approved",
                     "lean_module": f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean",
                     "lean_declarations": versioned_declarations,
+                    "declaration_locations": versioned_locations,
                     "proved_theorem_declarations": versioned_theorems,
                     "substantive_theorem_declarations": versioned_theorems,
-                    "supporting_lean_modules": [stage_module, SUBSTANTIVE_MODULE],
+                    "supporting_lean_modules": list(dict.fromkeys(x["module"] for x in versioned_locations)),
                     "blocker": None if complete else f"Missing version-specific substantive declarations: {versioned_missing}",
                 })
                 amendment_count += 1

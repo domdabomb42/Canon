@@ -490,6 +490,35 @@ def EcclesiasticalUniversityObservesCatholicNorms (u : UniversityCase) : Prop :=
 def SuitableStudentsForHigherStudy (u : UniversityCase) : Prop :=
   u.studentsHaveRequiredAptitude
 
+structure HigherStudyCandidateByCanon819 where
+  goodOfDioceseRequiresStudy : Prop
+  goodOfInstituteRequiresStudy : Prop
+  goodOfUniversalChurchRequiresStudy : Prop
+  candidateIsYoungPerson : Prop
+  candidateIsCleric : Prop
+  candidateIsInstituteMember : Prop
+  candidateOutstandingInCharacter : Prop
+  candidateOutstandingInVirtue : Prop
+  candidateOutstandingInTalent : Prop
+  sentToEcclesiasticalUniversityOrFaculty : Prop
+
+def HigherStudyDutyByCanon819 (u : HigherStudyCandidateByCanon819) : Prop :=
+  (u.goodOfDioceseRequiresStudy \/ u.goodOfInstituteRequiresStudy \/
+    u.goodOfUniversalChurchRequiresStudy) ->
+    ((u.candidateIsYoungPerson \/ u.candidateIsCleric \/ u.candidateIsInstituteMember) /\
+      u.candidateOutstandingInCharacter /\ u.candidateOutstandingInVirtue /\
+      u.candidateOutstandingInTalent) ->
+    u.sentToEcclesiasticalUniversityOrFaculty
+
+theorem canon819_required_study_is_conditioned_on_church_good_and_listed_qualities
+    (u : HigherStudyCandidateByCanon819) (h : HigherStudyDutyByCanon819 u)
+    (good : u.goodOfDioceseRequiresStudy \/ u.goodOfInstituteRequiresStudy \/
+      u.goodOfUniversalChurchRequiresStudy)
+    (candidate : (u.candidateIsYoungPerson \/ u.candidateIsCleric \/
+      u.candidateIsInstituteMember) /\ u.candidateOutstandingInCharacter /\
+      u.candidateOutstandingInVirtue /\ u.candidateOutstandingInTalent) :
+    u.sentToEcclesiasticalUniversityOrFaculty := h good candidate
+
 theorem higher_institute_provision_is_conditioned_by_feasibility
     (u : UniversityCase) (h : HigherInstituteProvisionWhenFeasible u) :
     u.conferenceProvidesHigherInstitutesWhenFeasible ∧ u.bishopProvidesHigherInstitutesWhenFeasible := h
@@ -719,9 +748,16 @@ theorem catechetical_publication_requires_ecclesiastical_approval
 def RecommendApprovalForReligiousWork (p : PublicationCase) : Prop :=
   p.work = .theologyOrReligion → p.recommendedApprovalForReligiousOrMoralWork
 
+def ReligiousWorkInChurchGateFromFacts
+    (publicationTreatsReligionOrMorals : Prop)
+    (bookShownSoldOrDistributedInChurch : Prop)
+    (bookHasRequiredApprovalOrLicense : Prop) : Prop :=
+  (publicationTreatsReligionOrMorals /\ bookShownSoldOrDistributedInChurch) ->
+    bookHasRequiredApprovalOrLicense
+
 def ReligiousWorkInChurchGate (p : PublicationCase) : Prop :=
-  p.work = .theologyOrReligion ∧ p.bookShownSoldOrDistributedInChurch →
-    p.bookHasRequiredApprovalOrLicense
+  ReligiousWorkInChurchGateFromFacts p.publicationTreatsReligionOrMorals
+    p.bookShownSoldOrDistributedInChurch p.bookHasRequiredApprovalOrLicense
 
 def NewEditionSeparatePermission (p : PublicationCase) : Prop :=
   p.originalEdition ∧ p.originalLicenseGranted ∧ p.newEditionOrTranslation →
@@ -736,11 +772,11 @@ def CensorAppointmentRoute (p : PublicationCase) : Prop :=
 def WrittenCensorReview (p : PublicationCase) : Prop :=
   p.censorAppointed ∧ p.censorWrittenJudgment ∧ p.censorImpartial
 
-theorem religious_work_shown_in_church_requires_approval_or_license
+theorem canon827p4_religion_or_moral_publication_in_church_needs_approval
     (p : PublicationCase) (rule : ReligiousWorkInChurchGate p)
-    (religiousOrMoral : p.work = .theologyOrReligion)
+    (religiousOrMoral : p.publicationTreatsReligionOrMorals)
     (shown : p.bookShownSoldOrDistributedInChurch) : p.bookHasRequiredApprovalOrLicense :=
-  rule ⟨religiousOrMoral, shown⟩
+  rule (And.intro religiousOrMoral shown)
 
 theorem prior_edition_license_does_not_cover_new_edition
     (p : PublicationCase) (rule : NewEditionSeparatePermission p)

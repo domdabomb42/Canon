@@ -1254,23 +1254,92 @@ theorem canon1444p2_rota_retains_later_instances_unless_rescript_provides_otherw
 
 inductive SignaturaFirstInstanceAppeal where
   | rotaSentenceNullityComplaint | restitutionInIntegrum | otherRotaSentenceRecourse
-  | personStatusRotaRefusal | suspicionAgainstRotaAuditor | competenceConflict | other
+  | personStatusRotaRefusal | suspicionAgainstRotaAuditor
+  | otherRotaAuditorOfficialActCause | competenceConflict | other
   deriving DecidableEq, Repr
 
 def signaturaFirstInstanceCompetence (c : SignaturaFirstInstanceAppeal) : Bool :=
   match c with
   | .rotaSentenceNullityComplaint | .restitutionInIntegrum | .otherRotaSentenceRecourse
-  | .personStatusRotaRefusal | .suspicionAgainstRotaAuditor | .competenceConflict => true
+  | .personStatusRotaRefusal | .suspicionAgainstRotaAuditor
+  | .otherRotaAuditorOfficialActCause | .competenceConflict => true
   | .other => false
 
 theorem canon1445p1_signatura_competence_is_source_enumerated
     (c : SignaturaFirstInstanceAppeal) (h : signaturaFirstInstanceCompetence c = true) :
-    Or (c = .rotaSentenceNullityComplaint)
-      (Or (c = .restitutionInIntegrum)
-        (Or (c = .otherRotaSentenceRecourse)
-          (Or (c = .personStatusRotaRefusal)
-            (Or (c = .suspicionAgainstRotaAuditor) (c = .competenceConflict))))) := by
+    c = .rotaSentenceNullityComplaint ∨ c = .restitutionInIntegrum ∨
+      c = .otherRotaSentenceRecourse ∨ c = .personStatusRotaRefusal ∨
+      c = .suspicionAgainstRotaAuditor ∨ c = .otherRotaAuditorOfficialActCause ∨
+      c = .competenceConflict := by
   cases c <;> simp_all [signaturaFirstInstanceCompetence]
+
+inductive RotaSentenceAppealByCanon1445p1i1 where
+  | nullityComplaint | restitutionInIntegrum | otherRotaSentenceRecourse | other
+  deriving DecidableEq, Repr
+
+def signaturaRotaSentenceAppealByCanon1445p1i1
+    (c : RotaSentenceAppealByCanon1445p1i1) : Bool :=
+  match c with
+  | .nullityComplaint | .restitutionInIntegrum | .otherRotaSentenceRecourse => true
+  | .other => false
+
+theorem canon1445p1i1_signatura_route_is_limited_to_rota_sentence_recourses
+    (c : RotaSentenceAppealByCanon1445p1i1)
+    (h : signaturaRotaSentenceAppealByCanon1445p1i1 c = true) :
+    c = .nullityComplaint ∨
+      (c = .restitutionInIntegrum ∨ c = .otherRotaSentenceRecourse) := by
+  cases c <;> simp_all [signaturaRotaSentenceAppealByCanon1445p1i1]
+
+theorem canon1445p1i1_other_cause_is_not_a_rota_sentence_recourse :
+    signaturaRotaSentenceAppealByCanon1445p1i1 .other = false := rfl
+
+inductive PersonStatusRotaRefusalByCanon1445p1i2 where
+  | refusedNewExamination | other
+  deriving DecidableEq, Repr
+
+def signaturaPersonStatusRotaRefusalByCanon1445p1i2
+    (c : PersonStatusRotaRefusalByCanon1445p1i2) : Bool :=
+  match c with
+  | .refusedNewExamination => true
+  | .other => false
+
+theorem canon1445p1i2_signatura_recognizes_person_status_refusal_of_new_examination
+    (c : PersonStatusRotaRefusalByCanon1445p1i2)
+    (h : signaturaPersonStatusRotaRefusalByCanon1445p1i2 c = true) :
+    c = .refusedNewExamination := by
+  cases c <;> simp_all [signaturaPersonStatusRotaRefusalByCanon1445p1i2]
+
+inductive RotaAuditorCauseByCanon1445p1i3 where
+  | suspicionException | otherOfficialActCause | other
+  deriving DecidableEq, Repr
+
+def signaturaRotaAuditorCauseByCanon1445p1i3
+    (c : RotaAuditorCauseByCanon1445p1i3) : Bool :=
+  match c with
+  | .suspicionException | .otherOfficialActCause => true
+  | .other => false
+
+theorem canon1445p1i3_signatura_covers_suspicion_and_other_official_act_causes
+    (c : RotaAuditorCauseByCanon1445p1i3)
+    (h : signaturaRotaAuditorCauseByCanon1445p1i3 c = true) :
+    c = .suspicionException ∨ c = .otherOfficialActCause := by
+  cases c <;> simp_all [signaturaRotaAuditorCauseByCanon1445p1i3]
+
+inductive CompetenceConflictByCanon1445p1i4 where
+  | conflictUnderCanon1416 | other
+  deriving DecidableEq, Repr
+
+def signaturaCompetenceConflictByCanon1445p1i4
+    (c : CompetenceConflictByCanon1445p1i4) : Bool :=
+  match c with
+  | .conflictUnderCanon1416 => true
+  | .other => false
+
+theorem canon1445p1i4_signatura_route_is_limited_to_canon1416_conflicts
+    (c : CompetenceConflictByCanon1445p1i4)
+    (h : signaturaCompetenceConflictByCanon1445p1i4 c = true) :
+    c = .conflictUnderCanon1416 := by
+  cases c <;> simp_all [signaturaCompetenceConflictByCanon1445p1i4]
 
 inductive AdministrativeRecourseKind where
   | ecclesiasticalAdministrativeActLegitimatelyBrought

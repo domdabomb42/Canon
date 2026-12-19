@@ -11,14 +11,22 @@ namespace CanonLaw.BookII.Canon563
    No factual defaults, current consolidation or global precedence are inferred. -/
 
 /-- Subject to c.682 §2. -/
-def rectorRemovalGate (localOrdinary : Bool) (justCause : Bool) (prudentJudgment : Bool) : Bool :=
-  (localOrdinary && justCause && prudentJudgment)
+def rectorRemovalGate (localOrdinary : Bool) (justCause : Bool) (prudentJudgment : Bool)
+    (canon682p2Applies : Bool) (canon682p2Preserved : Bool) : Bool :=
+  (localOrdinary && justCause && prudentJudgment && (!canon682p2Applies || canon682p2Preserved))
 
 /- Sufficient local test: fixing prudentJudgment = false forces the stated result,
     regardless of the other classified inputs. -/
 set_option maxHeartbeats 1000000 in
-theorem rectorRemovalGate_blocked (localOrdinary : Bool) (justCause : Bool) :
-    rectorRemovalGate localOrdinary justCause false = false := by
-  cases localOrdinary <;> cases justCause <;> decide
+theorem rectorRemovalGate_blocked_for_lack_of_judgment (localOrdinary : Bool) (justCause : Bool)
+    (canon682p2Applies : Bool) (canon682p2Preserved : Bool) :
+    rectorRemovalGate localOrdinary justCause false canon682p2Applies canon682p2Preserved = false := by
+  cases localOrdinary <;> cases justCause <;> cases canon682p2Applies <;>
+    cases canon682p2Preserved <;> decide
+
+theorem rectorRemovalGate_blocked_when_canon682p2_not_preserved (localOrdinary : Bool)
+    (justCause : Bool) (prudentJudgment : Bool) :
+    rectorRemovalGate localOrdinary justCause prudentJudgment true false = false := by
+  cases localOrdinary <;> cases justCause <;> cases prudentJudgment <;> decide
 
 end CanonLaw.BookII.Canon563

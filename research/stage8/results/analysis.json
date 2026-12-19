@@ -11,29 +11,35 @@
       "fully_integrated_provisions": 0,
       "path": "review/stage5/progress.json",
       "provision_statuses": {
-        "assessed_pending_integration": 3765,
-        "partially_integrated_focused_rule": 3,
+        "assessed_pending_integration": 3764,
+        "partially_integrated_focused_rule": 4,
         "partially_integrated_recorded_version_only": 2
       },
       "provisions": 3770,
       "records": 1752,
-      "sha256": "1faf67cf5733298c91264d0d5185b6ab4f09bf5b59f9ed71d6073254b9007fa2",
+      "sha256": "c26b28497cfce465779cab519ba2ba9825840567296ea84b8b9db804e1281b4c",
       "status": "available_metadata_only"
     },
     "stage7": {
+      "abstained_theorem_endpoints": 1,
       "dependency_counts": {
         "blocked": 2,
         "external": 78,
         "integrated": 48,
         "partial": 963
       },
+      "exact_integrated_theorem_endpoints": 126,
       "external_premises": 82,
       "integrated_theorem_links": 48,
+      "kernel_verified_correspondence_certificates": 125,
       "legacy_unified_registry": {
         "path": "results/unified_formalization_registry.json",
         "sha256": "95cb52d76cd4b414a9c9251e5b28506aef67475a5eb764bf84368170e9831933",
         "status": "legacy_formalization_metadata_only"
       },
+      "mapping_path": "research/stage8/results/stage7-mappings.json",
+      "mapping_registry_hash_matches": true,
+      "mapping_sha256": "728d1e76ca1c801235741a7b0c55e5054834cd81978a18f3c1a9ad3180ebe4ba",
       "observed_dependency_statuses": {
         "blocked": 2,
         "external": 78,
@@ -41,6 +47,7 @@
         "partial": 963
       },
       "path": "review/stage7/integration-registry.json",
+      "proof_backed_dependency_rows": 48,
       "schema_version": 1,
       "scope": {
         "books": [
@@ -65,9 +72,9 @@
         "stage7_bridged_stage2_dependencies": 34,
         "unique_source_target_canon_pairs": 820
       },
-      "sha256": "9d374d3046526bcddd61b36043dc3a0bc4412d12785124af1d3ae5cea548decc",
-      "solver_rules_from_registry": 0,
-      "status": "available_registry_metadata_only"
+      "sha256": "f8680fa168fad5f07d1fce6c2a9bcfa31797bfe265ee33e5e9cfe0321ed6385e",
+      "solver_rules_from_registry": 101,
+      "status": "available_proof_backed_theorem_schemas"
     }
   },
   "book_coverage": {
@@ -104,22 +111,22 @@
       "last_canon": 746,
       "provisions": 1127,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "8f9d6ba0abe1c9c9317f787643979df01e26e7bce582d9006c30d32b38e5c55d",
+      "source_inventory_sha256": "942627c4132620febc7d1164d8773862fb64fbd59c76b4ab7260eabbae1e4895",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 1127,
-        "lean_verified_correspondence_certificates": 2011,
+        "lean_verified_correspondence_certificates": 2035,
         "numeric_threshold_definition_mappings": 24,
-        "proof_candidates": 2011,
-        "provision_declaration_mappings": 2309,
+        "proof_candidates": 2035,
+        "provision_declaration_mappings": 2332,
         "provisions_with_definition_mapping": 1096,
         "provisions_with_rule_mapping": 1127,
         "provisions_with_theorem_mapping": 1125,
-        "solver_checked_provision_declaration_rows": 2309,
+        "solver_checked_provision_declaration_rows": 2332,
         "unlinked_eligible_provisions": 0,
         "unmapped_eligible_provisions": 0
       },
       "synthetic_fixture_rules": 0,
-      "typed_solver_rules": 2011,
+      "typed_solver_rules": 2035,
       "version_tracks": {
         "pinned_archive_page_witness": 1103,
         "registered_amendment_witness": 24
@@ -131,12 +138,12 @@
       "last_canon": 833,
       "provisions": 156,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "5b0aa95cdb2931b5edd65e37e2911ab6ea35e1330dfbb10df9b07de0b27b2912",
+      "source_inventory_sha256": "a14b8f51ec047dad202b2c3a8fdfc8bd38e927d105495ac3babc6808195904e3",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 156,
-        "lean_verified_correspondence_certificates": 264,
+        "lean_verified_correspondence_certificates": 265,
         "numeric_threshold_definition_mappings": 0,
-        "proof_candidates": 264,
+        "proof_candidates": 265,
         "provision_declaration_mappings": 332,
         "provisions_with_definition_mapping": 156,
         "provisions_with_rule_mapping": 156,
@@ -146,7 +153,7 @@
         "unmapped_eligible_provisions": 0
       },
       "synthetic_fixture_rules": 0,
-      "typed_solver_rules": 264,
+      "typed_solver_rules": 265,
       "version_tracks": {
         "pinned_archive_page_witness": 153,
         "registered_amendment_witness": 3
@@ -158,22 +165,22 @@
       "last_canon": 1253,
       "provisions": 741,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "9d3329708ee30807d2eea4163d9400cf530aaeaec6f06f2eb5ea4012b95d2576",
+      "source_inventory_sha256": "e4d9664170c01e2660f343ac646183db7eda3bab0a8beb652cae969a088ada46",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 741,
-        "lean_verified_correspondence_certificates": 1752,
-        "numeric_threshold_definition_mappings": 15,
-        "proof_candidates": 1752,
-        "provision_declaration_mappings": 1817,
+        "lean_verified_correspondence_certificates": 1770,
+        "numeric_threshold_definition_mappings": 21,
+        "proof_candidates": 1770,
+        "provision_declaration_mappings": 1835,
         "provisions_with_definition_mapping": 575,
         "provisions_with_rule_mapping": 741,
         "provisions_with_theorem_mapping": 741,
-        "solver_checked_provision_declaration_rows": 1817,
+        "solver_checked_provision_declaration_rows": 1835,
         "unlinked_eligible_provisions": 0,
         "unmapped_eligible_provisions": 0
       },
       "synthetic_fixture_rules": 0,
-      "typed_solver_rules": 1752,
+      "typed_solver_rules": 1770,
       "version_tracks": {
         "pinned_archive_page_witness": 724,
         "registered_amendment_witness": 17
@@ -185,7 +192,7 @@
       "last_canon": 1310,
       "provisions": 120,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "5be86e7f3e08e41d4815f46e76f77ce46cec02a4e4ba1080f6cdee9d14aefab2",
+      "source_inventory_sha256": "c343cb0412493580b6bb3c4fafd06926df01cd0298c982987b218eaac2990816",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 120,
         "lean_verified_correspondence_certificates": 237,
@@ -212,22 +219,22 @@
       "last_canon": 1399,
       "provisions": 462,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "2b3c3dd5fc1fe1176943e74d58cfc833ba8a754ee0f434f9b5942723504b210e",
+      "source_inventory_sha256": "de5063cf27f40f93a5ff82d71e82ab56616e58a936b565f0aeb9784077e7a78f",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 462,
-        "lean_verified_correspondence_certificates": 863,
-        "numeric_threshold_definition_mappings": 23,
-        "proof_candidates": 863,
-        "provision_declaration_mappings": 1172,
-        "provisions_with_definition_mapping": 322,
+        "lean_verified_correspondence_certificates": 871,
+        "numeric_threshold_definition_mappings": 22,
+        "proof_candidates": 871,
+        "provision_declaration_mappings": 1180,
+        "provisions_with_definition_mapping": 327,
         "provisions_with_rule_mapping": 462,
         "provisions_with_theorem_mapping": 460,
-        "solver_checked_provision_declaration_rows": 1172,
+        "solver_checked_provision_declaration_rows": 1180,
         "unlinked_eligible_provisions": 0,
         "unmapped_eligible_provisions": 0
       },
       "synthetic_fixture_rules": 0,
-      "typed_solver_rules": 863,
+      "typed_solver_rules": 871,
       "version_tracks": {
         "pinned_1983_archive_witness": 201,
         "registered_2021_replacement_witness": 261
@@ -239,12 +246,12 @@
       "last_canon": 1752,
       "provisions": 786,
       "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
-      "source_inventory_sha256": "67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888",
+      "source_inventory_sha256": "a0ad730c5225a5fc97197f3a79a738ba3906631b6574fecb37749e43ce7d0d9f",
       "source_mapping_coverage": {
         "eligible_completed_provisions": 786,
-        "lean_verified_correspondence_certificates": 1057,
+        "lean_verified_correspondence_certificates": 1061,
         "numeric_threshold_definition_mappings": 47,
-        "proof_candidates": 1057,
+        "proof_candidates": 1061,
         "provision_declaration_mappings": 1200,
         "provisions_with_definition_mapping": 0,
         "provisions_with_rule_mapping": 786,
@@ -254,7 +261,7 @@
         "unmapped_eligible_provisions": 0
       },
       "synthetic_fixture_rules": 0,
-      "typed_solver_rules": 1057,
+      "typed_solver_rules": 1061,
       "version_tracks": {
         "pinned_archive_page_witness": 727,
         "registered_amendment_witness": 59
@@ -264,7 +271,7 @@
   "snapshot": {
     "files": {
       "latin_witness.json": {
-        "matches_current_source": true,
+        "matches_current_source": false,
         "sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39",
         "source": "data/processed/reconciled-candidate-inventory.json"
       },
@@ -465,19 +472,19 @@
       },
       "certificate_file": "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean",
       "eligible_completed_provisions": 3770,
-      "extracted_book7_theorem_types": 1057,
-      "extracted_prop_definitions": 2903,
-      "extracted_stage4_linked_theorems": 4015,
+      "extracted_book7_theorem_types": 1061,
+      "extracted_prop_definitions": 2924,
+      "extracted_stage4_linked_theorems": 4049,
       "lean_compilation": "passed",
-      "lean_verified_correspondence_certificates": 7245,
-      "lean_verified_numeric_translation_certificates": 223,
+      "lean_verified_correspondence_certificates": 7300,
+      "lean_verified_numeric_translation_certificates": 228,
       "legislative_certification": "none",
-      "mapped_book7_theorems": 1057,
-      "mapped_definitions": 2268,
-      "mapped_stage4_theorem_schemas": 3920,
-      "mapped_theorem_rule_schemas": 4977,
+      "mapped_book7_theorems": 1061,
+      "mapped_definitions": 2285,
+      "mapped_stage4_theorem_schemas": 3954,
+      "mapped_theorem_rule_schemas": 5015,
       "mapping_semantics": "source-linked definitions and theorem rule schemas; never asserted as facts; opaque atoms stay unknown and every SAT model is an abstraction witness",
-      "numeric_threshold_definition_mappings": 223,
+      "numeric_threshold_definition_mappings": 228,
       "per_book": {
         "1": {
           "eligible_completed_provisions": 378,
@@ -494,22 +501,22 @@
         },
         "2": {
           "eligible_completed_provisions": 1127,
-          "lean_verified_correspondence_certificates": 2011,
+          "lean_verified_correspondence_certificates": 2035,
           "numeric_threshold_definition_mappings": 24,
-          "proof_candidates": 2011,
-          "provision_declaration_mappings": 2309,
+          "proof_candidates": 2035,
+          "provision_declaration_mappings": 2332,
           "provisions_with_definition_mapping": 1096,
           "provisions_with_rule_mapping": 1127,
           "provisions_with_theorem_mapping": 1125,
-          "solver_checked_provision_declaration_rows": 2309,
+          "solver_checked_provision_declaration_rows": 2332,
           "unlinked_eligible_provisions": 0,
           "unmapped_eligible_provisions": 0
         },
         "3": {
           "eligible_completed_provisions": 156,
-          "lean_verified_correspondence_certificates": 264,
+          "lean_verified_correspondence_certificates": 265,
           "numeric_threshold_definition_mappings": 0,
-          "proof_candidates": 264,
+          "proof_candidates": 265,
           "provision_declaration_mappings": 332,
           "provisions_with_definition_mapping": 156,
           "provisions_with_rule_mapping": 156,
@@ -520,14 +527,14 @@
         },
         "4": {
           "eligible_completed_provisions": 741,
-          "lean_verified_correspondence_certificates": 1752,
-          "numeric_threshold_definition_mappings": 15,
-          "proof_candidates": 1752,
-          "provision_declaration_mappings": 1817,
+          "lean_verified_correspondence_certificates": 1770,
+          "numeric_threshold_definition_mappings": 21,
+          "proof_candidates": 1770,
+          "provision_declaration_mappings": 1835,
           "provisions_with_definition_mapping": 575,
           "provisions_with_rule_mapping": 741,
           "provisions_with_theorem_mapping": 741,
-          "solver_checked_provision_declaration_rows": 1817,
+          "solver_checked_provision_declaration_rows": 1835,
           "unlinked_eligible_provisions": 0,
           "unmapped_eligible_provisions": 0
         },
@@ -546,22 +553,22 @@
         },
         "6": {
           "eligible_completed_provisions": 462,
-          "lean_verified_correspondence_certificates": 863,
-          "numeric_threshold_definition_mappings": 23,
-          "proof_candidates": 863,
-          "provision_declaration_mappings": 1172,
-          "provisions_with_definition_mapping": 322,
+          "lean_verified_correspondence_certificates": 871,
+          "numeric_threshold_definition_mappings": 22,
+          "proof_candidates": 871,
+          "provision_declaration_mappings": 1180,
+          "provisions_with_definition_mapping": 327,
           "provisions_with_rule_mapping": 462,
           "provisions_with_theorem_mapping": 460,
-          "solver_checked_provision_declaration_rows": 1172,
+          "solver_checked_provision_declaration_rows": 1180,
           "unlinked_eligible_provisions": 0,
           "unmapped_eligible_provisions": 0
         },
         "7": {
           "eligible_completed_provisions": 786,
-          "lean_verified_correspondence_certificates": 1057,
+          "lean_verified_correspondence_certificates": 1061,
           "numeric_threshold_definition_mappings": 47,
-          "proof_candidates": 1057,
+          "proof_candidates": 1061,
           "provision_declaration_mappings": 1200,
           "provisions_with_definition_mapping": 0,
           "provisions_with_rule_mapping": 786,
@@ -573,18 +580,18 @@
       },
       "proof_verification": "Lean kernel compilation of generated certificates; does not verify source transcription or legal interpretation",
       "provisions_with_rule_mapping": 3770,
-      "rendered_lean_correspondence_certificates": 7245,
-      "solver_compiled_mappings": 7245,
-      "solver_sat_checked_definition_mappings": 7245,
+      "rendered_lean_correspondence_certificates": 7300,
+      "solver_compiled_mappings": 7300,
+      "solver_sat_checked_definition_mappings": 7300,
       "solver_unsat_definition_mappings": 0,
-      "total_mapped_rules": 7245,
+      "total_mapped_rules": 7300,
       "unlinked_eligible_provisions": 0,
       "unmapped_eligible_provisions": 0
     },
-    "formula_artifact_sha256": "512ae78dfcb4ffbebf5e94de227c965a4bcda0e1da3188b3a41fd56b20b31ad4",
+    "formula_artifact_sha256": "340c2244945d33a385935dbf4fc3a75561775b2353a718fd0d8a322b05eb4070",
     "limitation": "cached mapping evidence; rerun extraction and mapping after source changes; certificates remain conditional and do not certify legislation",
     "path": "research/stage8/results/mapping-coverage.json",
-    "sha256": "1bb8189ae300f8b8b1e82780a91bc8a0c751d5d916f1089d9a6f9f5431386e17"
+    "sha256": "5b17224c4221e98b4c6f7753aa8b5c8cc7a39e70855f2740102b70caca1e2035"
   },
   "supported_fragment": [
     "typed Bool, Int, finite enum tags",

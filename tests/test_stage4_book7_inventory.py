@@ -22,6 +22,39 @@ def test_book7_inventory_has_all_canons_and_separate_2015_witnesses():
     assert not any(r["stable_id"].endswith("@archive") for r in rows)
 
 
+def test_archive_english_that_reflects_earlier_mitis_iudex_wording_is_not_paired():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    rows = data["provisions"]
+    expected = {(1679, "main"), (1681, "main"), (1682, "p1"), (1682, "p2"), (1686, "main")}
+    archive = {
+        (row["canon"], row["clause"]): row for row in rows
+        if row["version_track"] == "pinned_archive_page_witness"
+    }
+    registered = {
+        row["canon"]: row for row in rows
+        if row["version_track"] == "registered_amendment_witness"
+    }
+    for key in expected:
+        row = archive[key]
+        assert row["english_text"] is None
+        assert row["translation_witness"] is None
+        assert row["english_earlier_wording"]
+        assert row["earlier_translation_witness"]
+        assert row["english_language_status"] == "earlier_wording_not_aligned_to_current_latin"
+        assert row["alignment_status"] == "archive_English_earlier_wording;_see_registered_current_version_translation"
+        assert row["current_translation_version"] == registered[key[0]]["source_version"]["id"]
+        assert registered[key[0]]["english_text"]
+
+
+def test_canon1400p1_headnote_maps_both_enumerated_trial_object_classes():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    row = next(r for r in data["provisions"] if r["canon"] == 1400 and r["clause"] == "p1"
+               and r["version_track"] == "pinned_archive_page_witness")
+    assert "canon1400p1i1_right_and_juridic_fact_have_distinct_scope" in row["proved_theorem_declarations"]
+    assert "canon1400p1i2_delict_jurisdiction_requires_penalty_object" in row["proved_theorem_declarations"]
+    assert "not as an independent object category" in row["source_context_note"]
+
+
 def test_clause_spans_are_exact_and_mapped_theorems_exist():
     data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     modules = {module for row in data["provisions"] for module in row.get("mapping_modules", [])}
@@ -107,6 +140,27 @@ def test_clause_spans_are_exact_and_mapped_theorems_exist():
         (1673, "p3"), (1673, "p5"), (1673, "p6"), (1675, "main"),
         (1683, "maini1"), (1683, "maini2"), (1687, "p1"), (1691, "p2")
     }
+
+
+def test_canon1445_p1i1_uses_its_clause_specific_recourses():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    row = next(r for r in data["provisions"]
+               if r["version_track"] == "pinned_archive_page_witness"
+               and r["canon"] == 1445 and r["clause"] == "p1i1")
+    assert "canon1445p1i1_signatura_route_is_limited_to_rota_sentence_recourses" in row["proved_theorem_declarations"]
+    assert "canon1445p1_signatura_competence_is_source_enumerated" not in row["proved_theorem_declarations"]
+
+    expected = {
+        "p1i2": "canon1445p1i2_signatura_recognizes_person_status_refusal_of_new_examination",
+        "p1i3": "canon1445p1i3_signatura_covers_suspicion_and_other_official_act_causes",
+        "p1i4": "canon1445p1i4_signatura_route_is_limited_to_canon1416_conflicts",
+    }
+    for clause, declaration in expected.items():
+        item = next(r for r in data["provisions"]
+                    if r["version_track"] == "pinned_archive_page_witness"
+                    and r["canon"] == 1445 and r["clause"] == clause)
+        assert item["proved_theorem_declarations"] == [declaration]
+        assert "canon1445p1_signatura_competence_is_source_enumerated" not in item["proved_theorem_declarations"]
 
 
 def test_procedural_framework_has_no_admitted_proofs():

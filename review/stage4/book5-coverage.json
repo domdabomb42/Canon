@@ -103,6 +103,28 @@
         "canonical_capacity_preserves_legal_mode_condition",
         "canon1254_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EcclesialGoodsCapacity",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CapacityByCanons1254And1255",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canonical_capacity_preserves_legal_mode_condition",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1254_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canonical_capacity_preserves_legal_mode_condition",
         "canon1254_p1_substantive"
@@ -167,6 +189,18 @@
         "EcclesialPurpose",
         "canon1254_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EcclesialPurpose",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "canon1254_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1254_p2_substantive"
       ],
@@ -230,6 +264,23 @@
         "SubjectKind",
         "CapacityByCanons1254And1255",
         "canon1255_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "SubjectKind",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "CapacityByCanons1254And1255",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1255_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1255_main_substantive"
@@ -297,6 +348,33 @@
         "lack_of_lawful_acquisition_does_not_establish_title",
         "canon1256_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Acquisition",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OwnerByCanon1256",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "lawful_acquirer_is_attributed_ownership",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "lack_of_lawful_acquisition_does_not_establish_title",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1256_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "lawful_acquirer_is_attributed_ownership",
         "lack_of_lawful_acquisition_does_not_establish_title",
@@ -363,6 +441,23 @@
         "BookVTemporalGoodsRegime",
         "canon1257_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "SubjectKind",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "BookVTemporalGoodsRegime",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1257_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1257_p1_substantive"
       ],
@@ -426,6 +521,23 @@
         "BookVTemporalGoodsRegime",
         "private_goods_need_an_express_book_v_provision",
         "canon1257_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "BookVTemporalGoodsRegime",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "private_goods_need_an_express_book_v_provision",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1257_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "private_goods_need_an_express_book_v_provision",
@@ -492,6 +604,23 @@
         "ChurchByCanon1258",
         "canon1258_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ChurchTermScope",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ChurchByCanon1258",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1258_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1258_main_substantive"
       ],
@@ -555,6 +684,23 @@
         "AcquisitionByCanon1259",
         "EcclesialAcquisitionModeAvailable",
         "canon1259_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AcquisitionByCanon1259",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EcclesialAcquisitionModeAvailable",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1259_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1259_main_substantive"
@@ -621,6 +767,28 @@
         "canon1260_does_not_establish_demand_beyond_proper_need",
         "canon1260_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "NecessaryContribution",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "MayDemandByCanon1260",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1260_does_not_establish_demand_beyond_proper_need",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1260_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1260_does_not_establish_demand_beyond_proper_need",
         "canon1260_main_substantive"
@@ -686,6 +854,23 @@
         "ContributionRightsAndDutiesByCanons1261And1262",
         "canon1261_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FaithfulOffering",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ContributionRightsAndDutiesByCanons1261And1262",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1261_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1261_p1_substantive"
       ],
@@ -749,6 +934,23 @@
         "FaithfulOffering",
         "ContributionRightsAndDutiesByCanons1261And1262",
         "canon1261_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FaithfulOffering",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ContributionRightsAndDutiesByCanons1261And1262",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1261_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1261_p2_substantive"
@@ -814,6 +1016,23 @@
         "ContributionRightsAndDutiesByCanons1261And1262",
         "canon1262_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FaithfulOffering",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ContributionRightsAndDutiesByCanons1261And1262",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1262_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1262_main_substantive"
       ],
@@ -878,6 +1097,28 @@
         "TaxPermittedByCanon1263",
         "tax_on_other_person_requires_grave_necessity",
         "canon1263_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanTaxCase",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "TaxPermittedByCanon1263",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "tax_on_other_person_requires_grave_necessity",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1263_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "tax_on_other_person_requires_grave_necessity",
@@ -947,6 +1188,23 @@
         "OblationRegulationByCanon1264",
         "canon1264_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ProvincialOblationRegulation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OblationRegulationByCanon1264",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1264_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1264_main_substantive"
       ],
@@ -1011,6 +1269,23 @@
         "OblationRegulationByCanon1264",
         "canon1264_maini1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ProvincialOblationRegulation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OblationRegulationByCanon1264",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1264_maini1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1264_maini1_substantive"
       ],
@@ -1074,6 +1349,23 @@
         "ProvincialOblationRegulation",
         "OblationRegulationByCanon1264",
         "canon1264_maini2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ProvincialOblationRegulation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OblationRegulationByCanon1264",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1264_maini2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1264_maini2_substantive"
@@ -1140,6 +1432,28 @@
         "private_fundraiser_needs_two_written_licenses",
         "canon1265_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FundraisingPermit",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "MaySolicitByCanon1265",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "private_fundraiser_needs_two_written_licenses",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1265_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "private_fundraiser_needs_two_written_licenses",
         "canon1265_p1_substantive"
@@ -1205,6 +1519,23 @@
         "ConferenceFundraisingNormCompliance",
         "canon1265_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FundraisingPermit",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ConferenceFundraisingNormCompliance",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1265_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1265_p2_substantive"
       ],
@@ -1268,6 +1599,23 @@
         "HabituallyOpenChurchCollection",
         "SpecialCollectionByCanon1266",
         "canon1266_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "HabituallyOpenChurchCollection",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "SpecialCollectionByCanon1266",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1266_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1266_main_substantive"
@@ -1334,6 +1682,28 @@
         "contrary_evidence_deactivates_recipient_presumption",
         "canon1267_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "OblationReceipt",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "PresumedRecipientByCanon1267p1",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "contrary_evidence_deactivates_recipient_presumption",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1267_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "contrary_evidence_deactivates_recipient_presumption",
         "canon1267_p1_substantive"
@@ -1399,6 +1769,28 @@
         "MayRejectOblation",
         "important_public_oblation_rejection_needs_cause_and_license",
         "canon1267_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "OblationAcceptance",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "MayRejectOblation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "important_public_oblation_rejection_needs_cause_and_license",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1267_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "important_public_oblation_rejection_needs_cause_and_license",
@@ -1468,6 +1860,38 @@
         "same_broad_class_does_not_make_designated_purpose_identical",
         "canon1267_p3_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PurposeId",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "PurposeBoundOblation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "RespectsCanon1267p3",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "diverted_purpose_bound_oblation_violates_designation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "same_broad_class_does_not_make_designated_purpose_identical",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1267_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "diverted_purpose_bound_oblation_violates_designation",
         "same_broad_class_does_not_make_designated_purpose_identical",
@@ -1536,6 +1960,33 @@
         "unsurveyed_exceptions_do_not_establish_canon197_route",
         "canon1268_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PrescriptionSubjectCase",
+          "module": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ReceivesCivilPrescriptionByCanon197",
+          "module": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+          "kind": "def"
+        },
+        {
+          "name": "c199_exclusion_blocks_civil_prescription",
+          "module": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "unsurveyed_exceptions_do_not_establish_canon197_route",
+          "module": "CanonLaw/Stage4/PrescriptionSubjects.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1268_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "c199_exclusion_blocks_civil_prescription",
         "unsurveyed_exceptions_do_not_establish_canon197_route",
@@ -1603,6 +2054,28 @@
         "SacredThingUseByCanon1269",
         "canon1269_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "SacredThingUse",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "SacredThingAcquisitionByCanon1269",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "SacredThingUseByCanon1269",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1269_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1269_main_substantive"
       ],
@@ -1668,6 +2141,33 @@
         "apostolic_see_property_uses_hundred_year_period",
         "other_public_person_property_uses_thirty_year_period",
         "canon1270_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PrescriptionPeriodCase",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "LongPrescriptionByCanon1270",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "apostolic_see_property_uses_hundred_year_period",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "other_public_person_property_uses_thirty_year_period",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1270_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "apostolic_see_property_uses_hundred_year_period",
@@ -1735,6 +2235,23 @@
         "EpiscopalContributionByCanon1271",
         "canon1271_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ApostolicSeeContribution",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EpiscopalContributionByCanon1271",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1271_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1271_main_substantive"
       ],
@@ -1799,6 +2316,23 @@
         "BenefitsByCanon1272",
         "canon1272_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "BenefitRegulation",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BenefitsByCanon1272",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1272_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1272_main_substantive"
       ],
@@ -1861,6 +2395,18 @@
       "lean_declarations": [
         "RomanPontiffSupremeAdministratorByCanon1273",
         "canon1273_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "RomanPontiffSupremeAdministratorByCanon1273",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1273_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1273_main_substantive"
@@ -1926,6 +2472,23 @@
         "InstitutionalSupportsByCanon1274",
         "canon1274_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanSupportInstitutions",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InstitutionalSupportsByCanon1274",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1274_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1274_p1_substantive"
       ],
@@ -1989,6 +2552,23 @@
         "DiocesanSupportInstitutions",
         "InstitutionalSupportsByCanon1274",
         "canon1274_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanSupportInstitutions",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InstitutionalSupportsByCanon1274",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1274_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1274_p2_substantive"
@@ -2054,6 +2634,23 @@
         "InstitutionalSupportsByCanon1274",
         "canon1274_p3_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanSupportInstitutions",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InstitutionalSupportsByCanon1274",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1274_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1274_p3_substantive"
       ],
@@ -2117,6 +2714,23 @@
         "DiocesanSupportInstitutions",
         "InstitutionalSupportsByCanon1274",
         "canon1274_p4_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanSupportInstitutions",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InstitutionalSupportsByCanon1274",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1274_p4_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1274_p4_substantive"
@@ -2182,6 +2796,23 @@
         "InstitutionalSupportsByCanon1274",
         "canon1274_p5_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "DiocesanSupportInstitutions",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InstitutionalSupportsByCanon1274",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1274_p5_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1274_p5_substantive"
       ],
@@ -2245,6 +2876,23 @@
         "SharedDiocesanFund",
         "SharedFundAdministrationByCanon1275",
         "canon1275_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "SharedDiocesanFund",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "SharedFundAdministrationByCanon1275",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1275_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1275_main_substantive"
@@ -2310,6 +2958,23 @@
         "OversightByCanon1276",
         "canon1276_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "OversightCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OversightByCanon1276",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1276_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1276_p1_substantive"
       ],
@@ -2373,6 +3038,23 @@
         "OversightCase",
         "OversightByCanon1276",
         "canon1276_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "OversightCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OversightByCanon1276",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1276_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1276_p2_substantive"
@@ -2440,6 +3122,33 @@
         "no_exception_extraordinary_act_requires_both_consents",
         "canon1277_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationAct",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CompliesWithCanon1277Consultation",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "CompliesWithCanon1277Consent",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "no_exception_extraordinary_act_requires_both_consents",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1277_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "no_exception_extraordinary_act_requires_both_consents",
         "canon1277_main_substantive"
@@ -2506,6 +3215,28 @@
         "DelegatedByCanon1278",
         "canon1278_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EconomusDelegation",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EconomusTaskByCanon1278",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "DelegatedByCanon1278",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1278_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1278_main_substantive"
       ],
@@ -2569,6 +3300,23 @@
         "ManagerAssignmentCase",
         "AdministrationAssignmentByCanon1279",
         "canon1279_p1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ManagerAssignmentCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AdministrationAssignmentByCanon1279",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1279_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1279_p1_substantive"
@@ -2634,6 +3382,23 @@
         "AdministrationAssignmentByCanon1279",
         "canon1279_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ManagerAssignmentCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AdministrationAssignmentByCanon1279",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1279_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1279_p2_substantive"
       ],
@@ -2697,6 +3462,23 @@
         "FinanceCouncilCase",
         "CouncilByCanon1280",
         "canon1280_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FinanceCouncilCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CouncilByCanon1280",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1280_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1280_main_substantive"
@@ -2763,6 +3545,28 @@
         "extraordinary_act_needs_prior_written_permission",
         "canon1281_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationAct",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ValidUnderCanon1281",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "extraordinary_act_needs_prior_written_permission",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1281_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "extraordinary_act_needs_prior_written_permission",
         "canon1281_p1_substantive"
@@ -2827,6 +3631,23 @@
         "AdministrationAct",
         "DefinesOrdinaryBoundaryByCanon1281p2",
         "canon1281_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationAct",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DefinesOrdinaryBoundaryByCanon1281p2",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1281_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1281_p2_substantive"
@@ -2893,6 +3714,28 @@
         "unprovided_liability_rule_leaves_other_cases_open",
         "canon1281_p3_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "InvalidActLiability",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "LiabilityConsistentWithCanon1281p3",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "unprovided_liability_rule_leaves_other_cases_open",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1281_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "unprovided_liability_rule_leaves_other_cases_open",
         "canon1281_p3_substantive"
@@ -2957,6 +3800,23 @@
         "AdministratorMandate",
         "MandateByCanon1282",
         "canon1282_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministratorMandate",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "MandateByCanon1282",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1282_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1282_main_substantive"
@@ -3026,6 +3886,23 @@
         "EntryRequirementsByCanon1283",
         "canon1283_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EntryInventory",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EntryRequirementsByCanon1283",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1283_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1283_main_substantive"
       ],
@@ -3089,6 +3966,23 @@
         "EntryInventory",
         "EntryRequirementsByCanon1283",
         "canon1283_maini1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "EntryInventory",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EntryRequirementsByCanon1283",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1283_maini1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1283_maini1_substantive"
@@ -3154,6 +4048,23 @@
         "EntryRequirementsByCanon1283",
         "canon1283_maini2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EntryInventory",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EntryRequirementsByCanon1283",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1283_maini2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1283_maini2_substantive"
       ],
@@ -3218,6 +4129,23 @@
         "EntryRequirementsByCanon1283",
         "canon1283_maini3_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EntryInventory",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EntryRequirementsByCanon1283",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1283_maini3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1283_maini3_substantive"
       ],
@@ -3281,6 +4209,23 @@
         "AdministrationDiligence",
         "DiligentByCanon1284",
         "canon1284_p1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1284_p1_substantive"
@@ -3356,6 +4301,23 @@
         "DiligentByCanon1284",
         "canon1284_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2_substantive"
       ],
@@ -3419,6 +4381,23 @@
         "AdministrationDiligence",
         "DiligentByCanon1284",
         "canon1284_p2i1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1284_p2i1_substantive"
@@ -3484,6 +4463,23 @@
         "DiligentByCanon1284",
         "canon1284_p2i2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2i2_substantive"
       ],
@@ -3547,6 +4543,23 @@
         "AdministrationDiligence",
         "DiligentByCanon1284",
         "canon1284_p2i3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1284_p2i3_substantive"
@@ -3612,6 +4625,23 @@
         "DiligentByCanon1284",
         "canon1284_p2i4_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i4_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2i4_substantive"
       ],
@@ -3676,6 +4706,23 @@
         "DiligentByCanon1284",
         "canon1284_p2i5_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i5_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2i5_substantive"
       ],
@@ -3739,6 +4786,23 @@
         "AdministrationDiligence",
         "DiligentByCanon1284",
         "canon1284_p2i6_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i6_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1284_p2i6_substantive"
@@ -3805,6 +4869,28 @@
         "absent_books_breaks_encoded_diligence",
         "canon1284_p2i7_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "absent_books_breaks_encoded_diligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1284_p2i7_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "absent_books_breaks_encoded_diligence",
         "canon1284_p2i7_substantive"
@@ -3870,6 +4956,23 @@
         "DiligentByCanon1284",
         "canon1284_p2i8_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i8_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2i8_substantive"
       ],
@@ -3934,6 +5037,23 @@
         "DiligentByCanon1284",
         "canon1284_p2i9_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AdministrationDiligence",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DiligentByCanon1284",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p2i9_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1284_p2i9_substantive"
       ],
@@ -3997,6 +5117,23 @@
         "AnnualAccountsCase",
         "BudgetAccountsByCanon1284p3",
         "canon1284_p3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AnnualAccountsCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BudgetAccountsByCanon1284p3",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1284_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1284_p3_substantive"
@@ -4063,6 +5200,33 @@
         "stable_patrimony_gift_is_outside_canon1285_permission",
         "immovable_gift_is_outside_canon1285_permission",
         "canon1285_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "CharitableGift",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "GiftPermittedByCanon1285",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "def"
+        },
+        {
+          "name": "stable_patrimony_gift_is_outside_canon1285_permission",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "immovable_gift_is_outside_canon1285_permission",
+          "module": "CanonLaw/Stage4/TemporalGoods.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1285_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "stable_patrimony_gift_is_outside_canon1285_permission",
@@ -4133,6 +5297,23 @@
         "EmploymentDutiesByCanon1286",
         "canon1286_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EmploymentByEcclesiasticalGoods",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EmploymentDutiesByCanon1286",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1286_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1286_main_substantive"
       ],
@@ -4197,6 +5378,23 @@
         "EmploymentDutiesByCanon1286",
         "canon1286_maini1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "EmploymentByEcclesiasticalGoods",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EmploymentDutiesByCanon1286",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1286_maini1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1286_maini1_substantive"
       ],
@@ -4260,6 +5458,23 @@
         "EmploymentByEcclesiasticalGoods",
         "wage_duty_includes_honest_remuneration_and_sufficiency",
         "canon1286_maini2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "EmploymentByEcclesiasticalGoods",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "wage_duty_includes_honest_remuneration_and_sufficiency",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1286_maini2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "wage_duty_includes_honest_remuneration_and_sufficiency",
@@ -4326,6 +5541,23 @@
         "AnnualReportingByCanon1287",
         "canon1287_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AnnualAccountsCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AnnualReportingByCanon1287",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1287_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1287_p1_substantive"
       ],
@@ -4390,6 +5622,23 @@
         "AnnualReportingByCanon1287",
         "canon1287_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AnnualAccountsCase",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AnnualReportingByCanon1287",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1287_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1287_p2_substantive"
       ],
@@ -4452,6 +5701,18 @@
       "lean_declarations": [
         "MayBeginCivilLitigationByCanon1288",
         "canon1288_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "MayBeginCivilLitigationByCanon1288",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1288_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1288_main_substantive"
@@ -4516,6 +5777,23 @@
         "ResignationRequiresCauseByCanon1289",
         "arbitrary_resignation_causing_damage_requires_restitution",
         "canon1289_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ResignationRequiresCauseByCanon1289",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "def"
+        },
+        {
+          "name": "arbitrary_resignation_causing_damage_requires_restitution",
+          "module": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1289_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "arbitrary_resignation_causing_damage_requires_restitution",
@@ -4582,6 +5860,23 @@
         "CivilContractsByCanon1290",
         "canon1290_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "CivilContractApplication",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CivilContractsByCanon1290",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1290_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1290_main_substantive"
       ],
@@ -4646,6 +5941,28 @@
         "NeedsCanon1291Permission",
         "public_stable_threshold_case_requires_permission",
         "canon1291_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AlienationCase",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "NeedsCanon1291Permission",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "public_stable_threshold_case_requires_permission",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1291_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "public_stable_threshold_case_requires_permission",
@@ -4712,6 +6029,23 @@
         "Canon1292CompetenceRequirements",
         "canon1292_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AlienationCase",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "Canon1292CompetenceRequirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1292_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1292_p1_substantive"
       ],
@@ -4776,6 +6110,28 @@
         "NeedsCanon1292HolySeePermission",
         "above_maximum_requires_separate_holy_see_permission",
         "canon1292_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AlienationCase",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "NeedsCanon1292HolySeePermission",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "above_maximum_requires_separate_holy_see_permission",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1292_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "above_maximum_requires_separate_holy_see_permission",
@@ -4842,6 +6198,23 @@
         "divisible_property_requires_prior_parts_disclosure",
         "canon1292_p3_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1292p3Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "divisible_property_requires_prior_parts_disclosure",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1292_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "divisible_property_requires_prior_parts_disclosure",
         "canon1292_p3_substantive"
@@ -4907,6 +6280,28 @@
         "InformedAlienationAdviceByCanon1292p4",
         "alienation_advice_requires_full_financial_and_transaction_history",
         "canon1292_p4_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "AlienationCounselDisclosure",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "InformedAlienationAdviceByCanon1292p4",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "alienation_advice_requires_full_financial_and_transaction_history",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1292_p4_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "alienation_advice_requires_full_financial_and_transaction_history",
@@ -4975,6 +6370,18 @@
         "Canon1293Requirements",
         "canon1293_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1293Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1293_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1293_p1_substantive"
       ],
@@ -5038,6 +6445,23 @@
         "Canon1293Requirements",
         "minimum_value_triggers_just_cause",
         "canon1293_p1i1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "Canon1293Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "minimum_value_triggers_just_cause",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1293_p1i1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "minimum_value_triggers_just_cause",
@@ -5104,6 +6528,23 @@
         "minimum_value_triggers_written_expert_valuation",
         "canon1293_p1i2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1293Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "minimum_value_triggers_written_expert_valuation",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1293_p1i2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "minimum_value_triggers_written_expert_valuation",
         "canon1293_p1i2_substantive"
@@ -5168,6 +6609,18 @@
         "Canon1293Requirements",
         "canon1293_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1293Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1293_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1293_p2_substantive"
       ],
@@ -5231,6 +6684,18 @@
         "Canon1294Requirements",
         "canon1294_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1294Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1294_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1294_p1_substantive"
       ],
@@ -5293,6 +6758,18 @@
       "lean_declarations": [
         "Canon1294Requirements",
         "canon1294_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "Canon1294Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1294_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1294_p2_substantive"
@@ -5359,6 +6836,28 @@
         "AlienationAction",
         "canon1295_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "Canon1295Applies",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "ExtendedRequirementsByCanon1295",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "AlienationAction",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "canon1295_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1295_main_substantive"
       ],
@@ -5423,6 +6922,28 @@
         "RemedyCaseByCanon1296",
         "civil_validity_does_not_imply_canonical_solemnities",
         "canon1296_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "DefectiveAlienationRemedy",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "RemedyCaseByCanon1296",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "civil_validity_does_not_imply_canonical_solemnities",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1296_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "civil_validity_does_not_imply_canonical_solemnities",
@@ -5489,6 +7010,23 @@
         "EcclesialLeaseNormByCanon1297",
         "canon1297_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "LeaseNormsByConference",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "EcclesialLeaseNormByCanon1297",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1297_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1297_main_substantive"
       ],
@@ -5553,6 +7091,28 @@
         "C1298Requirements",
         "conflict_sale_needs_special_license_outside_de_minimis_case",
         "canon1298_main_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ConflictSaleOrLease",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "C1298Requirements",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "conflict_sale_needs_special_license_outside_de_minimis_case",
+          "module": "CanonLaw/Stage4/Alienation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1298_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "conflict_sale_needs_special_license_outside_de_minimis_case",
@@ -5620,6 +7180,28 @@
         "pious_disposition_requires_capacity_and_purpose",
         "canon1299_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PiousDisposition",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "PermittedByCanon1299p1",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "pious_disposition_requires_capacity_and_purpose",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1299_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "pious_disposition_requires_capacity_and_purpose",
         "canon1299_p1_substantive"
@@ -5684,6 +7266,23 @@
         "PiousDisposition",
         "HeirNoticeByCanon1299p2",
         "canon1299_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousDisposition",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "HeirNoticeByCanon1299p2",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1299_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1299_p2_substantive"
@@ -5750,6 +7349,28 @@
         "wrong_application_fails_canon1300_model",
         "canon1300_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AcceptedPiousDisposition",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FulfilledByCanon1300",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "wrong_application_fails_canon1300_model",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1300_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "wrong_application_fails_canon1300_model",
         "canon1300_main_substantive"
@@ -5815,6 +7436,23 @@
         "OversightByCanon1301",
         "canon1301_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PiousExecutorCase",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OversightByCanon1301",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1301_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1301_p1_substantive"
       ],
@@ -5879,6 +7517,23 @@
         "OversightByCanon1301",
         "canon1301_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PiousExecutorCase",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OversightByCanon1301",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1301_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1301_p2_substantive"
       ],
@@ -5942,6 +7597,23 @@
         "PiousExecutorCase",
         "contrary_clause_cannot_remove_ordinary_oversight",
         "canon1301_p3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousExecutorCase",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "contrary_clause_cannot_remove_ordinary_oversight",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1301_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "contrary_clause_cannot_remove_ordinary_oversight",
@@ -6008,6 +7680,23 @@
         "FiduciaryDutiesByCanon1302",
         "canon1302_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FiduciaryPiousGoods",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FiduciaryDutiesByCanon1302",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1302_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1302_p1_substantive"
       ],
@@ -6072,6 +7761,23 @@
         "FiduciaryDutiesByCanon1302",
         "canon1302_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FiduciaryPiousGoods",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FiduciaryDutiesByCanon1302",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1302_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1302_p2_substantive"
       ],
@@ -6135,6 +7841,23 @@
         "FiduciaryOrdinarySelection",
         "OrdinaryForFiduciaryGoodsByCanon1302p3",
         "canon1302_p3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FiduciaryOrdinarySelection",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OrdinaryForFiduciaryGoodsByCanon1302p3",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1302_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1302_p3_substantive"
@@ -6203,6 +7926,23 @@
         "FoundationExists",
         "canon1303_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationKind",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "FoundationExists",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1303_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1303_p1_substantive"
       ],
@@ -6266,6 +8006,23 @@
         "FoundationKind",
         "FoundationExists",
         "canon1303_p1i1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FoundationKind",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "FoundationExists",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1303_p1i1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1303_p1i1_substantive"
@@ -6331,6 +8088,23 @@
         "FoundationExists",
         "canon1303_p1i2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationKind",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "FoundationExists",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1303_p1i2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1303_p1i2_substantive"
       ],
@@ -6394,6 +8168,23 @@
         "NonAutonomousFoundationEnd",
         "AllocationAtEndByCanon1303p2",
         "canon1303_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "NonAutonomousFoundationEnd",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AllocationAtEndByCanon1303p2",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1303_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1303_p2_substantive"
@@ -6460,6 +8251,28 @@
         "underfunded_foundation_must_not_be_accepted_under_modeled_gate",
         "canon1304_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationAcceptance",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ValidAcceptanceByCanon1304",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "underfunded_foundation_must_not_be_accepted_under_modeled_gate",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1304_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "underfunded_foundation_must_not_be_accepted_under_modeled_gate",
         "canon1304_p1_substantive"
@@ -6523,6 +8336,18 @@
       "lean_declarations": [
         "FurtherFoundationConditionsByCanon1304p2",
         "canon1304_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FurtherFoundationConditionsByCanon1304p2",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1304_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1304_p2_substantive"
@@ -6588,6 +8413,23 @@
         "CompliesWithCanon1305",
         "canon1305_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationDepositAndInvestment",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CompliesWithCanon1305",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1305_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1305_main_substantive"
       ],
@@ -6651,6 +8493,23 @@
         "FoundationRecords",
         "FoundationRecordDuties",
         "canon1306_p1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FoundationRecords",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FoundationRecordDuties",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1306_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1306_p1_substantive"
@@ -6716,6 +8575,23 @@
         "FoundationRecordDuties",
         "canon1306_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationRecords",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FoundationRecordDuties",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1306_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1306_p2_substantive"
       ],
@@ -6780,6 +8656,23 @@
         "FoundationRecordDuties",
         "canon1307_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "FoundationRecords",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FoundationRecordDuties",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1307_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1307_p1_substantive"
       ],
@@ -6843,6 +8736,23 @@
         "FoundationRecords",
         "FoundationRecordDuties",
         "canon1307_p2_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "FoundationRecords",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "FoundationRecordDuties",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1307_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1307_p2_substantive"
@@ -6910,6 +8820,33 @@
         "bishop_route_changes_between_archived_and_2022_witnesses",
         "canon1308_p1_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "MassObligationReduction",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "Canon1308Version",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "Canon1308AuthorityAndCause",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "bishop_route_changes_between_archived_and_2022_witnesses",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1308_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "bishop_route_changes_between_archived_and_2022_witnesses",
         "canon1308_p1_substantive"
@@ -6975,6 +8912,18 @@
         "ArchivedCanon1308p2Route",
         "canon1308_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ArchivedCanon1308p2Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1308_p2_substantive"
       ],
@@ -7038,6 +8987,18 @@
       "lean_declarations": [
         "ArchivedCanon1308p3Route",
         "canon1308_p3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ArchivedCanon1308p3Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1308_p3_substantive"
@@ -7103,6 +9064,18 @@
         "ArchivedCanon1308p4Route",
         "canon1308_p4_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "ArchivedCanon1308p4Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p4_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1308_p4_substantive"
       ],
@@ -7166,6 +9139,18 @@
       "lean_declarations": [
         "ArchivedCanon1308p5Route",
         "canon1308_p5_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "ArchivedCanon1308p5Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p5_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1308_p5_substantive"
@@ -7234,6 +9219,33 @@
         "Canon1308AuthorityAndCause",
         "bishop_route_changes_between_archived_and_2022_witnesses",
         "canon1308_p1_2022_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "MassObligationReduction",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "Canon1308Version",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "Canon1308AuthorityAndCause",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "bishop_route_changes_between_archived_and_2022_witnesses",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1308_p1_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "bishop_route_changes_between_archived_and_2022_witnesses",
@@ -7306,6 +9318,23 @@
         "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
         "canon1308_p2_2022_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "AmendedCanon1308p2Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1308_p2_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "amended_independent_legacy_route_keeps_revenue_duration_and_compulsion_conditions",
         "canon1308_p2_2022_substantive"
@@ -7377,6 +9406,23 @@
         "AmendedCanon1308p3Route",
         "canon1308_p3_2022_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "MassObligationReduction",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AmendedCanon1308p3Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p3_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1308_p3_2022_substantive"
       ],
@@ -7446,6 +9492,23 @@
         "AmendedCanon1308p4Route",
         "canon1308_p4_2022_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "MassObligationReduction",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AmendedCanon1308p4Route",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1308_p4_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1308_p4_2022_substantive"
       ],
@@ -7514,6 +9577,28 @@
         "canon1309_transfer_needs_suitable_cause",
         "canon1309_main_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "MassObligationTransfer",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "TransferMassObligationsByCanon1309",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1309_transfer_needs_suitable_cause",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1309_main_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1309_transfer_needs_suitable_cause",
         "canon1309_main_substantive"
@@ -7579,6 +9664,28 @@
         "Canon1310Version",
         "archived_first_route_requires_express_founder_delegation",
         "canon1310_p1_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousWillModification",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "Canon1310Version",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "archived_first_route_requires_express_founder_delegation",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1310_p1_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "archived_first_route_requires_express_founder_delegation",
@@ -7646,6 +9753,23 @@
         "CanOrdinaryModifyCanon1310",
         "canon1310_p2_substantive"
       ],
+      "declaration_locations": [
+        {
+          "name": "PiousWillModification",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CanOrdinaryModifyCanon1310",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1310_p2_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
+      ],
       "proved_theorem_declarations": [
         "canon1310_p2_substantive"
       ],
@@ -7710,6 +9834,23 @@
         "PiousWillModification",
         "RecourseRequiredByCanon1310",
         "canon1310_p3_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousWillModification",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "RecourseRequiredByCanon1310",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1310_p3_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1310_p3_substantive"
@@ -7777,6 +9918,28 @@
         "CanOrdinaryModifyCanon1310",
         "amended_rule_can_apply_without_archived_express_delegation",
         "canon1310_p1_2022_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousWillModification",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CanOrdinaryModifyCanon1310",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "amended_rule_can_apply_without_archived_express_delegation",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1310_p1_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "amended_rule_can_apply_without_archived_express_delegation",
@@ -7849,6 +10012,28 @@
         "CanOrdinaryModifyCanon1310",
         "RecourseRequiredByCanon1310",
         "canon1310_p2_2022_substantive"
+      ],
+      "declaration_locations": [
+        {
+          "name": "PiousWillModification",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CanOrdinaryModifyCanon1310",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "RecourseRequiredByCanon1310",
+          "module": "CanonLaw/Stage4/PiousFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1310_p2_2022_substantive",
+          "module": "CanonLaw/Stage4/BookVSubstantive.lean",
+          "kind": "theorem"
+        }
       ],
       "proved_theorem_declarations": [
         "canon1310_p2_2022_substantive"

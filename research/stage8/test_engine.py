@@ -115,7 +115,11 @@ class Stage8EngineTests(unittest.TestCase):
             self.assertEqual(row["typed_solver_rules"], expected)
             self.assertEqual(row["source_mapping_coverage"], report["source_mapping_checkpoint"]["coverage"]["per_book"][book])
             self.assertGreater(expected, 0)
-        self.assertEqual(report["adapters"]["stage7"]["solver_rules_from_registry"], 0)
+        self.assertEqual(report["adapters"]["stage7"]["status"],
+                         "available_proof_backed_theorem_schemas")
+        self.assertEqual(report["adapters"]["stage7"]["solver_rules_from_registry"],
+                         len(json.loads((analyze.OUT / "adapters.json").read_text(encoding="utf-8"))[
+                             "stage7_solver_rules"]))
 
     def test_theorem_numeric_projection_equalities_are_explicit_unasserted_premises(self):
         import json
@@ -337,15 +341,22 @@ class Stage8EngineTests(unittest.TestCase):
             "provenance": "finite boundary test"}]
         self.assertEqual(engine.solve(fixed, majority)["query"]["negation_satisfiable"], "unsat")
 
-    def test_stage5_and_stage7_adapters_preserve_metadata_without_solver_promotion(self):
+    def test_stage5_metadata_and_proof_backed_stage7_schemas_are_adapted(self):
         from research.stage8.analyze import adapt_registries
         summary, records = adapt_registries()
-        self.assertEqual(summary["stage7"]["status"], "available_registry_metadata_only")
+        self.assertEqual(summary["stage7"]["status"], "available_proof_backed_theorem_schemas")
         self.assertEqual(summary["stage7"]["dependency_counts"]["integrated"],
                          sum(x["status"] == "integrated" for x in records["stage7_dependencies"]))
         self.assertEqual(len(records["stage7_dependencies"]),
                          sum(summary["stage7"]["dependency_counts"].values()))
-        self.assertEqual(summary["stage7"]["solver_rules_from_registry"], 0)
+        self.assertTrue(summary["stage7"]["mapping_registry_hash_matches"])
+        self.assertEqual(summary["stage7"]["solver_rules_from_registry"],
+                         len(records["stage7_solver_rules"]))
+        self.assertGreater(summary["stage7"]["solver_rules_from_registry"], 0)
+        self.assertGreaterEqual(summary["stage7"]["proof_backed_dependency_rows"], 48)
+        self.assertTrue(all(rule["verification"] == "lean_verified"
+                            for rule in records["stage7_solver_rules"]))
+        self.assertTrue(all(rule["atom_namespaced"] for rule in records["stage7_solver_rules"]))
         self.assertEqual(len(records["stage5_provisions"]), 3770)
         self.assertTrue(any((x.get("legislative_version") or {}).get("instrument_id")
                             for x in records["stage5_provisions"]))

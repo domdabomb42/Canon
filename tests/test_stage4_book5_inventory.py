@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -77,6 +78,14 @@ class BookVInventoryRegressionTests(unittest.TestCase):
                 if row["version_track"] == "registered_amendment_witness":
                     self.assertTrue(any(name.endswith("_2022_substantive") for name in substantive))
                 self.assertIn("CanonLaw/Stage4/BookVSubstantive.lean", row["supporting_lean_modules"])
+                locations = {x["name"]: x for x in row["declaration_locations"]}
+                self.assertTrue(set(row["proved_theorem_declarations"]).issubset(locations))
+                for theorem in row["proved_theorem_declarations"]:
+                    module = locations[theorem]["module"]
+                    self.assertIn(module, row["supporting_lean_modules"])
+                    source = (ROOT / module).read_text(encoding="utf-8")
+                    names = re.findall(r"^[ \t]*(?:theorem|lemma)[ \t\n]+([\w'!?]+)", source, re.M)
+                    self.assertIn(theorem, names)
                 if row["version_track"] == "archived_edition_witness":
                     self.assertTrue(
                         row["blocker"] is None
@@ -85,6 +94,13 @@ class BookVInventoryRegressionTests(unittest.TestCase):
                     )
                 else:
                     self.assertIsNone(row["blocker"])
+
+    def test_primary_model_and_substantive_theorem_modules_are_distinguished(self):
+        row = self.by_id["CIC:1279:p1@archive-3a448a0dce8d"]
+        locations = {x["name"]: x["module"] for x in row["declaration_locations"]}
+        self.assertEqual(row["lean_module"], "CanonLaw/Stage4/EcclesiasticalAdministration.lean")
+        self.assertEqual(locations["canon1279_p1_substantive"],
+                         "CanonLaw/Stage4/BookVSubstantive.lean")
 
 
 if __name__ == "__main__":
