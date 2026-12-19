@@ -29,7 +29,7 @@ Updated: 2026-12-19
 - Canons 662-685 and 708-709: religious common life, goods, external office, apostolate mandate and agreements, transfer, and superior conferences.
 - Canons 686-693: exclaustration and departure indults, with clerical incardination treated as a separate prerequisite.
 - Canons 694-703: source-specific dismissal grounds, proof and defense stages, warnings, decision routes, recourse periods, and separation effects; archive and registered amendment wording remain distinct.
-- Canons 710-746: secular-institute canonical condition and incorporation; societies' distinct authority, formation, and membership routes.
+- Canons 710-746: secular-institute canonical condition and incorporation; societies' distinct authority, formation, and membership routes. Canon 746 enumerates all eleven dismissal cross-references with retained or adapted observance, while concrete adaptations remain an interpretive input.
 - Canons 482-491: diocesan acts, documentary custody, access and copying rights, and secret and historical archives.
 - Canons 273-297: clerical duties and office conditions, distinct ordination-validity and clerical-state-loss routes, and personal prelature governance.
 - Canons 580-606: institute autonomy and constitutions, admission, separate evangelical counsels, hermit and consecrated-virgin forms, and reserved authority over new forms.
@@ -49,8 +49,8 @@ Only rows with a source span, a typed clause model, and an elaborated theorem ar
 ## Verification
 
 - Current full build and proof-audit results are recorded in `review/stage4/final-completion-progress.md`.
-- `python -m pytest tests -q` passed: 83 tests.
-- `python tools/stage4_book2_coverage.py` regenerated and validated all 1127 source-to-declaration records; the dedicated Book II inventory regression tests passed (7 tests).
+- Full regression results are recorded in `review/stage4/final-completion-progress.md`.
+- `python tools/stage4_book2_coverage.py` regenerated and validated all 1127 source-to-declaration records.
 - `tools/audit_legislative_mappings.py` reported zero suspected outdated mappings; its preliminary source triage is not legal certification.
 - `tools/audit_books_ii_vii.py` passed inventory consistency checks (Book II: 543 canons, 1,104 provision records, 1,290 candidate rules).
 - The duplicate `candidate-overlay/tests` copy was also attempted separately; five Lean-fixture tests cannot resolve `CanonLaw` from that isolated overlay project's `.lake` path. The root suite above passes from the Canon repository.
