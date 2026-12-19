@@ -135,6 +135,12 @@ def GovernedAsDelegatedByCanon132p1 (c : HabitualFacultyCase)
     (act : ActId) (affected : SubjectId) (time : Instant) : Prop :=
   delegatedExecutionGround c.facts c.mandate act affected time
 
+theorem canon132p1_habitual_faculty_uses_delegated_execution_ground
+    (c : HabitualFacultyCase) (act : ActId) (affected : SubjectId)
+    (time : Instant)
+    (ground : delegatedExecutionGround c.facts c.mandate act affected time) :
+    GovernedAsDelegatedByCanon132p1 c act affected time := ground
+
 def TransfersToSuccessorByCanon132p2 (c : HabitualFacultyCase) : Prop :=
   ¬ c.expressContraryGrant ∧
   ¬ c.grantedPersonallyForQualifications ∧

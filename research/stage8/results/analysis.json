@@ -1,0 +1,602 @@
+{
+  "abstentions": [
+    "Lean structures outside the proved source-mapping templates, quantifiers, higher-order functions, dependent types, unsupported coercions and quotient/subtype semantics",
+    "automatic legal interpretation of natural-language source",
+    "legislative-version choice, exceptions without explicit IR, deontic architecture without reviewed tags",
+    "unknown/external/applicability-unresolved evidence is not asserted",
+    "no legal conclusion or current-law certification"
+  ],
+  "adapters": {
+    "stage5": {
+      "fully_integrated_provisions": 0,
+      "path": "review/stage5/progress.json",
+      "provision_statuses": {
+        "assessed_pending_integration": 3765,
+        "partially_integrated_focused_rule": 3,
+        "partially_integrated_recorded_version_only": 2
+      },
+      "provisions": 3770,
+      "records": 1752,
+      "sha256": "1faf67cf5733298c91264d0d5185b6ab4f09bf5b59f9ed71d6073254b9007fa2",
+      "status": "available_metadata_only"
+    },
+    "stage7": {
+      "dependency_counts": {
+        "blocked": 2,
+        "external": 78,
+        "integrated": 48,
+        "partial": 963
+      },
+      "external_premises": 82,
+      "integrated_theorem_links": 48,
+      "legacy_unified_registry": {
+        "path": "results/unified_formalization_registry.json",
+        "sha256": "95cb52d76cd4b414a9c9251e5b28506aef67475a5eb764bf84368170e9831933",
+        "status": "legacy_formalization_metadata_only"
+      },
+      "observed_dependency_statuses": {
+        "blocked": 2,
+        "external": 78,
+        "integrated": 48,
+        "partial": 963
+      },
+      "path": "review/stage7/integration-registry.json",
+      "schema_version": 1,
+      "scope": {
+        "books": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "cross_book_candidate_rows": 258,
+        "cross_book_unique_source_target_pairs": 191,
+        "dependency_registry_rows": 1091,
+        "existing_cross_canon_declarations": 130,
+        "law_in_force_certified": false,
+        "semantic_correctness_certified": false,
+        "stage2_candidate_rows": 1087,
+        "stage2_interaction_bridge_rows": 1,
+        "stage4_existing_bridge_rows": 1,
+        "stage7_batch_added_dependencies": 2,
+        "stage7_bridged_stage2_dependencies": 34,
+        "unique_source_target_canon_pairs": 820
+      },
+      "sha256": "9d374d3046526bcddd61b36043dc3a0bc4412d12785124af1d3ae5cea548decc",
+      "solver_rules_from_registry": 0,
+      "status": "available_registry_metadata_only"
+    }
+  },
+  "book_coverage": {
+    "1": {
+      "canons": 203,
+      "first_canon": 1,
+      "last_canon": 203,
+      "provisions": 378,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "eb1780bc495c4041ff560bd0c9916a66623b66298f7a6d9b307b95e1b619648d",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 378,
+        "lean_verified_correspondence_certificates": 1063,
+        "numeric_threshold_definition_mappings": 113,
+        "proof_candidates": 1063,
+        "provision_declaration_mappings": 1117,
+        "provisions_with_definition_mapping": 193,
+        "provisions_with_rule_mapping": 378,
+        "provisions_with_theorem_mapping": 373,
+        "solver_checked_provision_declaration_rows": 1117,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 1,
+      "typed_solver_rules": 1063,
+      "version_tracks": {
+        "registered_amendment_witness": 11,
+        "unversioned": 367
+      }
+    },
+    "2": {
+      "canons": 543,
+      "first_canon": 204,
+      "last_canon": 746,
+      "provisions": 1127,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "8f9d6ba0abe1c9c9317f787643979df01e26e7bce582d9006c30d32b38e5c55d",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 1127,
+        "lean_verified_correspondence_certificates": 2011,
+        "numeric_threshold_definition_mappings": 24,
+        "proof_candidates": 2011,
+        "provision_declaration_mappings": 2309,
+        "provisions_with_definition_mapping": 1096,
+        "provisions_with_rule_mapping": 1127,
+        "provisions_with_theorem_mapping": 1125,
+        "solver_checked_provision_declaration_rows": 2309,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 2011,
+      "version_tracks": {
+        "pinned_archive_page_witness": 1103,
+        "registered_amendment_witness": 24
+      }
+    },
+    "3": {
+      "canons": 87,
+      "first_canon": 747,
+      "last_canon": 833,
+      "provisions": 156,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "5b0aa95cdb2931b5edd65e37e2911ab6ea35e1330dfbb10df9b07de0b27b2912",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 156,
+        "lean_verified_correspondence_certificates": 264,
+        "numeric_threshold_definition_mappings": 0,
+        "proof_candidates": 264,
+        "provision_declaration_mappings": 332,
+        "provisions_with_definition_mapping": 156,
+        "provisions_with_rule_mapping": 156,
+        "provisions_with_theorem_mapping": 156,
+        "solver_checked_provision_declaration_rows": 332,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 264,
+      "version_tracks": {
+        "pinned_archive_page_witness": 153,
+        "registered_amendment_witness": 3
+      }
+    },
+    "4": {
+      "canons": 420,
+      "first_canon": 834,
+      "last_canon": 1253,
+      "provisions": 741,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "9d3329708ee30807d2eea4163d9400cf530aaeaec6f06f2eb5ea4012b95d2576",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 741,
+        "lean_verified_correspondence_certificates": 1752,
+        "numeric_threshold_definition_mappings": 15,
+        "proof_candidates": 1752,
+        "provision_declaration_mappings": 1817,
+        "provisions_with_definition_mapping": 575,
+        "provisions_with_rule_mapping": 741,
+        "provisions_with_theorem_mapping": 741,
+        "solver_checked_provision_declaration_rows": 1817,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 1752,
+      "version_tracks": {
+        "pinned_archive_page_witness": 724,
+        "registered_amendment_witness": 17
+      }
+    },
+    "5": {
+      "canons": 57,
+      "first_canon": 1254,
+      "last_canon": 1310,
+      "provisions": 120,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "5be86e7f3e08e41d4815f46e76f77ce46cec02a4e4ba1080f6cdee9d14aefab2",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 120,
+        "lean_verified_correspondence_certificates": 237,
+        "numeric_threshold_definition_mappings": 1,
+        "proof_candidates": 237,
+        "provision_declaration_mappings": 280,
+        "provisions_with_definition_mapping": 115,
+        "provisions_with_rule_mapping": 120,
+        "provisions_with_theorem_mapping": 120,
+        "solver_checked_provision_declaration_rows": 280,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 237,
+      "version_tracks": {
+        "archived_edition_witness": 114,
+        "registered_amendment_witness": 6
+      }
+    },
+    "6": {
+      "canons": 89,
+      "first_canon": 1311,
+      "last_canon": 1399,
+      "provisions": 462,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "2b3c3dd5fc1fe1176943e74d58cfc833ba8a754ee0f434f9b5942723504b210e",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 462,
+        "lean_verified_correspondence_certificates": 863,
+        "numeric_threshold_definition_mappings": 23,
+        "proof_candidates": 863,
+        "provision_declaration_mappings": 1172,
+        "provisions_with_definition_mapping": 322,
+        "provisions_with_rule_mapping": 462,
+        "provisions_with_theorem_mapping": 460,
+        "solver_checked_provision_declaration_rows": 1172,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 863,
+      "version_tracks": {
+        "pinned_1983_archive_witness": 201,
+        "registered_2021_replacement_witness": 261
+      }
+    },
+    "7": {
+      "canons": 353,
+      "first_canon": 1400,
+      "last_canon": 1752,
+      "provisions": 786,
+      "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+      "source_inventory_sha256": "67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888",
+      "source_mapping_coverage": {
+        "eligible_completed_provisions": 786,
+        "lean_verified_correspondence_certificates": 1057,
+        "numeric_threshold_definition_mappings": 47,
+        "proof_candidates": 1057,
+        "provision_declaration_mappings": 1200,
+        "provisions_with_definition_mapping": 0,
+        "provisions_with_rule_mapping": 786,
+        "provisions_with_theorem_mapping": 786,
+        "solver_checked_provision_declaration_rows": 1200,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "synthetic_fixture_rules": 0,
+      "typed_solver_rules": 1057,
+      "version_tracks": {
+        "pinned_archive_page_witness": 727,
+        "registered_amendment_witness": 59
+      }
+    }
+  },
+  "snapshot": {
+    "files": {
+      "latin_witness.json": {
+        "matches_current_source": true,
+        "sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39",
+        "source": "data/processed/reconciled-candidate-inventory.json"
+      },
+      "stage4_coverage.json": {
+        "matches_current_source": false,
+        "sha256": "13d470899f8e713bfdeeca4251e98b89926a9b23584e90d394bfa04dc171d879",
+        "source": "review/stage4/coverage.json"
+      }
+    },
+    "snapshot_id": "book1-stage8-baseline-2026-12-18",
+    "source_certification": "unreviewed; exact local byte snapshot only"
+  },
+  "solver_findings": {
+    "boundary_sweep": {
+      "cases": [
+        {
+          "domain_status": "in_domain",
+          "query": {
+            "negation_satisfiable": "sat",
+            "satisfiable": "unsat"
+          },
+          "solver_status": "sat",
+          "status": "conditional_sensitivity_case",
+          "value": 0,
+          "witness": null
+        },
+        {
+          "domain_status": "in_domain",
+          "query": {
+            "negation_satisfiable": "sat",
+            "satisfiable": "sat"
+          },
+          "solver_status": "sat",
+          "status": "conditional_sensitivity_case",
+          "value": 1,
+          "witness": {
+            "electorate": 1,
+            "votes": 1,
+            "winner": true
+          }
+        },
+        {
+          "domain_status": "in_domain",
+          "query": {
+            "negation_satisfiable": "sat",
+            "satisfiable": "sat"
+          },
+          "solver_status": "sat",
+          "status": "conditional_sensitivity_case",
+          "value": 2,
+          "witness": {
+            "electorate": 2,
+            "votes": 2,
+            "winner": true
+          }
+        },
+        {
+          "domain_status": "in_domain",
+          "query": {
+            "negation_satisfiable": "sat",
+            "satisfiable": "sat"
+          },
+          "solver_status": "sat",
+          "status": "conditional_sensitivity_case",
+          "value": 3,
+          "witness": {
+            "electorate": 3,
+            "votes": 3,
+            "winner": true
+          }
+        }
+      ],
+      "limitations": "finite supplied values only; generated interventions are assumptions",
+      "variable": "votes"
+    },
+    "conditional_implication": {
+      "epistemic_status": "conditional solver result; not Lean proof or legal conclusion",
+      "implication": "entailed_under_explicit_premises",
+      "premises": [
+        "scenario evidence/rules",
+        "antecedent"
+      ],
+      "solver_status": "unsat"
+    },
+    "contradictory_deontic_demo": [
+      {
+        "act": "X",
+        "caveat": "tagging and premises are supplied; no legal conflict is inferred",
+        "model": {
+          "act": true
+        },
+        "rules": [
+          "fixture-obligation",
+          "fixture-prohibition"
+        ],
+        "status": "conditional_joint_satisfiability"
+      }
+    ],
+    "dependency_diagnostic": {
+      "accepted_prerequisite_edges": 2,
+      "circular_prerequisites": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "excluded_edges": "citations, constant uses, and unreviewed claims are omitted",
+      "reachable": [
+        "A",
+        "B"
+      ],
+      "reachable_dead_ends": [
+        "A",
+        "B"
+      ]
+    },
+    "majority_boundary": {
+      "electorate": 3,
+      "query": {
+        "active_evidence": [
+          "nonnegative-votes",
+          "electorate-positive",
+          "votes-bounded",
+          "fixed-counts"
+        ],
+        "active_rules": [
+          "winner-requires-majority"
+        ],
+        "epistemic_status": "solver_outcome_only; not legal validation",
+        "model": {
+          "electorate": 3,
+          "votes": 2,
+          "winner": true
+        },
+        "query": {
+          "negation_satisfiable": "unsat",
+          "satisfiable": "sat"
+        },
+        "query_witness": {
+          "electorate": 3,
+          "votes": 2,
+          "winner": true
+        },
+        "rule_definitions": [],
+        "scenario_id": "book1-majority-boundary",
+        "solver": "5.5.0",
+        "solver_status": "sat",
+        "unsupported_rules": []
+      },
+      "votes": 2
+    },
+    "redundancy_implications": [],
+    "scenario": {
+      "active_evidence": [
+        "nonnegative-votes",
+        "electorate-positive",
+        "votes-bounded"
+      ],
+      "active_rules": [
+        "winner-requires-majority"
+      ],
+      "counterexample": {
+        "electorate": 1,
+        "votes": 0,
+        "winner": false
+      },
+      "epistemic_status": "solver_outcome_only; not legal validation",
+      "model": {
+        "electorate": 1,
+        "votes": 1,
+        "winner": true
+      },
+      "query": {
+        "negation_satisfiable": "sat",
+        "satisfiable": "sat"
+      },
+      "query_witness": {
+        "electorate": 1,
+        "votes": 0,
+        "winner": true
+      },
+      "rule_definitions": [],
+      "scenario_id": "book1-majority-boundary",
+      "solver": "5.5.0",
+      "solver_status": "sat",
+      "unsupported_rules": []
+    }
+  },
+  "source_mapping_checkpoint": {
+    "coverage": {
+      "abstained_declarations": 308,
+      "abstention_reasons": {
+        "existential quantification is outside the supported fragment": 154,
+        "no_elaborated_definition_export": 50,
+        "no_renderable_correspondence_certificate": 1,
+        "theorem result depends on a proof value": 3,
+        "universal quantification over data is outside the supported fragment": 100
+      },
+      "certificate_file": "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean",
+      "eligible_completed_provisions": 3770,
+      "extracted_book7_theorem_types": 1057,
+      "extracted_prop_definitions": 2903,
+      "extracted_stage4_linked_theorems": 4015,
+      "lean_compilation": "passed",
+      "lean_verified_correspondence_certificates": 7245,
+      "lean_verified_numeric_translation_certificates": 223,
+      "legislative_certification": "none",
+      "mapped_book7_theorems": 1057,
+      "mapped_definitions": 2268,
+      "mapped_stage4_theorem_schemas": 3920,
+      "mapped_theorem_rule_schemas": 4977,
+      "mapping_semantics": "source-linked definitions and theorem rule schemas; never asserted as facts; opaque atoms stay unknown and every SAT model is an abstraction witness",
+      "numeric_threshold_definition_mappings": 223,
+      "per_book": {
+        "1": {
+          "eligible_completed_provisions": 378,
+          "lean_verified_correspondence_certificates": 1063,
+          "numeric_threshold_definition_mappings": 113,
+          "proof_candidates": 1063,
+          "provision_declaration_mappings": 1117,
+          "provisions_with_definition_mapping": 193,
+          "provisions_with_rule_mapping": 378,
+          "provisions_with_theorem_mapping": 373,
+          "solver_checked_provision_declaration_rows": 1117,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "2": {
+          "eligible_completed_provisions": 1127,
+          "lean_verified_correspondence_certificates": 2011,
+          "numeric_threshold_definition_mappings": 24,
+          "proof_candidates": 2011,
+          "provision_declaration_mappings": 2309,
+          "provisions_with_definition_mapping": 1096,
+          "provisions_with_rule_mapping": 1127,
+          "provisions_with_theorem_mapping": 1125,
+          "solver_checked_provision_declaration_rows": 2309,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "3": {
+          "eligible_completed_provisions": 156,
+          "lean_verified_correspondence_certificates": 264,
+          "numeric_threshold_definition_mappings": 0,
+          "proof_candidates": 264,
+          "provision_declaration_mappings": 332,
+          "provisions_with_definition_mapping": 156,
+          "provisions_with_rule_mapping": 156,
+          "provisions_with_theorem_mapping": 156,
+          "solver_checked_provision_declaration_rows": 332,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "4": {
+          "eligible_completed_provisions": 741,
+          "lean_verified_correspondence_certificates": 1752,
+          "numeric_threshold_definition_mappings": 15,
+          "proof_candidates": 1752,
+          "provision_declaration_mappings": 1817,
+          "provisions_with_definition_mapping": 575,
+          "provisions_with_rule_mapping": 741,
+          "provisions_with_theorem_mapping": 741,
+          "solver_checked_provision_declaration_rows": 1817,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "5": {
+          "eligible_completed_provisions": 120,
+          "lean_verified_correspondence_certificates": 237,
+          "numeric_threshold_definition_mappings": 1,
+          "proof_candidates": 237,
+          "provision_declaration_mappings": 280,
+          "provisions_with_definition_mapping": 115,
+          "provisions_with_rule_mapping": 120,
+          "provisions_with_theorem_mapping": 120,
+          "solver_checked_provision_declaration_rows": 280,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "6": {
+          "eligible_completed_provisions": 462,
+          "lean_verified_correspondence_certificates": 863,
+          "numeric_threshold_definition_mappings": 23,
+          "proof_candidates": 863,
+          "provision_declaration_mappings": 1172,
+          "provisions_with_definition_mapping": 322,
+          "provisions_with_rule_mapping": 462,
+          "provisions_with_theorem_mapping": 460,
+          "solver_checked_provision_declaration_rows": 1172,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        },
+        "7": {
+          "eligible_completed_provisions": 786,
+          "lean_verified_correspondence_certificates": 1057,
+          "numeric_threshold_definition_mappings": 47,
+          "proof_candidates": 1057,
+          "provision_declaration_mappings": 1200,
+          "provisions_with_definition_mapping": 0,
+          "provisions_with_rule_mapping": 786,
+          "provisions_with_theorem_mapping": 786,
+          "solver_checked_provision_declaration_rows": 1200,
+          "unlinked_eligible_provisions": 0,
+          "unmapped_eligible_provisions": 0
+        }
+      },
+      "proof_verification": "Lean kernel compilation of generated certificates; does not verify source transcription or legal interpretation",
+      "provisions_with_rule_mapping": 3770,
+      "rendered_lean_correspondence_certificates": 7245,
+      "solver_compiled_mappings": 7245,
+      "solver_sat_checked_definition_mappings": 7245,
+      "solver_unsat_definition_mappings": 0,
+      "total_mapped_rules": 7245,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "formula_artifact_sha256": "512ae78dfcb4ffbebf5e94de227c965a4bcda0e1da3188b3a41fd56b20b31ad4",
+    "limitation": "cached mapping evidence; rerun extraction and mapping after source changes; certificates remain conditional and do not certify legislation",
+    "path": "research/stage8/results/mapping-coverage.json",
+    "sha256": "1bb8189ae300f8b8b1e82780a91bc8a0c751d5d916f1089d9a6f9f5431386e17"
+  },
+  "supported_fragment": [
+    "typed Bool, Int, finite enum tags",
+    "Boolean and/or/not/implies/iff",
+    "equality/inequality and integer order",
+    "addition/subtraction and multiplication by a literal constant",
+    "if-then-else"
+  ],
+  "supported_fragment_layer": "typed scenario IR; Lean source translation has its own supported fragment and abstentions",
+  "verification_boundary": {
+    "lean": "separate finite certificates under proofs/",
+    "legal": "not established",
+    "solver": "Z3 model finding only"
+  }
+}

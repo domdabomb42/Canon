@@ -1,0 +1,19 @@
+{
+  "coverage_rows": 786,
+  "modules": [
+    "CanonLaw/BookVII/Canon1675.lean",
+    "CanonLaw/BookVII/Canon1677.lean",
+    "CanonLaw/BookVII/Canon1684.lean",
+    "CanonLaw/BookVII/Parallel/Agent1.lean",
+    "CanonLaw/BookVII/Parallel/Agent1Supplement.lean",
+    "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "CanonLaw/BookVII/Parallel/Agent2Supplement.lean",
+    "CanonLaw/BookVII/Parallel/Agent3.lean",
+    "CanonLaw/BookVII/Parallel/Agent3Transfer.lean",
+    "CanonLaw/BookVII/Parallel/Agent4.lean",
+    "CanonLaw/BookVII/ProceduralRules.lean",
+    "CanonLaw/BookVII/SentenceProcedure.lean"
+  ],
+  "unique_theorem_declarations": 1057,
+  "unresolved_links": []
+}

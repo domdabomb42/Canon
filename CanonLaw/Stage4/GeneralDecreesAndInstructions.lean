@@ -44,6 +44,10 @@ inductive AuthorizedToIssueByCanons29and30
 def LawProperByCanon29 (c : LegislativeDecreeCase) : Prop :=
   c.canReceiveLaw c.community ∧ AuthorizedToIssueByCanons29and30 c
 
+theorem canon29_proper_legislative_decree_requires_community_capable_of_receiving_law
+    (c : LegislativeDecreeCase) (proper : LawProperByCanon29 c) :
+    c.canReceiveLaw c.community := proper.1
+
 theorem executive_without_express_grant_cannot_issue_canon29_law
     (c : LegislativeDecreeCase)
     (notLegislator : ¬ c.legislatorFor c.issuer c.community)
@@ -109,9 +113,38 @@ structure ExecutoryDecreeCase where
 def IssuableByCanon31p1 (c : ExecutoryDecreeCase) : Prop :=
   c.executivePower c.issuer ∧ c.withinCompetence c.issuer c.decree.id
 
+theorem executive_power_within_competence_can_issue_executory_decree
+    (c : ExecutoryDecreeCase)
+    (power : c.executivePower c.issuer)
+    (competence : c.withinCompetence c.issuer c.decree.id) :
+    IssuableByCanon31p1 c := ⟨power, competence⟩
+
+theorem outside_competence_blocks_executory_decree_issuance
+    (c : ExecutoryDecreeCase)
+    (outside : ¬ c.withinCompetence c.issuer c.decree.id) :
+    ¬ IssuableByCanon31p1 c :=
+  fun issuance => outside issuance.2
+
 def ForceBeginsByCanon31p2 (c : ExecutoryDecreeCase)
     (t : Instant) : Prop :=
   IssuableByCanon31p1 c ∧ ForceBeginsByCanon8 c.promulgation t
+
+theorem promulgated_executory_decree_begins_with_canon8_term
+    (c : ExecutoryDecreeCase) (t : Instant)
+    (competence : IssuableByCanon31p1 c)
+    (term : ForceBeginsByCanon8 c.promulgation t) :
+    ForceBeginsByCanon31p2 c t :=
+  ⟨competence, term⟩
+
+theorem unpromulgated_executory_decree_has_no_canon31_force
+    (c : ExecutoryDecreeCase) (t : Instant)
+    (unpromulgated : ¬ PromulgatedByCanon8 c.promulgation) :
+    ¬ ForceBeginsByCanon31p2 c t := by
+  intro ⟨_, began⟩
+  have inForce : InForceByCanon8 c.promulgation t :=
+    ⟨t, began, Nat.le_refl _⟩
+  exact unpublished_version_has_no_canon8_force_route
+    c.promulgation unpromulgated t inForce
 
 def ObligedByCanon32 (c : ExecutoryDecreeCase)
     (person : SubjectId) (time : Instant) : Prop :=
@@ -208,6 +241,23 @@ inductive CeasedByCanon34p3 (c : InstructionCase) : Prop where
       c.issuedByOrSuperior act c.issuer →
       c.implicitlyRevokes act c.instruction.id → CeasedByCanon34p3 c
   | lawCeased : c.parentLawCeased c.law → CeasedByCanon34p3 c
+
+theorem parent_law_cessation_ends_instruction_without_revocation
+    (c : InstructionCase)
+    (_noRevocation : c.revocationAct = none)
+    (ceased : c.parentLawCeased c.law) : CeasedByCanon34p3 c :=
+  .lawCeased ceased
+
+theorem instruction_has_no_canon34p3_cessation_without_revocation_or_parent_law_end
+    (c : InstructionCase)
+    (noRevocation : c.revocationAct = none)
+    (lawOperative : ¬ c.parentLawCeased c.law) :
+    ¬ CeasedByCanon34p3 c := by
+  intro cessation
+  cases cessation with
+  | explicit act selected _ _ => rw [noRevocation] at selected; cases selected
+  | implicit act selected _ _ => rw [noRevocation] at selected; cases selected
+  | lawCeased ceased => exact lawOperative ceased
 
 theorem instruction_does_not_bind_nonexecutor
     (c : InstructionCase) (person : SubjectId)

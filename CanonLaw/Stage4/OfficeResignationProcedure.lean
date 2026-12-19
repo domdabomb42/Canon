@@ -125,6 +125,19 @@ theorem acceptance_after_three_months_has_no_canon189_effect
     exact (Nat.not_lt_of_ge within) (late act time selected)
   | communicated _ _ noAcceptance _ _ _ => exact noAcceptance required
 
+theorem identified_timely_acceptance_gives_resignation_effect_under_canon189p3
+    (c : OfficeResignationProcedure) (act : ActId) (time : Instant)
+    (validForm : FormValidByCanon189p1 c)
+    (required : c.acceptanceRequired)
+    (selected : c.acceptance = some (act, time))
+    (competent : c.acceptanceBy act c.provisionAuthority)
+    (ofResignation : c.acceptanceOf act c.resignationAct)
+    (afterResignation : c.resignedAt.tick ≤ time.tick)
+    (withinThreeMonths : time.tick ≤ (c.threeMonthsAfter c.resignedAt).tick) :
+    EffectByCanon189p3 c time :=
+  .accepted act time validForm required selected competent ofResignation
+    afterResignation withinThreeMonths
+
 def RevocableByCanon189p4 (c : OfficeResignationProcedure) : Prop :=
   ∃ act time, c.revocation = some (act, time) ∧
     c.revocationByHolder act c.holder ∧

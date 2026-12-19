@@ -19,6 +19,12 @@
       "detail": "The registered Ad tuendam fidem witness is preserved separately. The registry records a signed date but no certified effective date, complete prior history, or law-in-force status."
     },
     {
+      "id": "canon775_2022_applicability",
+      "status": "open",
+      "source_version_id": "CIC:775:p2:competentias_2022",
+      "detail": "The registered confirmation wording and older archive approval wording have separate models and hash-verified Latin spans. Earlier history, translation alignment, and law-in-force status are not certified."
+    },
+    {
       "id": "canon826_to_838",
       "status": "open",
       "detail": "Canon 826 §1 is modeled as an explicit dependency on applicable canon 838 prescriptions. Their substantive content and version are not inferred by this Book III module."

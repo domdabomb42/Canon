@@ -12,10 +12,10 @@
     "complete_clause_witnesses": 741,
     "partial_clause_witnesses": 0,
     "source_linked_clause_models": 729,
-    "substantive_mapped_theorems": 740,
+    "substantive_mapped_theorems": 742,
     "coverage_rate": 1.0,
-    "stage4_theorem_declarations": 1235,
-    "distinct_mapped_theorems": 1206
+    "stage4_theorem_declarations": 1237,
+    "distinct_mapped_theorems": 1208
   },
   "source_certification": {
     "pinned_hashes_and_spans_verified": true,
@@ -24320,14 +24320,17 @@
       "lean_declarations": [
         "DirectConsanguinityByCanon1091p1",
         "canon1091p1_direct_blood_kinship_uses_validated_genealogy",
-        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route"
+        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route",
+        "canon1091p1_identified_direct_degree_is_positive_and_symmetric"
       ],
       "proved_theorem_declarations": [
         "canon1091p1_direct_blood_kinship_uses_validated_genealogy",
-        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route"
+        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route",
+        "canon1091p1_identified_direct_degree_is_positive_and_symmetric"
       ],
       "substantive_theorem_declarations": [
-        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route"
+        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route",
+        "canon1091p1_identified_direct_degree_is_positive_and_symmetric"
       ],
       "blocker": null
     },
@@ -24374,14 +24377,17 @@
       "lean_declarations": [
         "CollateralConsanguinityByCanon1091p2",
         "canon1091p2_collateral_blood_kinship_is_explicitly_classified",
-        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route"
+        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route",
+        "canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded"
       ],
       "proved_theorem_declarations": [
         "canon1091p2_collateral_blood_kinship_is_explicitly_classified",
-        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route"
+        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route",
+        "canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded"
       ],
       "substantive_theorem_declarations": [
-        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route"
+        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route",
+        "canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded"
       ],
       "blocker": null
     },

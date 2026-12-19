@@ -130,6 +130,23 @@ def CounselRespectedByCanon127p2i2 (c : IndividualConsultCase) : Prop :=
     (∃ p, p ∈ c.persons ∧ c.opposesAct c.act.id p) →
     c.overridingReason c.act.id c.superior
 
+theorem all_required_consents_supply_canon127_individual_condition
+    (c : IndividualConsultCase) (consent : c.kind = .consent)
+    (responses : ∀ p, p ∈ c.persons →
+      c.soughtConsent c.act.id p ∧ c.consented c.act.id p) :
+    IndividualValidityConditionByCanon127p2 c := by
+  unfold IndividualValidityConditionByCanon127p2
+  rw [consent]
+  exact responses
+
+theorem hearing_each_required_counsellor_supplies_canon127_condition
+    (c : IndividualConsultCase) (counsel : c.kind = .counsel)
+    (heard : ∀ p, p ∈ c.persons → c.heardCounsel c.act.id p) :
+    IndividualValidityConditionByCanon127p2 c := by
+  unfold IndividualValidityConditionByCanon127p2
+  rw [counsel]
+  exact heard
+
 theorem one_missing_individual_consent_invalidates_canon127_route
     (c : IndividualConsultCase) (consent : c.kind = .consent)
     (p : PhysicalPersonId) (member : p ∈ c.persons)

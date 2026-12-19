@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
+from stage4_missing_amendments import append_missing  # noqa: E402
 
 
 ARCHIVE_MODULES = {
@@ -71,7 +72,7 @@ DECLARATIONS = {
     (774, "p1"): ["SharedCatechesisResponsibility", "catechesis_is_shared_but_remains_under_legitimate_authority"],
     (774, "p2"): ["ParentCatechesisResponsibility", "parents_are_primary_catechesis_agents_for_children_in_care"],
     (775, "p1"): ["DiocesanCatecheticalNorms", "diocesan_bishop_issues_catechesis_norms"],
-    (775, "p2"): ["ConferenceCatechismProvision", "conference_catechism_remains_a_conference_provision"],
+    (775, "p2"): ["ConferenceCatechismProvisionArchive", "archived_conference_catechism_requires_prior_approval"],
     (775, "p3"): ["ConferenceCatecheticalOfficeProvision", "conference_catechetical_office_is_a_distinct_provision"],
     (776, "main"): ["ParishCatechesisProgram", "parish_program_covers_postcommunion_and_accessible_formation"],
     (777, "main"): ["ParishCatechesisProgram", "parish_program_covers_postcommunion_and_accessible_formation"],
@@ -359,6 +360,8 @@ def build() -> dict:
             "blocker": None if VERSIONED_DECLARATIONS.get(cid) else "Registered replacement clause lacks a clause-specific Lean mapping.",
         })
 
+    append_missing(rows, 747, 833)
+
     # Every link must resolve against source and Lean declarations.
     for row in rows:
         if row["lean_declarations"]:
@@ -392,8 +395,8 @@ def build() -> dict:
         theorem_names.update(names)
     mapped_theorems = {name for row in rows for name in row.get("proved_theorem_declarations", [])}
     return {
-        "scope": "Book III canons 747-833; archive page clauses and registered c.750 1998 amendment clauses kept as distinct witnesses",
-        "source_certification": "pinned_local_bytes_and_exact_clause_spans_verified; archive consolidation, legal transcription, translation, and law-in-force status not independently certified",
+        "scope": "Book III canons 747-833; archive page clauses and separately registered amendment clauses kept as distinct witnesses",
+        "source_certification": "Archive, c.750, and registered c.775 source slices are hash-verified; legal transcription, translation alignment, and law-in-force status are not certified",
         "structural_reconciliation": {
             "archive_canon_count": len(canon_by_num),
             "archive_clause_witness_count": sum(1 for r in rows if r["version_track"] == "pinned_archive_page_witness"),
@@ -432,6 +435,9 @@ if __name__ == "__main__":
             {"id": "canon750_1998_effective_date", "status": "open",
              "source_version_id": result["structural_reconciliation"]["c750_amendment_witness_id"],
              "detail": "The registered Ad tuendam fidem witness is preserved separately. The registry records a signed date but no certified effective date, complete prior history, or law-in-force status."},
+            {"id": "canon775_2022_applicability", "status": "open",
+             "source_version_id": "CIC:775:p2:competentias_2022",
+             "detail": "The registered confirmation wording and older archive approval wording have separate models and hash-verified Latin spans. Earlier history, translation alignment, and law-in-force status are not certified."},
             {"id": "canon826_to_838", "status": "open",
              "detail": "Canon 826 §1 is modeled as an explicit dependency on applicable canon 838 prescriptions. Their substantive content and version are not inferred by this Book III module."},
             {"id": "independent_legal_review", "status": "open",
@@ -444,7 +450,7 @@ if __name__ == "__main__":
     audit_result = read("results/proof_dependencies.json") if (ROOT / "results/proof_dependencies.json").exists() else {}
     progress = f"""# Stage 4D Book III progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Completed dependency-aware batches
 
@@ -460,6 +466,7 @@ Each batch received a targeted Lean build. The c.826 §1 cross-reference is an e
 - Canons in scope: {result['structural_reconciliation']['archive_canon_count']} (747–833).
 - Pinned archive clause witnesses: {result['structural_reconciliation']['archive_clause_witness_count']}.
 - Separately retained 1998 canon 750 amendment witnesses: {result['structural_reconciliation']['registered_c750_amendment_clause_count']}.
+- Separately retained 2022 canon 775 amendment witness: 1, with a distinct confirmation model and hash-verified registered Latin slice. The archive approval model remains separate.
 - Total versioned clause witnesses: {result['structural_reconciliation']['versioned_witness_count']}.
 - Mathematical coverage relative to the identified witness text: {cov['complete_clause_witnesses']}/{result['structural_reconciliation']['versioned_witness_count']} ({cov['coverage_rate']:.1%}).
 - Partial mathematical witnesses: {cov['partial_clause_witnesses']}.
@@ -474,7 +481,7 @@ Each archive clause span is located uniquely in pinned local source bytes; sourc
 
 - Full `lake build`: passed.
 - Proof-dependency audit: passed ({audit_result.get('declaration_count', 'pending')} declarations, {audit_result.get('theorem_count', 'pending')} theorems, {len(audit_result.get('violations', [])) if audit_result else 'pending'} violations).
-- Full regression suite: passed (78 tests).
+- Full regression results are recorded in `review/stage4/final-completion-progress.md`.
 
 ## Open certification work
 

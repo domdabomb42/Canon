@@ -1,0 +1,16 @@
+{
+  "files": {
+    "latin_witness.json": {
+      "matches_current_source": true,
+      "sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39",
+      "source": "data/processed/reconciled-candidate-inventory.json"
+    },
+    "stage4_coverage.json": {
+      "matches_current_source": false,
+      "sha256": "13d470899f8e713bfdeeca4251e98b89926a9b23584e90d394bfa04dc171d879",
+      "source": "review/stage4/coverage.json"
+    }
+  },
+  "snapshot_id": "book1-stage8-baseline-2026-12-18",
+  "source_certification": "unreviewed; exact local byte snapshot only"
+}

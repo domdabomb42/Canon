@@ -1,0 +1,1176 @@
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:739:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:740:5: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:770:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:771:5: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:772:5: warning: Variable name `instrument` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instrument
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:773:5: warning: Variable name `event` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _event
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:2898:69: warning: Variable name `word` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _word
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:3777:5: warning: Variable name `matter` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _matter
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:3859:5: warning: Variable name `matter` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _matter
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4011:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4015:5: warning: Variable name `document` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _document
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4021:5: warning: Variable name `h_nat_term_db5704b0900a7abe` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_db5704b0900a7abe
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4029:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4033:5: warning: Variable name `document` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _document
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4035:5: warning: Variable name `h_nat_term_8a7dc34f10b8ee59` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8a7dc34f10b8ee59
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4666:7: warning: Variable name `val` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _val
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:4953:2: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:5510:5: warning: Variable name `h_nat_term_a86e8311ca1e43dc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a86e8311ca1e43dc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:5536:5: warning: Variable name `h_nat_term_a96dc0673b4bd49f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a96dc0673b4bd49f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:6163:73: warning: Variable name `place` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _place
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:6164:73: warning: Variable name `thing` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _thing
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:7607:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:7608:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9016:5: warning: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9017:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9018:5: warning: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9019:5: warning: Variable name `kind` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _kind
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9134:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9135:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9136:5: warning: Variable name `relative` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _relative
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9137:5: warning: Variable name `kind` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _kind
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9453:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9491:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9528:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:9558:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:10260:5: warning: Variable name `h_nat_term_28ac9f37b381c553` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_28ac9f37b381c553
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:10264:5: warning: Variable name `h_nat_term_99b39c88a93a7101` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_99b39c88a93a7101
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:10277:5: warning: Variable name `h_nat_term_03938b68622824ec` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_03938b68622824ec
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:10281:5: warning: Variable name `h_nat_term_48d6b4a09dbb5d38` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_48d6b4a09dbb5d38
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:12461:5: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:12528:5: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:12897:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:12898:5: warning: Variable name `elect` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _elect
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:12899:5: warning: Variable name `accept` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _accept
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:13258:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14052:5: warning: Variable name `h_nat_term_e7874d498101dc4d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_e7874d498101dc4d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14094:5: warning: Variable name `h_nat_term_f5913898f37e9e8f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_f5913898f37e9e8f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14203:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14312:5: warning: Variable name `h_nat_term_ba4d725cb518275d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_ba4d725cb518275d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14328:5: warning: Variable name `h_nat_term_44c439d73d8b0057` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_44c439d73d8b0057
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14330:5: warning: Variable name `h_nat_term_b1b1755700ddb7bc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b1b1755700ddb7bc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14807:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14812:5: warning: Variable name `h_nat_term_5936e930c43d022e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_5936e930c43d022e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14823:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14826:5: warning: Variable name `h_nat_term_44c439d73d8b0057` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_44c439d73d8b0057
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:14830:5: warning: Variable name `h_nat_term_80c9610eafa0619b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_80c9610eafa0619b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15090:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15091:5: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15092:5: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15133:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15171:5: warning: Variable name `h_nat_term_8d33704b6b4f3293` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8d33704b6b4f3293
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15173:5: warning: Variable name `h_nat_term_a8b36e273dfc71aa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a8b36e273dfc71aa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15175:5: warning: Variable name `h_nat_term_b8250724e6faa5c0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b8250724e6faa5c0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15190:5: warning: Variable name `h_nat_term_2d6fa88f13aacbaa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_2d6fa88f13aacbaa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15192:5: warning: Variable name `h_nat_term_8d33704b6b4f3293` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8d33704b6b4f3293
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15196:5: warning: Variable name `h_nat_term_b8250724e6faa5c0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b8250724e6faa5c0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15211:5: warning: Variable name `h_nat_term_2d6fa88f13aacbaa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_2d6fa88f13aacbaa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15215:5: warning: Variable name `h_nat_term_a8b36e273dfc71aa` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a8b36e273dfc71aa
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15914:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:15964:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16322:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16324:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16326:5: warning: Variable name `event` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _event
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16331:5: warning: Variable name `h_nat_term_71e4b553c71ff6a2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_71e4b553c71ff6a2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16341:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16343:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16345:5: warning: Variable name `event` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _event
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16348:5: warning: Variable name `h_nat_term_254ea8254d218673` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_254ea8254d218673
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:16752:5: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17006:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17011:5: warning: Variable name `h_nat_term_200c540e61b0f29a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_200c540e61b0f29a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17024:5: warning: Variable name `act` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _act
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17027:5: warning: Variable name `h_nat_term_019e099f56186ec1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_019e099f56186ec1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17249:5: warning: Variable name `h_nat_term_5ee070b1b9e109d1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_5ee070b1b9e109d1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17274:5: warning: Variable name `h_nat_term_769bec1f2bba0c03` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_769bec1f2bba0c03
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17696:5: warning: Variable name `event` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _event
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:17904:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18010:5: warning: Variable name `h_nat_term_3266cac6d2dea6fd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_3266cac6d2dea6fd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18039:5: warning: Variable name `h_nat_term_b16cb6a24d53f993` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b16cb6a24d53f993
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18093:5: warning: Variable name `h_nat_term_3266cac6d2dea6fd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_3266cac6d2dea6fd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18124:5: warning: Variable name `h_nat_term_b16cb6a24d53f993` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b16cb6a24d53f993
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18848:5: warning: Variable name `h_nat_term_a256731845f8b7a5` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a256731845f8b7a5
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18876:5: warning: Variable name `h_nat_term_29367e7c67db9ec1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_29367e7c67db9ec1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18882:5: warning: Variable name `h_nat_term_a2c05a15f1c8abd0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a2c05a15f1c8abd0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18897:5: warning: Variable name `h_nat_term_29367e7c67db9ec1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_29367e7c67db9ec1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18901:5: warning: Variable name `h_nat_term_9b6b367bf9f5b4eb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_9b6b367bf9f5b4eb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18925:5: warning: Variable name `h_nat_term_9b6b367bf9f5b4eb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_9b6b367bf9f5b4eb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18972:5: warning: Variable name `h_nat_term_a2c05a15f1c8abd0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a2c05a15f1c8abd0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:18993:5: warning: Variable name `h_nat_term_9b6b367bf9f5b4eb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_9b6b367bf9f5b4eb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19034:5: warning: Variable name `h_nat_term_7196f544e9483e93` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_7196f544e9483e93
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19037:5: warning: Variable name `h_nat_term_7e5ba8c05a00a9df` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_7e5ba8c05a00a9df
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19122:5: warning: Variable name `h_nat_term_b3a396ed2bf29cdf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b3a396ed2bf29cdf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19124:5: warning: Variable name `h_nat_term_fc03a5f5eb50539f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_fc03a5f5eb50539f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19182:5: warning: Variable name `h_nat_term_3a5e842aabe0bbdf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_3a5e842aabe0bbdf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19184:5: warning: Variable name `h_nat_term_95fe05a5e2d94b1e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_95fe05a5e2d94b1e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19190:5: warning: Variable name `h_nat_term_aa336e94ea946814` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_aa336e94ea946814
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19192:5: warning: Variable name `h_nat_term_de27112d020d4a3d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_de27112d020d4a3d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19211:5: warning: Variable name `h_nat_term_95fe05a5e2d94b1e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_95fe05a5e2d94b1e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19217:5: warning: Variable name `h_nat_term_aa336e94ea946814` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_aa336e94ea946814
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19240:5: warning: Variable name `h_nat_term_3a5e842aabe0bbdf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_3a5e842aabe0bbdf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19250:5: warning: Variable name `h_nat_term_de27112d020d4a3d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_de27112d020d4a3d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19305:5: warning: Variable name `h_nat_term_7c2467fe3b1ad1c9` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_7c2467fe3b1ad1c9
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:19333:5: warning: Variable name `h_nat_term_9b6b367bf9f5b4eb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_9b6b367bf9f5b4eb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21816:5: warning: Variable name `h_nat_term_848d5c6fe24abfc7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_848d5c6fe24abfc7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21818:5: warning: Variable name `h_nat_term_8b5594f264877da0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8b5594f264877da0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21844:5: warning: Variable name `h_nat_term_848d5c6fe24abfc7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_848d5c6fe24abfc7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21846:5: warning: Variable name `h_nat_term_8b5594f264877da0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8b5594f264877da0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21860:5: warning: Variable name `h_nat_term_8b5594f264877da0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_8b5594f264877da0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21862:5: warning: Variable name `h_nat_term_b208ca94e689aa00` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b208ca94e689aa00
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21872:5: warning: Variable name `h_nat_term_848d5c6fe24abfc7` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_848d5c6fe24abfc7
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:21876:5: warning: Variable name `h_nat_term_b208ca94e689aa00` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b208ca94e689aa00
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:35960:5: warning: Variable name `h_nat_term_c73e0d03ede83643` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_c73e0d03ede83643
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42806:5: warning: Variable name `apostasy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _apostasy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42807:5: warning: Variable name `marriageAttempt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _marriageAttempt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42808:5: warning: Variable name `illegitimateAbsence` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _illegitimateAbsence
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42809:5: warning: Variable name `unlocatable` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _unlocatable
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42865:5: warning: Variable name `apostasy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _apostasy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42866:5: warning: Variable name `marriageAttempt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _marriageAttempt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42867:5: warning: Variable name `illegitimateAbsence` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _illegitimateAbsence
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:42868:5: warning: Variable name `unlocatable` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _unlocatable
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43028:5: warning: Variable name `firstWarning` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _firstWarning
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43029:5: warning: Variable name `causeCommunicated` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _causeCommunicated
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43030:5: warning: Variable name `threat` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _threat
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43031:5: warning: Variable name `defense` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _defense
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43032:5: warning: Variable name `firstIneffective` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _firstIneffective
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43033:5: warning: Variable name `secondWarning` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _secondWarning
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43065:5: warning: Variable name `secondIneffective` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _secondIneffective
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43066:5: warning: Variable name `councilFindsIncorrigibility` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _councilFindsIncorrigibility
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43067:5: warning: Variable name `defensesInsufficient` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _defensesInsufficient
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43069:5: warning: Variable name `actsForwarded` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actsForwarded
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43107:5: warning: Variable name `reviewed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reviewed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43108:5: warning: Variable name `secretBallotDecision` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _secretBallotDecision
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43109:5: warning: Variable name `reasonedDecree` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reasonedDecree
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43145:5: warning: Variable name `notified` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notified
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43146:5: warning: Variable name `rightIndicated` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rightIndicated
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43147:5: warning: Variable name `noCanon1734Petition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noCanon1734Petition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43149:5: warning: Variable name `filedInTerm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _filedInTerm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:43150:5: warning: Variable name `suspensive` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _suspensive
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:45765:5: warning: Variable name `notified` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notified
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:45766:5: warning: Variable name `rightIndicated` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rightIndicated
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:45768:5: warning: Variable name `filedInTerm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _filedInTerm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:45769:5: warning: Variable name `suspensive` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _suspensive
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:49074:2: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:49074:5: warning: Variable name `x_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:51560:5: warning: Variable name `h_atom_7d1a3ae08d376d68` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_atom_7d1a3ae08d376d68
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:61467:5: warning: Variable name `h_nat_term_1de9b5d4f177c32e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_1de9b5d4f177c32e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:61480:5: warning: Variable name `h_nat_term_92df4af6d8f6b872` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_92df4af6d8f6b872
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:61693:5: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:61714:5: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:61720:5: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74592:5: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74687:78: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74689:74: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74691:78: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74696:2: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:74696:79: warning: Variable name `x_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:75478:59: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:75481:59: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:75505:2: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:75505:5: warning: Variable name `x_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:75505:10: warning: Variable name `x_2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:79652:59: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:79655:59: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:79675:2: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:79675:5: warning: Variable name `x_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:79675:10: warning: Variable name `x_2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x_2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:83989:5: warning: Variable name `singleJudge` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _singleJudge
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:83991:5: warning: Variable name `reputation` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reputation
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:84010:5: warning: Variable name `cause` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cause
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:86724:5: warning: Variable name `impediment` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _impediment
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:86803:5: warning: Variable name `h_nat_term_b95f1a808fcdc72b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_b95f1a808fcdc72b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:86805:5: warning: Variable name `h_nat_term_d36872bdfa450eba` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_d36872bdfa450eba
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:86816:5: warning: Variable name `h_nat_term_83719ee27424691b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_83719ee27424691b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:86818:5: warning: Variable name `h_nat_term_919b14482ae51f70` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_919b14482ae51f70
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:88344:5: warning: Variable name `h_nat_term_a8e4deaee4c9eabc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_a8e4deaee4c9eabc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:88353:5: warning: Variable name `h_nat_term_9a4b3e4f5c017d60` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_9a4b3e4f5c017d60
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:89337:5: warning: Variable name `extended` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _extended
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:89338:5: warning: Variable name `withinExtension` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _withinExtension
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90275:5: warning: Variable name `h_nat_term_e8f18f06a38491eb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_e8f18f06a38491eb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90284:5: warning: Variable name `h_nat_term_c22d031ccce49f62` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_c22d031ccce49f62
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90408:5: warning: Variable name `h_nat_term_f2111d421f50b288` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_f2111d421f50b288
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90417:5: warning: Variable name `h_nat_term_335608ca7701a718` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_nat_term_335608ca7701a718
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90886:5: warning: Variable name `cleric` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cleric
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:90950:5: warning: Variable name `cleric` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cleric
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:94152:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\jklus\Downloads\APCSA Code\Canon\research\stage8\generated\LeanCorrespondenceCertificates.lean:94556:5: warning: Variable name `presider` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _presider
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

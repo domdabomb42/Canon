@@ -189,6 +189,40 @@ theorem unconsented_postulation_revocation_is_unavailable
   rcases permitted.2 with ⟨act, _, _, consent⟩
   exact noConsent act consent
 
+inductive IdentifiedRevocationByCanon182p4 (c : PostulationCase) : Prop where
+  | consented (send : ActId) (time : Instant) (receiver : SubjectId)
+      (act : ActId) :
+      c.submission = some (send, time, receiver) →
+      CorrectRecipientByCanon182p1 c send receiver →
+      c.revocation = some act →
+      c.electorsRevoke act c.postulationAct →
+      c.authorityConsentsToRevocation c.authority act →
+      IdentifiedRevocationByCanon182p4 c
+
+theorem identified_submission_and_consented_revocation_enters_canon182_route
+    (c : PostulationCase) (send : ActId) (time : Instant)
+    (receiver : SubjectId) (act : ActId)
+    (submitted : c.submission = some (send, time, receiver))
+    (recipient : CorrectRecipientByCanon182p1 c send receiver)
+    (selected : c.revocation = some act)
+    (revoked : c.electorsRevoke act c.postulationAct)
+    (consent : c.authorityConsentsToRevocation c.authority act) :
+    IdentifiedRevocationByCanon182p4 c :=
+  .consented send time receiver act submitted recipient selected revoked consent
+
+theorem identified_canon182_revocation_matches_existing_permission
+    (c : PostulationCase) :
+    IdentifiedRevocationByCanon182p4 c ↔ RevocationPermittedByCanon182p4 c := by
+  constructor
+  · intro witness
+    cases witness with
+    | consented send time receiver act submitted recipient selected revoked consent =>
+        exact ⟨⟨send, time, receiver, submitted, recipient⟩,
+          ⟨act, selected, revoked, consent⟩⟩
+  · rintro ⟨⟨send, time, receiver, submitted, recipient⟩,
+      ⟨act, selected, revoked, consent⟩⟩
+    exact .consented send time receiver act submitted recipient selected revoked consent
+
 def NotAdmittedByCanon183p1 (c : PostulationCase) : Prop :=
   ∃ act time, c.decision = some (act, time, .notAdmitted) ∧
     c.decisionBy act c.authority ∧

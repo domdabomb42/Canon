@@ -1,0 +1,215 @@
+"""Add registered amendment witnesses omitted by book-local Stage 4 generators.
+
+This preserves Stage 5's recorded source/version identity. It does not upgrade
+the registered text to an independently verified source span or a theorem.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from stage5_applicability_review import registered_version_rows
+from stage4_book4_coverage import registered_clauses
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# These amendment texts change a condition or add a channel. Their models are
+# separate from the older archive wording even where the same case structure
+# is reused. All four require a verified registered Latin source slice.
+VERSIONED_MODELS = {
+    "CIC:694:main@CIC:694:whole:communis_vita_2019": (
+        "ReligiousDismissal", ["C694AutomaticGround",
+            "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+            "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+            "canon694p3_confirmation_route_depends_on_institute_right"]),
+    "CIC:695:p1@CIC:695:p1:recognitum_2022": (
+        "ReligiousDismissal", ["C695MandatoryDismissal",
+            "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"]),
+    "CIC:699:p2@CIC:699:p2:competentias_2022": (
+        "ReligiousDismissal", ["C699p2RevisedAuthority",
+            "canon699p2_2022_route_uses_major_superior_and_council_consent"]),
+    "CIC:700:main@CIC:700:whole:competentias_2022": (
+        "ReligiousDismissal", ["C700ArchiveRecourse",
+            "canon700_1983_recoursal_term_is_thirty_days"]),
+    "CIC:700:main@CIC:700:whole:expedit_2023": (
+        "ReligiousDismissal", ["C700Recourse",
+            "canon700_2023_recoursal_term_is_ten_days"]),
+    "CIC:729:main@CIC:729:whole:communis_vita_2019": (
+        "ReligiousDismissal", ["C729SocietyDismissalRoute",
+            "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"]),
+    "CIC:111:main@CIC:111:whole:de_concordia_2016": (
+        "BaptismalAscription", ["BaptismalAscriptionCase", "AscribedByCanon111p1",
+            "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+            "SoleCatholicParentCase", "AscribedByCanon111p2",
+            "sole_catholic_father_ascribes_child_to_fathers_church",
+            "sole_catholic_mother_ascribes_child_to_mothers_church",
+            "AdolescentBaptismChoiceCase", "AscribedByCanon111p3Latin",
+            "fourteenth_birthday_allows_identified_choice"]),
+    "CIC:111:p1@CIC:111:whole:de_concordia_2016": (
+        "BaptismalAscription", ["BaptismalAscriptionCase", "AscribedByCanon111p1",
+            "canon111p1_de_concordia_2016_parental_conditions_determine_ascription"]),
+    "CIC:112:main@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "IdentifiedRouteByCanon112p1", "canon112p1_transfer_iff_identified_route",
+            "apostolic_permission_identifies_person_and_target_church",
+            "spouse_declaration_during_marriage_supplies_transfer_route",
+            "child_of_transferred_parent_supplies_transfer_route",
+            "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+            "practice_alone_does_not_supply_transfer_route",
+            "TransferDeclarationCase", "OrdinaryDeclarationFormByCanon112p3",
+            "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
+            "ordinary_declared_transfer_takes_effect_at_declaration",
+            "unrecorded_effective_transfer_violates_register_duty"]),
+    "CIC:686:p1@CIC:686:p1:competentias_2022": (
+        "ReligiousSeparation", ["VoluntaryExclaustrationCase",
+            "CommonOrdinaryExclaustrationConditions",
+            "OrdinaryExclaustrationByCanon686p1Revised2022",
+            "RevisedExtensionOrOverlimitByCanon686p1",
+            "revised_four_year_request_is_new_ordinary_window",
+            "revised_ordinary_exclaustration_excludes_over_five_years",
+            "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+            "revised_extension_needs_reserved_authority",
+            "no_holy_see_or_diocesan_bishop_blocks_reserved_route"]),
+    "CIC:688:p2@CIC:688:p2:competentias_2022": (
+        "ReligiousSeparation", ["TemporaryDepartureIndultCase",
+            "RevisedDeparturePermissionByCanon688p2",
+            "RevisedConfirmationConditionByCanon688p2",
+            "revised_temporary_departure_requires_grave_cause_and_council",
+            "revised_autonomous_monastery_indult_needs_confirmation",
+            "revised_diocesan_nonmonastery_route_differs_from_archive"]),
+    "CIC:111:p2@CIC:111:whole:de_concordia_2016": (
+        "BaptismalAscription", ["SoleCatholicParentCase", "AscribedByCanon111p2",
+            "sole_catholic_father_ascribes_child_to_fathers_church",
+            "sole_catholic_mother_ascribes_child_to_mothers_church",
+            "neither_catholic_parent_has_no_canon111p2_route"]),
+    "CIC:111:p3@CIC:111:whole:de_concordia_2016": (
+        "BaptismalAscription", ["AdolescentBaptismChoiceCase", "AscribedByCanon111p3Latin",
+            "fourteenth_birthday_allows_identified_choice",
+            "thirteen_completed_years_do_not_meet_choice_route"]),
+    "CIC:112:p1i1@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "apostolic_permission_identifies_person_and_target_church"]),
+    "CIC:112:p1@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "IdentifiedRouteByCanon112p1", "canon112p1_transfer_iff_identified_route"]),
+    "CIC:112:p1i2@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "spouse_declaration_during_marriage_supplies_transfer_route",
+            "spouse_declaration_must_target_spouses_church"]),
+    "CIC:112:p1i3@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "child_of_transferred_parent_supplies_transfer_route",
+            "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+            "child_under_fourteen_cannot_use_fourteen_year_return_route",
+            "identified_under_fourteen_child_of_transferred_parent_has_transfer_route",
+            "identified_under_fourteen_mixed_marriage_child_has_transfer_route"]),
+    "CIC:112:p2@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+            "practice_alone_does_not_supply_transfer_route",
+            "mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"]),
+    "CIC:112:p3@CIC:112:whole:de_concordia_2016": (
+        "ChurchAscriptionTransfer", ["TransferDeclarationCase", "OrdinaryDeclarationFormByCanon112p3",
+            "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
+            "ordinary_declared_transfer_takes_effect_at_declaration",
+            "unrecorded_effective_transfer_violates_register_duty"]),
+    "CIC:237:p2@CIC:237:p2:competentias_2022": (
+        "SeminaryFormation", ["InterdiocesanErectionByCanon237p2Revised2022",
+            "revised_interdiocesan_seminary_needs_confirmation_and_statutes"]),
+    "CIC:242:p1@CIC:242:p1:competentias_2022": (
+        "SeminaryFormation", ["FormationProgramByCanon242p1Revised2022",
+            "revised_new_formation_program_circumstances_need_confirmation"]),
+    "CIC:265:main@CIC:265:whole:competentias_2022": (
+        "ClericalIncardination", ["PermittedAttachmentByCanon265Revised2022",
+            "IncardinatedClericByCanon265Revised2022",
+            "revised_cleric_must_have_permitted_canonical_attachment",
+            "revised_association_attachment_requires_apostolic_see_faculty",
+            "revised_association_with_apostolic_faculty_is_permitted_channel"]),
+    "CIC:775:p2@CIC:775:p2:competentias_2022": (
+        "TeachingAuthority", ["ConferenceCatechismProvisionRevised2022",
+            "revised_conference_catechism_requires_prior_confirmation"]),
+}
+
+SOURCE_IDENTICAL_MODEL_REUSE = {
+    stable_id for stable_id in VERSIONED_MODELS
+    if "de_concordia_2016" in stable_id and stable_id not in {
+        "CIC:111:main@CIC:111:whole:de_concordia_2016",
+        "CIC:111:p1@CIC:111:whole:de_concordia_2016",
+        "CIC:112:main@CIC:112:whole:de_concordia_2016",
+    }
+}
+
+
+def append_missing(rows: list[dict], first_canon: int, last_canon: int) -> int:
+    known = {r.get("stable_id") for r in rows}
+    stage5 = json.loads((ROOT / "review/stage5/progress.json").read_text(encoding="utf-8"))
+    assessed_ids = {p["stable_id"] for r in stage5["records"] for p in r["provisions"]}
+    registry = json.loads((ROOT / "data/editions/registry.json").read_text(encoding="utf-8"))
+    versions_by_id = {v["id"]: v for v in json.loads(
+        (ROOT / "data/processed/provision_versions.json").read_text(encoding="utf-8"))}
+    reconciled = {int(c["id"]): {q["id"]: q for q in c["clauses"]}
+        for c in json.loads((ROOT / "data/processed/reconciled-candidate-inventory.json")
+            .read_text(encoding="utf-8"))["canons"]}
+    added = 0
+    for canon, versions in registered_version_rows().items():
+        if not first_canon <= canon <= last_canon:
+            continue
+        for version in versions:
+            stable_id = version["stable_id"]
+            parent_id = f"CIC:{canon}:main@{version['source_version']['id']}"
+            if stable_id in known or (stable_id not in assessed_ids and parent_id not in assessed_ids):
+                continue
+            source_verified = None
+            try:
+                clauses = registered_clauses(versions_by_id[version["source_version"]["id"]],
+                                             registry, include_whole=True)
+                source_verified = next((c for c in clauses if c["clause"] == version["clause"]
+                                        and c["latin_text"] == version["latin_text"]), None)
+            except ValueError:
+                pass
+            reuse = next((r for r in rows if source_verified and r["canon"] == canon
+                and r["clause"] == version["clause"] and r.get("latin_text") == version["latin_text"]
+                and r.get("mathematical_formalization") in ("complete", "complete_relative_to_local_witness")
+                and r.get("proved_theorem_declarations")), None)
+            version_model = VERSIONED_MODELS.get(stable_id) if source_verified else None
+            if version_model and stable_id in SOURCE_IDENTICAL_MODEL_REUSE:
+                local = reconciled[canon][version["clause"]]
+                if local.get("latin_text") != version["latin_text"]:
+                    raise ValueError(f"Registered and local Latin clauses differ: {stable_id}")
+            if version_model:
+                module, names = version_model
+                source = (ROOT / "CanonLaw" / "Stage4" / f"{module}.lean").read_text(encoding="utf-8")
+                declarations = {name: kind for kind, name in re.findall(
+                    r"^[ \t]*(def|theorem|lemma|abbrev|structure|inductive)[ \t\n]+([\w'!?]+)",
+                    source, re.M)}
+                if any(name not in declarations for name in names) or not any(
+                    declarations[name] in ("theorem", "lemma") for name in names):
+                    raise ValueError(f"Version-specific model declaration missing: {stable_id}")
+                version_theorems = [name for name in names if declarations[name] in ("theorem", "lemma")]
+            else:
+                module, names, version_theorems = None, [], []
+            mapped = list(reuse.get("proved_theorem_declarations", [])) if reuse else version_theorems
+            rows.append({**version,
+                "source_witness": source_verified["source_witness"] if source_verified else version["source_witness"],
+                "alignment_status": "registered_translation_unreviewed" if version.get("english_text") else "registered_latin_only",
+                "source_transcription_status": ("registered_whole_witness_slices_and_hash_verified"
+                    if source_verified and version["clause"] == "main" else
+                    "registered_slice_and_clause_hash_verified") if source_verified else
+                    "registered_text_hash_recorded_span_not_independently_verified",
+                "stage5_registered_addition": True,
+                "model_reuse": {"from_stable_id": reuse["stable_id"], "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"}
+                    if reuse else None,
+                "version_specific_model": {"source_version_id": version["source_version"]["id"],
+                    "registered_slice_hash_verified": True} if version_model else None,
+                "legislative_applicability": "not_certified",
+                "independent_legal_interpretation": "not_approved",
+                "mathematical_formalization": "complete" if reuse or version_model else "unstarted",
+                "lean_module": reuse.get("lean_module") if reuse else
+                    f"CanonLaw/Stage4/{module}.lean" if module else None,
+                "lean_declarations": list(reuse.get("lean_declarations", [])) if reuse else names,
+                "proved_theorem_declarations": mapped,
+                "substantive_theorem_declarations": list(reuse.get("substantive_theorem_declarations", mapped)) if reuse else mapped,
+                "blocker": None if reuse or version_model else "Registered amendment witness lacks a version-specific Stage 4 theorem mapping; source, context, and legal scope require review."})
+            known.add(stable_id)
+            added += 1
+    return added

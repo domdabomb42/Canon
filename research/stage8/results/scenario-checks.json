@@ -1,0 +1,112 @@
+{
+  "method": "Z3 on Lean-correspondence-verified formula plus explicit synthetic evidence",
+  "source_rule": "CanonLaw.BookVII.ProceduralRules.canon1400_administrative_act_excludes_ordinary_courts",
+  "source_rule_lean_status": "lean_kernel_verified",
+  "cases": [
+    {
+      "id": "canon1400-positive-alternative",
+      "purpose": "active premise with one disjunctive conclusion branch",
+      "solver_status": "sat",
+      "active_rules": [
+        "4197a2499a61cfdcb764638ff2fa726bd4cd4f9c4ad2474405b37bf64926a9b0"
+      ],
+      "active_evidence": [
+        "canon1400-positive-alternative:atom_e36777ad4e3d134e",
+        "canon1400-positive-alternative:atom_0d43e74a1badfcb6",
+        "canon1400-positive-alternative:atom_8827d0c4ab4ef2d8"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    },
+    {
+      "id": "canon1400-boundary-trigger-absent",
+      "purpose": "conditional boundary: antecedent absent, conclusion unconstrained",
+      "solver_status": "sat",
+      "active_rules": [
+        "4197a2499a61cfdcb764638ff2fa726bd4cd4f9c4ad2474405b37bf64926a9b0"
+      ],
+      "active_evidence": [
+        "canon1400-boundary-trigger-absent:atom_e36777ad4e3d134e",
+        "canon1400-boundary-trigger-absent:atom_0d43e74a1badfcb6",
+        "canon1400-boundary-trigger-absent:atom_8827d0c4ab4ef2d8"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    },
+    {
+      "id": "canon1400-contradictory-evidence",
+      "purpose": "synthetic evidence contradicts the Lean-verified implication schema",
+      "solver_status": "unsat",
+      "active_rules": [
+        "4197a2499a61cfdcb764638ff2fa726bd4cd4f9c4ad2474405b37bf64926a9b0"
+      ],
+      "active_evidence": [
+        "canon1400-contradictory-evidence:atom_e36777ad4e3d134e",
+        "canon1400-contradictory-evidence:atom_0d43e74a1badfcb6",
+        "canon1400-contradictory-evidence:atom_8827d0c4ab4ef2d8"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    },
+    {
+      "id": "exception-scope-fixture",
+      "purpose": "synthetic exception scope preserves conditional duty",
+      "solver_status": "sat",
+      "active_evidence": [
+        "exception-fixture:exception_applies",
+        "exception-fixture:duty"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    }
+  ],
+  "numeric_boundary_cases": [
+    {
+      "votes": 1,
+      "electorate": 2,
+      "predicate_satisfiability": "unsat",
+      "expected": "unsat",
+      "status": "synthetic_boundary_case"
+    },
+    {
+      "votes": 2,
+      "electorate": 3,
+      "predicate_satisfiability": "sat",
+      "expected": "sat",
+      "status": "synthetic_boundary_case"
+    }
+  ],
+  "source_numeric_schema": "CanonLaw.BookVII.ProceduralRules.canon1425_reserved_panel_requires_three_judges",
+  "source_numeric_schema_lean_status": "lean_kernel_verified",
+  "source_numeric_schema_cases": [
+    {
+      "id": "canon1425-count-3",
+      "count": 3,
+      "solver_status": "sat",
+      "expected": "sat",
+      "active_rules": [
+        "bed05988ecae2f4a248a792bd328788a8502d0122890e737902a26850dff79ff"
+      ],
+      "active_evidence": [
+        "canon1425-count-3:atom_b8ec7620999e424f",
+        "canon1425-count-3:input_1"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    },
+    {
+      "id": "canon1425-count-2",
+      "count": 2,
+      "solver_status": "unsat",
+      "expected": "unsat",
+      "active_rules": [
+        "bed05988ecae2f4a248a792bd328788a8502d0122890e737902a26850dff79ff"
+      ],
+      "active_evidence": [
+        "canon1425-count-2:atom_b8ec7620999e424f",
+        "canon1425-count-2:input_1"
+      ],
+      "epistemic_status": "solver_outcome_only; not legal validation"
+    }
+  ],
+  "limitations": [
+    "synthetic assumptions are not external or canonical facts",
+    "opaque atoms are unconstrained except where the fixture explicitly assumes them",
+    "results are solver outcomes, not legal validation"
+  ]
+}

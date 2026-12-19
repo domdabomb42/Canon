@@ -1,22 +1,22 @@
 {
-  "scope": "Book III canons 747-833; archive page clauses and registered c.750 1998 amendment clauses kept as distinct witnesses",
-  "source_certification": "pinned_local_bytes_and_exact_clause_spans_verified; archive consolidation, legal transcription, translation, and law-in-force status not independently certified",
+  "scope": "Book III canons 747-833; archive page clauses and separately registered amendment clauses kept as distinct witnesses",
+  "source_certification": "Archive, c.750, and registered c.775 source slices are hash-verified; legal transcription, translation alignment, and law-in-force status are not certified",
   "structural_reconciliation": {
     "archive_canon_count": 87,
     "archive_clause_witness_count": 153,
     "registered_c750_amendment_clause_count": 2,
-    "versioned_witness_count": 155,
+    "versioned_witness_count": 156,
     "c750_amendment_witness_id": "CIC:750:whole:ad_tuendam_fidem_1998",
     "c750_effective_date_certified": false,
     "archive_and_amendment_text_merged": false,
     "source_inventory_snapshot_verified": false
   },
   "mathematical_coverage": {
-    "complete_clause_witnesses": 155,
+    "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 161,
-    "distinct_theorems_mapped_to_source_witnesses": 135
+    "stage4_module_theorem_declarations": 162,
+    "distinct_theorems_mapped_to_source_witnesses": 136
   },
   "provisions": [
     {
@@ -2484,13 +2484,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "ConferenceCatechismProvision",
-        "conference_catechism_remains_a_conference_provision"
+        "ConferenceCatechismProvisionArchive",
+        "archived_conference_catechism_requires_prior_approval"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "conference_catechism_remains_a_conference_provision"
+        "archived_conference_catechism_requires_prior_approval"
       ]
     },
     {
@@ -8764,6 +8764,62 @@
       "proved_theorem_declarations": [
         "definitive_teaching_requires_firm_assent"
       ]
+    },
+    {
+      "canon": 775,
+      "clause": "p2",
+      "stable_id": "CIC:775:p2@CIC:775:p2:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Episcoporum conferentiae est, si utile videatur, curare, ut catechismi pro suo territorio, praevia Sedis Apostolicae confirmatione, edantur.",
+      "english_text": "If it seems useful, it is for the conference of bishops to take care that catechisms are issued for its territory, with the previous confirmation of the Apostolic See.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 40,
+        "start": 5,
+        "end": 145,
+        "clause_text_sha256": "fd784b5b6d651bc9b10910dda73b30e557c2dfcfad5cda330ae06ea674e049c0",
+        "registered_slice_sha256": "fd784b5b6d651bc9b10910dda73b30e557c2dfcfad5cda330ae06ea674e049c0"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:775:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:775:p2:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
+      "lean_declarations": [
+        "ConferenceCatechismProvisionRevised2022",
+        "revised_conference_catechism_requires_prior_confirmation"
+      ],
+      "proved_theorem_declarations": [
+        "revised_conference_catechism_requires_prior_confirmation"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_conference_catechism_requires_prior_confirmation"
+      ],
+      "blocker": null
     }
   ]
 }

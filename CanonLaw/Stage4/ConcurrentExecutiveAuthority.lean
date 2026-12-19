@@ -211,4 +211,24 @@ theorem collegial_delegates_without_mandate_exception_need_canon119_decision
   · exact False.elim (noOther changed)
   · exact decision
 
+inductive IdentifiedCollegialDecisionByCanon140p2
+    (c : MultipleDelegatesCase) (outcome : Bool) : Prop where
+  | underCanon119 : c.grantTermsSurveyComplete →
+      PresumedStyleByCanon140p3 c = .collegial →
+      c.collegialMeetingOn c.collegialAffair.meeting.college c.affair →
+      ¬ c.mandateChangesCollegialRule →
+      CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2 c.collegialAffair outcome →
+      IdentifiedCollegialDecisionByCanon140p2 c outcome
+
+theorem identified_collegial_outcome_under_unaltered_mandate_uses_canon119
+    (c : MultipleDelegatesCase) (outcome : Bool)
+    (surveyed : c.grantTermsSurveyComplete)
+    (collegial : PresumedStyleByCanon140p3 c = .collegial)
+    (meeting : c.collegialMeetingOn c.collegialAffair.meeting.college c.affair)
+    (unaltered : ¬ c.mandateChangesCollegialRule)
+    (decision : CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2
+      c.collegialAffair outcome) :
+    IdentifiedCollegialDecisionByCanon140p2 c outcome :=
+  .underCanon119 surveyed collegial meeting unaltered decision
+
 end CanonLaw.Stage4.ConcurrentExecutiveAuthority

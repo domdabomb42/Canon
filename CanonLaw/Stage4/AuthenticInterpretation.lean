@@ -28,6 +28,30 @@ inductive AuthenticByCanon16p1
       c.entrustedBy legislator c.issuer c.law →
       AuthenticByCanon16p1 c
 
+theorem legislator_issues_authentic_interpretation
+    (c : AuthenticInterpretationCase)
+    (legislator : c.legislatorOf c.issuer c.law) :
+    AuthenticByCanon16p1 c := .legislator legislator
+
+theorem entrusted_interpreter_issues_authentic_interpretation
+    (c : AuthenticInterpretationCase) (legislator : SubjectId)
+    (authority : c.legislatorOf legislator c.law)
+    (entrusted : c.entrustedBy legislator c.issuer c.law) :
+    AuthenticByCanon16p1 c := .entrusted legislator authority entrusted
+
+theorem interpreter_without_legislative_or_entrusted_power_is_not_authentic
+    (c : AuthenticInterpretationCase)
+    (notLegislator : ¬ c.legislatorOf c.issuer c.law)
+    (noEntrustment : ∀ legislator,
+      c.legislatorOf legislator c.law →
+        ¬ c.entrustedBy legislator c.issuer c.law) :
+    ¬ AuthenticByCanon16p1 c := by
+  intro authentic
+  cases authentic with
+  | legislator authority => exact notLegislator authority
+  | entrusted legislator authority grant =>
+    exact noEntrustment legislator authority grant
+
 inductive InterpretationKind where
   | declaresCertain | restricts | extends | explainsDoubt
   deriving DecidableEq

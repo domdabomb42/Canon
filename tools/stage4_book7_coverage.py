@@ -13,6 +13,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage4_book4_coverage import digest, exact_span, pinned_page, read, registered_clauses, registered_translation
+from reconcile_book7_parallel import assignment_mappings
+from book7_1983_aas_witnesses import build_1983_witnesses
+
+# These offsets were recovered inside the pinned Latin canon spans. They are
+# checked against the pinned page bytes and the recorded clause hashes below.
+RECOVERED_ARCHIVE_SPLITS = {
+    (1572, "maini4"): (53981, 54066, "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e"),
+    (1622, "maini6"): (71208, 71273, "80fcbce7910e47336ab47a7ea8227caae2cc00ed5ccba58215f4e7f9ccb22399"),
+    (1641, "maini4"): (76780, 76863, "083a3a5f221b16e7d99e8270ae81df2364a0a87df41f7a0c032b5254b9407b9a"),
+}
+ORIGINAL_AAS_WITNESSES = build_1983_witnesses()
 
 
 def build() -> dict:
@@ -31,7 +42,11 @@ def build() -> dict:
             r"^[ \t]*(def|abbrev|structure|inductive|theorem|lemma)[ \t\n]+([\w'!?]+)",
             path.read_text(encoding="utf-8"), re.M)}
     special_paths = [ROOT / "CanonLaw/BookVII/ProceduralRules.lean",
-                     ROOT / "CanonLaw/BookVII/SentenceProcedure.lean"]
+                     ROOT / "CanonLaw/BookVII/SentenceProcedure.lean",
+                     ROOT / "CanonLaw/BookVII/Parallel/Agent4.lean",
+                     ROOT / "CanonLaw/BookVII/Canon1675.lean",
+                     ROOT / "CanonLaw/BookVII/Canon1677.lean",
+                     ROOT / "CanonLaw/BookVII/Canon1684.lean"]
     special_declaration_paths: dict[str, str] = {}
     for path in special_paths:
         for _, name in re.findall(
@@ -39,7 +54,14 @@ def build() -> dict:
             path.read_text(encoding="utf-8"), re.M):
             special_declaration_paths[name] = path.relative_to(ROOT).as_posix()
     special_decls = set(special_declaration_paths)
+    parallel_mappings = assignment_mappings()
     clause_models = {
+        (1675, "p1"): ["canon1675p1_1983_postmortem_challenge_bar_requires_all_three_conditions"],
+        (1675, "p2"): ["canon1675p2_1983_pending_case_death_routes_to_canon1518"],
+        (1677, "p3"): ["canon1677p3_1983_doubt_formula_requires_question_and_challenged_ground"],
+        (1677, "p4"): ["canon1677p4_1983_instruction_order_gate_is_ten_days_and_no_session_request"],
+        (1684, "p1"): ["canon1684p1_1983_remarriage_permission_has_confirmation_notice_and_no_prohibition"],
+        (1684, "p2"): ["canon1684p2_1983_canon1644_applies_to_sentence_or_decree_confirmation"],
         (1400, "p2"): ["canon1400_administrative_act_excludes_ordinary_courts"],
         (1401, "maini1"): ["canon1401_spiritual_object_is_assigned"],
         (1401, "maini2"): ["canon1401_offense_object_is_assigned"],
@@ -278,6 +300,27 @@ def build() -> dict:
                        "canon1742_unfinished_instruction_blocks_procedure"],
         (1740, "main"): ["canon1740_grave_fault_not_required_for_harmful_ministry_ground",
                          "canon1740_effective_ministry_without_harm_is_not_this_ground"],
+        (1705, "p1"): ["canon1705p1_acts_opinion_and_defender_observations_transmitted",
+                        "canon1705p1_missing_bishop_opinion_blocks_complete_transmission"],
+        (1705, "p2"): ["canon1705p2_requested_supplement_communicates_elements_to_bishop",
+                        "canon1705p2_no_notice_when_requested_elements_are_missing"],
+        (1705, "p3"): ["canon1705p3_jurist_permission_is_limited_to_process_acts",
+                        "canon1705p3_permission_does_not_force_actually_inspecting",
+                        "canon1705p3_grave_matter_supports_but_does_not_compel_new_petition",
+                        "canon1705p3_no_renewal_support_without_grave_new_matter",
+                        "canon1705p3_actual_inspection_is_not_a_prerequisite_to_grave_matter_eligibility",
+                        "canon1705p3_actual_inspection_permission_requires_tribunal_seat",
+                        "canon1705p3_assessment_output_tracks_available_grave_matter",
+                        "canon1705p3_permission_absent_means_no_actual_inspection"],
+        (1706, "main"): ["canon1706_rescript_notice_routes_through_bishop_to_parties_and_both_books",
+                          "canon1706_unpromptly_ordered_parish_notifications_block_completion",
+                          "canon1706_missing_marriage_register_entry_blocks_completion"],
+        (1707, "p1"): ["canon1707p1_no_release_without_record_or_episcopal_declaration",
+                        "canon1707p1_long_absence_without_episcopal_declaration_does_not_release"],
+        (1707, "p2"): ["canon1707p2_absence_alone_never_establishes_death",
+                        "canon1707p2_declaration_requires_investigation_evidence_and_moral_certainty",
+                        "canon1707p2_supported_investigation_and_moral_certainty_make_declaration_permitted"],
+        (1707, "p3"): ["canon1707p3_uncertain_complex_case_triggers_consultation"],
     }
     version_models = {
         ("CIC:1673:whole:mitis_iudex_2015", "p5"): ["canon1673_noncollegial_second_instance_fails_validity"],
@@ -307,25 +350,47 @@ def build() -> dict:
             pages[url] = pinned_page(sources[url])
         for clause in canon["clauses"]:
             cid = clause["id"]
+            original_aas = ORIGINAL_AAS_WITNESSES.get((n, cid))
             selected = rc.get(cid)
-            latin = (selected or {}).get("latin_text")
-            witness = exact_span(latin, edition.get("source_span", {}), pages[url], sources[url]) if latin and url else None
+            latin = (original_aas or {}).get("latin_text") or (selected or {}).get("latin_text")
+            recovered = RECOVERED_ARCHIVE_SPLITS.get((n, cid))
+            if recovered:
+                start, end, expected_hash = recovered
+                parent = edition.get("source_span", {})
+                if not (parent["start"] <= start < end <= parent["end"]):
+                    raise ValueError(f"Recovered split outside canon {n}:{cid}")
+                latin = pages[url][start:end]
+                if digest(latin) != expected_hash:
+                    raise ValueError(f"Recovered split hash mismatch {n}:{cid}")
+            witness = ((original_aas or {}).get("source_witness") if original_aas else
+                       exact_span(latin, edition.get("source_span", {}), pages[url], sources[url]) if latin and url else None)
             module = f"Canon{n}"
             mapped = clause_models.get((n, cid), [])
             mapped = [name for name in mapped if name in special_decls]
+            parallel_id = f"CIC:{n}:{cid}@archive-{(witness or {}).get('source_sha256', 'unspanned')[:12]}"
+            proposed = parallel_mappings.get(parallel_id, [])
+            if recovered:
+                proposed = parallel_mappings.get(f"CIC:{n}:{cid}@archive-unspanned", proposed)
+            mapped += [name for name, _ in proposed if name not in mapped]
+            mapping_paths = {name: module for name, module in proposed}
             complete = bool(mapped and witness)
             archive.append({
                 "stable_id": f"CIC:{n}:{cid}@archive-{(witness or {}).get('source_sha256', 'unspanned')[:12]}",
                 "canon": n, "clause": cid, "version_track": "pinned_archive_page_witness",
-                "latin_text": latin, "english_text": (selected or {}).get("english_text"),
+                "latin_text": latin, "english_text": None if original_aas else (selected or {}).get("english_text"),
                 "source_witness": witness,
-                "source_transcription_status": "exact_clause_span_hash_verified" if witness else "no_unique_exact_clause_span",
-                "alignment_status": (selected or {}).get("alignment_status"),
+                "source_transcription_status": ("OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending"
+                    if original_aas else "exact_clause_span_hash_verified" if witness else "no_unique_exact_clause_span"),
+                "agent_visual_collation": (original_aas or {}).get("agent_visual_collation"),
+                "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
+                    if original_aas else (selected or {}).get("alignment_status")),
                 "source_inventory_snapshot_verified": reconciled.get("snapshot_verified", False),
                 "mathematical_formalization": "complete" if complete else ("partial" if mapped else "unstarted"),
                 "source_linked_clause_model": bool(mapped and witness),
-                "lean_module": (special_declaration_paths[mapped[0]] if mapped else
+                "lean_module": ((mapping_paths.get(mapped[0]) or special_declaration_paths.get(mapped[0])) if mapped else
                                 f"CanonLaw/BookVII/{module}.lean"),
+                "mapping_modules": sorted({mapping_paths.get(name) or special_declaration_paths.get(name)
+                                            for name in mapped}),
                 "lean_declarations": mapped, "proved_theorem_declarations": mapped,
                 "substantive_theorem_declarations": mapped,
                 "blocker": None if complete else ("No unique exact Latin clause span was recovered from the pinned witness." if not witness else
@@ -337,6 +402,10 @@ def build() -> dict:
             tr = registered_translation(version, registry, clause)
             mapped = version_models.get((version["id"], clause["clause"]), [])
             mapped = [name for name in mapped if name in special_decls]
+            stable_id = f"CIC:{version['target']['canon']}:{clause['clause']}@{version['id']}"
+            proposed = parallel_mappings.get(stable_id, [])
+            mapped += [name for name, _ in proposed if name not in mapped]
+            mapping_paths = {name: module for name, module in proposed}
             complete = bool(mapped)
             registered.append({
                 "stable_id": f"CIC:{version['target']['canon']}:{clause['clause']}@{version['id']}",
@@ -351,7 +420,9 @@ def build() -> dict:
                 "alignment_status": "registered_bilingual_unreviewed" if tr else "registered_latin_only",
                 "mathematical_formalization": "complete" if complete else ("partial" if mapped else "unstarted"),
                 "source_linked_clause_model": complete,
-                "lean_module": special_declaration_paths[mapped[0]] if mapped else None,
+                "lean_module": (mapping_paths.get(mapped[0]) or special_declaration_paths.get(mapped[0])) if mapped else None,
+                "mapping_modules": sorted({mapping_paths.get(name) or special_declaration_paths.get(name)
+                                            for name in mapped}),
                 "lean_declarations": mapped,
                 "proved_theorem_declarations": mapped, "substantive_theorem_declarations": mapped,
                 "blocker": None if complete else "No explicit version-specific substantive theorem mapping; archive candidate declarations are not inherited."

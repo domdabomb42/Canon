@@ -22,8 +22,51 @@ structure ExclaustrationCase where
   obligationsIncompatibleWithExclaustration : Prop
   incompatibleObligationsReleased : Prop
 
-def GrantedExclaustrationByCanon686p1 (c : ExclaustrationCase) : Prop :=
-  (c.supremeModerator ∧ c.graveCause ∧ c.councilConsent) → c.indultOfExclaustrationGranted
+/- The archived and 2022 §1 texts differ at the ordinary grant limit.
+   These predicates describe permission and reserved competence, not an
+   automatically granted indult or a certified applicable version. -/
+structure VoluntaryExclaustrationCase where
+  perpetuallyProfessed : Prop
+  supremeModeratorActs : Prop
+  graveCause : Prop
+  councilConsent : Prop
+  requestedYears : Nat
+  cleric : Prop
+  localOrdinaryPriorConsent : Prop
+  isExtension : Prop
+  instituteOfDiocesanRight : Prop
+  holySeeActs : Prop
+  diocesanBishopActs : Prop
+
+def CommonOrdinaryExclaustrationConditions
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  c.perpetuallyProfessed ∧ c.supremeModeratorActs ∧ c.graveCause ∧
+    c.councilConsent ∧ (¬ c.cleric ∨ c.localOrdinaryPriorConsent)
+
+def OrdinaryExclaustrationByCanon686p1Archive
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  CommonOrdinaryExclaustrationConditions c ∧ c.requestedYears ≤ 3 ∧
+    ¬ c.isExtension
+
+def OrdinaryExclaustrationByCanon686p1Revised2022
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  CommonOrdinaryExclaustrationConditions c ∧ c.requestedYears ≤ 5 ∧
+    ¬ c.isExtension
+
+def ReservedExclaustrationAuthorityByCanon686p1
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  c.holySeeActs ∨
+    (c.instituteOfDiocesanRight ∧ c.diocesanBishopActs)
+
+def ArchiveExtensionOrOverlimitByCanon686p1
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  (c.isExtension ∨ 3 < c.requestedYears) ∧
+    ReservedExclaustrationAuthorityByCanon686p1 c
+
+def RevisedExtensionOrOverlimitByCanon686p1
+    (c : VoluntaryExclaustrationCase) : Prop :=
+  (c.isExtension ∨ 5 < c.requestedYears) ∧
+    ReservedExclaustrationAuthorityByCanon686p1 c
 
 def NunExclaustrationByCanon686p2 (c : ExclaustrationCase) : Prop :=
   c.nun → c.apostolicSeeGrantsIndult
@@ -36,10 +79,65 @@ def ExclaustratedObligationsByCanon687 (c : ExclaustrationCase) : Prop :=
   (c.exclaustratedMember ∧ c.obligationsIncompatibleWithExclaustration) →
     c.incompatibleObligationsReleased
 
-theorem grave_cause_and_council_consent_condition_exclaustration_indult
-    (c : ExclaustrationCase) (h : GrantedExclaustrationByCanon686p1 c)
-    (moderator : c.supremeModerator) (cause : c.graveCause) (consent : c.councilConsent) :
-    c.indultOfExclaustrationGranted := h ⟨moderator, cause, consent⟩
+theorem archive_ordinary_exclaustration_has_three_year_limit
+    (c : VoluntaryExclaustrationCase)
+    (h : OrdinaryExclaustrationByCanon686p1Archive c) :
+    c.requestedYears ≤ 3 := h.2.1
+
+theorem revised_four_year_request_is_new_ordinary_window
+    (c : VoluntaryExclaustrationCase)
+    (conditions : CommonOrdinaryExclaustrationConditions c)
+    (fourYears : c.requestedYears = 4)
+    (notExtension : ¬ c.isExtension) :
+    OrdinaryExclaustrationByCanon686p1Revised2022 c ∧
+      ¬ OrdinaryExclaustrationByCanon686p1Archive c := by
+  constructor
+  · exact ⟨conditions, by omega, notExtension⟩
+  · intro old
+    have oldLimit := old.2.1
+    omega
+
+theorem revised_ordinary_exclaustration_excludes_over_five_years
+    (c : VoluntaryExclaustrationCase)
+    (overFive : 5 < c.requestedYears) :
+    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c := by
+  intro revised
+  have limit := revised.2.1
+  omega
+
+theorem cleric_without_prior_consent_has_no_ordinary_exclaustration_route
+    (c : VoluntaryExclaustrationCase)
+    (cleric : c.cleric)
+    (noPriorConsent : ¬ c.localOrdinaryPriorConsent) :
+    ¬ OrdinaryExclaustrationByCanon686p1Archive c ∧
+      ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c := by
+  constructor <;> intro route
+  · rcases route.1.2.2.2.2 with notCleric | prior
+    · exact notCleric cleric
+    · exact noPriorConsent prior
+  · rcases route.1.2.2.2.2 with notCleric | prior
+    · exact notCleric cleric
+    · exact noPriorConsent prior
+
+theorem archive_extension_needs_reserved_authority
+    (c : VoluntaryExclaustrationCase)
+    (h : ArchiveExtensionOrOverlimitByCanon686p1 c) :
+    ReservedExclaustrationAuthorityByCanon686p1 c := h.2
+
+theorem revised_extension_needs_reserved_authority
+    (c : VoluntaryExclaustrationCase)
+    (h : RevisedExtensionOrOverlimitByCanon686p1 c) :
+    ReservedExclaustrationAuthorityByCanon686p1 c := h.2
+
+theorem no_holy_see_or_diocesan_bishop_blocks_reserved_route
+    (c : VoluntaryExclaustrationCase)
+    (noSee : ¬ c.holySeeActs)
+    (noBishop : ¬ c.diocesanBishopActs) :
+    ¬ ReservedExclaustrationAuthorityByCanon686p1 c := by
+  intro route
+  rcases route with see | ⟨_, bishop⟩
+  · exact noSee see
+  · exact noBishop bishop
 
 theorem canon686p2_nun_exclaustration_indult_is_reserved_to_apostolic_see
     (c : ExclaustrationCase) (h : NunExclaustrationByCanon686p2 c)
@@ -85,8 +183,43 @@ structure DepartureCase where
 def TemporaryProfessionDepartureByCanon688p1 (d : DepartureCase) : Prop :=
   (d.temporaryProfessionExpired ∧ d.memberPetitionsDeparture) → d.memberFreelyLeavesAfterExpiry
 
-def TemporaryDepartureIndultByCanon688p2 (d : DepartureCase) : Prop :=
-  (d.memberPetitionsDeparture ∧ d.graveCauseForTemporaryDeparture) → d.competentAuthorityGrantsIndult
+/- C.688 §2 states a permission and a confirmation condition, not that the
+   petition itself causes an indult to be granted. The two textual versions
+   give different scopes for the bishop's confirmation. -/
+structure TemporaryDepartureIndultCase where
+  temporaryProfessionOngoing : Prop
+  graveCause : Prop
+  petitionsToLeave : Prop
+  instituteOfPontificalRight : Prop
+  instituteOfDiocesanRight : Prop
+  autonomousMonasteryCanon615 : Prop
+  supremeModeratorCompetent : Prop
+  councilConsent : Prop
+  bishopOfHouseAssignmentConfirms : Prop
+
+def CommonTemporaryDepartureConditions
+    (d : TemporaryDepartureIndultCase) : Prop :=
+  d.temporaryProfessionOngoing ∧ d.graveCause ∧ d.petitionsToLeave
+
+def ArchivePontificalDeparturePermissionByCanon688p2
+    (d : TemporaryDepartureIndultCase) : Prop :=
+  CommonTemporaryDepartureConditions d ∧
+    d.instituteOfPontificalRight ∧ d.supremeModeratorCompetent ∧
+    d.councilConsent
+
+def ArchiveConfirmationConditionByCanon688p2
+    (d : TemporaryDepartureIndultCase) : Prop :=
+  (d.instituteOfDiocesanRight ∨ d.autonomousMonasteryCanon615) →
+    d.bishopOfHouseAssignmentConfirms
+
+def RevisedDeparturePermissionByCanon688p2
+    (d : TemporaryDepartureIndultCase) : Prop :=
+  CommonTemporaryDepartureConditions d ∧
+    d.supremeModeratorCompetent ∧ d.councilConsent
+
+def RevisedConfirmationConditionByCanon688p2
+    (d : TemporaryDepartureIndultCase) : Prop :=
+  d.autonomousMonasteryCanon615 → d.bishopOfHouseAssignmentConfirms
 
 def PerpetualDeparturePetitionByCanon691p1 (d : DepartureCase) : Prop :=
   (d.perpetuallyProfessed ∧ d.veryGraveCauseForPerpetualDeparture ∧
@@ -111,10 +244,47 @@ theorem temporary_profession_expiry_and_petition_allow_departure
     (expired : d.temporaryProfessionExpired) (petition : d.memberPetitionsDeparture) :
     d.memberFreelyLeavesAfterExpiry := h ⟨expired, petition⟩
 
-theorem canon688p2_temporary_member_departure_indult_requires_grave_cause
-    (d : DepartureCase) (h : TemporaryDepartureIndultByCanon688p2 d)
-    (petition : d.memberPetitionsDeparture) (cause : d.graveCauseForTemporaryDeparture) :
-    d.competentAuthorityGrantsIndult := h ⟨petition, cause⟩
+theorem archive_pontifical_departure_requires_moderator_and_council
+    (d : TemporaryDepartureIndultCase)
+    (h : ArchivePontificalDeparturePermissionByCanon688p2 d) :
+    d.supremeModeratorCompetent ∧ d.councilConsent :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+theorem archive_diocesan_or_monastery_indult_needs_confirmation
+    (d : TemporaryDepartureIndultCase)
+    (h : ArchiveConfirmationConditionByCanon688p2 d)
+    (specified : d.instituteOfDiocesanRight ∨
+      d.autonomousMonasteryCanon615) :
+    d.bishopOfHouseAssignmentConfirms := h specified
+
+theorem revised_temporary_departure_requires_grave_cause_and_council
+    (d : TemporaryDepartureIndultCase)
+    (h : RevisedDeparturePermissionByCanon688p2 d) :
+    d.graveCause ∧ d.supremeModeratorCompetent ∧ d.councilConsent :=
+  ⟨h.1.2.1, h.2.1, h.2.2⟩
+
+theorem revised_autonomous_monastery_indult_needs_confirmation
+    (d : TemporaryDepartureIndultCase)
+    (h : RevisedConfirmationConditionByCanon688p2 d)
+    (monastery : d.autonomousMonasteryCanon615) :
+    d.bishopOfHouseAssignmentConfirms := h monastery
+
+theorem revised_diocesan_nonmonastery_route_differs_from_archive
+    (d : TemporaryDepartureIndultCase)
+    (common : CommonTemporaryDepartureConditions d)
+    (moderator : d.supremeModeratorCompetent)
+    (consent : d.councilConsent)
+    (diocesan : d.instituteOfDiocesanRight)
+    (notMonastery : ¬ d.autonomousMonasteryCanon615)
+    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) :
+    RevisedDeparturePermissionByCanon688p2 d ∧
+      RevisedConfirmationConditionByCanon688p2 d ∧
+      ¬ ArchiveConfirmationConditionByCanon688p2 d := by
+  refine ⟨⟨common, moderator, consent⟩, ?_, ?_⟩
+  · intro monastery
+    exact False.elim (notMonastery monastery)
+  · intro archive
+    exact notConfirmed (archive (Or.inl diocesan))
 
 theorem perpetual_departure_indult_is_sought_through_supreme_moderator
     (d : DepartureCase) (h : PerpetualDeparturePetitionByCanon691p1 d)

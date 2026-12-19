@@ -1,0 +1,61 @@
+{
+  "scope": "Stage 4 plus Stage 5 stable witness identities",
+  "verification_limit": "Declaration identity and local source anchors only; substantive adequacy and legal meaning not certified",
+  "witnesses": 3770,
+  "stage5_witnesses_absent_from_stage4": [],
+  "stage5_registered_additions_in_stage4": 33,
+  "by_book": [
+    {
+      "book": 1,
+      "witnesses": 378,
+      "tracked_complete": 378,
+      "complete_with_verified_mapping": 378,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 2,
+      "witnesses": 1127,
+      "tracked_complete": 1127,
+      "complete_with_verified_mapping": 1127,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 3,
+      "witnesses": 156,
+      "tracked_complete": 156,
+      "complete_with_verified_mapping": 156,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 4,
+      "witnesses": 741,
+      "tracked_complete": 741,
+      "complete_with_verified_mapping": 741,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 5,
+      "witnesses": 120,
+      "tracked_complete": 120,
+      "complete_with_verified_mapping": 120,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 6,
+      "witnesses": 462,
+      "tracked_complete": 462,
+      "complete_with_verified_mapping": 462,
+      "unfinished_or_mapping_gap": 0
+    },
+    {
+      "book": 7,
+      "witnesses": 786,
+      "tracked_complete": 786,
+      "complete_with_verified_mapping": 786,
+      "unfinished_or_mapping_gap": 0
+    }
+  ],
+  "unfinished_count": 0,
+  "blocker_category_counts_nonexclusive": {},
+  "unfinished": []
+}

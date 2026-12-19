@@ -1,0 +1,5 @@
+# Revised canons 1397–1398 mathematical checkpoint
+
+2026-12-19. Eight remaining registered 2021 rows now have source-hash-guarded theorem mappings. C.1397 separates five violent acts, the special c.1370 protected-homicide cross-reference, abortion with effect secured, and dismissal in especially grave cases from either offense route. C.1398 separates the three listed acts, the protected-person classes applicable to each, the obligatory office-deprivation and just-penalty effects for clerics, and the extended c.1336 route for members and ecclesial officeholders. The image item excludes mere equal-protection status, which the 2021 wording does not list for that item. The c.1395 §3 cross-reference uses underlying conduct without importing its clerical-status restriction into c.1398 §2.
+
+Targeted `lake build CanonLaw.Stage4.PenalLaw` passed. Source inventory regeneration reached 462/462 mathematical rows, zero partial, zero mapped assumed-rule or assumed-consequence projections. Interpretive and certification fields remain separate. Full verification follows this checkpoint. Stage 8 was not run.

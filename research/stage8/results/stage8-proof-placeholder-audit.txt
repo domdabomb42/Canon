@@ -1,0 +1,3 @@
+﻿Command: rg -n '\b(sorry|admit|axiom)\b' research/stage8/generated/LeanCorrespondenceCertificates.lean research/stage8/proofs research/stage8/LeanExtractTemplate.lean.in
+Result: no matches; all generated correspondence proofs compiled with Lean.
+Scope: Stage 8 research proof artifacts only. The existing repository-wide proof audit is preserved at production-proof-audit.log and was not regenerated because tools/audit.py writes derived files outside the permitted research/ subtree.

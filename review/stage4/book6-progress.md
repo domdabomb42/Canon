@@ -1,27 +1,33 @@
 # Stage 4G Book VI progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Scope and source versions
 
 - Canons 1311-1399: 89 canons.
-- 1983 archive clause witnesses: 261.
+- Original 1983 AAS OCR clause witnesses: 201; 194 agent visually collated against the pinned PDF, with independent review pending.
 - Registered 2021 replacement clauses: 261.
-- Versioned source witnesses: 522; the 1983 text and 2021 revision remain separate.
-- The revised Book VI was promulgated on 1 June 2021 and entered into force on 8 December 2021. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
+- Versioned source witnesses: 462; the 1983 text and 2021 revision remain separate.
+- The registered 2021 replacement has an effective-date witness for 8 December 2021; individual law-in-force applicability is not certified. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
+- A live consolidated Vatican Code page had previously been mislabeled as the 1983 archive, producing 261 false historical identities. They were removed and replaced with clause identities extracted from the original 1983 Acta Apostolicae Sedis PDF. The OCR source and each derived clause retain hashes and page coordinates; independent review of the transcription remains open.
 - No later Book VI-specific amendment appears in the local version inventory; that inventory is not a complete certification of current law.
 
 ## Formalization and coverage
 
-- Source-linked clause models: 261.
-- Complete under the substantive-proof gate: 239/522 (45.8%); partial: 283.
-- Revised 2021 clauses mathematically complete: 239/261 (91.6%); remaining revised clauses partial: 22. Archive witnesses remain distinct and are not counted as revised-law implementations.
-- Substantive mapped theorem declarations: 245.
+- Source-linked clause models: 462.
+- Complete under the substantive-proof gate: 462/462 (100.0%); partial: 0.
+- Revised 2021 clauses mathematically complete: 261/261 (100.0%); remaining revised clauses partial: 0. Archive witnesses remain distinct and are not counted as revised-law implementations.
+- Original 1983 clauses with a reused local theorem: 11/201. Each reused model is guarded by exact whole-canon Latin equality with the registered 2021 witness and by an explicit theorem allowlist; independent source and contextual canonical review remain pending.
+- Revised clauses with an exact clause-level reuse: 6. These are guarded by equality of the exact Latin clause and its hash, plus the visually collated original clause and a theorem allowlist; neighboring text and legal applicability are not inferred.
+- Original 1983 clauses with a direct version-specific theorem mapping: 190/201. This route requires the pinned original clause hash, agent visual collation, and an explicit substantive theorem list; independent review remains pending.
+- Substantive mapped theorem declarations: 566.
+- Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: 0.
+- Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: 0.
 - Wrappers that merely restate an assumed norm are tracked as source-linked, not complete.
 - Penal procedure is kept dependent on explicit Book VII predicates; no procedural validity is assumed.
 
 ## Verification
 
-Verified: `lake build` passed (1,949 jobs); `python tools/audit.py` checked 14,732 declarations with 0 violations; the full regression suite passed (97 tests in 424.04 seconds); the Book VI source-to-declaration validator regenerated 522 versioned witness rows and verified all registered revised clause mappings. Standalone `lake env lean CanonLaw/Stage4/PenalLaw.lean` also compiled. See `book6-blockers.json` for the exact partial clauses and source, interpretation, and procedure blockers.
+The Book VI source-to-declaration validator regenerated 462 versioned witness rows and verified all registered revised clause mappings. The original 1983 PDF hash and 89 canon headers were checked. The repository build, proof audit, and regression tests are separate verification gates. See `book6-blockers.json` for any unfinished mathematical rows and separately recorded external dependencies and legal-certification limitations. Stage 8 is outside this Book VI completion run.
 
-These checks establish kernel-checked consequences relative to the identified local witnesses. They do not certify transcription beyond the verified hashes/spans, English translation, offense facts, culpability, applicable law in an individual case, or Book VII procedural validity.
+These checks establish kernel-checked consequences relative to the identified local witnesses. They do not certify the historical OCR transcription, English translation, offense facts, culpability, applicable law in an individual case, or Book VII procedural validity.

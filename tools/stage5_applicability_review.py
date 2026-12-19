@@ -16,6 +16,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from edition_registry import split_registered_witness
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "review" / "stage5"
 JSON_PATH = OUT / "progress.json"
@@ -191,7 +193,7 @@ def registered_version_rows() -> dict[int, list[dict]]:
         english = witnesses.get("en")
         latin_source = source_map.get(latin["source_id"], {}) if latin else {}
         english_source = source_map.get(english["source_id"], {}) if english else {}
-        rows.setdefault(canon, []).append({
+        whole_row = {
             "canon": canon, "clause": clause,
             "stable_id": f"CIC:{canon}:{clause}@{version['id']}",
             "version_track": "registered_amendment_witness",
@@ -213,7 +215,26 @@ def registered_version_rows() -> dict[int, list[dict]]:
                 "supersedes": version.get("supersedes", []),
                 "earlier_history_complete": version.get("earlier_history_complete", False),
                 "law_in_force_certified": False},
-        })
+        }
+        rows.setdefault(canon, []).append(whole_row)
+        if p is None and latin:
+            clauses = split_registered_witness(latin["text"], canon, "la")
+            if len(clauses) > 1:
+                english_clauses = ({c["id"]: c["text"] for c in
+                    split_registered_witness(english["text"], canon, "en")}
+                    if english else {})
+                for part in clauses:
+                    child = {**whole_row,
+                        "clause": part["id"],
+                        "stable_id": f"CIC:{canon}:{part['id']}@{version['id']}",
+                        "latin_text": part["text"],
+                        "english_text": english_clauses.get(part["id"]),
+                        "source_witness": {**whole_row["source_witness"],
+                            "clause_text_sha256": hashlib.sha256(
+                                part["text"].encode("utf-8")).hexdigest()},
+                        "english_language_status": "versioned_translation_available"
+                            if part["id"] in english_clauses else "translation_unavailable"}
+                    rows[canon].append(child)
     return rows
 
 
@@ -223,7 +244,8 @@ def source_ref(row: dict, roster: dict) -> dict:
         "latin_url": witness.get("source_url") or roster.get("latin_url"),
         "latin_sha256": witness.get("source_sha256"),
         "source_text_sha256": witness.get("clause_text_sha256"),
-        "english_url": (row.get("translation_witness") or {}).get("source_url")
+        "english_url": None if row.get("english_language_status") == "translation_unavailable"
+                       else (row.get("translation_witness") or {}).get("source_url")
                        or roster.get("english_url"),
         "version_track": row.get("version_track", "reconciled_archive_witness"),
     }
@@ -348,8 +370,8 @@ def markdown(state: dict) -> str:
     if state.get("book4_7_revisit"):
         lines += ["", "## Book IV and VII Step 5 revisit", "",
             "Source and theorem status is taken from the current main-branch Stage 4 coverage files. "
-            "Seven Book VII parallel Lean modules are now imported on main; the Stage 4 coverage generator has not yet mapped their declarations. "
-            "The 208 figure below measures the coverage file, not the amount of merged code.", ""]
+            "The Book VII coverage generator now maps reviewed parallel declarations to their source witnesses. "
+            "Five adequacy candidates remain uncredited.", ""]
         for book in ("4", "7"):
             row = state["book4_7_revisit"][book]
             lines.append(f"- Book {book}: {row['provisions']} versioned witnesses; "
@@ -359,7 +381,7 @@ def markdown(state: dict) -> str:
                 f"Coverage SHA-256: `{row['coverage_sha256']}`.")
         merged = state["book4_7_revisit"]["7"].get("merged_parallel_modules", [])
         lines.append(f"- Book VII merged parallel modules imported by `CanonLaw.lean`: "
-            f"{len(merged)}; central proof-to-witness mapping remains pending for the 578 coverage rows.")
+            f"{len(merged)}; central proof-to-witness mapping has been regenerated.")
         proof_counts = state["book4_7_revisit"]["7"].get("merged_proof_evidence", {})
         lines.append("- Merged assignment evidence: "
             f"{proof_counts.get('merged_locally_reviewed_pending_central_mapping', 0)} "
@@ -367,7 +389,7 @@ def markdown(state: dict) -> str:
             f"{proof_counts.get('merged_source_or_proof_blocked', 0)} source-blocked rows; "
             f"{proof_counts.get('merged_candidate_adequacy_review_pending', 0)} "
             "adequacy-review candidates. Three source spans recovered in focused tests "
-            "still await central coverage reconciliation.")
+            "are now reconciled in the central Book VII inventory.")
     gaps = [(r["canon"], p["provision"], p.get("latin_gap_review"))
             for r in records for p in r["provisions"] if not p["mechanically_assessed"]]
     if gaps:
@@ -399,6 +421,8 @@ def main() -> None:
                         help="Recompute summaries from saved assessments without reviewing canons again")
     parser.add_argument("--revisit-books-4-7", action="store_true",
                         help="Reassess Books IV and VII against current main-branch Stage 4 coverage")
+    parser.add_argument("--sync-stage4", action="store_true",
+                        help="Refresh Stage 4 proof metadata for all saved provision identities")
     args = parser.parse_args()
     if args.batch_size != 25:
         raise SystemExit("Stage 5 checkpoint size is fixed at 25 canons")
@@ -426,6 +450,140 @@ def main() -> None:
         raise SystemExit("Registered version inventory changed since checkpoint; review before resuming")
     if len(state["records"]) != state["current_canon"]:
         raise SystemExit("Checkpoint count and resume canon disagree")
+    if args.sync_stage4:
+        book1 = load(ROOT / "review/stage4/coverage.json")["provisions"]
+        central = {}
+        for row in book1 + [row for rows in coverage.values() for row in rows]:
+            stable = row.get("stable_id") or f"CIC:{row['canon']}:{row['clause']}@reconciled"
+            if stable in central:
+                raise SystemExit(f"Duplicate Stage 4 identity {stable}")
+            central[stable] = row
+        # The live Vatican Code page had been mistaken for the original 1983
+        # Book VI. Replace those saved pseudo-historical identities only after
+        # verifying their exact pinned page hash; retain the genuine 2021 rows.
+        superseded_page_sha = "8a85a5ec741dbc051f8f23b29a8bec86a9e96cbbba621d83064ab48be2e17d51"
+        mistaken = [p for record in state["records"] for p in record["provisions"]
+                    if 1311 <= record["canon"] <= 1399 and
+                    p["source"]["version_track"] == "pinned_1983_archive_witness" and
+                    p["source"]["latin_sha256"] == superseded_page_sha]
+        authentic = [row for row in central.values() if 1311 <= row["canon"] <= 1399 and
+                     row.get("version_track") == "pinned_1983_archive_witness"]
+        if mistaken:
+            if len(mistaken) != 261 or len(authentic) != 201:
+                raise SystemExit("Book VI 1983 source migration count changed; review manually")
+            mistaken_ids = {p["stable_id"] for p in mistaken}
+            for record in state["records"][1310:1399]:
+                record["provisions"] = [p for p in record["provisions"]
+                                        if p["stable_id"] not in mistaken_ids]
+            for row in authentic:
+                record = state["records"][row["canon"] - 1]
+                record["provisions"].append(assess_clause(row, roster[row["canon"] - 1], record["book"]))
+            state["book6_historical_source_migration"] = {
+                "misidentified_live_page_identities_removed": len(mistaken),
+                "original_1983_AAS_OCR_identities_added": len(authentic),
+                "old_page_sha256": superseded_page_sha,
+                "visual_transcription_collation_complete": False,
+                "legal_applicability_certified": False,
+            }
+        # The English consolidation's c.604 p3 text is the registered 2022
+        # insertion. The pinned Latin archive has no p3, so its old English-only
+        # record is an alias, not a separate historical provision witness.
+        alias = "CIC:604:p3@archive-unspanned"
+        amendment = "CIC:604:p3@CIC:604:p3:competentias_2022"
+        record604 = state["records"][603]
+        aliases = [p for p in record604["provisions"] if p["stable_id"] == alias]
+        if aliases:
+            if len(aliases) != 1 or amendment not in central or not any(
+                p["stable_id"] == amendment for p in record604["provisions"]):
+                raise SystemExit("c.604 p3 alias identity cannot be reconciled")
+            record604["provisions"] = [p for p in record604["provisions"]
+                if p["stable_id"] != alias]
+        saved = {p["stable_id"] for record in state["records"] for p in record["provisions"]}
+        for stable, row in central.items():
+            if stable in saved:
+                continue
+            version_id = (row.get("source_version") or {}).get("id")
+            parent = f"CIC:{row['canon']}:main@{version_id}"
+            if (row.get("version_track") != "registered_amendment_witness" or
+                    parent not in saved or row.get("source_transcription_status") !=
+                    "registered_slice_and_clause_hash_verified"):
+                raise SystemExit(f"New Stage 4 identity requires manual Stage 5 reconciliation: {stable}")
+            record = state["records"][row["canon"] - 1]
+            record["provisions"].append(assess_clause(row, roster[row["canon"] - 1], record["book"]))
+            saved.add(stable)
+        theorem_declarations = [d for d in load(ROOT / "results/proof_dependencies.json")["declarations"]
+                                if d["kind"] in ("theorem", "lemma")]
+        theorem_by_name = {d["name"]: d for d in theorem_declarations}
+        theorem_by_short = {}
+        for declaration in theorem_declarations:
+            theorem_by_short.setdefault(declaration["name"].rsplit(".", 1)[-1], []).append(declaration)
+        seen = set()
+        historical_source_corrections = []
+        for record in state["records"]:
+            for provision in record["provisions"]:
+                stable = provision["stable_id"]
+                if stable not in central:
+                    raise SystemExit(f"Stage 5 identity absent from Stage 4: {stable}")
+                seen.add(stable)
+                row = central[stable]
+                if "@1983-aas-" in stable and record["book"] == 6:
+                    new_source = source_ref(row, roster[record["canon"] - 1])
+                    new_text_hash = hashlib.sha256(row["latin_text"].encode()).hexdigest()
+                    if provision["latin_excerpt_sha256"] != new_text_hash:
+                        historical_source_corrections.append({
+                            "stable_id": stable,
+                            "prior_latin_excerpt_sha256": provision["latin_excerpt_sha256"],
+                            "corrected_latin_excerpt_sha256": new_text_hash,
+                        })
+                    if (provision["source"] != new_source or
+                            provision["latin_excerpt_sha256"] != new_text_hash):
+                        provision["source"] = new_source
+                        provision["latin_excerpt_sha256"] = new_text_hash
+                status = row.get("mathematical_formalization")
+                provision["stage4_module"] = row.get("lean_module")
+                modules = row.get("mapping_modules") or []
+                if row.get("lean_module"):
+                    modules = modules + [row["lean_module"]]
+                paths = {m.replace(".", "/") + ".lean" if not m.endswith(".lean") else m
+                         for m in modules}
+                resolved = []
+                for name in row.get("proved_theorem_declarations") or row.get("lean_declarations") or []:
+                    exact = theorem_by_name.get(name)
+                    candidates = ([exact] if exact and exact["file"] in paths else
+                        [d for d in theorem_by_short.get(name.rsplit(".", 1)[-1], [])
+                         if d["file"] in paths])
+                    if not candidates:
+                        candidates = theorem_by_short.get(name.rsplit(".", 1)[-1], [])
+                    if len(candidates) == 1:
+                        resolved.append(candidates[0]["name"])
+                provision["stage4_theorems"] = sorted(set(resolved))
+                provision["stage4_formalization_status"] = (
+                    "mapping_pending" if status in ("complete", "complete_relative_to_local_witness")
+                    and not provision["stage4_theorems"] else
+                    "complete" if status == "complete_relative_to_local_witness" else status)
+            record["unresolved_applicability"] = sorted({issue for provision in record["provisions"]
+                for issue in provision["unresolved_applicability"]})
+            record["mechanically_assessed"] = all(p["mechanically_assessed"]
+                for p in record["provisions"])
+        if seen != set(central):
+            raise SystemExit(f"Stage 4 identities absent from Stage 5: {sorted(set(central) - seen)[:10]}")
+        state["stage4_coverage_sync"] = {
+            "identities": len(seen), "status_source": "central_stage4_inventory",
+            "deduplicated_stage5_aliases": [alias],
+            "legal_applicability_certified": False}
+        prior_corrections = [r for r in state.get("book6_historical_OCR_corrections", [])
+                             if r["prior_latin_excerpt_sha256"] != r["corrected_latin_excerpt_sha256"]]
+        state["book6_historical_OCR_corrections"] = list({r["stable_id"]: r for r in
+            prior_corrections + historical_source_corrections}.values())
+        state["books"] = summarize(state["records"])
+        for checkpoint in state["checkpoints"]:
+            group = state["records"][checkpoint["start"] - 1:checkpoint["end"]]
+            checkpoint["assessed"] = sum(r["mechanically_assessed"] for r in group)
+            checkpoint["provisions"] = sum(len(r["provisions"]) for r in group)
+        atomic_write(JSON_PATH, json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+        atomic_write(MD_PATH, markdown(state))
+        print(f"synced Stage 4 metadata for {len(seen)} saved identities", flush=True)
+        return
     if args.revisit_books_4_7:
         revisit = {}
         merged7 = merged_book7_proofs()

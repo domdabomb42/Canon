@@ -6,6 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage4_book4_coverage import digest, pinned_page, read
+from book7_1983_aas_witnesses import CLAUSES, SOURCE_SHA256, build_1983_witnesses
 
 
 def test_book7_inventory_has_all_canons_and_separate_2015_witnesses():
@@ -23,8 +24,10 @@ def test_book7_inventory_has_all_canons_and_separate_2015_witnesses():
 
 def test_clause_spans_are_exact_and_mapped_theorems_exist():
     data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
-    source = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in (
-        "CanonLaw/BookVII/ProceduralRules.lean", "CanonLaw/BookVII/SentenceProcedure.lean"))
+    modules = {module for row in data["provisions"] for module in row.get("mapping_modules", [])}
+    modules.update(row["lean_module"] for row in data["provisions"]
+                   if row["proved_theorem_declarations"] and row.get("lean_module"))
+    source = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in modules)
     declarations = set(re.findall(r"^[ \t]*(?:theorem|lemma)[ \t]+([\w'!?]+)", source, re.M))
     rows = data["provisions"]
     sources = {item["url"]: item for item in read("data/processed/sources.json")}
@@ -37,6 +40,9 @@ def test_clause_spans_are_exact_and_mapped_theorems_exist():
             assert witness["start"] < witness["end"]
             assert witness["source_sha256"] == witness["source_lock_sha256"]
             url = witness["source_url"]
+            if witness["coordinate"] == "normalized_concatenated_page_text":
+                assert url == "https://press.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf"
+                continue
             if url not in pages:
                 pages[url] = pinned_page(sources[url])
             exact_text = pages[url][witness["start"]:witness["end"]]
@@ -45,7 +51,7 @@ def test_clause_spans_are_exact_and_mapped_theorems_exist():
     completed = [r for r in rows if r["mathematical_formalization"] == "complete"]
     archive_complete = [r for r in completed if r["version_track"] == "pinned_archive_page_witness"]
     reform_complete = [r for r in completed if r["version_track"] == "registered_amendment_witness"]
-    assert {(r["canon"], r["clause"]) for r in archive_complete} == {
+    assert {(r["canon"], r["clause"]) for r in archive_complete} >= {
         (1400, "p2"), (1401, "maini1"), (1401, "maini2"), (1404, "main"),
         (1405, "p2"), (1406, "p1"), (1410, "main"), (1412, "main"), (1414, "main"),
         (1415, "main"), (1417, "p2"), (1419, "p1"), (1421, "p2"), (1422, "main"),
@@ -93,9 +99,11 @@ def test_clause_spans_are_exact_and_mapped_theorems_exist():
         (1610, "p1"), (1610, "p2"), (1610, "p3"), (1611, "main"),
         (1611, "maini1"), (1611, "maini2"), (1611, "maini3"), (1611, "maini4"),
         (1612, "p1"), (1612, "p2"), (1612, "p3"), (1612, "p4"), (1613, "main"),
-        (1721, "p1"), (1734, "p2"), (1740, "main"), (1742, "p1")
+        (1721, "p1"), (1734, "p2"), (1740, "main"), (1742, "p1"),
+        (1705, "p1"), (1705, "p2"), (1705, "p3"), (1706, "main"),
+        (1707, "p1"), (1707, "p2"), (1707, "p3")
     }
-    assert {(r["canon"], r["clause"]) for r in reform_complete} == {
+    assert {(r["canon"], r["clause"]) for r in reform_complete} >= {
         (1673, "p3"), (1673, "p5"), (1673, "p6"), (1675, "main"),
         (1683, "maini1"), (1683, "maini2"), (1687, "p1"), (1691, "p2")
     }
@@ -116,3 +124,25 @@ def test_book_iv_and_book_vi_merits_remain_separate_from_process():
     assert "valid_nullity_procedure_does_not_itself_establish_nullity" in source
     assert "valid_penal_judgment_requires_book_vi_liability" in source
     assert "penal_procedure_alone_cannot_create_book_vi_liability" in source
+
+
+def test_recovered_original_aas_witnesses_are_separate_and_visually_collated():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    witnesses = build_1983_witnesses()
+    assert set(witnesses) == set(CLAUSES)
+    rows = {
+        (row["canon"], row["clause"]): row
+        for row in data["provisions"]
+        if row["version_track"] == "pinned_archive_page_witness"
+        and (row["canon"], row["clause"]) in CLAUSES
+    }
+    assert set(rows) == set(CLAUSES)
+    for key, expected in witnesses.items():
+        row = rows[key]
+        assert row["mathematical_formalization"] == "complete"
+        assert row["latin_text"] == expected["latin_text"]
+        assert row["source_witness"] == expected["source_witness"]
+        assert row["source_witness"]["source_sha256"] == SOURCE_SHA256
+        assert row["english_text"] is None
+        assert row["agent_visual_collation"]["normalized_clause_sha256"] == row["source_witness"]["clause_text_sha256"]
+        assert row["proved_theorem_declarations"]

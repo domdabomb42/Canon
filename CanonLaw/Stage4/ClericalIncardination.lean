@@ -21,22 +21,46 @@ structure ClericalAttachmentCase where
   associationFacultyFromApostolicSee : Prop
   attachedToChannel : Prop
 
-def PermittedAttachmentByCanon265 (c : ClericalAttachmentCase) : Prop :=
+def PermittedAttachmentByCanon265Archive (c : ClericalAttachmentCase) : Prop :=
+  c.channel = .particularChurch ∨ c.channel = .personalPrelature ∨
+    (c.channel = .consecratedInstitute ∧ c.competentFacultyGranted) ∨
+    (c.channel = .societyOfApostolicLife ∧ c.competentFacultyGranted)
+
+def PermittedAttachmentByCanon265Revised2022 (c : ClericalAttachmentCase) : Prop :=
   c.channel = .particularChurch ∨ c.channel = .personalPrelature ∨
     (c.channel = .consecratedInstitute ∧ c.competentFacultyGranted) ∨
     (c.channel = .societyOfApostolicLife ∧ c.competentFacultyGranted) ∨
     (c.channel = .publicClericalAssociation ∧ c.associationFacultyFromApostolicSee)
 
-def IncardinatedClericByCanon265 (c : ClericalAttachmentCase) : Prop :=
-  c.cleric → (PermittedAttachmentByCanon265 c ∧ c.attachedToChannel)
+def IncardinatedClericByCanon265Archive (c : ClericalAttachmentCase) : Prop :=
+  c.cleric → (PermittedAttachmentByCanon265Archive c ∧ c.attachedToChannel)
 
-theorem cleric_must_have_permitted_canonical_attachment
-    (c : ClericalAttachmentCase) (h : IncardinatedClericByCanon265 c)
-    (cleric : c.cleric) : PermittedAttachmentByCanon265 c ∧ c.attachedToChannel :=
+def IncardinatedClericByCanon265Revised2022 (c : ClericalAttachmentCase) : Prop :=
+  c.cleric → (PermittedAttachmentByCanon265Revised2022 c ∧ c.attachedToChannel)
+
+theorem archived_cleric_must_have_pre2022_attachment
+    (c : ClericalAttachmentCase) (h : IncardinatedClericByCanon265Archive c)
+    (cleric : c.cleric) : PermittedAttachmentByCanon265Archive c ∧ c.attachedToChannel :=
   h cleric
 
-theorem association_attachment_requires_apostolic_see_faculty
-    (c : ClericalAttachmentCase) (h : PermittedAttachmentByCanon265 c)
+theorem revised_cleric_must_have_permitted_canonical_attachment
+    (c : ClericalAttachmentCase) (h : IncardinatedClericByCanon265Revised2022 c)
+    (cleric : c.cleric) : PermittedAttachmentByCanon265Revised2022 c ∧ c.attachedToChannel :=
+  h cleric
+
+theorem association_is_not_an_archived_canon265_channel
+    (c : ClericalAttachmentCase)
+    (association : c.channel = .publicClericalAssociation) :
+    ¬ PermittedAttachmentByCanon265Archive c := by
+  intro permitted
+  rcases permitted with church | prelature | ⟨institute, _⟩ | ⟨society, _⟩
+  · simp_all
+  · simp_all
+  · simp_all
+  · simp_all
+
+theorem revised_association_attachment_requires_apostolic_see_faculty
+    (c : ClericalAttachmentCase) (h : PermittedAttachmentByCanon265Revised2022 c)
     (association : c.channel = .publicClericalAssociation) :
     c.associationFacultyFromApostolicSee := by
   rcases h with church | prelature | ⟨institute, _⟩ | ⟨society, _⟩ | ⟨_, faculty⟩
@@ -45,6 +69,13 @@ theorem association_attachment_requires_apostolic_see_faculty
   · simp_all
   · simp_all
   · exact faculty
+
+theorem revised_association_with_apostolic_faculty_is_permitted_channel
+    (c : ClericalAttachmentCase)
+    (association : c.channel = .publicClericalAssociation)
+    (faculty : c.associationFacultyFromApostolicSee) :
+    PermittedAttachmentByCanon265Revised2022 c :=
+  Or.inr (Or.inr (Or.inr (Or.inr ⟨association, faculty⟩)))
 
 inductive DiaconalIncardinationRoute where
   | particularChurchOrPrelature

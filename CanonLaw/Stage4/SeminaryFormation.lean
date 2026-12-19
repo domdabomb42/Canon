@@ -175,9 +175,13 @@ structure SeminaryProvision where
   diocesanMajorSeminaryExists : Prop
   alternativeSeminaryEntrusted : Prop
   interdiocesanSeminaryErected : Prop
+  priorApostolicSeeApproval : Prop
+  statutesApproved : Prop
   priorApostolicSeeConfirmation : Prop
   statutesConfirmed : Prop
   territoryIsConferenceTerritory : Prop
+  conferenceObtainsApproval : Prop
+  involvedBishopsObtainApproval : Prop
   conferenceObtainsConfirmation : Prop
   involvedBishopsObtainConfirmation : Prop
 
@@ -192,14 +196,26 @@ theorem seminary_provision_observes_feasibility_and_expediency
     c.diocesanMajorSeminaryExists ∨ c.alternativeSeminaryEntrusted ∨
       c.interdiocesanSeminaryErected := h possible
 
-def InterdiocesanErectionByCanon237p2 (c : SeminaryProvision) : Prop :=
+def InterdiocesanErectionByCanon237p2Archive (c : SeminaryProvision) : Prop :=
+  c.interdiocesanSeminaryErected →
+    (c.priorApostolicSeeApproval ∧ c.statutesApproved ∧
+      (c.territoryIsConferenceTerritory → c.conferenceObtainsApproval) ∧
+      (¬ c.territoryIsConferenceTerritory → c.involvedBishopsObtainApproval))
+
+def InterdiocesanErectionByCanon237p2Revised2022 (c : SeminaryProvision) : Prop :=
   c.interdiocesanSeminaryErected →
     (c.priorApostolicSeeConfirmation ∧ c.statutesConfirmed ∧
       (c.territoryIsConferenceTerritory → c.conferenceObtainsConfirmation) ∧
       (¬ c.territoryIsConferenceTerritory → c.involvedBishopsObtainConfirmation))
 
-theorem interdiocesan_seminary_needs_prior_see_confirmation_and_statutes
-    (c : SeminaryProvision) (h : InterdiocesanErectionByCanon237p2 c)
+theorem archived_interdiocesan_seminary_needs_prior_approval_and_statutes
+    (c : SeminaryProvision) (h : InterdiocesanErectionByCanon237p2Archive c)
+    (erected : c.interdiocesanSeminaryErected) :
+    c.priorApostolicSeeApproval ∧ c.statutesApproved :=
+  ⟨(h erected).1, (h erected).2.1⟩
+
+theorem revised_interdiocesan_seminary_needs_confirmation_and_statutes
+    (c : SeminaryProvision) (h : InterdiocesanErectionByCanon237p2Revised2022 c)
     (erected : c.interdiocesanSeminaryErected) :
     c.priorApostolicSeeConfirmation ∧ c.statutesConfirmed :=
   ⟨(h erected).1, (h erected).2.1⟩
@@ -334,6 +350,8 @@ theorem prior_dismissal_requires_superior_testimony
 structure FormationProgramCase where
   establishedByConference : Prop
   observesSupremeNorms : Prop
+  approvedByHolySee : Prop
+  adaptationApprovedByHolySee : Prop
   confirmedByHolySee : Prop
   adaptedToNewCircumstances : Prop
   adaptationConfirmedByHolySee : Prop
@@ -343,7 +361,11 @@ structure FormationProgramCase where
   ownRuleApprovedByCompetentBishops : Prop
   ownRuleAdaptsProgramLocally : Prop
 
-def FormationProgramByCanon242p1 (c : FormationProgramCase) : Prop :=
+def FormationProgramByCanon242p1Archive (c : FormationProgramCase) : Prop :=
+  c.establishedByConference ∧ c.observesSupremeNorms ∧ c.approvedByHolySee ∧
+    (c.adaptedToNewCircumstances → c.adaptationApprovedByHolySee)
+
+def FormationProgramByCanon242p1Revised2022 (c : FormationProgramCase) : Prop :=
   c.establishedByConference ∧ c.observesSupremeNorms ∧ c.confirmedByHolySee ∧
     (c.adaptedToNewCircumstances → c.adaptationConfirmedByHolySee)
 
@@ -363,8 +385,13 @@ theorem approved_seminary_rule_adapts_general_program
     (ownRule : c.seminaryOwnRule) (approved : c.ownRuleApprovedByCompetentBishops) :
     c.ownRuleAdaptsProgramLocally := h ⟨ownRule, approved⟩
 
-theorem new_formation_program_circumstances_need_holy_see_confirmation
-    (c : FormationProgramCase) (h : FormationProgramByCanon242p1 c)
+theorem archived_new_formation_program_circumstances_need_approval
+    (c : FormationProgramCase) (h : FormationProgramByCanon242p1Archive c)
+    (newCircumstances : c.adaptedToNewCircumstances) :
+    c.adaptationApprovedByHolySee := h.2.2.2 newCircumstances
+
+theorem revised_new_formation_program_circumstances_need_confirmation
+    (c : FormationProgramCase) (h : FormationProgramByCanon242p1Revised2022 c)
     (newCircumstances : c.adaptedToNewCircumstances) :
     c.adaptationConfirmedByHolySee := h.2.2.2 newCircumstances
 

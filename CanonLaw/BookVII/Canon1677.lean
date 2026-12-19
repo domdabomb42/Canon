@@ -76,4 +76,39 @@ theorem marriageUnpublishedActsInspectionRight_sufficient (bondDefender : Bool) 
     marriageUnpublishedActsInspectionRight bondDefender representative true = true := by
   cases bondDefender <;> cases representative <;> decide
 
+/-- Original 1983 §3: a doubt formula states the nullity question and its ground(s). -/
+structure OriginalDoubtFormulaByCanon1677 where
+  asksWhetherNullityIsEstablished : Bool
+  identifiesGroundOrGroundsOfChallenge : Bool
+
+def OriginalDoubtFormulaCompleteByCanon1677p3 (c : OriginalDoubtFormulaByCanon1677) : Prop :=
+  c.asksWhetherNullityIsEstablished = true /\
+    c.identifiesGroundOrGroundsOfChallenge = true
+
+theorem canon1677p3_1983_doubt_formula_requires_question_and_challenged_ground
+    (c : OriginalDoubtFormulaByCanon1677) :
+    OriginalDoubtFormulaCompleteByCanon1677p3 c ↔
+      (c.asksWhetherNullityIsEstablished = true /\
+       c.identifiesGroundOrGroundsOfChallenge = true) := by
+  rfl
+
+/-- Original 1983 §4: the instruction decree follows the ten-day/no-objection gate. -/
+structure OriginalInstructionOrderByCanon1677 where
+  tenDaysAfterCitationNotificationElapsed : Bool
+  eitherPartyRequestedIssueSession : Bool
+  instructionOrderedByNewDecree : Bool
+
+def OriginalCanon1677p4OrderGate (c : OriginalInstructionOrderByCanon1677) : Prop :=
+  c.tenDaysAfterCitationNotificationElapsed = true /\
+    c.eitherPartyRequestedIssueSession = false /\
+    c.instructionOrderedByNewDecree = true
+
+theorem canon1677p4_1983_instruction_order_gate_is_ten_days_and_no_session_request
+    (c : OriginalInstructionOrderByCanon1677) :
+    OriginalCanon1677p4OrderGate c ↔
+      (c.tenDaysAfterCitationNotificationElapsed = true /\
+       c.eitherPartyRequestedIssueSession = false /\
+       c.instructionOrderedByNewDecree = true) := by
+  rfl
+
 end CanonLaw.BookVII.Canon1677

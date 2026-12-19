@@ -258,6 +258,47 @@ inductive ExcludedByCanon171 (c : VoterEligibilityFacts)
   | defected : c.notoriousDefection p c.election.event.occurredAt →
       ExcludedByCanon171 c p
 
+theorem incapable_person_is_excluded_from_vote
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (incapable : ¬ c.capableOfHumanAct p c.election.event.occurredAt) :
+    ExcludedByCanon171 c p := .incapable incapable
+
+theorem person_without_active_voice_is_excluded_from_vote
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (absent : ¬ c.activeVoice p c.election.college c.election.event.occurredAt) :
+    ExcludedByCanon171 c p := .noActiveVoice absent
+
+theorem sentenced_excommunicated_person_is_excluded_from_vote
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (sentence : c.excommunicatedBySentence p c.election.event.occurredAt) :
+    ExcludedByCanon171 c p := .sentenced sentence
+
+theorem decreed_excommunicated_person_is_excluded_from_vote
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (decree : c.excommunicatedByDecree p c.election.event.occurredAt) :
+    ExcludedByCanon171 c p := .decreed decree
+
+theorem notorious_defection_excludes_vote
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (defection : c.notoriousDefection p c.election.event.occurredAt) :
+    ExcludedByCanon171 c p := .defected defection
+
+theorem no_listed_ground_precludes_canon171_exclusion
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (capable : c.capableOfHumanAct p c.election.event.occurredAt)
+    (voice : c.activeVoice p c.election.college c.election.event.occurredAt)
+    (noSentence : ¬ c.excommunicatedBySentence p c.election.event.occurredAt)
+    (noDecree : ¬ c.excommunicatedByDecree p c.election.event.occurredAt)
+    (noDefection : ¬ c.notoriousDefection p c.election.event.occurredAt) :
+    ¬ ExcludedByCanon171 c p := by
+  intro exclusion
+  cases exclusion with
+  | incapable h => exact h capable
+  | noActiveVoice h => exact h voice
+  | sentenced h => exact noSentence h
+  | decreed h => exact noDecree h
+  | defected h => exact noDefection h
+
 def NullVoteByCanon171 (c : VoterEligibilityFacts)
     (p : PhysicalPersonId) (vote : ActId) : Prop :=
   ExcludedByCanon171 c p ∧ vote ∈ c.election.ballotActsBy p

@@ -162,6 +162,53 @@ theorem absence_of_notice_blocks_administration_permission
   rcases permission with ⟨noticeTime, notified, _⟩
   exact noNotice noticeTime notified
 
+inductive IdentifiedAdministrationNoticeByCanon179p4
+    (c : ConfirmationCase) (time : Instant) : Prop where
+  | documented (act : ActId) (decisionTime : Instant)
+      (event : EventId) (noticeTime : Instant) :
+      c.decision = some (act, decisionTime) →
+      c.confirms act c.accepted.election.event.id →
+      c.decisionBy act c.competentAuthority →
+      c.written act →
+      c.notification = some (event, noticeTime) →
+      c.notifiesElected event c.accepted.person act →
+      decisionTime.tick ≤ noticeTime.tick →
+      noticeTime.tick ≤ time.tick →
+      IdentifiedAdministrationNoticeByCanon179p4 c time
+
+theorem identified_written_confirmation_notice_opens_administration_route
+    (c : ConfirmationCase) (time : Instant)
+    (act : ActId) (decisionTime : Instant) (event : EventId)
+    (noticeTime : Instant)
+    (decision : c.decision = some (act, decisionTime))
+    (confirms : c.confirms act c.accepted.election.event.id)
+    (competent : c.decisionBy act c.competentAuthority)
+    (written : c.written act)
+    (selected : c.notification = some (event, noticeTime))
+    (notifies : c.notifiesElected event c.accepted.person act)
+    (afterDecision : decisionTime.tick ≤ noticeTime.tick)
+    (beforeAdministration : noticeTime.tick ≤ time.tick) :
+    IdentifiedAdministrationNoticeByCanon179p4 c time :=
+  .documented act decisionTime event noticeTime decision confirms competent written
+    selected notifies afterDecision beforeAdministration
+
+theorem identified_canon179_notice_matches_existing_administration_prerequisite
+    (c : ConfirmationCase) (time : Instant) :
+    IdentifiedAdministrationNoticeByCanon179p4 c time ↔
+      MayAdministerByCanon179p4 c time := by
+  constructor
+  · intro witness
+    cases witness with
+    | documented act decisionTime event noticeTime decision confirms competent written selected notifies afterDecision beforeAdministration =>
+        exact ⟨noticeTime, ⟨act, decisionTime, event, decision, confirms,
+          competent, written, selected, notifies, afterDecision⟩,
+          beforeAdministration⟩
+  · rintro ⟨noticeTime, ⟨act, decisionTime, event, decision, confirms,
+      competent, written, selected, notifies, afterDecision⟩,
+      beforeAdministration⟩
+    exact .documented act decisionTime event noticeTime decision confirms competent
+      written selected notifies afterDecision beforeAdministration
+
 inductive FullOfficeByCanon179p5 (c : ConfirmationCase)
     (time : Instant) : Prop where
   | afterNotice :

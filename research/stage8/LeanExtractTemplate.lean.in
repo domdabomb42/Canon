@@ -1,0 +1,201 @@
+import Lean
+@STAGE4_IMPORTS@
+@BOOKVII_IMPORTS@
+
+open Lean Elab Command
+open Lean.Meta
+
+-- Source pretty-printing must retain proof fields rather than emit holes.
+set_option pp.proofs true
+set_option pp.structureInstances false
+set_option pp.fieldNotation false
+
+def stage8BinderName (n : Name) (depth : Nat) : Name :=
+  if n.hasMacroScopes then Name.mkSimple s!"stage8_param_{depth}" else n
+
+partial def stage8ExprJson (e : Expr) (depth : Nat := 0) : MetaM Json := do
+  match e with
+  | .bvar i => return Json.mkObj [("tag", "bvar"), ("index", toJson i)]
+  | .fvar id => return Json.mkObj [("tag", "fvar"), ("id", toJson id.name.toString)]
+  | .mvar id => return Json.mkObj [("tag", "mvar"), ("id", toJson id.name.toString)]
+  | .sort u => return Json.mkObj [("tag", "sort"), ("level", toJson (toString u))]
+  | .const n ls => return Json.mkObj [("tag", "const"), ("name", toJson n.toString),
+      ("levels", toJson (ls.map toString))]
+  | e@(.app _ _) =>
+      let fn ← stage8ExprJson e.getAppFn depth
+      let args ← e.getAppArgs.toList.mapM fun arg => stage8ExprJson arg depth
+      let resultType ← try
+        let ty ← Lean.Meta.inferType e
+        let ty ← Lean.Meta.whnf ty
+        match ty with
+        | .const n _ => pure (some n.toString)
+        | _ => pure none
+      catch _ => pure none
+      let mut fields := [("tag", toJson "app"), ("fn", fn), ("args", Json.arr args.toArray)]
+      if let some ty := resultType then
+        fields := fields ++ [("result_type", toJson ty)]
+        if ty == "Nat" then
+          let pretty ← toString <$> Lean.Meta.ppExpr e
+          fields := fields ++ [("pretty", toJson pretty)]
+      return Json.mkObj fields
+  | .lam n t b bi =>
+      let typeJson ← stage8ExprJson t depth
+      let cleanName := stage8BinderName n depth
+      withLocalDecl cleanName bi t fun x => do
+        let bodyJson ← stage8ExprJson (b.instantiate1 x) (depth + 1)
+        return Json.mkObj [("tag", "lam"), ("name", toJson cleanName.toString),
+          ("original_name", toJson n.toString),
+          ("fvar_id", toJson x.fvarId!.name.toString), ("type", typeJson), ("body", bodyJson)]
+  | .forallE n t b bi =>
+      let typeJson ← stage8ExprJson t depth
+      let domainIsProp ← Lean.Meta.isProp t
+      let bodyJson ← stage8ExprJson b (depth + 1)
+      return Json.mkObj [("tag", "forall"), ("name", toJson n.toString),
+        ("domain_is_prop", toJson domainIsProp), ("type", typeJson), ("body", bodyJson)]
+  | .letE _ _ v body _ =>
+      -- Zeta reduction substitutes the exact elaborated value, with Lean's
+      -- capture-avoiding binder operation. Original text remains in records.
+      stage8ExprJson (body.instantiate1 v) depth
+  | .lit (.natVal n) => return Json.mkObj [("tag", "nat"), ("value", toJson n)]
+  | .lit (.strVal s) => return Json.mkObj [("tag", "str"), ("value", toJson s)]
+  | .mdata _ b => stage8ExprJson b depth
+  | .proj n i b =>
+      let structJson ← stage8ExprJson b depth
+      return Json.mkObj [("tag", "proj"), ("type", toJson n.toString),
+        ("index", toJson i), ("struct", structJson)]
+
+partial def stage8ReturnsProp : Expr → Bool
+  | .forallE _ _ body _ => stage8ReturnsProp body
+  | .sort .zero => true
+  | _ => false
+
+partial def stage8CollectAtoms (e : Expr) (depth : Nat := 0) : MetaM (Array String) := do
+  if let .lam n ty body bi := e then
+    withLocalDecl (stage8BinderName n depth) bi ty fun x => stage8CollectAtoms (body.instantiate1 x) (depth + 1)
+  else if let .letE _ _ value body _ := e then
+    stage8CollectAtoms (body.instantiate1 value) depth
+  else if e.isAppOf ``ite then
+    let args := e.getAppArgs
+    if args.size != 5 then return #[toString (← Lean.Meta.ppExpr e)]
+    match args[0]! with
+    | .sort .zero =>
+      let condition ← stage8CollectAtoms args[1]! depth
+      let whenTrue ← stage8CollectAtoms args[3]! depth
+      let whenFalse ← stage8CollectAtoms args[4]! depth
+      return condition ++ whenTrue ++ whenFalse
+    | _ => return #[toString (← Lean.Meta.ppExpr e)]
+  else if e.isAppOf ``And || e.isAppOf ``Or || e.isAppOf ``Iff then
+    let args := e.getAppArgs
+    if args.size < 2 then return #[]
+    let left ← stage8CollectAtoms args[args.size - 2]! depth
+    let right ← stage8CollectAtoms args[args.size - 1]! depth
+    return left ++ right
+  else if e.isAppOf ``Not then
+    let args := e.getAppArgs
+    if args.isEmpty then return #[]
+    stage8CollectAtoms args[args.size - 1]! depth
+  else if let .forallE _ ty body _ := e then
+    if ← Lean.Meta.isProp ty then
+      let left ← stage8CollectAtoms ty depth
+      let right ← stage8CollectAtoms body (depth + 1)
+      return left ++ right
+    else
+      return #[toString (← Lean.Meta.ppExpr e)]
+  else if ← Lean.Meta.isProp e then
+    return #[toString (← Lean.Meta.ppExpr e)]
+  else
+    return #[]
+
+set_option maxRecDepth 100000
+
+run_cmd do
+  let stage8DeclNames : Array Name := #[
+@STAGE4_DECLARATIONS@
+  ]
+  let env ← getEnv
+  let mut rows := #[]
+  for n in stage8DeclNames do
+    match env.find? n with
+    | some (.defnInfo info) =>
+      if stage8ReturnsProp info.type then
+        let typeText ← liftTermElabM do return toString (← Lean.Meta.ppExpr info.type)
+        let valueText ← liftTermElabM do return toString (← Lean.Meta.ppExpr info.value)
+        let typeJson ← liftTermElabM do stage8ExprJson info.type
+        let valueJson ← liftTermElabM do stage8ExprJson info.value
+        let atomTexts ← liftTermElabM do stage8CollectAtoms info.value
+        rows := rows.push <| Json.mkObj [
+          ("name", toJson n.toString), ("kind", "def"),
+          ("type", typeJson), ("value", valueJson),
+          ("type_text", toJson typeText), ("value_text", toJson valueText),
+          ("normalization_policy", toJson (["capture-avoiding zeta reduction", "hygienic lambda binder alpha-renaming", "proof fields retained in pretty-printed terms"] : List String)),
+          ("atom_texts", toJson atomTexts.toList)]
+    | _ => pure ()
+  liftIO <| IO.FS.writeFile "research/stage8/results/lean-definitions.json"
+    (Json.arr rows).compress
+
+partial def stage8ForallNames : Expr → Array String
+  | .forallE name _ body _ => #[name.toString] ++ stage8ForallNames body
+  | .letE _ _ value body _ => stage8ForallNames (body.instantiate1 value)
+  | .mdata _ body => stage8ForallNames body
+  | _ => #[]
+
+def stage8TheoremTypeRecord (n : Name) (declType : Expr) : TermElabM Json := do
+    let sourceNames := stage8ForallNames declType
+    forallTelescope declType fun xs body => do
+      let binders ← xs.mapIdxM fun i x => do
+        let id := x.fvarId!.name.toString
+        let userName := sourceNames[i]!
+        let binderType ← Lean.Meta.inferType x
+        let isProp ← Lean.Meta.isProp binderType
+        let typeJson ← stage8ExprJson binderType
+        let typeText ← toString <$> Lean.Meta.ppExpr binderType
+        return Json.mkObj [("id", toJson id), ("name", toJson userName),
+          ("is_prop", toJson isProp), ("type", typeJson), ("type_text", toJson typeText)]
+      let bodyJson ← stage8ExprJson body
+      let bodyText ← toString <$> Lean.Meta.ppExpr body
+      let allAtoms ← xs.foldlM (init := #[]) fun acc x => do
+        let t ← Lean.Meta.inferType x
+        if ← Lean.Meta.isProp t then
+          let atoms ← stage8CollectAtoms t
+          pure (acc ++ atoms)
+        else pure acc
+      let bodyAtoms ← stage8CollectAtoms body
+      return Json.mkObj [("name", toJson n.toString), ("kind", "theorem_type"),
+        ("module", toJson (n.getPrefix.toString)), ("binders", toJson binders),
+        ("body", bodyJson), ("body_text", toJson bodyText),
+        ("type_text", toJson (toString (← Lean.Meta.ppExpr declType))),
+        ("normalization_policy", toJson (["capture-avoiding zeta reduction", "proof fields retained in pretty-printed terms"] : List String)),
+        ("atom_texts", toJson (allAtoms.toList ++ bodyAtoms.toList))]
+
+def stage8TheoremRecord (env : Environment) (n : Name) : TermElabM (Option Json) := do
+  let declType? := match env.find? n with
+    | some (.thmInfo info) => some info.type
+    | some (.ctorInfo info) => some info.type
+    | _ => none
+  match declType? with
+  | some declType => return some (← stage8TheoremTypeRecord n declType)
+  | _ => return none
+
+run_cmd do
+  let stage8Stage4TheoremNames : Array Name := #[
+@STAGE4_THEOREM_NAMES@
+  ]
+  let env ← getEnv
+  let mut rows := #[]
+  for n in stage8Stage4TheoremNames do
+    let row? ← liftTermElabM do stage8TheoremRecord env n
+    if let some row := row? then rows := rows.push row
+  liftIO <| IO.FS.writeFile "research/stage8/results/stage4-linked-theorems.json"
+    (Json.arr rows).compress
+
+run_cmd do
+  let stage8BookVIITheoremNames : Array Name := #[
+@BOOKVII_THEOREM_NAMES@
+  ]
+  let env ← getEnv
+  let mut rows := #[]
+  for n in stage8BookVIITheoremNames do
+    let row? ← liftTermElabM do stage8TheoremRecord env n
+    if let some row := row? then rows := rows.push row
+  liftIO <| IO.FS.writeFile "research/stage8/results/book7-lean-theorems.json"
+    (Json.arr rows).compress

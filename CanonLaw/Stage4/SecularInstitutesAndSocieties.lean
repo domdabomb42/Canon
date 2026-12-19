@@ -700,6 +700,69 @@ def SocietyExclaustrationByCanon745 (s : SocietyMemberAndGovernance) : Prop :=
       s.memberRemainsUnderModeratorCare ∧
       (s.clericMember → s.placeOrdinaryConsentsToResidence ∧ s.clericRemainsUnderPlaceOrdinaryCare))
 
+/- Canon 746 refers to each of cc.694–704 for a definitively incorporated
+society member. The choice of an appropriate adaptation is a separate
+interpretive input; observance is a separate factual input. In particular,
+a dismissal ground does not itself establish defense or recourse. -/
+inductive Canon746ReferencedNorm where
+  | c694GroundAndDeclaration | c695MandatoryGroundAndProof | c696OtherGround
+  | c697Warnings | c698Defense | c699CompetentDecision | c700NoticeAndRecourse
+  | c701DismissalEffects | c702Equity | c703UrgentRemoval | c704Report
+  deriving DecidableEq
+
+inductive Canon746Treatment where
+  | retain | adapt
+  deriving DecidableEq
+
+structure Canon746Adaptation where
+  treatment : Canon746ReferencedNorm → Canon746Treatment
+  originalNormObserved : Canon746ReferencedNorm → Prop
+  adaptedNormObserved : Canon746ReferencedNorm → Prop
+
+def Canon746RequirementAt (a : Canon746Adaptation)
+    (norm : Canon746ReferencedNorm) : Prop :=
+  match a.treatment norm with
+  | .retain => a.originalNormObserved norm
+  | .adapt => a.adaptedNormObserved norm
+
+def SocietyDismissalByCanon746 (s : SocietyMemberAndGovernance)
+    (a : Canon746Adaptation) : Prop :=
+  s.definitivelyIncorporated → ∀ norm : Canon746ReferencedNorm,
+    Canon746RequirementAt a norm
+
+theorem canon746_retained_defense_requires_observed_defense
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (definitive : s.definitivelyIncorporated)
+    (retained : a.treatment .c698Defense = .retain) :
+    a.originalNormObserved .c698Defense := by
+  simpa [Canon746RequirementAt, retained] using rule definitive .c698Defense
+
+theorem canon746_adapted_recoursal_route_requires_observance
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (definitive : s.definitivelyIncorporated)
+    (adapted : a.treatment .c700NoticeAndRecourse = .adapt) :
+    a.adaptedNormObserved .c700NoticeAndRecourse := by
+  simpa [Canon746RequirementAt, adapted] using rule definitive .c700NoticeAndRecourse
+
+theorem canon746_missing_retained_defense_blocks_compliant_dismissal
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (definitive : s.definitivelyIncorporated)
+    (retained : a.treatment .c698Defense = .retain)
+    (noDefense : ¬ a.originalNormObserved .c698Defense) :
+    ¬ SocietyDismissalByCanon746 s a := by
+  intro rule
+  exact noDefense (canon746_retained_defense_requires_observed_defense
+    s a rule definitive retained)
+
+theorem canon746_all_referenced_norms_have_conditional_observance
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (definitive : s.definitivelyIncorporated)
+    (norm : Canon746ReferencedNorm) :
+    Canon746RequirementAt a norm := rule definitive norm
+
 theorem canon731p2_society_counsels_are_assumed_by_constitutional_bond
     (s : SocietyMemberAndGovernance) (h : SocietyCounselBondByCanon731p2 s)
     (counselSociety : s.societyWithCounselBond) (societyClass : s.societyBelongsToCanon731p2Class) :

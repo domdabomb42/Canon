@@ -1,0 +1,5 @@
+# Revised canons 1384–1389 mathematical checkpoint
+
+2026-12-19. The registered 2021 clauses of cc.1384–1389 have direct, source-hash-guarded theorem mappings. The shared `RevisedPenalCase` requires independent proof of an external violation and grave imputability and excludes established exemptions. Automatic penalties additionally require absence of an established mitigating ground. The models distinguish reserved automatic excommunication, ferendae sanctions, and optional sanctions. C.1386 §3 distinguishes technical capture from malicious publication, and cc.1387–1388 assess distinct participants separately.
+
+Targeted `lake build CanonLaw.Stage4.PenalLaw` passed. Book VI inventory regeneration passed at 443/462 mathematically complete, 19 partial. The targeted Book VI inventory tests passed (17). Interpretive review notes and legal certification now remain in separate coverage metadata regardless of mathematical completion. No Stage 8 work or full repository verification was run for this batch.

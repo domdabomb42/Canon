@@ -48,6 +48,19 @@ def BoundByCanon12p1 (c : TerritorialLawCase) : Prop :=
   c.reach = .universal ∧ c.issuedFor c.law c.person ∧
   c.inForceAt c.law c.place c.time
 
+theorem universal_law_binds_its_intended_subject_where_in_force
+    (c : TerritorialLawCase)
+    (universal : c.reach = .universal)
+    (subject : c.issuedFor c.law c.person)
+    (force : c.inForceAt c.law c.place c.time) :
+    BoundByCanon12p1 c := ⟨universal, subject, force⟩
+
+theorem universal_law_does_not_bind_a_person_outside_its_subject_scope
+    (c : TerritorialLawCase)
+    (notSubject : ¬ c.issuedFor c.law c.person) :
+    ¬ BoundByCanon12p1 c :=
+  fun bound => notSubject bound.2.1
+
 def ExemptByCanon12p2 (c : TerritorialLawCase) : Prop :=
   c.reach = .universal ∧
   ¬ c.inForceAt c.law c.place c.time
@@ -138,6 +151,28 @@ theorem ordinary_destination_law_does_not_bind_traveler_by_canon13
   · exact noOrder order
   · exact noFormality formality
   · exact noImmovable immovable
+
+theorem traveler_without_either_listed_exception_is_unbound_by_canon13p2
+    (c : TerritorialLawCase)
+    (noHomeHarm : ¬ c.harmInHomeTerritory c.law c.person c.lawTerritory)
+    (notPersonal : ¬ c.personallyDirected c.law)
+    (noPublicOrder : ¬ c.publicOrder c.law)
+    (noFormality : ¬ c.actFormalities c.law)
+    (noImmovable : ¬ c.immovableIn c.law c.place) :
+    ¬ (BoundTravelerByCanon13n1 c ∨ BoundTravelerByCanon13n2 c) := by
+  intro bound
+  rcases bound with ownLaw | destinationLaw
+  · exact (traveler_absent_from_home_needs_harm_or_personal_law
+      c noHomeHarm notPersonal) ownLaw
+  · exact (ordinary_destination_law_does_not_bind_traveler_by_canon13
+      c noPublicOrder noFormality noImmovable) destinationLaw
+
+theorem traveler_home_and_destination_exception_routes_are_disjoint
+    (c : TerritorialLawCase) :
+    ¬ (TravelerOwnLawExceptionByCanon13n1 c ∧
+      TravelerDestinationLawExceptionByCanon13n2 c) := by
+  intro both
+  exact both.1.2.1 both.2.2.1
 
 theorem transient_with_local_force_and_subject_scope_is_bound
     (c : TerritorialLawCase)

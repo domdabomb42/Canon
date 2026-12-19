@@ -1,0 +1,668 @@
+{
+  "checkpoint": "conditional Nat source projection bridges and synchronized aggregate reports",
+  "date": "2026-12-19",
+  "previous_goal_turn_classification": "progress",
+  "goal_status": "active; original requirements remain incomplete",
+  "coverage": {
+    "abstained_declarations": 294,
+    "abstention_reasons": {
+      "existential quantification is outside the supported fragment": 145,
+      "let-bound proposition is not normalized by this template": 1,
+      "no_elaborated_definition_export": 46,
+      "no_renderable_correspondence_certificate": 6,
+      "theorem result depends on a proof value": 3,
+      "universal quantification over data is outside the supported fragment": 91,
+      "unsupported dependent/conditional constructor ite": 2
+    },
+    "certificate_file": "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean",
+    "eligible_completed_provisions": 2911,
+    "extracted_book7_theorem_types": 233,
+    "extracted_prop_definitions": 2735,
+    "extracted_stage4_linked_theorems": 3576,
+    "lean_compilation": "passed",
+    "lean_verified_correspondence_certificates": 5907,
+    "lean_verified_numeric_translation_certificates": 148,
+    "legislative_certification": "none",
+    "mapped_book7_theorems": 233,
+    "mapped_definitions": 2183,
+    "mapped_stage4_theorem_schemas": 3491,
+    "mapped_theorem_rule_schemas": 3724,
+    "mapping_semantics": "source-linked definitions and theorem rule schemas; never asserted as facts; opaque atoms stay unknown and every SAT model is an abstraction witness",
+    "numeric_threshold_definition_mappings": 148,
+    "per_book": {
+      "1": {
+        "eligible_completed_provisions": 366,
+        "lean_verified_correspondence_certificates": 988,
+        "numeric_threshold_definition_mappings": 103,
+        "proof_candidates": 988,
+        "provision_declaration_mappings": 997,
+        "provisions_with_definition_mapping": 186,
+        "provisions_with_rule_mapping": 350,
+        "provisions_with_theorem_mapping": 335,
+        "solver_checked_provision_declaration_rows": 997,
+        "unlinked_eligible_provisions": 5,
+        "unmapped_eligible_provisions": 16
+      },
+      "2": {
+        "eligible_completed_provisions": 1082,
+        "lean_verified_correspondence_certificates": 1951,
+        "numeric_threshold_definition_mappings": 7,
+        "proof_candidates": 1951,
+        "provision_declaration_mappings": 2225,
+        "provisions_with_definition_mapping": 1082,
+        "provisions_with_rule_mapping": 1082,
+        "provisions_with_theorem_mapping": 1080,
+        "solver_checked_provision_declaration_rows": 2225,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "3": {
+        "eligible_completed_provisions": 155,
+        "lean_verified_correspondence_certificates": 262,
+        "numeric_threshold_definition_mappings": 0,
+        "proof_candidates": 262,
+        "provision_declaration_mappings": 330,
+        "provisions_with_definition_mapping": 155,
+        "provisions_with_rule_mapping": 155,
+        "provisions_with_theorem_mapping": 155,
+        "solver_checked_provision_declaration_rows": 330,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "4": {
+        "eligible_completed_provisions": 741,
+        "lean_verified_correspondence_certificates": 1750,
+        "numeric_threshold_definition_mappings": 13,
+        "proof_candidates": 1750,
+        "provision_declaration_mappings": 1815,
+        "provisions_with_definition_mapping": 575,
+        "provisions_with_rule_mapping": 739,
+        "provisions_with_theorem_mapping": 739,
+        "solver_checked_provision_declaration_rows": 1815,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 2
+      },
+      "5": {
+        "eligible_completed_provisions": 120,
+        "lean_verified_correspondence_certificates": 236,
+        "numeric_threshold_definition_mappings": 1,
+        "proof_candidates": 236,
+        "provision_declaration_mappings": 279,
+        "provisions_with_definition_mapping": 114,
+        "provisions_with_rule_mapping": 120,
+        "provisions_with_theorem_mapping": 120,
+        "solver_checked_provision_declaration_rows": 279,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "6": {
+        "eligible_completed_provisions": 239,
+        "lean_verified_correspondence_certificates": 489,
+        "numeric_threshold_definition_mappings": 19,
+        "proof_candidates": 489,
+        "provision_declaration_mappings": 607,
+        "provisions_with_definition_mapping": 202,
+        "provisions_with_rule_mapping": 239,
+        "provisions_with_theorem_mapping": 238,
+        "solver_checked_provision_declaration_rows": 607,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "7": {
+        "eligible_completed_provisions": 208,
+        "lean_verified_correspondence_certificates": 233,
+        "numeric_threshold_definition_mappings": 5,
+        "proof_candidates": 233,
+        "provision_declaration_mappings": 254,
+        "provisions_with_definition_mapping": 0,
+        "provisions_with_rule_mapping": 208,
+        "provisions_with_theorem_mapping": 208,
+        "solver_checked_provision_declaration_rows": 254,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      }
+    },
+    "proof_verification": "Lean kernel compilation of generated certificates; does not verify source transcription or legal interpretation",
+    "provisions_with_rule_mapping": 2893,
+    "rendered_lean_correspondence_certificates": 5907,
+    "solver_compiled_mappings": 5907,
+    "solver_sat_checked_definition_mappings": 5907,
+    "solver_unsat_definition_mappings": 0,
+    "total_mapped_rules": 5907,
+    "unlinked_eligible_provisions": 5,
+    "unmapped_eligible_provisions": 18
+  },
+  "source_numeric_equalities": {
+    "unique_opaque_atoms": 9745,
+    "atom_mentions_across_mappings": 17463,
+    "all_atoms_unasserted": true,
+    "abstract_nat_source_terms": 156,
+    "abstract_nat_source_terms_are_typed": true,
+    "theorem_mappings_with_required_source_nat_equalities": 103,
+    "required_theorem_source_nat_equality_mentions": 197,
+    "all_source_nat_equalities_unasserted_and_realizability_unproved": true,
+    "all_abstract_theorem_nat_terms_have_explicit_equality_premises": true,
+    "all_required_source_nat_equalities_present_in_certificates": true,
+    "limitation": "distinct opaque atoms and Nat projections are independent unless their exact Lean expressions are shared or an explicit correspondence premise is provided"
+  },
+  "abstract_tautologies": 21,
+  "certificate_generator_matches_compiled_artifact": true,
+  "axiom_audit": {
+    "certificate_sha256": "57c383bf3ac14db6e28986a573741f21ff0308ec84f9482ba21c837a020e1fa9",
+    "lean_exit_code": 0,
+    "expected_theorems": 6082,
+    "inspected_theorems": 6082,
+    "missing_theorems": [],
+    "standard_foundation_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "forbidden_source_keywords": [],
+    "passed": true,
+    "scope": "generated correspondence and numeric helper theorems, including transitive source theorem dependencies",
+    "limitation": "theorem parameters and legal/source/abstraction assumptions are not axioms and require separate review"
+  },
+  "scenario_summary": {
+    "cases": 22803,
+    "unsat": 6515,
+    "passed": 22803,
+    "sat": 16288
+  },
+  "aggregate_analysis_checkpoint": {
+    "current_mapping_coverage": true,
+    "current_mapping_formulas": true,
+    "book_solver_mapping_counts": {
+      "1": 988,
+      "2": 1951,
+      "3": 262,
+      "4": 1750,
+      "5": 236,
+      "6": 489,
+      "7": 233
+    },
+    "stage7_solver_rules_from_registry": 0
+  },
+  "stage8_tests": "24 passed; results/test-results.txt",
+  "repository_tests": "105 passed in 385.367 seconds; results/repository-test-results.txt",
+  "lake_build": "1985 jobs passed; results/lake-build-final.log",
+  "legislative_certifications": 0,
+  "legally_validated_conclusions": 0,
+  "remaining_abstentions": {
+    "existential quantification is outside the supported fragment": 145,
+    "let-bound proposition is not normalized by this template": 1,
+    "no_elaborated_definition_export": 46,
+    "no_renderable_correspondence_certificate": 6,
+    "theorem result depends on a proof value": 3,
+    "universal quantification over data is outside the supported fragment": 91,
+    "unsupported dependent/conditional constructor ite": 2
+  },
+  "unmapped_provisions": [
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 6,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.CodeTransition.AbrogationCase",
+        "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "status": "no_linked_declaration",
+          "reason": "no_resolved_declared_rule_in_linked_module"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 16,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase",
+        "CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "status": "no_linked_declaration",
+          "reason": "no_resolved_declared_rule_in_linked_module"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 34,
+      "clause": "p3",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.CeasedByCanon34p3"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "status": "no_linked_declaration",
+          "reason": "no_resolved_declared_rule_in_linked_module"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 54,
+      "clause": "p2",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.DecreeEffectAndNotice.LegitimatelyDocumentedNotice",
+        "CanonLaw.Stage4.DecreeEffectAndNotice.Canon54EnforcementPrerequisites",
+        "CanonLaw.Stage4.DecreeEffectAndNotice.no_legitimate_document_prevents_canon54_enforcement",
+        "CanonLaw.Stage4.DecreeEffectAndNotice.unrelated_document_does_not_satisfy_canon54"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.DecreeEffectAndNotice.Canon54EnforcementPrerequisites",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.DecreeEffectAndNotice.LegitimatelyDocumentedNotice",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.DecreeEffectAndNotice.no_legitimate_document_prevents_canon54_enforcement",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.DecreeEffectAndNotice.unrelated_document_does_not_satisfy_canon54",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 112,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "status": "no_linked_declaration",
+          "reason": "no_resolved_declared_rule_in_linked_module"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 112,
+      "clause": "p1i3",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.child_under_fourteen_cannot_use_fourteen_year_return_route"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ChurchAscriptionTransfer.child_under_fourteen_cannot_use_fourteen_year_return_route",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 112,
+      "clause": "p2",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.practice_alone_does_not_supply_transfer_route"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.ChurchAscriptionTransfer.practice_alone_does_not_supply_transfer_route",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 134,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.OrdinaryRoles.OrdinaryRoleContext",
+        "CanonLaw.Stage4.OrdinaryRoles.OrdinaryByCanon134p1",
+        "CanonLaw.Stage4.OrdinaryRoles.major_superior_route_requires_membership"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.OrdinaryRoles.major_superior_route_requires_membership",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 140,
+      "clause": "p2",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialRuleByCanon140p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.collegial_delegates_without_mandate_exception_need_canon119_decision"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialRuleByCanon140p2",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ConcurrentExecutiveAuthority.collegial_delegates_without_mandate_exception_need_canon119_decision",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 147,
+      "clause": "main",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 161,
+      "clause": "p2",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 171,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts",
+        "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "status": "no_linked_declaration",
+          "reason": "no_resolved_declared_rule_in_linked_module"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 179,
+      "clause": "p4",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.ElectionConfirmation.NotifiedConfirmationByCanon179",
+        "CanonLaw.Stage4.ElectionConfirmation.NullAdministrationByCanon179p4",
+        "CanonLaw.Stage4.ElectionConfirmation.MayAdministerByCanon179p4",
+        "CanonLaw.Stage4.ElectionConfirmation.absence_of_notice_blocks_administration_permission"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.ElectionConfirmation.MayAdministerByCanon179p4",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ElectionConfirmation.NotifiedConfirmationByCanon179",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.ElectionConfirmation.absence_of_notice_blocks_administration_permission",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 182,
+      "clause": "p4",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.RevocationPermittedByCanon182p4",
+        "CanonLaw.Stage4.PostulationProcedure.unconsented_postulation_revocation_is_unavailable"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.PostulationProcedure.RevocationPermittedByCanon182p4",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.PostulationProcedure.unconsented_postulation_revocation_is_unavailable",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 189,
+      "clause": "p3",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.EffectByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.acceptance_after_three_months_has_no_canon189_effect"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceByCanon189p3",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.OfficeResignationProcedure.acceptance_after_three_months_has_no_canon189_effect",
+          "status": "abstained_unsupported",
+          "reason": "universal quantification over data is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 1,
+      "stable_id": null,
+      "canon": 194,
+      "clause": "p1",
+      "version_track": null,
+      "claimed_declarations": [
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalRoute",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovedByCanon194"
+      ],
+      "source_witness": null,
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
+          "status": "abstained_unsupported",
+          "reason": "no_renderable_correspondence_certificate"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.SimpleOfficeNorms.RemovedByCanon194",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 4,
+      "stable_id": "CIC:1091:p1@archive-853b93dd0ad7",
+      "canon": 1091,
+      "clause": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "claimed_declarations": [
+        "DirectConsanguinityByCanon1091p1",
+        "canon1091p1_direct_blood_kinship_uses_validated_genealogy",
+        "canon1091p1_direct_kinship_has_positive_symmetric_validated_route"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 84272,
+        "end": 84396,
+        "clause_text_sha256": "9e6ca69ea51102305b5a44c47c4796d32eb8061b81d221e43e31166104389417",
+        "containing_canon_span": {
+          "start": 84255,
+          "end": 84686
+        }
+      },
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.BookIVSubstantive.canon1091p1_direct_kinship_has_positive_symmetric_validated_route",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.Matrimony.DirectConsanguinityByCanon1091p1",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.Matrimony.canon1091p1_direct_blood_kinship_uses_validated_genealogy",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    },
+    {
+      "book": 4,
+      "stable_id": "CIC:1091:p2@archive-853b93dd0ad7",
+      "canon": 1091,
+      "clause": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "claimed_declarations": [
+        "CollateralConsanguinityByCanon1091p2",
+        "canon1091p2_collateral_blood_kinship_is_explicitly_classified",
+        "canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 84402,
+        "end": 84469,
+        "clause_text_sha256": "639be418542b87aa0bb6b04866793a5bacb78ec398bec375216c17b22e95c9a1",
+        "containing_canon_span": {
+          "start": 84255,
+          "end": 84686
+        }
+      },
+      "mapping_blockers": [
+        {
+          "declaration": "CanonLaw.Stage4.BookIVSubstantive.canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.Matrimony.CollateralConsanguinityByCanon1091p2",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        },
+        {
+          "declaration": "CanonLaw.Stage4.Matrimony.canon1091p2_collateral_blood_kinship_is_explicitly_classified",
+          "status": "abstained_unsupported",
+          "reason": "existential quantification is outside the supported fragment"
+        }
+      ]
+    }
+  ],
+  "next_engineering_work": [
+    "Export complete source terms for elided proof fields and normalize hygienic parameter names",
+    "Investigate zeta normalization of let expressions before theorem telescoping",
+    "Develop quantified/dependent templates only where source domain semantics and correspondence proofs support them",
+    "Require concrete realizability evidence before promoting solver scenarios to any source-grounded finding"
+  ],
+  "external_dependencies": [
+    "Stage5 authoritative source/version/applicability evidence and qualified legal review",
+    "Stage7 reviewed prerequisite and transition semantics"
+  ],
+  "write_scope": "research/stage8 only"
+}

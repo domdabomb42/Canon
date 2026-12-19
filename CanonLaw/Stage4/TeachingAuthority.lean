@@ -784,6 +784,7 @@ structure CatechesisGovernance where
   diocesanBishopIssuesNorms : Prop
   apostolicCatechesisNormsObserved : Prop
   conferenceMayProvideCatechism : Prop
+  conferenceCatechismApprovedByApostolicSee : Prop
   conferenceCatechismConfirmedByApostolicSee : Prop
   conferenceCatecheticalOffice : Prop
   parishPastorFormsAllAges : Prop
@@ -805,7 +806,10 @@ def EpiscopalCatechesisProvision (x : CatechesisGovernance) : Prop :=
 def DiocesanCatecheticalNorms (x : CatechesisGovernance) : Prop :=
   x.diocesanBishopIssuesNorms ∧ x.apostolicCatechesisNormsObserved
 
-def ConferenceCatechismProvision (x : CatechesisGovernance) : Prop :=
+def ConferenceCatechismProvisionArchive (x : CatechesisGovernance) : Prop :=
+  x.conferenceMayProvideCatechism ∧ x.conferenceCatechismApprovedByApostolicSee
+
+def ConferenceCatechismProvisionRevised2022 (x : CatechesisGovernance) : Prop :=
   x.conferenceMayProvideCatechism ∧ x.conferenceCatechismConfirmedByApostolicSee
 
 def ConferenceCatecheticalOfficeProvision (x : CatechesisGovernance) : Prop :=
@@ -834,9 +838,13 @@ theorem diocesan_bishop_issues_catechesis_norms
     (x : CatechesisGovernance) (h : DiocesanCatecheticalNorms x) :
     x.diocesanBishopIssuesNorms ∧ x.apostolicCatechesisNormsObserved := h
 
-theorem conference_catechism_remains_a_conference_provision
-    (x : CatechesisGovernance) (h : ConferenceCatechismProvision x) :
-    x.conferenceMayProvideCatechism ∧ x.conferenceCatechismConfirmedByApostolicSee := h
+theorem archived_conference_catechism_requires_prior_approval
+    (x : CatechesisGovernance) (h : ConferenceCatechismProvisionArchive x) :
+    x.conferenceCatechismApprovedByApostolicSee := h.2
+
+theorem revised_conference_catechism_requires_prior_confirmation
+    (x : CatechesisGovernance) (h : ConferenceCatechismProvisionRevised2022 x) :
+    x.conferenceCatechismConfirmedByApostolicSee := h.2
 
 theorem conference_catechetical_office_is_a_distinct_provision
     (x : CatechesisGovernance) (h : ConferenceCatecheticalOfficeProvision x) :

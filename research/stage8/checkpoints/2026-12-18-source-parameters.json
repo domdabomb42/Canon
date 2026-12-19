@@ -1,0 +1,245 @@
+{
+  "checkpoint": "source parameter types and Nat sensitivity domain checks",
+  "previous_goal_turn": "progress",
+  "goal_status": "active; full objective not achieved",
+  "coverage": {
+    "abstained_declarations": 397,
+    "abstention_reasons": {
+      "existential quantification is outside the supported fragment": 145,
+      "let-bound proposition is not normalized by this template": 1,
+      "no_elaborated_definition_export": 46,
+      "no_renderable_correspondence_certificate": 6,
+      "theorem numeric bridge requires an opaque Nat projection": 103,
+      "theorem result depends on a proof value": 3,
+      "universal quantification over data is outside the supported fragment": 91,
+      "unsupported dependent/conditional constructor ite": 2
+    },
+    "certificate_file": "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean",
+    "eligible_completed_provisions": 2911,
+    "extracted_book7_theorem_types": 233,
+    "extracted_prop_definitions": 2735,
+    "extracted_stage4_linked_theorems": 3576,
+    "lean_compilation": "passed",
+    "lean_verified_correspondence_certificates": 5804,
+    "lean_verified_numeric_translation_certificates": 45,
+    "legislative_certification": "none",
+    "mapped_book7_theorems": 231,
+    "mapped_definitions": 2183,
+    "mapped_stage4_theorem_schemas": 3390,
+    "mapped_theorem_rule_schemas": 3621,
+    "mapping_semantics": "source-linked definitions and theorem rule schemas; never asserted as facts; opaque atoms stay unknown and every SAT model is an abstraction witness",
+    "numeric_threshold_definition_mappings": 45,
+    "per_book": {
+      "1": {
+        "eligible_completed_provisions": 366,
+        "lean_verified_correspondence_certificates": 910,
+        "numeric_threshold_definition_mappings": 25,
+        "proof_candidates": 910,
+        "provision_declaration_mappings": 919,
+        "provisions_with_definition_mapping": 186,
+        "provisions_with_rule_mapping": 340,
+        "provisions_with_theorem_mapping": 317,
+        "solver_checked_provision_declaration_rows": 919,
+        "unlinked_eligible_provisions": 5,
+        "unmapped_eligible_provisions": 26
+      },
+      "2": {
+        "eligible_completed_provisions": 1082,
+        "lean_verified_correspondence_certificates": 1947,
+        "numeric_threshold_definition_mappings": 3,
+        "proof_candidates": 1947,
+        "provision_declaration_mappings": 2221,
+        "provisions_with_definition_mapping": 1082,
+        "provisions_with_rule_mapping": 1082,
+        "provisions_with_theorem_mapping": 1077,
+        "solver_checked_provision_declaration_rows": 2221,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "3": {
+        "eligible_completed_provisions": 155,
+        "lean_verified_correspondence_certificates": 262,
+        "numeric_threshold_definition_mappings": 0,
+        "proof_candidates": 262,
+        "provision_declaration_mappings": 330,
+        "provisions_with_definition_mapping": 155,
+        "provisions_with_rule_mapping": 155,
+        "provisions_with_theorem_mapping": 155,
+        "solver_checked_provision_declaration_rows": 330,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "4": {
+        "eligible_completed_provisions": 741,
+        "lean_verified_correspondence_certificates": 1742,
+        "numeric_threshold_definition_mappings": 5,
+        "proof_candidates": 1742,
+        "provision_declaration_mappings": 1807,
+        "provisions_with_definition_mapping": 575,
+        "provisions_with_rule_mapping": 739,
+        "provisions_with_theorem_mapping": 737,
+        "solver_checked_provision_declaration_rows": 1807,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 2
+      },
+      "5": {
+        "eligible_completed_provisions": 120,
+        "lean_verified_correspondence_certificates": 236,
+        "numeric_threshold_definition_mappings": 1,
+        "proof_candidates": 236,
+        "provision_declaration_mappings": 279,
+        "provisions_with_definition_mapping": 114,
+        "provisions_with_rule_mapping": 120,
+        "provisions_with_theorem_mapping": 120,
+        "solver_checked_provision_declaration_rows": 279,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "6": {
+        "eligible_completed_provisions": 239,
+        "lean_verified_correspondence_certificates": 478,
+        "numeric_threshold_definition_mappings": 8,
+        "proof_candidates": 478,
+        "provision_declaration_mappings": 588,
+        "provisions_with_definition_mapping": 202,
+        "provisions_with_rule_mapping": 238,
+        "provisions_with_theorem_mapping": 229,
+        "solver_checked_provision_declaration_rows": 588,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 1
+      },
+      "7": {
+        "eligible_completed_provisions": 208,
+        "lean_verified_correspondence_certificates": 231,
+        "numeric_threshold_definition_mappings": 3,
+        "proof_candidates": 231,
+        "provision_declaration_mappings": 252,
+        "provisions_with_definition_mapping": 0,
+        "provisions_with_rule_mapping": 207,
+        "provisions_with_theorem_mapping": 207,
+        "solver_checked_provision_declaration_rows": 252,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 1
+      }
+    },
+    "proof_verification": "Lean kernel compilation of generated certificates; does not verify source transcription or legal interpretation",
+    "provisions_with_rule_mapping": 2881,
+    "rendered_lean_correspondence_certificates": 5804,
+    "solver_compiled_mappings": 5804,
+    "solver_sat_checked_definition_mappings": 5804,
+    "solver_unsat_definition_mappings": 0,
+    "total_mapped_rules": 5804,
+    "unlinked_eligible_provisions": 5,
+    "unmapped_eligible_provisions": 30
+  },
+  "scenario_summary": {
+    "cases": 22200,
+    "unsat": 6337,
+    "passed": 22200,
+    "sat": 15863
+  },
+  "scenario_artifact_sha256": "c44672d639ec1465031107241d2b034df87ff9e7da3e9d5d6f6c7b333ad08c05",
+  "proof_axioms": {
+    "certificate_sha256": "64c3440719b926b1dd8ee95b9e98dc0f2dafcaa5df2b27b63e04609688913e16",
+    "lean_exit_code": 0,
+    "expected_theorems": 5849,
+    "inspected_theorems": 5849,
+    "missing_theorems": [],
+    "standard_foundation_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "forbidden_source_keywords": [],
+    "passed": true,
+    "scope": "generated correspondence and numeric helper theorems, including transitive source theorem dependencies",
+    "limitation": "theorem parameters and legal/source/abstraction assumptions are not axioms and require separate review"
+  },
+  "stage8_tests": "22 passed; results/test-results.txt",
+  "lake_build": "1985 jobs passed; results/lake-build-final.log",
+  "repository_suite": "last full run 105 passed before these research-only refinements",
+  "certifications": 0,
+  "legally_validated_conclusions": 0,
+  "certificate_rendering_blockers": [
+    {
+      "declaration": "CanonLaw.Stage4.JuridicAggregates.unequal_decision_weights_do_not_alter_collegial_classification",
+      "blockers": [
+        {
+          "kind": "source_pretty_printer_elides_proof_fields",
+          "expressions": [
+            "CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2\n  { entity := c.entity, personsKind := \u22ef, memberList := c.memberList, distinctMembers := \u22ef, membershipCoherent := \u22ef,\n    countCoherent := \u22ef, decisionParticipation := c.decisionParticipation, decisionWeight := weights,\n    determinesAggregateAction := c.determinesAggregateAction,\n    memberParticipationDetermines := c.memberParticipationDetermines,\n    accordingToLawAndStatutes := c.accordingToLawAndStatutes,\n    collegialAssessmentComplete := c.collegialAssessmentComplete }\n  decision"
+          ]
+        }
+      ]
+    },
+    {
+      "declaration": "CanonLaw.Stage4.PenalLaw.EffectPermittedByCanon1338p2",
+      "blockers": [
+        {
+          "kind": "unrendered_hygienic_source_parameter_names",
+          "names": [
+            "x._@.CanonLaw.Stage4.PenalLaw.2942960712._hygCtx._hyg.5"
+          ]
+        }
+      ]
+    },
+    {
+      "declaration": "CanonLaw.Stage4.RescriptDenialHistory.VicarRole",
+      "blockers": [
+        {
+          "kind": "unrendered_hygienic_source_parameter_names",
+          "names": [
+            "x._@.CanonLaw.Stage4.RescriptDenialHistory.17185552._hygCtx._hyg.5"
+          ]
+        }
+      ]
+    },
+    {
+      "declaration": "CanonLaw.Stage4.ResidenceReckoning.classifiedHome",
+      "blockers": [
+        {
+          "kind": "proof_dependent_source_match",
+          "evidence": "explicit certificate_text guard in mapping.py"
+        }
+      ]
+    },
+    {
+      "declaration": "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
+      "blockers": [
+        {
+          "kind": "unrendered_hygienic_source_parameter_names",
+          "names": [
+            "x._@.CanonLaw.Stage4.SimpleOfficeNorms.3738084089._hygCtx._hyg.6"
+          ]
+        }
+      ]
+    },
+    {
+      "declaration": "CanonLaw.Stage4.ValidityConditionWording.permitsValidityDesignation",
+      "blockers": [
+        {
+          "kind": "unrendered_hygienic_source_parameter_names",
+          "names": [
+            "x._@.CanonLaw.Stage4.ValidityConditionWording.3561342685._hygCtx._hyg.5"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_engineering_work": [
+    "Investigate theorem numeric projection bridges with explicit source equalities, without inferring relations between distinct source terms",
+    "Export complete rather than proof-elided source terms and preserve alpha-renaming for hygienic binders",
+    "Investigate zeta normalization of let expressions before theorem telescoping",
+    "Quantified/dependent source structures remain explicit abstentions until correspondence templates are proved"
+  ],
+  "external_dependencies": [
+    "Stage5 authoritative source/version/applicability evidence and qualified legal review",
+    "Stage7 reviewed prerequisite/transition semantics"
+  ],
+  "write_scope": "research/stage8 only"
+}

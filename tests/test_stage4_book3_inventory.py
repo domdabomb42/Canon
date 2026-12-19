@@ -26,7 +26,7 @@ class Book3InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(structure["archive_canon_count"], 87)
         self.assertEqual(structure["archive_clause_witness_count"], 153)
         self.assertEqual(structure["registered_c750_amendment_clause_count"], 2)
-        self.assertEqual(structure["versioned_witness_count"], 155)
+        self.assertEqual(structure["versioned_witness_count"], 156)
         self.assertEqual(len(self.by_id), len(self.rows))
 
     def test_archive_source_and_clause_spans_are_exact(self):
@@ -73,6 +73,15 @@ class Book3InventoryRegressionTests(unittest.TestCase):
                     self.assertTrue(row["proved_theorem_declarations"])
                     self.assertTrue(set(row["proved_theorem_declarations"]).issubset(row["lean_declarations"]))
         self.assertEqual(self.coverage["mathematical_coverage"]["partial_clause_witnesses"], 0)
+
+    def test_c775_archive_approval_and_2022_confirmation_are_separate(self):
+        old = self.by_id["CIC:775:p2@archive-9184880a33a2"]
+        new = self.by_id["CIC:775:p2@CIC:775:p2:competentias_2022"]
+        self.assertIn("approbatione", old["latin_text"])
+        self.assertIn("confirmatione", new["latin_text"])
+        self.assertTrue(set(old["lean_declarations"]).isdisjoint(new["lean_declarations"]))
+        self.assertEqual(new["mathematical_formalization"], "complete")
+        self.assertTrue(new["version_specific_model"]["registered_slice_hash_verified"])
 
 
 if __name__ == "__main__":

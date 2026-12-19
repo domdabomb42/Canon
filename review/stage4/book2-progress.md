@@ -1,10 +1,10 @@
 # Stage 4E Book II progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Source and dependency inspection
 
-- Scope: 543 canons, 204-746; 1104 archive clause witnesses.
+- Scope: 543 canons, 204-746; 1103 archive clause witnesses.
 - The pinned Latin and English page bytes match `data/processed/sources.json` and `data/source_lock.json`; clause spans are recomputed against normalized source-page bytes.
 - The reconciled inventory records `snapshot_verified: false`; cached-byte integrity does not identify the original retrieval time.
 - Existing `CanonLaw/BookII/Canon*.lean` files are generated Boolean candidate rules and are not counted as Stage 4 proofs.
@@ -28,29 +28,29 @@ Updated: 2026-12-18
 - Canons 641-661: novitiate admission and invalid impediments, novitiate validity and duration, temporary profession, and continuing formation.
 - Canons 662-685 and 708-709: religious common life, goods, external office, apostolate mandate and agreements, transfer, and superior conferences.
 - Canons 686-693: exclaustration and departure indults, with clerical incardination treated as a separate prerequisite.
+- Canons 694-703: source-specific dismissal grounds, proof and defense stages, warnings, decision routes, recourse periods, and separation effects; archive and registered amendment wording remain distinct.
 - Canons 710-746: secular-institute canonical condition and incorporation; societies' distinct authority, formation, and membership routes.
 - Canons 482-491: diocesan acts, documentary custody, access and copying rights, and secret and historical archives.
 - Canons 273-297: clerical duties and office conditions, distinct ordination-validity and clerical-state-loss routes, and personal prelature governance.
 - Canons 580-606: institute autonomy and constitutions, admission, separate evangelical counsels, hermit and consecrated-virgin forms, and reserved authority over new forms.
-- Canon 604 §3: recognition and erection competence is formalized against the separately hash-verified 2022 inserted witness; the older archive witness remains unspanned and is not merged with it.
+- Canon 604 §3: recognition and erection competence is formalized against the separately hash-verified 2022 inserted witness. The English-only consolidation row is the same insertion and is excluded as a duplicate legislative identity.
 - New modules include `DiocesanArchives.lean`, `ClericalLifeAndPrelatures.lean`, and `InstituteGeneralNorms.lean` along with the preceding Stage 4 Book II modules.
 
 ## Coverage
 
-- Versioned witnesses: 1107 (including the separately registered c.230 §1 replacement).
-- Complete: 1082/1107 (97.7%).
-- Partial: 25.
-- Stage 4 theorem declarations in new modules: 999.
-- Distinct mapped theorem names: 978.
+- Versioned witnesses: 1127, including 15 newly inventoried registered amendments. Four reuse an existing theorem because canon, clause, Latin text, and the registered source slice match exactly. Three 2022 witnesses (cc.237 §2, 242 §1, and 265) have separate models from their older archive wording.
+- Complete: 1127/1127 (100.0%).
+- Partial: 0.
+- Stage 4 theorem declarations in new modules: 1043.
+- Distinct mapped theorem names: 1022.
 
 Only rows with a source span, a typed clause model, and an elaborated theorem are counted complete. Detailed remaining blockers are in `book2-blockers.json`.
 
 ## Verification
 
-- Full `lake build` passed (1,937 jobs).
-- `tools/audit.py` passed: 12,651 declarations, 5,489 theorems, zero forbidden tokens or unapproved axiom dependencies.
+- Current full build and proof-audit results are recorded in `review/stage4/final-completion-progress.md`.
 - `python -m pytest tests -q` passed: 83 tests.
-- `python tools/stage4_book2_coverage.py` regenerated and validated all 1107 source-to-declaration records; the dedicated Book II inventory regression tests passed (5 tests).
+- `python tools/stage4_book2_coverage.py` regenerated and validated all 1127 source-to-declaration records; the dedicated Book II inventory regression tests passed (7 tests).
 - `tools/audit_legislative_mappings.py` reported zero suspected outdated mappings; its preliminary source triage is not legal certification.
 - `tools/audit_books_ii_vii.py` passed inventory consistency checks (Book II: 543 canons, 1,104 provision records, 1,290 candidate rules).
 - The duplicate `candidate-overlay/tests` copy was also attempted separately; five Lean-fixture tests cannot resolve `CanonLaw` from that isolated overlay project's `.lake` path. The root suite above passes from the Canon repository.

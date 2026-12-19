@@ -103,6 +103,15 @@ theorem major_superior_route_requires_membership
   rcases h with ⟨institute, _, _, member, _⟩
   exact noMembership institute member
 
+theorem identified_major_superior_of_pontifical_religious_institute_is_ordinary
+    (c : OrdinaryRoleContext) (person : SubjectId) (institute : InstitutionId)
+    (superior : c.majorSuperiorOf person institute c.atTime)
+    (pontifical : c.clericalReligiousInstituteOfPontificalRight institute)
+    (member : c.memberOfInstitute c.faithful institute c.atTime)
+    (executivePower : c.majorSuperiorHasOrdinaryExecutivePower person institute c.atTime) :
+    OrdinaryByCanon134p1 c person :=
+  .religiousSuperior institute superior pontifical member executivePower
+
 def BishopNamedExecutivePowerByCanon134p3
     (c : OrdinaryRoleContext) (person : SubjectId)
     (act : ActId) : Prop :=

@@ -21,11 +21,745 @@ from stage4_book4_coverage import (  # noqa: E402
 )
 from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
+from book6_1983_witnesses import build as build_1983_witnesses  # noqa: E402
 
 MODULE = ROOT / "CanonLaw/Stage4/PenalLaw.lean"
+
+CANON1315_DETERMINATION_MODEL = [
+    "Canon1315TextVersion", "Canon1315DeterminationMode",
+    "ModePermittedByCanon1315", "Canon1315DeterminationCase",
+    "LawSelectedModeByCanon1315", "PenaltyDeterminedByCanon1315",
+    "canon1315_fixed_law_penalty_is_already_determined",
+    "canon1315_delegation_without_judicial_act_leaves_penalty_undetermined",
+    "canon1315_judicial_route_requires_prudent_assessment",
+    "canon1315_incompetent_judge_cannot_complete_delegated_determination",
+    "canon1315_prudent_judicial_act_completes_delegated_determination",
+]
+
+# A direct, version-specific historical proof is separate from the guarded
+# exact-whole-canon theorem reuse list below. Both Latin clause hashes are
+# checked before mapping; no legal applicability or interpretation is certified.
+HISTORICAL_DIRECT_PROOFS = {
+    (1311, "main"): {
+        "clause_sha256": "f1a1e2573488a25de91d21d1c8a04bb2a532ca7d8e5e20d05b1f1b1574d20dfd",
+        "declarations": ["Canon1311OriginalCoercionCase",
+            "OriginalPenalCoercionRightByCanon1311",
+            "canon1311_1983_church_has_penal_coercion_right_for_faithful_offender",
+            "canon1311_1983_no_offense_blocks_this_penal_coercion_right",
+            "canon1311_1983_nonfaithful_actor_is_outside_this_right"],
+        "substantive": ["canon1311_1983_church_has_penal_coercion_right_for_faithful_offender",
+            "canon1311_1983_no_offense_blocks_this_penal_coercion_right",
+            "canon1311_1983_nonfaithful_actor_is_outside_this_right"],
+    },
+    (1315, "p2"): {
+        "clause_sha256": "f0726154278ff6f75f1e95ea6794ad291ed71010c4f55e0cbe14af190448d0e8",
+        "declarations": CANON1315_DETERMINATION_MODEL +
+            ["canon1315p2_1983_law_has_both_specification_choices"],
+        "substantive": ["canon1315p2_1983_law_has_both_specification_choices",
+            "canon1315_delegation_without_judicial_act_leaves_penalty_undetermined",
+            "canon1315_judicial_route_requires_prudent_assessment",
+            "canon1315_incompetent_judge_cannot_complete_delegated_determination"],
+    },
+    (1316, "main"): {
+        "clause_sha256": "30844056ccea3ae4fa12817229dbec3fce1ed5e2d8fff34616db5415000e82a9",
+        "declarations": ["Canon1316TextVersion", "Canon1316UniformityCase",
+            "UniformityCareRequiredByCanon1316",
+            "canon1316_original_requires_planned_penal_legislation",
+            "canon1316_original_bishop_with_possible_planned_laws_has_uniformity_duty",
+            "canon1316_impossibility_blocks_this_uniformity_duty"],
+        "substantive": ["canon1316_original_requires_planned_penal_legislation",
+            "canon1316_original_bishop_with_possible_planned_laws_has_uniformity_duty",
+            "canon1316_impossibility_blocks_this_uniformity_duty"],
+    },
+    (1317, "main"): {
+        "clause_sha256": "e6a9ae11771d4be4fd871f6685ae98a824b310b736ccdc79bec4ba977b7f22ea",
+        "declarations": ["Canon1317OriginalLegislationCase",
+            "OriginalPenaltyLegislationPermittedByCanon1317",
+            "canon1317_1983_necessary_nondismissal_penalty_can_be_established",
+            "canon1317_1983_unnecessary_penalty_cannot_be_established",
+            "canon1317_1983_particular_law_cannot_establish_clerical_dismissal"],
+        "substantive": ["canon1317_1983_necessary_nondismissal_penalty_can_be_established",
+            "canon1317_1983_unnecessary_penalty_cannot_be_established",
+            "canon1317_1983_particular_law_cannot_establish_clerical_dismissal"],
+    },
+    (1318, "main"): {
+        "clause_sha256": "d353d6a550061e75239ebaaaa825f4558da18fb59aa12c17038aae89875f9a2c",
+        "declarations": ["Canon1318OriginalLegislationCase",
+            "PassesOriginalCanon1318AutomaticFilter",
+            "PassesOriginalCanon1318CensureFilter",
+            "PassesOriginalCanon1318Filters",
+            "canon1318_1983_ordinary_noncensure_penalty_passes_both_special_filters",
+            "canon1318_1983_automatic_penalty_needs_exceptional_intentional_offense",
+            "canon1318_1983_censure_needs_moderation_and_graver_offense"],
+        "substantive": ["canon1318_1983_ordinary_noncensure_penalty_passes_both_special_filters",
+            "canon1318_1983_automatic_penalty_needs_exceptional_intentional_offense",
+            "canon1318_1983_censure_needs_moderation_and_graver_offense"],
+    },
+}
+
+# Foundational penal-law batch: each entry is tied to a visually checked
+# original AAS clause hash and a version-specific kernel theorem. Shared
+# factual types are reused only where their original qualifiers agree.
+_HISTORICAL_DIRECT_BATCHES = {
+    (1315, "p1"): ("b0b8f58cdfbbc1e7bf82c6589af3397a4cde3047b2183c7a56a37c501f59cd33",
+        ["OriginalCanon1315NormKind", "OriginalCanon1315p1Case",
+         "MayEnactOriginalPenalLawByCanon1315p1", "MayReinforceOriginalNormByCanon1315p1"],
+        ["canon1315p1_1983_legislator_may_enact_within_competence",
+         "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
+         "canon1315p1_1983_no_competence_blocks_this_penal_power"]),
+    (1315, "p3"): ("91a74eca6c1ce66eb65aec9c9aa9700ebe3fcb27deb1ac5958d1d0ed62d55efc",
+        ["OriginalCanon1315p3Case", "MayAddPenaltyByOriginalCanon1315p3",
+         "MayReplacePenaltyByOriginalCanon1315p3"],
+        ["canon1315p3_1983_gravest_necessity_allows_additional_penalty",
+         "canon1315p3_1983_no_gravest_necessity_blocks_addition",
+         "canon1315p3_1983_indeterminate_or_optional_universal_penalty_may_be_replaced",
+         "canon1315p3_1983_fixed_mandatory_universal_penalty_not_replaced_here"]),
+    (1312, "p1"): ("66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604",
+        ["OriginalSanctionClassByCanon1312", "PrincipalPenalClassByCanon1312p1"],
+        ["canon1312p1_1983_two_principal_classes_distinct"]),
+    (1312, "p1i1"): ("d273fb1b0ad179157bbd122d8549b65ea12f6a733ea7a9e6c36fceceb7881d1f",
+        ["OriginalSanctionClassByCanon1312", "OriginalCensureReferenceByCanon1312"],
+        ["canon1312p1i1_1983_censure_class_and_references"]),
+    (1312, "p1i2"): ("4dcff089865c80f53cf3a26210fbbf91dde97cdfcbe015328ca692045d005f75",
+        ["OriginalSanctionClassByCanon1312", "OriginalExpiatoryReferenceByCanon1312"],
+        ["canon1312p1i2_1983_expiatory_class_and_reference"]),
+    (1312, "p2"): ("8214d892901863c57fcdc810fdf5a6fab23b0507d2ae75e8d3be7a90fbdb2e70",
+        ["OtherExpiatoryPenaltyByCanon1312p2", "OtherExpiatoryPenaltyPermittedByCanon1312p2"],
+        ["canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+         "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"]),
+    (1312, "p3"): ("a042ac9395a5146f4793469f34ce9691fb8e6c846f9e3a96746f9561d7fc0c99",
+        ["PenalMeasurePurposeByCanon1312p3", "PenanceMayServeByCanon1312p3"],
+        ["canon1312p3_1983_remedy_and_penance_purposes_separate"]),
+    (1314, "main"): ("7d44ac69ae2204a5d0ef2c17f65af394c2ddeaf2280ebb4c030f50472fb2e0ab",
+        ["OriginalPenaltyModeByCanon1314", "PenaltyDisposition"],
+        ["canon1314_1983_express_text_selects_automatic_mode",
+         "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+         "canon1314_1983_imposed_mode_requires_imposition"]),
+    (1319, "p1"): ("6913e8e38c5f449722c75a66d9f83bf384cf79c4cb114c1906c726d967102fed",
+        ["Canon1319OriginalPreceptCase", "OriginalPreceptThreatPermittedByCanon1319p1"],
+        ["canon1319p1_1983_competent_determinate_nonperpetual_precept_route",
+         "canon1319p1_1983_indeterminate_penalty_cannot_be_threatened_here",
+         "canon1319p1_1983_perpetual_expiatory_penalty_is_excluded"]),
+    (1319, "p2"): ("7e35158394c33bd9cd9e0cfdb36adabf1df601c800cbd242fab32cbd966aea49",
+        ["Canon1319OriginalPreceptCase", "OriginalPreceptIssueConditionsByCanon1319p2"],
+        ["canon1319p2_1983_maturely_considered_precept_retains_related_limits",
+         "canon1319p2_1983_unconsidered_precept_fails_required_conditions",
+         "canon1319p2_1983_canon1317_limits_remain_required",
+         "canon1319p2_1983_canon1318_limits_remain_required",
+         "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept"]),
+    (1321, "p1"): ("93ca3bc0a79d9c3d878f250ba8474d1038551890719e36d865e1e5a5038419f1",
+        ["OffenseAssessment", "PunishableByOriginalCanon1321p1"],
+        ["canon1321p1_1983_proved_external_violation_and_grave_fault_required",
+         "canon1321p1_1983_occurrence_without_proof_does_not_suffice"]),
+    (1321, "p2"): ("c3f868e819090f296d7cb26ea0b1a6c8ca915255ee38cd5f517d34ce731d9080",
+        ["PenaltyLiabilityByCanon1321p3", "BoundByOriginalCanon1321p2"],
+        ["canon1321p2_1983_deliberate_violation_binds_prescribed_penalty",
+         "canon1321p2_1983_negligence_without_exception_not_bound"]),
+    (1321, "p3"): ("c737f6d3f7bbc9d0ecf35f7824c12455a3ec2e1c6bbc86594964ea7db50b0d19",
+        ["OffenseAssessment", "OriginalCanon1321p3Presumption"],
+        ["canon1321p3_1983_external_violation_gives_rebuttable_presumption",
+         "canon1321p3_1983_contrary_evidence_blocks_presumption"]),
+    (1323, "main"): ("67fd19eb846a33069a30e6a64b274187330d30d9a0fe6d1f2ecc9495b7766750",
+        ["Canon1323ExemptionGrounds", "PunishableAfterOriginalCanon1323Review"],
+        ["canon1323main_1983_established_ground_excludes_penalty"]),
+    (1323, "maini1"): ("aaf68e79894086ba674a7a75d138a746f1291fa61b96fd4cef3ca85546d5b24c",
+        ["AgeExemptionByCanon1323", "ExemptFromPenaltyByCanon1323"],
+        ["canon1323i1_1983_under_sixteen_exempt", "canon1323maini1_sixteen_year_boundary"]),
+    (1323, "maini2"): ("4909a9ae4e684beef6e4171539013de1d8a07d4b3fe1fd8e68754389f664f771",
+        ["InculpableIgnoranceByCanon1323i2", "IgnoranceExemptionByCanon1323i2"],
+        ["canon1323i2_1983_inculpable_ignorance_error_or_inadvertence_exempts",
+         "canon1323i2_faulty_ignorance_does_not_meet_the_exemption"]),
+    (1323, "maini3"): ("cf65e08a0420bd4d70420d1b8411671d71822476c512dacdfae4d45e857aa29d",
+        ["PhysicalForceOrFortuitousEventByCanon1323i3", "ForceOrFortuitousExemptionByCanon1323i3"],
+        ["canon1323i3_1983_unforeseeable_or_unavoidable_fortuity_exempts",
+         "canon1323i3_foreseeable_event_alone_is_not_the_accident_route"]),
+    (1323, "maini4"): ("16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
+        ["NecessityOrGraveFearByCanon1323i4", "NecessityExemptionByCanon1323i4"],
+        ["canon1323i4_1983_grave_pressure_retains_both_exclusions",
+         "canon1323i4_intrinsic_evil_falls_outside_exception"]),
+    (1323, "maini5"): ("5c2614a588fc45e1240a4639f424bdc94d52a28b1d9334289e668a4f050e321b",
+        ["LegitimateDefenseByCanon1323i5", "DefenseExemptionByCanon1323i5"],
+        ["canon1323i5_1983_unjust_attack_and_due_moderation_exempt",
+         "canon1323i5_excessive_defense_is_outside_this_exemption"]),
+    (1323, "maini6"): ("50aa40b07c277cee3b114bd5e79a3573b8d1127df0d18646e84404c49a4bf69a",
+        ["LackOfReasonByCanon1323i6", "ExemptForLackOfReasonByCanon1323i6"],
+        ["canon1323i6_1983_lack_of_reason_retains_cross_references",
+         "canon1323i6_cross_referenced_exceptions_must_be_checked"]),
+    (1323, "maini7"): ("299d75873325ea80759d42393aa930d06f4b9230ab6c83b7a0d4cfa39978e29b",
+        ["MistakenExemptingCircumstanceByCanon1323i7",
+         "ExemptByInculpableMistakeAboutCircumstancesByCanon1323i7"],
+        ["canon1323i7_1983_inculpable_belief_about_i4_or_i5_exempts",
+         "canon1323i7_culpable_mistake_does_not_meet_exemption"]),
+    (1325, "main"): ("e6fcb9d222b12a2dd3ecb638bf528aa8240d535bba54a883a50c9c163c2c9d5c",
+        ["OriginalCanon1325Condition", "MayCountUnderOriginalCanon1325"],
+        ["canon1325_1983_unaffected_conditions_remain_eligible_for_review",
+         "canon1325_1983_sought_disturbance_is_excluded",
+         "canon1325_1983_voluntarily_nourished_passion_is_excluded"]),
+    (1326, "p1"): ("4bfa1ccdefcacbc0687a74f14cb3609bc3aebb74399637e76c9e13697f2da100",
+        ["AggravatingFactsByCanon1326p1", "OriginalAggravatingGroundByCanon1326p1",
+         "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["canon1326p1_1983_any_original_ground_permits_aggravation",
+         "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"]),
+    (1326, "p1i1"): ("c66c97d7471c6bdd2c554c99298a8f0c57587beb70044edf58821a9df86be2d0",
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["canon1326p1_1983_first_ground_permits_aggravation"]),
+    (1326, "p1i2"): ("7ef6fee280357ba1e7ef063de3b69dbd23a265fe315a5eb64249b84c9628c9d9",
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["canon1326p1_1983_dignity_or_office_abuse_permits_aggravation"]),
+    (1326, "p1i3"): ("8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["canon1326p1_1983_foreseen_culpable_result_and_omitted_precautions_permit_aggravation"]),
+    (1326, "p2"): ("b877f35ecf96d1601300b7233e8b1675b3c8a9d8be64589d00bf008634d0a606",
+        ["OriginalAdditionalPenaltyOrPenanceByCanon1326p2"],
+        ["canon1326p2_1983_automatic_penalty_with_original_ground_allows_addition"]),
+    (1327, "main"): ("22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
+        ["OriginalCanon1327Case", "OriginalCircumstanceRuleAuthorizedByCanon1327"],
+        ["canon1327_1983_particular_law_may_add_each_effect_in_either_form",
+         "canon1327_1983_precept_effect_requires_its_own_penalty"]),
+    (1329, "p1"): ("d00df1cafc3f06f47574fd8bd8fc2605b95d6140abec39d4542f2c2c009ed9a2",
+        ["OriginalCanon1329Outcome", "OriginalFerendaeAccomplicePenaltyByCanon1329p1"],
+        ["canon1329p1_1983_common_plan_permits_same_or_lesser_gravity",
+         "canon1329p1_1983_graver_accomplice_penalty_is_outside_this_route"]),
+    (1329, "p2"): ("6464ab7e85ce337439845cadca492340ae6a4aba4bd97edf9e80a4358557123f",
+        ["AccompliceAssessmentByCanon1329", "OriginalLataeAccomplicePenaltyByCanon1329p2",
+         "OriginalFerendaeFallbackByCanon1329p2"],
+        ["canon1329p2_1983_indispensable_suitable_cooperator_incurs_automatic_penalty",
+         "canon1329p2_1983_nonessential_cooperator_has_imposed_fallback",
+         "canon1329p2_1983_unsuitable_automatic_penalty_has_imposed_fallback"]),
+}
+_ORIGINAL_1324_ITEMS = {
+    "p1i1": ("6b6e6395e1a49fcf6a3eb3fb7b8b1ff683a6996581791cd94842e955e2a9f26c",
+        "canon1324p1i1_1983_imperfect_reason_creates_directive"),
+    "p1i2": ("a985abba79e18af3e5833c84ad66ff8491addfae44328f0389f42d928a89bf87",
+        "canon1324p1i2_1983_culpable_disturbance_creates_directive"),
+    "p1i3": ("6dfb0b9c185a32a57c9dd7da914d6e8b8af42b6cc1d1ef01c1e5b117079aee0f",
+        "canon1324p1i3_1983_grave_unexcited_passion_creates_directive"),
+    "p1i4": ("7d4b08a1004ec79517b5f87ea97e0cf60007cfeeebfdcb07024bb484a8ab8ca9",
+        "canon1324p1i4_1983_minor_over_sixteen_creates_directive"),
+    "p1i5": ("e0d75ff2cadf4d52904c3893c2b9a7975ff84937750b01ec1dd84233f5a98322",
+        "canon1324p1i5_1983_grave_pressure_with_excluded_act_creates_directive"),
+    "p1i6": ("0ceaf05714b3237e8ca634d237eb4ad40d177b0b9c59d92790e3f6c8e21672d6",
+        "canon1324p1i6_1983_excessive_defense_creates_directive"),
+    "p1i7": ("d358cfd7f69eb15c4ee4707b5301a0b905d77264085736a786f0279f69cef123",
+        "canon1324p1i7_1983_unjust_provocation_creates_directive"),
+    "p1i8": ("63c2763ab3d052567c6e5f0ef6f337babd900a9d3dc298b2a8104903cfacc190",
+        "canon1324p1i8_1983_culpable_mistake_creates_directive"),
+    "p1i9": ("6236eb5f504f6f7593891d2333147ebc3a44d9f6b7f4a1a2c9f7cce16ce6113e",
+        "canon1324p1i9_1983_inculpable_penalty_ignorance_creates_directive"),
+    "p1i10": ("ec3c7822f704d787b671a8e4ba0ef2d356a32f2277f172b5a7bcd594da565667",
+        "canon1324p1i10_1983_grave_incomplete_imputability_creates_directive"),
+}
+for _clause, (_hash, _theorem) in _ORIGINAL_1324_ITEMS.items():
+    _HISTORICAL_DIRECT_BATCHES[(1324, _clause)] = (_hash,
+        ["MitigatingFactsByCanon1324p1", "MitigationResponseByCanon1324p1",
+         "ListedMitigationGroundByCanon1324", "MitigationDirectiveByCanon1324"],
+        [_theorem, "canon1324p1_untempered_unsubstituted_response_fails_directive"])
+_HISTORICAL_DIRECT_BATCHES[(1324, "p1")] = (
+    "f31e4d31f8577355745ffb44bc6c83a11d4ff79fb7c9105c2c36e7670f2cc6b3",
+    ["Canon1324TextVersion", "ListedMitigationGroundByCanon1324",
+     "MitigationDirectiveByCanon1324", "MitigationDirectiveCompliedWithByCanon1324"],
+    ["canon1324p1_1983_listed_ground_creates_mitigation_directive",
+     "canon1324p1_1983_mitigation_does_not_erase_established_liability",
+     "canon1324p1_untempered_unsubstituted_response_fails_directive"])
+_HISTORICAL_DIRECT_BATCHES[(1324, "p2")] = (
+    "dc007cc725b98e612e59661193529fed9b854f2e93de26c64757b8556082dd86",
+    ["OtherMitigationByCanon1324p2", "OtherMitigationPermissionByCanon1324p2"],
+    ["canon1324p2_1983_other_gravity_reducing_circumstance_permits_judge"])
+_HISTORICAL_DIRECT_BATCHES[(1324, "p3")] = (
+    "44047e76f611fca7affd3ceb0f0f77c1c81c0cded10ee85067fa2b24405eb2d3",
+    ["OriginalLataeBindingAfterCanon1324p3", "ListedMitigationGroundByCanon1324"],
+    ["canon1324p3_1983_listed_mitigation_precludes_automatic_binding"])
+_CENSURE_1331_HASHES = {
+    "p1": "50a405d6671bddb22789a59d75a5acf47a83296832043dcbae92f0fee6698c4b",
+    "p1i1": "4efc019a162c548d6fcfa8de2de6502935282a4c78fb09faa912ef84f0dd1d38",
+    "p1i2": "5c9211912c8a46b6cb629005f3d37a3954f536fc2c7d82b6f22ee16febf85226",
+    "p1i3": "871d85b6edde4b3057d1344b15c2c5f4e2a26692e930df5f0f3113255f154507",
+    "p2": "f0770948119f26b75328be9bf7ae4257afa9d317c3080696866831092ce8036d",
+    "p2i1": "2b7e948045eadb2980f647009deb6f94252664377b5fbd382e24497522c16ff2",
+    "p2i2": "4ecfcedde02ae775f1793c0dbaad35d40200d74fc700f42de62c49811764eca4",
+    "p2i3": "6c4a5ab2f4226ef5e6768fe09eb831b0ca20e8be71c3725db3ef94fb72038f6d",
+    "p2i4": "870b16cdec34686bd48e1047047529458571c2fa85a3aa237a29e59ff92c6afe",
+    "p2i5": "adf78afed7afda2e8ff00129ecc5d52ae5f32a05f3465f7543523003031219cb",
+}
+_CENSURE_1331_THEOREMS = {
+    "p1": "canon1331p1_1983_all_three_catalogue_groups_follow_excommunication",
+    "p1i1": "canon1331p1i1_1983_ministerial_liturgical_participation_prohibited",
+    "p1i2": "canon1331p1i2_1983_sacramental_celebration_and_reception_prohibited",
+    "p1i3": "canon1331p1i3_1983_office_ministry_and_governance_prohibited",
+    "p2": "canon1331p2_1983_later_effects_require_imposition_or_declaration",
+    "p2i1": "canon1331p2i1_1983_liturgical_restraint_requires_attempt_without_grave_cause",
+    "p2i2": "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
+    "p2i3": "canon1331p2i3_1983_previously_granted_privileges_forbidden",
+    "p2i4": "canon1331p2i4_1983_ecclesiastical_acquisition_invalid",
+    "p2i5": "canon1331p2i5_1983_ecclesiastical_fruits_not_owned",
+}
+for _clause, _hash in _CENSURE_1331_HASHES.items():
+    _models = (["ExcommunicationDispositionByCanon1331",
+        "OriginalExcommunicationProhibitionByCanon1331p1",
+        "OriginalExcommunicationProhibitsByCanon1331p1"]
+        if _clause.startswith("p1") else
+        ["OriginalExcommunicationPublicCaseByCanon1331p2",
+         "OriginalExcommunicationPublicEffectByCanon1331p2",
+         "OriginalPublicEffectTriggeredByCanon1331p2"])
+    _HISTORICAL_DIRECT_BATCHES[(1331, _clause)] = (
+        _hash, _models, [_CENSURE_1331_THEOREMS[_clause]])
+_HISTORICAL_DIRECT_BATCHES.update({
+    (1332, "main"): ("18ccb205ba84bca2b901bd9702f6a4e97811cb1775765e5818b0434d72dca995",
+        ["OriginalInterdictCaseByCanon1332", "OriginalInterdictActByCanon1332",
+         "OriginalInterdictProhibitsByCanon1332", "OriginalInterdictRestraintByCanon1332"],
+        ["canon1332_1983_interdict_carries_two_original_excommunication_groups",
+         "canon1332_1983_public_interdict_adds_liturgical_restraint"]),
+    (1334, "p1"): ("4edd7e1c172d539c1b8f84707e32689ec3aaee51c236de7ccdd22de8067d7391",
+        ["SuspensionScopeDeterminationByCanon1334p1", "SuspensionScopeDeterminedByCanon1334p1"],
+        ["canon1334p1_1983_law_precept_sentence_or_decree_sets_limited_scope",
+         "canon1334p1_scope_must_be_determined_within_canon1333_limits"]),
+    (1334, "p2"): ("60847bae7851646219e32384a1908c6de810c5991c38abe4301360991f15e86a",
+        ["AutomaticSuspensionRuleByCanon1334p2", "UndeterminedAutomaticSuspensionByCanon1334p2",
+         "OriginalUndeterminedSuspensionEffectByCanon1334p2"],
+        ["canon1334p2_1983_law_may_establish_unrestricted_automatic_suspension",
+         "canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effect",
+         "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"]),
+    (1335, "main"): ("d10cd7747e46aff63db8f9a42ae50cc8b443f59c9912b82c6e2ca06199c3290f",
+        ["CensureEmergencyByCanon1335p2", "ProhibitionSuspendedByCanon1335p2"],
+        ["canon1335_1983_danger_of_death_suspends_prohibition",
+         "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request"]),
+})
+_SUSPENSION_1333_HASHES = {
+    "p1": "d348b4cc34b274b52d9619d5d20a800498f76dcde1bdf6d9b7c9cd2189d3ecb1",
+    "p1i1": "42438c4a3e8c6056730a5715d4da9647d71af8e7b3bfd6a52fe256717840f4cf",
+    "p1i2": "a16e9b2679dc468826afee2d06dafeb6349b8ffa9edb0e382f5771a325cd343b",
+    "p1i3": "670a8c458906a5064d91fdc12415fcd852ac4ad3fa82d1658b3edb4c0872f81b",
+    "p2": "62501e60c279d36b0251c0bb4b1dbb15ccc2bb2069f0dbe7936a78141dfda955",
+    "p3": "38a79bfbb7d94796ade9df1e11df7ad1f6d982d5e65acd4ed9a30e08da775ebf",
+    "p3i1": "0f52145a8fd4f1930175b645b77f4e58b30b1e8011e8dd2d431aab8471c1ee3e",
+    "p3i2": "9f33a124480bf8fae546e1dfcc7c1dabee966144ca3263fa565c2f5df32cd93c",
+    "p3i3": "5824315cd30b1750d1885d646298c34bfe98eb80bb9865a5a1cce4c4730dafac",
+    "p4": "581f360fca7e78444e73d874a7555fe676accc42223c8ba980efeeeb74c2e53c",
+}
+_SUSPENSION_1333_THEOREMS = {
+    "p1": "canon1333p1_1983_suspension_only_affects_clerics",
+    "p1i1": "canon1333p1i1_1983_specified_order_acts_prohibited",
+    "p1i2": "canon1333p1i2_1983_specified_governance_acts_prohibited",
+    "p1i3": "canon1333p1i3_1983_specified_office_rights_or_duties_prohibited",
+    "p2": "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence",
+    "p3": "canon1333p3_1983_all_three_exclusions_are_typed",
+    "p3i1": "canon1333p3i1_1983_outside_power_is_unaffected",
+    "p3i2": "canon1333p3i2_1983_office_attached_residence_is_unaffected",
+    "p3i3": "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration",
+    "p4": "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
+}
+for _clause, _hash in _SUSPENSION_1333_HASHES.items():
+    _models = (["OriginalSuspensionCaseByCanon1333p1", "OriginalSuspensionProhibitsByCanon1333p1"]
+        if _clause.startswith("p1") else
+        ["SuspensionDispositionByCanon1333", "GovernanceActInvalidByCanon1333p2"]
+        if _clause == "p2" else
+        ["OriginalSuspensionExclusionByCanon1333p3",
+         "OriginalSuspensionExclusionAppliesByCanon1333p3"]
+        if _clause.startswith("p3") else
+        ["SuspensionDispositionByCanon1333", "DutyToRestoreByCanon1333p4"])
+    _HISTORICAL_DIRECT_BATCHES[(1333, _clause)] = (
+        _hash, _models, [_SUSPENSION_1333_THEOREMS[_clause]])
+_EXPIATORY_1336_1344 = {
+    (1336, "p1"): ("1350340d5a7dc08e60c9dde459d32b54e0f3ee5ff5f7377a076101251af2811b", "canon1336p1_1983_five_listed_kinds_with_three_durations"),
+    (1336, "p1i1"): ("7c0178b76cf7bbaec0df6e29e59667c38448dfc2697bb3a7b55cd08829bbdb2d", "canon1336p1i1_1983_residence_penalty_is_listed"),
+    (1336, "p1i2"): ("1d7813a34d2bb93e6a91957690f03461785d98c61ec549fe6a85f759a6542764", "canon1336p1i2_1983_deprivation_is_listed"),
+    (1336, "p1i3"): ("4ca825d9a7a3b32e7845a25fa5ea43215ff3cf400e847b007baf16f94146e5e8", "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity"),
+    (1336, "p1i4"): ("de899881410998767cb51bb69f94ee155bfbf786000855c8bb32f9c50d5fdb8d", "canon1336p1i4_1983_penal_office_transfer_is_listed"),
+    (1336, "p1i5"): ("93fedfb7b2b7dc9de97f60eeff31be641132919d3d0aeb7f2b8d47f8244c1423", "canon1336p1i5_1983_clerical_dismissal_is_listed"),
+    (1336, "p2"): ("150b7dca2abfb430a59c5f02ca6bbbe25e5409e7b201679194518315189c5323", "canon1336p2_1983_deprivation_cannot_use_automatic_route"),
+    (1337, "p1"): ("c06069238777c6a2b603e5c873a67882855b4895e171cf29929d4fb549a15854", "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope"),
+    (1337, "p2"): ("b5ed90a41feed4149ab831abb0852e0f0204561cce671e14248d10313df6cb3f", "canon1337p2_1983_absent_consent_and_exception_blocks_prescription"),
+    (1338, "p1"): ("f0c223020c9877fb06eb1c0fcdaae3ecab8bb135ba7d23c8b33d73f93f3d3905", "canon1338p1_1983_deprivation_or_prohibition_requires_superior_competence"),
+    (1338, "p2"): ("87ddb31baf64f206fa42213d9eb7eadf2f383e34733bc0a783a4caedf8261361", "canon1338p2_1983_order_power_and_academic_degree_deprivation_forbidden"),
+    (1338, "p3"): ("21943bb0e31507840dee0853e4af6e68b688d0eba5ccf1cd8ea5b999e4105aac", "canon1338p3_1983_original_c1336_n3_prohibition_observes_c1335_emergency"),
+    (1339, "p1"): ("0f4f9dd346066a84941a2cc315f3997f678e7f91e639aa0b381d253737e4629e", "canon1339p1_1983_proximity_or_investigated_suspicion_allows_warning"),
+    (1339, "p2"): ("5f20f68db39363c4cfba2860ba82f0b4f1fa9628a37fae56a0ce69473b24d72b", "canon1339p2_1983_scandal_or_grave_disturbance_allows_adapted_correction"),
+    (1339, "p3"): ("4db1be4eb475e328f0752294f37c5ecce39e3a76a0cac1455cfb3f2aaba81f18", "canon1339p3_1983_warning_or_correction_must_have_secret_record"),
+    (1340, "p3"): ("b128ffea12bbeed62df5e4ab2e0914110d2256b4cc0090077f13d07a0bcd0cbf", "canon1340p3_1983_ordinary_may_add_penance_to_warning_or_correction"),
+    (1341, "main"): ("38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912", "canon1341_1983_no_finding_blocks_this_procedure_route"),
+    (1342, "p1"): ("8d371734695ccda91b623988761579278d022715ea3f5316144dc10c2fdfe684", "canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree"),
+    (1342, "p2"): ("b42ed4fefd7987786d3f5e836d7c814c716c31911b9d13c82af6f6370d41171e", "canon1342p2_1983_perpetual_or_forbidden_penalty_cannot_use_decree"),
+    (1342, "p3"): ("aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8", "canon1342p3_1983_nonprocedural_judge_rule_transfers_to_decree_superior"),
+    (1343, "main"): ("eda3796ca122c2fdb15316c7849fad0619ca202265edda47969f945c998aaed1", "canon1343_1983_no_choice_blocks_both_adjustments"),
+    (1344, "main"): ("f82bec927a465706644a4e368d2ce0a797f0b4c181d4def4609321ea5b8de0d2", "canon1344main_1983_mandatory_words_do_not_remove_listed_judicial_options"),
+    (1344, "maini1"): ("48a3720ef47bb8ac2ef303fe6d4812c28f62fcab7589eeb8206dfbedc996b34d", "canon1344i1_1983_foreseen_greater_evils_allow_deferment"),
+    (1344, "maini2"): ("21e1e2b8326fb809d97264128dcea460ba3eab429c6b473194e5058844ce6186", "canon1344i2_1983_reform_and_scandal_repair_or_civil_penalty_allow_mitigation"),
+    (1344, "maini3"): ("95c9e4561bb84fe5dbf65cb645582079d456334e4886cf24eea2b45ceae646bd", "canon1344i3_1983_first_offense_suspension_preserves_relapse_condition"),
+}
+_EXPIATORY_1336_1344_MODELS = {
+    1336: ["OriginalListedExpiatoryKindByCanon1336", "OriginalExpiatoryPenaltyByCanon1336", "OriginalExpiatorySourcePermittedByCanon1336p1", "OriginalAutomaticExpiatoryKindByCanon1336p2"],
+    1337: ["ResidencePenaltyKindByCanon1337p1", "TargetCoveredByResidencePenaltyByCanon1337p1", "ResidencePrescriptionByCanon1337p2", "ResidencePrescriptionPermittedByCanon1337p2"],
+    1338: ["ExpiatoryEffectScopeByCanon1338p1", "EffectPermittedByCanon1338p2", "OriginalExpiatoryProhibitionEmergencyByCanon1338p3", "OriginalProhibitionSuspendedByCanon1338p3"],
+    1339: ["PenalRemedyCaseByCanon1339", "WarningPermittedByCanon1339p1", "CorrectionPermittedByCanon1339p2", "RemedyHasRequiredRecordByCanon1339p3"],
+    1340: ["OrdinaryPenanceAdditionByCanon1340p3", "PenanceAdditionPermittedByCanon1340p3"],
+    1341: ["Canon1341VersionedReview", "OriginalProcedurePromotionConditionByCanon1341"],
+    1342: ["OriginalCanon1342DecreeCase", "OriginalDecreeActPermittedByCanon1342p1", "DecreeMayImposeOrDeclarePenaltyByCanon1342", "Canon1342p3TransferCase", "JudgeRuleTransferredToSuperiorByCanon1342p3"],
+    1343: ["OriginalCanon1343ChoiceCase", "OriginalAdjustmentPermittedByCanon1343"],
+    1344: ["OriginalCanon1344Case", "OriginalOptionAvailableByCanon1344"],
+}
+for (_canon, _clause), (_hash, _theorem) in _EXPIATORY_1336_1344.items():
+    _HISTORICAL_DIRECT_BATCHES[(_canon, _clause)] = (
+        _hash, _EXPIATORY_1336_1344_MODELS[_canon], [_theorem])
+_APPLICATION_1345_1356 = {
+    (1345, "main"): ("9d25162b76ea4cdd5c40c6e3a8c5bfc0781918ee4fc8b1ee625751d936e1cef8", "canon1345_1983_no_better_reform_finding_blocks_this_permission"),
+    (1346, "main"): ("5cec0a512512aa3e06978bd23dce8a89c27942e144cfffa59a75c37eafa287de", "canon1346_1983_multiple_excessive_penalties_allow_equitable_moderation"),
+    (1347, "p1"): ("6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef", "canon1347p1_1983_warning_and_time_satisfy_censure_validity_requirement"),
+    (1347, "p2"): ("d43dc2902bab4791a4a81a16b7faeaf7ca18de7aae7af03580b01aa09ddcc118", "canon1347p2_1983_repentance_and_reparation_or_promise_end_contumacy"),
+    (1349, "main"): ("b0d364abc9ba6842769806f622fcef93458192945fd87adac33463503073ee1e", "canon1349_1983_graver_indeterminate_penalty_needs_whole_gravity"),
+    (1350, "p1"): ("6642a55ed6735c07ea0231135f8d547cfaaf782d5e411fad2c1fef80a003c788", "canon1350p1_1983_nondismissal_penalty_protects_clerical_sustenance"),
+    (1350, "p2"): ("d1fdb6289f3792ef317628edf429b387474feabadad44557f368af812fed2d0f", "canon1350p2_1983_need_creates_care_duty_without_assuming_provision"),
+    (1351, "main"): ("a86d2a95021088996d73ff12a993d3cf0cdd393f44df2d5290df3cfaa4dfb100", "canon1351_1983_penalty_binds_everywhere_after_authority_ceases"),
+    (1352, "p1"): ("0a3b0446a50f241be4721e275bd32f45ec945d0f295a36890913a0e37b01b0ad", "canon1352p1_1983_danger_of_death_suspends_sacrament_prohibition"),
+    (1352, "p2"): ("89a264982ab2127816a6c0d7fd12afd50a07453ff9ad53d9b2d581b771611560", "canon1352p2_1983_undeclared_nonnotorious_penalty_suspends_only_for_risk"),
+    (1354, "p1"): ("0adc5e92b4a783f13a0f22a590e042752080305c25d1c16f8f20ff4f85edd517", "canon1354p1_1983_dispensation_or_exemption_is_additional_remission_power"),
+    (1354, "p2"): ("3af6bd8956c954d8c8444bdcb192603cb160cc09d55aadf751bb134d036bcb4e", "canon1354p2_1983_law_or_precept_can_grant_other_remission_power"),
+    (1354, "p3"): ("d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993", "canon1354p3_1983_reserved_remission_requires_strict_interpretation"),
+    (1355, "p1"): ("4623e0f4797a8bf8be7bb47eae39cc1faefe328c2289a44f945b18c4ad136cfe", "canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route"),
+    (1355, "p1i1"): ("629137f40ddb4d99fff01b7246d6c1927db626ace3d03e50ab45d14766652c69", "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"),
+    (1355, "p1i2"): ("4ece8376cea493a1c998935f50cce06ed75a8e49fb6c717e172648a7d9e3bd14", "canon1355p1i2_1983_local_ordinary_needs_presence_and_consultation"),
+    (1355, "p2"): ("b173ab0d542e3d0c014d6a0a064ae2e6f7d79566fdffcd3e25cb888f7cbb1bce", "canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes"),
+    (1356, "p1"): ("b376a4d847d7dd45636c73655ab18f80ad72782af685cab4843f4a5f72361a51", "canon1356p1_1983_apostolic_precept_excludes_both_listed_routes"),
+    (1356, "p1i1"): ("6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81", "canon1356p1i1_1983_local_ordinary_requires_local_presence"),
+    (1356, "p1i2"): ("29f758a0f1894e23218d69ea23f1f661fc9920dd296d9f004f7021582b1adf19", "canon1356p1i2_1983_promoting_ordinary_needs_imposed_or_declared_penalty"),
+    (1356, "p2"): ("0c4f4c95b531facdc6e38e8a95ebbf32e246d51944a3174c6c391d0f054c5479", "canon1356p2_1983_no_author_consultation_needs_extraordinary_impossibility"),
+}
+_APPLICATION_1345_1356_MODELS = {
+    1345: ["OriginalAbstentionCaseByCanon1345", "OriginalMayAbstainByCanon1345"],
+    1346: ["OriginalPenaltyAggregationByCanon1346", "OriginalModerationPermittedByCanon1346"],
+    1347: ["CensurePrerequisitesByCanon1347", "CensureValidityRequirementByCanon1347", "ContumacyDepartedByCanon1347p2"],
+    1349: ["OriginalIndeterminateSelectionByCanon1349", "OriginalSelectionPermittedByCanon1349"],
+    1350: ["ClericalSupportCaseByCanon1350", "ClericalSustenanceMustBeProtectedByCanon1350p1", "OriginalCareDutyByCanon1350p2"],
+    1351: ["OriginalContinuingPenaltyByCanon1351", "OriginalPenaltyStillBindsByCanon1351"],
+    1352: ["PenaltyObservanceByCanon1352", "SuspensionByDangerOfDeathByCanon1352p1", "ObservanceDutySuspendedByCanon1352p2"],
+    1354: ["GeneralRemissionCompetenceByCanon1354", "RemissionCompetenceByCanon1354p1", "RemissionCompetenceByCanon1354p2", "ReservationRespectedByCanon1354p3"],
+    1355: ["OriginalLawRemissionCaseByCanon1355", "OriginalLawRemissionRoleByCanon1355", "OriginalMayRemitLawPenaltyByCanon1355"],
+    1356: ["OriginalPreceptRemissionCaseByCanon1356", "OriginalPreceptRemissionRoleByCanon1356", "OriginalMayRemitPreceptPenaltyByCanon1356", "OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2"],
+}
+for (_canon, _clause), (_hash, _theorem) in _APPLICATION_1345_1356.items():
+    _HISTORICAL_DIRECT_BATCHES[(_canon, _clause)] = (
+        _hash, _APPLICATION_1345_1356_MODELS[_canon], [_theorem])
+_REMISSION_1357_1366 = {
+    (1357, "p1"): ("69a8e465a079b3de7f03714280283203bd83c223f4005b8646e99805e01acd7f", "canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict"),
+    (1357, "p2"): ("dd9214df1d545f6e57be5fde70ea18952fef7f84268bb64ec8bdaed68b7669e3", "canon1357p2_1983_remission_creates_referral_duty"),
+    (1357, "p3"): ("94d46244fb9dcf79a285876804bc8c0ec03aad16e6e2e73d0cd5979b442483d0", "canon1357p3_1983_recovery_creates_same_referral_duty"),
+    (1358, "p1"): ("73212b30cd81b6ff280412cfabb176f3e3dbc984d7acdc47302da819d52c8e20", "canon1358p1_1983_departure_creates_non_denial_duty"),
+    (1358, "p2"): ("3c88222a2b20544e2dfa562f9221f4158b55eb2d3992d78b3c60a6df3a087eed", "canon1358p2_1983_remitter_may_add_remedy_or_penance"),
+    (1359, "main"): ("be6dc9443a975cfbaff094092382ee96cc8a9747cc573fcd2b217120e2182a93", "canon1359_1983_general_remission_excludes_bad_faith_omission"),
+    (1360, "main"): ("25005126de247303cc1304a8b4ef2fcefee5bd910de875c1def61bbaca63affe", "canon1360_1983_grave_fear_extortion_invalidates_remission"),
+    (1361, "p1"): ("e0d61391188c75c154153d4d4a6157daea1734e778e362064d38ee5d96884ba7", "canon1361p1_1983_absence_and_condition_are_independent_permissions"),
+    (1361, "p2"): ("1ef1dbaebe043fa38b680a14be9c53eab321116117cacbeaa52da20dbc130a64", "canon1361p2_1983_external_forum_needs_writing_or_grave_cause"),
+    (1361, "p3"): ("fb86e58551c70e8776dd5e9551739ad95f5bba14c7b01a53cc51f6e149927a7f", "canon1361p3_1983_disclosure_needs_reputation_or_scandal_reason"),
+    (1362, "p1"): ("80377064a15cd6170e210ae65d00a63f9af27320bbbc5e12d232b814d3390de0", "canon1362p1_1983_general_action_has_three_year_term"),
+    (1362, "p1i1"): ("62a64e0e073c45350acee6ee604b0bde1a32028ceff52337f19cb5212096049e", "canon1362p1i1_1983_reserved_offense_not_assigned_general_term"),
+    (1362, "p1i2"): ("bcb9364c312386acd366bf1f92e0bc8fe32f8a105f597b79f391470d79005b9c", "canon1362p1i2_1983_four_listed_canons_have_five_year_term"),
+    (1362, "p1i3"): ("5bd8a542288805f4a4f0a1e0743ddada432fcb27f87a1eefef233af2ba005cca", "canon1362p1i3_1983_particular_law_supplies_its_own_term"),
+    (1362, "p2"): ("bc620a0cd013c2771884078affd492980c9c3bb629cb66cffe1b4f364d81657f", "canon1362p2_1983_permanent_or_habitual_clock_begins_at_cessation"),
+    (1363, "p1"): ("8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34", "canon1363p1_1983_unnotified_execution_after_original_term_extinguishes_action"),
+    (1363, "p2"): ("a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892", "canon1363p2_1983_extra_judicial_decree_uses_same_execution_term"),
+    (1364, "p1"): ("9f30be607de96111a203db9c2ecadf63a220f77d1f9655e13be29b7d34f8b629", "canon1364p1_1983_original_three_supplemental_penalty_families_are_clerical"),
+    (1364, "p2"): ("ce91cc4d941c8d6ba3f415b6cd967f4d548fc0ffaceb004f97b1e4e3e1678023", "canon1364p2_1983_no_contumacy_or_grave_scandal_blocks_addition"),
+    (1365, "main"): ("e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa", "canon1365_1983_forbidden_sacred_communication_creates_just_penalty_duty"),
+    (1366, "main"): ("4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352", "canon1366_1983_parental_handover_creates_censure_or_just_penalty_duty"),
+}
+_REMISSION_1357_1366_MODELS = {
+    1357: ["ConfessionalRemissionByCanon1357", "ReferralDutyByCanon1357p2", "OriginalCanon976RecoveryByCanon1357p3", "OriginalReferralDutyByCanon1357p3"],
+    1358: ["OriginalCensureRemissionByCanon1358", "OriginalNonDenialDutyByCanon1358p1", "OriginalRemedyAdditionPermittedByCanon1358p2"],
+    1359: ["MultiplePenaltyRemissionByCanon1359", "PenaltyRemittedByCanon1359"],
+    1360: ["OriginalGraveFearRemissionByCanon1360", "OriginalRemissionValidByCanon1360"],
+    1361: ["OriginalRemissionFormByCanon1361", "OriginalRecipientModePermittedByCanon1361p1", "OriginalExternalFormCompliesByCanon1361p2", "OriginalDisclosurePermittedByCanon1361p3"],
+    1362: ["OriginalPrescriptionClassByCanon1362", "OriginalPrescriptionYearsByCanon1362p1", "OriginalFiveYearOffenseByCanon1362p1i2", "PrescriptionBeginsOnByCanon1362p2"],
+    1363: ["OriginalExecutionLimitByCanon1363", "OriginalExecutionActionExtinguishedByCanon1363"],
+    1364: ["OriginalFaithOffenseByCanon1364", "OriginalSupplementalPenaltyKindByCanon1364p1", "OriginalAutomaticExcommunicationByCanon1364p1", "OriginalAdditionalPenaltyPermittedByCanon1364p2"],
+    1365: ["OriginalForbiddenSacredCommunicationByCanon1365", "OriginalJustPenaltyDutyByCanon1365"],
+    1366: ["OriginalChildUpbringingOffenseByCanon1366", "OriginalCensureOrJustPenaltyDutyByCanon1366"],
+}
+for (_canon, _clause), (_hash, _theorem) in _REMISSION_1357_1366.items():
+    _HISTORICAL_DIRECT_BATCHES[(_canon, _clause)] = (
+        _hash, _REMISSION_1357_1366_MODELS[_canon], [_theorem])
+_OFFENSES_1367_1385 = {
+    (1367, "main"): ("c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297", ["canon1367_1983_three_species_acts_trigger_reserved_automatic_excommunication", "canon1367_1983_cleric_may_receive_additional_penalty_including_dismissal"]),
+    (1368, "main"): ("af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940", ["canon1368_1983_perjury_before_ecclesiastical_authority_requires_just_penalty"]),
+    (1369, "main"): ("4d1ce4387c05a37ffc09cf89280a5779ad31e1804511a89312e0ba7ce6b8f6a7", ["canon1369_1983_four_public_offense_forms_require_just_penalty"]),
+    (1370, "p1"): ("82dd687bf5b686976c7e564aa37f71cab837858d0926be51e443528d999ff61e", ["canon1370p1_1983_pontiff_violence_triggers_reserved_excommunication", "canon1370p1_1983_cleric_additional_penalty_depends_on_pontiff_offense"]),
+    (1370, "p2"): ("e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa", ["canon1370p2_1983_bishop_violence_always_triggers_interdict", "canon1370p2_1983_bishop_violence_triggers_interdict_and_cleric_suspension"]),
+    (1370, "p3"): ("5910bc1f6d4ca08e6ecdd4544578ece3c3960d00155f5678815f29558efb0a00", ["canon1370p3_1983_cleric_or_religious_violence_needs_contempt_ground"]),
+    (1371, "main"): ("8e7ad63fa9d87f5032c7d158009a4551181d995b637474be661c40d37559bf98", ["canon1371main_1983_each_named_case_has_just_penalty_route"]),
+    (1371, "maini1"): ("b4fc21991d94302ce220929142a6d94c2ef936ee761c462157607b870448786c", ["canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty"]),
+    (1371, "maini2"): ("6a1dc05f14f2c58f89b4e3d64bb24adc92c99deb4e0ab1a5ec812b754ab5d517", ["canon1371i2_1983_persistent_disobedience_requires_just_penalty"]),
+    (1372, "main"): ("5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc", ["canon1372_1983_appeal_against_pontifical_act_requires_censure"]),
+    (1373, "main"): ("fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127", ["canon1373_1983_hatred_or_disobedience_creates_interdict_or_just_penalty_duty"]),
+    (1374, "main"): ("fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785", ["canon1374_1983_member_just_penalty_route", "canon1374_1983_promoter_interdict_route"]),
+    (1375, "main"): ("1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96", ["canon1375_1983_each_listed_liberty_interference_permits_just_penalty"]),
+    (1376, "main"): ("d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc", ["canon1376_1983_profanation_of_sacred_thing_requires_just_penalty"]),
+    (1377, "main"): ("6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b", ["canon1377_1983_unlicensed_alienation_requires_just_penalty"]),
+    (1378, "p1"): ("b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9", ["canon1378p1_1983_reviewed_c977_violation_triggers_reserved_excommunication"]),
+    (1378, "p2"): ("986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d", ["canon1378p2_1983_listed_attempts_trigger_status_specific_automatic_penalty", "canon1378p2_1983_clerical_status_selects_suspension_over_interdict"]),
+    (1378, "p2i1"): ("12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331", ["canon1378p2i1_1983_nonpriest_eucharistic_attempt_triggers_p2_penalty"]),
+    (1378, "p2i2"): ("5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d", ["canon1378p2i2_1983_invalid_absolution_or_confession_attempt_triggers_p2_penalty"]),
+    (1378, "p3"): ("a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552", ["canon1378p3_1983_gravity_permits_additional_penalty_after_p2"]),
+    (1379, "main"): ("86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386", ["canon1379_1983_other_sacrament_simulation_requires_just_penalty"]),
+    (1380, "main"): ("83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6", ["canon1380_1983_simony_in_sacrament_requires_interdict_or_suspension"]),
+    (1381, "p1"): ("f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144", ["canon1381p1_1983_office_usurpation_requires_just_penalty"]),
+    (1381, "p2"): ("c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c", ["canon1381p2_1983_illegitimate_retention_counts_as_usurpation"]),
+    (1382, "main"): ("a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367", ["canon1382_1983_unmandated_episcopal_consecration_triggers_reserved_excommunication"]),
+    (1383, "main"): ("194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92", ["canon1383_1983_bishop_has_one_year_prohibition", "canon1383_1983_recipient_has_automatic_received_order_suspension"]),
+    (1384, "main"): ("dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb", ["canon1384_1983_other_illicit_sacred_ministry_permits_just_penalty"]),
+    (1385, "main"): ("d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b", ["canon1385_1983_illegitimate_mass_stipend_profit_requires_censure_or_just_penalty"]),
+}
+_OFFENSES_1367_1385_MODELS = {
+    1367: ["OriginalConsecratedSpeciesCaseByCanon1367", "OriginalReservedExcommunicationByCanon1367", "OriginalClericAdditionalPenaltyPermittedByCanon1367"],
+    1368: ["OriginalPerjuryCaseByCanon1368", "OriginalJustPenaltyDutyByCanon1368"],
+    1369: ["OriginalPublicOffenseByCanon1369", "OriginalJustPenaltyDutyByCanon1369"],
+    1370: ["OriginalViolenceCaseByCanon1370", "OriginalPenaltyKindByCanon1370", "OriginalPenaltyByCanon1370", "OriginalAdditionalPenaltyPermittedByCanon1370p1"],
+    1371: ["OriginalDisobedienceCaseByCanon1371", "OriginalJustPenaltyDutyByCanon1371"],
+    1372: ["OriginalPontificalAppealByCanon1372", "OriginalCensureDutyByCanon1372"],
+    1373: ["OriginalProvocationByCanon1373", "OriginalInterdictOrJustPenaltyDutyByCanon1373"],
+    1374: ["OriginalAntiChurchAssociationByCanon1374", "OriginalAssociationPenaltyKindByCanon1374", "OriginalAssociationPenaltyByCanon1374"],
+    1375: ["OriginalLibertyCaseByCanon1375", "OriginalJustPenaltyPermittedByCanon1375"],
+    1376: ["OriginalSacredThingProfanationByCanon1376", "OriginalJustPenaltyDutyByCanon1376"],
+    1377: ["OriginalAlienationByCanon1377", "OriginalJustPenaltyDutyByCanon1377"],
+    1378: ["OriginalSacramentalOffenseByCanon1378", "OriginalCanon1378PenaltyKind", "OriginalPenaltyByCanon1378"],
+    1379: ["OriginalSacramentSimulationByCanon1379", "OriginalJustPenaltyDutyByCanon1379"],
+    1380: ["OriginalSimonyByCanon1380", "OriginalInterdictOrSuspensionDutyByCanon1380"],
+    1381: ["OriginalOfficeUsurpationByCanon1381", "OriginalJustPenaltyDutyByCanon1381"],
+    1382: ["OriginalEpiscopalConsecrationByCanon1382", "OriginalReservedExcommunicationByCanon1382"],
+    1383: ["OriginalOrdinationByCanon1383", "OriginalPenaltyByCanon1383"],
+    1384: ["OriginalIllicitMinistryByCanon1384", "OriginalJustPenaltyPermittedByCanon1384"],
+    1385: ["OriginalMassStipendProfitByCanon1385", "OriginalCensureOrJustPenaltyDutyByCanon1385"],
+}
+for (_canon, _clause), (_hash, _theorems) in _OFFENSES_1367_1385.items():
+    _HISTORICAL_DIRECT_BATCHES[(_canon, _clause)] = (
+        _hash, _OFFENSES_1367_1385_MODELS[_canon], _theorems)
+_HISTORICAL_DIRECT_BATCHES[(1399, "main")] = (
+    "e4fed5a89ad4221e82b80e9a9e978d125fce6b4dff976a5a70c0808a5fa43f60",
+    ["OriginalGeneralExternalViolationByCanon1399", "OriginalPunishableByCanon1399"],
+    ["canon1399_1983_special_gravity_and_urgent_scandal_need_are_cumulative",
+     "canon1399_1983_missing_either_condition_blocks_residual_punishment"])
+_HISTORICAL_DIRECT_BATCHES.update({
+    (1386, "main"): ("de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+        ["ConfessionalSealOffenseByCanon1386", "OriginalSealConsequenceByCanon1386"],
+        ["canon1386p1_1983_direct_violation_triggers_reserved_excommunication_route",
+         "canon1386p1_1983_indirect_violation_has_gravity_based_penalty_route",
+         "canon1386p2_1983_interpreter_secret_breach_has_just_penalty_route",
+         "canon1386p3_1983_malicious_capture_or_publication_has_penalty_route"]),
+    (1387, "main"): ("636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+        ["EpiscopalConsecrationOffenseByCanon1387", "OriginalConsecrationConsequenceByCanon1387"],
+        ["canon1387_1983_unmandated_consecration_triggers_penalty_for_both"]),
+    (1388, "p1"): ("0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
+        ["OrdinationJurisdictionOffenseByCanon1388", "OriginalOrdinationConsequenceByCanon1388p1"],
+        ["canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"]),
+    (1388, "p2"): ("de76bbd7a5c0301bcb6a035af02104e805f7f3ba03fa0e13322f0e7063b474e3",
+        ["OrdinationJurisdictionOffenseByCanon1388", "OriginalCandidateConsequenceByCanon1388p2"],
+        ["canon1388p2_1983_voluntary_concealment_triggers_received_order_suspension"]),
+    (1389, "p1"): ("4aa1c080f7a3c91ea046a24183264f83d2bc06115e6f02c8c53473ead677f9d7",
+        ["OriginalPowerAbuseByCanon1389p1", "OriginalAdditionalPenaltyAvailableByCanon1389p1",
+         "OriginalOfficeDeprivationAvailableByCanon1389p1"],
+        ["canon1389p1_1983_unprovided_power_abuse_allows_gravity_based_penalty",
+         "canon1389p1_1983_office_deprivation_is_within_available_penalties"]),
+    (1389, "p2"): ("b9c444fdce9acab7ff1ec067e7fb8793a53e6ed1d0097d88615e05339025a738",
+        ["OriginalCulpableNegligenceByCanon1389p2", "OriginalJustPenaltyRequiredByCanon1389p2"],
+        ["canon1389p2_1983_negligent_illicit_harmful_act_requires_just_penalty"]),
+})
+_HISTORICAL_DIRECT_BATCHES.update({
+    (1390, "p1"): ("92bed637667a17005b348e24777c49447eae5119a09b870e18b342651e80804e",
+        ["CalumniousReportByCanon1390"], ["canon1390p1_1983_trigger_exactly_false_confessor_report"]),
+    (1390, "p2"): ("ce2d271dd9dc75234ea18d0ec2db2e3af3f6213f521f952b0c2dc680c1d408c2",
+        ["CalumniousReportByCanon1390"], ["canon1390p2_1983_other_calumny_exactly_report_or_unlawful_good_name_injury"]),
+    (1390, "p3"): ("e8ec30f4ff6ecbcaf4f22f0563d404547bd8b598cd1d68b16f9ef7698036442c",
+        ["CalumniousReportByCanon1390"], ["canon1390p3_1983_satisfaction_requirement_is_independent_input"]),
+    (1391, "main"): ("362b078af9cc0400402bf23dd21eb416c04371ce5dad68deff8ed710f465fdd1",
+        ["EcclesiasticalDocumentOffenseByCanon1391"], ["canon1391_1983_public_document_offense_requires_public_document_and_listed_act"]),
+    (1391, "maini1"): ("9c57ad2f65c6052459ba731c15d9abe343cb245342a5f7217ad405964ef6ec81",
+        ["EcclesiasticalDocumentOffenseByCanon1391"], ["canon1391_1983_public_document_offense_requires_public_document_and_listed_act"]),
+    (1391, "maini2"): ("73975987ecc088aefc13ab9fa8f48c1194e7790161d65e7d516e97d6722db60b",
+        ["EcclesiasticalDocumentOffenseByCanon1391"], ["canon1391i2_1983_false_document_route_requires_ecclesiastical_matter"]),
+    (1391, "maini3"): ("ba15a2263d07349a802971c60d2115f9ffaedce3e71791417ed13d01ea30f801",
+        ["EcclesiasticalDocumentOffenseByCanon1391"], ["canon1391i3_1983_false_assertion_route_requires_public_ecclesial_document"]),
+    (1392, "main"): ("907d9db05fd2adfa8d0eb1422a5dd301936a591889bfbd38a23c894d778a054f",
+        ["ClericalMinistryAbandonmentByCanon1392"], ["canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"]),
+    (1393, "main"): ("217699c2a77c91956c5a038dd7174b6ba5d5ddbde278f3e480bd13c57c4de540",
+        ["EcclesialEconomicOffenseByCanon1393"], ["canon1393_1983_economic_offense_routes_preserve_distinct_activity_and_harm_conditions"]),
+    (1394, "p1"): ("9a7d3fb6901aaae7bdf7d1dc63b8fc90180e65aad10568282eec484e9b31eac0",
+        ["AttemptedMarriageByCanon1394"], ["canon1394p1_1983_clerical_attempt_requires_status_attempt_and_reviewed_effects"]),
+    (1394, "p2"): ("afa7ed67bb94265b09b49189f91e4b1e7506bec0eb893574c6b69a26fc88705a",
+        ["AttemptedMarriageByCanon1394"], ["canon1394p2_1983_nonclerical_perpetual_religious_route_keeps_status_distinct"]),
+    (1395, "p1"): ("9d6eb0aadf7ab96dab2a57c88b48c0e7f12193b6e8814c65e551513262dd93d5",
+        ["ClericalSexualOffenseByCanon1395"], ["canon1395p1_1983_suspension_trigger_requires_clerical_status_and_specified_conduct"]),
+    (1395, "p2"): ("c203aecad19ed142e850630b02f20d6352771cdf17793b183493d1c66f06c4cb",
+        ["ClericalSexualOffenseByCanon1395"], ["canon1395p2_1983_public_offense_route_requires_clerical_status",
+         "canon1395p3_1983_coercion_threat_or_abuse_route_requires_clerical_status"]),
+    (1396, "main"): ("1e9a655cdf23e376d947c103d6529c01953b6522583645e904e007f790b35a60",
+        ["ResidenceViolationByCanon1396", "OriginalJustPenaltyDutyByCanon1396"],
+        ["canon1396_1983_grave_official_residence_violation_generates_penalty_duty"]),
+    (1397, "main"): ("ac7b391efc1bba47d10b5b5ebf80258d826e3e39ee70f52a6bc8b9520d3fff65",
+        ["Canon1397ViolentOffenseAssessment", "OriginalViolencePenaltyDutyByCanon1397",
+         "OriginalProtectedVictimPenaltyDutyByCanon1397", "OriginalClericalDismissalDutyByCanon1397"],
+        ["canon1397_1983_established_violence_generates_penalty_duty",
+         "canon1397_1983_homicide_against_protected_person_generates_cross_referenced_penalty_duty",
+         "canon1397_1983_grave_clerical_offense_generates_dismissal_duty"]),
+    (1398, "main"): ("6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+        ["ProtectedPersonOffenseByCanon1398", "OriginalProtectedPersonPenaltyDutyByCanon1398p1",
+         "OriginalAdditionalPenaltyDutyByCanon1398p2"],
+        ["canon1398_1983_protected_person_offense_generates_penalty_duty",
+         "canon1398_1983_grave_extended_case_generates_additional_penalty_duty"]),
+})
+for _key, (_hash, _models, _theorems) in _HISTORICAL_DIRECT_BATCHES.items():
+    HISTORICAL_DIRECT_PROOFS[_key] = {"clause_sha256": _hash,
+        "declarations": _models + _theorems, "substantive": _theorems}
+
+REVISED_DIRECT_SOURCE_GUARDS = {
+    (1357, "p1"): "82354b12f6220cb00175cb224dc23bf995b575a742fac931ebf61d6a132033c2",
+    (1367, "main"): "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
+    (1368, "main"): "b6b318b77cec50b9da7ca00eb7c857f696e54643b0605c6818c0ed0ef84062b5",
+    (1369, "main"): "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+    (1315, "p1"): "3be5e0ae4d12f59d2a4feca2d724b6e4dff0f00bc0c41d9c656f91b75292f217",
+    (1315, "p3"): "15bacc1789cb958afe30efb8943d01b8916d92039dc30aeadaed60a3ce033c52",
+    (1316, "main"): "a25e21f572fc61da93ab3f5cad31825bd9c9eeeb23589fb2de427b3850ceca45",
+    (1326, "p1"): "07727bedbbb9ea58352036f700d5395e4dec9fe562d1f76946f40ab249fcdc0e",
+    (1326, "p1i1"): "f94cc93f611a0b300026e21699ad370933c309079793a8b7283614771fcf2596",
+    (1326, "p1i2"): "6a809fd6c6a3caeee1f2a8d1e2674d688bade9e3bec31a2055d53fb2e2261d4b",
+    (1326, "p1i3"): "9c6f41e88f5c1530e54f3a6c7765b0d8bf03edf580bd377122a546aaa1c97a77",
+    (1326, "p1i4"): "92e1e5cb466cd148c3c85adbb05c91eb4e20dc83ad206de59d5fd1f7dfa7c04b",
+}
+REVISED_DIRECT_SOURCE_GUARDS.update({
+    (1372, "main"): "c85e903573b5c2dc8a1c9fae0aa9177ba1cfc5a9f335f42f4298919dc5c53a6c",
+    (1372, "maini1"): "5f4d1f351597cc8d36cb1238be5fbb3dce7d33a80234cd8c1192d373b7d5d286",
+    (1372, "maini2"): "7bb18c694505bfb874ee49a9066e4f42fa9a24aa3468bb482e44204006c20430",
+    (1373, "main"): "bff68e967cac7c0819e5cd2bfadc23ac37a115580a1ebb0157264483e25e5c59",
+    (1374, "main"): "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+    (1375, "p1"): "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+    (1375, "p2"): "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+    (1376, "p1"): "b63c114e5d1d0c3ac1fe7e70ae62c59da0cbcfc8dac8b45ca2a1090ca2cdf791",
+    (1376, "p1i1"): "ec2aa27c8b624edda683530e00a57b84523bc1addabe8b86b89570a856b1fe97",
+    (1376, "p1i2"): "188ada25d7b33150295c82ff31fd6605a2d4c6fe635eace86513903cc5c69264",
+    (1376, "p2"): "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+    (1376, "p2i1"): "9f7f62cafbed56e7ccba672663398e55b7714eae662f0c95b388966cb9bb05c7",
+    (1376, "p2i2"): "3e6e1afe42353db4fb69d0de4849b195ee6b693d91f6c3d82bea5a758f584743",
+    (1377, "p1"): "4b056d11a95aeb1c21d8b459aea3b1a9eb3a2c0d3e4e6bdd080e77bcdc466801",
+    (1377, "p2"): "45ef045f7487b2ab1abb291737dd9655e663df6b126ae460dd26ce20823377cd",
+    (1378, "p1"): "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+    (1378, "p2"): "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+    (1379, "p1"): "fc10727a0ae23ec69291c5f986325db540beb2c9720f3d0e839d0cee6fe1562a",
+    (1379, "p1i1"): "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+    (1379, "p1i2"): "ba33c6c34419b443d448d1ccb47b21a83f6585a0d7e750e2809836a04b7830eb",
+    (1379, "p2"): "fcc7d21b6e1479fc7552fcdd64a11cd50b9a47e65cd8f1185e0aff54aa719b7d",
+    (1379, "p3"): "523cb99b6cc56b1d108b72138952f36e90f0f501d3cf372339bfc382ea1ce23f",
+    (1379, "p4"): "318fe1a549f5fb5a323d4bd52bd982bbce7fa9fe1a6b301bdee1ad897c03e08b",
+    (1379, "p5"): "03a3be1ea6449399ca87fa90caca14e76c4a2c0312abf679a20f3504556d7598",
+    (1380, "main"): "60b0211e63b52d9e8107bd38484d051df415a10666de3a77949a9353c892c71a",
+    (1381, "main"): "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+    (1382, "p1"): "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+    (1382, "p2"): "f1c7eb84782437e90d73c26959126269ec399598b6eba524a01c72920acc72fc",
+    (1383, "main"): "127536505e077f111e4cb014bd937e15d14f3302b18fab5cf2e01dd32ecee680",
+    (1384, "main"): "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+    (1385, "main"): "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+    (1386, "p1"): "f1dd5124a63d44bd74bc912ad5c8ac6a0c7d5867bbb44f89b7782f998ea022cd",
+    (1386, "p2"): "de76bbd7a5c0301bcb6a035af02104e805f7f3ba03fa0e13322f0e7063b474e3",
+    (1386, "p3"): "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+    (1387, "main"): "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+    (1388, "p1"): "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",
+    (1388, "p2"): "5edc574e95b99225cffbfe7068b07b825b999d623ab08e0fb34ae789a00675e6",
+    (1389, "main"): "bab85241808eb8daa9601c9297553121e77b994b07260adc8ec313c87a6b5bd5",
+    (1390, "p1"): "a379aef70fb1bcbd05d1b5ec6ab435e118d5994a9e04a94e8ee239a829b9fc4f",
+    (1390, "p2"): "70dd67ca4e4d3350a0453f853ee1bbaa50918133995c5d6d62d20f7d2da48814",
+    (1390, "p3"): "25f988e041b49e0ae2980aaa0da1291ea5f03bd9306415814493272d76668856",
+    (1391, "main"): "dcdc79bde37bbaefb4854a4ddcf14912adb5afcbde8587c0d137d8bc08ca44ca",
+    (1392, "main"): "ea91c7d1feba200e1cac75979a4d42635476b5b434a1fff7fc3bbf60380ab123",
+    (1393, "p1"): "daacd2e32b32e30e912b08e1115c722524633b2367afcce2037fdde0fca36afa",
+    (1393, "p2"): "37b2349150022e23a1201ffd8fdb30a061c188b474d43fff37bd6009a746450c",
+    (1394, "p1"): "e2846e04915103294a082162523944b4760149c34ee9e23fc856bef6f187e86c",
+    (1394, "p2"): "57bebdca86a9b171ed0af9fe19615cabc98ba17e7b617d2024de101c8989f88f",
+    (1395, "p2"): "8af1bd63a4f63dad306070999f930d8d21899367ceb34780d891a2e3893638e0",
+    (1395, "p3"): "3c4f4cf352048010bcae9f90c0ee16bc6f25996eed0a38c051067e554be19724",
+    (1397, "p1"): "d52370dae1ccf1a5256cd97ee55870f0d223e69e0d4e38bcdc8d002aff25e6b5",
+    (1397, "p2"): "6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+    (1397, "p3"): "28e12c5846153138efbc03d466b887e68b99c25e7a5c096c9640afa4fa7254a1",
+    (1398, "p1"): "2ed1f9264b228694c8296f589072d35813df383210e66ab34bfc5387ef6bbf88",
+    (1398, "p1i1"): "96b1e551af9d9026c7889d0ce7008408ab0bdff4d18457dbf02c82e16ba60a0c",
+    (1398, "p1i2"): "fb548852d3ed52f8764d0408c18651fe642ab7faeccd2e32054a6cd1bed1998d",
+    (1398, "p1i3"): "05b6fedc58a70bffe791ebb62daa9da33eec27ddb6348dc8fb30015267972cd1",
+    (1398, "p2"): "155e878f17a68503a93dcd7909f949be678f0c4c47594d1788e7aa8ba684148c",
+    (1371, "p1"): "10097db1d7ba4e7d17f06647260343093d38f009112fbbfb17ce347fcf4f5edf",
+    (1371, "p2"): "cf4321ef6b233815be503562b7246202404e46556842da41323e8fa5bf3b2c56",
+    (1371, "p3"): "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
+    (1371, "p4"): "138018fc116031b7827ac4a06ba8d8edd5b554952ef6c5eb9a7c13cc3b764ce7",
+    (1371, "p5"): "3cda84875671312bd60110d316e2280009049a4734071b993ea05c4f899348b8",
+    (1371, "p6"): "2939b230f7e962a241edb8c96b112389b2a809e2d5baf707da292e4ed6adc757",
+    (1324, "p1"): "f31e4d31f8577355745ffb44bc6c83a11d4ff79fb7c9105c2c36e7670f2cc6b3",
+    (1324, "p1i1"): "6b6e6395e1a49fcf6a3eb3fb7b8b1ff683a6996581791cd94842e955e2a9f26c",
+    (1324, "p1i2"): "2a6dc595f3b7f17949645f3e63029fa16c6b85b797d2407220c479d0b34dfa68",
+    (1324, "p1i3"): "58c21df26cfbe7dd35983806bee32245c8b02a4155ac8cc84857c6fc576576aa",
+    (1324, "p1i4"): "b8537b0571c6d3e7bd7ad9e1d41ce726a62e8fc7895809e90973ea910cb06148",
+    (1324, "p1i5"): "847a3349bc1ff2a6423a8a0815d69d05f1b4d5aa9344b23295be43be9c5dc330",
+    (1324, "p1i6"): "0dda69984590570c21855b5ead4252060f3f4d6c1f79a0a95fbdcbb2ca1e77ec",
+    (1324, "p1i7"): "d358cfd7f69eb15c4ee4707b5301a0b905d77264085736a786f0279f69cef123",
+    (1324, "p1i8"): "63c2763ab3d052567c6e5f0ef6f337babd900a9d3dc298b2a8104903cfacc190",
+    (1324, "p1i9"): "a80add1cf4b01db3269bbf0bf315884a33ba176b1c6a2837416cddd16cd78608",
+    (1324, "p1i10"): "ec3c7822f704d787b671a8e4ba0ef2d356a32f2277f172b5a7bcd594da565667",
+    (1324, "p2"): "dc007cc725b98e612e59661193529fed9b854f2e93de26c64757b8556082dd86",
+    (1335, "p1"): "a26bce8a76c294abe8faba60d60fdad1b4d42d71b3615ce47bb0070e32a04f10",
+    (1340, "p3"): "b128ffea12bbeed62df5e4ab2e0914110d2256b4cc0090077f13d07a0bcd0cbf",
+    (1341, "main"): "86a97228a266c633a072e148e38d67388db5ad96c515bbeeff2690d7aa458090",
+    (1342, "p3"): "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
+    (1344, "main"): "0a7c20eb05a71b32952bf2a8c25b88fb14f2c7591010c478d16092e48e381bfb",
+    (1345, "main"): "995a1771d5bcc7390c3e095629d005b259af9f4935e42688d8f9ee797221f85f",
+    (1346, "p1"): "80eb38c104f7bd4495a65bf44cad2e0c948df2c833a6669a60f8602095987a15",
+    (1347, "p1"): "6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef",
+    (1347, "p2"): "b0973e4cd01cac4e47de1b9b2688d331557f94ed8e7437a22bcafc06135d61aa",
+    (1357, "p2"): "26671463069fa33d104105399fe3a46809b196faec37a843d40c9a5e79256be1",
+    (1357, "p3"): "4d09b8fa575a776e5473ea14675355e6e44d20944f73668c60516b0716debf50",
+    (1365, "main"): "8a8b8a541316498321b8ebabde82a30eea1ee47ded6dc2d6f27dca5b7319d92c",
+    (1366, "main"): "5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc",
+})
+
+# Only these source-identical 1983 clauses reuse an existing local theorem.
+# Each requires unchanged whole-canon Latin, no explicit canon cross-reference,
+# an already substantive 2021 mapping, and a named boundary/consequence proof.
+# This is mathematical witness reuse, not law-in-force or contextual review.
+HISTORICAL_REUSE_THEOREMS: dict[tuple[int, str], list[str]] = {
+    (1313, "p1"): ["canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+                     "canon1313p1_does_not_select_later_law_without_favorability_finding"],
+    (1313, "p2"): ["canon1313p2_abolition_ends_penalty_continuation"],
+    (1320, "main"): ["canon1320_no_subjection_no_local_ordinary_penal_competence"],
+    (1322, "main"): ["canon1322_habitual_lack_of_reason_excludes_delictual_punishability"],
+    (1328, "p1"): ["canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception",
+                    "canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection"],
+    (1328, "p2"): ["canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route",
+                    "canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route",
+                    "canon1328p2_non_lighter_penalty_is_outside_the_harm_route"],
+    (1330, "main"): ["canon1330_unperceived_manifestation_is_not_consummated"],
+    (1340, "p1"): ["canon1340p1_external_penances_have_three_distinct_forms",
+                     "canon1340p1_every_named_work_is_in_external_penance_catalogue",
+                     "canon1340p1_enumeration_has_no_duplicate_works"],
+    (1340, "p2"): ["canon1340p2_occult_transgression_never_gets_public_penance"],
+    (1348, "main"): ["canon1348_acquittal_does_not_itself_establish_guilt"],
+    (1353, "main"): ["canon1353_no_appeal_means_no_suspensive_effect_under_this_rule"],
+}
+
+# Clause-level reuse is separately guarded when the whole canon changed but
+# the exact clause text did not. The clause hash, exact Latin equality,
+# visually collated historical witness, and explicit theorem allowlist are all
+# required; neighboring clauses and legal applicability are not inferred.
+HISTORICAL_CLAUSE_REUSE_THEOREMS: dict[tuple[int, str], list[str]] = {
+    (1391, "maini1"): ["canon1391_1983_public_document_offense_requires_public_document_and_listed_act"],
+    (1391, "maini2"): ["canon1391i2_1983_false_document_route_requires_ecclesiastical_matter"],
+    (1391, "maini3"): ["canon1391i3_1983_false_assertion_route_requires_public_ecclesial_document"],
+    (1395, "p1"): ["canon1395p1_1983_suspension_trigger_requires_clerical_status_and_specified_conduct"],
+    (1396, "main"): ["canon1396_1983_grave_official_residence_violation_generates_penalty_duty"],
+    (1399, "main"): ["canon1399_1983_special_gravity_and_urgent_scandal_need_are_cumulative",
+                      "canon1399_1983_missing_either_condition_blocks_residual_punishment"],
+}
 DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1311, 'p1'): ['PenalCoercionBasisByCanon1311p1', 'ChurchMayCoerceByPenalSanctionByCanon1311p1', 'canon1311p1_no_committed_offense_no_penal_coercion_basis'],
-    (1311, 'p2'): ['PastoralPenalDutyByCanon1311p2', 'DutyToUsePastoralMeansByCanon1311p2', 'DutyToUsePenaltyWhenNecessaryByCanon1311p2', 'canon1311p2_penal_action_is_due_when_pastoral_means_are_insufficient', 'canon1311p2_pastoral_care_remains_a_separate_duty'],
+    (1311, 'p2'): ['Canon1311p2PastoralMeans', 'Canon1311p2Requirement',
+                   'Canon1311p2Charge', 'RequiredByCanon1311p2',
+                   'Canon1311p2Response', 'Canon1311p2PenaltyObserved',
+                   'Canon1311p2RequirementFulfilled', 'ConformsToCanon1311p2',
+                   'canon1311p2_leader_has_community_individual_and_pastoral_duties',
+                   'canon1311p2_necessity_adds_penalty_requirement',
+                   'canon1311p2_no_necessity_gives_no_penalty_requirement',
+                   'canon1311p2_necessary_penalty_response_requires_law_equity_and_ends',
+                   'canon1311p2_unlawful_penalty_response_cannot_conform'],
     (1312, 'p1'): ['SanctionKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1_medicinal_and_expiatory_classes_are_distinct', 'canon1312p1_penance_and_remedy_are_not_principal_penalty_classes'],
     (1312, 'p1i1'): ['CensureKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i1_censures_are_the_medicinal_penalty_class'],
     (1312, 'p1i2'): ['SanctionKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i2_expiatory_penalties_are_the_other_principal_class'],
@@ -34,13 +768,21 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1313, 'p1'): ['LexMitiorAssessment', 'ApplicablePenalLawByCanon1313p1', 'canon1313p1_selects_later_law_when_reviewed_as_more_favorable', 'canon1313p1_does_not_select_later_law_without_favorability_finding'],
     (1313, 'p2'): ['PenaltyContinuesAfterChangeByCanon1313p2', 'canon1313p2_abolition_ends_penalty_continuation'],
     (1314, 'main'): ['PenaltyMode', 'PenaltyModeByCanon1314', 'PenaltyDisposition', 'AutomaticPenaltyRouteByCanon1314', 'ImposedPenaltyRouteByCanon1314', 'PenaltyIncurredByCanon1314', 'automaticallyIncurredUndeclaredPenalty', 'canon1314_automatic_mode_requires_express_text', 'canon1314_ordinary_mode_waits_for_imposition', 'canon1314_automatic_incurrence_and_later_declaration_are_distinct'],
-    (1315, 'p1'): ['DivineLawPenaltyByCanon1315p1', 'MayProvidePenaltyForDivineLawByCanon1315p1', 'canon1315p1_penal_competence_can_attach_congruent_penalty_to_divine_law'],
+    (1315, 'p1'): ['Canon1315p1RevisedDivineLawCase',
+                   'MayAttachPenaltyToDivineLawByCanon1315p1',
+                   'canon1315p1_revised_penal_legislator_may_reinforce_divine_law',
+                   'canon1315p1_revised_no_power_blocks_this_penal_legislation',
+                   'canon1315p1_revised_unsuitable_penalty_is_not_authorized_here'],
     (1315, 'p2'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence', 'canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense', 'canon1315p2i2_no_universal_penalty_no_lower_added_penalty', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate'],
     (1315, 'p2i1'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence'],
     (1315, 'p2i2'): ['LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense', 'canon1315p2i2_no_universal_penalty_no_lower_added_penalty'],
     (1315, 'p2i3'): ['LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate'],
-    (1315, 'p3'): ['PenaltyDeterminationByCanon1315p3', 'LawDeterminesOrDelegatesPenaltyByCanon1315p3', 'canon1315p3_penalty_is_fixed_by_law_or_left_to_prudent_judgment', 'canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed'],
-    (1316, 'main'): ['DiocesanPenalUniformityByCanon1316', 'DutyToPromoteUniformPenalLawsByCanon1316', 'canon1316_possible_local_uniformity_is_to_be_promoted'],
+    (1315, 'p3'): CANON1315_DETERMINATION_MODEL +
+                   ['canon1315p3_2021_law_has_both_specification_choices'],
+    (1316, 'main'): ['Canon1316TextVersion', 'Canon1316UniformityCase',
+                     'UniformityCareRequiredByCanon1316',
+                     'canon1316_revised_bishop_with_possible_local_uniformity_has_duty',
+                     'canon1316_impossibility_blocks_this_uniformity_duty'],
     (1317, 'main'): ['PenalLegislationByCanon1317', 'PenalLegislationPermittedByCanon1317', 'canon1317_inferior_legislator_cannot_establish_clerical_dismissal'],
     (1318, 'main'): ['AutomaticPenaltyLegislationByCanon1318', 'LataePenaltyCreationPermittedByCanon1318', 'CensureCreationPermittedByCanon1318', 'canon1318_automatic_penalty_requires_particularly_malicious_offense', 'canon1318_censure_requires_maximum_moderation_and_special_gravity'],
     (1319, 'p1'): ['PenalPreceptByCanon1319', 'PenalPreceptAllowedByCanon1319p1', 'canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept', 'canon1319p1_lack_of_precept_competence_blocks_penal_precept'],
@@ -65,7 +807,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1324, 'p1i2'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i2', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i3'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i3', 'canon1324p1i3_voluntarily_nourished_passion_is_excluded', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i4'): ['MinorMitigationByCanon1324p1i4', 'MinorMitigatingCircumstanceByCanon1324p1i4', 'canon1324p1i4_minor_completed_sixteen_but_under_eighteen_mitigates', 'canon1324p1i4_eighteen_is_outside_this_minor_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
-    (1324, 'p1i5'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i5', 'canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground', 'canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
+    (1324, 'p1i5'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i5', 'canon1324p1i5_grave_pressure_with_intrinsic_evil_or_soul_harm_mitigates', 'canon1324p1i5_without_intrinsic_evil_or_soul_harm_is_not_this_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i6'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i6', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i7'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i7', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i8'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i8', 'canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
@@ -81,8 +823,8 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1326, 'p2'): ['AggravatedPenaltyByCanon1326', 'AdditionalPenaltyOrPenancePermittedByCanon1326p2', 'canon1326p2_listed_aggravation_allows_additional_penalty_or_penance', 'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule'],
     (1326, 'p3'): ['AggravatedPenaltyByCanon1326', 'FacultativePenaltyBecomesMandatoryByCanon1326p3', 'canon1326p3_listed_aggravation_converts_facultative_penalty_to_mandatory', 'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory'],
     (1327, 'main'): ['Canon1327CircumstanceEffect', 'Canon1327NormSource', 'CircumstanceRuleByCanon1327', 'CircumstanceRuleAuthorizedByCanon1327', 'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes'],
-    (1328, 'p1'): ['AttemptedOffenseByCanon1328', 'CompletedOffensePenaltyAppliesByCanon1328p1', 'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception'],
-    (1328, 'p2'): ['AttemptedOffenseByCanon1328', 'PenalRemedyOrPenancePossibleByCanon1328p2', 'LesserPenaltyPossibleDespiteDesistanceByCanon1328p2', 'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route', 'canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route'],
+    (1328, 'p1'): ['AttemptedOffenseByCanon1328', 'CompletedOffensePenaltyAppliesByCanon1328p1', 'FailedAttemptProtectedByCanon1328p1', 'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception', 'canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection'],
+    (1328, 'p2'): ['AttemptedOffenseByCanon1328', 'PenalRemedyOrPenancePossibleByCanon1328p2', 'LesserPenaltyPossibleOnHarmByCanon1328p2', 'LesserPenaltyChoiceByCanon1328p2', 'LesserPenaltyChoicePermittedByCanon1328p2', 'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route', 'canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route', 'canon1328p2_harm_route_is_available_with_either_desistance_status', 'canon1328p2_non_lighter_penalty_is_outside_the_harm_route'],
     (1329, 'p1'): ['AccompliceAssessmentByCanon1329', 'FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1', 'canon1329p1_no_common_plan_no_ferendae_accomplice_liability'],
     (1329, 'p2'): ['AccompliceAssessmentByCanon1329', 'LataePenaltyAppliesToUnlistedAccompliceByCanon1329p2', 'canon1329p2_nonessential_cooperation_excludes_latae_liability'],
     (1330, 'main'): ['ManifestationOffenseByCanon1330', 'OffenseConsummatedByCanon1330', 'canon1330_unperceived_manifestation_is_not_consummated'],
@@ -147,7 +889,10 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1339, 'p3'): ['PenalRemedyCaseByCanon1339', 'RemedyHasRequiredRecordByCanon1339p3', 'canon1339p3_undocumented_warning_or_correction_lacks_required_record'],
     (1339, 'p4'): ['PenalRemedyCaseByCanon1339', 'PenalPreceptPermittedByCanon1339p4', 'canon1339p4_effective_warning_and_expected_effect_blocks_penal_precept'],
     (1339, 'p5'): ['PenalRemedyCaseByCanon1339', 'VigilanceDecreePermittedByCanon1339p5', 'canon1339p5_vigilance_can_be_decreed_even_after_penalty'],
-    (1340, 'p1'): ['PenitentialWorkByCanon1340', 'IsExternalPenanceWorkByCanon1340', 'canon1340p1_external_penances_have_three_distinct_forms'],
+    (1340, 'p1'): ['PenitentialWorkByCanon1340', 'IsExternalPenanceWorkByCanon1340',
+                   'canon1340p1_external_penances_have_three_distinct_forms',
+                   'canon1340p1_every_named_work_is_in_external_penance_catalogue',
+                   'canon1340p1_enumeration_has_no_duplicate_works'],
     (1340, 'p2'): ['PenanceImpositionByCanon1340', 'PublicPenancePermittedByCanon1340p2', 'canon1340p2_occult_transgression_never_gets_public_penance'],
     (1340, 'p3'): ['OrdinaryPenanceAdditionByCanon1340p3', 'MayAddPenanceToWarningOrCorrectionByCanon1340p3', 'canon1340p3_ordinary_may_add_penance_to_warning_or_correction'],
     (1341, 'main'): ['PenalInitiationAssessment', 'DutyToPromotePenalProcedureByCanon1341', 'canon1341_pastoral_insufficiency_triggers_procedure_duty', 'canon1341_no_duty_until_all_three_penal_ends_are_unattainable'],
@@ -187,7 +932,12 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1356, 'p1i2'): ['PreceptRemissionRoleByCanon1356', 'PreceptPenaltyRemissionByCanon1356', 'MayRemitPreceptPenaltyByCanon1356p1p2', 'canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation'],
     (1356, 'p1i3'): ['PreceptRemissionRoleByCanon1356', 'PreceptPenaltyRemissionByCanon1356', 'MayRemitPreceptPenaltyByCanon1356p1p2', 'canon1356p1i3_local_ordinary_may_remit_after_required_consultation'],
     (1356, 'p2'): ['PreceptPenaltyRemissionByCanon1356', 'ConsultationSatisfiedByCanon1356p2', 'canon1356p2_consultation_or_extraordinary_impossibility_is_required', 'canon1356p2_extraordinary_impossibility_satisfies_consultation_gate'],
-    (1357, 'p1'): ['ConfessionalCensureByCanon1357', 'ConfessionalRemissionByCanon1357', 'RemissionPermittedInConfessionByCanon1357p1', 'canon1357p1_declared_censure_cannot_use_undeclared_confessional_remission_route'],
+    (1357, 'p1'): ['ConfessionalCensureByCanon1357', 'ConfessionalRemissionByCanon1357',
+        'RemissionPermittedInConfessionByCanon1357p1',
+        'canon1357p1_undeclared_excommunication_with_faculty_and_hardship_permits_remission',
+        'canon1357p1_undeclared_interdict_with_faculty_and_hardship_permits_remission',
+        'canon1357p1_suspension_has_no_confessional_exception_route',
+        'canon1357p1_declared_censure_cannot_use_undeclared_confessional_remission_route'],
     (1357, 'p2'): ['ConfessionalRemissionByCanon1357', 'ReferralBurdenByCanon1357p2', 'canon1357p2_failure_to_refer_within_month_fails_referral_burden'],
     (1357, 'p3'): ['ConfessionalRemissionByCanon1357', 'ReferralRequiredAfterCanon976DangerByCanon1357p3'],
     (1358, 'p1'): ['CensureRemissionCaseByCanon1358', 'CensureRemissionMayBeGrantedByCanon1358p1', 'canon1358p1_censure_not_remitted_while_contumacy_remains', 'canon1358p1_reparation_condition_still_applies_after_contumacy_ends'],
@@ -210,18 +960,27 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1364, 'p2'): ['FaithOffenseAssessmentByCanon1364', 'AdditionalPenaltyPermittedByCanon1364p2', 'canon1364p2_no_prolonged_contumacy_or_grave_scandal_no_additional_penalty_route'],
     (1365, 'main'): ['Canon1365DoctrineCategory', 'TeachingOffenseAssessmentByCanon1365', 'CensureRequiredByCanon1365', 'OfficeDeprivationRequiredByCanon1365', 'canon1365_retraction_after_admonition_blocks_this_censure_route'],
     (1366, 'main'): ['AppealAgainstPontificalActByCanon1366', 'CensureTriggerByCanon1366', 'canon1366_appeal_to_council_or_college_triggers_censure'],
-    (1367, 'main'): ['ChildReligiousUpbringingByCanon1367', 'PenalTriggerByCanon1367', 'canon1367_no_parental_or_guardian_role_no_trigger'],
-    (1368, 'main'): ['PublicReligiousOffenseByCanon1368', 'PenalTriggerByCanon1368', 'canon1368_private_nonpublic_expression_does_not_meet_publicity_trigger'],
-    (1369, 'main'): ['ProfanationByCanon1369', 'PenalTriggerByCanon1369', 'canon1369_nonprofane_conduct_does_not_meet_trigger'],
+    (1367, 'main'): ['ChildReligiousUpbringingByCanon1367', 'PenalTriggerByCanon1367',
+        'Canon1367PenaltyOption', 'Canon1367PenaltyDirective',
+        'canon1367_parent_or_guardian_transfer_for_noncatholic_upbringing_creates_penalty_directive',
+        'canon1367_nonresponsible_actor_has_no_penalty_directive'],
+    (1368, 'main'): ['PublicReligiousOffenseByCanon1368', 'PenalTriggerByCanon1368',
+        'Canon1368JustPenaltyDirective',
+        'canon1368_public_expression_with_listed_offense_creates_just_penalty_directive',
+        'canon1368_private_expression_has_no_public_offense_penalty_directive'],
+    (1369, 'main'): ['ProfanationByCanon1369', 'PenalTriggerByCanon1369',
+        'Canon1369JustPenaltyDirective',
+        'canon1369_profanation_of_sacred_movable_or_immovable_object_creates_just_penalty_directive',
+        'canon1369_nonprofane_conduct_has_no_profanation_penalty_directive'],
     (1370, 'p1'): ['ProtectedPersonByCanon1370', 'Canon1370Effect', 'PhysicalViolenceAssessmentByCanon1370', 'Canon1370Effects', 'canon1370p1_force_against_pontiff_with_cross_canon_review_yields_reserved_excommunication'],
     (1370, 'p2'): ['ProtectedPersonByCanon1370', 'Canon1370Effect', 'PhysicalViolenceAssessmentByCanon1370', 'Canon1370Effects', 'canon1370p2_force_against_bishop_gives_interdict_and_clerical_suspension'],
     (1370, 'p3'): ['ProtectedPersonByCanon1370', 'Canon1370Effect', 'PhysicalViolenceAssessmentByCanon1370', 'Canon1370Effects', 'canon1370p3_force_without_ecclesial_contempt_motive_yields_no_rule_effect'],
-    (1371, 'p1'): ['EcclesialObligationOffensesByCanon1371', 'DisobedienceTriggerByCanon1371p1', 'Canon1371PenaltyResponse', 'canon1371p1_disobedience_trigger_requires_warning_and_continuance', 'canon1371p1_established_warned_disobedience_requires_just_penalty'],
-    (1371, 'p2'): ['EcclesialObligationOffensesByCanon1371', 'PenalObligationViolationByCanon1371p2', 'Canon1371PenaltyResponse', 'canon1371p2_established_penal_obligation_violation_requires_just_penalty'],
-    (1371, 'p3'): ['EcclesialObligationOffensesByCanon1371', 'PerjuryTriggerByCanon1371p3', 'Canon1371PenaltyResponse', 'canon1371p3_established_perjury_requires_just_penalty'],
-    (1371, 'p4'): ['EcclesialObligationOffensesByCanon1371', 'PontificalSecretViolationByCanon1371p4', 'Canon1371PenaltyResponse', 'canon1371p4_established_secret_violation_requires_just_penalty'],
-    (1371, 'p5'): ['EcclesialObligationOffensesByCanon1371', 'NonexecutionTriggerByCanon1371p5', 'Canon1371PenaltyResponse', 'canon1371p5_established_nonexecution_requires_just_penalty'],
-    (1371, 'p6'): ['EcclesialObligationOffensesByCanon1371', 'FailureToReportTriggerByCanon1371p6', 'Canon1371PenaltyResponse', 'canon1371p6_no_canonical_reporting_duty_no_reporting_offense', 'canon1371p6_established_reporting_failure_requires_just_penalty'],
+    (1371, 'p1'): ['EcclesialObligationOffensesByCanon1371', 'DisobedienceTriggerByCanon1371p1', 'Canon1371PenaltyResponse', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p1_disobedience_trigger_requires_warning_and_continuance', 'canon1371p1_revised_warned_disobedience_generates_just_penalty_duty'],
+    (1371, 'p2'): ['EcclesialObligationOffensesByCanon1371', 'PenalObligationViolationByCanon1371p2', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p2_revised_penal_obligation_violation_generates_just_penalty_duty'],
+    (1371, 'p3'): ['EcclesialObligationOffensesByCanon1371', 'PerjuryTriggerByCanon1371p3', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p3_revised_perjury_generates_just_penalty_duty'],
+    (1371, 'p4'): ['EcclesialObligationOffensesByCanon1371', 'PontificalSecretViolationByCanon1371p4', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p4_revised_pontifical_secret_violation_generates_just_penalty_duty'],
+    (1371, 'p5'): ['EcclesialObligationOffensesByCanon1371', 'NonexecutionTriggerByCanon1371p5', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p5_revised_nonexecution_generates_just_penalty_duty'],
+    (1371, 'p6'): ['EcclesialObligationOffensesByCanon1371', 'FailureToReportTriggerByCanon1371p6', 'RevisedJustPenaltyDutyByCanon1371', 'canon1371p6_no_canonical_reporting_duty_no_reporting_offense', 'canon1371p6_revised_failure_to_report_generates_just_penalty_duty'],
     (1372, 'main'): ['Canon1372PenaltyClass', 'EcclesialLibertyPenaltyByCanon1372', 'PenaltyRouteByCanon1372'],
     (1372, 'maini1'): ['EcclesialLibertyInterferenceByCanon1372', 'MinistryOrSacredUseInterferenceByCanon1372p1i1'],
     (1372, 'maini2'): ['EcclesialLibertyInterferenceByCanon1372', 'ElectionInterferenceByCanon1372p1i2', 'canon1372p1i2_no_interference_or_intimidation_no_election_offense'],
@@ -252,7 +1011,15 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1381, 'main'): ['SacredCommunicationOffenseByCanon1381', 'PenalTriggerByCanon1381', 'SacredCommunicationPenaltyResponseByCanon1381', 'JustPenaltyRequiredByCanon1381', 'canon1381_established_forbidden_sacred_communication_requires_just_penalty'],
     (1382, 'p1'): ['SacredSpeciesOffenseByCanon1382', 'ReservedSpeciesOffenseByCanon1382p1', 'SacredSpeciesPenaltyResponseByCanon1382', 'Canon1382p1PenaltyConsequences', 'canon1382p1_sacrilegious_disposition_incur_reserved_excommunication'],
     (1382, 'p2'): ['SacredSpeciesOffenseByCanon1382', 'SacrilegiousConsecrationByCanon1382p2', 'SacredSpeciesPenaltyResponseByCanon1382', 'Canon1382p2PenaltyConsequences', 'canon1382p2_sacrilegious_consecration_penalty_tracks_gravity_and_allows_dismissal'],
-    (1383, 'main'): ['MassStipendProfitByCanon1383', 'PenalTriggerByCanon1383', 'MassStipendPenaltyResponseByCanon1383', 'MassStipendPenaltyChoiceByCanon1383'],
+    (1383, 'main'): ['MassStipendProfitByCanon1383', 'PenalTriggerByCanon1383',
+        'MassStipendPenaltyResponseByCanon1383', 'MassStipendPenaltyChoiceByCanon1383',
+        'PunishmentRequiredByCanon1383', 'ConformingPenaltyByCanon1383',
+        'canon1383_illicit_mass_stipend_profit_enters_penalty_range',
+        'canon1383_no_mass_stipend_source_blocks_this_penal_route',
+        'canon1383_exemption_blocks_this_penal_route',
+        'canon1383_selected_censure_or_c1336_penalty_requires_competent_ferendae_route',
+        'canon1383_unproved_external_violation_blocks_penal_duty',
+        'canon1383_mitigation_and_aggravation_require_distinct_adjustments'],
     (1384, 'main'): ['ReservedAbsolutionOffenseByCanon1384', 'PenalTriggerByCanon1384', 'ReservedAbsolutionPenaltyResponseByCanon1384', 'Canon1384ReservedPenaltyConsequences', 'canon1384_reviewed_violation_of_canon977_incurs_reserved_excommunication'],
     (1385, 'main'): ['ConfessionalSolicitationByCanon1385', 'PenalTriggerByCanon1385', 'ConfessionalSolicitationPenaltyResponseByCanon1385', 'Canon1385PenaltyConsequences', 'canon1385_confessional_solicitation_requires_gravity_based_penalties'],
     (1386, 'p1'): ['ConfessionalSealOffenseByCanon1386', 'DirectSealViolationByCanon1386p1', 'IndirectSealViolationByCanon1386p1', 'ConfessionalSealPenaltyResponseByCanon1386', 'Canon1386p1Consequences', 'canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes'],
@@ -288,7 +1055,206 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1398, 'p2'): ['ProtectedPersonOffenseByCanon1398', 'ProtectedPersonPenaltyResponseByCanon1398', 'Canon1398p2ExtendedPenaltyRoute', 'Canon1398p2PenaltyConsequences', 'canon1398p2_protected_member_or_officeholder_penalty_follows_cross_reference_and_gravity'],
     (1399, 'main'): ['GeneralExternalViolationByCanon1399', 'PunishableByCanon1399', 'canon1399_special_gravity_and_scandal_necessity_are_cumulative', 'canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_this_route'],
 }
+DECLARATIONS.update({
+    (1372, 'main'): ['EcclesialLibertyInterferenceByCanon1372', 'MinistryOrSacredUseInterferenceByCanon1372p1i1', 'ElectionInterferenceByCanon1372p1i2', 'canon1372_main_revised_trigger_is_either_interference_route'],
+    (1372, 'maini1'): ['EcclesialLibertyInterferenceByCanon1372', 'MinistryOrSacredUseInterferenceByCanon1372p1i1', 'canon1372p1i1_revised_trigger_is_ministry_impediment_or_intimidation'],
+    (1372, 'maini2'): ['EcclesialLibertyInterferenceByCanon1372', 'ElectionInterferenceByCanon1372p1i2', 'canon1372p1i2_revised_trigger_is_election_impediment_or_intimidation'],
+    (1373, 'main'): ['PublicIncitementByCanon1373', 'PenalTriggerByCanon1373', 'canon1373_revised_trigger_requires_public_target_act_and_inciting_effect'],
+    (1374, 'main'): ['AntiChurchAssociationByCanon1374', 'PenalTriggerByCanon1374', 'canon1374_revised_trigger_requires_plot_and_joining_or_promotion'],
+    (1375, 'p1'): ['EcclesiasticalOfficeUsurpationByCanon1375', 'PenalTriggerByCanon1375p1', 'canon1375p1_revised_trigger_is_illegitimate_office_usurpation'],
+    (1375, 'p2'): ['EcclesiasticalOfficeUsurpationByCanon1375', 'EquivalentUsurpationByCanon1375p2', 'canon1375p2_revised_trigger_is_illegal_retention_after_deprivation_or_cessation'],
+    (1376, 'p1'): ['EcclesiasticalGoodsOffenseByCanon1376', 'GoodsAppropriationOffenseByCanon1376p1i1', 'UnauthorizedGoodsAdministrationByCanon1376p1i2', 'canon1376p1_revised_trigger_selects_appropriation_or_unauthorized_administration'],
+    (1376, 'p1i1'): ['EcclesiasticalGoodsOffenseByCanon1376', 'GoodsAppropriationOffenseByCanon1376p1i1', 'canon1376p1i1_revised_appropriation_trigger_is_subtraction_or_obstruction'],
+    (1376, 'p1i2'): ['EcclesiasticalGoodsOffenseByCanon1376', 'UnauthorizedGoodsAdministrationByCanon1376p1i2', 'canon1376p1i2_revised_administration_trigger_requires_act_and_missing_validity_or_liceity_requirement'],
+    (1376, 'p2'): ['EcclesiasticalGoodsOffenseByCanon1376', 'GraveFaultGoodsOffenseByCanon1376p2i1', 'GraveNegligenceGoodsOffenseByCanon1376p2i2', 'canon1376p2_revised_trigger_is_grave_fault_or_grave_negligence'],
+    (1376, 'p2i1'): ['EcclesiasticalGoodsOffenseByCanon1376', 'GraveFaultGoodsOffenseByCanon1376p2i1', 'canon1376p2i1_revised_grave_fault_requires_unauthorized_act_and_grave_culpability'],
+    (1376, 'p2i2'): ['EcclesiasticalGoodsOffenseByCanon1376', 'GraveNegligenceGoodsOffenseByCanon1376p2i2', 'canon1376p2i2_revised_grave_negligence_is_separate_route'],
+    (1377, 'p1'): ['EcclesialBriberyByCanon1377', 'BriberyOfferTriggerByCanon1377p1', 'BriberyAcceptanceTriggerByCanon1377p1', 'canon1377p1_revised_trigger_requires_office_intent_and_offer_or_acceptance'],
+    (1377, 'p2'): ['EcclesialBriberyByCanon1377', 'ExcessChargeTriggerByCanon1377p2', 'canon1377p2_revised_trigger_is_excess_charge_or_personal_benefit'],
+    (1378, 'p1'): ['EcclesiasticalAbuseByCanon1378', 'AbuseTriggerByCanon1378p1', 'canon1378p1_revised_abuse_trigger_excludes_cases_already_provided_for'],
+    (1378, 'p2'): ['EcclesiasticalAbuseByCanon1378', 'NegligentAbuseTriggerByCanon1378p2', 'canon1378p2_revised_negligent_route_requires_culpability_illicitness_and_harm_or_scandal'],
+    (1379, 'p1'): ['SacramentalOffenseByCanon1379', 'EucharisticAttemptByCanon1379p1i1', 'AbsolutionOrConfessionAttemptByCanon1379p1i2', 'canon1379p1_revised_trigger_is_eucharistic_or_absolution_confession_attempt'],
+    (1379, 'p1i1'): ['SacramentalOffenseByCanon1379', 'EucharisticAttemptByCanon1379p1i1', 'canon1379p1i1_revised_eucharistic_route_requires_not_promoted_and_attempt'],
+    (1379, 'p1i2'): ['SacramentalOffenseByCanon1379', 'AbsolutionOrConfessionAttemptByCanon1379p1i2', 'canon1379p1i2_revised_absolution_route_requires_incapacity_and_attempt_or_hearing'],
+    (1379, 'p2'): ['SacramentalPenaltyResponseByCanon1379', 'Canon1379p2AdditionalPenaltyRoute', 'canon1379p2_revised_additional_penalty_route_requires_attempt_and_gravity'],
+    (1379, 'p3'): ['SacramentalOffenseByCanon1379', 'ReservedOrderOffenseByCanon1379p3', 'canon1379p3_revised_route_is_attempted_ordaining_or_receiving_order'],
+    (1379, 'p4'): ['SacramentalOffenseByCanon1379', 'DeliberateProhibitedRecipientOffenseByCanon1379p4', 'canon1379p4_revised_route_is_deliberate_administration_to_prohibited_recipient'],
+    (1379, 'p5'): ['SacramentalOffenseByCanon1379', 'SimulatedSacramentOffenseByCanon1379p5', 'canon1379p5_revised_simulation_route_excludes_canon1384_exception_cases'],
+    (1380, 'main'): ['SimoniacalSacramentalActByCanon1380', 'PenalTriggerByCanon1380', 'canon1380_revised_trigger_requires_simoniacal_celebration_or_reception'],
+    (1381, 'main'): ['SacredCommunicationOffenseByCanon1381', 'PenalTriggerByCanon1381', 'canon1381_revised_trigger_requires_participation_and_prohibition_by_applicable_law'],
+    (1382, 'p1'): ['SacredSpeciesOffenseByCanon1382', 'ReservedSpeciesOffenseByCanon1382p1', 'canon1382p1_revised_reserved_species_route_is_discarding_or_sacrilegious_possession'],
+    (1382, 'p2'): ['SacredSpeciesOffenseByCanon1382', 'SacrilegiousConsecrationByCanon1382p2', 'canon1382p2_revised_route_is_sacrilegious_bread_or_wine_consecration'],
+})
+_REVISED_1324_ITEM_THEOREMS = {
+    "p1i1": "canon1324p1i1_2021_imperfect_reason_creates_directive",
+    "p1i2": "canon1324p1i2_2021_culpable_disturbance_without_aggravator_creates_directive",
+    "p1i3": "canon1324p1i3_2021_grave_unexcited_passion_creates_directive",
+    "p1i4": "canon1324p1i4_2021_minor_over_sixteen_creates_directive",
+    "p1i5": "canon1324p1i5_2021_grave_pressure_with_excluded_act_creates_directive",
+    "p1i6": "canon1324p1i6_2021_excessive_defense_creates_directive",
+    "p1i7": "canon1324p1i7_2021_unjust_provocation_creates_directive",
+    "p1i8": "canon1324p1i8_2021_culpable_mistake_creates_directive",
+    "p1i9": "canon1324p1i9_2021_inculpable_penalty_ignorance_creates_directive",
+    "p1i10": "canon1324p1i10_2021_grave_incomplete_imputability_creates_directive",
+}
+DECLARATIONS[(1324, "p1")] = ["Canon1324TextVersion", "ListedMitigationGroundByCanon1324",
+    "MitigationDirectiveByCanon1324", "MitigationDirectiveCompliedWithByCanon1324",
+    "canon1324p1_2021_listed_ground_creates_mitigation_directive",
+    "canon1324p1_untempered_unsubstituted_response_fails_directive"]
+for _clause, _theorem in _REVISED_1324_ITEM_THEOREMS.items():
+    DECLARATIONS[(1324, _clause)] = ["MitigatingFactsByCanon1324p1",
+        "MitigationResponseByCanon1324p1", "ListedMitigationGroundByCanon1324",
+        "MitigationDirectiveByCanon1324", _theorem,
+        "canon1324p1_untempered_unsubstituted_response_fails_directive"]
+DECLARATIONS[(1324, "p2")] = ["OtherMitigationByCanon1324p2",
+    "OtherMitigationPermissionByCanon1324p2",
+    "canon1324p2_2021_other_gravity_reducing_circumstance_permits_judge"]
+DECLARATIONS[(1335, "p1")] = ["CensureAndExpiatoryPenaltyByCanon1335p1",
+    "ExpiatoryAdditionPermittedByCanon1335p1",
+    "canon1335p1_2021_competent_judgment_permits_expiatory_addition",
+    "canon1335p1_2021_no_necessity_judgment_blocks_this_permission"]
+for _clause, _specific in {
+    "p1": "canon1326p1_2021_listed_ground_creates_aggravation_duty",
+    "p1i1": "canon1326p1i1_2021_persistent_bad_will_requires_aggravation",
+    "p1i2": "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
+    "p1i3": "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
+    "p1i4": "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",
+}.items():
+    DECLARATIONS[(1326, _clause)] = [
+        "AggravatingFactsByCanon1326p1", "AggravatingCircumstanceByCanon1326p1",
+        "RevisedMustIncreasePenaltyByCanon1326p1", "AggravatedPenaltySelectionByCanon1326p1",
+        "AggravatedSelectionCompliesByCanon1326p1", _specific,
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+    ]
+DECLARATIONS[(1340, "p3")] = ["OrdinaryPenanceAdditionByCanon1340p3",
+    "PenanceAdditionPermittedByCanon1340p3",
+    "canon1340p3_2021_ordinary_may_add_penance_to_warning_or_correction"]
+DECLARATIONS[(1341, "main")] = ["Canon1341VersionedReview",
+    "RevisedProcedurePromotionConditionByCanon1341", "RevisedProcedurePromotionDutyByCanon1341",
+    "canon1341_2021_reviewed_insufficiency_creates_promotion_duty",
+    "canon1341_2021_warning_still_effective_blocks_this_duty"]
+DECLARATIONS[(1342, "p3")] = ["Canon1342p3TransferCase",
+    "JudgeRuleTransferredToSuperiorByCanon1342p3",
+    "canon1342p3_2021_nonprocedural_judge_rule_transfers_to_decree_superior",
+    "canon1342p3_procedure_only_rule_does_not_transfer"]
+DECLARATIONS[(1344, "main")] = ["JudicialDiscretionByCanon1344",
+    "Canon1344JudicialOption", "RevisedOptionAvailableByCanon1344",
+    "canon1344main_2021_three_options_remain_distinct"]
+DECLARATIONS[(1345, "main")] = ["RevisedAbstentionCaseByCanon1345",
+    "RevisedMayAbstainByCanon1345", "RevisedPunishmentRequiredByCanon1345",
+    "canon1345_2021_necessity_of_justice_and_scandal_creates_punishment_duty",
+    "canon1345_2021_c1326_intoxication_exception_blocks_abstention"]
+DECLARATIONS[(1346, "p1")] = ["OrdinaryPenaltyCountDirectiveByCanon1346p1",
+    "canon1346p1_2021_ordinary_count_is_per_offense"]
+DECLARATIONS[(1347, "p1")] = ["CensurePrerequisitesByCanon1347",
+    "CensureValidityRequirementByCanon1347",
+    "canon1347p1_2021_warning_omission_blocks_censure_validity_requirement"]
+DECLARATIONS[(1347, "p2")] = ["CensurePrerequisitesByCanon1347",
+    "ContumacyDepartedByCanon1347p2",
+    "canon1347p2_2021_missing_repentance_blocks_departure_from_contumacy"]
+DECLARATIONS[(1357, "p2")] = ["ConfessionalRemissionByCanon1357",
+    "ReferralObligationByCanon1357p2", "ReferralDutyByCanon1357p2",
+    "canon1357p2_2021_remission_creates_referral_duty"]
+DECLARATIONS[(1357, "p3")] = ["ConfessionalRemissionByCanon1357",
+    "RevisedReferralDutyByCanon1357p3",
+    "canon1357p3_2021_danger_ceasing_creates_referral_duty"]
+DECLARATIONS[(1365, "main")] = ["TeachingOffenseAssessmentByCanon1365",
+    "CensureRequiredByCanon1365", "RevisedDoctrinePenaltyDutyByCanon1365",
+    "canon1365_2021_unretracted_admonished_doctrine_creates_penalty_duty"]
+DECLARATIONS[(1366, "main")] = ["AppealAgainstPontificalActByCanon1366",
+    "CensureTriggerByCanon1366", "RevisedAppealCensureDutyByCanon1366",
+    "canon1366_2021_appeal_against_pontifical_act_creates_censure_duty"]
+_REVISED_DIRECT_1384_1389 = {
+    (1384, "main"): ["Canon1384Directive", "canon1384_2021_reviewed_c977_violation_creates_reserved_automatic_route", "canon1384_2021_mitigation_blocks_automatic_route"],
+    (1385, "main"): ["Canon1385PenaltyChoice", "Canon1385Directive", "Canon1385GraveDismissalDuty", "canon1385_2021_solicitation_admits_gravity_selected_penalty", "canon1385_2021_dismissal_requires_grave_case", "canon1385_2021_graver_case_requires_dismissal"],
+    (1386, "p1"): ["Canon1386p1DirectDirective", "Canon1386p1IndirectDirective", "canon1386p1_2021_direct_breach_has_reserved_automatic_route", "canon1386p1_2021_indirect_breach_has_gravity_based_ferendae_route"],
+    (1386, "p2"): ["Canon1386p2Directive", "canon1386p2_2021_secret_breach_has_just_penalty_route", "canon1386p2_2021_excommunication_is_permitted_not_automatic"],
+    (1386, "p3"): ["ConfessionalSpeechSpeakerByCanon1386p3", "ConfessionalSpeechDisclosureByCanon1386p3", "Canon1386p3Disclosure", "Canon1386p3Directive", "canon1386p3_2021_capture_or_malicious_publication_creates_penalty_route", "canon1386p3_2021_maliciousness_is_required_for_publication_alone"],
+    (1387, "main"): ["Canon1387ParticipantCases", "Canon1387Directive", "canon1387_2021_unmandated_consecration_has_two_independent_automatic_routes", "canon1387_2021_recipient_exemption_blocks_joint_penalty_conclusion"],
+    (1388, "p1"): ["Canon1388ParticipantCases", "Canon1388p1Directive", "canon1388p1_2021_unlicensed_ordination_separates_bishop_and_recipient_modes"],
+    (1388, "p2"): ["Canon1388ParticipantCases", "Canon1388p2Directive", "canon1388p2_2021_voluntary_concealment_creates_automatic_suspension_route"],
+    (1389, "main"): ["Canon1389Directive", "canon1389_2021_uncovered_illicit_ministry_creates_just_penalty_route", "canon1389_2021_censure_option_is_ferendae_and_case_is_residual"],
+}
+for _key, _declarations in _REVISED_DIRECT_1384_1389.items():
+    DECLARATIONS[_key] = ["RevisedPenalCase", "RevisedPunishableCase",
+        "RevisedAutomaticPenaltyEligible", "RevisedPenaltyDirective"] + _declarations
+_REVISED_DIRECT_1390_1395 = {
+    (1390, "p1"): ["RevisedCalumnyFactsByCanon1390", "Canon1390p1FalseReport", "Canon1390p1Directive", "canon1390p1_2021_false_report_creates_interdict_and_conditional_suspension"],
+    (1390, "p2"): ["RevisedCalumnyFactsByCanon1390", "Canon1390p2OtherWrong", "Canon1390p2Directive", "Canon1390p2CensureAddition", "canon1390p2_2021_other_calumny_creates_c1336_route", "canon1390p2_2021_censure_may_be_added_to_mandatory_penalty"],
+    (1390, "p3"): ["RevisedCalumnyFactsByCanon1390", "Canon1390Calumniator", "Canon1390p3SatisfactionDuty", "canon1390p3_2021_calumny_creates_separate_satisfaction_duty", "canon1390p3_2021_reputational_injury_alone_does_not_prove_calumny"],
+    (1391, "main"): ["EcclesiasticalDocumentOffenseByCanon1391", "Canon1391DocumentWrong", "Canon1391Directive", "canon1391_2021_three_document_forms_create_c1336_penalty_route"],
+    (1392, "main"): ["ClericalMinistryAbandonmentByCanon1392", "Canon1392PenaltyChoice", "Canon1392Directive", "canon1392_2021_six_month_intentional_abandonment_creates_penalty_route", "canon1392_2021_dismissal_requires_grave_case"],
+    (1393, "p1"): ["EcclesialEconomicOffenseByCanon1393", "Canon1393p1Directive", "canon1393p1_2021_prohibited_commerce_creates_c1336_route"],
+    (1393, "p2"): ["RevisedEconomicWrongByCanon1393p2", "Canon1393p2EconomicWrong", "Canon1393p2PenaltyDuty", "Canon1393p2RepairDuty", "canon1393p2_2021_economic_wrong_creates_penalty_and_conditional_repair"],
+    (1394, "p1"): ["AttemptedMarriageByCanon1394", "Canon1394p1Attempt", "Canon1394p1AutomaticDirective", "Canon1394p1EscalationDuty", "canon1394p1_2021_clerical_attempt_creates_automatic_suspension_and_conditional_escalation"],
+    (1394, "p2"): ["AttemptedMarriageByCanon1394", "Canon1394p2Attempt", "Canon1394p2AutomaticDirective", "canon1394p2_2021_nonclerical_religious_attempt_creates_automatic_interdict"],
+    (1395, "p2"): ["ClericalSexualOffenseByCanon1395", "Canon1395p2Directive", "canon1395p2_2021_public_clerical_offense_creates_just_penalty_route"],
+    (1395, "p3"): ["RevisedCoerciveSexualOffenseByCanon1395p3", "Canon1395p3UnderlyingConduct", "Canon1395p3CoerciveOffense", "Canon1395p3Directive", "canon1395p3_2021_coercive_sexual_offense_creates_just_penalty_route", "canon1395p3_2021_clerical_status_is_required"],
+}
+for _key, _declarations in _REVISED_DIRECT_1390_1395.items():
+    DECLARATIONS[_key] = ["RevisedPenalCase", "RevisedPunishableCase",
+        "RevisedAutomaticPenaltyEligible", "RevisedPenaltyDirective"] + _declarations
+_REVISED_DIRECT_1397_1398 = {
+    (1397, "p1"): ["RevisedViolenceFactsByCanon1397p1", "Canon1397p1ViolentOffense", "Canon1397p1ProtectedHomicide", "Canon1397p1Directive", "Canon1397p1CrossReferencedDuty", "canon1397p1_2021_violence_creates_c1336_penalty_and_protected_homicide_cross_reference", "canon1397p1_2021_nonhomicide_cannot_use_protected_homicide_route"],
+    (1397, "p2"): ["RevisedAbortionFactsByCanon1397p2", "Canon1397p2ProcuredAbortion", "Canon1397p2AutomaticDirective", "canon1397p2_2021_effective_abortion_creates_automatic_excommunication_route", "canon1397p2_2021_effect_failure_blocks_automatic_route"],
+    (1397, "p3"): ["RevisedGraveCaseByCanon1397p3", "Canon1397p3UnderlyingOffense", "Canon1397p3DismissalDuty", "canon1397p3_2021_grave_guilty_cleric_in_either_offense_route_faces_dismissal", "canon1397p3_2021_noncleric_has_no_dismissal_duty_under_this_rule"],
+    (1398, "p1"): ["RevisedProtectedOffenseFactsByCanon1398", "Canon1398p1ListedOffense", "Canon1398p1Directive", "Canon1398p1DismissalOption", "canon1398p1_2021_clerical_listed_offense_creates_office_deprivation_and_just_penalty_duties"],
+    (1398, "p1i1"): ["RevisedProtectedOffenseFactsByCanon1398", "Canon1398GenerallyProtected", "Canon1398p1i1Offense", "Canon1398p1Directive", "canon1398p1i1_2021_sexual_delict_with_protected_person_enters_clause"],
+    (1398, "p1i2"): ["RevisedProtectedOffenseFactsByCanon1398", "Canon1398GenerallyProtected", "Canon1398p1i2Offense", "Canon1398p1Directive", "canon1398p1i2_2021_inducement_of_protected_person_enters_clause"],
+    (1398, "p1i3"): ["RevisedProtectedOffenseFactsByCanon1398", "Canon1398ImageProtected", "Canon1398p1i3Offense", "Canon1398p1Directive", "canon1398p1i3_2021_protected_image_wrong_enters_clause", "canon1398p1i3_2021_equivalent_legal_protection_alone_does_not_meet_image_item"],
+    (1398, "p2"): ["RevisedProtectedOffenseFactsByCanon1398", "Canon1398p2Status", "Canon1398p2ReferencedOffense", "Canon1398p2Directive", "Canon1398p2AdditionalPenaltyOption", "canon1398p2_2021_member_or_officeholder_enters_c1336_route", "canon1398p2_2021_clerical_status_alone_does_not_prove_extended_status"],
+}
+for _key, _declarations in _REVISED_DIRECT_1397_1398.items():
+    DECLARATIONS[_key] = ["RevisedPenalCase", "RevisedPunishableCase",
+        "RevisedAutomaticPenaltyEligible", "RevisedPenaltyDirective"] + _declarations
+_REVISED_EFFECT_THEOREMS = {
+    (1387, "main"): ["Canon1387Actor", "Canon1387Effect", "canon1387_2021_each_participant_has_separate_reserved_effect"],
+    (1388, "p1"): ["Canon1388p1Effect", "canon1388p1_2021_bishop_and_recipient_have_distinct_effects"],
+    (1388, "p2"): ["Canon1388p2Effect", "canon1388p2_2021_concealed_censure_has_automatic_suspension_effect"],
+    (1390, "p1"): ["Canon1390p1Effect"],
+    (1390, "p3"): ["Canon1390p3Effect", "canon1390p3_2021_satisfaction_is_independent_of_penalty_choice"],
+    (1393, "p2"): ["Canon1393p2EffectKind", "Canon1393p2Effect", "canon1393p2_2021_penalty_and_damage_repair_are_separate_effects"],
+    (1394, "p1"): ["Canon1394p1EffectKind", "Canon1394p1Effect", "canon1394p1_2021_automatic_penalty_and_postwarning_escalation_are_distinct"],
+    (1394, "p2"): ["Canon1394p2Effect", "canon1394p2_2021_attempt_creates_interdict_effect_without_clerical_status"],
+    (1397, "p1"): ["Canon1397p1EffectKind", "Canon1397p1Effect"],
+    (1397, "p2"): ["Canon1397p2Effect"],
+    (1397, "p3"): ["Canon1397p3Effect"],
+    (1398, "p1"): ["Canon1398p1Effect"],
+    (1398, "p1i1"): ["Canon1398p1Effect"],
+    (1398, "p1i2"): ["Canon1398p1Effect"],
+    (1398, "p1i3"): ["Canon1398p1Effect"],
+    (1398, "p2"): ["Canon1398p2Effect"],
+}
+for _key, _declarations in _REVISED_EFFECT_THEOREMS.items():
+    DECLARATIONS[_key].extend(_declarations)
 SUBSTANTIVE_DECLARATIONS: set[str] = {
+    'canon1318_1983_ordinary_noncensure_penalty_passes_both_special_filters',
+    'canon1318_1983_automatic_penalty_needs_exceptional_intentional_offense',
+    'canon1318_1983_censure_needs_moderation_and_graver_offense',
+    'canon1317_1983_necessary_nondismissal_penalty_can_be_established',
+    'canon1317_1983_unnecessary_penalty_cannot_be_established',
+    'canon1317_1983_particular_law_cannot_establish_clerical_dismissal',
+    'canon1315p1_revised_penal_legislator_may_reinforce_divine_law',
+    'canon1315p1_revised_no_power_blocks_this_penal_legislation',
+    'canon1315p1_revised_unsuitable_penalty_is_not_authorized_here',
+    'canon1311_1983_church_has_penal_coercion_right_for_faithful_offender',
+    'canon1311_1983_no_offense_blocks_this_penal_coercion_right',
+    'canon1311_1983_nonfaithful_actor_is_outside_this_right',
+    'canon1316_original_requires_planned_penal_legislation',
+    'canon1316_original_bishop_with_possible_planned_laws_has_uniformity_duty',
+    'canon1316_revised_bishop_with_possible_local_uniformity_has_duty',
+    'canon1316_impossibility_blocks_this_uniformity_duty',
+    'canon1315p2_1983_law_has_both_specification_choices',
+    'canon1315p3_2021_law_has_both_specification_choices',
+    'canon1315_fixed_law_penalty_is_already_determined',
+    'canon1315_delegation_without_judicial_act_leaves_penalty_undetermined',
+    'canon1315_judicial_route_requires_prudent_assessment',
+    'canon1315_incompetent_judge_cannot_complete_delegated_determination',
+    'canon1315_prudent_judicial_act_completes_delegated_determination',
+    'canon1311p2_leader_has_community_individual_and_pastoral_duties',
+    'canon1311p2_necessity_adds_penalty_requirement',
+    'canon1311p2_no_necessity_gives_no_penalty_requirement',
+    'canon1311p2_unlawful_penalty_response_cannot_conform',
     'canon1311p1_no_committed_offense_no_penal_coercion_basis',
     'canon1311p2_pastoral_care_remains_a_separate_duty',
     'canon1311p2_penal_action_is_due_when_pastoral_means_are_insufficient',
@@ -324,6 +1290,8 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty',
     'canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed',
     'canon1340p1_external_penances_have_three_distinct_forms',
+    'canon1340p1_every_named_work_is_in_external_penance_catalogue',
+    'canon1340p1_enumeration_has_no_duplicate_works',
     'canon1354p2_without_specific_law_or_precept_empowerment_no_competence',
     'canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions',
     'canon1333p1_suspension_prohibits_specified_order_acts',
@@ -343,8 +1311,8 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_ground',
     'canon1324p1i3_voluntarily_nourished_passion_is_excluded',
     'canon1324p1i4_eighteen_is_outside_this_minor_ground',
-    'canon1324p1i5_grave_pressure_without_exclusion_meets_this_ground',
-    'canon1324p1i5_intrinsic_evil_or_soul_harm_excludes_this_ground',
+    'canon1324p1i5_grave_pressure_with_intrinsic_evil_or_soul_harm_mitigates',
+    'canon1324p1i5_without_intrinsic_evil_or_soul_harm_is_not_this_ground',
     'canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground',
     'canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground',
     'canon1324p2_other_gravity_reducing_circumstance_permits_mitigation',
@@ -357,7 +1325,10 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory',
     'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes',
     'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception',
+    'canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection',
     'canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route',
+    'canon1328p2_harm_route_is_available_with_either_desistance_status',
+    'canon1328p2_non_lighter_penalty_is_outside_the_harm_route',
     'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route',
     'canon1329p1_no_common_plan_no_ferendae_accomplice_liability',
     'canon1329p2_nonessential_cooperation_excludes_latae_liability',
@@ -538,8 +1509,102 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_this_route',
     'canon1399_special_gravity_and_scandal_necessity_are_cumulative',
 }
+SUBSTANTIVE_DECLARATIONS.update(
+    theorem for _, _, theorems in _HISTORICAL_DIRECT_BATCHES.values()
+    for theorem in theorems
+)
+SUBSTANTIVE_DECLARATIONS.update({
+    *[name for declarations in _REVISED_DIRECT_1384_1389.values()
+      for name in declarations if name.startswith("canon")],
+    *[name for declarations in _REVISED_DIRECT_1390_1395.values()
+      for name in declarations if name.startswith("canon")],
+    *[name for declarations in _REVISED_DIRECT_1397_1398.values()
+      for name in declarations if name.startswith("canon")],
+    *[name for declarations in _REVISED_EFFECT_THEOREMS.values()
+      for name in declarations if name.startswith("canon")],
+    "canon1367_parent_or_guardian_transfer_for_noncatholic_upbringing_creates_penalty_directive",
+    "canon1367_nonresponsible_actor_has_no_penalty_directive",
+    "canon1368_public_expression_with_listed_offense_creates_just_penalty_directive",
+    "canon1368_private_expression_has_no_public_offense_penalty_directive",
+    "canon1369_profanation_of_sacred_movable_or_immovable_object_creates_just_penalty_directive",
+    "canon1369_nonprofane_conduct_has_no_profanation_penalty_directive",
+    "canon1357p1_undeclared_excommunication_with_faculty_and_hardship_permits_remission",
+    "canon1357p1_undeclared_interdict_with_faculty_and_hardship_permits_remission",
+    "canon1357p1_suspension_has_no_confessional_exception_route",
+    "canon1383_illicit_mass_stipend_profit_enters_penalty_range",
+    "canon1383_no_mass_stipend_source_blocks_this_penal_route",
+    "canon1383_exemption_blocks_this_penal_route",
+    "canon1383_selected_censure_or_c1336_penalty_requires_competent_ferendae_route",
+    "canon1383_unproved_external_violation_blocks_penal_duty",
+    "canon1383_mitigation_and_aggravation_require_distinct_adjustments",
+    "canon1371p1_revised_warned_disobedience_generates_just_penalty_duty",
+    "canon1371p2_revised_penal_obligation_violation_generates_just_penalty_duty",
+    "canon1371p3_revised_perjury_generates_just_penalty_duty",
+    "canon1371p4_revised_pontifical_secret_violation_generates_just_penalty_duty",
+    "canon1371p5_revised_nonexecution_generates_just_penalty_duty",
+    "canon1371p6_revised_failure_to_report_generates_just_penalty_duty",
+    "canon1326p1_2021_listed_ground_creates_aggravation_duty",
+    "canon1326p1i1_2021_persistent_bad_will_requires_aggravation",
+    "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
+    "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
+    "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",
+    "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+})
+SUBSTANTIVE_DECLARATIONS.update(
+    name for (canon, _clause), names in DECLARATIONS.items()
+    if 1372 <= canon <= 1382
+    for name in names if name.startswith("canon") and "_revised_" in name
+)
+SUBSTANTIVE_DECLARATIONS.update(_REVISED_1324_ITEM_THEOREMS.values())
+SUBSTANTIVE_DECLARATIONS.update({
+    "canon1324p1_2021_listed_ground_creates_mitigation_directive",
+    "canon1324p1_untempered_unsubstituted_response_fails_directive",
+    "canon1324p2_2021_other_gravity_reducing_circumstance_permits_judge",
+    "canon1335p1_2021_competent_judgment_permits_expiatory_addition",
+    "canon1335p1_2021_no_necessity_judgment_blocks_this_permission",
+    "canon1340p3_2021_ordinary_may_add_penance_to_warning_or_correction",
+    "canon1341_2021_reviewed_insufficiency_creates_promotion_duty",
+    "canon1341_2021_warning_still_effective_blocks_this_duty",
+    "canon1342p3_2021_nonprocedural_judge_rule_transfers_to_decree_superior",
+    "canon1342p3_procedure_only_rule_does_not_transfer",
+    "canon1344main_2021_three_options_remain_distinct",
+    "canon1345_2021_necessity_of_justice_and_scandal_creates_punishment_duty",
+    "canon1345_2021_c1326_intoxication_exception_blocks_abstention",
+    "canon1346p1_2021_ordinary_count_is_per_offense",
+    "canon1347p1_2021_warning_omission_blocks_censure_validity_requirement",
+    "canon1347p2_2021_missing_repentance_blocks_departure_from_contumacy",
+    "canon1357p2_2021_remission_creates_referral_duty",
+    "canon1357p3_2021_danger_ceasing_creates_referral_duty",
+    "canon1365_2021_unretracted_admonished_doctrine_creates_penalty_duty",
+    "canon1366_2021_appeal_against_pontifical_act_creates_censure_duty",
+})
 
-QUALIFIED_REVIEW_BLOCKERS: dict[tuple[int, str], str] = {
+# These theorem bodies project a consequence already assumed as a duty,
+# response route, or structure field. They can document a rule interface but
+# cannot establish that the clause's normative consequence follows from facts.
+ADDITIONAL_ASSUMED_CONSEQUENCE_PROJECTIONS: set[str] = {
+    'canon1311p2_penal_action_is_due_when_pastoral_means_are_insufficient',
+    'canon1311p2_pastoral_care_remains_a_separate_duty',
+    'canon1316_possible_local_uniformity_is_to_be_promoted',
+    'canon1341_pastoral_insufficiency_triggers_procedure_duty',
+    'canon1341_no_duty_until_all_three_penal_ends_are_unattainable',
+    'canon1345_justice_or_scandal_need_blocks_abstention',
+    'canon1346p1_ordinary_penalty_count_matches_offense_count',
+    'canon1347p1_censure_requires_warning_and_adequate_repentance_time',
+    'canon1347p2_contumacy_ceases_only_with_repentance_and_reparation_or_promise',
+    'canon1371p1_established_warned_disobedience_requires_just_penalty',
+    'canon1371p2_established_penal_obligation_violation_requires_just_penalty',
+    'canon1371p3_established_perjury_requires_just_penalty',
+    'canon1371p4_established_secret_violation_requires_just_penalty',
+    'canon1371p5_established_nonexecution_requires_just_penalty',
+    'canon1371p6_established_reporting_failure_requires_just_penalty',
+    'canon1372_interference_class_has_only_the_listed_penalty_range',
+    'canon1386p1_direct_and_indirect_seal_violations_have_distinct_penalty_routes',
+    'canon1397p1_established_violence_requires_gravity_proportionate_penalty_route',
+    'canon1397p3_grave_case_of_guilty_cleric_requires_dismissal_route',
+}
+
+QUALIFIED_REVIEW_NOTES: dict[tuple[int, str], str] = {
     **{(1390, clause): "Conditional calumny model exists; truth/falsity, report status, defamation, satisfaction, imputability, and sanction require qualified canonical review." for clause in ("p1", "p2", "p3")},
     **{(1391, clause): "Conditional document-offense model exists; public/ecclesiastical-document status, falsity, authorship, use, intent, and penalty require qualified review." for clause in ("main", "maini1", "maini2", "maini3")},
     (1392, "main"): "Conditional abandonment model exists; clerical status, voluntary illicit departure, intent, continuous duration, and sanction require qualified canonical review.",
@@ -699,6 +1764,18 @@ def _decl_kinds() -> dict[str, str]:
     )}
 
 
+def _assumed_rule_theorems() -> set[str]:
+    """A theorem with a supplied `rule` premise cannot credit that rule as derived."""
+    text = MODULE.read_text(encoding="utf-8") if MODULE.exists() else ""
+    declarations = re.finditer(
+        r"^[ \t]*(?:theorem|lemma)[ \t\n]+([\w'!?]+)(.*?)"
+        r"(?=^[ \t]*(?:theorem|lemma|def|abbrev|structure|inductive|namespace|end)[ \t\n]+|\Z)",
+        text, re.M | re.S,
+    )
+    return {match.group(1) for match in declarations
+            if re.search(r"\(rule\s*:", match.group(2).split(":=", 1)[0])}
+
+
 def _matching_spans(text: str, parent: dict, page: str, source: dict) -> list[dict]:
     start, end = parent["start"], parent["end"]
     positions, position = [], page.find(text, start, end)
@@ -714,98 +1791,68 @@ def _matching_spans(text: str, parent: dict, page: str, source: dict) -> list[di
 
 def build() -> dict:
     corpus = read("data/processed/corpus.json")
-    reconciled = read("data/processed/reconciled-candidate-inventory.json")
     sources = {s["url"]: s for s in read("data/processed/sources.json")}
     registry = read("data/editions/registry.json")
     versions = [v for v in read("data/processed/provision_versions.json")
                 if 1311 <= int(v["target"]["canon"]) <= 1399]
     all_canons = {int(c["id"]): c for c in corpus["canons"]}
-    cb = {n: c for n, c in all_canons.items() if 1311 <= n <= 1399}
-    rb = {int(c["id"]): c for c in reconciled["canons"] if 1311 <= int(c["id"]) <= 1399}
     kinds = _decl_kinds()
+    assumed_rule_theorems = _assumed_rule_theorems()
+    assumed_consequence_theorems = assumed_rule_theorems | ADDITIONAL_ASSUMED_CONSEQUENCE_PROJECTIONS
+    missing_projection_names = ADDITIONAL_ASSUMED_CONSEQUENCE_PROJECTIONS - kinds.keys()
+    if missing_projection_names:
+        raise ValueError(f"Supplied-consequence projection declarations disappeared: {sorted(missing_projection_names)}")
     rows: list[dict] = []
     page_cache: dict[str, str] = {}
-
-    for canon_number in range(1311, 1400):
-        if canon_number not in cb or canon_number not in rb:
-            raise ValueError(f"Missing pinned Book VI canon {canon_number}")
-        canon = cb[canon_number]
-        reconciled_clauses = {c["id"]: c for c in rb[canon_number]["clauses"]}
-        parsed_clauses = canon["clauses"]
-        duplicate_counts = {}
-        for parsed in parsed_clauses:
-            clause_text = reconciled_clauses.get(parsed["id"], parsed).get("latin_text")
-            duplicate_counts[clause_text] = duplicate_counts.get(clause_text, 0) + 1
-        duplicate_ordinals = {}
-        for clause in parsed_clauses:
-            cid = clause["id"]
-            selected = reconciled_clauses.get(cid, clause)
-            latin_edition = canon.get("latin") or {}
-            span = None
-            if latin_edition.get("source_span") and selected.get("latin_text"):
-                url = latin_edition["url"]
-                if url not in page_cache:
-                    page_cache[url] = pinned_page(sources[url])
-                span = exact_span(selected["latin_text"], latin_edition["source_span"],
-                                  page_cache[url], sources[url])
-                repeated_resolution = None
-                if span is None:
-                    ordinal = duplicate_ordinals.get(selected["latin_text"], 0)
-                    duplicate_ordinals[selected["latin_text"]] = ordinal + 1
-                    candidates = _matching_spans(selected["latin_text"], latin_edition["source_span"],
-                                                 page_cache[url], sources[url])
-                    expected = duplicate_counts[selected["latin_text"]]
-                    if len(candidates) == expected and ordinal < expected:
-                        span = candidates[ordinal]
-                        repeated_resolution = {"method": "ordered_occurrence_alignment_within_exact_pinned_canon_span",
-                                               "occurrence_ordinal": ordinal + 1,
-                                               "identical_clause_text_occurrences": expected,
-                                               "source_mapping_reviewed": False}
-            stable_hash = span["source_sha256"][:12] if span else "unspanned"
-            rows.append({
-                "stable_id": f"CIC:{canon_number}:{cid}@archive-{stable_hash}",
-                "canon": canon_number, "clause": cid,
-                "version_track": "pinned_1983_archive_witness",
-                "latin_text": selected.get("latin_text"),
-                "english_text": selected.get("english_text"),
-                "source_witness": span,
-                "alignment_status": selected.get("alignment_status"),
-                "source_transcription_status": "exact_clause_span_hash_verified" if span else "unverified_clause_span",
-                "source_inventory_snapshot_verified": reconciled.get("snapshot_verified"),
-                "legislative_applicability": "historical_archive_only_not_current_law",
-                "mathematical_formalization": "partial",
-                "source_linked_clause_model": False,
-                "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
-                "lean_declarations": [], "proved_theorem_declarations": [],
-                "substantive_theorem_declarations": [],
-                "blocker": "Superseded archive witness retained separately; no archive-version-specific formalization is mapped." if span else
-                    "Superseded archive witness has no exact recoverable clause span; no archive-version-specific formalization is mapped.",
-            })
-            if repeated_resolution:
-                rows[-1]["repeated_text_span_resolution"] = repeated_resolution
+    historical = build_1983_witnesses()
+    for clause in historical["clauses"]:
+        agent_collated = clause.get("agent_visual_collation") is not None
+        rows.append({
+            **clause,
+            "version_track": "pinned_1983_archive_witness",
+            "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
+                                 if agent_collated else "original_1983_Latin_OCR;_no_English_translation"),
+            "english_language_status": "translation_unavailable",
+            "source_inventory_snapshot_verified": False,
+            "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
+            "mathematical_formalization": "partial",
+            "source_linked_clause_model": False,
+            "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+            "lean_declarations": [], "proved_theorem_declarations": [],
+            "substantive_theorem_declarations": [],
+            "blocker": ("Original 1983 AAS clause requires version-specific mathematical formalization and independent source review."
+                        if agent_collated else
+                        "Original 1983 AAS clause requires visual OCR collation and version-specific mathematical formalization."),
+        })
 
     replacement_rows = []
     for version in versions:
         canon_number = int(version["target"]["canon"])
         for clause in registered_clauses(version, registry):
             key = (canon_number, clause["clause"])
+            guarded_hash = REVISED_DIRECT_SOURCE_GUARDS.get(key)
+            if guarded_hash and clause["source_witness"]["clause_text_sha256"] != guarded_hash:
+                raise ValueError(f"Version-specific revised clause text changed: {key}")
             mapped = DECLARATIONS.get(key, [])
             theorem_names = [x for x in mapped if kinds.get(x) in {"theorem", "lemma"}]
             missing = [x for x in mapped if x not in kinds]
-            substantive = [x for x in theorem_names if x in SUBSTANTIVE_DECLARATIONS]
+            substantive = [x for x in theorem_names
+                           if x in SUBSTANTIVE_DECLARATIONS and x not in assumed_consequence_theorems]
+            supplied_rule = [x for x in theorem_names if x in assumed_rule_theorems]
+            supplied_consequence = [x for x in theorem_names if x in assumed_consequence_theorems]
             translation = registered_translation(version, registry, clause)
             instrument = registry["instruments"][version["instrument_id"]]
             linked = bool(mapped and not missing)
-            complete = bool(linked and substantive)
+            complete = bool(linked and substantive and not supplied_consequence)
             blocker = None if complete else (
                 f"No clause-specific rule mapping for revised canon {canon_number}:{clause['clause']}."
                 if not linked else
+                "A mapped theorem projects a supplied normative consequence; the remaining boundary proofs do not establish the full clause."
+                if supplied_consequence else
                 "A source-linked definition/type is present, but no substantive theorem establishes this clause's consequences."
                 if not theorem_names else
-                "Mapped theorem only restates its supplied rule hypothesis; substantive consequence or counterexample is missing."
+                "Mapped theorem does not establish the full clause's consequences."
             )
-            if not complete and key in QUALIFIED_REVIEW_BLOCKERS:
-                blocker = QUALIFIED_REVIEW_BLOCKERS[key]
             row = {
                 "stable_id": f"CIC:{canon_number}:{clause['clause']}@{version['id']}",
                 "canon": canon_number, "clause": clause["clause"],
@@ -831,26 +1878,124 @@ def build() -> dict:
                 "lean_declarations": mapped,
                 "proved_theorem_declarations": theorem_names,
                 "substantive_theorem_declarations": substantive,
+                "assumed_rule_theorem_declarations": supplied_rule,
+                "assumed_consequence_theorem_declarations": supplied_consequence,
                 "blocker": blocker,
+                "interpretive_review_note": QUALIFIED_REVIEW_NOTES.get(key),
+                "case_facts_required": bool(key in QUALIFIED_REVIEW_NOTES),
+                "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
             }
             replacement_rows.append(row)
+    archived_by_canon: dict[int, dict[str, dict]] = {}
+    revised_by_canon: dict[int, dict[str, dict]] = {}
+    for row in rows:
+        archived_by_canon.setdefault(row["canon"], {})[row["clause"]] = row
+    for row in replacement_rows:
+        revised_by_canon.setdefault(row["canon"], {})[row["clause"]] = row
+    for (canon, clause), approved_theorems in HISTORICAL_REUSE_THEOREMS.items():
+        archive = archived_by_canon[canon]
+        revision = revised_by_canon[canon]
+        if set(archive) != set(revision) or any(
+                archive[key]["latin_text"] != revision[key]["latin_text"] for key in archive):
+            raise ValueError(f"Historical theorem reuse lost whole-canon Latin equality: {canon}")
+        if any(re.search(r"\bcann?\.", archive[key]["latin_text"], re.I) for key in archive):
+            raise ValueError(f"Historical theorem reuse has explicit cross-canon reference: {canon}")
+        original = archive[clause]
+        revised = revision[clause]
+        if revised["mathematical_formalization"] != "complete" or not set(approved_theorems) <= set(
+                revised["substantive_theorem_declarations"]):
+            raise ValueError(f"Historical theorem reuse lost substantive revised proof: {canon}:{clause}")
+        original["lean_declarations"] = [name for name in revised["lean_declarations"]
+            if kinds.get(name) not in {"theorem", "lemma"} or name in approved_theorems]
+        original["proved_theorem_declarations"] = approved_theorems
+        original["substantive_theorem_declarations"] = approved_theorems
+        original["source_linked_clause_model"] = True
+        original["mathematical_formalization"] = "complete"
+        original["blocker"] = None
+        original["historical_proof_reuse"] = {
+            "basis": "whole_canon_Latin_exactly_equal_to_registered_2021_witness",
+            "original_source": ("1983_AAS_OCR_hash_verified_agent_visually_collated_independent_review_pending"
+                                if original.get("agent_visual_collation") else
+                                "1983_AAS_OCR_hash_verified_visual_collation_pending"),
+            "contextual_legal_review_complete": False,
+            "law_in_force_certified": False,
+            "selected_substantive_theorems": approved_theorems,
+        }
+    for key, proof in HISTORICAL_DIRECT_PROOFS.items():
+        canon, clause = key
+        original = archived_by_canon[canon][clause]
+        if original["source_witness"]["clause_text_sha256"] != proof["clause_sha256"]:
+            raise ValueError(f"Version-specific historical clause text changed: {key}")
+        if original.get("agent_visual_collation") is None:
+            raise ValueError(f"Historical direct proof lacks agent source collation: {key}")
+        mapped = proof["declarations"]
+        missing = [name for name in mapped if name not in kinds]
+        theorem_names = [name for name in mapped if kinds.get(name) in {"theorem", "lemma"}]
+        substantive = proof["substantive"]
+        if missing or not set(substantive) <= set(theorem_names) or not set(substantive) <= SUBSTANTIVE_DECLARATIONS:
+            raise ValueError(f"Historical direct proof lacks substantive declarations: {key}: {missing}")
+        if set(theorem_names) & assumed_consequence_theorems:
+            raise ValueError(f"Historical direct proof projects a supplied consequence: {key}")
+        original["lean_declarations"] = mapped
+        original["proved_theorem_declarations"] = theorem_names
+        original["substantive_theorem_declarations"] = substantive
+        original["source_linked_clause_model"] = True
+        original["mathematical_formalization"] = "complete"
+        original["blocker"] = None
+        original["historical_direct_proof"] = {
+            "basis": "version_specific_original_1983_clause_model",
+            "original_clause_sha256": proof["clause_sha256"],
+            "agent_visual_collation_complete": True,
+            "contextual_legal_review_complete": False,
+            "law_in_force_certified": False,
+            "selected_substantive_theorems": substantive,
+        }
+    for (canon, clause), selected in HISTORICAL_CLAUSE_REUSE_THEOREMS.items():
+        original = archived_by_canon[canon][clause]
+        revised = revised_by_canon[canon][clause]
+        original_hash = original["source_witness"]["clause_text_sha256"]
+        revised_hash = revised["source_witness"]["clause_text_sha256"]
+        if (original["latin_text"] != revised["latin_text"] or
+                original_hash != revised_hash or
+                not original.get("agent_visual_collation") or
+                original["mathematical_formalization"] != "complete" or
+                not set(selected) <= set(original["substantive_theorem_declarations"])):
+            raise ValueError(f"Clause-level historical proof reuse guard failed: {canon}:{clause}")
+        revised["lean_declarations"] = original["lean_declarations"]
+        revised["proved_theorem_declarations"] = selected
+        revised["substantive_theorem_declarations"] = selected
+        revised["assumed_rule_theorem_declarations"] = []
+        revised["assumed_consequence_theorem_declarations"] = []
+        revised["source_linked_clause_model"] = True
+        revised["mathematical_formalization"] = "complete"
+        revised["blocker"] = None
+        revised["historical_clause_proof_reuse"] = {
+            "basis": "exact_clause_Latin_text_and_clause_hash_match",
+            "original_clause_sha256": original_hash,
+            "registered_clause_sha256": revised_hash,
+            "agent_visual_collation_complete": True,
+            "contextual_legal_review_complete": False,
+            "law_in_force_certified": False,
+            "selected_substantive_theorems": selected,
+        }
     rows.extend(replacement_rows)
 
     external = build_c695_dependency(versions, registry, all_canons, sources, page_cache)
     complete_count = sum(r["mathematical_formalization"] == "complete" for r in rows)
     return {
-        "scope": "Book VI canons 1311-1399; 1983 archive and 2021 replacement witnesses kept distinct",
+        "scope": "Book VI canons 1311-1399; original 1983 AAS and registered 2021 replacement witnesses kept distinct",
         "structural_reconciliation": {
-            "archive_canon_count": 89,
+            "archive_canon_count": historical["canon_count"],
             "archive_clause_witness_count": len(rows) - len(replacement_rows),
             "registered_2021_replacement_canon_count": len(versions),
             "registered_2021_replacement_clause_count": len(replacement_rows),
             "versioned_witness_count": len(rows),
             "pinned_source_hashes_verified": True,
-            "inventory_snapshot_verified": reconciled.get("snapshot_verified"),
+            "inventory_snapshot_verified": False,
+            "historical_OCR_visual_collation_complete": False,
         },
         "legislative_versions": {
-            "1983_code": {"status": "superseded_archive_witness", "applicability_certified": False},
+            "1983_code": {"status": "original_AAS_OCR_witness;_transcription_review_pending", "applicability_certified": False},
             "2021_pascite_gregem_dei": {
                 "instrument_id": "pascite_gregem_dei_2021", "promulgation_date": "2021-06-01",
                 "effective_date": "2021-12-08", "witnesses_kept_separate": True,
@@ -867,13 +2012,21 @@ def build() -> dict:
         "mathematical_coverage": {
             "complete_clause_witnesses": complete_count,
             "partial_clause_witnesses": len(rows) - complete_count,
+            "historical_exact_text_proof_reuse_witnesses": len(HISTORICAL_REUSE_THEOREMS),
+            "historical_clause_exact_text_proof_reuse_witnesses": len(HISTORICAL_CLAUSE_REUSE_THEOREMS),
+            "historical_direct_version_specific_witnesses": len(HISTORICAL_DIRECT_PROOFS),
+            "historical_agent_visually_collated_witnesses": sum(
+                bool(r.get("agent_visual_collation")) for r in rows),
             "source_linked_clause_models": sum(bool(r["source_linked_clause_model"]) for r in rows),
             "substantive_mapped_theorems": len({n for r in rows for n in r["substantive_theorem_declarations"]}),
+            "assumed_rule_mapped_theorems": len({n for r in rows for n in r.get("assumed_rule_theorem_declarations", [])}),
+            "assumed_consequence_mapped_theorems": len({n for r in rows for n in r.get("assumed_consequence_theorem_declarations", [])}),
             "coverage_rate": complete_count / len(rows),
             "penal_law_theorem_declarations": sum(k in {"theorem", "lemma"} for k in kinds.values()),
         },
         "source_certification": {
             "pinned_hashes_and_available_spans_verified": True,
+            "original_1983_AAS_OCR_visually_collated": False,
             "english_translation_independently_reviewed": False,
             "original_retrieval_times_known": False,
             "law_in_force_certified": False,
@@ -925,12 +2078,14 @@ def write_reports(result: dict) -> None:
         {"stable_id": r["stable_id"], "canon": r["canon"], "clause": r["clause"], "version_track": r["version_track"], "blocker": r["blocker"]}
         for r in result["provisions"] if r["mathematical_formalization"] != "complete"
     ]
-    blockers.append({"stable_id": "CIC:BOOKVII:penal-procedure", "canon": None, "clause": None,
-                     "version_track": "cross_book_dependency", "blocker": "Procedural conclusions require explicit Book VII due-process predicates and must not be inferred from a penal norm alone."})
-    blockers.append({"stable_id": "CIC:BOOKII:695:p1@recognitum_2022", "canon": 695, "clause": "p1",
-                     "version_track": "external_cross_book_amendment", "blocker": "The amendment is source-registered as a separate cross-reference witness; application to particular religious-dismissal cases is outside this Book VI formalization and needs qualified review."})
     (out / "book6-blockers.json").write_text(json.dumps({
         "scope": result["scope"], "mathematical_blockers": blockers,
+        "external_dependencies": [
+            {"stable_id": "CIC:BOOKVII:penal-procedure", "canon": None, "clause": None,
+             "version_track": "cross_book_dependency", "note": "Procedural conclusions require explicit Book VII due-process predicates and must not be inferred from a Book VI penal norm alone."},
+            {"stable_id": "CIC:BOOKII:695:p1@recognitum_2022", "canon": 695, "clause": "p1",
+             "version_track": "external_cross_book_amendment", "note": "The amendment is source-registered separately; applying it to a particular religious-dismissal case requires independent review."},
+        ],
         "source_and_legal_certification_limitations": [
             "The local pinned archive caches have exact hashes but unknown original retrieval times.",
             "The 2021 revised text is registered with an 8 December 2021 effective date; legislative history and case-specific law-in-force status are not certified.",
@@ -944,15 +2099,16 @@ def write_reports(result: dict) -> None:
     revised_complete = sum(r["mathematical_formalization"] == "complete" for r in revised)
     (out / "book6-progress.md").write_text(f"""# Stage 4G Book VI progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Scope and source versions
 
 - Canons 1311-1399: 89 canons.
-- 1983 archive clause witnesses: {s['archive_clause_witness_count']}.
+- Original 1983 AAS OCR clause witnesses: {s['archive_clause_witness_count']}; {c['historical_agent_visually_collated_witnesses']} agent visually collated against the pinned PDF, with independent review pending.
 - Registered 2021 replacement clauses: {s['registered_2021_replacement_clause_count']}.
 - Versioned source witnesses: {s['versioned_witness_count']}; the 1983 text and 2021 revision remain separate.
-- The revised Book VI was promulgated on 1 June 2021 and entered into force on 8 December 2021. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
+- The registered 2021 replacement has an effective-date witness for 8 December 2021; individual law-in-force applicability is not certified. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
+- A live consolidated Vatican Code page had previously been mislabeled as the 1983 archive, producing 261 false historical identities. They were removed and replaced with clause identities extracted from the original 1983 Acta Apostolicae Sedis PDF. The OCR source and each derived clause retain hashes and page coordinates; independent review of the transcription remains open.
 - No later Book VI-specific amendment appears in the local version inventory; that inventory is not a complete certification of current law.
 
 ## Formalization and coverage
@@ -960,15 +2116,20 @@ Updated: 2026-12-18
 - Source-linked clause models: {c['source_linked_clause_models']}.
 - Complete under the substantive-proof gate: {c['complete_clause_witnesses']}/{s['versioned_witness_count']} ({c['coverage_rate']:.1%}); partial: {c['partial_clause_witnesses']}.
 - Revised 2021 clauses mathematically complete: {revised_complete}/{len(revised)} ({revised_complete / len(revised):.1%}); remaining revised clauses partial: {len(revised) - revised_complete}. Archive witnesses remain distinct and are not counted as revised-law implementations.
+- Original 1983 clauses with a reused local theorem: {c['historical_exact_text_proof_reuse_witnesses']}/{s['archive_clause_witness_count']}. Each reused model is guarded by exact whole-canon Latin equality with the registered 2021 witness and by an explicit theorem allowlist; independent source and contextual canonical review remain pending.
+- Revised clauses with an exact clause-level reuse: {c['historical_clause_exact_text_proof_reuse_witnesses']}. These are guarded by equality of the exact Latin clause and its hash, plus the visually collated original clause and a theorem allowlist; neighboring text and legal applicability are not inferred.
+- Original 1983 clauses with a direct version-specific theorem mapping: {c['historical_direct_version_specific_witnesses']}/{s['archive_clause_witness_count']}. This route requires the pinned original clause hash, agent visual collation, and an explicit substantive theorem list; independent review remains pending.
 - Substantive mapped theorem declarations: {c['substantive_mapped_theorems']}.
+- Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: {c['assumed_rule_mapped_theorems']}.
+- Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: {c['assumed_consequence_mapped_theorems']}.
 - Wrappers that merely restate an assumed norm are tracked as source-linked, not complete.
 - Penal procedure is kept dependent on explicit Book VII predicates; no procedural validity is assumed.
 
 ## Verification
 
-Verified: `lake build` passed (1,949 jobs); `python tools/audit.py` checked 14,732 declarations with 0 violations; the full regression suite passed (97 tests in 424.04 seconds); the Book VI source-to-declaration validator regenerated 522 versioned witness rows and verified all registered revised clause mappings. Standalone `lake env lean CanonLaw/Stage4/PenalLaw.lean` also compiled. See `book6-blockers.json` for the exact partial clauses and source, interpretation, and procedure blockers.
+The Book VI source-to-declaration validator regenerated {s['versioned_witness_count']} versioned witness rows and verified all registered revised clause mappings. The original 1983 PDF hash and 89 canon headers were checked. The repository build, proof audit, and regression tests are separate verification gates. See `book6-blockers.json` for any unfinished mathematical rows and separately recorded external dependencies and legal-certification limitations. Stage 8 is outside this Book VI completion run.
 
-These checks establish kernel-checked consequences relative to the identified local witnesses. They do not certify transcription beyond the verified hashes/spans, English translation, offense facts, culpability, applicable law in an individual case, or Book VII procedural validity.
+These checks establish kernel-checked consequences relative to the identified local witnesses. They do not certify the historical OCR transcription, English translation, offense facts, culpability, applicable law in an individual case, or Book VII procedural validity.
 """, encoding="utf-8")
     print(json.dumps({"witnesses": s["versioned_witness_count"], **c}, ensure_ascii=False))
 

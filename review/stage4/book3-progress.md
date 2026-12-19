@@ -1,6 +1,6 @@
 # Stage 4D Book III progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Completed dependency-aware batches
 
@@ -16,11 +16,12 @@ Each batch received a targeted Lean build. The c.826 §1 cross-reference is an e
 - Canons in scope: 87 (747–833).
 - Pinned archive clause witnesses: 153.
 - Separately retained 1998 canon 750 amendment witnesses: 2.
-- Total versioned clause witnesses: 155.
-- Mathematical coverage relative to the identified witness text: 155/155 (100.0%).
+- Separately retained 2022 canon 775 amendment witness: 1, with a distinct confirmation model and hash-verified registered Latin slice. The archive approval model remains separate.
+- Total versioned clause witnesses: 156.
+- Mathematical coverage relative to the identified witness text: 156/156 (100.0%).
 - Partial mathematical witnesses: 0.
-- Stage 4 module theorem declarations: 161.
-- Distinct mapped theorem declarations: 135.
+- Stage 4 module theorem declarations: 162.
+- Distinct mapped theorem declarations: 136.
 
 The coverage figure counts only witnesses mapped to a typed model and at least one elaborated theorem declaration. It does not count legal or source certification.
 
@@ -29,8 +30,8 @@ The coverage figure counts only witnesses mapped to a typed model and at least o
 Each archive clause span is located uniquely in pinned local source bytes; source and clause text hashes are recorded. Registered c.750 amendment slices and reconstructed Latin/English texts are hash checked. `snapshot_verified` remains false because the source lock records cached bytes with original download times unknown.
 
 - Full `lake build`: passed.
-- Proof-dependency audit: passed (10375 declarations, 4490 theorems, 0 violations).
-- Full regression suite: passed (78 tests).
+- Proof-dependency audit: passed (18404 declarations, 8690 theorems, 0 violations).
+- Full regression results are recorded in `review/stage4/final-completion-progress.md`.
 
 ## Open certification work
 

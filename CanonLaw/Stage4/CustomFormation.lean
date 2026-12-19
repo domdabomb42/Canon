@@ -72,6 +72,41 @@ def QualifiedCustomByCanons23to26 (c : FormationCase) : Prop :=
     (DurationOrApprovalByCanon26 c ∧ FutureCustomAllowedByCanon26 c))) ∧
   ApprovedByCanon23 c
 
+theorem custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_approval
+    (c : FormationCase)
+    (notApproved : ¬ c.specificallyApproves c.legislator c.custom)
+    (notElapsed : ¬ ThirtyContinuousCompleteYears c) :
+    ¬ ApprovedByCanon23 c := by
+  intro approval
+  rcases approval with ⟨_, specific⟩ | ⟨_, elapsed⟩
+  · exact notApproved specific
+  · exact notElapsed elapsed
+
+theorem no_canon23_approval_blocks_qualified_custom
+    (c : FormationCase)
+    (notApproved : ¬ ApprovedByCanon23 c) :
+    ¬ QualifiedCustomByCanons23to26 c :=
+  fun qualified => notApproved qualified.2
+
+theorem custom_without_law_receiving_community_lacks_canon25_force
+    (c : FormationCase)
+    (notCapable : ¬ c.capableOfReceivingLaw c.community) :
+    ¬ QualifiedCustomByCanons23to26 c := by
+  intro qualified
+  exact notCapable qualified.1.2.1
+
+theorem custom_without_legal_intent_lacks_canon25_force
+    (c : FormationCase)
+    (notIntent : ¬ c.intendsToIntroduceLaw c.community c.custom) :
+    ¬ QualifiedCustomByCanons23to26 c :=
+  fun qualified => notIntent qualified.1.2.2.1
+
+theorem custom_not_introduced_by_faithful_lacks_canon25_force
+    (c : FormationCase)
+    (notIntroduced : ¬ c.introducedByFaithful c.custom c.community) :
+    ¬ QualifiedCustomByCanons23to26 c :=
+  fun qualified => notIntroduced qualified.1.1
+
 theorem divine_law_conflict_blocks_custom_force
     (c : FormationCase) (conflict : c.contraryToDivineLaw c.custom) :
     ¬ QualifiedCustomByCanons23to26 c :=

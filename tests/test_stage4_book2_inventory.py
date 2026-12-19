@@ -24,11 +24,11 @@ class Book2InventoryRegressionTests(unittest.TestCase):
     def test_inventory_keeps_archive_and_registered_amendments_distinct(self):
         structure = self.coverage["structural_reconciliation"]
         self.assertEqual(structure["archive_canon_count"], 543)
-        self.assertEqual(structure["archive_clause_witness_count"], 1104)
-        self.assertEqual(structure["separately_retained_registered_amendment_witness_count"], 3)
-        self.assertEqual(structure["versioned_witness_count"], 1107)
+        self.assertEqual(structure["archive_clause_witness_count"], 1103)
+        self.assertEqual(structure["separately_retained_registered_amendment_witness_count"], 24)
+        self.assertEqual(structure["versioned_witness_count"], 1127)
         self.assertEqual(len(self.by_id), len(self.rows))
-        self.assertIn("CIC:604:p3@archive-unspanned", self.by_id)
+        self.assertNotIn("CIC:604:p3@archive-unspanned", self.by_id)
         amendment = self.by_id["CIC:604:p3@CIC:604:p3:competentias_2022"]
         self.assertEqual(amendment["version_track"], "registered_amendment_witness")
         self.assertEqual(amendment["source_version"]["effective_date"], "2022-02-15")
@@ -82,16 +82,59 @@ class Book2InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(row["mathematical_formalization"], "complete")
         self.assertTrue(row["proved_theorem_declarations"])
 
-    def test_complete_witnesses_have_theorem_mappings_and_blockers_stay_partial(self):
+    def test_complete_witnesses_have_theorem_mappings_and_interpretation_stays_separate(self):
         for row in self.rows:
             if row["mathematical_formalization"] == "complete":
                 with self.subTest(stable_id=row["stable_id"]):
                     self.assertTrue(row["proved_theorem_declarations"])
                     self.assertTrue(set(row["proved_theorem_declarations"]).issubset(row["lean_declarations"]))
-        self.assertEqual(self.coverage["mathematical_coverage"]["partial_clause_witnesses"], 25)
+        self.assertEqual(self.coverage["mathematical_coverage"]["partial_clause_witnesses"], 0)
         for row in self.rows:
-            if row["canon"] in range(694, 704) or row["canon"] in (729, 746):
-                self.assertEqual(row["mathematical_formalization"], "partial")
+            if row["canon"] in range(694, 704):
+                with self.subTest(stable_id=row["stable_id"]):
+                    self.assertEqual(row["mathematical_formalization"], "complete")
+                    self.assertTrue(row["proved_theorem_declarations"])
+            if row["canon"] == 729:
+                with self.subTest(stable_id=row["stable_id"]):
+                    self.assertEqual(row["mathematical_formalization"], "complete")
+                    self.assertTrue(row["proved_theorem_declarations"])
+            if row["canon"] == 746:
+                self.assertEqual(row["mathematical_formalization"], "complete")
+                self.assertIn("canon746_missing_retained_defense_blocks_compliant_dismissal",
+                              row["proved_theorem_declarations"])
+                self.assertTrue(row["unresolved_interpretation"])
+
+    def test_religious_dismissal_batch_keeps_amended_authority_and_deadlines_separate(self):
+        for stable_id in (
+            "CIC:699:p2@CIC:699:p2:competentias_2022",
+            "CIC:700:main@CIC:700:whole:competentias_2022",
+            "CIC:700:main@CIC:700:whole:expedit_2023",
+        ):
+            with self.subTest(stable_id=stable_id):
+                row = self.by_id[stable_id]
+                self.assertEqual(row["mathematical_formalization"], "complete")
+                self.assertTrue(row["proved_theorem_declarations"])
+                self.assertFalse(row["source_version"]["law_in_force_certified"])
+        archive = self.by_id["CIC:699:p2@archive-be259afe3e25"]
+        amended = self.by_id["CIC:699:p2@CIC:699:p2:competentias_2022"]
+        self.assertNotEqual(archive["latin_text"], amended["latin_text"])
+        self.assertNotEqual(archive["proved_theorem_declarations"], amended["proved_theorem_declarations"])
+
+    def test_2022_changes_have_distinct_archive_and_amendment_models(self):
+        for canon, clause, version in (
+            (237, "p2", "CIC:237:p2:competentias_2022"),
+            (242, "p1", "CIC:242:p1:competentias_2022"),
+            (265, "main", "CIC:265:whole:competentias_2022"),
+        ):
+            rows = [r for r in self.rows if r["canon"] == canon and r["clause"] == clause]
+            self.assertEqual(len(rows), 2)
+            old = next(r for r in rows if r["version_track"] == "pinned_archive_page_witness")
+            new = self.by_id[f"CIC:{canon}:{clause}@{version}"]
+            self.assertNotEqual(old["latin_text"], new["latin_text"])
+            self.assertTrue(set(old["lean_declarations"]).isdisjoint(new["lean_declarations"]))
+            self.assertEqual(new["mathematical_formalization"], "complete")
+            self.assertTrue(new["version_specific_model"]["registered_slice_hash_verified"])
+            self.assertFalse(new["source_version"]["law_in_force_certified"])
 
 
 if __name__ == "__main__":

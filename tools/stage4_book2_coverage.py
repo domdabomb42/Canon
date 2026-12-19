@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
+from stage4_missing_amendments import append_missing  # noqa: E402
 
 DECLARATIONS = {
     (204, "p1"): ["FaithfulMissionByCanon204", "canon204_mission_requires_baptismal_personhood_and_condition"],
@@ -65,7 +66,7 @@ DECLARATIONS = {
     (230, "p3"): ["LaySupplyByCanon230p3", "lay_supply_requires_need_lack_and_legal_prescript"],
     (231, "p1"): ["FormationDutyByCanon231p1", "special_church_service_requires_formation_and_diligence"],
     (231, "p2"): ["RemunerationByCanon231p2", "lay_service_remuneration_respects_civil_law_condition"],
-    (265, "main"): ["PermittedAttachmentByCanon265", "IncardinatedClericByCanon265", "cleric_must_have_permitted_canonical_attachment", "association_attachment_requires_apostolic_see_faculty"],
+    (265, "main"): ["PermittedAttachmentByCanon265Archive", "IncardinatedClericByCanon265Archive", "archived_cleric_must_have_pre2022_attachment", "association_is_not_an_archived_canon265_channel"],
     (266, "p1"): ["ParticularChurchRouteByCanon266p1", "diaconate_route_establishes_clerical_status_and_attachment"],
     (266, "p2"): ["ReligiousInstituteRouteByCanon266p2", "SocietyRouteByCanon266p2", "perpetual_profession_route_confers_clerical_status", "definitive_society_incorporation_route_confers_attachment"],
     (266, "p3"): ["SecularInstituteRouteByCanon266p3", "secular_institute_exception_requires_apostolic_grant"],
@@ -93,7 +94,7 @@ DECLARATIONS = {
     (236, "maini1"): ["YoungDeaconFormationByCanon236i1", "young_deacon_candidate_has_three_year_house_formation_unless_excepted", "grave_reason_exception_is_reserved_to_bishop"],
     (236, "maini2"): ["MatureDeaconFormationByCanon236i2", "mature_deacon_candidate_follows_conference_program"],
     (237, "p1"): ["DiocesanSeminaryProvisionByCanon237p1", "seminary_provision_observes_feasibility_and_expediency"],
-    (237, "p2"): ["InterdiocesanErectionByCanon237p2", "interdiocesan_seminary_needs_prior_see_confirmation_and_statutes"],
+    (237, "p2"): ["InterdiocesanErectionByCanon237p2Archive", "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"],
     (238, "p1"): ["SeminaryPersonalityByCanon238p1", "legitimate_erection_confers_seminary_personality_by_law"],
     (238, "p2"): ["RectorRepresentationByCanon238p2", "rector_represents_seminary_unless_competent_exception"],
     (239, "p1"): ["SeminaryStaffingByCanon239p1", "seminary_required_staff_is_provided"],
@@ -104,7 +105,7 @@ DECLARATIONS = {
     (241, "p1"): ["AdmissionByCanon241p1", "seminary_admission_considers_all_stated_qualifications"],
     (241, "p2"): ["AdmissionDocumentsByCanon241p2", "seminary_admission_requires_baptism_confirmation_and_program_documents"],
     (241, "p3"): ["PriorDismissalTestimonyByCanon241p3", "prior_dismissal_requires_superior_testimony"],
-    (242, "p1"): ["FormationProgramByCanon242p1", "new_formation_program_circumstances_need_holy_see_confirmation"],
+    (242, "p1"): ["FormationProgramByCanon242p1Archive", "archived_new_formation_program_circumstances_need_approval"],
     (242, "p2"): ["SeminaryObservanceByCanon242p2", "every_seminary_observes_approved_formation_program"],
     (243, "main"): ["SeminaryRuleByCanon243", "approved_seminary_rule_adapts_general_program"],
     (244, "main"): ["IntegratedFormationByCanon244", "seminary_formation_integrates_doctrine_spiritual_life_and_maturity"],
@@ -817,12 +818,47 @@ DECLARATIONS = {
     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
-    (686, "p1"): ["GrantedExclaustrationByCanon686p1", "grave_cause_and_council_consent_condition_exclaustration_indult"],
+    (686, "p1"): ["VoluntaryExclaustrationCase",
+                    "CommonOrdinaryExclaustrationConditions",
+                    "OrdinaryExclaustrationByCanon686p1Archive",
+                    "ArchiveExtensionOrOverlimitByCanon686p1",
+                    "archive_ordinary_exclaustration_has_three_year_limit",
+                    "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+                    "archive_extension_needs_reserved_authority",
+                    "no_holy_see_or_diocesan_bishop_blocks_reserved_route"],
     (686, "p2"): ["NunExclaustrationByCanon686p2", "canon686p2_nun_exclaustration_indult_is_reserved_to_apostolic_see"],
     (686, "p3"): ["ImposedExclaustrationByCanon686p3", "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"],
+    (694, "p1"): ["canon694p1_1983_ground_is_one_of_three_enumerated_routes"],
+    (694, "p1i1"): ["canon694p1i1_notorious_defection_is_a_dismissal_ground"],
+    (694, "p1i2"): ["canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
+    (694, "p1i3"): ["canon694p1i3_absence_ground_has_twelve_month_threshold"],
+    (694, "p2"): ["canon694p2_declaration_includes_superior_council_and_collected_proofs"],
+    (694, "p3"): ["canon694p3_confirmation_route_depends_on_institute_right"],
+    (695, "p1"): ["canon695p1_mandatory_grounds_and_narrow_exception_are_separate"],
+    (695, "p2"): ["canon695p2_process_preserves_imputability_defense_and_record_sequence"],
+    (696, "p1"): ["canon696p1_other_ground_requires_serious_external_imputable_proven"],
+    (696, "p2"): ["canon696p2_temporary_vow_route_depends_on_proper_law"],
+    (697, "main"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
+    (697, "maini1"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
+    (697, "maini2"): ["canon697p2_warning_route_requires_cause_threat_defense_and_interval"],
+    (697, "maini3"): ["canon697p3_referral_requires_second_failure_council_review_and_interval"],
+    (698, "main"): ["canon698_direct_defense_route_survives_dismissal_process"],
+    (699, "p1"): ["canon699p1_decision_requires_four_members_review_ballot_and_reasons"],
+    (699, "p2"): ["canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"],
+    (700, "main"): ["canon700_1983_recoursal_term_is_thirty_days"],
+    (701, "main"): ["canon701_legitimate_dismissal_separates_profession_effects_and_order_route"],
+    (702, "p1"): ["canon702p1_legitimate_separation_blocks_work_claim"],
+    (702, "p2"): ["canon702p2_equity_and_charity_are_explicit_separation_conditions"],
+    (703, "main"): ["canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
+                    "canon703_followup_is_dismissal_process_or_apostolic_referral"],
+    (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
     (687, "main"): ["ExclaustratedObligationsByCanon687", "exclaustration_releases_only_incompatible_obligations"],
     (688, "p1"): ["TemporaryProfessionDepartureByCanon688p1", "temporary_profession_expiry_and_petition_allow_departure"],
-    (688, "p2"): ["TemporaryDepartureIndultByCanon688p2", "canon688p2_temporary_member_departure_indult_requires_grave_cause"],
+    (688, "p2"): ["TemporaryDepartureIndultCase",
+                    "ArchivePontificalDeparturePermissionByCanon688p2",
+                    "ArchiveConfirmationConditionByCanon688p2",
+                    "archive_pontifical_departure_requires_moderator_and_council",
+                    "archive_diocesan_or_monastery_indult_needs_confirmation"],
     (689, "p1"): ["ExclusionByCanon689p1", "canon689p1_just_cause_after_temporary_profession_allows_nonrenewal"],
     (689, "p2"): ["IllnessExclusionByCanon689p2", "canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused"],
     (689, "p3"): ["IncapacityProtectionByCanon689p3", "canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity"],
@@ -907,6 +943,12 @@ DECLARATIONS = {
     (744, "p1"): ["SocietyTransferByCanon744p1", "canon744p1_transfer_suspends_society_rights_but_preserves_return_route"],
     (744, "p2"): ["SocietyTransferByCanon744p2", "canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates"],
     (745, "main"): ["SocietyExclaustrationByCanon745", "canon745_out_of_society_indult_limits_duration_and_preserves_care"],
+    (746, "main"): ["Canon746ReferencedNorm", "Canon746Treatment", "Canon746Adaptation",
+                    "Canon746RequirementAt", "SocietyDismissalByCanon746",
+                    "canon746_retained_defense_requires_observed_defense",
+                    "canon746_adapted_recoursal_route_requires_observance",
+                    "canon746_missing_retained_defense_blocks_compliant_dismissal",
+                    "canon746_all_referenced_norms_have_conditional_observance"],
     (484, "main"): ["NotaryRecordByCanon484", "notarial_instrument_records_content_place_and_date"],
     (486, "p1"): ["DiocesanArchiveCareByCanon486", "diocesan_archives_require_safe_custody_and_inventory"],
     (486, "p2"): ["DiocesanArchiveCareByCanon486", "diocesan_archives_require_safe_custody_and_inventory"],
@@ -1148,7 +1190,6 @@ for _n in range(694, 704):
         "No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
     )
 KNOWN_BLOCKERS[(729, "*")] = "Dismissal proceeds by cross-reference to canons 694-695; the penal-law and procedural blocker remains unresolved here."
-KNOWN_BLOCKERS[(746, "*")] = "Dismissal of definitively incorporated society members applies canons 694-704 with adaptations; those adaptations require qualified review and are not inferred."
 
 MODULES = {
     "PeopleOfGod": ROOT / "CanonLaw/Stage4/PeopleOfGod.lean",
@@ -1166,6 +1207,7 @@ MODULES = {
     "ReligiousFormationAndProfession": ROOT / "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
     "ReligiousGovernanceAndTransfer": ROOT / "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
     "ReligiousSeparation": ROOT / "CanonLaw/Stage4/ReligiousSeparation.lean",
+    "ReligiousDismissal": ROOT / "CanonLaw/Stage4/ReligiousDismissal.lean",
     "SecularInstitutesAndSocieties": ROOT / "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
     "DiocesanArchives": ROOT / "CanonLaw/Stage4/DiocesanArchives.lean",
     "ClericalLifeAndPrelatures": ROOT / "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
@@ -1305,6 +1347,16 @@ def build() -> dict:
             if cid not in rec_clauses:
                 raise ValueError(f"Book II clause missing from reconciled inventory: {n}:{cid}")
             selected = rec_clauses[cid]
+            if (n, cid) == (604, "p3"):
+                # The English consolidation contains the 2022 insertion, while
+                # the pinned Latin archive ends at p2. Its registered bilingual
+                # witness is added below. Do not count an invented archive p3.
+                insertion = next(v for v in versions if v["id"] ==
+                    "CIC:604:p3:competentias_2022")
+                english = next(w for w in insertion["witnesses"] if w["language"] == "en")
+                if selected.get("latin_text") or selected.get("english_text") != english["text"]:
+                    raise ValueError("c.604 p3 archive alias no longer matches registered insertion")
+                continue
             selected, split_recovery = recover_verified_split_text(n, cid, selected, canon)
             decls = DECLARATIONS.get((n, cid), [])
             module = ("PeopleOfGod" if n <= 211 else
@@ -1323,6 +1375,7 @@ def build() -> dict:
                       "ConsecratedLife" if 573 <= n <= 640 else
                       "ReligiousFormationAndProfession" if 641 <= n <= 661 else
                       "ReligiousGovernanceAndTransfer" if 662 <= n <= 685 or 708 <= n <= 709 else
+                      "ReligiousDismissal" if 694 <= n <= 703 or n == 729 else
                       "ReligiousSeparation" if 686 <= n <= 693 or 704 <= n <= 707 else
                       "SecularInstitutesAndSocieties" if 710 <= n <= 746 else "FaithfulRights")
             missing_decl = sorted(set(decls) - set(declaration_kinds[module]))
@@ -1368,6 +1421,15 @@ def build() -> dict:
             }
             if split_recovery:
                 row["source_split_recovery"] = split_recovery
+            if n == 746:
+                row["source_editorial_annotation"] = (
+                    "Pinned Latin page includes a parenthetical Italian editorial marker after the canon sentence; "
+                    "the mathematical model covers the Latin canon sentence and keeps the raw source span unchanged."
+                )
+                row["unresolved_interpretation"] = (
+                    "The disposition of each of cc.694-704 as retained or adapted, "
+                    "and the concrete meaning of any adaptation, require separate canonical review."
+                )
             if ((n, cid) in KNOWN_BLOCKERS or (n, "*") in KNOWN_BLOCKERS) and not complete:
                 row["blocker"] = KNOWN_BLOCKERS.get((n, cid), KNOWN_BLOCKERS.get((n, "*")))
             if missing_decl:
@@ -1520,12 +1582,13 @@ def build() -> dict:
             "blocker": None if theorem_decls else "No theorem models the registered c.579 replacement.",
         })
 
+    append_missing(rows, 204, 746)
     complete = sum(x["mathematical_formalization"] == "complete" for x in rows)
     partial_rows = [x for x in rows if x["mathematical_formalization"] != "complete"]
     mapped_theorems = {d for x in rows for d in x.get("proved_theorem_declarations", [])}
     module_theorems = sum(sum(k == "theorem" for k in kinds.values()) for kinds in declaration_kinds.values())
     return {
-        "scope": "Book II canons 204-746; 1983 archive clause witnesses and separately registered c.230 §1 and c.579 replacement witnesses",
+        "scope": "Book II canons 204-746; archive and separately registered amendment witnesses",
         "structural_reconciliation": {
             "archive_canon_count": 543,
             "archive_clause_witness_count": sum(x["version_track"] == "pinned_archive_page_witness" for x in rows),
@@ -1575,6 +1638,8 @@ if __name__ == "__main__":
             {"id": "c230_amendment_history", "detail": "Spiritus Domini 2021 is retained as a separate registered replacement witness. Earlier history is incomplete, so the version registry does not certify law-in-force status."},
             {"id": "c579_amendment_history", "detail": "Authenticum charismatis 2020 is retained as a separate registered replacement witness requiring prior written Apostolic See permission. Earlier history is incomplete and promulgation metadata is incomplete; law-in-force status is not certified."},
             {"id": "c604_amendment_history", "detail": "The 2022 insertion of c.604 §3 from Competentias quasdam decernere is retained as a separate registered bilingual witness. It is not merged into the older Latin archive text; earlier legislative history and current applicability are not certified."},
+            {"id": "c237_c242_c265_2022_applicability", "detail": "The archived approval wording in cc.237 §2 and 242 §1 and the archived c.265 attachment channels have separate models from the registered 2022 confirmation wording and added association channel. Registered Latin slices are hash-verified; historical applicability, translation alignment, and law-in-force status are not certified."},
+            {"id": "c746_adaptation_interpretation", "detail": "Canon 746 is mathematically modeled with all eleven referenced canons and typed retained/adapted alternatives. Concrete adaptations require independent canonical interpretation. The pinned Latin page also contains a trailing Italian editorial marker, retained in the raw source anchor but excluded from the canon sentence modeled in Lean."},
             {"id": "independent_canonical_review", "detail": "Lean proofs establish theorems conditional on formal predicates; they do not certify theological interpretation, facts, or present applicability."},
         ],
     }
@@ -1582,7 +1647,7 @@ if __name__ == "__main__":
     cov = result["mathematical_coverage"]
     progress = f"""# Stage 4E Book II progress
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Source and dependency inspection
 
@@ -1610,16 +1675,17 @@ Updated: 2026-12-18
 - Canons 641-661: novitiate admission and invalid impediments, novitiate validity and duration, temporary profession, and continuing formation.
 - Canons 662-685 and 708-709: religious common life, goods, external office, apostolate mandate and agreements, transfer, and superior conferences.
 - Canons 686-693: exclaustration and departure indults, with clerical incardination treated as a separate prerequisite.
-- Canons 710-746: secular-institute canonical condition and incorporation; societies' distinct authority, formation, and membership routes.
+- Canons 694-703: source-specific dismissal grounds, proof and defense stages, warnings, decision routes, recourse periods, and separation effects; archive and registered amendment wording remain distinct.
+- Canons 710-746: secular-institute canonical condition and incorporation; societies' distinct authority, formation, and membership routes. Canon 746 enumerates all eleven dismissal cross-references with retained or adapted observance, while concrete adaptations remain an interpretive input.
 - Canons 482-491: diocesan acts, documentary custody, access and copying rights, and secret and historical archives.
 - Canons 273-297: clerical duties and office conditions, distinct ordination-validity and clerical-state-loss routes, and personal prelature governance.
 - Canons 580-606: institute autonomy and constitutions, admission, separate evangelical counsels, hermit and consecrated-virgin forms, and reserved authority over new forms.
-- Canon 604 §3: recognition and erection competence is formalized against the separately hash-verified 2022 inserted witness; the older archive witness remains unspanned and is not merged with it.
+- Canon 604 §3: recognition and erection competence is formalized against the separately hash-verified 2022 inserted witness. The English-only consolidation row is the same insertion and is excluded as a duplicate legislative identity.
 - New modules include `DiocesanArchives.lean`, `ClericalLifeAndPrelatures.lean`, and `InstituteGeneralNorms.lean` along with the preceding Stage 4 Book II modules.
 
 ## Coverage
 
-- Versioned witnesses: {len(result['provisions'])} (including the separately registered c.230 §1 replacement).
+- Versioned witnesses: {len(result['provisions'])}, including 15 newly inventoried registered amendments. Four reuse an existing theorem because canon, clause, Latin text, and the registered source slice match exactly. Three 2022 witnesses (cc.237 §2, 242 §1, and 265) have separate models from their older archive wording.
 - Complete: {cov['complete_clause_witnesses']}/{len(result['provisions'])} ({cov['coverage_rate']:.1%}).
 - Partial: {cov['partial_clause_witnesses']}.
 - Stage 4 theorem declarations in new modules: {cov['stage4_module_theorem_declarations']}.
@@ -1629,10 +1695,9 @@ Only rows with a source span, a typed clause model, and an elaborated theorem ar
 
 ## Verification
 
-- Full `lake build` passed (1,937 jobs).
-- `tools/audit.py` passed: 12,651 declarations, 5,489 theorems, zero forbidden tokens or unapproved axiom dependencies.
-- `python -m pytest tests -q` passed: 83 tests.
-- `python tools/stage4_book2_coverage.py` regenerated and validated all {len(result['provisions'])} source-to-declaration records; the dedicated Book II inventory regression tests passed (5 tests).
+- Current full build and proof-audit results are recorded in `review/stage4/final-completion-progress.md`.
+- Full regression results are recorded in `review/stage4/final-completion-progress.md`.
+- `python tools/stage4_book2_coverage.py` regenerated and validated all {len(result['provisions'])} source-to-declaration records.
 - `tools/audit_legislative_mappings.py` reported zero suspected outdated mappings; its preliminary source triage is not legal certification.
 - `tools/audit_books_ii_vii.py` passed inventory consistency checks (Book II: 543 canons, 1,104 provision records, 1,290 candidate rules).
 - The duplicate `candidate-overlay/tests` copy was also attempted separately; five Lean-fixture tests cannot resolve `CanonLaw` from that isolated overlay project's `.lake` path. The root suite above passes from the Canon repository.

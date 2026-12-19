@@ -47,4 +47,45 @@ theorem brieferPetitionProofIndicationRequirementMet_blocked (proofsIndicated : 
 def brieferPetitionDocumentAttachmentRequirementMet (supportingDocumentsAttached : Bool) : Bool :=
   supportingDocumentsAttached
 
+/-- Original 1983 §1: new marriage follows appellate confirmation and notice, absent a prohibition. -/
+structure OriginalRemarriageAfterNullityByCanon1684 where
+  firstNullitySentenceConfirmedOnAppeal : Bool
+  confirmationByDecreeOrSecondSentence : Bool
+  confirmationNotifiedToBothInterestedSpouses : Bool
+  prohibitionAttachedToSentenceOrDecree : Bool
+  prohibitionSetByLocalOrdinary : Bool
+
+def OriginalCanon1684p1RemarriageConditions (c : OriginalRemarriageAfterNullityByCanon1684) : Prop :=
+  c.firstNullitySentenceConfirmedOnAppeal = true /\
+    c.confirmationByDecreeOrSecondSentence = true /\
+    c.confirmationNotifiedToBothInterestedSpouses = true /\
+    c.prohibitionAttachedToSentenceOrDecree = false /\
+    c.prohibitionSetByLocalOrdinary = false
+
+theorem canon1684p1_1983_remarriage_permission_has_confirmation_notice_and_no_prohibition
+    (c : OriginalRemarriageAfterNullityByCanon1684) :
+    OriginalCanon1684p1RemarriageConditions c ↔
+      (c.firstNullitySentenceConfirmedOnAppeal = true /\
+       c.confirmationByDecreeOrSecondSentence = true /\
+       c.confirmationNotifiedToBothInterestedSpouses = true /\
+       c.prohibitionAttachedToSentenceOrDecree = false /\
+       c.prohibitionSetByLocalOrdinary = false) := by
+  rfl
+
+/-- Original 1983 §2: c.1644 remains applicable under either confirmation form. -/
+structure OriginalCanon1644ConfirmationByCanon1684 where
+  confirmedBySecondSentence : Bool
+  confirmedByDecree : Bool
+  canon1644Observed : Bool
+
+def OriginalCanon1684p2RequiresCanon1644 (c : OriginalCanon1644ConfirmationByCanon1684) : Prop :=
+  (c.confirmedBySecondSentence = true \/ c.confirmedByDecree = true) →
+    c.canon1644Observed = true
+
+theorem canon1684p2_1983_canon1644_applies_to_sentence_or_decree_confirmation
+    (c : OriginalCanon1644ConfirmationByCanon1684)
+    (rule : OriginalCanon1684p2RequiresCanon1644 c)
+    (confirmation : c.confirmedBySecondSentence = true \/ c.confirmedByDecree = true) :
+    c.canon1644Observed = true := rule confirmation
+
 end CanonLaw.BookVII.Canon1684

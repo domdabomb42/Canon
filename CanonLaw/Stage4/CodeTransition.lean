@@ -145,6 +145,29 @@ theorem original_1917_code_is_abrogated_at_transition
     (identity : c.identifiesCode1917 c.oldLaw) :
     AbrogatedByCanon6p1 c := .code1917 kind identity
 
+theorem contrary_universal_law_is_abrogated_at_transition
+    (c : AbrogationCase)
+    (universal : c.universalLaw c.oldVersion)
+    (contrary : c.contraryToCode c.oldVersion c.code1983) :
+    AbrogatedByCanon6p1 c := .contraryUniversal universal contrary
+
+theorem contrary_particular_law_without_identified_exception_is_abrogated
+    (c : AbrogationCase)
+    (particular : ContraryParticularByCanon6n2 c) :
+    AbrogatedByCanon6p1 c := .contraryParticular particular
+
+theorem apostolic_penal_law_not_contained_in_code_is_abrogated
+    (c : AbrogationCase)
+    (penal : ApostolicPenalByCanon6n3 c) :
+    AbrogatedByCanon6p1 c := .apostolicPenal penal
+
+theorem wholly_reordered_universal_disciplinary_law_is_abrogated
+    (c : AbrogationCase)
+    (universal : c.universalLaw c.oldVersion)
+    (disciplinary : c.universalDisciplinary c.oldVersion)
+    (reordered : c.completelyReordersMatter c.code1983 c.oldVersion) :
+    AbrogatedByCanon6p1 c := .universalDisciplinary universal disciplinary reordered
+
 theorem expressly_excepted_particular_law_avoids_canon6_contrary_route
     (c : AbrogationCase) (exception : VersionId)
     (selected : c.exceptionProvision = some exception)

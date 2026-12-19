@@ -1,0 +1,182 @@
+{
+  "checkpoint": "structural equivalence bridges and interleaved theorem binders",
+  "prior_turn_classification": "progress",
+  "completion_status": "incomplete; goal remains active",
+  "coverage": {
+    "abstained_declarations": 409,
+    "abstention_reasons": {
+      "existential quantification is outside the supported fragment": 145,
+      "let-bound proposition is not normalized by this template": 1,
+      "no_elaborated_definition_export": 46,
+      "no_renderable_correspondence_certificate": 18,
+      "theorem numeric bridge requires an opaque Nat projection": 103,
+      "theorem result depends on a proof value": 3,
+      "universal quantification over data is outside the supported fragment": 91,
+      "unsupported dependent/conditional constructor ite": 2
+    },
+    "certificate_file": "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean",
+    "eligible_completed_provisions": 2911,
+    "extracted_book7_theorem_types": 233,
+    "extracted_prop_definitions": 2735,
+    "extracted_stage4_linked_theorems": 3576,
+    "lean_compilation": "passed",
+    "lean_verified_correspondence_certificates": 5792,
+    "lean_verified_numeric_translation_certificates": 45,
+    "legislative_certification": "none",
+    "mapped_book7_theorems": 231,
+    "mapped_definitions": 2182,
+    "mapped_stage4_theorem_schemas": 3379,
+    "mapped_theorem_rule_schemas": 3610,
+    "mapping_semantics": "source-linked definitions and theorem rule schemas; never asserted as facts; opaque atoms stay unknown and every SAT model is an abstraction witness",
+    "numeric_threshold_definition_mappings": 45,
+    "per_book": {
+      "1": {
+        "eligible_completed_provisions": 366,
+        "lean_verified_correspondence_certificates": 898,
+        "numeric_threshold_definition_mappings": 25,
+        "proof_candidates": 898,
+        "provision_declaration_mappings": 907,
+        "provisions_with_definition_mapping": 185,
+        "provisions_with_rule_mapping": 339,
+        "provisions_with_theorem_mapping": 316,
+        "solver_checked_provision_declaration_rows": 907,
+        "unlinked_eligible_provisions": 5,
+        "unmapped_eligible_provisions": 27
+      },
+      "2": {
+        "eligible_completed_provisions": 1082,
+        "lean_verified_correspondence_certificates": 1947,
+        "numeric_threshold_definition_mappings": 3,
+        "proof_candidates": 1947,
+        "provision_declaration_mappings": 2221,
+        "provisions_with_definition_mapping": 1082,
+        "provisions_with_rule_mapping": 1082,
+        "provisions_with_theorem_mapping": 1077,
+        "solver_checked_provision_declaration_rows": 2221,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "3": {
+        "eligible_completed_provisions": 155,
+        "lean_verified_correspondence_certificates": 262,
+        "numeric_threshold_definition_mappings": 0,
+        "proof_candidates": 262,
+        "provision_declaration_mappings": 330,
+        "provisions_with_definition_mapping": 155,
+        "provisions_with_rule_mapping": 155,
+        "provisions_with_theorem_mapping": 155,
+        "solver_checked_provision_declaration_rows": 330,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "4": {
+        "eligible_completed_provisions": 741,
+        "lean_verified_correspondence_certificates": 1742,
+        "numeric_threshold_definition_mappings": 5,
+        "proof_candidates": 1742,
+        "provision_declaration_mappings": 1807,
+        "provisions_with_definition_mapping": 575,
+        "provisions_with_rule_mapping": 739,
+        "provisions_with_theorem_mapping": 737,
+        "solver_checked_provision_declaration_rows": 1807,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 2
+      },
+      "5": {
+        "eligible_completed_provisions": 120,
+        "lean_verified_correspondence_certificates": 236,
+        "numeric_threshold_definition_mappings": 1,
+        "proof_candidates": 236,
+        "provision_declaration_mappings": 279,
+        "provisions_with_definition_mapping": 114,
+        "provisions_with_rule_mapping": 120,
+        "provisions_with_theorem_mapping": 120,
+        "solver_checked_provision_declaration_rows": 279,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 0
+      },
+      "6": {
+        "eligible_completed_provisions": 239,
+        "lean_verified_correspondence_certificates": 478,
+        "numeric_threshold_definition_mappings": 8,
+        "proof_candidates": 478,
+        "provision_declaration_mappings": 588,
+        "provisions_with_definition_mapping": 202,
+        "provisions_with_rule_mapping": 238,
+        "provisions_with_theorem_mapping": 229,
+        "solver_checked_provision_declaration_rows": 588,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 1
+      },
+      "7": {
+        "eligible_completed_provisions": 208,
+        "lean_verified_correspondence_certificates": 231,
+        "numeric_threshold_definition_mappings": 3,
+        "proof_candidates": 231,
+        "provision_declaration_mappings": 252,
+        "provisions_with_definition_mapping": 0,
+        "provisions_with_rule_mapping": 207,
+        "provisions_with_theorem_mapping": 207,
+        "solver_checked_provision_declaration_rows": 252,
+        "unlinked_eligible_provisions": 0,
+        "unmapped_eligible_provisions": 1
+      }
+    },
+    "proof_verification": "Lean kernel compilation of generated certificates; does not verify source transcription or legal interpretation",
+    "provisions_with_rule_mapping": 2880,
+    "rendered_lean_correspondence_certificates": 5792,
+    "solver_compiled_mappings": 5792,
+    "solver_sat_checked_definition_mappings": 5792,
+    "solver_unsat_definition_mappings": 0,
+    "total_mapped_rules": 5792,
+    "unlinked_eligible_provisions": 5,
+    "unmapped_eligible_provisions": 31
+  },
+  "scenario_summary": {
+    "cases": 22154,
+    "unsat": 6325,
+    "passed": 22154,
+    "sat": 15829
+  },
+  "scenario_input_sha256": "fe3613f7fd19a610c2d01aa8e32f553aeff3da1cf6b4cba9cfd877cd45460893",
+  "axiom_audit": {
+    "certificate_sha256": "248f8287499c3c981956ba70039264a59711415db7f2d14ff3da917459230013",
+    "lean_exit_code": 0,
+    "expected_theorems": 5837,
+    "inspected_theorems": 5837,
+    "missing_theorems": [],
+    "standard_foundation_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "forbidden_source_keywords": [],
+    "passed": true,
+    "scope": "generated correspondence and numeric helper theorems, including transitive source theorem dependencies",
+    "limitation": "theorem parameters and legal/source/abstraction assumptions are not axioms and require separate review"
+  },
+  "legislative_certifications": 0,
+  "legally_validated_conclusions": 0,
+  "stage8_tests": "20 passed; results/test-results.txt",
+  "repository_tests": "last full run 105 passed in 454.166s before research-only refinement",
+  "build": "passed 1985 jobs; results/lake-build-final.log",
+  "remaining_engineering": [
+    "18 certificate-rendering abstentions including function binder types and dependent matches",
+    "103 theorem numeric bridges with opaque Nat projections",
+    "145 existential and 91 data-universal schemas; 1 let, 2 ite, 3 proof-dependent",
+    "46 non-Prop or unexported links; 5 eligible provisions with no resolved rule"
+  ],
+  "external_dependencies": [
+    "Stage5 source/version/applicability and qualified legal review",
+    "Stage7 reviewed prerequisite and transition evidence"
+  ],
+  "current_input_hashes": {
+    "research\\stage8\\results\\definition-mappings.json": "fe3613f7fd19a610c2d01aa8e32f553aeff3da1cf6b4cba9cfd877cd45460893",
+    "research\\stage8\\generated\\LeanCorrespondenceCertificates.lean": "248f8287499c3c981956ba70039264a59711415db7f2d14ff3da917459230013"
+  }
+}

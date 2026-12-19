@@ -1,0 +1,191 @@
+{
+  "1": {
+    "canons": 203,
+    "first_canon": 1,
+    "last_canon": 203,
+    "provisions": 378,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "eb1780bc495c4041ff560bd0c9916a66623b66298f7a6d9b307b95e1b619648d",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 378,
+      "lean_verified_correspondence_certificates": 1063,
+      "numeric_threshold_definition_mappings": 113,
+      "proof_candidates": 1063,
+      "provision_declaration_mappings": 1117,
+      "provisions_with_definition_mapping": 193,
+      "provisions_with_rule_mapping": 378,
+      "provisions_with_theorem_mapping": 373,
+      "solver_checked_provision_declaration_rows": 1117,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 1,
+    "typed_solver_rules": 1063,
+    "version_tracks": {
+      "registered_amendment_witness": 11,
+      "unversioned": 367
+    }
+  },
+  "2": {
+    "canons": 543,
+    "first_canon": 204,
+    "last_canon": 746,
+    "provisions": 1127,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "8f9d6ba0abe1c9c9317f787643979df01e26e7bce582d9006c30d32b38e5c55d",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 1127,
+      "lean_verified_correspondence_certificates": 2011,
+      "numeric_threshold_definition_mappings": 24,
+      "proof_candidates": 2011,
+      "provision_declaration_mappings": 2309,
+      "provisions_with_definition_mapping": 1096,
+      "provisions_with_rule_mapping": 1127,
+      "provisions_with_theorem_mapping": 1125,
+      "solver_checked_provision_declaration_rows": 2309,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 2011,
+    "version_tracks": {
+      "pinned_archive_page_witness": 1103,
+      "registered_amendment_witness": 24
+    }
+  },
+  "3": {
+    "canons": 87,
+    "first_canon": 747,
+    "last_canon": 833,
+    "provisions": 156,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "5b0aa95cdb2931b5edd65e37e2911ab6ea35e1330dfbb10df9b07de0b27b2912",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 156,
+      "lean_verified_correspondence_certificates": 264,
+      "numeric_threshold_definition_mappings": 0,
+      "proof_candidates": 264,
+      "provision_declaration_mappings": 332,
+      "provisions_with_definition_mapping": 156,
+      "provisions_with_rule_mapping": 156,
+      "provisions_with_theorem_mapping": 156,
+      "solver_checked_provision_declaration_rows": 332,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 264,
+    "version_tracks": {
+      "pinned_archive_page_witness": 153,
+      "registered_amendment_witness": 3
+    }
+  },
+  "4": {
+    "canons": 420,
+    "first_canon": 834,
+    "last_canon": 1253,
+    "provisions": 741,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "9d3329708ee30807d2eea4163d9400cf530aaeaec6f06f2eb5ea4012b95d2576",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 741,
+      "lean_verified_correspondence_certificates": 1752,
+      "numeric_threshold_definition_mappings": 15,
+      "proof_candidates": 1752,
+      "provision_declaration_mappings": 1817,
+      "provisions_with_definition_mapping": 575,
+      "provisions_with_rule_mapping": 741,
+      "provisions_with_theorem_mapping": 741,
+      "solver_checked_provision_declaration_rows": 1817,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 1752,
+    "version_tracks": {
+      "pinned_archive_page_witness": 724,
+      "registered_amendment_witness": 17
+    }
+  },
+  "5": {
+    "canons": 57,
+    "first_canon": 1254,
+    "last_canon": 1310,
+    "provisions": 120,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "5be86e7f3e08e41d4815f46e76f77ce46cec02a4e4ba1080f6cdee9d14aefab2",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 120,
+      "lean_verified_correspondence_certificates": 237,
+      "numeric_threshold_definition_mappings": 1,
+      "proof_candidates": 237,
+      "provision_declaration_mappings": 280,
+      "provisions_with_definition_mapping": 115,
+      "provisions_with_rule_mapping": 120,
+      "provisions_with_theorem_mapping": 120,
+      "solver_checked_provision_declaration_rows": 280,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 237,
+    "version_tracks": {
+      "archived_edition_witness": 114,
+      "registered_amendment_witness": 6
+    }
+  },
+  "6": {
+    "canons": 89,
+    "first_canon": 1311,
+    "last_canon": 1399,
+    "provisions": 462,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "2b3c3dd5fc1fe1176943e74d58cfc833ba8a754ee0f434f9b5942723504b210e",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 462,
+      "lean_verified_correspondence_certificates": 863,
+      "numeric_threshold_definition_mappings": 23,
+      "proof_candidates": 863,
+      "provision_declaration_mappings": 1172,
+      "provisions_with_definition_mapping": 322,
+      "provisions_with_rule_mapping": 462,
+      "provisions_with_theorem_mapping": 460,
+      "solver_checked_provision_declaration_rows": 1172,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 863,
+    "version_tracks": {
+      "pinned_1983_archive_witness": 201,
+      "registered_2021_replacement_witness": 261
+    }
+  },
+  "7": {
+    "canons": 353,
+    "first_canon": 1400,
+    "last_canon": 1752,
+    "provisions": 786,
+    "rule_coverage": "cached source-mapping checkpoint; inspect separate mapping, solver and Lean statuses",
+    "source_inventory_sha256": "67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888",
+    "source_mapping_coverage": {
+      "eligible_completed_provisions": 786,
+      "lean_verified_correspondence_certificates": 1057,
+      "numeric_threshold_definition_mappings": 47,
+      "proof_candidates": 1057,
+      "provision_declaration_mappings": 1200,
+      "provisions_with_definition_mapping": 0,
+      "provisions_with_rule_mapping": 786,
+      "provisions_with_theorem_mapping": 786,
+      "solver_checked_provision_declaration_rows": 1200,
+      "unlinked_eligible_provisions": 0,
+      "unmapped_eligible_provisions": 0
+    },
+    "synthetic_fixture_rules": 0,
+    "typed_solver_rules": 1057,
+    "version_tracks": {
+      "pinned_archive_page_witness": 727,
+      "registered_amendment_witness": 59
+    }
+  }
+}

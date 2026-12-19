@@ -137,6 +137,13 @@ theorem unlawful_condition_cannot_trigger_canon175_unmet_condition_route
   exact condition_contrary_to_law_is_treated_as_unattached c condition
     contrary h.1
 
+theorem unmet_lawful_condition_returns_electoral_right
+    (c : CompromiseCase) (condition : ConditionId)
+    (effective : EffectiveConditionsByCanon174p3 c condition)
+    (unmet : ¬ c.conditionFulfilled condition) :
+    VoteRightReturnsByCanon175 c :=
+  .unmetCondition condition effective unmet
+
 theorem completed_null_election_returns_electoral_right
     (c : CompromiseCase) (completed : c.electionCompleted)
     (null : c.electionNull) : VoteRightReturnsByCanon175 c :=

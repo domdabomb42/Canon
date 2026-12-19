@@ -1377,6 +1377,11 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon1127p1_de_concordia_2016_eastern_mixed_marriage_requires_sacred_minister",
 }
 
+SUBSTANTIVE_DECLARATIONS.update({
+    "canon1091p1_identified_direct_degree_is_positive_and_symmetric",
+    "canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded",
+})
+
 SUBSTANTIVE_EXTRA = {
     (844, "p1"): ["canon844p1_non_catholic_route_is_not_licit_under_default_rule"],
     (844, "p2"): ["canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament"],
@@ -1491,8 +1496,10 @@ SUBSTANTIVE_EXTRA = {
     (1061, "p1"): ["canon1061p1_missing_ratification_route_blocks_status"],
     (1061, "p2"): ["canon1061p2_cohabitation_without_presumption_fails"],
     (1061, "p3"): ["canon1061p3_bad_faith_or_mutual_nullity_certainty_blocks_putative_route"],
-    (1091, "p1"): ["canon1091p1_direct_kinship_has_positive_symmetric_validated_route"],
-    (1091, "p2"): ["canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route"],
+    (1091, "p1"): ["canon1091p1_direct_kinship_has_positive_symmetric_validated_route",
+                   "canon1091p1_identified_direct_degree_is_positive_and_symmetric"],
+    (1091, "p2"): ["canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route",
+                   "canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded"],
     (1092, "main"): ["canon1092_missing_valid_marriage_affinity_route_blocks_direct_affinity"],
     (1093, "main"): ["canon1093_missing_public_honesty_source_blocks_impediment_route"],
     (1094, "main"): ["canon1094_missing_legal_adoption_relation_blocks_impediment_route"],
@@ -2181,7 +2188,7 @@ def recover_known_split(canon_number: int, clause_id: str, selected: dict, canon
                        "legal_alignment_reviewed": False}
 
 
-def registered_clauses(version: dict, registry: dict) -> list[dict]:
+def registered_clauses(version: dict, registry: dict, include_whole: bool = False) -> list[dict]:
     witness = next(w for w in version["witnesses"] if w["language"] == "la")
     source = registry["sources"][witness["source_id"]]
     raw = (ROOT / source["cache_path"]).read_bytes()
@@ -2222,6 +2229,17 @@ def registered_clauses(version: dict, registry: dict) -> list[dict]:
                         "paragraph_index": sl["paragraph_index"], "start": sl["start"] + off,
                         "end": sl["start"] + off + len(clause["text"]),
                         "clause_text_sha256": digest(clause["text"]), "registered_slice_sha256": sl["sha256"]}})
+    if include_whole and target.get("paragraph") is None:
+        # A whole-canon amendment may occupy several registered source blocks.
+        # Preserve every exact slice rather than pretending it has one span.
+        out.append({"clause": "main", "latin_text": reconstructed,
+                    "source_witness": {"source_id": witness["source_id"],
+                        "source_url": source["url"], "source_sha256": source["sha256"],
+                        "coordinate": "normalized_registered_block_text",
+                        "slices": [{"paragraph_index": sl["paragraph_index"],
+                                    "start": sl["start"], "end": sl["end"],
+                                    "slice_sha256": sl["sha256"]} for sl, _ in parts],
+                        "clause_text_sha256": witness["text_sha256"]}})
     return out
 
 

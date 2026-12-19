@@ -4361,6 +4361,34 @@ theorem canon1091p2_collateral_kinship_has_positive_symmetric_bounded_route
     CanonLaw.Stage4.KinshipEffects.validated_blood_relation_is_symmetric
       k.genealogy k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.collateral degree blood⟩
 
+/- The degree-indexed consequences retain the exact genealogical witness.
+They are useful to consumers that cannot eliminate an existential degree. -/
+theorem canon1091p1_identified_direct_degree_is_positive_and_symmetric
+    (k : MarriageKinshipAssessment) (degree : Nat)
+    (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree k.genealogy
+      k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.direct degree) :
+    0 < degree ∧
+      CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree k.genealogy
+        k.secondParty k.firstParty CanonLaw.BookI.Kinship.LineKind.direct degree := by
+  exact ⟨CanonLaw.Stage4.KinshipEffects.validated_blood_relation_has_positive_degree
+      k.genealogy k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.direct degree blood,
+    CanonLaw.Stage4.KinshipEffects.validated_blood_relation_is_symmetric
+      k.genealogy k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.direct degree blood⟩
+
+theorem canon1091p2_identified_collateral_degree_is_positive_symmetric_and_bounded
+    (k : MarriageKinshipAssessment) (degree : Nat)
+    (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree k.genealogy
+      k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.collateral degree)
+    (bounded : degree ≤ 4) :
+    0 < degree ∧ degree ≤ 4 ∧
+      CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree k.genealogy
+        k.secondParty k.firstParty CanonLaw.BookI.Kinship.LineKind.collateral degree := by
+  exact ⟨CanonLaw.Stage4.KinshipEffects.validated_blood_relation_has_positive_degree
+      k.genealogy k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.collateral degree blood,
+    bounded,
+    CanonLaw.Stage4.KinshipEffects.validated_blood_relation_is_symmetric
+      k.genealogy k.firstParty k.secondParty CanonLaw.BookI.Kinship.LineKind.collateral degree blood⟩
+
 theorem canon1092_missing_valid_marriage_affinity_route_blocks_direct_affinity
     (k : MarriageKinshipAssessment)
     (missing : Not k.validMarriageProducesAffinity) :

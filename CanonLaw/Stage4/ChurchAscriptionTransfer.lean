@@ -79,6 +79,44 @@ inductive TransferByCanon112p1 (c : ChurchTransferCase) : Prop where
       c.parentLegitimatelyTransferred c.parent c.targetChurch c.baptizedAt →
       TransferByCanon112p1 c
 
+def IdentifiedRouteByCanon112p1 (c : ChurchTransferCase) : Prop :=
+  (∃ act, c.apostolicPermission = some act ∧
+    c.permissionFor act c.person c.targetChurch ∧
+    c.permissionFromSee act c.apostolicSee) ∨
+  (∃ act time, c.targetChurch = c.spouseChurch ∧
+    c.marriageDeclaration = some (act, time) ∧
+    c.declarationBySpouse act c.person c.targetChurch ∧
+    c.declarationDuringMarriage time ∧ c.marriedAt.tick ≤ time.tick) ∨
+  ((∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+    age.completedYears < 14) ∧
+    c.parentTransferUnder112n1Or2 c.parent c.targetChurch c.baptizedAt) ∨
+  ((∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+    age.completedYears < 14) ∧ c.mixedMarriage c.marriage ∧
+    c.catholicParty c.parent ∧
+    c.parentLegitimatelyTransferred c.parent c.targetChurch c.baptizedAt)
+
+theorem canon112p1_transfer_iff_identified_route (c : ChurchTransferCase) :
+    TransferByCanon112p1 c ↔ IdentifiedRouteByCanon112p1 c := by
+  constructor
+  · intro transfer
+    cases transfer with
+    | apostolicPermission act selected permission see =>
+      exact Or.inl ⟨act, selected, permission, see⟩
+    | spouseDeclaration act time same selected declared during afterMarriage =>
+      exact Or.inr (Or.inl ⟨act, time, same, selected, declared, during, afterMarriage⟩)
+    | childOfTransferredParent under parent =>
+      exact Or.inr (Or.inr (Or.inl ⟨under, parent⟩))
+    | mixedMarriageChild under mixed catholic parent =>
+      exact Or.inr (Or.inr (Or.inr ⟨under, mixed, catholic, parent⟩))
+  · intro route
+    rcases route with ⟨act, selected, permission, see⟩ |
+      ⟨act, time, same, selected, declared, during, afterMarriage⟩ |
+      ⟨under, parent⟩ | ⟨under, mixed, catholic, parent⟩
+    · exact .apostolicPermission act selected permission see
+    · exact .spouseDeclaration act time same selected declared during afterMarriage
+    · exact .childOfTransferredParent under parent
+    · exact .mixedMarriageChild under mixed catholic parent
+
 theorem apostolic_permission_identifies_person_and_target_church
     (c : ChurchTransferCase) (act : ActId)
     (selected : c.apostolicPermission = some act)
@@ -102,6 +140,36 @@ theorem spouse_declaration_must_target_spouses_church
   | spouseDeclaration _ _ same _ _ _ _ => exact different same
   | childOfTransferredParent under _ => exact adult under
   | mixedMarriageChild under _ _ _ => exact adult under
+
+theorem spouse_declaration_during_marriage_supplies_transfer_route
+    (c : ChurchTransferCase) (act : ActId) (time : Instant)
+    (sameChurch : c.targetChurch = c.spouseChurch)
+    (selected : c.marriageDeclaration = some (act, time))
+    (declared : c.declarationBySpouse act c.person c.targetChurch)
+    (during : c.declarationDuringMarriage time)
+    (afterMarriage : c.marriedAt.tick ≤ time.tick) :
+    TransferByCanon112p1 c :=
+  .spouseDeclaration act time sameChurch selected declared during afterMarriage
+
+theorem child_of_transferred_parent_supplies_transfer_route
+    (c : ChurchTransferCase)
+    (underFourteen : ∃ age,
+      c.ageAt c.person c.baptizedAt = some age ∧ age.completedYears < 14)
+    (parentRoute : c.parentTransferUnder112n1Or2
+      c.parent c.targetChurch c.baptizedAt) :
+    TransferByCanon112p1 c :=
+  .childOfTransferredParent underFourteen parentRoute
+
+theorem mixed_marriage_child_of_transferred_catholic_parent_supplies_route
+    (c : ChurchTransferCase)
+    (underFourteen : ∃ age,
+      c.ageAt c.person c.baptizedAt = some age ∧ age.completedYears < 14)
+    (mixed : c.mixedMarriage c.marriage)
+    (catholic : c.catholicParty c.parent)
+    (parentTransferred : c.parentLegitimatelyTransferred
+      c.parent c.targetChurch c.baptizedAt) :
+    TransferByCanon112p1 c :=
+  .mixedMarriageChild underFourteen mixed catholic parentTransferred
 
 def MayReturnToLatinAfterMarriageByCanon112n2
     (c : ChurchTransferCase) : Prop :=
@@ -147,6 +215,37 @@ theorem practice_alone_does_not_supply_transfer_route
     cases selected
   | childOfTransferredParent under _ => exact noChildGround under
   | mixedMarriageChild under _ _ _ => exact noChildGround under
+
+theorem identified_under_fourteen_child_of_transferred_parent_has_transfer_route
+    (c : ChurchTransferCase) (age : Age)
+    (recorded : c.ageAt c.person c.baptizedAt = some age)
+    (underFourteen : age.completedYears < 14)
+    (parentRoute : c.parentTransferUnder112n1Or2
+      c.parent c.targetChurch c.baptizedAt) :
+    TransferByCanon112p1 c :=
+  .childOfTransferredParent ⟨age, recorded, underFourteen⟩ parentRoute
+
+theorem identified_under_fourteen_mixed_marriage_child_has_transfer_route
+    (c : ChurchTransferCase) (age : Age)
+    (recorded : c.ageAt c.person c.baptizedAt = some age)
+    (underFourteen : age.completedYears < 14)
+    (mixed : c.mixedMarriage c.marriage)
+    (catholic : c.catholicParty c.parent)
+    (parentTransferred : c.parentLegitimatelyTransferred
+      c.parent c.targetChurch c.baptizedAt) :
+    TransferByCanon112p1 c :=
+  .mixedMarriageChild ⟨age, recorded, underFourteen⟩ mixed catholic parentTransferred
+
+theorem mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer
+    (c : ChurchTransferCase)
+    (practice : c.sacramentalPracticeIn c.person c.targetChurch c.baptizedAt)
+    (noPermission : c.apostolicPermission = none)
+    (noDeclaration : c.marriageDeclaration = none)
+    (noAge : c.ageAt c.person c.baptizedAt = none) :
+    ¬ TransferByCanon112p1 c := by
+  apply practice_alone_does_not_supply_transfer_route c practice noPermission noDeclaration
+  rintro ⟨age, recorded, _⟩
+  simp [noAge] at recorded
 
 inductive DeclarationOfficial where
   | localOrdinary (person : SubjectId)

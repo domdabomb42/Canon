@@ -1,9 +1,10 @@
 import CanonLaw.Stage4.AscriptionPrescription
 
-/-! C.111 §§1–3, local witness in
-`data/processed/reconciled-candidate-inventory.json`. The inventory has no
-English text for §3; its Latin witness repeats the fourteen-year free-choice
-rule. No conclusion about current amendment applicability follows. -/
+/-! C.111 §§1–3, local Latin witness in
+`data/processed/reconciled-candidate-inventory.json`. Its English §2 reflects
+earlier wording: the Latin §2 concerns a sole Catholic parent, while the
+fourteen-year free-choice rule is Latin §3. No conclusion about amendment
+applicability follows. -/
 namespace CanonLaw.Stage4.BaptismalAscription
 
 open CanonLaw.Ontology
@@ -70,6 +71,23 @@ theorem mother's_different_church_alone_does_not_override_father_default
     AscribedByCanon111p1 c c.base.fatherChurch :=
   .noAgreementFathersChurch noAgreement
 
+/-- 2016 c.111 §1: Latin baptism follows either the parents' common Latin
+ascription, their concordant Latin choice where the family is mixed, or the
+father's Church when that concord is absent. -/
+theorem canon111p1_de_concordia_2016_parental_conditions_determine_ascription
+    (c : BaptismalAscriptionCase)
+    (conditions :
+      (c.base.fatherChurch = c.latinChurch /\ c.base.motherChurch = c.latinChurch) \/
+      ((c.base.fatherChurch ≠ c.latinChurch \/ c.base.motherChurch ≠ c.latinChurch) /\
+        c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch) \/
+      ¬ c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch) :
+    AscribedByCanon111p1 c c.latinChurch \/
+      AscribedByCanon111p1 c c.base.fatherChurch := by
+  rcases conditions with latin | ⟨oneDifferent, agreement⟩ | noAgreement
+  · exact Or.inl (.bothLatin latin.1 latin.2)
+  · exact Or.inl (.mixedWithAgreement oneDifferent agreement)
+  · exact Or.inr (.noAgreementFathersChurch noAgreement)
+
 structure AdolescentBaptismChoiceCase where
   base : BaptismAscription
   chosen : ChurchId
@@ -86,31 +104,57 @@ structure AdolescentBaptismChoiceCase where
   age : Age
   ageRecorded : base.ageAtBaptism = some age
 
-def AscribedByCanon111p2 (c : AdolescentBaptismChoiceCase) : Prop :=
-  14 ≤ c.age.completedYears
+structure SoleCatholicParentCase where
+  baptism : BaptismalAscriptionCase
+  isCatholic : PhysicalPersonId → Prop
 
-/-- The inventory's Latin §3 witness has the same stated choice consequence
-as its English §2 entry. This equivalence concerns only those local texts. -/
+inductive AscribedByCanon111p2 (c : SoleCatholicParentCase) :
+    ChurchId → Prop where
+  | father : c.isCatholic c.baptism.father →
+      ¬ c.isCatholic c.baptism.mother →
+      AscribedByCanon111p2 c c.baptism.base.fatherChurch
+  | mother : c.isCatholic c.baptism.mother →
+      ¬ c.isCatholic c.baptism.father →
+      AscribedByCanon111p2 c c.baptism.base.motherChurch
+
+theorem sole_catholic_father_ascribes_child_to_fathers_church
+    (c : SoleCatholicParentCase)
+    (father : c.isCatholic c.baptism.father)
+    (motherNot : ¬ c.isCatholic c.baptism.mother) :
+    AscribedByCanon111p2 c c.baptism.base.fatherChurch :=
+  .father father motherNot
+
+theorem sole_catholic_mother_ascribes_child_to_mothers_church
+    (c : SoleCatholicParentCase)
+    (mother : c.isCatholic c.baptism.mother)
+    (fatherNot : ¬ c.isCatholic c.baptism.father) :
+    AscribedByCanon111p2 c c.baptism.base.motherChurch :=
+  .mother mother fatherNot
+
+theorem neither_catholic_parent_has_no_canon111p2_route
+    (c : SoleCatholicParentCase)
+    (fatherNot : ¬ c.isCatholic c.baptism.father)
+    (motherNot : ¬ c.isCatholic c.baptism.mother)
+    (church : ChurchId) : ¬ AscribedByCanon111p2 c church := by
+  intro ascribed
+  cases ascribed with
+  | father father _ => exact fatherNot father
+  | mother mother _ => exact motherNot mother
+
 def AscribedByCanon111p3Latin (c : AdolescentBaptismChoiceCase) : Prop :=
   14 ≤ c.age.completedYears
 
 theorem fourteenth_birthday_allows_identified_choice
     (c : AdolescentBaptismChoiceCase)
     (fourteen : 14 ≤ c.age.completedYears) :
-    AscribedByCanon111p2 c ∧
-      AscribedByCanon111p3Latin c :=
-  ⟨fourteen, fourteen⟩
+    AscribedByCanon111p3Latin c :=
+  fourteen
 
 theorem thirteen_completed_years_do_not_meet_choice_route
     (c : AdolescentBaptismChoiceCase)
     (under : c.age.completedYears < 14) :
-    ¬ AscribedByCanon111p2 c := by
+    ¬ AscribedByCanon111p3Latin c := by
   intro choice
   exact (Nat.not_lt_of_ge choice) under
-
-theorem local_english_p2_and_latin_p3_choice_conditions_agree
-    (c : AdolescentBaptismChoiceCase) :
-    AscribedByCanon111p2 c ↔ AscribedByCanon111p3Latin c := by
-  rfl
 
 end CanonLaw.Stage4.BaptismalAscription

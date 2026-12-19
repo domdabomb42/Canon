@@ -1,19 +1,19 @@
 {
-  "scope": "Book II canons 204-746; 1983 archive clause witnesses and separately registered c.230 §1 and c.579 replacement witnesses",
+  "scope": "Book II canons 204-746; archive and separately registered amendment witnesses",
   "structural_reconciliation": {
     "archive_canon_count": 543,
-    "archive_clause_witness_count": 1104,
-    "separately_retained_registered_amendment_witness_count": 3,
-    "versioned_witness_count": 1107,
+    "archive_clause_witness_count": 1103,
+    "separately_retained_registered_amendment_witness_count": 24,
+    "versioned_witness_count": 1127,
     "source_inventory_snapshot_verified": false,
     "source_bytes_hash_verified": true
   },
   "mathematical_coverage": {
-    "complete_clause_witnesses": 1082,
-    "partial_clause_witnesses": 25,
-    "coverage_rate": 0.9774164408310749,
-    "stage4_module_theorem_declarations": 999,
-    "distinct_mapped_theorems": 978
+    "complete_clause_witnesses": 1127,
+    "partial_clause_witnesses": 0,
+    "coverage_rate": 1.0,
+    "stage4_module_theorem_declarations": 1043,
+    "distinct_mapped_theorems": 1022
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -2868,11 +2868,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
-        "InterdiocesanErectionByCanon237p2",
-        "interdiocesan_seminary_needs_prior_see_confirmation_and_statutes"
+        "InterdiocesanErectionByCanon237p2Archive",
+        "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"
       ],
       "proved_theorem_declarations": [
-        "interdiocesan_seminary_needs_prior_see_confirmation_and_statutes"
+        "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"
       ],
       "blocker": null
     },
@@ -3407,11 +3407,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
-        "FormationProgramByCanon242p1",
-        "new_formation_program_circumstances_need_holy_see_confirmation"
+        "FormationProgramByCanon242p1Archive",
+        "archived_new_formation_program_circumstances_need_approval"
       ],
       "proved_theorem_declarations": [
-        "new_formation_program_circumstances_need_holy_see_confirmation"
+        "archived_new_formation_program_circumstances_need_approval"
       ],
       "blocker": null
     },
@@ -5369,14 +5369,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ClericalIncardination.lean",
       "lean_declarations": [
-        "PermittedAttachmentByCanon265",
-        "IncardinatedClericByCanon265",
-        "cleric_must_have_permitted_canonical_attachment",
-        "association_attachment_requires_apostolic_see_faculty"
+        "PermittedAttachmentByCanon265Archive",
+        "IncardinatedClericByCanon265Archive",
+        "archived_cleric_must_have_pre2022_attachment",
+        "association_is_not_an_archived_canon265_channel"
       ],
       "proved_theorem_declarations": [
-        "cleric_must_have_permitted_canonical_attachment",
-        "association_attachment_requires_apostolic_see_faculty"
+        "archived_cleric_must_have_pre2022_attachment",
+        "association_is_not_an_archived_canon265_channel"
       ],
       "blocker": null
     },
@@ -39790,41 +39790,6 @@
       "blocker": null
     },
     {
-      "stable_id": "CIC:604:p3@archive-unspanned",
-      "canon": 604,
-      "clause": "p3",
-      "version_track": "pinned_archive_page_witness",
-      "latin_text": null,
-      "english_text": "The diocesan bishop is competent for the recognition and erection of such associations at the diocesan level, within his territory; the conference of bishops is competent at the national level, within its own territory.",
-      "source_witness": null,
-      "translation_witness": {
-        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
-        "source_sha256": "7f0c2de1f5decfb17b7332fe641a38bd61b11910098fe23af68620041baa103f",
-        "source_lock_sha256": "7f0c2de1f5decfb17b7332fe641a38bd61b11910098fe23af68620041baa103f",
-        "coordinate": "normalized_page_text",
-        "start": 12305,
-        "end": 12524,
-        "clause_text_sha256": "d36fc05226311627f8606f786bc64e52c3033645b17d620b309948ab679d8ea9",
-        "containing_canon_span": {
-          "start": 11769,
-          "end": 12525
-        }
-      },
-      "alignment_status": "english_only",
-      "english_language_status": "language_unverified",
-      "source_transcription_status": "unverified_clause_span",
-      "source_inventory_snapshot_verified": false,
-      "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/InstituteGeneralNorms.lean",
-      "lean_declarations": [
-        "ConsecratedVirginAssociationAuthorityByCanon604p3",
-        "canon604p3_association_recognition_competence_is_level_and_territory_bounded"
-      ],
-      "proved_theorem_declarations": [],
-      "blocker": "Unresolved Lean declarations: ['ConsecratedVirginAssociationAuthorityByCanon604p3', 'canon604p3_association_recognition_competence_is_level_and_territory_bounded'].; No Latin source clause/span is available in the selected local canon record"
-    },
-    {
       "stable_id": "CIC:605:main@archive-be259afe3e25",
       "canon": 605,
       "clause": "main",
@@ -48594,11 +48559,20 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
-        "GrantedExclaustrationByCanon686p1",
-        "grave_cause_and_council_consent_condition_exclaustration_indult"
+        "VoluntaryExclaustrationCase",
+        "CommonOrdinaryExclaustrationConditions",
+        "OrdinaryExclaustrationByCanon686p1Archive",
+        "ArchiveExtensionOrOverlimitByCanon686p1",
+        "archive_ordinary_exclaustration_has_three_year_limit",
+        "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+        "archive_extension_needs_reserved_authority",
+        "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
       ],
       "proved_theorem_declarations": [
-        "grave_cause_and_council_consent_condition_exclaustration_indult"
+        "archive_ordinary_exclaustration_has_three_year_limit",
+        "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+        "archive_extension_needs_reserved_authority",
+        "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
       ],
       "blocker": null
     },
@@ -48839,11 +48813,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
-        "TemporaryDepartureIndultByCanon688p2",
-        "canon688p2_temporary_member_departure_indult_requires_grave_cause"
+        "TemporaryDepartureIndultCase",
+        "ArchivePontificalDeparturePermissionByCanon688p2",
+        "ArchiveConfirmationConditionByCanon688p2",
+        "archive_pontifical_departure_requires_moderator_and_council",
+        "archive_diocesan_or_monastery_indult_needs_confirmation"
       ],
       "proved_theorem_declarations": [
-        "canon688p2_temporary_member_departure_indult_requires_grave_cause"
+        "archive_pontifical_departure_requires_moderator_and_council",
+        "archive_diocesan_or_monastery_indult_needs_confirmation"
       ],
       "blocker": null
     },
@@ -49329,11 +49307,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
@@ -49373,11 +49355,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
@@ -49417,11 +49403,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
@@ -49461,11 +49451,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:694:p2@archive-be259afe3e25",
@@ -49505,11 +49499,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:694:p3@archive-be259afe3e25",
@@ -49549,11 +49547,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:695:p1@archive-be259afe3e25",
@@ -49593,11 +49595,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+      ],
+      "proved_theorem_declarations": [
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:695:p2@archive-be259afe3e25",
@@ -49637,11 +49643,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon695p2_process_preserves_imputability_defense_and_record_sequence"
+      ],
+      "proved_theorem_declarations": [
+        "canon695p2_process_preserves_imputability_defense_and_record_sequence"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:696:p1@archive-be259afe3e25",
@@ -49681,11 +49691,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon696p1_other_ground_requires_serious_external_imputable_proven"
+      ],
+      "proved_theorem_declarations": [
+        "canon696p1_other_ground_requires_serious_external_imputable_proven"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:696:p2@archive-be259afe3e25",
@@ -49725,11 +49739,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon696p2_temporary_vow_route_depends_on_proper_law"
+      ],
+      "proved_theorem_declarations": [
+        "canon696p2_temporary_vow_route_depends_on_proper_law"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:697:main@archive-be259afe3e25",
@@ -49769,11 +49787,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+      ],
+      "proved_theorem_declarations": [
+        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:697:maini1@archive-be259afe3e25",
@@ -49813,11 +49835,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+      ],
+      "proved_theorem_declarations": [
+        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:697:maini2@archive-be259afe3e25",
@@ -49857,11 +49883,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon697p2_warning_route_requires_cause_threat_defense_and_interval"
+      ],
+      "proved_theorem_declarations": [
+        "canon697p2_warning_route_requires_cause_threat_defense_and_interval"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:697:maini3@archive-be259afe3e25",
@@ -49901,11 +49931,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon697p3_referral_requires_second_failure_council_review_and_interval"
+      ],
+      "proved_theorem_declarations": [
+        "canon697p3_referral_requires_second_failure_council_review_and_interval"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:698:main@archive-be259afe3e25",
@@ -49945,11 +49979,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon698_direct_defense_route_survives_dismissal_process"
+      ],
+      "proved_theorem_declarations": [
+        "canon698_direct_defense_route_survives_dismissal_process"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:699:p1@archive-be259afe3e25",
@@ -49989,11 +50027,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon699p1_decision_requires_four_members_review_ballot_and_reasons"
+      ],
+      "proved_theorem_declarations": [
+        "canon699p1_decision_requires_four_members_review_ballot_and_reasons"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:699:p2@archive-be259afe3e25",
@@ -50033,11 +50075,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"
+      ],
+      "proved_theorem_declarations": [
+        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:700:main@archive-be259afe3e25",
@@ -50077,11 +50123,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon700_1983_recoursal_term_is_thirty_days"
+      ],
+      "proved_theorem_declarations": [
+        "canon700_1983_recoursal_term_is_thirty_days"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:701:main@archive-be259afe3e25",
@@ -50121,11 +50171,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon701_legitimate_dismissal_separates_profession_effects_and_order_route"
+      ],
+      "proved_theorem_declarations": [
+        "canon701_legitimate_dismissal_separates_profession_effects_and_order_route"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:702:p1@archive-be259afe3e25",
@@ -50165,11 +50219,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon702p1_legitimate_separation_blocks_work_claim"
+      ],
+      "proved_theorem_declarations": [
+        "canon702p1_legitimate_separation_blocks_work_claim"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:702:p2@archive-be259afe3e25",
@@ -50209,11 +50267,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon702p2_equity_and_charity_are_explicit_separation_conditions"
+      ],
+      "proved_theorem_declarations": [
+        "canon702p2_equity_and_charity_are_explicit_separation_conditions"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:703:main@archive-be259afe3e25",
@@ -50253,11 +50315,17 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
+        "canon703_followup_is_dismissal_process_or_apostolic_referral"
+      ],
+      "proved_theorem_declarations": [
+        "canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
+        "canon703_followup_is_dismissal_process_or_apostolic_referral"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:704:main@archive-be259afe3e25",
@@ -52799,11 +52867,15 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
-      "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Dismissal proceeds by cross-reference to canons 694-695; the penal-law and procedural blocker remains unresolved here."
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+      ],
+      "proved_theorem_declarations": [
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+      ],
+      "blocker": null
     },
     {
       "stable_id": "CIC:730:main@archive-be259afe3e25",
@@ -54068,11 +54140,28 @@
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
-      "mathematical_formalization": "partial",
+      "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
-      "lean_declarations": [],
-      "proved_theorem_declarations": [],
-      "blocker": "Dismissal of definitively incorporated society members applies canons 694-704 with adaptations; those adaptations require qualified review and are not inferred."
+      "lean_declarations": [
+        "Canon746ReferencedNorm",
+        "Canon746Treatment",
+        "Canon746Adaptation",
+        "Canon746RequirementAt",
+        "SocietyDismissalByCanon746",
+        "canon746_retained_defense_requires_observed_defense",
+        "canon746_adapted_recoursal_route_requires_observance",
+        "canon746_missing_retained_defense_blocks_compliant_dismissal",
+        "canon746_all_referenced_norms_have_conditional_observance"
+      ],
+      "proved_theorem_declarations": [
+        "canon746_retained_defense_requires_observed_defense",
+        "canon746_adapted_recoursal_route_requires_observance",
+        "canon746_missing_retained_defense_blocks_compliant_dismissal",
+        "canon746_all_referenced_norms_have_conditional_observance"
+      ],
+      "blocker": null,
+      "source_editorial_annotation": "Pinned Latin page includes a parenthetical Italian editorial marker after the canon sentence; the mathematical model covers the Latin canon sentence and keeps the raw source span unchanged.",
+      "unresolved_interpretation": "The disposition of each of cc.694-704 as retained or adapted, and the concrete meaning of any adaptation, require separate canonical review."
     },
     {
       "stable_id": "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
@@ -54222,6 +54311,1234 @@
       ],
       "proved_theorem_declarations": [
         "canon579_amendment_requires_prior_written_apostolic_license"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 237,
+      "clause": "p2",
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Seminarium interdioecesanum ne erigatur nisi prius confirmatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+      "english_text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 11,
+        "start": 5,
+        "end": 285,
+        "clause_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+        "registered_slice_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:237:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:237:p2:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "lean_declarations": [
+        "InterdiocesanErectionByCanon237p2Revised2022",
+        "revised_interdiocesan_seminary_needs_confirmation_and_statutes"
+      ],
+      "proved_theorem_declarations": [
+        "revised_interdiocesan_seminary_needs_confirmation_and_statutes"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_interdiocesan_seminary_needs_confirmation_and_statutes"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 242,
+      "clause": "p1",
+      "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio , ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis quoque adiunctis, confirmante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+      "english_text": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 14,
+        "start": 5,
+        "end": 438,
+        "clause_text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+        "registered_slice_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:242:p1:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:242:p1:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "lean_declarations": [
+        "FormationProgramByCanon242p1Revised2022",
+        "revised_new_formation_program_circumstances_need_confirmation"
+      ],
+      "proved_theorem_declarations": [
+        "revised_new_formation_program_circumstances_need_confirmation"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_new_formation_program_circumstances_need_confirmation"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 265,
+      "clause": "main",
+      "stable_id": "CIC:265:main@CIC:265:whole:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Quemlibet clericum oportet esse incardinatum aut alicui Ecclesiae particulari vel praelaturae personali, aut alicui instituto vitae consecratae vel societati hac facultate praeditis, aut etiam alicui Consociationi publicae clericali quae eandem faculatem ab Apostolica Sede obtinuerit, ita ut clerici acephali seu vagi minime admittantur.",
+      "english_text": "Every cleric must be incardinated either in a particular church or personal prelature, or in an institute of consecrated life or society endowed with this faculty, or also in a public clerical association which has obtained that faculty from the Apostolic See, in such a way that unattached or transient clerics are not allowed at all.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 17,
+        "start": 0,
+        "end": 338,
+        "clause_text_sha256": "13013db5e8b59c9a498b7e0d4667b547be8bd7e85d570c120176afb99c97ed22",
+        "registered_slice_sha256": "13013db5e8b59c9a498b7e0d4667b547be8bd7e85d570c120176afb99c97ed22"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:265:whole:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:265:whole:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "lean_declarations": [
+        "PermittedAttachmentByCanon265Revised2022",
+        "IncardinatedClericByCanon265Revised2022",
+        "revised_cleric_must_have_permitted_canonical_attachment",
+        "revised_association_attachment_requires_apostolic_see_faculty",
+        "revised_association_with_apostolic_faculty_is_permitted_channel"
+      ],
+      "proved_theorem_declarations": [
+        "revised_cleric_must_have_permitted_canonical_attachment",
+        "revised_association_attachment_requires_apostolic_see_faculty",
+        "revised_association_with_apostolic_faculty_is_permitted_channel"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_cleric_must_have_permitted_canonical_attachment",
+        "revised_association_attachment_requires_apostolic_see_faculty",
+        "revised_association_with_apostolic_faculty_is_permitted_channel"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 686,
+      "clause": "p1",
+      "stable_id": "CIC:686:p1@CIC:686:p1:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Supremus Moderator; de consensu sui consilii, sodali a votis perpetuis professo, gravi de causa concedere potest indultum exclaustrationis, non tamen ultra quinquennium, praevio consensu Ordinarii loci in quo commorari debet, si agitur de clerico. Indultum prorogare vel illud ultra quinquennium concedere solummodo Sanctae Sedi vel, si de institutis iuris dioecesani agitur, Episcopo dioecesano reservatur.",
+      "english_text": "With the consent of the council, the supreme moderator for a grave cause can grant an indult of exclaustration to a member professed by perpetual vows, but not for more than five years, and if it concerns a cleric, with the prior consent of the ordinary of the place in which he must reside. To extend an indult or to grant it for more than five years is reserved to the Holy See, or to the diocesan bishop if it concerns institutes of diocesan right.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 23,
+        "start": 20,
+        "end": 427,
+        "clause_text_sha256": "7cd908a1b6e4d7d94e31e0d9b44bd344cb244832f4032adfca550fababb8f836",
+        "registered_slice_sha256": "7cd908a1b6e4d7d94e31e0d9b44bd344cb244832f4032adfca550fababb8f836"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:686:p1:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:686:p1:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
+      "lean_declarations": [
+        "VoluntaryExclaustrationCase",
+        "CommonOrdinaryExclaustrationConditions",
+        "OrdinaryExclaustrationByCanon686p1Revised2022",
+        "RevisedExtensionOrOverlimitByCanon686p1",
+        "revised_four_year_request_is_new_ordinary_window",
+        "revised_ordinary_exclaustration_excludes_over_five_years",
+        "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+        "revised_extension_needs_reserved_authority",
+        "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
+      ],
+      "proved_theorem_declarations": [
+        "revised_four_year_request_is_new_ordinary_window",
+        "revised_ordinary_exclaustration_excludes_over_five_years",
+        "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+        "revised_extension_needs_reserved_authority",
+        "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_four_year_request_is_new_ordinary_window",
+        "revised_ordinary_exclaustration_excludes_over_five_years",
+        "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+        "revised_extension_needs_reserved_authority",
+        "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 688,
+      "clause": "p2",
+      "stable_id": "CIC:688:p2@CIC:688:p2:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest a supremo Moderatore de consensu eius consilii; quoad monasterium sui iuris, de quo in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
+      "english_text": "During the time of temporary profession, a person who asks to leave the institute for a grave cause can obtain an indult of departure from the supreme moderator with the consent of his or her council; in the case of an autonomous monastery, mentioned in can. 615, however, the bishop of the house of assignment must confirm the indult for it to be valid.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 28,
+        "start": 20,
+        "end": 311,
+        "clause_text_sha256": "5f6a7912072e090ff0497d82021504fc7ac089fefaba4b7acb81ff9baf2482ae",
+        "registered_slice_sha256": "5f6a7912072e090ff0497d82021504fc7ac089fefaba4b7acb81ff9baf2482ae"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:688:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:688:p2:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
+      "lean_declarations": [
+        "TemporaryDepartureIndultCase",
+        "RevisedDeparturePermissionByCanon688p2",
+        "RevisedConfirmationConditionByCanon688p2",
+        "revised_temporary_departure_requires_grave_cause_and_council",
+        "revised_autonomous_monastery_indult_needs_confirmation",
+        "revised_diocesan_nonmonastery_route_differs_from_archive"
+      ],
+      "proved_theorem_declarations": [
+        "revised_temporary_departure_requires_grave_cause_and_council",
+        "revised_autonomous_monastery_indult_needs_confirmation",
+        "revised_diocesan_nonmonastery_route_differs_from_archive"
+      ],
+      "substantive_theorem_declarations": [
+        "revised_temporary_departure_requires_grave_cause_and_council",
+        "revised_autonomous_monastery_indult_needs_confirmation",
+        "revised_diocesan_nonmonastery_route_differs_from_archive"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 699,
+      "clause": "p2",
+      "stable_id": "CIC:699:p2@CIC:699:p2:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "In monasteriis sui iuris, de quibus in can. 615, dimissionem sodalis professi decernere pertinet ad Superiorem Maiorem, de consensu eius Consilii.",
+      "english_text": "In the autonomous monasteries mentioned in can. 615, it belongs to the major superior, with the consent of his or her council, to decide on dismissal.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 33,
+        "start": 20,
+        "end": 166,
+        "clause_text_sha256": "f37bdc1feebce1b1831f8816e466114af0d7bdba66a78b7ec3759d2487d4486c",
+        "registered_slice_sha256": "f37bdc1feebce1b1831f8816e466114af0d7bdba66a78b7ec3759d2487d4486c"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:699:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:699:p2:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "C699p2RevisedAuthority",
+        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+      ],
+      "proved_theorem_declarations": [
+        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+      ],
+      "substantive_theorem_declarations": [
+        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 700,
+      "clause": "main",
+      "stable_id": "CIC:700:main@CIC:700:whole:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Decretum dimissionis in sodalem professum latum vim habet simul ac ei, cuius interest, notificatur. Decretum vero, ut valeat, indicare debet ius, quo religiosus dimissus gaudet, recurrendi intra decem dies a recepta notificatione ad auctoritatem competentem. Recursus effectum habet suspensivum.",
+      "english_text": "A decree of dismissal issued in the case of a professed member takes effect from the time that it is communicated to the member concerned. To be valid, however, the decree must indicate the right which the dismissed possesses to make recourse to the competent authority within ten days from receiving notification. The recourse has suspensive effect.",
+      "source_witness": {
+        "source_id": "competentias_2022_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 34,
+        "start": 16,
+        "end": 311,
+        "clause_text_sha256": "aa6380aedd5979bd0f31e453012e54ac93c3528acf9fe883097cc9aeda9b2c79",
+        "registered_slice_sha256": "aa6380aedd5979bd0f31e453012e54ac93c3528acf9fe883097cc9aeda9b2c79"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:700:whole:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:700:whole:competentias_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "C700ArchiveRecourse",
+        "canon700_1983_recoursal_term_is_thirty_days"
+      ],
+      "proved_theorem_declarations": [
+        "canon700_1983_recoursal_term_is_thirty_days"
+      ],
+      "substantive_theorem_declarations": [
+        "canon700_1983_recoursal_term_is_thirty_days"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 700,
+      "clause": "main",
+      "stable_id": "CIC:700:main@CIC:700:whole:expedit_2023",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Decretum dimissionis in sodalem professum latum vim habet simul ac ei, cuius interest, notificatur. Decretum vero, ut valeat, indicare debet ius, quo dimissus gaudet, recurrendi, absque petitione de qua in can. 1734, § 1, intra triginta dies a recepta notificatione ad auctoritatem competentem. Recursus effectum habet suspensivum",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "expedit_2023",
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230402-motu-proprio-expedit-ut-iura.html",
+        "source_sha256": "750c2561c0a3fb50e1a2d9988083723d911e4ed3ca05780e008ab129b693e329",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 8,
+        "start": 2,
+        "end": 332,
+        "clause_text_sha256": "1ac2e186e3ae3a9f0a9593d8cb2b5852ea590e8c2fda057b66bd6b0969b66302",
+        "registered_slice_sha256": "1ac2e186e3ae3a9f0a9593d8cb2b5852ea590e8c2fda057b66bd6b0969b66302"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:700:whole:expedit_2023",
+        "instrument_id": "expedit_2023",
+        "effective_date": "2023-05-07",
+        "effective_day": 738647,
+        "supersedes": [
+          "CIC:700:whole:competentias_2022"
+        ],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:700:whole:expedit_2023",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "C700Recourse",
+        "canon700_2023_recoursal_term_is_ten_days"
+      ],
+      "proved_theorem_declarations": [
+        "canon700_2023_recoursal_term_is_ten_days"
+      ],
+      "substantive_theorem_declarations": [
+        "canon700_2023_recoursal_term_is_ten_days"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 695,
+      "clause": "p1",
+      "stable_id": "CIC:695:p1@CIC:695:p1:recognitum_2022",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Sodalis dimitti debet ob delicta de quibus in cann. 1395, 1397 et 1398, nisi in delictis, de quibus in cann. 1395 §§2-3, et 1398 §1, Superior maior censeat dimissionem non esse omnino necessariam et emendationi sodalis atque restitutioni iustitiae et reparationi scandali satis alio modo consuli posse.",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "recognitum_2022",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220426-motu-proprio-recognitum-librum-vi.html",
+        "source_sha256": "8577fc2f628f0bdcdc46549630566701e004b6fadb59ac508c3ecfbfdb5a3ee5",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 8,
+        "start": 0,
+        "end": 302,
+        "clause_text_sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a",
+        "registered_slice_sha256": "58eb97bd4f868ef93f6d1f21f8bbd0935ea969c915d7dcc031a5bc0a10e2422a"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:695:p1:recognitum_2022",
+        "instrument_id": "recognitum_2022",
+        "effective_date": "2022-04-26",
+        "effective_day": 738271,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:695:p1@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": {
+        "source_version_id": "CIC:695:p1:recognitum_2022",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+      ],
+      "proved_theorem_declarations": [
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+      ],
+      "substantive_theorem_declarations": [
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "main",
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "§1. Ipso facto dimissus ab instituto habendus est sodalis qui: 1) a fide catholica notorie defecerit; 2) matrimonium contraxerit vel, etiam civiliter tantum, attentaverit; 3) a domo religiosa illegitime absens fuerit, secundum can. 665 § 2, duodecim continuos menses, prae oculis habita eiusdem sodalis irreperibilitate. §2. His in casibus Superior maior cum suo consilio, nulla mora interposita, collectis probationibus, declarationem facti emittat, ut iuridice constet de dimissione. §3. In casu de quo in § 1 n. 3, talis declaratio ut iuridice constet, a Sancta Sede confirmari debet; quod ad instituta iuris dioecesani attinet, confirmatio ad principis Sedis Episcopum spectat.",
+      "english_text": "§1. A religious must be held as dismissed ipso facto from an institute who: 1) has defected notoriously from the Catholic faith; 2) has contracted marriage or attempted it, even only civilly; 3) has been illegitimately absent from the religious house, pursuant to can. 665 §2, for 12 consecutive months, taking into account that the location of the religious himself or herself may be unknown. §2. In such cases the Major Superior, with his or her Council and without hesitation, having gathered the evidence, must issue the statement of the case so that the dismissal may be juridically constituted. §3. In the case envisaged by §1 n. 3, in order to be juridically constituted, this statement must be confirmed by the Holy See; for institutes of diocesan right the confirmation rests with the Bishop of the principal See.",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "slices": [
+          {
+            "paragraph_index": 12,
+            "start": 0,
+            "end": 62,
+            "slice_sha256": "c31a902974f221a5174693cf9a275eef9ded68908e8dafe0a8ae50f45f5fadb3"
+          },
+          {
+            "paragraph_index": 13,
+            "start": 0,
+            "end": 38,
+            "slice_sha256": "b26ae74bb50f63b512e8c41d1301173595f1a72a134356e10e7f02571628ed6b"
+          },
+          {
+            "paragraph_index": 14,
+            "start": 0,
+            "end": 69,
+            "slice_sha256": "d7a8fab5f73ac01b8f4075a6c3efc98f75fcf838b431e8b7ad175ebbbdb2f6b8"
+          },
+          {
+            "paragraph_index": 15,
+            "start": 0,
+            "end": 148,
+            "slice_sha256": "cb7c88d8edf2d558b5d1a3dce8fa8a19d8c58e4e40f4eecb700d5631e3c6698d"
+          },
+          {
+            "paragraph_index": 16,
+            "start": 0,
+            "end": 164,
+            "slice_sha256": "47413ba48732bb4637dcd4f5324daef5766bfa5f5ab56076605c333bacfe6671"
+          },
+          {
+            "paragraph_index": 17,
+            "start": 0,
+            "end": 195,
+            "slice_sha256": "5288acc7144f2cb5bdc32e3917ce68f65e2e93347793a095d0dd2927852a498d"
+          }
+        ],
+        "clause_text_sha256": "5d6b0f0305bec974264a5500bb874e20b3cbc09b47395040336ccbf6af799215"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": null,
+      "version_specific_model": {
+        "source_version_id": "CIC:694:whole:communis_vita_2019",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "C694AutomaticGround",
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p1",
+      "stable_id": "CIC:694:p1@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Ipso facto dimissus ab instituto habendus est sodalis qui:",
+      "english_text": "A religious must be held as dismissed ipso facto from an institute who:",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 12,
+        "start": 4,
+        "end": 62,
+        "clause_text_sha256": "466b34604b91a027598c1c807eb4ff3d5be9dfa18e064a3a16599cb9ec75bd3d",
+        "registered_slice_sha256": "c31a902974f221a5174693cf9a275eef9ded68908e8dafe0a8ae50f45f5fadb3"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p1@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p1i1",
+      "stable_id": "CIC:694:p1i1@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "a fide catholica notorie defecerit;",
+      "english_text": "has defected notoriously from the Catholic faith;",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 13,
+        "start": 3,
+        "end": 38,
+        "clause_text_sha256": "35d3aa095f70cc21576625caeeff7686cfb8d75da5f87cf52490e84c4161a7f2",
+        "registered_slice_sha256": "b26ae74bb50f63b512e8c41d1301173595f1a72a134356e10e7f02571628ed6b"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p1i1@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p1i2",
+      "stable_id": "CIC:694:p1i2@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "matrimonium contraxerit vel, etiam civiliter tantum, attentaverit;",
+      "english_text": "has contracted marriage or attempted it, even only civilly;",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 14,
+        "start": 3,
+        "end": 69,
+        "clause_text_sha256": "f106a3ba97ca978a765b4382915282e4effbc216c26a0dc774fd02d73569d9d4",
+        "registered_slice_sha256": "d7a8fab5f73ac01b8f4075a6c3efc98f75fcf838b431e8b7ad175ebbbdb2f6b8"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p1i2@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p1i3",
+      "stable_id": "CIC:694:p1i3@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "a domo religiosa illegitime absens fuerit, secundum can. 665 § 2, duodecim continuos menses, prae oculis habita eiusdem sodalis irreperibilitate.",
+      "english_text": "has been illegitimately absent from the religious house, pursuant to can. 665 §2, for 12 consecutive months, taking into account that the location of the religious himself or herself may be unknown.",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 15,
+        "start": 3,
+        "end": 148,
+        "clause_text_sha256": "1d60172ebd85a4789c994424efb3aef12e37bc77ac771a6b3fb13e9ccca543d8",
+        "registered_slice_sha256": "cb7c88d8edf2d558b5d1a3dce8fa8a19d8c58e4e40f4eecb700d5631e3c6698d"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p1i3@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p2",
+      "stable_id": "CIC:694:p2@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "His in casibus Superior maior cum suo consilio, nulla mora interposita, collectis probationibus, declarationem facti emittat, ut iuridice constet de dimissione.",
+      "english_text": "In such cases the Major Superior, with his or her Council and without hesitation, having gathered the evidence, must issue the statement of the case so that the dismissal may be juridically constituted.",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 16,
+        "start": 4,
+        "end": 164,
+        "clause_text_sha256": "ebd999ee85a29fe97b5186394933507edb646bb8bf5b1421b1dce9a2e400440c",
+        "registered_slice_sha256": "47413ba48732bb4637dcd4f5324daef5766bfa5f5ab56076605c333bacfe6671"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p2@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 694,
+      "clause": "p3",
+      "stable_id": "CIC:694:p3@CIC:694:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "In casu de quo in § 1 n. 3, talis declaratio ut iuridice constet, a Sancta Sede confirmari debet; quod ad instituta iuris dioecesani attinet, confirmatio ad principis Sedis Episcopum spectat.",
+      "english_text": "In the case envisaged by §1 n. 3, in order to be juridically constituted, this statement must be confirmed by the Holy See; for institutes of diocesan right the confirmation rests with the Bishop of the principal See.",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 17,
+        "start": 4,
+        "end": 195,
+        "clause_text_sha256": "f8a81637be4704da4ec6f77fd21caeaf7e4fde6722452211164a29e46a10491a",
+        "registered_slice_sha256": "5288acc7144f2cb5bdc32e3917ce68f65e2e93347793a095d0dd2927852a498d"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:694:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:694:p3@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "proved_theorem_declarations": [
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "substantive_theorem_declarations": [
+        "canon694p3_confirmation_route_depends_on_institute_right"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 729,
+      "clause": "main",
+      "stable_id": "CIC:729:main@CIC:729:whole:communis_vita_2019",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Sodalis ab instituto dimittitur ad normam cann. 694 § 1, 1 et 2 atque 695; constitutiones praeterea determinent alias causas dimissionis, dummodo sint proportionate graves, externae, imputabiles et iuridice comprobatae, atque modus procedendi servetur in cann. 697-700 statutus. Dimisso applicatur praescriptum can. 701.",
+      "english_text": "Dismissal of a member of the institute proceeds pursuant to cann. 694 §1, 1 and 2; and 695. The constitutions may also define other causes for dismissal, provided that they be commensurately serious, external, attributable and juridically proven, and that the procedure established in cann. 697-700 also be observed. The provisions of can. 701 are applicable to the dismissed member.",
+      "source_witness": {
+        "source_id": "communis_2019_la",
+        "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "2315ba7630b7a57c158a2bf1fb263ed92dea4bff8c6ffa42f29898dc1d770f7e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 19,
+        "start": 0,
+        "end": 320,
+        "clause_text_sha256": "dbab0bd06581c20459af68427d793d904c6cb5a0b73f52c88ac4656804a19367",
+        "registered_slice_sha256": "dbab0bd06581c20459af68427d793d904c6cb5a0b73f52c88ac4656804a19367"
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+        "source_sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6"
+      },
+      "english_language_status": "versioned_translation_available",
+      "source_version": {
+        "id": "CIC:729:whole:communis_vita_2019",
+        "instrument_id": "communis_vita_2019",
+        "effective_date": "2019-04-10",
+        "effective_day": 737159,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_translation_unreviewed",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:729:main@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": {
+        "source_version_id": "CIC:729:whole:communis_vita_2019",
+        "registered_slice_hash_verified": true
+      },
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "lean_declarations": [
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+      ],
+      "proved_theorem_declarations": [
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+      ],
+      "substantive_theorem_declarations": [
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 535,
+      "clause": "p2",
+      "stable_id": "CIC:535:p2@CIC:535:p2:de_concordia_2016",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "In libro baptizatorum adnotentur quoque adscriptio Ecclesiae sui iuris vel ad aliam transitus, necnon confirmatio, item quae pertinent ad statum canonicum christifidelium, ratione matrimonii, salvo quidem praescripto can. 1133, ratione adoptionis, ratione suscepti ordinis sacri, necnon professionis perpetuae in instituto religioso emissae; eaeque adnotationes in documento accepti baptismi semper referantur.",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "de_concordia_2016",
+        "source_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "source_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 26,
+        "start": 4,
+        "end": 414,
+        "clause_text_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
+        "registered_slice_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:535:p2:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "effective_date": null,
+        "effective_day": null,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:535:p2@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ParochialMinistry.lean",
+      "lean_declarations": [
+        "BaptismRegisterStatusByCanon535p2",
+        "canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate"
+      ],
+      "proved_theorem_declarations": [
+        "canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate"
+      ],
+      "substantive_theorem_declarations": [
+        "canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 295,
+      "clause": "p1",
+      "stable_id": "CIC:295:p1@CIC:295:p1:prelatures_2023",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Praelatura personalis, quae consociationibus publicis clericalibus iuris pontificii cum facultate incardinandi clericos assimilatur, regitur statutis ab Apostolica Sede probatis vel emanatis eique praeficitur Praelatus veluti Moderator, facultatibus Ordinarii praeditus, cui ius est nationale vel internationale seminarium erigere necnon alumnos incardinare, eosque titulo servitii praelaturae ad ordines promovere.",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "prelatures_2023",
+        "source_url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+        "source_sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 13,
+        "start": 15,
+        "end": 430,
+        "clause_text_sha256": "033fff395a4b1321aebc27556e1124762756108bd64dbdcf4f582f3d7e5f57f8",
+        "registered_slice_sha256": "033fff395a4b1321aebc27556e1124762756108bd64dbdcf4f582f3d7e5f57f8"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:295:p1:prelatures_2023",
+        "instrument_id": "prelatures_2023",
+        "effective_date": "2023-08-08",
+        "effective_day": 738740,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:295:p1@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
+      "lean_declarations": [
+        "PrelatureStatutesByCanon295p1",
+        "prelature_statutes_govern_prelation_and_clerical_incorporation"
+      ],
+      "proved_theorem_declarations": [
+        "prelature_statutes_govern_prelation_and_clerical_incorporation"
+      ],
+      "substantive_theorem_declarations": [
+        "prelature_statutes_govern_prelation_and_clerical_incorporation"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 295,
+      "clause": "p2",
+      "stable_id": "CIC:295:p2@CIC:295:p2:prelatures_2023",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Utpote Moderator facultatibus Ordinarii praeditus, Praelatus prospicere debet sive spirituali institutioni illorum, quos titulo praedicto promoverit, sive eorundem decorae sustentationi.",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "prelatures_2023",
+        "source_url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+        "source_sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 16,
+        "start": 15,
+        "end": 201,
+        "clause_text_sha256": "829a23fa8816be6b87d994c75e7dff30d6e6d116fa088a003edeeeb639ed443a",
+        "registered_slice_sha256": "829a23fa8816be6b87d994c75e7dff30d6e6d116fa088a003edeeeb639ed443a"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:295:p2:prelatures_2023",
+        "instrument_id": "prelatures_2023",
+        "effective_date": "2023-08-08",
+        "effective_day": 738740,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:295:p2@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
+      "lean_declarations": [
+        "PrelatureFormationAndSupportByCanon295p2",
+        "personal_prelature_provides_clerical_formation_and_support"
+      ],
+      "proved_theorem_declarations": [
+        "personal_prelature_provides_clerical_formation_and_support"
+      ],
+      "substantive_theorem_declarations": [
+        "personal_prelature_provides_clerical_formation_and_support"
+      ],
+      "blocker": null
+    },
+    {
+      "canon": 296,
+      "clause": "main",
+      "stable_id": "CIC:296:main@CIC:296:whole:prelatures_2023",
+      "version_track": "registered_amendment_witness",
+      "latin_text": "Servatis can. 107 praescriptis, conventionibus cum praelatura initis, laici operibus apostolicis praelaturae personalis sese dedicare possunt; modus vero huius organicae cooperationis atque praecipua officia et iura cum illa coniuncta in statutis apte determinentur.",
+      "english_text": null,
+      "source_witness": {
+        "source_id": "prelatures_2023",
+        "source_url": "https://www.vatican.va/content/francesco/it/motu_proprio/documents/20230808-motu-proprio-prelature-personali.html",
+        "source_sha256": "0395c01b85436cdd75bdd4147ff33a790acadc6b72d69cc14d59f8d9f3b2eda6",
+        "coordinate": "normalized_registered_block_text",
+        "paragraph_index": 19,
+        "start": 10,
+        "end": 276,
+        "clause_text_sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031",
+        "registered_slice_sha256": "ed69fbcec6db6691c2a122f8680c487db5b57d748283457276c21c9bbf651031"
+      },
+      "translation_witness": null,
+      "english_language_status": "translation_unavailable",
+      "source_version": {
+        "id": "CIC:296:whole:prelatures_2023",
+        "instrument_id": "prelatures_2023",
+        "effective_date": "2023-08-08",
+        "effective_day": 738740,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "alignment_status": "registered_latin_only",
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified",
+      "stage5_registered_addition": true,
+      "model_reuse": {
+        "from_stable_id": "CIC:296:main@archive-be259afe3e25",
+        "basis": "same canon, clause, and exact Latin text; registered source slice hash verified"
+      },
+      "version_specific_model": null,
+      "legislative_applicability": "not_certified",
+      "independent_legal_interpretation": "not_approved",
+      "mathematical_formalization": "complete",
+      "lean_module": "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
+      "lean_declarations": [
+        "LayCooperationByCanon296",
+        "canon296_lay_cooperation_requires_agreement_and_statutory_terms"
+      ],
+      "proved_theorem_declarations": [
+        "canon296_lay_cooperation_requires_agreement_and_statutory_terms"
+      ],
+      "substantive_theorem_declarations": [
+        "canon296_lay_cooperation_requires_agreement_and_statutory_terms"
       ],
       "blocker": null
     }

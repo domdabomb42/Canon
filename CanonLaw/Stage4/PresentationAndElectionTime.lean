@@ -166,6 +166,27 @@ def RenunciationOrDeathReplacementByCanon161p2
     c.replacementAt.tick ≤
       (c.presentation.deadlines.monthAfter notice).tick
 
+theorem renunciation_or_death_replacement_stays_within_notice_month
+    (c : ReplacementCase)
+    (replacement : RenunciationOrDeathReplacementByCanon161p2 c) :
+    ∃ notice, c.noticeOfRenunciationOrDeathAt = some notice ∧
+      notice.tick ≤ c.replacementAt.tick ∧
+      c.replacementAt.tick ≤
+        (c.presentation.deadlines.monthAfter notice).tick := by
+  rcases replacement with ⟨notice, recorded, _, afterNotice, withinMonth⟩
+  exact ⟨notice, recorded, afterNotice, withinMonth⟩
+
+theorem replacement_after_known_notice_month_is_unavailable
+    (c : ReplacementCase) (notice : Instant)
+    (recorded : c.noticeOfRenunciationOrDeathAt = some notice)
+    (late : (c.presentation.deadlines.monthAfter notice).tick < c.replacementAt.tick) :
+    ¬ RenunciationOrDeathReplacementByCanon161p2 c := by
+  intro replacement
+  rcases replacement with ⟨other, otherRecorded, _, _, withinMonth⟩
+  have same : other = notice := Option.some.inj (otherRecorded.symm.trans recorded)
+  subst other
+  exact (Nat.not_le_of_gt late) withinMonth
+
 theorem second_unsuitability_exhausts_canon161p1_replacement
     (c : ReplacementCase) (_second : c.secondUnsuitable) :
     ¬ (FirstReplacementByCanon161p1 c ∧ ¬ c.secondUnsuitable) := by

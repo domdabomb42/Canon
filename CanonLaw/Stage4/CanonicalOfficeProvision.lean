@@ -162,6 +162,20 @@ theorem election_without_confirmation_and_acceptance_not_complete
   | simpleElectionAcceptance _ accept _ _ _ _ _ accepted _ _ _ =>
       exact noAcceptance accept accepted
 
+theorem identified_simple_election_and_acceptance_completes_canon147_route
+    (c : ProvisionEvents) (elect accept : ActId)
+    (electTime acceptTime : Instant)
+    (route : c.provision.route = .simpleElectionAndAcceptance)
+    (noConfirmation : c.noConfirmationRequired c.provision.office.identity)
+    (election : c.election elect c.provision.office.identity c.provision.candidate)
+    (acceptance : c.acceptance accept c.provision.candidate)
+    (electAt : c.occurredAt elect electTime)
+    (acceptAt : c.occurredAt accept acceptTime)
+    (order : electTime.tick ≤ acceptTime.tick) :
+    CompletedRouteByCanon147 c :=
+  .simpleElectionAcceptance elect accept electTime acceptTime route
+    noConfirmation election acceptance electAt acceptAt order
+
 theorem no_canonical_route_no_canon146_acquisition_prerequisite
     (c : ProvisionEvents) (noRoute : ¬ CompletedRouteByCanon147 c) :
     ¬ Canon146AcquisitionPrerequisites c := by

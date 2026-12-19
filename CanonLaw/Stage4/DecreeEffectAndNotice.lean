@@ -87,4 +87,43 @@ theorem unrelated_document_does_not_satisfy_canon54
   rcases ready with ⟨_, _, _, _, ⟨document, _, related, _⟩, _⟩
   exact noneForDecree document related
 
+inductive IdentifiedEnforcementWitnessByCanon54p2 (c : DecreeNoticeCase)
+    (enforcementTime : Instant) : Prop where
+  | documented (effectTime noticeTime : Instant) (document : String) :
+      EffectAtByCanon54p1 c effectTime →
+      effectTime.tick ≤ enforcementTime.tick →
+      c.legitimateDocument document →
+      c.documentOf document c.decree.act.identity →
+      c.notifiedByDocument document c.addressee noticeTime →
+      noticeTime.tick ≤ enforcementTime.tick →
+      IdentifiedEnforcementWitnessByCanon54p2 c enforcementTime
+
+theorem identified_effect_and_related_document_supply_canon54_enforcement_prerequisites
+    (c : DecreeNoticeCase) (enforcementTime effectTime noticeTime : Instant)
+    (document : String)
+    (effect : EffectAtByCanon54p1 c effectTime)
+    (effectBefore : effectTime.tick ≤ enforcementTime.tick)
+    (legitimate : c.legitimateDocument document)
+    (related : c.documentOf document c.decree.act.identity)
+    (notified : c.notifiedByDocument document c.addressee noticeTime)
+    (noticeBefore : noticeTime.tick ≤ enforcementTime.tick) :
+    IdentifiedEnforcementWitnessByCanon54p2 c enforcementTime :=
+  .documented effectTime noticeTime document effect effectBefore
+    legitimate related notified noticeBefore
+
+theorem identified_canon54_enforcement_witness_matches_existential_prerequisites
+    (c : DecreeNoticeCase) (time : Instant) :
+    IdentifiedEnforcementWitnessByCanon54p2 c time ↔
+      Canon54EnforcementPrerequisites c time := by
+  constructor
+  · intro witness
+    cases witness with
+    | documented effectTime noticeTime document effect effectBefore legitimate related notified noticeBefore =>
+        exact ⟨effectTime, effect, effectBefore, noticeTime,
+          ⟨document, legitimate, related, notified⟩, noticeBefore⟩
+  · rintro ⟨effectTime, effect, effectBefore, noticeTime,
+      ⟨document, legitimate, related, notified⟩, noticeBefore⟩
+    exact .documented effectTime noticeTime document effect effectBefore
+      legitimate related notified noticeBefore
+
 end CanonLaw.Stage4.DecreeEffectAndNotice

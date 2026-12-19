@@ -27,27 +27,17 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             self.assertFalse({p["id"] for p in source["clauses"]} -
                              {p["provision"] for p in row["provisions"]})
 
-    def test_unresolved_source_gaps_are_not_marked_integrated(self):
+    def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
         self.assertTrue(all(not r["fully_integrated"] for r in rows))
         self.assertTrue(all(not p["fully_integrated"] for r in rows for p in r["provisions"]))
         gaps = [(r["canon"], p) for r in rows for p in r["provisions"]
                 if not p["mechanically_assessed"]]
-        self.assertGreater(len(gaps), 0)
-        self.assertTrue(all("exact_latin_clause_witness_missing" in p["unresolved_applicability"]
-                            for _, p in gaps))
-        self.assertEqual(len(gaps), 10)
-        self.assertTrue(all(p["latin_gap_review"] and
-                            not p["latin_gap_review"]["exact_clause_span_certified"]
-                            for _, p in gaps))
-        self.assertEqual({p["latin_gap_review"]["reason"] for _, p in gaps}, {
-            "amendment_not_on_archive_page",
-            "unmarked_number_joined_to_previous_item",
-            "subdivision_absent_from_2015_replacement",
-        })
+        self.assertEqual(gaps, [])
         self.assertEqual(self.state["book4_7_revisit"]["4"]["stage4_complete"], 741)
-        self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_complete"], 208)
-        self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_pending"], 578)
+        self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_complete"], 786)
+        self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_pending"], 0)
+        self.assertFalse(self.state["book4_7_revisit"]["7"]["stage5_law_in_force_certified"])
         self.assertEqual(len(self.state["book4_7_revisit"]["7"]["merged_parallel_modules"]), 7)
         self.assertEqual(self.state["book4_7_revisit"]["7"]["merged_proof_evidence"], {
             "merged_locally_reviewed_pending_central_mapping": 567,
@@ -55,15 +45,16 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             "merged_candidate_adequacy_review_pending": 5,
         })
         book7 = [p for r in rows if r["book"] == 7 for p in r["provisions"]]
-        self.assertEqual(sum(p.get("merged_stage4_proof", {}).get(
-            "source_span_recovered_in_focused_test", False) for p in book7), 3)
+        self.assertTrue(all(any(p["provision"] == clause and
+                                p["stable_id"].startswith(f"CIC:{canon}:{clause}@archive-") and
+                                p["stage4_formalization_status"] == "complete"
+                                for p in self.state["records"][canon - 1]["provisions"])
+                            for canon, clause in ((1572, "maini4"), (1622, "maini6"), (1641, "maini4"))))
         self.assertTrue(all(p.get("merged_stage4_proof") or
                             p["stage4_formalization_status"] == "complete"
                             for p in book7))
-        self.assertTrue(all("stage4_coverage_mapping_pending" in
-                            p["unresolved_applicability"]
-                            for r in rows if r["book"] == 7 for p in r["provisions"]
-                            if p["stage4_formalization_status"] != "complete"))
+        self.assertFalse(any("stage4_coverage_mapping_pending" in p["unresolved_applicability"]
+                             for r in rows if r["book"] == 7 for p in r["provisions"]))
 
     def test_focused_book_iv_vii_links_are_partial_and_source_specific(self):
         for canon, clause, version_id in (
@@ -95,6 +86,57 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertFalse(new["law_in_force_certified"])
         self.assertEqual(sum(p["stage5_status"].startswith("partially")
                              for p in row["provisions"]), 2)
+
+    def test_stage4_sync_preserves_distinct_applicability_status(self):
+        self.assertEqual(self.state["stage4_coverage_sync"]["identities"], 3770)
+        self.assertFalse(self.state["stage4_coverage_sync"]["legal_applicability_certified"])
+        migration = self.state["book6_historical_source_migration"]
+        self.assertEqual(migration["misidentified_live_page_identities_removed"], 261)
+        self.assertEqual(migration["original_1983_AAS_OCR_identities_added"], 201)
+        self.assertFalse(migration["visual_transcription_collation_complete"])
+        book6 = [p for record in self.state["records"][1310:1399]
+                 for p in record["provisions"]]
+        self.assertEqual(len(book6), 462)
+        self.assertFalse(any("@archive-8a85a5ec741d" in p["stable_id"] for p in book6))
+        self.assertIn("CIC:1311:main@1983-aas-85cd71a9fcf1",
+                      {p["stable_id"] for p in book6})
+        original = [p for p in book6 if "@1983-aas-" in p["stable_id"]]
+        self.assertEqual(len(original), 201)
+        self.assertTrue(all(p["source"]["english_url"] is None for p in original))
+        self.assertEqual({r["stable_id"] for r in self.state["book6_historical_OCR_corrections"]}, {
+            "CIC:1358:p2@1983-aas-85cd71a9fcf1",
+            "CIC:1372:main@1983-aas-85cd71a9fcf1",
+            "CIC:1390:p1@1983-aas-85cd71a9fcf1",
+            "CIC:1323:maini4@1983-aas-85cd71a9fcf1",
+            "CIC:1326:p1i3@1983-aas-85cd71a9fcf1",
+            "CIC:1327:main@1983-aas-85cd71a9fcf1",
+            "CIC:1342:p3@1983-aas-85cd71a9fcf1",
+            "CIC:1379:main@1983-aas-85cd71a9fcf1",
+        })
+        for canon, clause, version in (
+            (295, "p1", "CIC:295:p1:prelatures_2023"),
+            (295, "p2", "CIC:295:p2:prelatures_2023"),
+            (296, "main", "CIC:296:whole:prelatures_2023"),
+            (535, "p2", "CIC:535:p2:de_concordia_2016"),
+        ):
+            rows = [p for p in self.state["records"][canon - 1]["provisions"]
+                    if p["provision"] == clause and
+                    (p.get("legislative_version") or {}).get("id") == version]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["stage4_formalization_status"], "complete")
+            self.assertFalse(rows[0]["fully_integrated"])
+        election = next(p for p in self.state["records"][174]["provisions"]
+                        if p["provision"] == "maini2")
+        self.assertEqual(election["stage4_formalization_status"], "complete")
+        self.assertIn("CanonLaw.Stage4.ElectionCompromise.unmet_lawful_condition_returns_electoral_right",
+                      election["stage4_theorems"])
+        universal_scope = next(p for p in self.state["records"][11]["provisions"]
+                               if p["provision"] == "p1")
+        self.assertEqual(universal_scope["stage4_formalization_status"], "complete")
+        self.assertIn(
+            "CanonLaw.Stage4.TerritorialLawScope.universal_law_binds_its_intended_subject_where_in_force",
+            universal_scope["stage4_theorems"])
+        self.assertFalse(universal_scope["fully_integrated"])
 
     def test_checkpoint_sequence_and_book_percentages(self):
         checkpoints = self.state["checkpoints"]
