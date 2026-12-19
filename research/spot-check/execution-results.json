@@ -1,0 +1,53 @@
+{
+  "test_and_build_runs": [
+    {
+      "command": "python -m unittest tests.test_stage5_applicability_review tests.test_stage7_integration",
+      "exit_code": 1,
+      "passed": false,
+      "note": "Initial module-style invocation failed because tests is not an importable package; rerun with unittest discovery succeeded."
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_stage5_applicability_review.py",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_stage7_integration.py",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "python -m unittest research.stage8.test_engine",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 28
+    },
+    {
+      "command": "lake env lean CanonLaw/Stage5/ApplicabilityTests.lean",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "lake build CanonLaw.Stage7.PenalIntegration CanonLaw.Stage7.ExecutionPrescriptionIntegration CanonLaw.Stage7.MarriageRegisterIntegration CanonLaw.Stage7.PiousGoodsIntegration CanonLaw.Stage7.ConfirmationRegisterIntegration",
+      "exit_code": 0,
+      "passed": true,
+      "jobs": 24
+    },
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "passed": true,
+      "jobs": 1986,
+      "note": "Build completed successfully; Lean linter warnings were emitted."
+    },
+    {
+      "command": "python research/spot-check/verify_spotcheck.py",
+      "exit_code": 0,
+      "passed": true,
+      "note": "16 frozen hashes verified; sample and audit checks passed, including 13 confirmed Stage 5 English-only rows and 321 synthetic Z3 comparisons."
+    }
+  ],
+  "audit_verifier_passed": true
+}

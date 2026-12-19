@@ -1,0 +1,3758 @@
+{
+  "schema_version": 1,
+  "sampling_manifest": "sample-manifest.json",
+  "created_utc": "2026-12-19T16:23:19.657879+00:00",
+  "items": [
+    {
+      "audit_id": "CIC:449:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 449,
+      "provision": "p1",
+      "stable_id": "CIC:449:p1@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "2bdb27732e016591d857a3d30b1715442478064a9c6c7951d8b612671e50ae49",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "2bdb27732e016591d857a3d30b1715442478064a9c6c7951d8b612671e50ae49",
+      "latin_text": "Unius supremae Ecclesiae auctoritatis est, auditis quorum interest Episcopis, Episcoporum conferentias erigere, supprimere aut innovare.",
+      "english_text": "It is only for the supreme authority of the Church to erect, suppress, or alter conferences of bishops, after having heard the bishops concerned.",
+      "latin_source_span": {
+        "start": 108621,
+        "end": 108860,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1207:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1207,
+      "provision": "main",
+      "stable_id": "CIC:1207:main@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "c8efa0c0d9eba3eaa36ae7bc6a9d4a653fb282a4d8cba592a8539f35f59db7e8",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1205-1243_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "c8efa0c0d9eba3eaa36ae7bc6a9d4a653fb282a4d8cba592a8539f35f59db7e8",
+      "latin_text": "Loca sacra benedicuntur ab Ordinario; benedictio tamen ecclesiarum reservatur Episcopo dioecesano; uterque vero potest alium sacerdotem ad hoc delegare.",
+      "english_text": "Sacred places are blessed by the ordinary; the blessing of churches, however, is reserved to the diocesan bishop. Either of them, moreover, can delegate another priest for this purpose.",
+      "latin_source_span": {
+        "start": 119691,
+        "end": 119856,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "dioecesano"
+        ],
+        "authority": [
+          "Ordinario",
+          "Episcopo"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1049:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1049,
+      "provision": "p2",
+      "stable_id": "CIC:1049:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "7950c888bb246c7d7503f54ee9ed0436179bc16f00240c018a3ab606ac71a8d6",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "7950c888bb246c7d7503f54ee9ed0436179bc16f00240c018a3ab606ac71a8d6",
+      "latin_text": "Si agatur de irregularitate ex voluntario homicidio aut ex procurato abortu, etiam numerus delictorum ad validitatem dispensationis exprimendus est.",
+      "english_text": "If it is a question of the irregularity from voluntary homicide or a procured abortion, the number of the delicts also must be mentioned for the validity of the dispensation.",
+      "latin_source_span": {
+        "start": 69248,
+        "end": 69861,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "dispensationis"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:63:p3@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 63,
+      "provision": "p3",
+      "stable_id": "CIC:63:p3@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "fa376ebbc870de01ff6a4167d501a7f04d4a05bb0aa12a404637ed597829f46d",
+      "latin_text": "Causa motiva in rescriptis quorum nullus est exsecutor, vera sit oportet tempore quo rescriptum datum est; in ceteris, tempore exsecutionis.",
+      "english_text": "The motivating reason in rescripts for which there is no executor must be true at the time when the rescript is given; in others, at the time of execution.",
+      "latin_source_span": {
+        "start": 16515,
+        "end": 17031,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "tempore",
+          "tempore"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1394:p2@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1394,
+      "provision": "p2",
+      "stable_id": "CIC:1394:p2@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "afa7ed67bb94265b09b49189f91e4b1e7506bec0eb893574c6b69a26fc88705a",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "afa7ed67bb94265b09b49189f91e4b1e7506bec0eb893574c6b69a26fc88705a",
+      "latin_text": "Religiosus a votis perpetuis, qui non sit clericus, matrimonium etiam civiliter tantum attentans, in interdictum latae sententiae incurrit, firmo praescripto can. 694, § 1, n. 2.",
+      "english_text": "Without prejudice to the provisions of can. 694 § 1 n. 2, a religious in perpetual vows who is not a cleric but who attempts marriage, even if only civilly, incurs a latae sententiae interdict.",
+      "latin_source_span": {
+        "start": 38052,
+        "end": 38552,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1363,
+      "provision": "p1",
+      "stable_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "latin_text": "Si intra terminos de quibus in can. 1362, ex die quo sententia condemnatoria in rem iudicatam transierit computandos, non sit reo notificatum exsecutorium iudicis decretum de quo in can. 1651, actio ad poenam exsequendam praescriptione extinguitur.",
+      "english_text": "An action to execute a penalty is extinguished by prescription if the judge’s decree of execution mentioned in can. 1651 was not notified to the offender within the periods mentioned in can. 1362; these periods are to be reckoned from the day the condemnatory judgement became an adjudged matter.",
+      "latin_source_span": {
+        "start": 26537,
+        "end": 26891,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "intra",
+          "die"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1345,
+      "provision": "main",
+      "stable_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "995a1771d5bcc7390c3e095629d005b259af9f4935e42688d8f9ee797221f85f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "995a1771d5bcc7390c3e095629d005b259af9f4935e42688d8f9ee797221f85f",
+      "latin_text": "Quoties delinquens vel usum rationis imperfectum tantum habuerit, vel delictum ex necessitate vel gravi metu aut passionis aestu vel, salvo praescripto can. 1326, § 1, n. 4, in ebrietate aliave simili mentis perturbatione patraverit, iudex potest etiam a qualibet punitione irroganda abstinere, si censeat aliter posse melius consuli eius emendationi; reus tamen puniri debet si aliter ad iustitiam restituendam, et scandalum forte illatum reparandum provideri non possit.",
+      "english_text": "Whenever the offender had only an imperfect use of reason, or committed the offence out of necessity or grave fear or in the heat of passion or, without prejudice to the provision of can. 1326 § 1 n. 4, with a mind disturbed by drunkenness or a similar cause, the judge can refrain from inflicting any punishment if he considers that the person’s reform may be better accomplished in some other way; the offender, however, must be punished if there is no other way to provide for the restoration of justice and the repair of any scandal that may have been caused.",
+      "latin_source_span": {
+        "start": 18883,
+        "end": 19368,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "salvo"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1345:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1279:p1@archive-3a448a0dce8d",
+      "category": "random",
+      "book": 5,
+      "canon": 1279,
+      "provision": "p1",
+      "stable_id": "CIC:1279:p1@archive-3a448a0dce8d",
+      "version_track": "archived_edition_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "1e0b64d7887ec7821c507dfe1e71e7101740f62274f9aa7c32926470233d9cb2",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "latin_excerpt_sha256": "1e0b64d7887ec7821c507dfe1e71e7101740f62274f9aa7c32926470233d9cb2",
+      "latin_text": "Administratio bonorum ecclesiasticorum ei competit, qui immediate regit personam ad quam eadem bona pertinent, nisi aliud ferant ius particulare, statuta aut legitima consuetudo, et salvo iure Ordinarii interveniendi in casu neglegentiae administratoris.",
+      "english_text": "The administration of ecclesiastical goods pertains to the one who immediately governs the person to which the goods belong unless particular law, statutes, or legitimate custom determine otherwise and without prejudice to the right of the ordinary to intervene in case of negligence by an administrator.",
+      "latin_source_span": {
+        "start": 8195,
+        "end": 8740,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "Ordinarii"
+        ],
+        "exception_or_dispensation": [
+          "nisi",
+          "salvo"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:632:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 632,
+      "provision": "main",
+      "stable_id": "CIC:632:main@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "e8f4c40ce0b42db61648ba3d465afc5a821890c88bf19a740f82992aad108e30",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "e8f4c40ce0b42db61648ba3d465afc5a821890c88bf19a740f82992aad108e30",
+      "latin_text": "Ius proprium accurate determinet quae pertineant ad alia instituti capitula et ad alias coadunationes, nempe ad eorum naturam, auctoritatem, compositionem, modum procedendi et tempus celebrationis.",
+      "english_text": "Proper law is to determine accurately what is to pertain to other chapters of the institute and to other similar assemblies, namely, what pertains to their nature, authority, composition, way of proceeding and time of celebration.",
+      "latin_source_span": {
+        "start": 183321,
+        "end": 183530,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1190:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1190,
+      "provision": "p2",
+      "stable_id": "CIC:1190:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "6329a14c4581ea39320aad021674b9c56a41d184ccc38c48915c1e8c8f3777a0",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "6329a14c4581ea39320aad021674b9c56a41d184ccc38c48915c1e8c8f3777a0",
+      "latin_text": "Insignes reliquiae itemque aliae, quae magna populi veneratione honorantur, nequeunt quoquo modo valide alienari neque perpetuo transferri sine Apostolicae Sedis licentia.",
+      "english_text": "Relics of great significance and other relics honored with great reverence by the people cannot be alienated validly in any manner or transferred permanently without the permission of the Apostolic See.",
+      "latin_source_span": {
+        "start": 115359,
+        "end": 115700,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "Apostolicae Sedis",
+          "licentia"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:514:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 514,
+      "provision": "p2",
+      "stable_id": "CIC:514:p2@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "f41561e8d832d795a65be24a99443f3b59fbb62653db216099b3713ae7c8ce0e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "f41561e8d832d795a65be24a99443f3b59fbb62653db216099b3713ae7c8ce0e",
+      "latin_text": "Saltem semel in anno convocetur.",
+      "english_text": "The pastoral council is to be convoked at least once a year.",
+      "latin_source_span": {
+        "start": 136107,
+        "end": 136399,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:639:p4@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 639,
+      "provision": "p4",
+      "stable_id": "CIC:639:p4@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+      "latin_text": "Firmum tamen esto, contra eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem instituti.",
+      "english_text": "It is a fixed rule, however, that an action can always be brought against one who has profited from the contract entered into.",
+      "latin_source_span": {
+        "start": 186441,
+        "end": 187212,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:934:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 934,
+      "provision": "p2",
+      "stable_id": "CIC:934:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "f43ce44b219760e37120c52f3d0f938ad5961871000f909524adc60cc1ef3062",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "f43ce44b219760e37120c52f3d0f938ad5961871000f909524adc60cc1ef3062",
+      "latin_text": "In locis sacris ubi sanctissima Eucharistia asservatur, adesse semper debet qui eius curam habeat et, quantum fieri potest, sacerdos saltem bis in mense Missam ibi celebret.",
+      "english_text": "In sacred places where the Most Holy Eucharist is reserved, there must always be someone responsible for it and, insofar as possible, a priest is to celebrate Mass there at least twice a month.",
+      "latin_source_span": {
+        "start": 33046,
+        "end": 33577,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "mense"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:277:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 277,
+      "provision": "p1",
+      "stable_id": "CIC:277:p1@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "779e50e8ba179fbfda54ce0d1666e53ad0da78e754bafccfada5c968d835d28b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "779e50e8ba179fbfda54ce0d1666e53ad0da78e754bafccfada5c968d835d28b",
+      "latin_text": "Clerici obligatione tenentur servandi perfectam perpetuamque propter Regnum coelorum continentiam, ideoque ad coelibatum adstringuntur, quod est peculiare Dei donum, quo quidem sacri ministri indiviso corde Christo facilius adhaerere possunt atque Dei hominumque servitio liberius sese dedicare valent.",
+      "english_text": "Clerics are obliged to observe perfect and perpetual continence for the sake of the kingdom of heaven and therefore are bound to celibacy which is a special gift of God by which sacred ministers can adhere more easily to Christ with an undivided heart and are able to dedicate themselves more freely to the service of God and humanity.",
+      "latin_source_span": {
+        "start": 32703,
+        "end": 33371,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1158:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1158,
+      "provision": "p2",
+      "stable_id": "CIC:1158:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "44feae295f4c685f82c3346e40fd1d6d40a90f2c45cbc4106bbc8021ee6d21ea",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "44feae295f4c685f82c3346e40fd1d6d40a90f2c45cbc4106bbc8021ee6d21ea",
+      "latin_text": "Si impedimentum probari nequeat, satis est ut consensus renovetur privatim et secreto, et quidem a parte impedimenti conscia, dummodo altera in consensu praestito perseveret, aut ab utraque parte, si impedimentum sit utrique parti notum.",
+      "english_text": "If the impediment cannot be proven, it is sufficient that the party conscious of the impediment renews the consent privately and in secret, provided that the other perseveres in the consent offered; if the impediment is known to both parties, both are to renew the consent.",
+      "latin_source_span": {
+        "start": 105912,
+        "end": 106294,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "consensu"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:364:maini2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 364,
+      "provision": "maini2",
+      "stable_id": "CIC:364:maini2@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "865d1534c0b3012dc3ccfb0269bd53bb32a396fb8bf3d2b147c9d086b3507c66",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "865d1534c0b3012dc3ccfb0269bd53bb32a396fb8bf3d2b147c9d086b3507c66",
+      "latin_text": "Episcopis actione et consilio adesse, integro quidem manente eorundem legitimae potestatis exercitio;",
+      "english_text": "to assist bishops by action and counsel while leaving intact the exercise of their legitimate power;",
+      "latin_source_span": {
+        "start": 70188,
+        "end": 71504,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1665:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1665,
+      "provision": "main",
+      "stable_id": "CIC:1665:main@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "b4e11a6cca99ea3def13eebc9f9993410107db70c88e0e210b467a58a45c408a",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "b4e11a6cca99ea3def13eebc9f9993410107db70c88e0e210b467a58a45c408a",
+      "latin_text": "Probationes, quae non sint in petitione vel responsione allatae aut petitae, potest iudex admittere tantum ad normam can. 1452; postquam autem vel unus testis auditus est, iudex potest tantummodo ad normam can. 1600 novas probationes decernere.",
+      "english_text": "The judge can admit proofs which are not brought forth or sought in the petition or response only according to the norm of can. 1452. After even one witness has been heard, however, the judge can only decide about new proofs according to the norm of can. 1600.",
+      "latin_source_span": {
+        "start": 85606,
+        "end": 85863,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1061:p3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1061,
+      "provision": "p3",
+      "stable_id": "CIC:1061:p3@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "6c11d83a1e73af2500afe9bbba9dbee5eb1d331364338b5ae2f8cf54259e7c16",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "6c11d83a1e73af2500afe9bbba9dbee5eb1d331364338b5ae2f8cf54259e7c16",
+      "latin_text": "Matrimonium invalidum dicitur putativum, si bona fide ab una saltem parte celebratum fuerit, donec utraque pars de eiusdem nullitate certa evadat.",
+      "english_text": "An invalid marriage is called putative if at least one party celebrated it in good faith, until both parties become certain of its nullity.",
+      "latin_source_span": {
+        "start": 74122,
+        "end": 74674,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "donec"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1057:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1057,
+      "provision": "p2",
+      "stable_id": "CIC:1057:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "7cfc0bfbeaf03473e07c82a3d5767dc950919d3ad46cfe5022260e065d3ecf52",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "7cfc0bfbeaf03473e07c82a3d5767dc950919d3ad46cfe5022260e065d3ecf52",
+      "latin_text": "Consensus matrimonialis est actus voluntatis, quo vir et mulier foedere irrevocabili sese mutuo tradunt et accipiunt ad constituendum matrimonium.",
+      "english_text": "Matrimonial consent is an act of the will by which a man and a woman mutually give and accept each other through an irrevocable covenant in order to establish marriage.",
+      "latin_source_span": {
+        "start": 73415,
+        "end": 73714,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1170:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1170,
+      "provision": "main",
+      "stable_id": "CIC:1170:main@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "a55cfa8dc4ef6fd414c7941558ed79a4125b949c349aceebbd40572e633aa1ba",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "a55cfa8dc4ef6fd414c7941558ed79a4125b949c349aceebbd40572e633aa1ba",
+      "latin_text": "Benedictiones, imprimis impertiendae catholicis, dari possunt catechumenis quoque, immo, nisi obstet Ecclesiae prohibitio, etiam non catholicis.",
+      "english_text": "Blessings, which are to be imparted first of all to Catholics, can also be given to catechumens and even to non-Catholics unless there is a prohibition of the Church to the contrary.",
+      "latin_source_span": {
+        "start": 109803,
+        "end": 109960,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1341:main@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1341,
+      "provision": "main",
+      "stable_id": "CIC:1341:main@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912",
+      "latin_text": "Ordinarius proceduram iudicialem vel administrativam ad poenas irrogandas vel declarandas promovere debet cum perspexerit neque pastoralis sollicitudinis viis, praesertim fraterna correctione, neque monitione neque correptione satis posse iustitiam restitui, reum emendari, scandalum reparari.",
+      "english_text": "The Ordinary must start a judicial or an administrative procedure for the imposition or the declaration of penalties when he perceives that neither by the methods of pastoral care, especially fraternal correction, nor by a warning or correction, can justice be sufficiently restored, the offender reformed, and the scandal repaired.",
+      "latin_source_span": {
+        "start": 16485,
+        "end": 16791,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1355,
+      "provision": "p1i2",
+      "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "5eb24caa5703006e93acc3f65bbc357c17660571e6304d49f1b73a10a134cafd",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "5eb24caa5703006e93acc3f65bbc357c17660571e6304d49f1b73a10a134cafd",
+      "latin_text": "Ordinarius loci in quo delinquens versatur, consulto tamen, nisi propter extraordinarias circumstantias impossibile sit, Ordinario, de quo sub n. 1.",
+      "english_text": "the Ordinary of the place where the offender actually is, after consulting the Ordinary mentioned in n. 1, unless because of extraordinary circumstances this is impossible.",
+      "latin_source_span": {
+        "start": 22033,
+        "end": 22814,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "loci"
+        ],
+        "authority": [
+          "Ordinario"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1355:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:199:maini2@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 199,
+      "provision": "maini2",
+      "stable_id": "CIC:199:maini2@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann197-199_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "2fdaee1c717532e13e420729b3f7db1ee38a56c320ed37e004a729f633882865",
+      "latin_text": "iura quae obtineri possunt ex solo privilegio apostolico;",
+      "english_text": "rights which can be obtained from apostolic privilege alone;",
+      "latin_source_span": {
+        "start": 63385,
+        "end": 63981,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:382:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 382,
+      "provision": "p1",
+      "stable_id": "CIC:382:p1@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3af5480b453ae807fae7e5eab2b97d3e91941320487fa24254ac713831082ae1",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "3af5480b453ae807fae7e5eab2b97d3e91941320487fa24254ac713831082ae1",
+      "latin_text": "Episcopus promotus in exercitium officii sibi commissi sese ingerere nequit, ante captam dioecesis canonicam possessionem; exercere tamen valet officia, quae in eadem dioecesi tempore promotionis iam retinebat, firmo praescripto can. 409, § 2.",
+      "english_text": "One promoted as bishop cannot assume the exercise of the office entrusted to him before he has taken canonical possession of the diocese. Nevertheless, he is able to exercise offices which he already had in the same diocese at the time of promotion, without prejudice to the prescript of ⇒ can. 409, §2.",
+      "latin_source_span": {
+        "start": 79027,
+        "end": 80128,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "ante",
+          "tempore"
+        ],
+        "jurisdiction": [
+          "dioecesi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1050:maini3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1050,
+      "provision": "maini3",
+      "stable_id": "CIC:1050:maini3@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "a65b6ca8f85be3194629588e1d05dc57b442bcbddaac5b7e3f15ca3bd7fcfd05",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "a65b6ca8f85be3194629588e1d05dc57b442bcbddaac5b7e3f15ca3bd7fcfd05",
+      "latin_text": "si agatur de promovendis ad diaconatum testimonium recepti baptismi et confirmationis, atque receptorum ministeriorum de quibus in can. 1035 item testimonium factae declarationis de qua in can. 1036, necnon, si ordinandus qui promovendus est ad diaconatum permanentem sit uxoratus, testimonia celebrati matrimonii et consensus uxoris.",
+      "english_text": "for candidates to the diaconate, a testimonial that baptism, confirmation and the ministries mentioned in can. 1035 were received; likewise, a testimonial that the declaration mentioned in can. 1036 was made, and if the one to be ordained to the permanent diaconate is a married candidate, testimonials that the marriage was celebrated and the wife consents.",
+      "latin_source_span": {
+        "start": 69909,
+        "end": 70474,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:307:p3@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 307,
+      "provision": "p3",
+      "stable_id": "CIC:307:p3@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "442cdc25f823ae4dbc820299bc678167d6aa5bad998d996d2a70c21d562b83f6",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "442cdc25f823ae4dbc820299bc678167d6aa5bad998d996d2a70c21d562b83f6",
+      "latin_text": "Sodales institutorum religiosorum possunt consociationibus, ad normam iuris proprii, de consensu sui Superioris nomen dare.",
+      "english_text": "Members of religious institutes can join associations according to the norm of their proper law with the consent of their superior.",
+      "latin_source_span": {
+        "start": 45040,
+        "end": 45331,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "consensu"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1333:p1@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1333,
+      "provision": "p1",
+      "stable_id": "CIC:1333:p1@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "d348b4cc34b274b52d9619d5d20a800498f76dcde1bdf6d9b7c9cd2189d3ecb1",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "d348b4cc34b274b52d9619d5d20a800498f76dcde1bdf6d9b7c9cd2189d3ecb1",
+      "latin_text": "Suspensio prohibet:",
+      "english_text": "Suspension prohibits:",
+      "latin_source_span": {
+        "start": 10447,
+        "end": 11284,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:590:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 590,
+      "provision": "p2",
+      "stable_id": "CIC:590:p2@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "c2fc69b6a737acce9cd3a548122be3b82e16239d78aa990f98f56018c543f7ab",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "c2fc69b6a737acce9cd3a548122be3b82e16239d78aa990f98f56018c543f7ab",
+      "latin_text": "Singuli sodales Summo Pontifici, tamquam supremo eorum Superiori, etiam ratione sacri vinculi oboedientiae parere tenentur.",
+      "english_text": "Individual members are also bound to obey the Supreme Pontiff as their highest superior by reason of the sacred bond of obedience.",
+      "latin_source_span": {
+        "start": 168013,
+        "end": 168311,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "Superiori"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:466:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 466,
+      "provision": "main",
+      "stable_id": "CIC:466:main@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "bf6195f0f1549ebe9ffe7f4652672107a86d82bb12c8e09b1d0953aa196ce7eb",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "bf6195f0f1549ebe9ffe7f4652672107a86d82bb12c8e09b1d0953aa196ce7eb",
+      "latin_text": "Unus in synodo dioecesana legislator est Episcopus dioecesanus, aliis synodi sodalibus voto tantummodo consultivo gaudentibus unus ipse synodalibus declarationibus et decretis subscribit, quae eius auctoritate tantum publici iuris fieri possunt.",
+      "english_text": "The only legislator in a diocesan synod is the diocesan bishop; the other members of the synod possess only a consultative vote. Only he signs the synodal declarations and decrees, which can be published by his authority alone.",
+      "latin_source_span": {
+        "start": 115936,
+        "end": 116193,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "legislator"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:555:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 555,
+      "provision": "p2",
+      "stable_id": "CIC:555:p2@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "57d2758ed4c4997922bca5e2de28dd3615406d758a0eaace8b2e5b9cd58b6a6c",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "57d2758ed4c4997922bca5e2de28dd3615406d758a0eaace8b2e5b9cd58b6a6c",
+      "latin_text": "In vicariatu sibi concredito vicarius foraneus:",
+      "english_text": "In the vicariate entrusted to him, the vicar forane:",
+      "latin_source_span": {
+        "start": 156422,
+        "end": 158034,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:276:p2i5@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 276,
+      "provision": "p2i5",
+      "stable_id": "CIC:276:p2i5@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "5b2c82f86d0944a4f84aed8cac11c8a3c02f71cd5bf4de224562753db7049a99",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "5b2c82f86d0944a4f84aed8cac11c8a3c02f71cd5bf4de224562753db7049a99",
+      "latin_text": "sollicitantur ut orationi mentali regulariter incumbant, frequenter ad paenitentiae sacramentum accedant, Deiparam Virginem peculiari veneratione colant, aliisque mediis sanctificationis utantur communibus et particularibus.",
+      "english_text": "they are urged to engage in mental prayer regularly, to approach the sacrament of penance frequently, to honor the Virgin Mother of God with particular veneration, and to use other common and particular means of sanctification.",
+      "latin_source_span": {
+        "start": 31557,
+        "end": 32703,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1659:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1659,
+      "provision": "p1",
+      "stable_id": "CIC:1659:p1@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "2496492156a644225b8cbe99402d2bab73cc19c047010afeba5eb56ddbd45907",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "2496492156a644225b8cbe99402d2bab73cc19c047010afeba5eb56ddbd45907",
+      "latin_text": "Si conamen conciliationis ad normam can. 1446, § 2 inutile cesserit, iudex, si aestimet libellum aliquo fundamento niti, intra tres dies, decreto ad calcem ipsius libelli apposito, praecipiat ut exemplar petitionis notificetur parti conventae, facta huic facultate mittendi, intra quindecim dies, ad cancellariam tribunalis scriptam responsionem.",
+      "english_text": "If the attempt at reconciliation according to the norm of can. 1446, §2 proved useless and the judge thinks that the libellus has some foundation, the judge is to order within three days by a decree appended to the bottom of the libellus that a copy of the petition be communicated to the respondent, giving to the latter the opportunity to send a written response to the tribunal chancery within fifteen days.",
+      "latin_source_span": {
+        "start": 84036,
+        "end": 84484,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "intra",
+          "dies",
+          "intra",
+          "dies"
+        ],
+        "authority": [
+          "facultate"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1342,
+      "provision": "p3",
+      "stable_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
+      "latin_text": "Quae in lege vel praecepto dicuntur de iudice, quod attinet ad poenam irrogandam vel declarandam in iudicio, applicanda sunt ad Superiorem, qui per decretum extra iudicium poenam irroget vel declaret, nisi aliter constet neque agatur de praescriptis quae ad procedendi tantum rationem attineant.",
+      "english_text": "What the law or decree says of a judge in regard to the imposition or declaration of a penalty in a trial is to be applied also to a Superior who imposes or declares a penalty by an extra-judicial decree, unless it is otherwise clear, or unless there is question of provisions which concern only procedural matters.",
+      "latin_source_span": {
+        "start": 16791,
+        "end": 17615,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1342:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1685:main@CIC:1685:whole:mitis_iudex_2015",
+      "category": "random",
+      "book": 7,
+      "canon": 1685,
+      "provision": "main",
+      "stable_id": "CIC:1685:main@CIC:1685:whole:mitis_iudex_2015",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "latin_sha256": "c1fe1f96cfb74bcc70c60da4cd68709d84cc0721d19e4f7b674b7e2d8bd2a8a6",
+        "source_text_sha256": "96f2e7f9322c68690421c330927dfc7966a16d5786554adc271c14a1d1ea29a5",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "96f2e7f9322c68690421c330927dfc7966a16d5786554adc271c14a1d1ea29a5",
+      "latin_text": ". Vicarius iudicialis, eodem decreto quo dubii formulam determinat, instructore et assessore nominatis, ad sessionem non ultra triginta dies iuxta can. 1686 celebrandam omnes citet qui in ea interesse debent.",
+      "english_text": "As soon as the sentence is executed, the judicial vicar must notify the local ordinary of the place in which the marriage was celebrated. The local ordinary must take care that the declaration of the nullity of the marriage and any possible prohibitions are noted as soon as possible in the marriage and baptismal registers.",
+      "latin_source_span": {
+        "start": 95212,
+        "end": 95430,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "dies"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": {
+        "id": "CIC:1685:whole:mitis_iudex_2015",
+        "instrument_id": "mitis_iudex_2015",
+        "effective_date": "2015-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:362:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 362,
+      "provision": "main",
+      "stable_id": "CIC:362:main@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "f7a5a4dd1ae17cae6d76fc9df5756a6aca9a1e8182d2cc0309d56bb3a5528cc9",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "f7a5a4dd1ae17cae6d76fc9df5756a6aca9a1e8182d2cc0309d56bb3a5528cc9",
+      "latin_text": "Romano Pontifici ius est nativum et independens Legatos suos nominandi ac mittendi sive ad Ecclesias particulares in variis nationibus vel regionibus, sive simul ad Civitates et ad publicas Auctoritates, itemque eos transferendi et revocandi, servatis quidem normis iuris internationalis, quod attinet ad missionem et revocationem Legatorum apud Res Publicas constitutorum.",
+      "english_text": "The Roman Pontiff has the innate and independent right to appoint, send, transfer, and recall his own legates either to particular churches in various nations or regions or to states and public authorities. The norms of international law are to be observed in what pertains to the mission and recall of legates appointed to states.",
+      "latin_source_span": {
+        "start": 69402,
+        "end": 69787,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "precedence_or_conflict": [
+          "revocationem"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1398:main@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1398,
+      "provision": "main",
+      "stable_id": "CIC:1398:main@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+      "latin_text": null,
+      "english_text": null,
+      "latin_source_span": null,
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:759:main@archive-9184880a33a2",
+      "category": "random",
+      "book": 3,
+      "canon": 759,
+      "provision": "main",
+      "stable_id": "CIC:759:main@archive-9184880a33a2",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "latin_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_text_sha256": "560b656923930052d944648a635eb137ddfc5e9ac69275d6524665f3e674da5f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "560b656923930052d944648a635eb137ddfc5e9ac69275d6524665f3e674da5f",
+      "latin_text": "Christifideles laici, vi baptismatis et confirmationis, verbo et vitae christianae exemplo evangelici nuntii sunt testes; vocari etiam possunt ut in exercitio ministerii verbi cum Episcopo et presbyteris cooperantur.",
+      "english_text": "By virtue of baptism and confirmation, lay members of the Christian faithful are witnesses of the gospel message by word and the example of a Christian life; they can also be called upon to cooperate with the bishop and presbyters in the exercise of the ministry of the word.",
+      "latin_source_span": {
+        "start": 5527,
+        "end": 5755,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "Episcopo"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:878:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 878,
+      "provision": "main",
+      "stable_id": "CIC:878:main@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+      "latin_text": "Si baptismus neque a parocho neque eo praesente administratus fuerit, minister baptismi, quicumque est, de collato baptismo certiorem facere debet parochum paroeciae in qua baptismus administratus est, ut baptismum adnotet ad normam can. 877, § 1.",
+      "english_text": "If the baptism was not administered by the pastor or in his presence, the minister of baptism, whoever it is, must inform the pastor of the parish in which it was administered of the conferral of the baptism, so that he records the baptism according to the norm of can. 877, §1.",
+      "latin_source_span": {
+        "start": 17342,
+        "end": 17601,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1015:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1015,
+      "provision": "p2",
+      "stable_id": "CIC:1015:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "3780e1cc632710d45f299c826afcf1a2a6051ca4e6ed007bc1b01afdfc1b80fc",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "3780e1cc632710d45f299c826afcf1a2a6051ca4e6ed007bc1b01afdfc1b80fc",
+      "latin_text": "Episcopus proprius, iusta de causa non impeditus, per se ipse suos subditos ordinet; sed subditum orientalis ritus, sine apostolico indulto, licite ordinare non potest.",
+      "english_text": "If not impeded by a just cause, the proper bishop is to ordain his own subjects personally; without an apostolic indult, however, he cannot ordain licitly a subject of an Eastern rite.",
+      "latin_source_span": {
+        "start": 57460,
+        "end": 57925,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:667:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 667,
+      "provision": "p1",
+      "stable_id": "CIC:667:p1@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "7b7717473a8b84cf0a03d75cadf21b1ea7f9d25c9a5cc5dc2ab401eb2e1ae75b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "7b7717473a8b84cf0a03d75cadf21b1ea7f9d25c9a5cc5dc2ab401eb2e1ae75b",
+      "latin_text": "In omnibus domibus clausura indoli et missioni instituti accomodata servetur secundum determinationes proprii iuris, aliqua parte domus religiosae solis sodalibus semper reservata.",
+      "english_text": "In all houses, cloister adapted to the character and mission of the institute is to be observed according to the determinations of proper law, with some part of a religious house always reserved to the members alone.",
+      "latin_source_span": {
+        "start": 197856,
+        "end": 198720,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:74:main@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 74,
+      "provision": "main",
+      "stable_id": "CIC:74:main@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "4a981051500ca899171a33c2d8c3526bf9c0344e9396cd0c5262058255d237a9",
+      "latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenentur illam pro foro externo probare, quoties id legitime ab eo petatur.",
+      "english_text": "Although one can use in the internal forum a favor granted orally, the person is bound to prove the favor in the external forum whenever someone legitimately requests it.",
+      "latin_source_span": {
+        "start": 19635,
+        "end": 19792,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1308:p3@CIC:1308:whole:competentias_2022",
+      "category": "random",
+      "book": 5,
+      "canon": 1308,
+      "provision": "p3",
+      "stable_id": "CIC:1308:p3@CIC:1308:whole:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "latin_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "source_text_sha256": "28edf2fb22f181aa577b498338985d91c900c2ed5e58e81a12ef2b2ab958cb9d",
+        "english_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "28edf2fb22f181aa577b498338985d91c900c2ed5e58e81a12ef2b2ab958cb9d",
+      "latin_text": "Eidem competit facultas reducendi onera seu legata Missarum gravantia institutum ecclesiasticum, si reditus insufficientes evaserint ad finem proprium eiusdem instituti congruenter consequendum.",
+      "english_text": "The diocesan bishop also has the power to reduce the obligations or legacies of Masses binding an ecclesiastical institute if the revenue has become insufficient to pursue appropriately the proper purpose of the institute.",
+      "latin_source_span": null,
+      "alignment_status": "registered_amendment_bilingual_unreviewed",
+      "english_language_status": "unverified_translation",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1308:whole:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "article": "9",
+        "operation": "replace",
+        "effective_date_recorded": "2022-02-15",
+        "history_complete": false,
+        "source_version_certified": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:550:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 550,
+      "provision": "p2",
+      "stable_id": "CIC:550:p2@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "999340f172743ffaf3b73e11271926159cae9260667fa54a8b8930cb7b9a6d9e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "999340f172743ffaf3b73e11271926159cae9260667fa54a8b8930cb7b9a6d9e",
+      "latin_text": "Curet loci Ordinarius ut inter parochum et vicarios aliqua vitae communis consuetudo in domo paroeciali, ubi id fieri possit, provehatur.",
+      "english_text": "The local ordinary is to take care that some manner of common life in the rectory is fostered between the pastor and the vicars where this can be done.",
+      "latin_source_span": {
+        "start": 154768,
+        "end": 155349,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "loci"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1668:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1668,
+      "provision": "p1",
+      "stable_id": "CIC:1668:p1@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "a78cf603c4949ec1f7a3c8895d233d061e50273a1e71df24b0a97eb82e5c1c72",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "a78cf603c4949ec1f7a3c8895d233d061e50273a1e71df24b0a97eb82e5c1c72",
+      "latin_text": "Nisi ex discussione aliquid supplendum in causae instructione comperiatur, vel aliud exsistat quod impediat sententiam rite proferri, iudex ilico, expleta audientia, causam seorsum decidat; dispositiva sententiae pars statim coram partibus praesentibus legatur.",
+      "english_text": "Unless the discussion reveals that something must be supplied in the instruction of the case or something else turns up which prevents a proper pronouncement of the sentence, at the completion of the hearing the judge in private is to decide the case immediately; the dispositive part of the sentence is to be read at once before the parties who are present.",
+      "latin_source_span": {
+        "start": 86038,
+        "end": 86566,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "statim"
+        ],
+        "exception_or_dispensation": [
+          "Nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1506:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1506,
+      "provision": "main",
+      "stable_id": "CIC:1506:main@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "42d7cba16696811984b9ef57de87d476010fb2f4b1301580011bdbdb8abfa01d",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "42d7cba16696811984b9ef57de87d476010fb2f4b1301580011bdbdb8abfa01d",
+      "latin_text": "Si iudex intra mensem ab exhibito libello decretum non ediderit, quo libellum admittit vel reicit ad normam can. 1505, pars, cuius interest, instare potest ut iudex suo munere fungatur; quod si nihilominus iudex sileat, inutiliter lapsis decem diebus a facta instantia, libellus pro admisso habeatur.",
+      "english_text": "If within a month from the presentation of the libellus the judge has not issued a decree which accepts or rejects the libellus according to the norm of can. 1505, the interested party can insist that the judge fulfill his function. If the judge takes no action within ten days from the request, then the libellus is to be considered as accepted.",
+      "latin_source_span": {
+        "start": 36297,
+        "end": 36610,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "intra"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1397,
+      "provision": "p3",
+      "stable_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "28e12c5846153138efbc03d466b887e68b99c25e7a5c096c9640afa4fa7254a1",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "28e12c5846153138efbc03d466b887e68b99c25e7a5c096c9640afa4fa7254a1",
+      "latin_text": "Si de delictis agatur de quibus in hoc canone, in casibus gravioribus clericus reus dimittatur e statu clericali.",
+      "english_text": "If offences dealt with in this canon are involved, in more serious cases the guilty cleric is to be dismissed from the clerical state.",
+      "latin_source_span": {
+        "start": 39506,
+        "end": 40019,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1397:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1302:p2@archive-3a448a0dce8d",
+      "category": "random",
+      "book": 5,
+      "canon": 1302,
+      "provision": "p2",
+      "stable_id": "CIC:1302:p2@archive-3a448a0dce8d",
+      "version_track": "archived_edition_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "dc2819289ec57cb015b5a9c84ea721e97d99cd3baf1fbab25863f0a570101129",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "latin_excerpt_sha256": "dc2819289ec57cb015b5a9c84ea721e97d99cd3baf1fbab25863f0a570101129",
+      "latin_text": "Ordinarius debet exigere ut bona fiduciaria in tuto collocentur, itemque vigilare pro exsecutione piae voluntatis ad normam can. 1301.",
+      "english_text": "The ordinary must demand that goods held in trust are safeguarded and also exercise vigilance for the execution of the pious will according to the norm of can. 1301.",
+      "latin_source_span": {
+        "start": 18107,
+        "end": 19011,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1339:p2@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1339,
+      "provision": "p2",
+      "stable_id": "CIC:1339:p2@1983-aas-85cd71a9fcf1",
+      "version_track": "pinned_1983_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "5f20f68db39363c4cfba2860ba82f0b4f1fa9628a37fae56a0ce69473b24d72b",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "latin_excerpt_sha256": "5f20f68db39363c4cfba2860ba82f0b4f1fa9628a37fae56a0ce69473b24d72b",
+      "latin_text": "Eum ex cuius conversatione scandalum vel gravis ordinis perturbatio oriatur, Ordinarius corripere potest, modo peculiaribus personae et facti condicionibus accommodato.",
+      "english_text": "In the case of behaviour which gives rise to scandal or serious disturbance of public order, the Ordinary can also correct the person, in a way appropriate to the particular conditions of the person and of what has been done.",
+      "latin_source_span": {
+        "start": 15152,
+        "end": 16139,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:675:p3@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 675,
+      "provision": "p3",
+      "stable_id": "CIC:675:p3@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "981c804eb65eda37f4af2771398d9213b3cdda7d094e8f518f0ee6c5ec2863c4",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "981c804eb65eda37f4af2771398d9213b3cdda7d094e8f518f0ee6c5ec2863c4",
+      "latin_text": "Actio apostolica, nomine et mandato Ecclesiae exercenda, in eius communione peragatur.",
+      "english_text": "Apostolic action, to be exercised in the name and by the mandate of the Church, is to be carried out in the communion of the Church.",
+      "latin_source_span": {
+        "start": 201475,
+        "end": 201888,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1503:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1503,
+      "provision": "p1",
+      "stable_id": "CIC:1503:p1@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "a474210962341814a17e04d10ad867119fcf109586b253d7ef749f129028a025",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "a474210962341814a17e04d10ad867119fcf109586b253d7ef749f129028a025",
+      "latin_text": "Petitionem oralem iudex admittere potest, quoties vel actor libellum exhibere impediatur vel causa sit facilis investigationis et minoris momenti.",
+      "english_text": "The judge can accept an oral petition whenever the petitioner is impeded from presenting a libellus or the case is easily investigated and of lesser importance.",
+      "latin_source_span": {
+        "start": 34443,
+        "end": 34794,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1190:p1@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1190,
+      "provision": "p1",
+      "stable_id": "CIC:1190:p1@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "8cbd084145e31e8cff0a46974aabc319a693ecd2fcd212c7fbaf5ecbeba57136",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "8cbd084145e31e8cff0a46974aabc319a693ecd2fcd212c7fbaf5ecbeba57136",
+      "latin_text": "Sacras reliquias vendere nefas est.",
+      "english_text": "It is absolutely forbidden to sell sacred relics.",
+      "latin_source_span": {
+        "start": 115359,
+        "end": 115700,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1169,
+      "provision": "p2",
+      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "36e9c42b1193918681ad9ab7d5db2dddbe48715f4cf9c992324fed8579c978db",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "36e9c42b1193918681ad9ab7d5db2dddbe48715f4cf9c992324fed8579c978db",
+      "latin_text": "Benedictiones, exceptis iis quae Romano Pontifici aut Episcopis reservantur, impertire potest quilibet presbyter.",
+      "english_text": "Any presbyter can impart blessings except those reserved to the Roman Pontiff or bishops.",
+      "latin_source_span": {
+        "start": 109402,
+        "end": 109803,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1597:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1597,
+      "provision": "main",
+      "stable_id": "CIC:1597:main@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "6934924aadfd2421cd77b48c41994a3cdf704ae0fe0f7c81247eadf7fdc0cd50",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "6934924aadfd2421cd77b48c41994a3cdf704ae0fe0f7c81247eadf7fdc0cd50",
+      "latin_text": "Tertium, cuius interventus videatur necessarius, iudex, auditis partibus, debet in iudicium vocare.",
+      "english_text": "After having heard the parties, the judge must summon to the trial a third person whose intervention seems necessary.",
+      "latin_source_span": {
+        "start": 60945,
+        "end": 61057,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1177:p3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1177,
+      "provision": "p3",
+      "stable_id": "CIC:1177:p3@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "571ec7c5fe333607eac42d42180b264d0f4c7cdd1423fce28c0dfd98d200c252",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "571ec7c5fe333607eac42d42180b264d0f4c7cdd1423fce28c0dfd98d200c252",
+      "latin_text": "If a death occurred outside the person’s own parish, and the body was not transferred to it nor another church legitimately chosen for the funeral rite, the funeral is to be celebrated in the church of the parish where the death occurred unless particular law has designated another church.",
+      "english_text": "If a death occurred outside the person’s own parish, and the body was not transferred to it nor another church legitimately chosen for the funeral rite, the funeral is to be celebrated in the church of the parish where the death occurred unless particular law has designated another church.",
+      "latin_source_span": null,
+      "alignment_status": "english_only",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1548:p2i2@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1548,
+      "provision": "p2i2",
+      "stable_id": "CIC:1548:p2i2@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "862728f9268bacd1c02d9dbc18fa8d71735eaea1d4cbb04079caf4be20c6a7b0",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "862728f9268bacd1c02d9dbc18fa8d71735eaea1d4cbb04079caf4be20c6a7b0",
+      "latin_text": "qui ex testificatione sua sibi aut coniugi aut proximis consanguineis vel affinibus infamiam, periculosas vexationes, aliave mala gravia obventura timent.",
+      "english_text": "those who fear that from their own testimony ill repute, dangerous hardships, or other grave evils will befall them, their spouses, or persons related to them by consanguinity or affinity.",
+      "latin_source_span": {
+        "start": 47373,
+        "end": 47960,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:837:p1@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 837,
+      "provision": "p1",
+      "stable_id": "CIC:837:p1@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "cd7facb2c50e9eafc803871745e2e5717cf8dd52ef27aa32850bb46f6179bf4b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "cd7facb2c50e9eafc803871745e2e5717cf8dd52ef27aa32850bb46f6179bf4b",
+      "latin_text": "Actiones liturgicae non sunt actiones privatae, sed celebrationes Ecclesiae ipsius, quae est \"unitatis sacramentum,\" scilicet plebs sancta sub Episcopis adunata et ordinata; quare ad universum corpus Ecclesiae pertinent illudque manifestant et afficiunt; singula vero membra ipsius attingunt diverso modo, pro diversitate ordinum, munerum et actualis participationis.",
+      "english_text": "Liturgical actions are not private actions but celebrations of the Church itself which is the sacrament of unity, that is, a holy people gathered and ordered under the bishops. Liturgical actions therefore belong to the whole body of the Church and manifest and affect it; they touch its individual members in different ways, however, according to the diversity of orders, functions, and actual participation.",
+      "latin_source_span": {
+        "start": 1703,
+        "end": 2263,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1512:maini3@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1512,
+      "provision": "maini3",
+      "stable_id": "CIC:1512:maini3@archive-7eb4bdf06c28",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "5aac1c9d96404273d46eacc949758cb34b155223c0afbf4e48516f6f979db54e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "5aac1c9d96404273d46eacc949758cb34b155223c0afbf4e48516f6f979db54e",
+      "latin_text": "in iudice delegato firma redditur iurisdictio, ita ut non expiret resoluto iure delegantis;",
+      "english_text": "the jurisdiction of a delegated judge is fixed in such a way that it does not cease when the authority of the one delegating expires;",
+      "latin_source_span": {
+        "start": 38503,
+        "end": 38987,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:383:p4@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 383,
+      "provision": "p4",
+      "stable_id": "CIC:383:p4@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "ef6c64b550f5693eb050788510b7bcf053d2581fa070a232f4d58e68883e159b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "ef6c64b550f5693eb050788510b7bcf053d2581fa070a232f4d58e68883e159b",
+      "latin_text": "Commendatos sibi in Domino habeat non baptizatos, ut et ipsis caritas eluceat Christi, cuius testis coram omnibus Episcopus esse debet.",
+      "english_text": "He is to consider the non-baptized as committed to him in the Lord, so that there shines on them the charity of Christ whose witness a bishop must be before all people.",
+      "latin_source_span": {
+        "start": 80128,
+        "end": 81047,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1382,
+      "provision": "p1",
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "latin_text": "Qui species consecratas abicit aut in sacrilegum finem abducit vel retinet, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit; clericus praeterea alia poena, non exclusa dimissione e statu clericali, puniri potest.",
+      "english_text": "One who throws away the consecrated species or, for a sacrilegious purpose, takes them away or keeps them, incurs a latae sententiae excommunication reserved to the Apostolic See; a cleric, moreover, may be punished with some other penalty, not excluding dismissal from the clerical state.",
+      "latin_source_span": {
+        "start": 33901,
+        "end": 34348,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {},
+      "condition_screen": "no_cue_identified_not_proof_of_absence",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1382:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:751:main@archive-9184880a33a2",
+      "category": "random",
+      "book": 3,
+      "canon": 751,
+      "provision": "main",
+      "stable_id": "CIC:751:main@archive-9184880a33a2",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "latin_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_text_sha256": "818ce8d74243f05625f22fac1a77c52c6d42f28ccc5088880fc0416923350eef",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "818ce8d74243f05625f22fac1a77c52c6d42f28ccc5088880fc0416923350eef",
+      "latin_text": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis divina et catholica credendae denegatio, aut de eadem pertinax dubitatio; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "english_text": "Heresy is the obstinate denial or obstinate doubt after the reception of baptism of some truth which is to be believed by divine and Catholic faith; apostasy is the total repudiation of the Christian faith; schism is the refusal of submission to the Supreme Pontiff or of communion with the members of the Church subject to him.",
+      "latin_source_span": {
+        "start": 2695,
+        "end": 3005,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "post"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1183,
+      "provision": "p1",
+      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "d7f96a2e8de718532336a0d5021dabdb9b7ea263fedde300bb4bf8730ab6e702",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "d7f96a2e8de718532336a0d5021dabdb9b7ea263fedde300bb4bf8730ab6e702",
+      "latin_text": "Ad exequias quod attinet, christifidelibus catechumeni accensendi sunt. Ordinarius loci permittere potest ut parvuli, quos parentes baptizare intendebant quique autem ante baptismum mortui sunt, exequiis ecclesiasticis donentur. Baptizatis alicui Ecclesiae aut communitati ecclesiali non catholicae adscriptis, exequiae ecclesiasticae concedi possunt de prudenti Ordinarii loci iudicio, nisi constet de contraria eorum voluntate et dummodo minister proprius haberi nequeat.",
+      "english_text": "When it concerns funerals, catechumens must be counted among the Christian faithful.",
+      "latin_source_span": {
+        "start": 113264,
+        "end": 113755,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "ante"
+        ],
+        "jurisdiction": [
+          "loci",
+          "loci"
+        ],
+        "authority": [
+          "Ordinarii"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1354,
+      "provision": "p1",
+      "stable_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+      "latin_text": "Praeter eos, qui in cann. 1355‑1356 recensentur, omnes, qui a lege, quae poena munita est, dispensare possunt vel a praecepto poenam comminanti eximere, possunt etiam eam poenam remittere.",
+      "english_text": "Besides those who are enumerated in cann. 1355-1356, all who can dispense from a law which is supported by a penalty, or excuse from a precept which threatens a penalty, can also remit the penalty itself.",
+      "latin_source_span": {
+        "start": 21611,
+        "end": 22033,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "dispensare"
+        ],
+        "precedence_or_conflict": [
+          "Praeter"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": {
+        "id": "CIC:1354:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1328:p1@CIC:1328:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1328,
+      "provision": "p1",
+      "stable_id": "CIC:1328:p1@CIC:1328:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
+      "latin_text": "Qui aliquid ad delictum patrandum egit vel omisit, nec tamen, praeter suam voluntatem, delictum consummavit, non tenetur poena in delictum consummatum statuta, nisi lex vel praeceptum aliter caveat.",
+      "english_text": "One who in furtherance of an offence did something or failed to do something but then, involuntarily, did not complete the offence, is not bound by the penalty prescribed for the completed offence, unless the law or a precept provides otherwise.",
+      "latin_source_span": {
+        "start": 7766,
+        "end": 8359,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "praeter"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": {
+        "id": "CIC:1328:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:531:main@archive-be259afe3e25",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 531,
+      "provision": "main",
+      "stable_id": "CIC:531:main@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3e1d08a2e7869c674762c825092c5d7d40bf6c3981a5a09f5c6b663ea86c99b7",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "3e1d08a2e7869c674762c825092c5d7d40bf6c3981a5a09f5c6b663ea86c99b7",
+      "latin_text": "Licet paroeciale quoddam munus alius expleverit, oblationes quas hac occasione a christifidelibus recipit ad massam paroecialem deferat, nisi de contraria offerentis voluntate constet quoad oblationes voluntarias; Episcopo dioecesano, audito consilio presbyterali, competit statuere praescripta, quibus destinationi harum oblationum necnon remunerationi clericorum idem munus implentium provideatur.",
+      "english_text": "Although another person has performed a certain parochial function, that person is to put the offerings received from the Christian faithful on that occasion in the parochial account, unless in the case of voluntary openings the contrary intention of the donor is certain. The diocesan bishop, after having heard the presbyteral council, is competent to establish prescripts which provide for the allocation of these openings and the remuneration of clerics fulfilling the same function.",
+      "latin_source_span": {
+        "start": 144959,
+        "end": 145370,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "dioecesano"
+        ],
+        "authority": [
+          "Episcopo"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1290:main@archive-3a448a0dce8d",
+      "category": "high_risk",
+      "book": 5,
+      "canon": 1290,
+      "provision": "main",
+      "stable_id": "CIC:1290:main@archive-3a448a0dce8d",
+      "version_track": "archived_edition_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "43e3da6e8bd8c53bb29390dcffd50ce991ff1507e73c3e46a1b8f47db9751a4f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "latin_excerpt_sha256": "43e3da6e8bd8c53bb29390dcffd50ce991ff1507e73c3e46a1b8f47db9751a4f",
+      "latin_text": "Quae ius civile in territorio statuit de contractibus tam in genere, quam in specie et de solutionibus, eadem iure canonico quoad res potestati regiminis Ecclesiae subiectas iisdem cum effectibus serventur, nisi iuri divino contraria sint aut aliud iure canonico caveatur, et firmo iure canonico caveatur, et firmo praescripto can. 1547.",
+      "english_text": "The general and particular provisions which the civil law in a territory has established for contracts and their disposition are to be observed with the same eVects in canon law insofar as the matters are subject to the power of governance of the Church unless the provisions are contrary to divine law or canon law provides otherwise, and without prejudice to the prescript of can. 1547.",
+      "latin_source_span": {
+        "start": 13540,
+        "end": 13890,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "territorio"
+        ],
+        "authority": [
+          "potestati"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:112:main@CIC:112:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 112,
+      "provision": "main",
+      "stable_id": "CIC:112:main@CIC:112:whole:de_concordia_2016",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500",
+      "latin_text": null,
+      "english_text": null,
+      "latin_source_span": null,
+      "alignment_status": "unreviewed",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "Post",
+          "ante",
+          "annum"
+        ],
+        "jurisdiction": [
+          "loci"
+        ],
+        "authority": [
+          "Ordinario"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": {
+        "id": "CIC:112:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "effective_date": null,
+        "effective_day": null,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:91:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 91,
+      "provision": "main",
+      "stable_id": "CIC:91:main@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "c4190b0dc53794ff0b928671d815c58c47c328f941f884e8fb3a92b502a19f2e",
+      "latin_text": "Qui gaudet potestate dispensandi eam exercere valet, etiam extra territorium exsistens, in subditos, licet a territorio absentes, atque, nisi contrarium expresse statuatur, in peregrinos quoque in territorio actu degentes, necnon erga seipsum.",
+      "english_text": "Even when outside his territory, one who possesses the power to dispense is able to exercise it with respect to his subjects even though they are absent from the territory, and, unless the contrary is expressly established, also with respect to travelers actually present in the territory, as well as with respect to himself.",
+      "latin_source_span": {
+        "start": 24103,
+        "end": 24357,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "territorio",
+          "territorio"
+        ],
+        "authority": [
+          "potestate"
+        ],
+        "exception_or_dispensation": [
+          "dispensandi",
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contrarium"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1183:p3@archive-853b93dd0ad7",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1183,
+      "provision": "p3",
+      "stable_id": "CIC:1183:p3@archive-853b93dd0ad7",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "f840ff660956c4d98ea172dd20a9f8b37c90f682cebac58cb043b969a66a386a",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "f840ff660956c4d98ea172dd20a9f8b37c90f682cebac58cb043b969a66a386a",
+      "latin_text": "In the prudent judgment of the local ordinary, ecclesiastical funerals can be granted to baptized persons who are enrolled in a non-Catholic Church or ecclesial community unless their intention is evidently to the contrary and provided that their own minister is not available.",
+      "english_text": "In the prudent judgment of the local ordinary, ecclesiastical funerals can be granted to baptized persons who are enrolled in a non-Catholic Church or ecclesial community unless their intention is evidently to the contrary and provided that their own minister is not available.",
+      "latin_source_span": null,
+      "alignment_status": "english_only",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "loci"
+        ],
+        "authority": [
+          "Ordinarii"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:203:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 203,
+      "provision": "p2",
+      "stable_id": "CIC:203:p2@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+      "latin_text": "Nisi contrarium statuatur, dies ad quem computatur in termino, qui, si tempus constet uno vel pluribus mensibus aut annis, una vel pluribus hebdomadis, finitur expleto ultimo die eiusdem numeri aut, si mensis die eiusdem numeri careat, expleto ultimo die mensis.",
+      "english_text": "Unless the contrary is established, the final day ( ad quem ) is computed in the total which, if the time consists of one or more months or years, or one or more weeks, is reached at the end of the last day of the same number or, if a month lacks a day of the same number, at the end of the last day of the month.",
+      "latin_source_span": {
+        "start": 64706,
+        "end": 65108,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "dies",
+          "annis",
+          "expleto",
+          "die",
+          "mensis",
+          "die",
+          "expleto",
+          "die"
+        ],
+        "exception_or_dispensation": [
+          "Nisi"
+        ],
+        "precedence_or_conflict": [
+          "contrarium"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:135:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 135,
+      "provision": "p2",
+      "stable_id": "CIC:135:p2@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "b5b9a20aaa495ff437ebbd5f4a5e988385f21a15ca52e31454ac8806314fac8c",
+      "latin_text": "Potestas legislativa exercenda est modo iure praescripto, et ea qua in Ecclesia gaudet legislator infra auctoritatem supremam, valide delegari nequit, nisi aliud iure explicite caveatur; a legislatore inferiore lex iuri superiori contraria valide ferri nequit.",
+      "english_text": "Legislative power must be exercised in the manner prescribed by law; that which a legislator below the supreme authority possesses in the Church cannot be validly delegated unless the law explicitly provides otherwise. A lower legislator cannot validly issue a law contrary to higher law.",
+      "latin_source_span": {
+        "start": 42340,
+        "end": 42999,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "legislator",
+          "legislatore",
+          "superiori"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1673:p4@CIC:1673:whole:mitis_iudex_2015",
+      "category": "high_risk",
+      "book": 7,
+      "canon": 1673,
+      "provision": "p4",
+      "stable_id": "CIC:1673:p4@CIC:1673:whole:mitis_iudex_2015",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "latin_sha256": "c1fe1f96cfb74bcc70c60da4cd68709d84cc0721d19e4f7b674b7e2d8bd2a8a6",
+        "source_text_sha256": "f38cc7dc0413c882ecee6ac607bf689c93bd5bad92a5d021a47d08c1831a3354",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "f38cc7dc0413c882ecee6ac607bf689c93bd5bad92a5d021a47d08c1831a3354",
+      "latin_text": "Episcopus Moderator, si tribunal collegiale constitui nequeat in dioecesi vel in viciniore tribunali ad normam § 2 electo, causas unico iudici clerico committat qui, ubi fieri possit, duos assessores probatae vitae, peritos in scientiis iuridicis vel humanis, ab Episcopo ad hoc munus approbatos, sibi asciscat; eidem iudici unico, nisi aliud constet, ea competunt quae collegio, praesidi vel ponenti tribuuntur.",
+      "english_text": "The bishop moderator, if a collegial tribunal cannot be constituted in the diocese or in a nearby tribunal chosen according to the norm of § 2, is to entrust cases to a sole clerical judge who, where possible, is to employ two assessors of upright life, experts in juridical or human sciences, approved by the bishop for this task; unless it is otherwise evident, the same single judge has competency for those things attributed to the college, the praeses , or the ponens .",
+      "latin_source_span": {
+        "start": 87945,
+        "end": 89204,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "dioecesi"
+        ],
+        "authority": [
+          "Episcopo"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1673:whole:mitis_iudex_2015",
+        "instrument_id": "mitis_iudex_2015",
+        "effective_date": "2015-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 237,
+      "provision": "p2",
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "latin_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "source_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+        "english_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+      "latin_text": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+      "english_text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+      "latin_source_span": {
+        "start": 13259,
+        "end": 13769,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed",
+      "english_language_status": "versioned_translation_available",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "territorio"
+        ],
+        "authority": [
+          "Apostolicae Sedis"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:237:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:61:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 61,
+      "provision": "main",
+      "stable_id": "CIC:61:main@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "c0b252bd39e51b54e5d680780bcfbacff2b573e5174f999d8bb0fe5755845154",
+      "latin_text": "Nisi aliud constet, rescriptum impetari potest pro alio, etiam praeter eius assensum, et valet ante eiusdem acceptationem, salvis clausulis contrariis.",
+      "english_text": "Unless it is otherwise evident, a rescript can be requested for another even without the person’s assent and has force before the person’s acceptance, without prejudice to contrary clauses.",
+      "latin_source_span": {
+        "start": 16219,
+        "end": 16381,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "ante"
+        ],
+        "exception_or_dispensation": [
+          "Nisi",
+          "salvis"
+        ],
+        "precedence_or_conflict": [
+          "praeter",
+          "contrariis"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:367:main@archive-be259afe3e25",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 367,
+      "provision": "main",
+      "stable_id": "CIC:367:main@archive-be259afe3e25",
+      "version_track": "pinned_archive_page_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "786364350439b053c3fd1559f56897c410de376e7d1dbc1269889acb41307060",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "latin_excerpt_sha256": "786364350439b053c3fd1559f56897c410de376e7d1dbc1269889acb41307060",
+      "latin_text": "Pontificii Legati munus non exspirat vacante Sede Apostolica, nisi aliud in litteris pontificiis statuatur; cessat autem expleto mandato, revocatione eidem intimata, renuntiatione a Romano Pontifice acceptata.",
+      "english_text": "The function of a pontifical legate does not cease when the Apostolic See becomes vacant unless the pontifical letter establishes otherwise; it does cease, however, when the mandate has been fulfilled, when the legate has been notified of recall, or when the Roman Pontiff accepts the legate’s resignation.",
+      "latin_source_span": {
+        "start": 72515,
+        "end": 72736,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "expleto"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "revocatione"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1109:main@CIC:1109:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1109,
+      "provision": "main",
+      "stable_id": "CIC:1109:main@CIC:1109:whole:de_concordia_2016",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b",
+      "latin_text": "Loci Ordinarius et parochus, nisi per sententiam vel per decretum fuerint excommunicati vel interdicti vel suspensi ab officio aut tales declarati, vi officii, intra fines sui territorii, valide matrimoniis assistunt non tantum subditorum sed etiam, dummodo alterutra saltem pars sit adscripta Ecclesiae latinae, non subditorum.",
+      "english_text": "Unless the local ordinary and pastor have been excommunicated, interdicted, or suspended from office or declared such through a sentence or decree, by virtue of their office and within the confines of their territory they assist validly at the marriages not only of their subjects but also of those who are not their subjects provided that one of them is of the Latin rite.",
+      "latin_source_span": {
+        "start": 89401,
+        "end": 89742,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_latin_only",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "intra"
+        ],
+        "jurisdiction": [
+          "Loci",
+          "territorii"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": {
+        "id": "CIC:1109:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "operation": "replace",
+        "effective_date": null,
+        "earlier_history_complete": false,
+        "supersedes": [],
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:26:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 26,
+      "provision": "main",
+      "stable_id": "CIC:26:main@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann23-28_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "52d2f389a02150ae77c9e28c0eada5730da3396372e73b86474bbf6dd61945d9",
+      "latin_text": "Nisi a competendi legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
+      "english_text": "Unless the competent legislator has specifically approved it, a custom contrary to the canon law now in force or one beyond a canonical law ( praeter legem canonicam ) obtains the force of law only if it has been legitimately observed for thirty continuous and complete years. Only a centenary or immemorial custom, however, can prevail against a canonical law which contains a clause prohibiting future customs.",
+      "latin_source_span": {
+        "start": 7164,
+        "end": 7562,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "legislatore"
+        ],
+        "exception_or_dispensation": [
+          "Nisi"
+        ],
+        "precedence_or_conflict": [
+          "contraria",
+          "praeter"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:33:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 33,
+      "provision": "p2",
+      "stable_id": "CIC:33:p2@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann29-34_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "cacf9b04acfd04119013a92dabc5741af9011eb8440164e91bb60e7360fb94b1",
+      "latin_text": "Eadem vim habere desinunt revocatione explicita aut implicita ab auctoritate competenti facta, necnon cessante lege ad cuius exsecutionem data sunt; non autem cessant resoluto iure statuentis nisi contrarium expresse caveatur.",
+      "english_text": "Such decrees cease to have force by explicit or implicit revocation made by competent authority as well as by cessation of the law for whose execution they were given. They do not, however, cease when the authority of the one who established them expires unless the contrary is expressly provided.",
+      "latin_source_span": {
+        "start": 8905,
+        "end": 9329,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "authority": [
+          "competenti"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "revocatione",
+          "contrarium"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:112:p3@CIC:112:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 112,
+      "provision": "p3",
+      "stable_id": "CIC:112:p3@CIC:112:whole:de_concordia_2016",
+      "version_track": "registered_amendment_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "2800e2f5426181464d7008df4f81b97f7bfbe93594d4d2a3fd78befc2f15eced",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "latin_excerpt_sha256": "2800e2f5426181464d7008df4f81b97f7bfbe93594d4d2a3fd78befc2f15eced",
+      "latin_text": "Omnis transitus ad aliam Ecclesiam sui iuris vim habet a momento declarationis factae coram eiusdem Ecclesiae Ordinario loci vel parocho proprio aut sacerdote ab alterutro delegato et duobus testibus, nisi rescriptum Sedis Apostolicae aliud ferat; et in libro baptizatorum adnotetur.",
+      "english_text": null,
+      "latin_source_span": {
+        "start": 30615,
+        "end": 31618,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_latin_only",
+      "english_language_status": "translation_unavailable",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "loci"
+        ],
+        "authority": [
+          "Ordinario"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:112:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "effective_date": null,
+        "effective_day": null,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1337,
+      "provision": "p2",
+      "stable_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
+      "version_track": "registered_2021_replacement_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "5114111d84999a6f68bfd23ca9d44670cd3b5504068bd09c43de92433f54502e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "latin_excerpt_sha256": "5114111d84999a6f68bfd23ca9d44670cd3b5504068bd09c43de92433f54502e",
+      "latin_text": "Ut praescriptio commorandi in certo loco vel territorio irrogetur, accedat oportet consensus Ordinarii illius loci, nisi agatur de domo extradioecesanis quoque clericis paenitentibus vel emendandis destinata.",
+      "english_text": "An order imposing residence in a certain place or territory must have the consent of the Ordinary of that place, unless there is question of a house set up for penance or rehabilitation of clerics, including extra-diocesans.",
+      "latin_source_span": {
+        "start": 13906,
+        "end": 14332,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "specific_condition_cues_latin": {
+        "jurisdiction": [
+          "loci"
+        ],
+        "authority": [
+          "Ordinarii"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "legislative_version": {
+        "id": "CIC:1337:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    },
+    {
+      "audit_id": "CIC:142:p1@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 142,
+      "provision": "p1",
+      "stable_id": "CIC:142:p1@reconciled",
+      "version_track": "reconciled_archive_witness",
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "latin_excerpt_sha256": "17b0663f8331b4c481a417800f55bf49ee36ed2e6b6b25263cb9e3682ee74f03",
+      "latin_text": "Potestas delegata extinguitur: expleto mandato; elapso tempore vel exhausto numero casuum pro quibus concessa fuit; cessante causa finali delegationis; revocatione delegantis delegato directe intimata necnon renuntiatione delegati deleganti significata et eo acceptata; non autem resoluto iure delegantis, nisi id ex appositis clausulis appareat.",
+      "english_text": "Delegated power ceases: by fulfillment of the mandate; by expiration of the time or completion of the number of cases for which it was granted; by cessation of the purpose for the delegation; by revocation of the one delegating directly communicated to the delegate as well as by resignation of the delegate made known to and accepted by the one delegating. It does not cease, however, when the authority of the one delegating expires unless this appears in attached clauses.",
+      "latin_source_span": {
+        "start": 45339,
+        "end": 45850,
+        "coordinate": "normalized_page_text"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "specific_condition_cues_latin": {
+        "temporal": [
+          "expleto",
+          "tempore"
+        ],
+        "exception_or_dispensation": [
+          "nisi"
+        ],
+        "precedence_or_conflict": [
+          "revocatione"
+        ]
+      },
+      "condition_screen": "candidate_cues_found",
+      "stage5_status": "assessed_pending_integration",
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "legislative_version": null,
+      "assessment": {
+        "source_version_verified": null,
+        "boundary_tests": [],
+        "applicability_result": null,
+        "review_status": "not_yet_assessed"
+      }
+    }
+  ]
+}

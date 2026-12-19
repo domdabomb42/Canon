@@ -1,0 +1,272 @@
+{
+  "sample_manifest": {
+    "sample_counts": {
+      "stage4": 150,
+      "stage5": 80,
+      "stage7": 80,
+      "stage8": 80
+    },
+    "seed": 42,
+    "passed": true
+  },
+  "frozen_input_hashes": {
+    "checked": 16,
+    "failures": [],
+    "passed": true
+  },
+  "stage5_source_fallback": {
+    "english_only_fallback_candidates": [
+      {
+        "canon": 279,
+        "provision": "p2",
+        "candidate_has_final_english_only_alignment": false,
+        "stable_id": "CIC:279:p2@archive-be259afe3e25",
+        "final_alignment_status": "unreviewed_same_id_after_pinned_split_recovery",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 604,
+        "provision": "p3",
+        "candidate_has_final_english_only_alignment": false,
+        "stable_id": "CIC:604:p3@CIC:604:p3:competentias_2022",
+        "final_alignment_status": "registered_bilingual_witness_unreviewed",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 874,
+        "provision": "p1i5",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:874:p1i5@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1047,
+        "provision": "p2i3",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1047:p2i3@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1071,
+        "provision": "p1i7",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1071:p1i7@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1176,
+        "provision": "p2",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1176,
+        "provision": "p3",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1176:p3@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1177,
+        "provision": "p2",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1177:p2@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1177,
+        "provision": "p3",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1177:p3@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1183,
+        "provision": "p2",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1183:p2@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1183,
+        "provision": "p3",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1183:p3@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1202,
+        "provision": "maini4",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1202:maini4@archive-853b93dd0ad7",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1572,
+        "provision": "maini4",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1572:maini4@archive-7eb4bdf06c28",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1622,
+        "provision": "maini6",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1622:maini6@archive-7eb4bdf06c28",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 1641,
+        "provision": "maini4",
+        "candidate_has_final_english_only_alignment": true,
+        "stable_id": "CIC:1641:maini4@archive-7eb4bdf06c28",
+        "final_alignment_status": "english_only",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      }
+    ],
+    "raw_inventory_candidate_count": 15,
+    "confirmed_final_progress_count": 13,
+    "excluded_from_confirmed_scope": [
+      {
+        "canon": 279,
+        "provision": "p2",
+        "candidate_has_final_english_only_alignment": false,
+        "stable_id": "CIC:279:p2@archive-be259afe3e25",
+        "final_alignment_status": "unreviewed_same_id_after_pinned_split_recovery",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      },
+      {
+        "canon": 604,
+        "provision": "p3",
+        "candidate_has_final_english_only_alignment": false,
+        "stable_id": "CIC:604:p3@CIC:604:p3:competentias_2022",
+        "final_alignment_status": "registered_bilingual_witness_unreviewed",
+        "stage5_mechanically_assessed": true,
+        "stage5_source_span_present": true,
+        "stage5_gap_review": null
+      }
+    ],
+    "sample_contains_c1177p3_and_c1183p3": true,
+    "passed": true
+  },
+  "stage7_registry": {
+    "status_counts": {
+      "external": 7,
+      "partial": 65,
+      "integrated": 8
+    },
+    "integrating_theorems_checked": 19,
+    "missing_theorems": [],
+    "passed": true
+  },
+  "stage8_mapping_math": {
+    "mappings": 80,
+    "frozen_mapping_artifact_sha256_verified": "7b2127afa32c575841e030ed15ba308d7fa4694e6ec30557d7857c062dc432a5",
+    "frozen_contemporaneous_lean_exports_available": false,
+    "current_source_correspondence_recertified": false,
+    "synthetic_z3_comparisons": 321,
+    "all_opaque_atoms_unasserted": true,
+    "passed": true
+  },
+  "stage7_to_stage8_handoff": {
+    "stage7_registry_status": "available_registry_metadata_only",
+    "solver_rules_from_registry": 0,
+    "passed": true
+  },
+  "overall_passed": true,
+  "test_and_build_runs": [
+    {
+      "command": "python -m unittest tests.test_stage5_applicability_review tests.test_stage7_integration",
+      "exit_code": 1,
+      "passed": false,
+      "note": "Initial module-style invocation failed because tests is not an importable package; rerun with unittest discovery succeeded."
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_stage5_applicability_review.py",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_stage7_integration.py",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "python -m unittest research.stage8.test_engine",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 28
+    },
+    {
+      "command": "lake env lean CanonLaw/Stage5/ApplicabilityTests.lean",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "lake build CanonLaw.Stage7.PenalIntegration CanonLaw.Stage7.ExecutionPrescriptionIntegration CanonLaw.Stage7.MarriageRegisterIntegration CanonLaw.Stage7.PiousGoodsIntegration CanonLaw.Stage7.ConfirmationRegisterIntegration",
+      "exit_code": 0,
+      "passed": true,
+      "jobs": 24
+    },
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "passed": true,
+      "jobs": 1986,
+      "note": "Build completed successfully; Lean linter warnings were emitted."
+    },
+    {
+      "command": "python research/spot-check/verify_spotcheck.py",
+      "exit_code": 0,
+      "passed": true,
+      "note": "16 frozen hashes verified; sample and audit checks passed, including 13 confirmed Stage 5 English-only rows and 321 synthetic Z3 comparisons."
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "audit_id": "lean-canon-independent-spot-check-2026-12-19",
+  "created_utc": "2026-12-19T17:10:44.900748+00:00",
+  "planned_items": 390,
+  "audited_items": 390,
+  "sampling_seed": 42,
+  "sampling_manifest": "sample-manifest.json",
+  "sampling_categories_are_reported_separately": true,
+  "population_sizes": {
+    "stage4": 3741,
+    "stage5": 3770,
+    "stage7": 1091,
+    "stage8": 7093
+  },
+  "scores_by_category": {
+    "stage4": {
+      "random": {
+        "n": 100,
+        "scores": {
+          "UNRESOLVED": 71,
+          "MINOR": 7,
+          "PASS": 8,
+          "MAJOR": 14
+        }
+      },
+      "high_risk": {
+        "n": 30,
+        "scores": {
+          "UNRESOLVED": 23,
+          "MINOR": 3,
+          "MAJOR": 3,
+          "CRITICAL": 1
+        }
+      },
+      "recently_completed": {
+        "n": 20,
+        "scores": {
+          "UNRESOLVED": 17,
+          "MINOR": 1,
+          "CRITICAL": 2
+        }
+      }
+    },
+    "stage5": {
+      "random": {
+        "n": 60,
+        "scores": {
+          "PASS": 56,
+          "MAJOR": 1,
+          "UNRESOLVED": 2,
+          "CRITICAL": 1
+        }
+      },
+      "high_risk": {
+        "n": 20,
+        "scores": {
+          "PASS": 18,
+          "UNRESOLVED": 1,
+          "CRITICAL": 1
+        }
+      }
+    },
+    "stage7": {
+      "random": {
+        "n": 60,
+        "scores": {
+          "PASS": 56,
+          "MINOR": 4
+        }
+      },
+      "high_risk": {
+        "n": 20,
+        "scores": {
+          "MINOR": 1,
+          "PASS": 19
+        }
+      }
+    },
+    "stage8": {
+      "random": {
+        "n": 60,
+        "scores": {
+          "PASS": 60
+        }
+      },
+      "high_risk": {
+        "n": 20,
+        "scores": {
+          "PASS": 20
+        }
+      }
+    }
+  },
+  "random_sample_statistics": {
+    "stage4": {
+      "population_size": 3741,
+      "sample_n": 100,
+      "score_counts": {
+        "UNRESOLVED": 71,
+        "MINOR": 7,
+        "PASS": 8,
+        "MAJOR": 14
+      },
+      "rates": {
+        "pass": {
+          "count": 8,
+          "estimate": 0.08,
+          "two_sided_95_ci": {
+            "lower": 0.03581929965249933,
+            "upper": 0.1504945201817696,
+            "population_count_interval": [
+              134,
+              563
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "minor": {
+          "count": 7,
+          "estimate": 0.07,
+          "two_sided_95_ci": {
+            "lower": 0.02913659449345095,
+            "upper": 0.13793103448275862,
+            "population_count_interval": [
+              109,
+              516
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "major": {
+          "count": 14,
+          "estimate": 0.14,
+          "two_sided_95_ci": {
+            "lower": 0.07965784549585672,
+            "upper": 0.22240042769313018,
+            "population_count_interval": [
+              298,
+              832
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "critical": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.035551991446137396,
+            "population_count_interval": [
+              0,
+              133
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "unresolved": {
+          "count": 71,
+          "estimate": 0.71,
+          "two_sided_95_ci": {
+            "lower": 0.6121357925688319,
+            "upper": 0.7952419139267576,
+            "population_count_interval": [
+              2290,
+              2975
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        }
+      },
+      "major_or_critical": {
+        "count": 14,
+        "estimate": 0.14,
+        "one_sided_95_upper_if_zero": null,
+        "two_sided_95_ci": {
+          "lower": 0.07965784549585672,
+          "upper": 0.22240042769313018,
+          "population_count_interval": [
+            298,
+            832
+          ],
+          "method": "equal-tailed exact hypergeometric inversion"
+        }
+      }
+    },
+    "stage5": {
+      "population_size": 3770,
+      "sample_n": 60,
+      "score_counts": {
+        "PASS": 56,
+        "MAJOR": 1,
+        "UNRESOLVED": 2,
+        "CRITICAL": 1
+      },
+      "rates": {
+        "pass": {
+          "count": 56,
+          "estimate": 0.9333333333333333,
+          "two_sided_95_ci": {
+            "lower": 0.8389920424403183,
+            "upper": 0.9811671087533157,
+            "population_count_interval": [
+              3163,
+              3699
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "minor": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.059151193633952256,
+            "population_count_interval": [
+              0,
+              223
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "major": {
+          "count": 1,
+          "estimate": 0.016666666666666666,
+          "two_sided_95_ci": {
+            "lower": 0.0005305039787798408,
+            "upper": 0.08859416445623342,
+            "population_count_interval": [
+              2,
+              334
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "critical": {
+          "count": 1,
+          "estimate": 0.016666666666666666,
+          "two_sided_95_ci": {
+            "lower": 0.0005305039787798408,
+            "upper": 0.08859416445623342,
+            "population_count_interval": [
+              2,
+              334
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "unresolved": {
+          "count": 2,
+          "estimate": 0.03333333333333333,
+          "two_sided_95_ci": {
+            "lower": 0.004244031830238726,
+            "upper": 0.11458885941644563,
+            "population_count_interval": [
+              16,
+              432
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        }
+      },
+      "major_or_critical": {
+        "count": 2,
+        "estimate": 0.03333333333333333,
+        "one_sided_95_upper_if_zero": null,
+        "two_sided_95_ci": {
+          "lower": 0.004244031830238726,
+          "upper": 0.11458885941644563,
+          "population_count_interval": [
+            16,
+            432
+          ],
+          "method": "equal-tailed exact hypergeometric inversion"
+        }
+      }
+    },
+    "stage7": {
+      "population_size": 1091,
+      "sample_n": 60,
+      "score_counts": {
+        "PASS": 56,
+        "MINOR": 4
+      },
+      "rates": {
+        "pass": {
+          "count": 56,
+          "estimate": 0.9333333333333333,
+          "two_sided_95_ci": {
+            "lower": 0.8414298808432631,
+            "upper": 0.9798350137488543,
+            "population_count_interval": [
+              918,
+              1069
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "minor": {
+          "count": 4,
+          "estimate": 0.06666666666666667,
+          "two_sided_95_ci": {
+            "lower": 0.02016498625114574,
+            "upper": 0.15857011915673694,
+            "population_count_interval": [
+              22,
+              173
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "major": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.05774518790100825,
+            "population_count_interval": [
+              0,
+              63
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "critical": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.05774518790100825,
+            "population_count_interval": [
+              0,
+              63
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "unresolved": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.05774518790100825,
+            "population_count_interval": [
+              0,
+              63
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        }
+      },
+      "major_or_critical": {
+        "count": 0,
+        "estimate": 0.0,
+        "one_sided_95_upper_if_zero": {
+          "upper": 0.04674610449129239,
+          "population_count_upper": 51,
+          "confidence": 0.95,
+          "method": "one-sided exact hypergeometric inversion"
+        },
+        "two_sided_95_ci": {
+          "lower": 0.0,
+          "upper": 0.05774518790100825,
+          "population_count_interval": [
+            0,
+            63
+          ],
+          "method": "equal-tailed exact hypergeometric inversion"
+        }
+      }
+    },
+    "stage8": {
+      "population_size": 7093,
+      "sample_n": 60,
+      "score_counts": {
+        "PASS": 60
+      },
+      "rates": {
+        "pass": {
+          "count": 60,
+          "estimate": 1.0,
+          "two_sided_95_ci": {
+            "lower": 0.9406457070351051,
+            "upper": 1.0,
+            "population_count_interval": [
+              6672,
+              7093
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "minor": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.059354292964894965,
+            "population_count_interval": [
+              0,
+              421
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "major": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.059354292964894965,
+            "population_count_interval": [
+              0,
+              421
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "critical": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.059354292964894965,
+            "population_count_interval": [
+              0,
+              421
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        },
+        "unresolved": {
+          "count": 0,
+          "estimate": 0.0,
+          "two_sided_95_ci": {
+            "lower": 0.0,
+            "upper": 0.059354292964894965,
+            "population_count_interval": [
+              0,
+              421
+            ],
+            "method": "equal-tailed exact hypergeometric inversion"
+          }
+        }
+      },
+      "major_or_critical": {
+        "count": 0,
+        "estimate": 0.0,
+        "one_sided_95_upper_if_zero": {
+          "upper": 0.0484985196672776,
+          "population_count_upper": 344,
+          "confidence": 0.95,
+          "method": "one-sided exact hypergeometric inversion"
+        },
+        "two_sided_95_ci": {
+          "lower": 0.0,
+          "upper": 0.059354292964894965,
+          "population_count_interval": [
+            0,
+            421
+          ],
+          "method": "equal-tailed exact hypergeometric inversion"
+        }
+      }
+    }
+  },
+  "confidence_interval_method": "Finite-population, equal-tailed exact hypergeometric intervals; one-sided exact 95% upper bound for zero observed major/critical errors. Targeted strata are not used for population estimates.",
+  "end_to_end": {
+    "planned_scenarios": 20,
+    "evaluated_scenarios": 20,
+    "completed_full_chain": 0,
+    "blocked_at_handoff": 20
+  },
+  "correctness_claim": "No independent certification of canonical legal interpretation or law in force. Scores apply to sampled artifact behavior and evidence only.",
+  "book6_snapshot": "The sampled audit baseline was captured while Book VI was near-final. The user has since reported Book VI complete; the current local coverage artifact records 462 complete and 0 partial clause witnesses. The original sample and confidence intervals remain specific to the near-final baseline.",
+  "book6_finalization_update": {
+    "user_reported_status": "Book VI complete",
+    "audit_baseline_captured_at_local": "2026-12-19 11:01:43",
+    "audit_baseline_book6_complete": 434,
+    "audit_baseline_book6_partial": 28,
+    "current_stage4_coverage_artifact_complete": 462,
+    "current_stage4_coverage_artifact_partial": 0,
+    "current_stage4_coverage_rate": 1.0,
+    "current_stage4_mapped_assumed_rule_count": 0,
+    "current_stage4_mapped_assumed_consequence_count": 0,
+    "current_1983_source_witnesses_agent_visually_collated": 194,
+    "current_1983_source_witnesses_total": 201,
+    "independent_transcription_review_complete": false,
+    "current_stage8_book6_eligible_provisions": 462,
+    "current_stage8_book6_mapped_provisions": 462,
+    "current_stage8_stage7_registry_solver_rules": 0,
+    "stage4_penal_law_baseline_sha256": "cef6cb2422b788ca799605201869ede0f1c58db1eb240792efcca1854dabef7b",
+    "stage4_penal_law_current_sha256": "d0123a74b60f6c9f0e74a72fde4309d71b883f2d5e7ba4bd447cbf18deb29b56",
+    "stage4_penal_law_changed_since_audit_baseline": true,
+    "statistical_interpretation": "All 390-item estimates and confidence intervals remain tied to the frozen near-final baseline and are not estimates for the post-finalization Book VI population.",
+    "legal_scope_limit": "Mathematical coverage does not certify historical transcription, canonical interpretation, amendment completeness, law in force, or case facts."
+  },
+  "known_snapshot_drift": "At the frozen audit baseline, Book VI coverage was 434 complete/28 partial. The current Stage 4 coverage artifact records 462/0; current Stage 8 coverage also lists 462 eligible Book VI provisions. Stage 4 Book IV source and coverage files also changed after the baseline. Stage 8 audit mappings are preserved from the baseline, and current Lean-source correspondence was not recertified by this spot check.",
+  "post_freeze_delta_artifact": "post-freeze-delta.json"
+}

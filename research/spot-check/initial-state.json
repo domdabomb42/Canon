@@ -1,0 +1,1277 @@
+﻿{
+    "captured_at_utc":  "2026-12-19T15:54:30.9683826Z",
+    "repository_root":  "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon",
+    "head":  "23a33dc50ecd018e7391d4c8abd5366cabdc4204",
+    "branch":  "main",
+    "status_porcelain":  [
+                             " M CanonLaw.lean",
+                             " M CanonLaw/BookVII/Canon1675.lean",
+                             " M CanonLaw/BookVII/Canon1677.lean",
+                             " M CanonLaw/BookVII/Canon1684.lean",
+                             " M CanonLaw/Stage4/AuthenticInterpretation.lean",
+                             " M CanonLaw/Stage4/BaptismalAscription.lean",
+                             " M CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
+                             " M CanonLaw/Stage4/ClericalIncardination.lean",
+                             " M CanonLaw/Stage4/CodeTransition.lean",
+                             " M CanonLaw/Stage4/CustomFormation.lean",
+                             " M CanonLaw/Stage4/ElectionBasics.lean",
+                             " M CanonLaw/Stage4/ElectionCompromise.lean",
+                             " M CanonLaw/Stage4/GeneralDecreesAndInstructions.lean",
+                             " M CanonLaw/Stage4/GovernancePowerRules.lean",
+                             " M CanonLaw/Stage4/GroupPresentationRoutes.lean",
+                             " M CanonLaw/Stage4/PenalLaw.lean",
+                             " M CanonLaw/Stage4/PresentationAndElectionTime.lean",
+                             " M CanonLaw/Stage4/ReligiousSeparation.lean",
+                             " M CanonLaw/Stage4/RequiredConsultation.lean",
+                             " M CanonLaw/Stage4/SeminaryFormation.lean",
+                             " M CanonLaw/Stage4/TeachingAuthority.lean",
+                             " M CanonLaw/Stage4/TerritorialLawScope.lean",
+                             " M requirements.txt",
+                             " M results/ProofInspect.lean",
+                             " M results/proof_dependencies.json",
+                             " M review/stage4/book2-blockers.json",
+                             " M review/stage4/book2-coverage.json",
+                             " M review/stage4/book2-progress.md",
+                             " M review/stage4/book3-blockers.json",
+                             " M review/stage4/book3-coverage.json",
+                             " M review/stage4/book3-progress.md",
+                             " M review/stage4/book4-progress.md",
+                             " M review/stage4/book6-blockers.json",
+                             " M review/stage4/book6-coverage.json",
+                             " M review/stage4/book6-progress.md",
+                             " M review/stage4/book7-blockers.json",
+                             " M review/stage4/book7-coverage.json",
+                             " M review/stage4/book7-progress.md",
+                             " M review/stage4/coverage.json",
+                             " M review/stage4/seven-book-assessment.json",
+                             " M review/stage4/seven-book-assessment.md",
+                             " M review/stage5/progress.json",
+                             " M review/stage5/progress.md",
+                             " M tests/test_stage4_book2_inventory.py",
+                             " M tests/test_stage4_book3_inventory.py",
+                             " M tests/test_stage4_book6_inventory.py",
+                             " M tests/test_stage4_book7_inventory.py",
+                             " M tests/test_stage5_applicability_review.py",
+                             " M tools/stage4_book2_coverage.py",
+                             " M tools/stage4_book3_coverage.py",
+                             " M tools/stage4_book4_coverage.py",
+                             " M tools/stage4_book6_coverage.py",
+                             " M tools/stage4_book7_coverage.py",
+                             " M tools/stage4_coverage.py",
+                             " M tools/stage4_seven_book_assessment.py",
+                             " M tools/stage5_applicability_review.py",
+                             "?? CanonLaw/Stage4/ReligiousDismissal.lean",
+                             "?? CanonLaw/Stage7/AdministratorOfficeIntegration.lean",
+                             "?? CanonLaw/Stage7/AlienationPermissionIntegration.lean",
+                             "?? CanonLaw/Stage7/ClergySupportIntegration.lean",
+                             "?? CanonLaw/Stage7/CollectionCompetenceIntegration.lean",
+                             "?? CanonLaw/Stage7/ConfirmationRegisterIntegration.lean",
+                             "?? CanonLaw/Stage7/ConsentProcedureIntegration.lean",
+                             "?? CanonLaw/Stage7/ContractEvidenceIntegration.lean",
+                             "?? CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+                             "?? CanonLaw/Stage7/FinanceOfficerIntegration.lean",
+                             "?? CanonLaw/Stage7/FoundationPurposeIntegration.lean",
+                             "?? CanonLaw/Stage7/InstituteChurchPermissionIntegration.lean",
+                             "?? CanonLaw/Stage7/LiturgicalEditionIntegration.lean",
+                             "?? CanonLaw/Stage7/MarriageRegisterIntegration.lean",
+                             "?? CanonLaw/Stage7/OfferingRecordsIntegration.lean",
+                             "?? CanonLaw/Stage7/OrdinaryClassificationIntegration.lean",
+                             "?? CanonLaw/Stage7/OrdinaryCompetenceIntegration.lean",
+                             "?? CanonLaw/Stage7/ParishGoodsIntegration.lean",
+                             "?? CanonLaw/Stage7/PastoralAnointingIntegration.lean",
+                             "?? CanonLaw/Stage7/PastoralConfirmationIntegration.lean",
+                             "?? CanonLaw/Stage7/PenalIntegration.lean",
+                             "?? CanonLaw/Stage7/PiousGoodsIntegration.lean",
+                             "?? CanonLaw/Stage7/SacramentalProcedure.lean",
+                             "?? CanonLaw/Stage7/SeminaryConfessionIntegration.lean",
+                             "?? CanonLaw/Stage7/SpecifiedFacultyIntegration.lean",
+                             "?? CanonLaw/Stage7/UrgentDispensationIntegration.lean",
+                             "?? data/editions/book6_1983_aas.pdf",
+                             "?? data/editions/book7_1983_aas.pdf",
+                             "?? research/stage8/LeanExtractTemplate.lean.in",
+                             "?? research/stage8/LeanExtractorProbe.lean",
+                             "?? research/stage8/README.md",
+                             "?? research/stage8/__init__.py",
+                             "?? research/stage8/analyze.py",
+                             "?? research/stage8/audit_proof_axioms.py",
+                             "?? research/stage8/audit_stage8.py",
+                             "?? research/stage8/blockers/production-model-defects.md",
+                             "?? research/stage8/checkpoints/2026-12-18-source-parameters.json",
+                             "?? research/stage8/checkpoints/2026-12-18-structural-bridges.json",
+                             "?? research/stage8/checkpoints/2026-12-19-nat-projection-bridges.json",
+                             "?? research/stage8/checkpoints/2026-12-19-source-normalization.json",
+                             "?? research/stage8/engine.py",
+                             "?? research/stage8/extract_definitions.py",
+                             "?? research/stage8/generated/AuditCorrespondenceAxioms.lean",
+                             "?? research/stage8/generated/ConditionalTemplateProbe.lean",
+                             "?? research/stage8/generated/ExtractDefinitions.lean",
+                             "?? research/stage8/generated/LeanCorrespondenceCertificates.lean",
+                             "?? research/stage8/legislative_certification.py",
+                             "?? research/stage8/map_definitions.py",
+                             "?? research/stage8/mapping.py",
+                             "?? research/stage8/progress.md",
+                             "?? research/stage8/proofs/FiniteCertificates.lean",
+                             "?? research/stage8/proofs/LeanMappingTemplates.lean",
+                             "?? research/stage8/proofs/PropositionalMappingExample.lean",
+                             "?? research/stage8/requirements-audit.md",
+                             "?? research/stage8/requirements.txt",
+                             "?? research/stage8/results/CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority.json",
+                             "?? research/stage8/results/CanonLaw.Stage4.PeopleOfGod.FaithfulMissionByCanon204.json",
+                             "?? research/stage8/results/CanonLaw.Stage4.TemporalGoods.RequiresCanon1291Authorization.json",
+                             "?? research/stage8/results/adapters.json",
+                             "?? research/stage8/results/analysis.json",
+                             "?? research/stage8/results/audit-run.log",
+                             "?? research/stage8/results/book7-lean-theorems.json",
+                             "?? research/stage8/results/book7-link-audit.json",
+                             "?? research/stage8/results/certification-run.log",
+                             "?? research/stage8/results/conditional-template-probe.log",
+                             "?? research/stage8/results/coverage.json",
+                             "?? research/stage8/results/definition-mappings.json",
+                             "?? research/stage8/results/lake-build-final.log",
+                             "?? research/stage8/results/lean-correspondence-axioms.json",
+                             "?? research/stage8/results/lean-correspondence-axioms.log",
+                             "?? research/stage8/results/lean-correspondence-compile.log",
+                             "?? research/stage8/results/lean-definitions.json",
+                             "?? research/stage8/results/legislative-certification-audit.json",
+                             "?? research/stage8/results/mapping-coverage.json",
+                             "?? research/stage8/results/mapping-scenario-checks.json",
+                             "?? research/stage8/results/mapping-templates-compile.log",
+                             "?? research/stage8/results/production-proof-audit.log",
+                             "?? research/stage8/results/repository-test-results.txt",
+                             "?? research/stage8/results/scenario-checks.json",
+                             "?? research/stage8/results/scenario-run.log",
+                             "?? research/stage8/results/stage4-linked-theorems.json",
+                             "?? research/stage8/results/stage4-theorem-link-audit.json",
+                             "?? research/stage8/results/stage8-logical-fragment-audit.json",
+                             "?? research/stage8/results/stage8-proof-placeholder-audit.txt",
+                             "?? research/stage8/results/test-results.txt",
+                             "?? research/stage8/run_mapping_scenarios.py",
+                             "?? research/stage8/run_scenario_checks.py",
+                             "?? research/stage8/snapshots/book1/latin_witness.json",
+                             "?? research/stage8/snapshots/book1/manifest.json",
+                             "?? research/stage8/snapshots/book1/stage4_coverage.json",
+                             "?? research/stage8/test_engine.py",
+                             "?? review/stage4/book1-batch-158p2.md",
+                             "?? review/stage4/book1-batch-29-132.md",
+                             "?? review/stage4/book1-batch-de-concordia-2016.md",
+                             "?? review/stage4/book2-batch-694-700.md",
+                             "?? review/stage4/book2-batch-729-cross-reference.md",
+                             "?? review/stage4/book6-1983-source-witnesses.json",
+                             "?? review/stage4/book6-batch-1311-1323.md",
+                             "?? review/stage4/book6-batch-1324-1329.md",
+                             "?? review/stage4/book6-batch-1331-1335.md",
+                             "?? review/stage4/book6-batch-1336-1344.md",
+                             "?? review/stage4/book6-batch-1345-1356.md",
+                             "?? review/stage4/book6-batch-1357-1366.md",
+                             "?? review/stage4/book6-batch-1367-1385.md",
+                             "?? review/stage4/book6-batch-1371-revised.md",
+                             "?? review/stage4/book6-batch-1372-1382-revised.md",
+                             "?? review/stage4/book6-batch-1386-1399.md",
+                             "?? review/stage4/book6-batch-1390-1395.md",
+                             "?? review/stage4/book6-batch-1396-1398.md",
+                             "?? review/stage4/book6-batch-exact-clause-reuse.md",
+                             "?? review/stage4/book7-batch-1675-1684-original.md",
+                             "?? review/stage4/book7-batch-1705-1707.md",
+                             "?? review/stage4/final-completion-progress.md",
+                             "?? review/stage4/reconciled-unfinished.json",
+                             "?? review/stage4/reconciled-unfinished.md",
+                             "?? review/stage4/remaining-formalization-blockers-2026-12-19.md",
+                             "?? review/stage7/integration-registry.json",
+                             "?? review/stage7/progress.md",
+                             "?? review/stage7/registry-schema.md",
+                             "?? review/stage7/stage8-handoff.md",
+                             "?? tests/test_stage4_reconciliation.py",
+                             "?? tests/test_stage7_integration.py",
+                             "?? tmp/Stage8CastTest.lean",
+                             "?? tmp/book6_1983_1331_crop.png",
+                             "?? tmp/book6_1983_1331_crop2.png",
+                             "?? tmp/book6_1983_page_257.png",
+                             "?? tmp/book6_1983_page_258.png",
+                             "?? tmp/book6_1983_page_259.png",
+                             "?? tmp/book6_1983_page_260.png",
+                             "?? tmp/book6_1983_page_261.png",
+                             "?? tmp/book6_1983_page_262.png",
+                             "?? tmp/book6_1983_page_263.png",
+                             "?? tmp/book6_1983_page_264.png",
+                             "?? tmp/book6_1983_page_265.png",
+                             "?? tmp/book6_1983_page_266.png",
+                             "?? tmp/book6_1983_page_267.png",
+                             "?? tmp/book6_1983_page_268.png",
+                             "?? tmp/book6_1983_page_269.png",
+                             "?? tmp/book6_1983_page_270.png",
+                             "?? tmp/book6_1983_page_271.png",
+                             "?? tmp/book6_1983_page_272.png",
+                             "?? tmp/current-lean-errors.txt",
+                             "?? tmp/pdfs/book6_1983_aas-page258.png",
+                             "?? tmp/pdfs/book6_1983_aas.pdf",
+                             "?? tmp/pdfs/book6_1983_p260.png",
+                             "?? tmp/pdfs/book6_synopsis-page5.png",
+                             "?? tmp/pdfs/book6_synopsis.pdf",
+                             "?? tmp/penal-build.log",
+                             "?? tools/book6_1983_witnesses.py",
+                             "?? tools/book7_1983_aas_witnesses.py",
+                             "?? tools/reconcile_book7_parallel.py",
+                             "?? tools/reconcile_stage4_witnesses.py",
+                             "?? tools/stage4_missing_amendments.py",
+                             "?? tools/stage7_integration.py",
+                             "?? verification-logs/final-completion-regression.log"
+                         ],
+    "dirty_path_hashes":  [
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw.lean",
+                                  "sha256":  "607fcd1476da3a616b5d6ece544bcf142068e435cc7ba790d688110676038f58"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/BookVII/Canon1675.lean",
+                                  "sha256":  "06c1ec05c029c88d5f7264a1afd859fd4caaf06e831034a176cbf0140fdde9fd"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/BookVII/Canon1677.lean",
+                                  "sha256":  "be5ab92bcc0ff58fc96ab85fd1a3a771c08e601ea0596e4a79e3a7e49d487280"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/BookVII/Canon1684.lean",
+                                  "sha256":  "bbca74e807d432d3b1db9f7372f7b15c6d070389ed816572651c403a807cb59a"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/AuthenticInterpretation.lean",
+                                  "sha256":  "4351a644fad1b17bbfc0093b596f3c930da56780a1ff9c9f5aae45fac0399cfe"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/BaptismalAscription.lean",
+                                  "sha256":  "47e69bf97bb964382cdb7928d430e17a21083e995a9bc10f6a3d903b536ce4fd"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
+                                  "sha256":  "188c979f2267e13c45bb1f60c0563fa87960abb8452a458a4d120a1d31d4d205"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/ClericalIncardination.lean",
+                                  "sha256":  "a1289ad7cd0dd8e0070a8c19bd709edcd3a20d572cf156e56bbf8a5de502b57e"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/CodeTransition.lean",
+                                  "sha256":  "e5231014637a88df8302c9e561d96861287ebb8d2d0600243f952affc46bd980"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/CustomFormation.lean",
+                                  "sha256":  "739ef4fa5233132e7e30b088a8a9a2bf65c4774e0a5dd2f25d815bc07ec66843"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/ElectionBasics.lean",
+                                  "sha256":  "5a816a27fc6ee71e59db4d9207bebcefdbee4b2230139adf8d6f4b0e955681a1"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/ElectionCompromise.lean",
+                                  "sha256":  "517427ced81d6cf70482ae55410db5d02974be6c7b6e1cf23a2ccc8d07713e56"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/GeneralDecreesAndInstructions.lean",
+                                  "sha256":  "30c5f52f9ebdb74dd8c35d3c6fd1786d0628390ed7d52b5f400d3c3f58aeb37e"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/GovernancePowerRules.lean",
+                                  "sha256":  "242dfbd82a042f567a675e53119090831653f894b4a0c3f0b30914e23e091b12"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/GroupPresentationRoutes.lean",
+                                  "sha256":  "f9bf14ed3f365f2412a67ac10de5fbe0bea207e8c917b5c49ec83386ea94948b"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/PenalLaw.lean",
+                                  "sha256":  "31154871bc3623b351611e42f028093f787583134639ac0044855cf603d36125"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/PresentationAndElectionTime.lean",
+                                  "sha256":  "892c7c86682dead88888548ee94dca6d922b8bb535703007616d3b201d4b5965"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/ReligiousSeparation.lean",
+                                  "sha256":  "0178a0414a6a9cd4b4090c35ef26a4f58924748a1d84a7781a56a0681bca0e22"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/RequiredConsultation.lean",
+                                  "sha256":  "069e29a91255c68d5e12ff6618a431f65d6a5f43642c58e54455b6b173a62144"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/SeminaryFormation.lean",
+                                  "sha256":  "9f7dfd7705aa39c06ad934a2d237d40ddb09b4d01695769d4e1673f4df5234d5"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/TeachingAuthority.lean",
+                                  "sha256":  "2ca6e7546c92f865d14c908e1a92afd8594219984c6a3d0b38959e162bffea6b"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "CanonLaw/Stage4/TerritorialLawScope.lean",
+                                  "sha256":  "51c21141b574a2d03d24d6853d6be37c05cfb92662715019aa591b81f69dc0aa"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "requirements.txt",
+                                  "sha256":  "b5b2c8307d7b966d946521dd4e5a7376332a94470d1f75417ad58f9bda3344aa"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "results/ProofInspect.lean",
+                                  "sha256":  "a46dc16de25fe45191a99a43ae0fb64007e23f7876a6ba826b1de0f56b6ad907"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "results/proof_dependencies.json",
+                                  "sha256":  "0257246f5435744edaebc93849faeafd029c7de95076b2b1b33fd1b9a124d5b0"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book2-blockers.json",
+                                  "sha256":  "183219c95b8c38c3eae3105b7829657cd9455b8fbccbd46bcc98e64f6873f880"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book2-coverage.json",
+                                  "sha256":  "6c0017d7e7201109671dc21624e1fe75a8646f6e3f28a764ba3e3bd2a3b19d0f"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book2-progress.md",
+                                  "sha256":  "01b38b0640655f37b3f071de9b604f7190886ac9fe5c4ea9e63c1c4c75ea6e4a"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book3-blockers.json",
+                                  "sha256":  "50b2bd2670abfa4af1a14896f98871c29571fc39b4e5accc2f1340ae6299cf56"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book3-coverage.json",
+                                  "sha256":  "5b0aa95cdb2931b5edd65e37e2911ab6ea35e1330dfbb10df9b07de0b27b2912"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book3-progress.md",
+                                  "sha256":  "88d3e68d230bc50e2c61c3fbd36de27a2334ecbb2243f1d7c87d591917723a82"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book4-progress.md",
+                                  "sha256":  "7c66152a7854bda205d25e3871dfe96aedcb96d1fc5e60e08513deef236e359e"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book6-blockers.json",
+                                  "sha256":  "4399f499ac1b7c6dc9ed1d5f22a5087d703db99eac42422f025f2e6b27ed91fb"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book6-coverage.json",
+                                  "sha256":  "0f52618f529ce06fdfe62f8d4eca62be01bd08a8f7591845b977e083736ecb59"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book6-progress.md",
+                                  "sha256":  "e3232a2ab72ef8f46ca4723690fd788b9070d22eb03fa9d8bcd566311153cee3"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book7-blockers.json",
+                                  "sha256":  "e407985af01ce0d0bdd4ba474d28a495faa6c94e4b31d2152ec492e76b64f2a3"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book7-coverage.json",
+                                  "sha256":  "67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/book7-progress.md",
+                                  "sha256":  "01ebca497ae4065e9a4805bdb8a249ced5b85648d5b82a3fd900533f1d9327f3"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/coverage.json",
+                                  "sha256":  "01f5614a11d0d279ab5e5839cf57fb9b0216684470743c81e6fe936fe15442b6"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/seven-book-assessment.json",
+                                  "sha256":  "3398ba3114c042be467a7c00e86f5c353ac6e13dcdd88ca209fa03c9cd0401e0"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage4/seven-book-assessment.md",
+                                  "sha256":  "d8a7896f9acd3930b1deb3fac383123ab38a443eeab6cb508f4847f1a197348f"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage5/progress.json",
+                                  "sha256":  "b29a62d973a52a6850c326d32041ec0640c2ab0d6eb0ccb383ce3d524a4d6690"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "review/stage5/progress.md",
+                                  "sha256":  "271c04ce82185eba36199b09ed61a5bdfef9c36d61e4fbdb020421ab6f63a68d"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tests/test_stage4_book2_inventory.py",
+                                  "sha256":  "6393196bd7b733061aac64ecae9241039498fde6c70d93c62353b5c23dba9831"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tests/test_stage4_book3_inventory.py",
+                                  "sha256":  "290005e6022d8eb2666ab5a8c8e903661f6edfedc1f2e29ef10d57811adaa492"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tests/test_stage4_book6_inventory.py",
+                                  "sha256":  "46f490f6e72f0f6edc9dcfc32045fa0cad08dd401d519ca051262220f80ca43d"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tests/test_stage4_book7_inventory.py",
+                                  "sha256":  "e76f3ce83a70913f5191ba29ab9efae25b0016b9afc106452fcf4123786d0ee2"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tests/test_stage5_applicability_review.py",
+                                  "sha256":  "8e3c5158121df3bbc580ea8a4a875b815eb616ca88cc503b0b2a6d016cad9cd5"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_book2_coverage.py",
+                                  "sha256":  "d5af7846d74faed278263da34665977febcecf95fc151f6196cad01851087e0b"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_book3_coverage.py",
+                                  "sha256":  "f5fb734802a638c022735dc41a20bd3761cf3dae093ddd4e0b6fb839e4bf4c84"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_book4_coverage.py",
+                                  "sha256":  "aece568da6a4f43460eb085f8d6c067f8503e228f373f20e26d9fe05772abe0b"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_book6_coverage.py",
+                                  "sha256":  "83a365a648b1e2e0b08701c64c5fb517f45a6d58952e674404b4705b379adce0"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_book7_coverage.py",
+                                  "sha256":  "b0e5ac59b52de40748c8f55ec08df584e1cee89044ff583520643ebce5b7a9bb"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_coverage.py",
+                                  "sha256":  "404c7924b78c44f181a8b15dc9fba28e9bc934df8bd31ce2ea2c72b7201b4931"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage4_seven_book_assessment.py",
+                                  "sha256":  "8533dc744a6088656cb62b780ce04c3f01f679f66601ee8e0f98e48b64e75433"
+                              },
+                              {
+                                  "status":  " M",
+                                  "path":  "tools/stage5_applicability_review.py",
+                                  "sha256":  "f8192a159926f4fe7409b1226be9065fa0ce3415d40aed1a066203302d99f788"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage4/ReligiousDismissal.lean",
+                                  "sha256":  "522df141ebcddc959ca5f0cd9df154247cdef0bf3686307165048c56da18c862"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/AdministratorOfficeIntegration.lean",
+                                  "sha256":  "693dcd3348aee4cb1fbdf3611748fa5be9f7295c5cd8be77b110125bb9eac935"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/AlienationPermissionIntegration.lean",
+                                  "sha256":  "44044f5095492cb284bfb5bcd26da48de7d1829339f39a812a662a5c5f8e899f"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ClergySupportIntegration.lean",
+                                  "sha256":  "f2d9d62b9052a4ed09e619b11d5784edcbe49eb88c4041ba28be2fa18246bba8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/CollectionCompetenceIntegration.lean",
+                                  "sha256":  "06a821380b28b494fc0d56e02958c97447ef251b5c988fc37d61e4181ff5e5cb"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ConfirmationRegisterIntegration.lean",
+                                  "sha256":  "620330730d584ff56ca197637d4116afda852f8dc3331b53e62c8b11ce4f64cc"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ConsentProcedureIntegration.lean",
+                                  "sha256":  "9ab350bb8971947b44a4096333c2212e1d67d519ba19746000a5917b6cbfacf3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ContractEvidenceIntegration.lean",
+                                  "sha256":  "0923dbccc819a3d6bc3911cae6ed96ffcfca9e1a22923a49ba1cfa1b71b4f39b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+                                  "sha256":  "2d1b0bdb765d09b695d4ae9e18cd13938fb5b80b9e78c2647dac37b42314698b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/FinanceOfficerIntegration.lean",
+                                  "sha256":  "568fcfbae9b73fa4ab6c5ca9fea82efbb928fa91ca526f2d4ce489ea47fa3f2e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/FoundationPurposeIntegration.lean",
+                                  "sha256":  "1f82819b3633a5ec813e7ea2de75338020c2dbcc5a133c2e1fc768edfbfbcd20"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/InstituteChurchPermissionIntegration.lean",
+                                  "sha256":  "4f9699af86de72b9a934b3a617fe28511a34cdc59cc708cf7c01c954740cdcd7"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/LiturgicalEditionIntegration.lean",
+                                  "sha256":  "3dd6ff728eddc8a39356bf9df4854e295bc6f2002db7c3a44141ee85b240560a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/MarriageRegisterIntegration.lean",
+                                  "sha256":  "dd917aa639abd5fb27d984d5c90ca7f02ab22de1afa3bf6ae5dd746f1e72b8c3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/OfferingRecordsIntegration.lean",
+                                  "sha256":  "6bac148d9ed4baa9c2bafd2a56737046adc991e4dd45f9d23709644e2add3dfe"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/OrdinaryClassificationIntegration.lean",
+                                  "sha256":  "512aa119d7e2e3d273bbc1caaee4b705302b882ae568d5bd657d603b9ccb1792"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/OrdinaryCompetenceIntegration.lean",
+                                  "sha256":  "ea28b0b2ae456bd978c8d434e5e4ea49f6d1b0f0675ba27c079130d85f469221"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/ParishGoodsIntegration.lean",
+                                  "sha256":  "82ec09e7d38bdf27924de09c59a3e36405d8879a2a11ce93ed43f17169ad249c"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/PastoralAnointingIntegration.lean",
+                                  "sha256":  "a441ebab52bca191d55c63aa7900e898a6b9e2fef0d78eff0fd8bef83f15925b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/PastoralConfirmationIntegration.lean",
+                                  "sha256":  "37897625dc9b5f9403fa22ac326ca0d93a0c42c88166562d1e2f116e2f47df3b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/PenalIntegration.lean",
+                                  "sha256":  "a0229fbe8302ea74876f8a7aed8bb424ac64f663f49729e2ce495ad323eedbc4"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/PiousGoodsIntegration.lean",
+                                  "sha256":  "90100f11fad49b03390c22ed8a3638355d7c9571d7525008d2bd9e5e974099b3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/SacramentalProcedure.lean",
+                                  "sha256":  "12f2bf2f696c51e9423b599e0897b46ab84c67d508577394ef6b1ce3f4271161"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/SeminaryConfessionIntegration.lean",
+                                  "sha256":  "35947dfe8c1c49143dfc134ab305bf3e999f86b7765a3ae2ceb5f5b83288279e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/SpecifiedFacultyIntegration.lean",
+                                  "sha256":  "bb831efbe8d9a69dd94f3e2297c20ecda8aea4f9b54716915c2b86a451ae1938"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "CanonLaw/Stage7/UrgentDispensationIntegration.lean",
+                                  "sha256":  "89fc71c05694191655dcb84cdb122db270aca06e6cba43984338752cffb9949e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "data/editions/book6_1983_aas.pdf",
+                                  "sha256":  "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "data/editions/book7_1983_aas.pdf",
+                                  "sha256":  "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/LeanExtractTemplate.lean.in",
+                                  "sha256":  "d98b72a28b51bcc6a12d65bc2567405c601f7ab2acf42cd6eeec9ad2612f4836"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/LeanExtractorProbe.lean",
+                                  "sha256":  "d5c240eba78043fd34f9ad1e7b12a8564d24dd8016ee4383df0b01c5bba12c0b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/README.md",
+                                  "sha256":  "8865178137b0f72728e7800b5f3521b0054b8928d2153ce5b478ca6838005bc0"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/__init__.py",
+                                  "sha256":  "4d58fcd938758096fe8c043808f976040038b8b7a78feef3e26df01cc47170b4"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/analyze.py",
+                                  "sha256":  "cd2361903d2458cc1697bce3828e40e374eb0868305d8aa17c67e6a2dda6faef"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/audit_proof_axioms.py",
+                                  "sha256":  "ab1b6466a0e1d884663567ea8bcd57e323dc8c59c0d8405fb3a2688d6ab442e8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/audit_stage8.py",
+                                  "sha256":  "253683fe2049fa41d4ef7745950cd456398290e0317a689f4f9d2b9f7a15d8c5"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/blockers/production-model-defects.md",
+                                  "sha256":  "ebd69379874f5ad15a610be5a707786032e021770599a7908af00ed1a3fe3cc1"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/checkpoints/2026-12-18-source-parameters.json",
+                                  "sha256":  "522e5accaa1d5d97836d7af7945ed867da8029dcab69e6e8ef49fa6c5f5b5cef"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/checkpoints/2026-12-18-structural-bridges.json",
+                                  "sha256":  "d5f759933442442fb5622a7320794f748587fc52b73a5e40294d0289a7d9f347"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/checkpoints/2026-12-19-nat-projection-bridges.json",
+                                  "sha256":  "86d5190e728eb76550d14e7d9b713a1b32a7768a68aff1ffd6fffb00978ffb3d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/checkpoints/2026-12-19-source-normalization.json",
+                                  "sha256":  "ac67c3e73def5fa440ea4511116c9417f19b6af740fd326621e1f7b3fae6e2ff"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/engine.py",
+                                  "sha256":  "9ddb21f022902eb9e1dd025fa5e7c2710a699ad0dc5fc729615895ee42bb5d56"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/extract_definitions.py",
+                                  "sha256":  "ba42377a43061cdd3893ef0b0b659779a32630adc4e1d25184642dc152518c2b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/generated/AuditCorrespondenceAxioms.lean",
+                                  "sha256":  "54c9084e408893674dfa0c35ea7786c6d3e7da4235c4fea82d0300cbe244c1f2"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/generated/ConditionalTemplateProbe.lean",
+                                  "sha256":  "7e55569a0f0f88fd9e0704a83d1709bee04686e66b609826ad93580de4846274"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/generated/ExtractDefinitions.lean",
+                                  "sha256":  "9c70715aec9d39299a25a9e62e39bbc2300e7f0220547d6c537cbf08ff4624ac"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/generated/LeanCorrespondenceCertificates.lean",
+                                  "sha256":  "9c9134c934ded78b3f38e9fa661a940d47ce240fde10354f937ff7f82a581a5c"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/legislative_certification.py",
+                                  "sha256":  "3db184594f940d3fce77a5800e66f778dd72e6709e258eb37191fd812529cda8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/map_definitions.py",
+                                  "sha256":  "428d79e286d3e6db04a734a5893f735aafffd88c97c35a58885b625ca31fab3f"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/mapping.py",
+                                  "sha256":  "7dfd5da47668c14713c011d583290000c8f879f9bb03d50aa8bfdd7871223a8e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/progress.md",
+                                  "sha256":  "c48b0fc6676c8510b4ff7da45509f4eebd5ebc7a3a120f91205aef8754ac0ad1"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/proofs/FiniteCertificates.lean",
+                                  "sha256":  "e3418f44c282bb5e41a450e0b9049d60f340bd5c97e1ae71eee1c5a93b0a5760"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/proofs/LeanMappingTemplates.lean",
+                                  "sha256":  "bac9499c2fefb8945b2d18c6e48acc63517a046ec17e9b6c4a5f5efdef8fdf34"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/proofs/PropositionalMappingExample.lean",
+                                  "sha256":  "de20197f82f7416e74d439385d8f21f0cfe7e05fcab3e743d217e03b423ae3f0"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/requirements-audit.md",
+                                  "sha256":  "4530040331e1768859f381c87b37ff8fbb7b2b995ba03ba4f4345d3455f4970f"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/requirements.txt",
+                                  "sha256":  "3657d377ec58ae142bb32133d21c3e92723320efc27c8e1047c8790f318f120e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority.json",
+                                  "sha256":  "dc1da79befbfd6fdd31a32f4cafa377e4adbfa253ea1e7ac7dafb228df5827e4"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/CanonLaw.Stage4.PeopleOfGod.FaithfulMissionByCanon204.json",
+                                  "sha256":  "95d52af485589069b61a097b114bacd4394636e21149b5bc1d67ff2d27682bdb"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/CanonLaw.Stage4.TemporalGoods.RequiresCanon1291Authorization.json",
+                                  "sha256":  "57368a59cfe9f92d63c109488474f028d5acfc9e293b9fb99e69070c28beef41"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/adapters.json",
+                                  "sha256":  "049a55039978c390ff356784483afd7628572130bc0f306a6082828e6faa4252"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/analysis.json",
+                                  "sha256":  "baeb96aceada8123a1152810fc1752c49e9f7ec935807ea3f064c72962f09d51"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/audit-run.log",
+                                  "sha256":  "9fb34d4f5374714877c7eb5edf3d88d5948f7ed1d6b4d3850222bd39269625e8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/book7-lean-theorems.json",
+                                  "sha256":  "4811e21110ee9f2b1f420a835036762fef35eaf812e151e91243d835bf73f94e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/book7-link-audit.json",
+                                  "sha256":  "794e3bd4f8c509c56fd3ef45cbfba803d513b11b9a243ba203f7c79279c33ae0"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/certification-run.log",
+                                  "sha256":  "cc996a3c03c3612b4ec15915911efdf822aa781664925cffa92ab9a920ea9c48"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/conditional-template-probe.log",
+                                  "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/coverage.json",
+                                  "sha256":  "88e9da8a8684d3363b6382b6051faabe276147a0b58af4abf867099ab2aa4a6d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/definition-mappings.json",
+                                  "sha256":  "7b2127afa32c575841e030ed15ba308d7fa4694e6ec30557d7857c062dc432a5"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/lake-build-final.log",
+                                  "sha256":  "c5678650d97b54ae980d7d1513fa5ce6456f33edd50275e97652cdc1de07abf7"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/lean-correspondence-axioms.json",
+                                  "sha256":  "37a2df7142bdf2496f35e8567d3705106591c229ce6a85932ce23c5bf1b65b5e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/lean-correspondence-axioms.log",
+                                  "sha256":  "df72fd8a8c91c7ba9a3820cc865c2641238fb036a9fb594f433625b01fb35ec3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/lean-correspondence-compile.log",
+                                  "sha256":  "1986588f61b2f22f2d69f8aef567bbf8d79b7913d4c4808796c5f42e006389fd"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/lean-definitions.json",
+                                  "sha256":  "b71348fbbb6ae7b300a70437975ea8f917a2e4593695d681f7c7b5f14374508d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/legislative-certification-audit.json",
+                                  "sha256":  "f475a14c26a3126a3cc33d4c72442514c54d99f8105ea7b3c3ba0015a65c2094"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/mapping-coverage.json",
+                                  "sha256":  "677777ea19eb4d8f1b9a9fc54fa754f2c57fb4eef679b9e9848dc89b0ab4b1e7"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/mapping-scenario-checks.json",
+                                  "sha256":  "b1f4263afe4be5a1c0737b757e0afc66ddc8e07eebe213990e6aa03794dd63b8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/mapping-templates-compile.log",
+                                  "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/production-proof-audit.log",
+                                  "sha256":  "6e41dfee59347a9ebbf4cf5c95fe2b2e76ab08b315077be5936d63221c3a2287"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/repository-test-results.txt",
+                                  "sha256":  "2cf22ef3b60b26d10bbedc8373401c4637cd550d9ace5143e4ea366f6d048a34"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/scenario-checks.json",
+                                  "sha256":  "d129861f3c2ac0a99e1dbbb246cac7a4b93b350941c44919d0b96d30a8562089"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/scenario-run.log",
+                                  "sha256":  "011314dd8d5881da53d94239cb678dc7500127ed4815ebe9d521b71950b4d0a8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/stage4-linked-theorems.json",
+                                  "sha256":  "1fbcd4379cdad28817f081633503b5a663f4fa6a053c00014abf74c6dd562d8d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/stage4-theorem-link-audit.json",
+                                  "sha256":  "9ab1d78840233108413bf9a4d0c90d32e80d5a58dd0c83b1c931165536a9eef0"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/stage8-logical-fragment-audit.json",
+                                  "sha256":  "446b9c92bede92d3509745271bec6d7517635a2ccfdc36823ccd8cecb7caac73"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/stage8-proof-placeholder-audit.txt",
+                                  "sha256":  "8dc2c342c2d905e28f6ef90a08e1247094391b0d57ac42d09f3c427ad26f3e47"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/results/test-results.txt",
+                                  "sha256":  "33e9354a7fd7e4f0ad94c452326643f19aa33d0ee66c22181252bd1c107589da"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/run_mapping_scenarios.py",
+                                  "sha256":  "d576055aea5c159870fb97521e85420228bfeb3a05f144d27da74ffc9bdcc3cf"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/run_scenario_checks.py",
+                                  "sha256":  "bf9df14adbc0003f231bee746fe2cfc89a851bb23e8ddfe511848e74f5ae23b8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/snapshots/book1/latin_witness.json",
+                                  "sha256":  "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/snapshots/book1/manifest.json",
+                                  "sha256":  "cae663914d2774617613a4db7981c9bddc3076ecca5d80deefe777102d55b7eb"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/snapshots/book1/stage4_coverage.json",
+                                  "sha256":  "13d470899f8e713bfdeeca4251e98b89926a9b23584e90d394bfa04dc171d879"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "research/stage8/test_engine.py",
+                                  "sha256":  "6095a1d8770beb0d6208d3e602b92490c37a8c50014fb472cd29e9533c96c54a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book1-batch-158p2.md",
+                                  "sha256":  "e237b55d82af623ca7bff2fa0eb3d0848634df59ca188f54f2685606b4be3c0a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book1-batch-29-132.md",
+                                  "sha256":  "658b60cf127f38e5affcdd034f5ef4ad15976c4c135fd3dbeaf1fa7a68265a88"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book1-batch-de-concordia-2016.md",
+                                  "sha256":  "b950cc83e9b611660b78da5032b2ff609a9ed2c7ae8a25dccaae822bcd7617e0"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book2-batch-694-700.md",
+                                  "sha256":  "d6ae15d1b79d97ad16a62de5931632cbc854481a1f058040ba0751d20da15e81"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book2-batch-729-cross-reference.md",
+                                  "sha256":  "9e9bd02c0d4541c327271e17605ba75b8f3fd5b6ac72516a9de93da4d1591d6f"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-1983-source-witnesses.json",
+                                  "sha256":  "3645a2e8837bc06667d4bec74da03ec83661d49a57a52be447bb24dab70ad83d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1311-1323.md",
+                                  "sha256":  "4bae73bf6e2459c80c8790695f83220933fd8a106ed8c1bd4bcce4946f96fbb7"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1324-1329.md",
+                                  "sha256":  "bb3034312baddc6723c732a296ec56d2583680a4fc9a550243857c6f30c31b69"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1331-1335.md",
+                                  "sha256":  "157f8a1fe8a0fd162449f146a8dbc605c123d7bd3bfcdcbb0f31b59c52030d02"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1336-1344.md",
+                                  "sha256":  "4ba5eb23c9f1697992c37f4eb7a1dd9f8c6c057f791b5730dc462f62062ce054"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1345-1356.md",
+                                  "sha256":  "2e3d7361be04ee706f00ec6b7b6bfe289ffe62f24d041ae95bcaceaf9a65b759"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1357-1366.md",
+                                  "sha256":  "9e9a2dcfadf544ea668495d7cbf1055c6ff7b9d45c771d77952d6a7e16f9f970"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1367-1385.md",
+                                  "sha256":  "65cd9654946a754834e556710d538827996a5a911d2d22a9a582ec1fe3e1ec9b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1371-revised.md",
+                                  "sha256":  "07e7f907daf87f905d5457e69eac4135d43351b0a5f23b5cb6299987ecb563a6"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1372-1382-revised.md",
+                                  "sha256":  "c319968bdbe8694f9244d95ae9f42a131ca9ed4208b22703b0986311e347f810"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1386-1399.md",
+                                  "sha256":  "02e22183b8b34d3c73486337ded86a6f964251e71640f6a3512429006eb6b70a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1390-1395.md",
+                                  "sha256":  "24727e4dd922640545cdbcb063c0f912bca01522dee77422dd5578fcd1089f05"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-1396-1398.md",
+                                  "sha256":  "82c89701695adb1781089a696dceecb8385db7f7d2829753bab0567ceef2cde6"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book6-batch-exact-clause-reuse.md",
+                                  "sha256":  "2932610c6d39749d513d17ebd6483814ec249157a04ef4800028923988709d9c"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book7-batch-1675-1684-original.md",
+                                  "sha256":  "e0cbd89f0c9d3f6b6fdec12d4b1065ced0f5b05e70705328887564dc642a55cc"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/book7-batch-1705-1707.md",
+                                  "sha256":  "e098eeebd192ea8b6c198e16bfcb89f66fd86bcd7e508066cd7c5810f9e514f6"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/final-completion-progress.md",
+                                  "sha256":  "384c5c530ff9680cfa96dafedc39b49bbccc0b8d7b2a1782d464b2617a3d6234"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/reconciled-unfinished.json",
+                                  "sha256":  "bf665ae4da5d07a545786d61490f124bf433591af3477b21b0873a9c3086e316"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/reconciled-unfinished.md",
+                                  "sha256":  "800d396fce97eb5e79b86dfd7b3153912ab5aed317de380cfdf6dc4f777981a4"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage4/remaining-formalization-blockers-2026-12-19.md",
+                                  "sha256":  "c0bf3359964e026c626fb57ca52724627e97f60baeed5911939cbc41b6af5654"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage7/integration-registry.json",
+                                  "sha256":  "d63514878ed64e97887a6fafae886cb83243ae6540ec5c2ab3b3cbc631819f60"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage7/progress.md",
+                                  "sha256":  "eb2c4d7e47179843f31c83368a3591735af6f293e61ea9f94dcdf35ff0a43f4d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage7/registry-schema.md",
+                                  "sha256":  "3ded01bb845eef75272ddf4e29e5c72825da84a7fcb9a6ca46cc6f7f4983e4c8"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "review/stage7/stage8-handoff.md",
+                                  "sha256":  "602b658993c53c3ba5d974a31b48707ac7145947112a0ec23ba63e896aebd4a2"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tests/test_stage4_reconciliation.py",
+                                  "sha256":  "9cb4ddb034a34c4638643f6835ee809e760439e4d51471be1b73bcfb6cc0fe7b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tests/test_stage7_integration.py",
+                                  "sha256":  "310475ea4d831d42fca878909112c52c62881af3cb4c6bae8ca7b3ffc618567f"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/Stage8CastTest.lean",
+                                  "sha256":  "7ee6a91da5b2b120d1bf96866897f6a9fdbc63702860e5c4624b4647e211304d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_1331_crop.png",
+                                  "sha256":  "bb572ee779a0926fad4186f1d7e9c8c2cebe4d0631c313571a4964aa1219124b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_1331_crop2.png",
+                                  "sha256":  "72a0ea3ecfa9e7343a32789d9d432f157c1c90e65a96588f71d7fd65baae181a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_257.png",
+                                  "sha256":  "f68aaa4f311157739c360adf6df5b2ca2dafa4ca3e4aa0f95817f4c27555572e"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_258.png",
+                                  "sha256":  "09f33ca60794b6bde9ba0ddca342102171f3daec8c8b790f4cc2fc14f2052680"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_259.png",
+                                  "sha256":  "2e424173ca229a3a7da91541fc3e33130cd1f7dc0a34ce18795a7cd69c156848"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_260.png",
+                                  "sha256":  "671ea1833c8a9ab1411562c5ec82bfb13d3d3d6e2168bb63494aef69928584d1"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_261.png",
+                                  "sha256":  "f077f35473472d43641f8aa1854fcb036ab1ca7b995aaea5902e865778323172"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_262.png",
+                                  "sha256":  "58e738154711a18e089d092de2c9c5d0c2d98cf4261e3972e1b6f7437a8fc033"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_263.png",
+                                  "sha256":  "998e0762b99f06f11b36b5d82e063f2844aef13560f82a91f7922d4ae2b40c68"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_264.png",
+                                  "sha256":  "eb410e6ec16a6ebd772d7f5657a90861d9e10d911e21573601b13aaaa173589d"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_265.png",
+                                  "sha256":  "831e907a8ac11b0ebcc3c4ec9339d0b33b3c4abe604f5573e4205fa1149ad98a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_266.png",
+                                  "sha256":  "7594e3af938cc653ca8d3bb8b52ca347c113ee6e28bcddb4b6454f3e0e2db0c6"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_267.png",
+                                  "sha256":  "499e7de12d90aad6b01cd561adac2d93192809960118c87edc976e8d25ff0204"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_268.png",
+                                  "sha256":  "64f7a13a8c4c2c98754423079c9001d266de61706a8a57667022241618ba4c2b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_269.png",
+                                  "sha256":  "268c7c466f6e2357315c667aa6454e0e47f7d5886833124411f438ed723d85a4"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_270.png",
+                                  "sha256":  "b3de96c008640afd49b7140431ea8aa5ff00ca24502fddfebdebc06f299433e1"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_271.png",
+                                  "sha256":  "4dbbd0e610e2d171ea5eeb25a9d3dfb580e1d606ed4b513db49176e016a9969b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/book6_1983_page_272.png",
+                                  "sha256":  "5331408c2dd6b340ae801003643f5dc21c5c23ce40e13304236ab595d6f184d6"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/current-lean-errors.txt",
+                                  "sha256":  "60f372e0235dc0d9f5d704a4f0ecd8be5d477f76620c8dbecfdfec17e7fd8f0b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/pdfs/book6_1983_aas-page258.png",
+                                  "sha256":  "b87445cc181ed489e20376ee8eb863c12b9c0f7d77adb727e6d2c03ba096b0a2"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/pdfs/book6_1983_aas.pdf",
+                                  "sha256":  "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/pdfs/book6_1983_p260.png",
+                                  "sha256":  "ce9fdf3ee3c21b25e467896f2e4eb8fc055903062dc74d58cd6301743c31b109"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/pdfs/book6_synopsis-page5.png",
+                                  "sha256":  "2cf294e957f4de0b65f3dfc1230898adf865a70c25631a464edc5f866846e463"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/pdfs/book6_synopsis.pdf",
+                                  "sha256":  "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tmp/penal-build.log",
+                                  "sha256":  "456c450ff74d2fa37fc8289581331851891f55607213778b2b73eee153eaa10b"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/book6_1983_witnesses.py",
+                                  "sha256":  "db70aee6aad04973ada090bc0074cb748fa1fa16182421581cd9a187d394be6a"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/book7_1983_aas_witnesses.py",
+                                  "sha256":  "4249947b34972153ff45ecbe8d0004b976086b0cd2930fe566d9bae7c44feefe"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/reconcile_book7_parallel.py",
+                                  "sha256":  "6d84870c717e70685776add5d8483fa998adce14bbb8eac949b3965f4a8460cb"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/reconcile_stage4_witnesses.py",
+                                  "sha256":  "2f2519d159384380d9ef7755f5c152c487977cf28d5a99e6d8ab52e691b0b19c"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/stage4_missing_amendments.py",
+                                  "sha256":  "b7ec65a2cb786b91ed74de960e062ea958c2aa7d154f048832d3143642801cd9"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "tools/stage7_integration.py",
+                                  "sha256":  "0caebf1706fd27c302953b77b61c13b6e4b9c9458b9411619e4eb4d888b88cd3"
+                              },
+                              {
+                                  "status":  "??",
+                                  "path":  "verification-logs/final-completion-regression.log",
+                                  "sha256":  "fe57abd82ae9e0708bc7fd665206c452234cadd5dd96d62fc92efefc8be039b3"
+                              }
+                          ],
+    "capture_rule":  "HEAD identifies all clean tracked files; every modified/untracked file is hashed individually. .git internals and ignored build/cache outputs excluded."
+}

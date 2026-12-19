@@ -1,0 +1,103 @@
+{
+  "captured_at_local": "2026-12-19 11:01:43",
+  "repository_head": "23a33dc50ecd018e7391d4c8abd5366cabdc4204",
+  "files": [
+    {
+      "path": "review/stage4/coverage.json",
+      "sha256": "01f5614a11d0d279ab5e5839cf57fb9b0216684470743c81e6fe936fe15442b6",
+      "size_bytes": 624185,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book2-coverage.json",
+      "sha256": "6c0017d7e7201109671dc21624e1fe75a8646f6e3f28a764ba3e3bd2a3b19d0f",
+      "size_bytes": 2976101,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book3-coverage.json",
+      "sha256": "5b0aa95cdb2931b5edd65e37e2911ab6ea35e1330dfbb10df9b07de0b27b2912",
+      "size_bytes": 457207,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book4-coverage.json",
+      "sha256": "86695687421237d0e35a22b8bc4c26f33afbae6a98a8412e4fb6810ab3313bdc",
+      "size_bytes": 2062212,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book5-coverage.json",
+      "sha256": "5be86e7f3e08e41d4815f46e76f77ce46cec02a4e4ba1080f6cdee9d14aefab2",
+      "size_bytes": 382955,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book6-coverage.json",
+      "sha256": "aed4666594d931f610689d022f96fc26cd0f8c2c19c151ba6f5d09782f8f66dc",
+      "size_bytes": 1597114,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage4/book7-coverage.json",
+      "sha256": "67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888",
+      "size_bytes": 1706824,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage5/progress.json",
+      "sha256": "b29a62d973a52a6850c326d32041ec0640c2ab0d6eb0ccb383ce3d524a4d6690",
+      "size_bytes": 8749064,
+      "copy_attempts": 1
+    },
+    {
+      "path": "review/stage7/integration-registry.json",
+      "sha256": "d63514878ed64e97887a6fafae886cb83243ae6540ec5c2ab3b3cbc631819f60",
+      "size_bytes": 3352912,
+      "copy_attempts": 1
+    },
+    {
+      "path": "research/stage8/results/definition-mappings.json",
+      "sha256": "7b2127afa32c575841e030ed15ba308d7fa4694e6ec30557d7857c062dc432a5",
+      "size_bytes": 70583990,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/processed/reconciled-candidate-inventory.json",
+      "sha256": "0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39",
+      "size_bytes": 4256335,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/processed/corpus.json",
+      "sha256": "a47cca7ea1953deb8a2521ea7dea37349974c504ce8431864a64e86fb0e7002e",
+      "size_bytes": 13856569,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/processed/sources.json",
+      "sha256": "343668360cbe6d8404e40ecc62c979d3a8a0f9fe9f2ccbaf3e839672967c54b8",
+      "size_bytes": 26501,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/source_lock.json",
+      "sha256": "9b66dd1607354a03ba661db8e52720d312f38297e9028464fc9dd58be0bdfe2a",
+      "size_bytes": 13012,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/amendments/ledger.json",
+      "sha256": "60261ea9cf6c5e615012781a9df4de832830b19fc1144aa1bc771b47f216feaa",
+      "size_bytes": 38544,
+      "copy_attempts": 1
+    },
+    {
+      "path": "data/editions/registry.json",
+      "sha256": "7e169e7d46d0ac840089e44e412a16cf9a51a8f3bad99c7f6ffb8517445f3d27",
+      "size_bytes": 284093,
+      "copy_attempts": 1
+    }
+  ],
+  "purpose": "Second auditable input snapshot after baseline drift was detected; sample.py uses these frozen copies."
+}

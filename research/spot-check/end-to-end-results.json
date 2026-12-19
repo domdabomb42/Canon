@@ -1,0 +1,847 @@
+{
+  "planned_scenarios": 20,
+  "evaluated_scenarios": 20,
+  "completed_full_chain": 0,
+  "blocked_at_handoff": 20,
+  "records": [
+    {
+      "scenario_id": "E2E-stage2-2480a3bdb76acd26-1",
+      "sampled_stage7_dependency_id": "stage2-2480a3bdb76acd26",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "positive-premises",
+      "independent_expected_behavior": "Component conditions supplied as established/assumed inputs; theorem conclusion is conditional.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-2480a3bdb76acd26-2",
+      "sampled_stage7_dependency_id": "stage2-2480a3bdb76acd26",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "negative-near-miss",
+      "independent_expected_behavior": "One necessary condition is false; no conclusion may be derived from the remaining conditions.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-2480a3bdb76acd26-3",
+      "sampled_stage7_dependency_id": "stage2-2480a3bdb76acd26",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "unknown-applicability",
+      "independent_expected_behavior": "Source/version applicability is unresolved; no normative conclusion may be emitted.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-2480a3bdb76acd26-4",
+      "sampled_stage7_dependency_id": "stage2-2480a3bdb76acd26",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1363,
+          "provision": "p1",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "identity-or-event-mismatch",
+      "independent_expected_behavior": "A distinct identity/event is supplied; the bridge must not transfer the other case's predicate.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-116f2bb64e706738-1",
+      "sampled_stage7_dependency_id": "stage2-116f2bb64e706738",
+      "canons": [
+        1342,
+        1720
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "positive-premises",
+      "independent_expected_behavior": "Component conditions supplied as established/assumed inputs; theorem conclusion is conditional.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-116f2bb64e706738-2",
+      "sampled_stage7_dependency_id": "stage2-116f2bb64e706738",
+      "canons": [
+        1342,
+        1720
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "negative-near-miss",
+      "independent_expected_behavior": "One necessary condition is false; no conclusion may be derived from the remaining conditions.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-116f2bb64e706738-3",
+      "sampled_stage7_dependency_id": "stage2-116f2bb64e706738",
+      "canons": [
+        1342,
+        1720
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "unknown-applicability",
+      "independent_expected_behavior": "Source/version applicability is unresolved; no normative conclusion may be emitted.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-116f2bb64e706738-4",
+      "sampled_stage7_dependency_id": "stage2-116f2bb64e706738",
+      "canons": [
+        1342,
+        1720
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "identity-or-event-mismatch",
+      "independent_expected_behavior": "A distinct identity/event is supplied; the bridge must not transfer the other case's predicate.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-1",
+      "sampled_stage7_dependency_id": "stage4-bridge-bookvii-bookvi-canon1728-1342",
+      "canons": [
+        1728,
+        1342
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "positive-premises",
+      "independent_expected_behavior": "Component conditions supplied as established/assumed inputs; theorem conclusion is conditional.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-2",
+      "sampled_stage7_dependency_id": "stage4-bridge-bookvii-bookvi-canon1728-1342",
+      "canons": [
+        1728,
+        1342
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "negative-near-miss",
+      "independent_expected_behavior": "One necessary condition is false; no conclusion may be derived from the remaining conditions.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-3",
+      "sampled_stage7_dependency_id": "stage4-bridge-bookvii-bookvi-canon1728-1342",
+      "canons": [
+        1728,
+        1342
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "unknown-applicability",
+      "independent_expected_behavior": "Source/version applicability is unresolved; no normative conclusion may be emitted.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage4-bridge-bookvii-bookvi-canon1728-1342-4",
+      "sampled_stage7_dependency_id": "stage4-bridge-bookvii-bookvi-canon1728-1342",
+      "canons": [
+        1728,
+        1342
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "canon": 1342,
+          "provision": "p3",
+          "category": "random",
+          "score": "PASS"
+        }
+      ],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "identity-or-event-mismatch",
+      "independent_expected_behavior": "A distinct identity/event is supplied; the bridge must not transfer the other case's predicate.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage7-bridge-bookvi-bookvii-penal-1",
+      "sampled_stage7_dependency_id": "stage7-bridge-bookvi-bookvii-penal",
+      "canons": [
+        1720,
+        1321
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.decree_procedure_readiness_requires_external_violation",
+        "CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability",
+        "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1321,
+          "provision": "p1",
+          "category": "recently_completed",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "positive-premises",
+      "independent_expected_behavior": "Component conditions supplied as established/assumed inputs; theorem conclusion is conditional.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage7-bridge-bookvi-bookvii-penal-2",
+      "sampled_stage7_dependency_id": "stage7-bridge-bookvi-bookvii-penal",
+      "canons": [
+        1720,
+        1321
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.decree_procedure_readiness_requires_external_violation",
+        "CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability",
+        "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1321,
+          "provision": "p1",
+          "category": "recently_completed",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "negative-near-miss",
+      "independent_expected_behavior": "One necessary condition is false; no conclusion may be derived from the remaining conditions.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage7-bridge-bookvi-bookvii-penal-3",
+      "sampled_stage7_dependency_id": "stage7-bridge-bookvi-bookvii-penal",
+      "canons": [
+        1720,
+        1321
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.decree_procedure_readiness_requires_external_violation",
+        "CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability",
+        "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1321,
+          "provision": "p1",
+          "category": "recently_completed",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "unknown-applicability",
+      "independent_expected_behavior": "Source/version applicability is unresolved; no normative conclusion may be emitted.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage7-bridge-bookvi-bookvii-penal-4",
+      "sampled_stage7_dependency_id": "stage7-bridge-bookvi-bookvii-penal",
+      "canons": [
+        1720,
+        1321
+      ],
+      "books": [
+        7,
+        6
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.PenalIntegration.decree_procedure_readiness_requires_external_violation",
+        "CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability",
+        "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
+      ],
+      "stage4_same_canon_sample_rows": [
+        {
+          "audit_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "canon": 1321,
+          "provision": "p1",
+          "category": "recently_completed",
+          "score": "UNRESOLVED"
+        }
+      ],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "identity-or-event-mismatch",
+      "independent_expected_behavior": "A distinct identity/event is supplied; the bridge must not transfer the other case's predicate.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-d684c53d14fe0ea9-1",
+      "sampled_stage7_dependency_id": "stage2-d684c53d14fe0ea9",
+      "canons": [
+        535,
+        1133
+      ],
+      "books": [
+        2,
+        4
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.MarriageRegisterIntegration.ordinary_marriage_uses_status_register_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_counterexample_to_ordinary_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
+      ],
+      "stage4_same_canon_sample_rows": [],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "positive-premises",
+      "independent_expected_behavior": "Component conditions supplied as established/assumed inputs; theorem conclusion is conditional.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-d684c53d14fe0ea9-2",
+      "sampled_stage7_dependency_id": "stage2-d684c53d14fe0ea9",
+      "canons": [
+        535,
+        1133
+      ],
+      "books": [
+        2,
+        4
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.MarriageRegisterIntegration.ordinary_marriage_uses_status_register_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_counterexample_to_ordinary_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
+      ],
+      "stage4_same_canon_sample_rows": [],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "negative-near-miss",
+      "independent_expected_behavior": "One necessary condition is false; no conclusion may be derived from the remaining conditions.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-d684c53d14fe0ea9-3",
+      "sampled_stage7_dependency_id": "stage2-d684c53d14fe0ea9",
+      "canons": [
+        535,
+        1133
+      ],
+      "books": [
+        2,
+        4
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.MarriageRegisterIntegration.ordinary_marriage_uses_status_register_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_counterexample_to_ordinary_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
+      ],
+      "stage4_same_canon_sample_rows": [],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "unknown-applicability",
+      "independent_expected_behavior": "Source/version applicability is unresolved; no normative conclusion may be emitted.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    },
+    {
+      "scenario_id": "E2E-stage2-d684c53d14fe0ea9-4",
+      "sampled_stage7_dependency_id": "stage2-d684c53d14fe0ea9",
+      "canons": [
+        535,
+        1133
+      ],
+      "books": [
+        2,
+        4
+      ],
+      "integration_status": "integrated",
+      "theorems": [
+        "CanonLaw.Stage7.MarriageRegisterIntegration.ordinary_marriage_uses_status_register_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_counterexample_to_ordinary_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
+      ],
+      "stage4_same_canon_sample_rows": [],
+      "stage5_same_canon_sample_rows": [],
+      "stage8_exact_endpoint_mapping_sample_rows": [],
+      "same_canon_scope_note": "Stage 4/5 references are same-canon sampled rows only; provision and legislative-version identity are not inferred from canon number. Empty Stage 8 list means no exact source/target endpoint declaration was among the selected Stage 8 mapping rows.",
+      "scenario": "identity-or-event-mismatch",
+      "independent_expected_behavior": "A distinct identity/event is supplied; the bridge must not transfer the other case's predicate.",
+      "stage4": "Exact Stage 4 endpoint formalizations are the theorem's explicit declarations; source/legal interpretation remains upstream and unverified.",
+      "stage5": "Applicability evidence remains an explicit gate; unresolved sample evidence must not be treated as confirmed.",
+      "stage7": "The named Lean bridge is present and conditionally proved; scenario properties are reviewed as explicit premises.",
+      "stage8": "Stage 8 adapter imports registry metadata only and reports zero solver rules from Stage 7; no composed solver result is available.",
+      "status": "BLOCKED_AT_STAGE7_TO_STAGE8_HANDOFF",
+      "production_conclusion": null,
+      "failure_origin": "Stage 8 adapter/handoff"
+    }
+  ],
+  "finding": {
+    "finding_id": "E2E-001",
+    "severity": "MAJOR",
+    "title": "Stage 7 integrated theorems are not executable through Stage 8",
+    "evidence": "Stage 8 adapter reports solver_rules_from_registry=0. Individual Stage 8 component mappings cannot stand in for the missing bridge mapping."
+  },
+  "limitation": "These are substantive end-to-end handoff attempts, not successful legal conclusions. They test that the pipeline withholds conclusions at the known missing adapter boundary."
+}

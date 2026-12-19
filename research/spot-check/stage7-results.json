@@ -1,0 +1,3835 @@
+{
+  "stage": 7,
+  "population": 1091,
+  "population_definition": "All dependency/integration records in review/stage7/integration-registry.json; partial, external, integrated, and blocked records retained.",
+  "records": [
+    {
+      "audit_id": "stage2-36bbc802887d22ab",
+      "category": "random",
+      "source_canon": 694,
+      "target_canon": 665,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon694.automaticReligiousDismissalGround",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon694.automaticReligiousDismissalGround",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon694.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon665.extendedAbsenceGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon665.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon665.returnOfAbsentReligiousDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon665.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-0de3baae8fb57ab3",
+      "category": "random",
+      "source_canon": 704,
+      "target_canon": 592,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon704.separationReportDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon704.separationReportDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon704.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon592.reportDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon592.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon592.holySeeDocumentObservanceDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon592.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-83b2b7b366fc3a30",
+      "category": "random",
+      "source_canon": 319,
+      "target_canon": 312,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon319.annualAccountDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon319.annualAccountDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon319.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon312.diocesanErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.bishopConsentValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.holySeeErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.conferenceErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.diocesanDefaultCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.houseConsentEquivalent",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-7856b103b7b1ad77",
+      "category": "random",
+      "source_canon": 1228,
+      "target_canon": 1227,
+      "source_book": 4,
+      "target_book": 4,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIV.Canon1228.privateChapelCelebrationGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon1228.privateChapelCelebrationGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon1228.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon1227.bishopChapelRights",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon1227.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6cac6ee271796824",
+      "category": "random",
+      "source_canon": 183,
+      "target_canon": 177,
+      "source_book": 1,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookI.Canon183.admissionNotificationDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookI.Canon183.admissionNotificationDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookI/Canon183.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon177.electionNoEffect",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon177.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon177.rightsLost",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon177.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon177.notificationDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon177.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon177.reelectionPossible",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon177.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon177.newElectionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon177.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-4236a6982e5c617f",
+      "category": "random",
+      "source_canon": 695,
+      "target_canon": 1395,
+      "source_book": 2,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon695.revisedMandatoryDismissalGround",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon695.revisedMandatoryDismissalGround",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon695.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1395.coerciveSexualOffenceGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1395.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1395.concubinageOrPersistentScandalGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1395.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1395.continuedOffenceEscalationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1395.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1395.otherPublicSexualOffenceGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1395.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-32d6cb93982551ee",
+      "category": "random",
+      "source_canon": 746,
+      "target_canon": 699,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon746.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon699.councilSizeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon699.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon699.autonomousMonasteryDismissalHistoricalRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon699.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-2bd89e50741df968",
+      "category": "random",
+      "source_canon": 1684,
+      "target_canon": 1504,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1684.brieferPetitionContentsGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1684.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1504.libellusContentGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1504.libellusForumReliefIdentification",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1504.libellusBasisEvidenceIdentification",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1504.libellusSignatureDateAddress",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1504.libellusRespondentResidence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1504.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-c6efb23181fc9003",
+      "category": "random",
+      "source_canon": 741,
+      "target_canon": 638,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon741.societyPropertyCapacityGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon741.societyPropertyCapacityGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon741.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon638.alienationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon638.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon638.extraordinaryAdministrationNormCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon638.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon638.ordinaryExpenseValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon638.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon638.localOrdinaryWrittenConsentDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon638.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-105e7e1be54fc7f1",
+      "category": "random",
+      "source_canon": 1621,
+      "target_canon": 1620,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1621.irremediableActionTimeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1621.irremediableActionTimeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1621.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.defenseDenialIrremediableNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.absoluteIncompetenceIrremediableNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.lackJudicialPowerNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.coercedJudgeNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.noPetitionOrRespondentNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.partyStandingNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.unauthorizedRepresentationNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1620.noControversyDecisionNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1620.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-0ec7790b0730f89d",
+      "category": "random",
+      "source_canon": 1446,
+      "target_canon": 1716,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1446.privateCaseSettlementAssessment",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1446.privateCaseSettlementAssessment",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1446.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1716.ecclesiasticalConfirmationRequired",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1716.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1716.arbitratedJudgmentChallengePermission",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1716.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-2f08924105f68bd8",
+      "category": "random",
+      "source_canon": 158,
+      "target_canon": 172,
+      "source_book": 1,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookI.Canon158.groupDesignationRegime",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookI.Canon158.groupDesignationRegime",
+        "declared": true,
+        "lean_file": "CanonLaw/BookI/Canon158.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon172.voteValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon172.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon172.coercedVoteInvalidity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon172.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon172.voteConditionDisregarded",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon172.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6931d9e01d9744e4",
+      "category": "random",
+      "source_canon": 1673,
+      "target_canon": 1438,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1673.ordinaryMarriageAppealMetropolitan",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1673.ordinaryMarriageAppealMetropolitan",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1438.ordinaryMetropolitanAppealRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1438.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1438.metropolitanFirstInstanceAppeal",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1438.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1438.religiousAppealRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1438.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-7259d27e5f587b45",
+      "category": "random",
+      "source_canon": 1383,
+      "target_canon": 1336,
+      "source_book": 6,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1383.massOfferingTrafficOffenceGround",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1383.massOfferingTrafficOffenceGround",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1383.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.expiatoryDurationClass",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.residenceOrderCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.monetaryOrderCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.residenceProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.officeExerciseProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.orderExerciseProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.governanceProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.rightPrivilegeInsigniaProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.voteProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.dressProhibitionCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.officeDeprivationCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.facultyDeprivationCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.delegatedGovernanceDeprivationCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.rightPrivilegeDeprivationCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.remunerationDeprivationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1336.dismissalPenaltyCategory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1336.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-f48797397e438ac3",
+      "category": "random",
+      "source_canon": 746,
+      "target_canon": 697,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon746.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon697.secondWarningInterval",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon697.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon697.firstDismissalWarningGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon697.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon697.dismissalActsTransmissionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon697.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon697.dismissalEvidenceCollectionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon697.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-0e030869803bd9e8",
+      "category": "random",
+      "source_canon": 424,
+      "target_canon": 170,
+      "source_book": 2,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon424.electionProcedureGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon424.electionProcedureGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon424.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon170.freedomInvalidity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon170.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-605710d49137fecf",
+      "category": "random",
+      "source_canon": 1680,
+      "target_canon": 1624,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1680.nullityComplaintOrAppealRight",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1680.nullityComplaintOrAppealRight",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1680.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1624.suspectJudgeSubstitutionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1624.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-c5c91f90a620df7f",
+      "category": "random",
+      "source_canon": 1534,
+      "target_canon": 1563,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1534.witnessNormExtension",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1534.witnessNormExtension",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1534.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1563.identityInquiryDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1563.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1563.witnessKnowledgeInquiryDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1563.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6a9d277e8d197759",
+      "category": "random",
+      "source_canon": 316,
+      "target_canon": 312,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon316.dismissalDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon316.dismissalDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon316.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon312.diocesanErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.bishopConsentValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.holySeeErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.conferenceErectionCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.diocesanDefaultCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon312.houseConsentEquivalent",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon312.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-d684c53d14fe0ea9",
+      "category": "random",
+      "source_canon": 535,
+      "target_canon": 1133,
+      "source_book": 2,
+      "target_book": 4,
+      "status": "integrated",
+      "score": "MINOR",
+      "finding_ids": [
+        "ST7-003"
+      ],
+      "source_rule": "CanonLaw.BookII.Canon535.baptismRecordOtherStatusDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.Stage7.MarriageRegisterIntegration.ordinary_marriage_uses_status_register_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_counterexample_to_ordinary_route",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon535.baptismRecordOtherStatusDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon535.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon1133.secretRegisterDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon1133.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force. Typed identity fields are present in the shared case, but the mapped predicates consume Boolean scenario fields; this is a same-record abstraction, not a check that external identity records match.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-851abc2b995237e8",
+      "category": "random",
+      "source_canon": 1534,
+      "target_canon": 1561,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1534.witnessNormExtension",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1534.witnessNormExtension",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1534.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1561.notaryAssistanceDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1561.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1561.examinerRoleGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1561.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1561.questionsThroughExaminerDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1561.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-0377e1fa936716a0",
+      "category": "random",
+      "source_canon": 700,
+      "target_canon": 1734,
+      "source_book": 2,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon700.dismissalDecreeRecourseContentGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon700.dismissalDecreeRecourseContentGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon700.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1734.priorPetitionRequired",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1734.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1734.priorPetitionTimeliness",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1734.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1734.suspensionDeemedRequested",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1734.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-4c316ebd0c122fca",
+      "category": "random",
+      "source_canon": 732,
+      "target_canon": 596,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon732.societyCommonInstituteRulesApply",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon732.societyCommonInstituteRulesApply",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon732.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon596.governancePowerGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon596.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon596.internalInstitutePowerScope",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon596.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon596.governanceNormsExtension",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon596.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-c7094d18014d232f",
+      "category": "random",
+      "source_canon": 1319,
+      "target_canon": 58,
+      "source_book": 6,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1319.perpetualPenaltyPreceptBar",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1319.perpetualPenaltyPreceptBar",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1319.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon58.decreeCessation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon58.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon58.preceptExpiry",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon58.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a26ce18ef2c7bdc2",
+      "category": "random",
+      "source_canon": 424,
+      "target_canon": 178,
+      "source_book": 2,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon424.electionProcedureGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon424.electionProcedureGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon424.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon178.fullOffice",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon178.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon178.rightToOfficeOnly",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon178.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-499c2f07a5b00513",
+      "category": "random",
+      "source_canon": 746,
+      "target_canon": 700,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon746.dismissalRulesApply",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon746.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon700.recourseTimeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon700.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon700.dismissalNoticeForceGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon700.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon700.dismissalDecreeRecourseContentGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon700.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-674c11945ac8fa46",
+      "category": "random",
+      "source_canon": 35,
+      "target_canon": 76,
+      "source_book": 1,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookI.Canon35.executiveActAuthorized",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookI.Canon35.executiveActAuthorized",
+        "declared": true,
+        "lean_file": "CanonLaw/BookI/Canon35.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon76.privilegeClassification",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon76.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon76.issuerAuthorized",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon76.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon76.grantPresumed",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon76.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon76.presumptionNotActualGrant",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon76.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a1b5e2668424016c",
+      "category": "random",
+      "source_canon": 1444,
+      "target_canon": 3,
+      "source_book": 7,
+      "target_book": 1,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1444.rotaReservedFirstInstanceJurisdiction",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1444.rotaReservedFirstInstanceJurisdiction",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1444.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-2e9afe07070fe372",
+      "category": "random",
+      "source_canon": 325,
+      "target_canon": 1301,
+      "source_book": 2,
+      "target_book": 5,
+      "status": "integrated",
+      "score": "MINOR",
+      "finding_ids": [
+        "ST7-002"
+      ],
+      "source_rule": "CanonLaw.BookII.Canon325.piousGoodsOrdinaryOversight",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.Stage7.PiousGoodsIntegration.contrary_clause_does_not_remove_oversight_or_executor_competence",
+        "CanonLaw.Stage7.PiousGoodsIntegration.pious_donation_oversight_and_execution_route",
+        "CanonLaw.Stage7.PiousGoodsIntegration.pious_legacy_positive_case"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon325.piousGoodsOrdinaryOversight",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon325.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookV.Canon1301.contraryTestamentClauseEffect",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1301.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1301.ordinaryExecutorCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1301.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1301.ordinaryExecutionOversightDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1301.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1301.otherExecutorAccountDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1301.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force. The shared EventId/person fields in PiousGoodsCase are not read by the bridge predicates; same-case scope is supplied by one record, but identifier equality is not independently checked.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-b2e2985cfafc9706",
+      "category": "random",
+      "source_canon": 1338,
+      "target_canon": 3,
+      "source_book": 6,
+      "target_book": 1,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1338.prohibitionDoesNotNullifyBy1338",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1338.prohibitionDoesNotNullifyBy1338",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1338.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-308bbf101a0b1af2",
+      "category": "random",
+      "source_canon": 1407,
+      "target_canon": 1413,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1407.firstInstanceForumBar",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1407.firstInstanceForumBar",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1407.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1413.administrationForumTitle",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1413.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1413.inheritanceForumTitle",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1413.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a9608ac6671dee34",
+      "category": "random",
+      "source_canon": 424,
+      "target_canon": 176,
+      "source_book": 2,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon424.electionProcedureGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon424.electionProcedureGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon424.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon176.electedDefault",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon176.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a3dc7deef41264a4",
+      "category": "random",
+      "source_canon": 1646,
+      "target_canon": 1645,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1646.ordinaryRestitutioTimeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1646.ordinaryRestitutioTimeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1646.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.restitutioGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.falseProofRestitutionGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.newDocumentRestitutionGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.partyMaliceRestitutionGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.substantiveLawRestitutionGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1645.contraryFinalDecisionRestitutionGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1645.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-7f2292efb980d110",
+      "category": "random",
+      "source_canon": 532,
+      "target_canon": 1285,
+      "source_book": 2,
+      "target_book": 5,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon532.parishRepresentation",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon532.parishRepresentation",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon532.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookV.Canon1285.charitableDonationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1285.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-160375343b29e8ff",
+      "category": "random",
+      "source_canon": 1694,
+      "target_canon": 1673,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1694.marriageTribunalCompetenceReference",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1694.marriageTribunalCompetenceReference",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1694.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.firstInstanceSingleJudgeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.secondInstanceCollegeValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.marriageCollegeCompositionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.marriageSingleJudgeAssessorDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.diocesanBishopMarriageJudge",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.diocesanMarriageTribunalProvision",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1673.ordinaryMarriageAppealMetropolitan",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1673.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-de334be652376024",
+      "category": "random",
+      "source_canon": 1729,
+      "target_canon": 1633,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1729.damagesAppealIndependence",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1729.damagesAppealIndependence",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1729.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1633.ordinaryAppealPursuitTimeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1633.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1633.appealPursuitLongerTimeException",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1633.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-3bbb342615035585",
+      "category": "random",
+      "source_canon": 695,
+      "target_canon": 1397,
+      "source_book": 2,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon695.dismissalDutyGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon695.dismissalDutyGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon695.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1397.abortionAutomaticExcommunicationGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1397.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1397.homicideOrViolentDeprivationGround",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1397.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1397.protectedOfficeHomicideSpecialRule",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1397.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1397.seriousClericDismissalDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1397.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-b26c5f53629435f0",
+      "category": "random",
+      "source_canon": 1332,
+      "target_canon": 1331,
+      "source_book": 6,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1332.interdictLiturgicalRemovalDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1332.interdictLiturgicalRemovalDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1332.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.governanceInvalidity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.eucharistOtherSacramentCelebrationBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.sacramentReceptionBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.sacramentalOtherWorshipBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.activeLiturgicalParticipationBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.ecclesiasticalFunctionExerciseBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.governanceExerciseBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.removeOrSuspendLiturgicalActionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.benefitFromExistingPrivilegeBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.ecclesiasticalRemunerationNotAcquired",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1331.acquisitionIncapacity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1331.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-280a4cf80a158e5d",
+      "category": "random",
+      "source_canon": 318,
+      "target_canon": 192,
+      "source_book": 2,
+      "target_book": 1,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon318.chaplainRemovalGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon318.chaplainRemovalGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon318.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookI.Canon192.removalRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon192.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookI.Canon192.contractualRightsReserved",
+          "declared": true,
+          "lean_file": "CanonLaw/BookI/Canon192.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-8ccc49a3e0e2b3d7",
+      "category": "random",
+      "source_canon": 776,
+      "target_canon": 774,
+      "source_book": 3,
+      "target_book": 3,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIII.Canon776.pastorCatechesisDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIII.Canon776.pastorCatechesisDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIII/Canon776.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIII.Canon774.familyCatechesisDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon774.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIII.Canon774.sharedCatechesisDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon774.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a9eecbf5abd593c8",
+      "category": "random",
+      "source_canon": 827,
+      "target_canon": 775,
+      "source_book": 3,
+      "target_book": 3,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIII.Canon827.catecheticalPublicationGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIII.Canon827.catecheticalPublicationGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIII/Canon827.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIII.Canon775.conferenceCatechismGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon775.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIII.Canon775.diocesanCatechesisCoordinationDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon775.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIII.Canon775.diocesanCatechismPreparationRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon775.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIII.Canon775.conferenceCatechesisOfficeCompetence",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIII/Canon775.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-5d8477f16da354c2",
+      "category": "random",
+      "source_canon": 1047,
+      "target_canon": 4,
+      "source_book": 4,
+      "target_book": 1,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIV.Canon1047.exerciseOrdersDispensationReserved",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon1047.exerciseOrdersDispensationReserved",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon1047.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-23cea7b522b72da9",
+      "category": "random",
+      "source_canon": 1334,
+      "target_canon": 1333,
+      "source_book": 6,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1334.unlimitedAutomaticSuspensionGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1334.unlimitedAutomaticSuspensionGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1334.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.suspensionGovernanceInvalidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.orderExerciseSuspensionBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.governanceSuspensionBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.officeFunctionSuspensionBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.outsideSuperiorControlExclusion",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.residenceRightExclusion",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.automaticSuspensionGoodsExclusion",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1333.unlawfulBenefitRestitutionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1333.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-170f309195e00029",
+      "category": "random",
+      "source_canon": 969,
+      "target_canon": 968,
+      "source_book": 4,
+      "target_book": 4,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIV.Canon969.religiousSuperiorGrantFaculty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon969.religiousSuperiorGrantFaculty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon969.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon968.pastorOfficeFaculty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon968.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIV.Canon968.religiousSuperiorConfessionFaculty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon968.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIV.Canon968.officeBasedFacultyGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon968.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6fe90cec1d41d9f7",
+      "category": "random",
+      "source_canon": 690,
+      "target_canon": 657,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon690.readmissionProbationDeterminationDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon690.readmissionProbationDeterminationDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon690.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon657.extensionLimit",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon657.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon657.renewalOrPerpetualAdmissionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon657.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon657.perpetualProfessionAnticipationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon657.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-8b6b3d707361a174",
+      "category": "random",
+      "source_canon": 1729,
+      "target_canon": 1635,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1729.unifiedAppealTrialDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1729.unifiedAppealTrialDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1729.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1635.appealAbandonment",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1635.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-28d4fe081c96fc66",
+      "category": "random",
+      "source_canon": 292,
+      "target_canon": 976,
+      "source_book": 2,
+      "target_book": 4,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon292.ordersExerciseBar",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon292.ordersExerciseBar",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon292.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon976.deathAbsolutionFaculty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon976.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-32420b07f4fd5c58",
+      "category": "random",
+      "source_canon": 1345,
+      "target_canon": 1326,
+      "source_book": 6,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1345.alternativeReformGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1345.alternativeReformGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1345.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.discretionaryBecomesMandatory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.persistentOffenderAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.dignityOrAbuseAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.foreseenNegligenceAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.deliberateDisturbanceAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.aggravationDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.additionalPenaltyOrPenanceGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-dab57f6b71454af9",
+      "category": "random",
+      "source_canon": 1047,
+      "target_canon": 3,
+      "source_book": 4,
+      "target_book": 1,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIV.Canon1047.publicDelictOrdersDispensationReserved",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon1047.publicDelictOrdersDispensationReserved",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon1047.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-ab3dac9fcdfb5b4e",
+      "category": "random",
+      "source_canon": 288,
+      "target_canon": 285,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "integrated",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon288.listedRulesBind",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.LocalInteractions.permanent_deacon_exception"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon288.listedRulesBind",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon288.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon285.civilOfficeBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon285.unbecomingConductBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon285.foreignConductAvoidanceDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon285.layGoodsManagementBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon285.suretyBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon285.demandNoteAvoidanceDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon285.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-4dce0f0119644bd8",
+      "category": "random",
+      "source_canon": 436,
+      "target_canon": 425,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon436.metropolitanAdministratorDesignation",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon436.metropolitanAdministratorDesignation",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon436.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon425.eligibilityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon425.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon425.administratorQualityDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon425.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon425.invalidAdministratorActs",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon425.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-ae0ae741d152401d",
+      "category": "random",
+      "source_canon": 406,
+      "target_canon": 403,
+      "source_book": 2,
+      "target_book": 2,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon406.ordinaryAuxiliaryVicarAppointmentDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon406.ordinaryAuxiliaryVicarAppointmentDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon406.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon403.successionRight",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon403.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon403.auxiliaryAppointmentRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon403.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon403.specialAuxiliaryRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon403.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-a7c7add67cbfa7cc",
+      "category": "random",
+      "source_canon": 1622,
+      "target_canon": 2,
+      "source_book": 7,
+      "target_book": 1,
+      "status": "external",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1622.legitimateAbsenceNullity",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1622.legitimateAbsenceNullity",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [],
+      "evidence": [
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-64d80b7203d511fa",
+      "category": "random",
+      "source_canon": 292,
+      "target_canon": 976,
+      "source_book": 2,
+      "target_book": 4,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookII.Canon292.officeAndDelegationLoss",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookII.Canon292.officeAndDelegationLoss",
+        "declared": true,
+        "lean_file": "CanonLaw/BookII/Canon292.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon976.deathAbsolutionFaculty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon976.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-7fff0bd1354b907a",
+      "category": "random",
+      "source_canon": 1034,
+      "target_canon": 1016,
+      "source_book": 4,
+      "target_book": 4,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookIV.Canon1034.admissionCandidacyGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon1034.admissionCandidacyGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon1034.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookIV.Canon1016.secularPresbyterProperBishop",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon1016.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookIV.Canon1016.secularDeaconProperBishop",
+          "declared": true,
+          "lean_file": "CanonLaw/BookIV/Canon1016.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-2480a3bdb76acd26",
+      "category": "random",
+      "source_canon": 1363,
+      "target_canon": 1651,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "integrated",
+      "score": "MINOR",
+      "finding_ids": [
+        "ST7-003"
+      ],
+      "source_rule": "CanonLaw.BookVI.Canon1363.executionPrescriptionGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1363.executionPrescriptionGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1363.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1651.executionDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1651.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force. Typed identity fields are present in the shared case, but the mapped predicates consume Boolean scenario fields; this is a same-record abstraction, not a check that external identity records match.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-52857be97bed460a",
+      "category": "random",
+      "source_canon": 1272,
+      "target_canon": 1274,
+      "source_book": 5,
+      "target_book": 5,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookV.Canon1272.beneficeTransferNormGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookV.Canon1272.beneficeTransferNormGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookV/Canon1272.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookV.Canon1274.diocesanClergySupportInstituteDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1274.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1274.conferenceSocialSecurityDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1274.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1274.diocesanCommonFundDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1274.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1274.cooperativeProvisionRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1274.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookV.Canon1274.civilRecognitionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookV/Canon1274.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-4dce96af663f3856",
+      "category": "random",
+      "source_canon": 1327,
+      "target_canon": 1326,
+      "source_book": 6,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1327.particularMitigationNormCompetence",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1327.particularMitigationNormCompetence",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1327.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.discretionaryBecomesMandatory",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.persistentOffenderAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.dignityOrAbuseAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.foreseenNegligenceAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.deliberateDisturbanceAggravation",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.aggravationDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1326.additionalPenaltyOrPenanceGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1326.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-e05216e2819bae47",
+      "category": "random",
+      "source_canon": 1623,
+      "target_canon": 1622,
+      "source_book": 7,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1623.remediableComplaintTimeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1623.remediableComplaintTimeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1623.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.missingReasonsRemediableNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.illegitimateJudgeNumberNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.missingSignatureNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.missingDatePlaceNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.unsanatedActNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1622.legitimateAbsenceNullity",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1622.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-b29d733bbae1140d",
+      "category": "random",
+      "source_canon": 1054,
+      "target_canon": 535,
+      "source_book": 4,
+      "target_book": 2,
+      "status": "integrated",
+      "score": "MINOR",
+      "finding_ids": [
+        "ST7-003"
+      ],
+      "source_rule": "CanonLaw.BookIV.Canon1054.baptismRegisterNoticeDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.Stage7.ConfirmationRegisterIntegration.ordination_notice_and_baptism_register_entry_compose",
+        "CanonLaw.Stage7.ConfirmationRegisterIntegration.ordination_notice_without_register_does_not_establish_entry",
+        "CanonLaw.Stage7.ConfirmationRegisterIntegration.ordination_register_positive_case"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookIV.Canon1054.baptismRegisterNoticeDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookIV/Canon1054.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookII.Canon535.parishDocumentFormalities",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon535.parishRegisterDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon535.baptismRecordEnrollmentTransferDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon535.baptismRecordOtherStatusDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon535.parishArchiveDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookII.Canon535.oldRegisterPreservationDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookII/Canon535.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force. Typed identity fields are present in the shared case, but the mapped predicates consume Boolean scenario fields; this is a same-record abstraction, not a check that external identity records match.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage7-bridge-bookvi-bookvii-penal",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1321,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "integrated",
+      "score": "MINOR",
+      "finding_ids": [
+        "ST7-003"
+      ],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+      "selected_target_rule": "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate",
+      "integrating_theorems": [
+        "CanonLaw.Stage7.PenalIntegration.decree_procedure_readiness_requires_external_violation",
+        "CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability",
+        "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1321.punishmentNecessaryGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1321.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "Stage 7 conditional theorem bridge",
+        "shared offender and offense event identity"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force. Typed identity fields are present in the shared case, but the mapped predicates consume Boolean scenario fields; this is a same-record abstraction, not a check that external identity records match.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-116f2bb64e706738",
+      "category": "high_risk",
+      "source_canon": 1342,
+      "target_canon": 1720,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "integrated",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDefenseGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialAssessorsDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage4-bridge-bookvii-bookvi-canon1728-1342",
+      "category": "high_risk",
+      "source_canon": 1728,
+      "target_canon": 1342,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "integrated",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Parallel.Agent2Supplement.selectedPenalRouteCompliesWithCanon1342",
+      "selected_target_rule": "CanonLaw.Stage4.PenalLaw.DecreeMayImposeOrDeclarePenaltyByCanon1342",
+      "integrating_theorems": [
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
+      ],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Parallel.Agent2Supplement.selectedPenalRouteCompliesWithCanon1342",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Parallel/Agent2Supplement.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.Stage4.PenalLaw.DecreeMayImposeOrDeclarePenaltyByCanon1342",
+          "declared": true,
+          "lean_file": "CanonLaw/Stage4/PenalLaw.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "Stage 4 exact clause mapping",
+        "proved cross-book theorem"
+      ],
+      "assessment": "Exact named theorem links and endpoint declarations exist. The theorem is conditional on its displayed case facts; it does not validate source interpretation or law in force.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-d650ccae0924b443",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1720,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDefenseGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialAssessorsDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-5a01c191950106dc",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1345,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1345.alternativeReformGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1345.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1345.punishmentNecessaryDespiteAlternative",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1345.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-44528cd868711c8e",
+      "category": "high_risk",
+      "source_canon": 1342,
+      "target_canon": 1608,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.affirmativeJudgmentCertaintyGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.recordBasisDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.conscientiousAppraisalDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.unprovenClaimDismissalDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.favorOfLawJudgmentDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1608.moralCertaintyRequirement",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1608.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-be8ad60fc03c805c",
+      "category": "high_risk",
+      "source_canon": 1342,
+      "target_canon": 1720,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1342.remedyPenanceDecreeRoute",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1342.remedyPenanceDecreeRoute",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDefenseGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialAssessorsDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-1ac1aed2b1edcee3",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1344,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1344.deferPenaltyGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1344.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1344.abstentionOrSubstitutionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1344.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1344.expiatorySuspensionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1344.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1344.bothPenaltiesDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1344.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-d8ee245190089d95",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1346,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1346.multiplePenaltyModerationGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1346.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1346.ordinarySeparatePenaltyRule",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1346.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6edf2c54aeb16b0b",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1347,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1347.censureImpositionValidityGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1347.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1347.contemptPurgedGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1347.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-3ea6129c41be398d",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1723,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1723.appointedDefenseDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1723.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1723.inviteAccusedAdvocateDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1723.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1723.appointedDefenseContinues",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1723.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-934f6ab12dd32794",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1349,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1349.indeterminatePenaltyPerpetualBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1349.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1349.indeterminateGraverPenaltyGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1349.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-fba7ef678b07522e",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1343,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1343.discretionaryDecisionGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1343.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-04d70704316fc9d0",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1721,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1721.accusationPetitionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1721.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1721.higherPromoterPetitioner",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1721.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-b8239afe1ff61405",
+      "category": "high_risk",
+      "source_canon": 1718,
+      "target_canon": 1341,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1718.penalProceedingExpedienceDecisionDuty",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1718.penalProceedingExpedienceDecisionDuty",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1718.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1341.penalProcessDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1341.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-0936e080a5d629e7",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1721,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionResumeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionResumeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1721.accusationPetitionDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1721.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1721.higherPromoterPetitioner",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1721.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-6ff57381fd689dfb",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1507,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionSuspensionTrigger",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.appearanceCitationException",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.citationDecreeDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.furtherAppearanceDecreePermission",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.deemedAcceptanceCitationDeadline",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1507.appearanceRecordDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1507.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-bb27532396994f2f",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1348,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1348.postAcquittalPastoralMeasure",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1348.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-2d39d9076ebe9041",
+      "category": "high_risk",
+      "source_canon": 1362,
+      "target_canon": 1720,
+      "source_book": 6,
+      "target_book": 7,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVI.Canon1362.prescriptionResumeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVI.Canon1362.prescriptionResumeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVI/Canon1362.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDefenseGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialAssessorsDuty",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    },
+    {
+      "audit_id": "stage2-8612330d1d030336",
+      "category": "high_risk",
+      "source_canon": 1720,
+      "target_canon": 1342,
+      "source_book": 7,
+      "target_book": 6,
+      "status": "partial",
+      "score": "PASS",
+      "finding_ids": [],
+      "source_rule": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+      "selected_target_rule": null,
+      "integrating_theorems": [],
+      "source_rule_availability": {
+        "constant": "CanonLaw.BookVII.Canon1720.extrajudicialReasonedDecreeGate",
+        "declared": true,
+        "lean_file": "CanonLaw/BookVII/Canon1720.lean",
+        "declaration_kind": "def"
+      },
+      "target_rule_availability": [
+        {
+          "constant": "CanonLaw.BookVI.Canon1342.decreePenaltyBar",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1342.remedyPenanceDecreeRoute",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+          "declaration_kind": "def"
+        },
+        {
+          "constant": "CanonLaw.BookVI.Canon1342.judicialSubstantiveNormExtends",
+          "declared": true,
+          "lean_file": "CanonLaw/BookVI/Canon1342.lean",
+          "declaration_kind": "def"
+        }
+      ],
+      "evidence": [
+        "linked_provision_explicit_reference",
+        "numeric_identifier_hint"
+      ],
+      "assessment": "The registry keeps this candidate partial/external and does not assert a cross-canon relationship without an exact theorem bridge.",
+      "semantic_correctness_certified": false
+    }
+  ],
+  "supplemental_blocked_review": [
+    {
+      "dependency_id": "stage2-7a50e34036e1ab53",
+      "source_canon": 729,
+      "target_canon": 1,
+      "status": "blocked",
+      "disposition": "A textual cross-canon reference is recorded, but no exact verified source-to-target theorem mapping was found.",
+      "score": "PASS"
+    },
+    {
+      "dependency_id": "stage2-68ab717caaf29cce",
+      "source_canon": 729,
+      "target_canon": 2,
+      "status": "blocked",
+      "disposition": "A textual cross-canon reference is recorded, but no exact verified source-to-target theorem mapping was found.",
+      "score": "PASS"
+    }
+  ],
+  "systematic_findings": [
+    {
+      "finding_id": "ST7-001",
+      "severity": "MAJOR",
+      "title": "Integrated registry row lacks exact theorem/endpoint",
+      "evidence": "Sampled exact declaration and endpoint checks."
+    },
+    {
+      "finding_id": "ST7-002",
+      "severity": "MINOR",
+      "title": "Pious-goods bridge identity fields are not consumed by predicates",
+      "evidence": "CanonLaw/Stage7/PiousGoodsIntegration.lean: shared IDs exist in case record but predicates take Boolean fields only."
+    },
+    {
+      "finding_id": "ST7-003",
+      "severity": "MINOR",
+      "title": "Shared-case IDs are not independently reconciled in some bridges",
+      "evidence": "Sampled bridge structures use one case object; external identifiers remain context metadata rather than theorem premises."
+    }
+  ],
+  "population_status_counts": {
+    "blocked": 2,
+    "external": 78,
+    "integrated": 48,
+    "partial": 963
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "user_reported_status": "Book VI complete",
+  "audit_baseline_captured_at_local": "2026-12-19 11:01:43",
+  "audit_baseline_book6_complete": 434,
+  "audit_baseline_book6_partial": 28,
+  "current_stage4_coverage_artifact_complete": 462,
+  "current_stage4_coverage_artifact_partial": 0,
+  "current_stage4_coverage_rate": 1.0,
+  "current_stage4_mapped_assumed_rule_count": 0,
+  "current_stage4_mapped_assumed_consequence_count": 0,
+  "current_1983_source_witnesses_agent_visually_collated": 194,
+  "current_1983_source_witnesses_total": 201,
+  "independent_transcription_review_complete": false,
+  "current_stage8_book6_eligible_provisions": 462,
+  "current_stage8_book6_mapped_provisions": 462,
+  "current_stage8_stage7_registry_solver_rules": 0,
+  "stage4_penal_law_baseline_sha256": "cef6cb2422b788ca799605201869ede0f1c58db1eb240792efcca1854dabef7b",
+  "stage4_penal_law_current_sha256": "d0123a74b60f6c9f0e74a72fde4309d71b883f2d5e7ba4bd447cbf18deb29b56",
+  "stage4_penal_law_changed_since_audit_baseline": true,
+  "statistical_interpretation": "All 390-item estimates and confidence intervals remain tied to the frozen near-final baseline and are not estimates for the post-finalization Book VI population.",
+  "legal_scope_limit": "Mathematical coverage does not certify historical transcription, canonical interpretation, amendment completeness, law in force, or case facts."
+}

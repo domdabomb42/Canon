@@ -1,0 +1,92 @@
+{
+  "audit_baseline_captured_at_utc": "2026-12-19T15:54:30.9683826Z",
+  "audit_baseline_repository_head": "23a33dc50ecd018e7391d4c8abd5366cabdc4204",
+  "current_observation": "2026-12-19 during audit closeout",
+  "post_freeze_worktree_entries_outside_audit_directory": [
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/BookIVSubstantive.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/CanonicalOfficeProvision.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/ConcurrentExecutiveAuthority.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/DecreeEffectAndNotice.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/ElectionConfirmation.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/OfficeResignationProcedure.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/OrdinaryRoles.lean"
+    },
+    {
+      "status": " M",
+      "path": "CanonLaw/Stage4/PostulationProcedure.lean"
+    },
+    {
+      "status": " M",
+      "path": "review/stage4/book4-coverage.json"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-batch-1357-1369-revised.md"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-batch-1383-revised.md"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-batch-1384-1389-revised.md"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-batch-1390-1395-revised.md"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-batch-1397-1398-revised.md"
+    },
+    {
+      "status": "??",
+      "path": "review/stage4/book6-final-verification-2026-12-19.md"
+    }
+  ],
+  "affected_areas": {
+    "stage4_book4_sources": [
+      "CanonLaw/Stage4/BookIVSubstantive.lean",
+      "CanonLaw/Stage4/CanonicalOfficeProvision.lean",
+      "CanonLaw/Stage4/ConcurrentExecutiveAuthority.lean",
+      "CanonLaw/Stage4/DecreeEffectAndNotice.lean",
+      "CanonLaw/Stage4/ElectionConfirmation.lean",
+      "CanonLaw/Stage4/OfficeResignationProcedure.lean",
+      "CanonLaw/Stage4/OrdinaryRoles.lean",
+      "CanonLaw/Stage4/PostulationProcedure.lean"
+    ],
+    "stage4_book4_coverage": [
+      "review/stage4/book4-coverage.json"
+    ],
+    "book6_finalization_records": [
+      "review/stage4/book6-batch-1357-1369-revised.md",
+      "review/stage4/book6-batch-1383-revised.md",
+      "review/stage4/book6-batch-1384-1389-revised.md",
+      "review/stage4/book6-batch-1390-1395-revised.md",
+      "review/stage4/book6-batch-1397-1398-revised.md",
+      "review/stage4/book6-final-verification-2026-12-19.md"
+    ]
+  },
+  "interpretation": "These paths were clean or absent from the captured worktree status and are present or modified now. The audit did not write to them. Their author and exact change time are not inferred. All 390-item statistical estimates remain tied to the frozen baseline; no new sample was drawn.",
+  "audit_write_scope": "research/spot-check/ outputs only; implementation and project review files were read-only during this audit."
+}

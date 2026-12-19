@@ -1,0 +1,1417 @@
+{
+  "captured_at_utc": "2026-12-19T16:13:26.356485+00:00",
+  "repository_head": "23a33dc50ecd018e7391d4c8abd5366cabdc4204",
+  "scope": "Stage 4 Lean modules referenced by the 150 selected witnesses; content is frozen after source-first reviews.",
+  "files": [
+    {
+      "path": "CanonLaw/BookVII/Canon1675.lean",
+      "status": "copied",
+      "sha256": "06c1ec05c029c88d5f7264a1afd859fd4caaf06e831034a176cbf0140fdde9fd",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1675:p1@archive-85cd71a9fcf1",
+          "declarations": [
+            "canon1675p1_1983_postmortem_challenge_bar_requires_all_three_conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/Parallel/Agent1.lean",
+      "status": "copied",
+      "sha256": "dd9e27524338f1044cb81bd75b55912cb50c7d4b474f570923fb39c2904dc5fc",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1400:p1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1400p1_person_right_or_juridic_fact_is_judiciable"
+          ]
+        },
+        {
+          "audit_id": "CIC:1405:p1i2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1405p1i2_cardinal_case_is_pontifical"
+          ]
+        },
+        {
+          "audit_id": "CIC:1405:p1i1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1405p1i1_highest_state_office_case_is_pontifical"
+          ]
+        },
+        {
+          "audit_id": "CIC:1512:maini1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1512p1_trigger_ends_res_integra"
+          ]
+        },
+        {
+          "audit_id": "CIC:1428:p3@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1428p3_auditor_cannot_decide_merits",
+            "canon1428p3_interim_evidence_decision_requires_question_and_no_prohibition",
+            "canon1428p3_mandate_prohibition_blocks_interim_evidence_decisions"
+          ]
+        },
+        {
+          "audit_id": "CIC:1424:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1424_assessor_advice_is_optional_to_single_judge_and_exactly_two"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/Parallel/Agent1Supplement.lean",
+      "status": "copied",
+      "sha256": "e77b24081ab30e443e42b532b1bac779ae46c1174893cd0a0d7142ad7eef8720",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1692:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1692p2_no_civil_eligibility_no_permission",
+            "canon1692p2_circumstances_must_be_weighed"
+          ]
+        },
+        {
+          "audit_id": "CIC:1700:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1700p2_sameMarriageNullityRequiresSameTribunal",
+            "canon1700p2_differentMarriage_doesNotTriggerSameTribunalRule"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "status": "copied",
+      "sha256": "bb6b160a302e724cbf15e0b65aef3cfe51a8f785734c2ecd064ab2a09dfe6892",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1519:p1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1519p1_necessary_tutor_curator_or_procurator_ceasing_suspends_instance"
+          ]
+        },
+        {
+          "audit_id": "CIC:1565:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1565p2_memory_prompt_requires_fading_memory_and_no_risk"
+          ]
+        },
+        {
+          "audit_id": "CIC:1578:p3@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1578p3_expert_may_be_recalled_for_needed_explanation"
+          ]
+        },
+        {
+          "audit_id": "CIC:1592:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1592p2_absence_decree_requires_proof_of_timely_legal_service"
+          ]
+        },
+        {
+          "audit_id": "CIC:1603:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1603p2_second_reply_needs_grave_cause_and_is_equal_for_both_parties"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/Parallel/Agent3.lean",
+      "status": "copied",
+      "sha256": "0af51e6323575a608160b204defc0b479b682c26128a2239cdcc31d9c644c453",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1673:p3@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1673p3_three_judges_and_clerical_presider_required",
+            "canon1673p3_two_judge_panel_invalid"
+          ]
+        },
+        {
+          "audit_id": "CIC:1672:maini1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1672i1_place_of_celebration_is_competent_basis"
+          ]
+        },
+        {
+          "audit_id": "CIC:1688:main@CIC:1688:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1688_documentary_sentence_requires_certain_documentary_basis_and_hearing",
+            "canon1688_uncertain_dispensation_absence_blocks_documentary_sentence",
+            "canon1688_inconsistent_document_blocks_documentary_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1678:p1@CIC:1678:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1678p1_contrary_elements_prevent_full_proof_weight",
+            "canon1678p1_all_evidentiary_safeguards_permit_full_proof_weight"
+          ]
+        },
+        {
+          "audit_id": "CIC:1686:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1686_possible_single_session_requires_one_session",
+            "canon1686_fifteen_day_observations_period_required",
+            "canon1686_fourteen_day_period_is_insufficient",
+            "canon1686_more_than_fifteen_days_is_not_the_statutory_period"
+          ]
+        },
+        {
+          "audit_id": "CIC:1688:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1688_documentary_sentence_requires_certain_documentary_basis_and_hearing",
+            "canon1688_uncertain_dispensation_absence_blocks_documentary_sentence",
+            "canon1688_inconsistent_document_blocks_documentary_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1676:p1@CIC:1676:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1676p1_both_signatures_remove_separate_respondent_notice_condition",
+            "canon1676p1_unsigned_respondent_requires_notice_and_fifteen_days",
+            "canon1676p1_no_foundation_blocks_acceptance"
+          ]
+        },
+        {
+          "audit_id": "CIC:1674:p2@CIC:1674:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1674p2_postdeath_challenge_needs_prejudicial_validity_issue",
+            "canon1674p2_prejudicial_issue_allows_postdeath_challenge",
+            "canon1674p2_postdeath_nonprejudicial_case_barred"
+          ]
+        },
+        {
+          "audit_id": "CIC:1678:p4@CIC:1678:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1678p4_suspension_route_requires_high_probability_and_hearing",
+            "canon1678p4_transmission_requires_petition_and_both_judicial_views",
+            "canon1678p4_no_probable_doubt_blocks_suspension_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1682:p1@CIC:1682:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1682p1_executability_and_absence_of_prohibition_allow_new_marriage",
+            "canon1682p1_sentence_prohibition_blocks_new_marriage",
+            "canon1682p1_local_ordinary_prohibition_blocks_new_marriage"
+          ]
+        },
+        {
+          "audit_id": "CIC:1673:p1@CIC:1673:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1673p1_excepted_cause_not_under_ordinary_bishop_route",
+            "canon1673p1_nonexcepted_nullity_cause_requires_lawful_bishop_action"
+          ]
+        },
+        {
+          "audit_id": "CIC:1691:p3@CIC:1691:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1691p3_case_nature_can_exclude_supplementary_ordinary_rules",
+            "canon1691p3_supplementary_norms_require_special_rules_preserved",
+            "canon1691p3_permitted_supplementation_respects_special_norms"
+          ]
+        },
+        {
+          "audit_id": "CIC:1681:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1681_executable_sentence_and_new_grave_material_within_thirty_days_allow_route",
+            "canon1681_thirty_first_day_is_outside_peremptory_window",
+            "canon1681_unexecutable_prior_sentence_blocks_third_grade_route"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/Parallel/Agent3Transfer.lean",
+      "status": "copied",
+      "sha256": "48a51442ef368c92396b7be9e59026179dacd90201a7bd16806bb3509c796ec3",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1715:p1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1715p1_restricted_subjects_bar_valid_transaction",
+            "canon1715p1_disposable_private_matter_can_pass_this_gate"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/BookVII/ProceduralRules.lean",
+      "status": "copied",
+      "sha256": "36884daaed7ed636e4475fd57c87ee294d8b5d2ba624eba00a72e38d58764fe9",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1673:p5@CIC:1673:whole:mitis_iudex_2015",
+          "declarations": [
+            "canon1673_noncollegial_second_instance_fails_validity"
+          ]
+        },
+        {
+          "audit_id": "CIC:1608:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1608_sentence_requires_certainty_from_acts_and_proofs",
+            "canon1608_unproven_acts_block_sentence_despite_certainty"
+          ]
+        },
+        {
+          "audit_id": "CIC:1527:p1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1527_admitted_evidence_is_useful_and_licit"
+          ]
+        },
+        {
+          "audit_id": "CIC:1604:p1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1604_out_of_record_information_is_prohibited"
+          ]
+        },
+        {
+          "audit_id": "CIC:1572:maini1@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1572_complete_credibility_review_checks_all_factors"
+          ]
+        },
+        {
+          "audit_id": "CIC:1556:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1556_witness_citation_requires_decree_and_notice"
+          ]
+        },
+        {
+          "audit_id": "CIC:1433:main@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1433_uncited_required_officer_needs_actual_participation_or_opportunity"
+          ]
+        },
+        {
+          "audit_id": "CIC:1417:p2@archive-7eb4bdf06c28",
+          "declarations": [
+            "canon1417_referral_continues_without_appeal_or_avocation",
+            "canon1417_appeal_or_avocation_suspends_ordinary_judge"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/Associations.lean",
+      "status": "copied",
+      "sha256": "def891d59e283145f6e994ffad678bb792e437264b514f87c9c1ddc31f5cc46b",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:320:p3@archive-be259afe3e25",
+          "declarations": [
+            "SuppressionConsultationByCanon320p3",
+            "public_association_suppression_requires_hearing_leaders"
+          ]
+        },
+        {
+          "audit_id": "CIC:302:main@archive-be259afe3e25",
+          "declarations": [
+            "ClericalAssociationByCanon302",
+            "clerical_association_requires_all_three_classifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "status": "copied",
+      "sha256": "8bd15118721a8fe1b18bc4b70510dc9badd2131703a8eed3b3fe8befaabadb60",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:895:main@archive-853b93dd0ad7",
+          "declarations": [
+            "ConfirmationRegisterByCanon895",
+            "canon895_confirmation_register_has_core_fields_and_location",
+            "canon895_missing_confirmation_register_identity_blocks_register"
+          ]
+        },
+        {
+          "audit_id": "CIC:877:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "UnmarriedMotherRegisterByCanon877p2",
+            "canon877p2_unproven_parentage_is_not_entered",
+            "canon877p2_unproven_parentage_is_not_entered"
+          ]
+        },
+        {
+          "audit_id": "CIC:867:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "ImmediateInfantBaptismByCanon867p2",
+            "canon867p2_infant_in_danger_is_baptized_without_delay",
+            "canon867p2_danger_without_immediate_baptism_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:887:main@archive-853b93dd0ad7",
+          "declarations": [
+            "PresbyterTerritorialLiceityByCanon887",
+            "canon887_facultied_presbyter_acts_within_designated_territory",
+            "canon887_missing_designated_territory_blocks_presbyter_liceity"
+          ]
+        },
+        {
+          "audit_id": "CIC:869:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "NonCatholicConditionalBaptismByCanon869p2",
+            "canon869p2_non_catholic_validity_doubt_without_route_fails",
+            "canon869p2_non_catholic_validity_doubt_without_route_fails"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
+      "status": "copied",
+      "sha256": "188c979f2267e13c45bb1f60c0563fa87960abb8452a458a4d120a1d31d4d205",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:112:main@CIC:112:whole:de_concordia_2016",
+          "declarations": [
+            "ChurchTransferCase",
+            "TransferByCanon112p1",
+            "IdentifiedRouteByCanon112p1",
+            "canon112p1_transfer_iff_identified_route",
+            "apostolic_permission_identifies_person_and_target_church",
+            "spouse_declaration_during_marriage_supplies_transfer_route",
+            "child_of_transferred_parent_supplies_transfer_route",
+            "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+            "practice_alone_does_not_supply_transfer_route",
+            "TransferDeclarationCase",
+            "OrdinaryDeclarationFormByCanon112p3",
+            "EffectByCanon112p3Latin",
+            "BaptismRegisterDutyByCanon112p3Latin",
+            "ordinary_declared_transfer_takes_effect_at_declaration",
+            "unrecorded_effective_transfer_violates_register_duty"
+          ]
+        },
+        {
+          "audit_id": "CIC:112:p3@CIC:112:whole:de_concordia_2016",
+          "declarations": [
+            "TransferDeclarationCase",
+            "OrdinaryDeclarationFormByCanon112p3",
+            "EffectByCanon112p3Latin",
+            "BaptismRegisterDutyByCanon112p3Latin",
+            "ordinary_declared_transfer_takes_effect_at_declaration",
+            "unrecorded_effective_transfer_violates_register_duty"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
+      "status": "copied",
+      "sha256": "940f13525fdd0d76d43a85856b28d6467a4aa1db7a513f7e738277bbc29fb8cc",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:289:p2@archive-be259afe3e25",
+          "declarations": [
+            "ClericalCivilExemptionByCanon289p2",
+            "canon289p2_cleric_uses_foreign_civil_exemption_unless_ordinary_decides_otherwise"
+          ]
+        },
+        {
+          "audit_id": "CIC:289:p1@archive-be259afe3e25",
+          "declarations": [
+            "MilitaryExemptionByCanon289p1",
+            "military_service_is_subject_to_clerical_exemption"
+          ]
+        },
+        {
+          "audit_id": "CIC:275:p1@archive-be259afe3e25",
+          "declarations": [
+            "ClericalFraternityByCanon275p1",
+            "canon275p1_clerical_brotherhood_and_cooperation_follow_particular_law"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ConsecratedLife.lean",
+      "status": "copied",
+      "sha256": "dacd580041a0eb2c552253dbb6803b1822956bd5caeb1bffc3b54a8faaefd326",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:573:p1@archive-be259afe3e25",
+          "declarations": [
+            "ConsecratedLifeByCanon573p1",
+            "public_profession_recognized_by_authority_establishes_consecrated_state"
+          ]
+        },
+        {
+          "audit_id": "CIC:632:main@archive-be259afe3e25",
+          "declarations": [
+            "OtherAssembliesByCanon632",
+            "canon632_proper_law_defines_other_chapters_and_assemblies"
+          ]
+        },
+        {
+          "audit_id": "CIC:574:p1@archive-be259afe3e25",
+          "declarations": [
+            "EcclesialPlaceByCanon574p1",
+            "canon574p1_consecrated_life_has_recognized_place_in_church_life"
+          ]
+        },
+        {
+          "audit_id": "CIC:579:main@CIC:579:whole:authenticum_charismatis_2020",
+          "declarations": [
+            "ErectionByCanon579WrittenLicense2020",
+            "canon579_amendment_requires_prior_written_apostolic_license"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/DecreesAndPrecepts.lean",
+      "status": "copied",
+      "sha256": "ed9dcc0a6197ea02fc3bf9f63a95b241f58156aa595e79cf22e06ba957366356",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:49:main@stage4-book1-coverage",
+          "declarations": [
+            "CanonLaw.Stage4.DecreesAndPrecepts.PreceptCase",
+            "CanonLaw.Stage4.DecreesAndPrecepts.DirectedConduct",
+            "CanonLaw.Stage4.DecreesAndPrecepts.Canon49SingularPrecept",
+            "CanonLaw.Stage4.DecreesAndPrecepts.lawful_precept_is_particular_decree"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/DoubtAndIgnorance.lean",
+      "status": "copied",
+      "sha256": "4375d2c3a43357cd8c20889015e25a822968e2573545fc1eb2be03390bbcaffe",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:14:main@stage4-book1-coverage",
+          "declarations": [
+            "CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase",
+            "CanonLaw.Stage4.DoubtAndIgnorance.DoesNotObligeByCanon14",
+            "CanonLaw.Stage4.DoubtAndIgnorance.MayDispenseInFactDoubtByCanon14",
+            "CanonLaw.Stage4.DoubtAndIgnorance.law_doubt_prevents_obligation_even_for_express_invalidating_law",
+            "CanonLaw.Stage4.DoubtAndIgnorance.reserved_fact_doubt_needs_usual_grant"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/EcclesiasticalAdministration.lean",
+      "status": "copied",
+      "sha256": "5a9067e2813aca722431718ae7e3af182a68740c20ccc511017b7207a360dab2",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1279:p1@archive-3a448a0dce8d",
+          "declarations": [
+            "ManagerAssignmentCase",
+            "AdministrationAssignmentByCanon1279",
+            "canon1279_p1_substantive"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/EducationAndPublication.lean",
+      "status": "copied",
+      "sha256": "fb6fd514dd66c4ff979b529d651c075b27091eddf1afbd8c19de5c3c1ca1f832",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:819:main@archive-9184880a33a2",
+          "declarations": [
+            "SuitableStudentsForHigherStudy",
+            "higher_study_candidates_must_have_aptitude"
+          ]
+        },
+        {
+          "audit_id": "CIC:827:p4@archive-9184880a33a2",
+          "declarations": [
+            "ReligiousWorkInChurchGate",
+            "religious_work_shown_in_church_requires_approval_or_license"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ElectionConvocation.lean",
+      "status": "copied",
+      "sha256": "f58b05b7eaa0d0abcf6aabc600f130f8b33f1f237bb22d6731ab4cab90ee66fb",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:166:p2@stage4-book1-coverage",
+          "declarations": [
+            "CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2",
+            "CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2",
+            "CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2",
+            "CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route",
+            "CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty",
+            "CanonLaw.Stage4.ElectionConvocation.late_recourses_do_not_trigger_canon166p2"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/EpiscopalGovernance.lean",
+      "status": "copied",
+      "sha256": "e8cc6f5861eb5b14fcb9e988330a6b5dd141ff42ff61bfea9ed79ab04fb1f038",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:395:p2@archive-be259afe3e25",
+          "declarations": [
+            "AbsenceLimitByCanon395p2",
+            "canon395p2_absence_is_time_limited_and_diocese_protected"
+          ]
+        },
+        {
+          "audit_id": "CIC:398:main@archive-be259afe3e25",
+          "declarations": [
+            "VisitationMannerByCanon398",
+            "canon398_visitation_requires_due_diligence_without_unnecessary_cost"
+          ]
+        },
+        {
+          "audit_id": "CIC:429:main@archive-be259afe3e25",
+          "declarations": [
+            "AdministratorResidenceAndMassByCanon429",
+            "canon429_administrator_resides_and_applies_mass_for_people"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/Eucharist.lean",
+      "status": "copied",
+      "sha256": "1eb9785b0890eb157c465aa369dfa6d34206f15e8c1f96a2a306289841e56c23",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:951:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "MultipleStipendMassesByCanon951",
+            "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses",
+            "canon951p2_second_concelebration_with_stipend_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:935:main@archive-853b93dd0ad7",
+          "declarations": [
+            "PrivateEucharistRetentionByCanon935",
+            "canon935_private_retention_requires_pastoral_necessity_and_bishop_norms",
+            "canon935_private_retention_without_pastoral_basis_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:951:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "MultipleStipendMassesByCanon951",
+            "canon951_stipend_rules_distinguish_multiple_and_concelebrated_masses",
+            "canon951p1_multiple_stipends_without_single_stipend_exception_fails"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/FaithfulRights.lean",
+      "status": "copied",
+      "sha256": "ca8c961abe2a9790d3efdf13970c2bd4cc8c97d1c8e529161628b248de7c51f9",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:212:p1@archive-be259afe3e25",
+          "declarations": [
+            "PastoralObedienceByCanon212p1",
+            "pastoral_obedience_is_limited_to_qualified_pastoral_acts"
+          ]
+        },
+        {
+          "audit_id": "CIC:216:main@archive-be259afe3e25",
+          "declarations": [
+            "CatholicNameGateByCanon216",
+            "apostolic_initiative_does_not_authorize_catholic_name"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/HolyOrders.lean",
+      "status": "copied",
+      "sha256": "a21954929041a5f1508c091b1a03735c1ffb1febd9cc9793c3a00a32d6995a92",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1049:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1049p2_homicide_or_abortion_petition_requires_delict_number"
+          ]
+        },
+        {
+          "audit_id": "CIC:1050:maini3@archive-853b93dd0ad7",
+          "declarations": [
+            "OrdersDocumentsByCanon1050",
+            "canon1050maini3_missing_baptismal_record_blocks_document_route",
+            "canon1050maini3_missing_baptismal_record_blocks_document_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1015:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "EasternRiteOrdinationByCanon1015p2",
+            "canon1015p2_eastern_rite_requires_apostolic_indult_for_other_bishop",
+            "canon1015p2_eastern_rite_without_apostolic_indult_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1031:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "PresbyterAgeByCanon1031p1",
+            "canon1031p1_presbyterate_age_maturity_and_interval_are_separate",
+            "canon1031p1_missing_presbyterate_age_blocks_promotion"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/InstituteGeneralNorms.lean",
+      "status": "copied",
+      "sha256": "809ae83b4a5b20810b7c3e646851476e6a1ec5bdec62d118aece6e2d66897ec4",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:605:main@archive-be259afe3e25",
+          "declarations": [
+            "NewFormByCanon605",
+            "new_forms_of_consecrated_life_are_reserved_to_apostolic_see"
+          ]
+        },
+        {
+          "audit_id": "CIC:580:main@archive-be259afe3e25",
+          "declarations": [
+            "AggregationByCanon580",
+            "canon580_aggregation_is_governed_by_aggregating_institute_competence"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+      "status": "copied",
+      "sha256": "c6c1cbbf26abc752893bbf09d168d2529a8035850f8960393677332fabfc8ee8",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:8:p1@stage4-book1-coverage",
+          "declarations": [
+            "CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case",
+            "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8",
+            "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8",
+            "CanonLaw.Stage4.LawPromulgationAndForce.InForceByCanon8",
+            "CanonLaw.Stage4.LawPromulgationAndForce.default_universal_law_waits_three_calendar_months",
+            "CanonLaw.Stage4.LawPromulgationAndForce.unpublished_version_has_no_canon8_force_route"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/Matrimony.lean",
+      "status": "copied",
+      "sha256": "1bc9c31ff0fad7cd9ce498688e40364d527320a3d2f37430628e3b90767f591a",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1158:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1158p2_unprovable_impediment_requires_private_renewal_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1061:p3@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1061p3_bad_faith_or_mutual_nullity_certainty_blocks_putative_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1057:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1057p2_missing_mutual_irrevocable_self_gift_blocks_consent"
+          ]
+        },
+        {
+          "audit_id": "CIC:1080:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1080p2_convalidation_danger_without_emergency_power_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1142:main@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1142_nonconsummated_dissolution_without_pontifical_grant_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1125:maini3@archive-853b93dd0ad7",
+          "declarations": [
+            "InstructionByCanon1125maini3",
+            "canon1125maini3_both_parties_are_instructed_about_essential_properties",
+            "canon1125maini3_missing_essential_property_instruction_blocks_license_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1086:p1@CIC:1086:p1:omnium_in_mentem_2009",
+          "declarations": [
+            "canon1086p1_omnium_in_mentem_2009_disparity_requires_invalidity"
+          ]
+        },
+        {
+          "audit_id": "CIC:1144:p1i1@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1144p1_missing_one_required_interrogation_question_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1109:main@CIC:1109:whole:de_concordia_2016",
+          "declarations": [
+            "canon1109_de_concordia_2016_local_assistant_requires_office_territory_and_latin_party"
+          ]
+        },
+        {
+          "audit_id": "CIC:1080:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1080p1_prepared_danger_case_requires_emergency_power"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ParochialMinistry.lean",
+      "status": "copied",
+      "sha256": "168a595ca59f1fef260e9d51707b344f3390430ba87cddae62045ecd31addeeb",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:528:p2@archive-be259afe3e25",
+          "declarations": [
+            "WordAndEucharistByCanon528",
+            "pastor_proclaims_word_and_centers_parish_assembly_on_eucharist"
+          ]
+        },
+        {
+          "audit_id": "CIC:563:main@archive-be259afe3e25",
+          "declarations": [
+            "RectorRemovalByCanon563",
+            "canon563_local_ordinary_removes_rector_for_just_cause"
+          ]
+        },
+        {
+          "audit_id": "CIC:515:p2@archive-be259afe3e25",
+          "declarations": [
+            "ParishErectionByCanon515p2",
+            "parish_erection_is_competence_of_diocesan_bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ParticularChurches.lean",
+      "status": "copied",
+      "sha256": "72760a61ac48fc661ca01ce18e39d89ea022d7eed31d6ee738588afb6351367c",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:375:p2@archive-be259afe3e25",
+          "declarations": [
+            "ExerciseByCanon375p2",
+            "episcopal_consecration_and_communion_condition_teaching_and_governance"
+          ]
+        },
+        {
+          "audit_id": "CIC:372:p2@archive-be259afe3e25",
+          "declarations": [
+            "PersonalChurchByCanon372p2",
+            "personal_boundary_requires_supreme_judgment_and_hearing"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/PenalLaw.lean",
+      "status": "copied",
+      "sha256": "cef6cb2422b788ca799605201869ede0f1c58db1eb240792efcca1854dabef7b",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalExecutionLimitByCanon1363",
+            "OriginalExecutionActionExtinguishedByCanon1363",
+            "canon1363p1_1983_unnotified_execution_after_original_term_extinguishes_action"
+          ]
+        },
+        {
+          "audit_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "RevisedAbstentionCaseByCanon1345",
+            "RevisedMayAbstainByCanon1345",
+            "RevisedPunishmentRequiredByCanon1345",
+            "canon1345_2021_necessity_of_justice_and_scandal_creates_punishment_duty",
+            "canon1345_2021_c1326_intoxication_exception_blocks_abstention"
+          ]
+        },
+        {
+          "audit_id": "CIC:1341:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "Canon1341VersionedReview",
+            "OriginalProcedurePromotionConditionByCanon1341",
+            "canon1341_1983_no_finding_blocks_this_procedure_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "RemissionAuthorityRoleByCanon1355",
+            "RemissionCaseByCanon1355",
+            "CanRemitByCanon1355",
+            "canon1355p1i2_local_ordinary_requires_place_and_consultation"
+          ]
+        },
+        {
+          "audit_id": "CIC:1333:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalSuspensionCaseByCanon1333p1",
+            "OriginalSuspensionProhibitsByCanon1333p1",
+            "canon1333p1_1983_suspension_only_affects_clerics"
+          ]
+        },
+        {
+          "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "Canon1342p3TransferCase",
+            "JudgeRuleTransferredToSuperiorByCanon1342p3",
+            "canon1342p3_2021_nonprocedural_judge_rule_transfers_to_decree_superior",
+            "canon1342p3_procedure_only_rule_does_not_transfer"
+          ]
+        },
+        {
+          "audit_id": "CIC:1339:p2@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "PenalRemedyCaseByCanon1339",
+            "WarningPermittedByCanon1339p1",
+            "CorrectionPermittedByCanon1339p2",
+            "RemedyHasRequiredRecordByCanon1339p3",
+            "canon1339p2_1983_scandal_or_grave_disturbance_allows_adapted_correction"
+          ]
+        },
+        {
+          "audit_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "SacredSpeciesOffenseByCanon1382",
+            "ReservedSpeciesOffenseByCanon1382p1",
+            "canon1382p1_revised_reserved_species_route_is_discarding_or_sacrilegious_possession"
+          ]
+        },
+        {
+          "audit_id": "CIC:1331:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "ExcommunicationDispositionByCanon1331",
+            "OriginalExcommunicationProhibitionByCanon1331p1",
+            "OriginalExcommunicationProhibitsByCanon1331p1",
+            "canon1331p1_1983_all_three_catalogue_groups_follow_excommunication"
+          ]
+        },
+        {
+          "audit_id": "CIC:1351:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalContinuingPenaltyByCanon1351",
+            "OriginalPenaltyStillBindsByCanon1351",
+            "canon1351_1983_penalty_binds_everywhere_after_authority_ceases"
+          ]
+        },
+        {
+          "audit_id": "CIC:1355:p2@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalLawRemissionCaseByCanon1355",
+            "OriginalLawRemissionRoleByCanon1355",
+            "OriginalMayRemitLawPenaltyByCanon1355",
+            "canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes"
+          ]
+        },
+        {
+          "audit_id": "CIC:1311:p1@CIC:1311:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "PenalCoercionBasisByCanon1311p1",
+            "ChurchMayCoerceByPenalSanctionByCanon1311p1",
+            "canon1311p1_no_committed_offense_no_penal_coercion_basis"
+          ]
+        },
+        {
+          "audit_id": "CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
+          "declarations": [
+            "ExpiatoryPenaltyKindByCanon1336",
+            "Canon1336ParagraphOfPenaltyKind",
+            "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
+          ]
+        },
+        {
+          "audit_id": "CIC:1389:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalPowerAbuseByCanon1389p1",
+            "OriginalAdditionalPenaltyAvailableByCanon1389p1",
+            "OriginalOfficeDeprivationAvailableByCanon1389p1",
+            "canon1389p1_1983_unprovided_power_abuse_allows_gravity_based_penalty",
+            "canon1389p1_1983_office_deprivation_is_within_available_penalties"
+          ]
+        },
+        {
+          "audit_id": "CIC:1314:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalPenaltyModeByCanon1314",
+            "PenaltyDisposition",
+            "canon1314_1983_express_text_selects_automatic_mode",
+            "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+            "canon1314_1983_imposed_mode_requires_imposition"
+          ]
+        },
+        {
+          "audit_id": "CIC:1347:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "CensurePrerequisitesByCanon1347",
+            "CensureValidityRequirementByCanon1347",
+            "ContumacyDepartedByCanon1347p2",
+            "canon1347p1_1983_warning_and_time_satisfy_censure_validity_requirement"
+          ]
+        },
+        {
+          "audit_id": "CIC:1324:p1i10@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "MitigatingFactsByCanon1324p1",
+            "MitigationResponseByCanon1324p1",
+            "ListedMitigationGroundByCanon1324",
+            "MitigationDirectiveByCanon1324",
+            "canon1324p1i10_1983_grave_incomplete_imputability_creates_directive",
+            "canon1324p1_untempered_unsubstituted_response_fails_directive"
+          ]
+        },
+        {
+          "audit_id": "CIC:1324:p3@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalLataeBindingAfterCanon1324p3",
+            "ListedMitigationGroundByCanon1324",
+            "canon1324p3_1983_listed_mitigation_precludes_automatic_binding"
+          ]
+        },
+        {
+          "audit_id": "CIC:1384:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalIllicitMinistryByCanon1384",
+            "OriginalJustPenaltyPermittedByCanon1384",
+            "canon1384_1983_other_illicit_sacred_ministry_permits_just_penalty"
+          ]
+        },
+        {
+          "audit_id": "CIC:1325:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalCanon1325Condition",
+            "MayCountUnderOriginalCanon1325",
+            "canon1325_1983_unaffected_conditions_remain_eligible_for_review",
+            "canon1325_1983_sought_disturbance_is_excluded",
+            "canon1325_1983_voluntarily_nourished_passion_is_excluded"
+          ]
+        },
+        {
+          "audit_id": "CIC:1392:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "ClericalMinistryAbandonmentByCanon1392",
+            "canon1392_1983_abandonment_trigger_requires_all_status_intent_and_six_month_conditions"
+          ]
+        },
+        {
+          "audit_id": "CIC:1355:p1i1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalLawRemissionCaseByCanon1355",
+            "OriginalLawRemissionRoleByCanon1355",
+            "OriginalMayRemitLawPenaltyByCanon1355",
+            "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalSacramentalOffenseByCanon1378",
+            "OriginalCanon1378PenaltyKind",
+            "OriginalPenaltyByCanon1378",
+            "canon1378p2i2_1983_invalid_absolution_or_confession_attempt_triggers_p2_penalty"
+          ]
+        },
+        {
+          "audit_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OffenseAssessment",
+            "PunishableByOriginalCanon1321p1",
+            "canon1321p1_1983_proved_external_violation_and_grave_fault_required",
+            "canon1321p1_1983_occurrence_without_proof_does_not_suffice"
+          ]
+        },
+        {
+          "audit_id": "CIC:1347:p2@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "CensurePrerequisitesByCanon1347",
+            "CensureValidityRequirementByCanon1347",
+            "ContumacyDepartedByCanon1347p2",
+            "canon1347p2_1983_repentance_and_reparation_or_promise_end_contumacy"
+          ]
+        },
+        {
+          "audit_id": "CIC:1346:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalPenaltyAggregationByCanon1346",
+            "OriginalModerationPermittedByCanon1346",
+            "canon1346_1983_multiple_excessive_penalties_allow_equitable_moderation"
+          ]
+        },
+        {
+          "audit_id": "CIC:1359:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "MultiplePenaltyRemissionByCanon1359",
+            "PenaltyRemittedByCanon1359",
+            "canon1359_1983_general_remission_excludes_bad_faith_omission"
+          ]
+        },
+        {
+          "audit_id": "CIC:1368:main@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalPerjuryCaseByCanon1368",
+            "OriginalJustPenaltyDutyByCanon1368",
+            "canon1368_1983_perjury_before_ecclesiastical_authority_requires_just_penalty"
+          ]
+        },
+        {
+          "audit_id": "CIC:1333:p2@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "SuspensionDispositionByCanon1333",
+            "GovernanceActInvalidByCanon1333p2",
+            "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence"
+          ]
+        },
+        {
+          "audit_id": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalDisobedienceCaseByCanon1371",
+            "OriginalJustPenaltyDutyByCanon1371",
+            "canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty"
+          ]
+        },
+        {
+          "audit_id": "CIC:1312:p1i1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalSanctionClassByCanon1312",
+            "OriginalCensureReferenceByCanon1312",
+            "canon1312p1i1_1983_censure_class_and_references"
+          ]
+        },
+        {
+          "audit_id": "CIC:1324:p1i1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "MitigatingFactsByCanon1324p1",
+            "MitigationResponseByCanon1324p1",
+            "ListedMitigationGroundByCanon1324",
+            "MitigationDirectiveByCanon1324",
+            "canon1324p1i1_1983_imperfect_reason_creates_directive",
+            "canon1324p1_untempered_unsubstituted_response_fails_directive"
+          ]
+        },
+        {
+          "audit_id": "CIC:1370:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalViolenceCaseByCanon1370",
+            "OriginalPenaltyKindByCanon1370",
+            "OriginalPenaltyByCanon1370",
+            "OriginalAdditionalPenaltyPermittedByCanon1370p1",
+            "canon1370p1_1983_pontiff_violence_triggers_reserved_excommunication",
+            "canon1370p1_1983_cleric_additional_penalty_depends_on_pontiff_offense"
+          ]
+        },
+        {
+          "audit_id": "CIC:1333:p3i3@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OriginalSuspensionExclusionByCanon1333p3",
+            "OriginalSuspensionExclusionAppliesByCanon1333p3",
+            "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration"
+          ]
+        },
+        {
+          "audit_id": "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+          "declarations": [
+            "OrdinationJurisdictionOffenseByCanon1388",
+            "OriginalOrdinationConsequenceByCanon1388p1",
+            "canon1388p1_1983_unlicensed_ordaining_triggers_both_stated_consequences"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/PiousFoundations.lean",
+      "status": "copied",
+      "sha256": "5274f0b2f145465eb7072cd84c8fe71489265690f04cb64c65efd86a99430978",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1308:p3@CIC:1308:whole:competentias_2022",
+          "declarations": [
+            "MassObligationReduction",
+            "AmendedCanon1308p3Route",
+            "canon1308_p3_2022_substantive"
+          ]
+        },
+        {
+          "audit_id": "CIC:1302:p2@archive-3a448a0dce8d",
+          "declarations": [
+            "FiduciaryPiousGoods",
+            "FiduciaryDutiesByCanon1302",
+            "canon1302_p2_substantive"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+      "status": "copied",
+      "sha256": "91958bba26885fe69b89bbe52916cb3c3dfbcb28f63270407700d555748aa289",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:463:p1@archive-be259afe3e25",
+          "declarations": [
+            "SynodMandatoryAttendanceByCanon463",
+            "mandatory_synod_member_attends_unless_legitimately_impeded"
+          ]
+        },
+        {
+          "audit_id": "CIC:481:p1@archive-be259afe3e25",
+          "declarations": [
+            "VicarCessationByCanon481p1",
+            "vicar_power_ends_with_expiry_removal_or_resignation"
+          ]
+        },
+        {
+          "audit_id": "CIC:443:p1i3@archive-be259afe3e25",
+          "declarations": [
+            "DeliberativeMemberByCanon443p1i3",
+            "canon443p1i3_special_function_titular_bishops_are_deliberative_members"
+          ]
+        },
+        {
+          "audit_id": "CIC:455:p2@archive-be259afe3e25",
+          "declarations": [
+            "DecreeValidityByCanon455p2",
+            "conference_general_decree_validity_requires_two_thirds_and_recognition"
+          ]
+        },
+        {
+          "audit_id": "CIC:450:p1@archive-be259afe3e25",
+          "declarations": [
+            "IpsoIureConferenceMemberByCanon450p1",
+            "territorial_diocesan_or_equivalent_status_yields_membership_by_law",
+            "special_function_is_required_for_other_titular_membership",
+            "invited_other_rite_ordinary_has_consultative_vote_unless_statutes_provide"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ReligiousDismissal.lean",
+      "status": "copied",
+      "sha256": "522df141ebcddc959ca5f0cd9df154247cdef0bf3686307165048c56da18c862",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:699:p2@CIC:699:p2:competentias_2022",
+          "declarations": [
+            "C699p2RevisedAuthority",
+            "canon699p2_2022_route_uses_major_superior_and_council_consent"
+          ]
+        },
+        {
+          "audit_id": "CIC:729:main@CIC:729:whole:communis_vita_2019",
+          "declarations": [
+            "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
+      "status": "copied",
+      "sha256": "148f23729e1e19410f8e2a894c9981203e7c0cab88b8501085a6c8e70f88b694",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:651:p1@archive-be259afe3e25",
+          "declarations": [
+            "NoviceDirectorQualificationByCanon651p1",
+            "novice_director_is_perpetually_professed_and_approved"
+          ]
+        },
+        {
+          "audit_id": "CIC:643:p1i3@archive-be259afe3e25",
+          "declarations": [
+            "InvalidAdmissionByCanon643p1",
+            "invalid_novitiate_impediment_precludes_valid_admission"
+          ]
+        },
+        {
+          "audit_id": "CIC:649:p2@archive-be259afe3e25",
+          "declarations": [
+            "AnticipatedProfessionByCanon649p2",
+            "permitted_anticipated_first_profession_is_limited_to_fifteen_days"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/ReligiousSeparation.lean",
+      "status": "copied",
+      "sha256": "0178a0414a6a9cd4b4090c35ef26a4f58924748a1d84a7781a56a0681bca0e22",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:686:p3@archive-be259afe3e25",
+          "declarations": [
+            "ImposedExclaustrationByCanon686p3",
+            "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/RescriptPriorityAndRecourse.lean",
+      "status": "copied",
+      "sha256": "29384b8bb0e861275deb06b52692921f4ab535da3872ba1afac7859bf555aa1a",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:67:p2@stage4-book1-coverage",
+          "declarations": [
+            "CanonLaw.Stage4.RescriptPriorityAndRecourse.CulpableEarlierNonuse",
+            "CanonLaw.Stage4.RescriptPriorityAndRecourse.PriorityByCanon67",
+            "CanonLaw.Stage4.RescriptPriorityAndRecourse.equal_breadth_earlier_rescript_preferred_absent_exceptions",
+            "CanonLaw.Stage4.RescriptPriorityAndRecourse.later_express_mention_blocks_equal_breadth_default",
+            "CanonLaw.Stage4.RescriptPriorityAndRecourse.culpable_nonuse_blocks_equal_breadth_default"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/SacramentalFoundations.lean",
+      "status": "copied",
+      "sha256": "97619e9a44690b9bbde83189368e1beca9469bea3631ce46d1f20a3dea86c35d",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:847:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "SacredOilUseByCanon847p1",
+            "canon847p1_old_oil_is_confined_to_necessity_exception"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/SupremeAuthority.lean",
+      "status": "copied",
+      "sha256": "d4358704d248ad31eb283b27ac847653afef0335a2343b6502b8a95c8cee1953",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:351:p2@archive-be259afe3e25",
+          "declarations": [
+            "CardinalCreationByCanon351p2",
+            "cardinal_rights_begin_with_public_creation_decree"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/TeachingAuthority.lean",
+      "status": "copied",
+      "sha256": "2ca6e7546c92f865d14c908e1a92afd8594219984c6a3d0b38959e162bffea6b",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:775:p3@archive-9184880a33a2",
+          "declarations": [
+            "ConferenceCatecheticalOfficeProvision",
+            "conference_catechetical_office_is_a_distinct_provision"
+          ]
+        },
+        {
+          "audit_id": "CIC:768:p2@archive-9184880a33a2",
+          "declarations": [
+            "HumanDignitySocialDoctrineByCanon768",
+            "preaching_proposes_magisterial_human_dignity_and_social_teaching"
+          ]
+        },
+        {
+          "audit_id": "CIC:771:p1@archive-9184880a33a2",
+          "declarations": [
+            "MissionToMarginalizedSatisfied",
+            "MissionToNonbelieversSatisfied",
+            "gospel_mission_includes_poor_and_marginalized"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CanonLaw/Stage4/WorshipAndSacredPlaces.lean",
+      "status": "copied",
+      "sha256": "591eae14dffd1a7bad17d172ce297aefbf5f3094aa3ffcb318be350899768d11",
+      "sample_uses": [
+        {
+          "audit_id": "CIC:1207:main@archive-853b93dd0ad7",
+          "declarations": [
+            "BlessingAuthorityByCanon1207",
+            "canon1207_blessing_authority_and_delegation_are_separate",
+            "canon1207_missing_blessing_reservation_or_delegation_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1190:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "RelicAlienationByCanon1190p2",
+            "canon1190p2_relic_transfer_requires_apostolic_license",
+            "canon1190p2_relic_transfer_without_apostolic_license_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1170:main@archive-853b93dd0ad7",
+          "declarations": [
+            "BlessingRecipientsByCanon1170",
+            "canon1170_blessings_extend_to_catechumens_and_permitted_non_catholics",
+            "canon1170_unrecognized_recipient_blocks_blessing_route"
+          ]
+        },
+        {
+          "audit_id": "CIC:1190:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "RelicSaleByCanon1190p1",
+            "canon1190p1_sale_of_sacred_relic_is_forbidden",
+            "canon1190p1_sacred_relic_sale_without_forbidden_status_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1169:p2@archive-853b93dd0ad7",
+          "declarations": [
+            "PresbyterBlessingByCanon1169p2",
+            "canon1169p2_presbyter_blesses_nonreserved_blessings",
+            "canon1169p2_nonpresbyter_or_reserved_blessing_fails"
+          ]
+        },
+        {
+          "audit_id": "CIC:1177:p3@archive-853b93dd0ad7",
+          "declarations": [
+            "canon1177p3_missing_death_parish_or_particular_law_blocks_funeral"
+          ]
+        },
+        {
+          "audit_id": "CIC:1241:p1@archive-853b93dd0ad7",
+          "declarations": [
+            "CemeteryOwnershipByCanon1241",
+            "canon1241_cemeteries_are_owned_by_qualified_entities_and_blessed",
+            "canon1241_missing_cemetery_ownership_route_blocks_rule"
+          ]
+        },
+        {
+          "audit_id": "CIC:1186:main@archive-853b93dd0ad7",
+          "declarations": [
+            "MarianAndSaintsCultByCanon1186",
+            "canon1186_missing_marian_veneration_blocks_saints_cult_model",
+            "canon1186_missing_marian_veneration_blocks_saints_cult_model"
+          ]
+        }
+      ]
+    }
+  ]
+}

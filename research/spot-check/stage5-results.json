@@ -1,0 +1,3035 @@
+{
+  "stage": 5,
+  "population": 3770,
+  "population_definition": "Flattened provision-witness records in review/stage5/progress.json (one row per provision), including records whose applicability remains unresolved.",
+  "records": [
+    {
+      "audit_id": "CIC:449:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 449,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 108621,
+        "end": 108860,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "2bdb27732e016591d857a3d30b1715442478064a9c6c7951d8b612671e50ae49",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "2bdb27732e016591d857a3d30b1715442478064a9c6c7951d8b612671e50ae49",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1207:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1207,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 119691,
+        "end": 119856,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "c8efa0c0d9eba3eaa36ae7bc6a9d4a653fb282a4d8cba592a8539f35f59db7e8",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1205-1243_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "c8efa0c0d9eba3eaa36ae7bc6a9d4a653fb282a4d8cba592a8539f35f59db7e8",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1049:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1049,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 69248,
+        "end": 69861,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "7950c888bb246c7d7503f54ee9ed0436179bc16f00240c018a3ab606ac71a8d6",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "7950c888bb246c7d7503f54ee9ed0436179bc16f00240c018a3ab606ac71a8d6",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:63:p3@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 63,
+      "provision": "p3",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 16515,
+        "end": 17031,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "fa376ebbc870de01ff6a4167d501a7f04d4a05bb0aa12a404637ed597829f46d",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1394:p2@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1394,
+      "provision": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 38052,
+        "end": 38552,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "afa7ed67bb94265b09b49189f91e4b1e7506bec0eb893574c6b69a26fc88705a",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "afa7ed67bb94265b09b49189f91e4b1e7506bec0eb893574c6b69a26fc88705a",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1363,
+      "provision": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 26537,
+        "end": 26891,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1345:main@CIC:1345:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1345,
+      "provision": "main",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 18883,
+        "end": 19368,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "995a1771d5bcc7390c3e095629d005b259af9f4935e42688d8f9ee797221f85f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1345:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "995a1771d5bcc7390c3e095629d005b259af9f4935e42688d8f9ee797221f85f",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1279:p1@archive-3a448a0dce8d",
+      "category": "random",
+      "book": 5,
+      "canon": 1279,
+      "provision": "p1",
+      "version_track": "archived_edition_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 8195,
+        "end": 8740,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "1e0b64d7887ec7821c507dfe1e71e7101740f62274f9aa7c32926470233d9cb2",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "1e0b64d7887ec7821c507dfe1e71e7101740f62274f9aa7c32926470233d9cb2",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:632:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 632,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 183321,
+        "end": 183530,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "e8f4c40ce0b42db61648ba3d465afc5a821890c88bf19a740f82992aad108e30",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "e8f4c40ce0b42db61648ba3d465afc5a821890c88bf19a740f82992aad108e30",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1190:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1190,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 115359,
+        "end": 115700,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "6329a14c4581ea39320aad021674b9c56a41d184ccc38c48915c1e8c8f3777a0",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "6329a14c4581ea39320aad021674b9c56a41d184ccc38c48915c1e8c8f3777a0",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:514:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 514,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 136107,
+        "end": 136399,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "f41561e8d832d795a65be24a99443f3b59fbb62653db216099b3713ae7c8ce0e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "f41561e8d832d795a65be24a99443f3b59fbb62653db216099b3713ae7c8ce0e",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:639:p4@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 639,
+      "provision": "p4",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 186441,
+        "end": 187212,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:934:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 934,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 33046,
+        "end": 33577,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "f43ce44b219760e37120c52f3d0f938ad5961871000f909524adc60cc1ef3062",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "f43ce44b219760e37120c52f3d0f938ad5961871000f909524adc60cc1ef3062",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:277:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 277,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 32703,
+        "end": 33371,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "779e50e8ba179fbfda54ce0d1666e53ad0da78e754bafccfada5c968d835d28b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "779e50e8ba179fbfda54ce0d1666e53ad0da78e754bafccfada5c968d835d28b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1158:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1158,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 105912,
+        "end": 106294,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "44feae295f4c685f82c3346e40fd1d6d40a90f2c45cbc4106bbc8021ee6d21ea",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "44feae295f4c685f82c3346e40fd1d6d40a90f2c45cbc4106bbc8021ee6d21ea",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:364:maini2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 364,
+      "provision": "maini2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 70188,
+        "end": 71504,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "865d1534c0b3012dc3ccfb0269bd53bb32a396fb8bf3d2b147c9d086b3507c66",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "865d1534c0b3012dc3ccfb0269bd53bb32a396fb8bf3d2b147c9d086b3507c66",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1665:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1665,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 85606,
+        "end": 85863,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "b4e11a6cca99ea3def13eebc9f9993410107db70c88e0e210b467a58a45c408a",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "b4e11a6cca99ea3def13eebc9f9993410107db70c88e0e210b467a58a45c408a",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1061:p3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1061,
+      "provision": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 74122,
+        "end": 74674,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "6c11d83a1e73af2500afe9bbba9dbee5eb1d331364338b5ae2f8cf54259e7c16",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "6c11d83a1e73af2500afe9bbba9dbee5eb1d331364338b5ae2f8cf54259e7c16",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1057:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1057,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 73415,
+        "end": 73714,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "7cfc0bfbeaf03473e07c82a3d5767dc950919d3ad46cfe5022260e065d3ecf52",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "7cfc0bfbeaf03473e07c82a3d5767dc950919d3ad46cfe5022260e065d3ecf52",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1170:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1170,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 109803,
+        "end": 109960,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "a55cfa8dc4ef6fd414c7941558ed79a4125b949c349aceebbd40572e633aa1ba",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "a55cfa8dc4ef6fd414c7941558ed79a4125b949c349aceebbd40572e633aa1ba",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1341:main@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1341,
+      "provision": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 16485,
+        "end": 16791,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1355,
+      "provision": "p1i2",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 22033,
+        "end": 22814,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "5eb24caa5703006e93acc3f65bbc357c17660571e6304d49f1b73a10a134cafd",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1355:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "5eb24caa5703006e93acc3f65bbc357c17660571e6304d49f1b73a10a134cafd",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:199:maini2@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 199,
+      "provision": "maini2",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 63385,
+        "end": 63981,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann197-199_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "2fdaee1c717532e13e420729b3f7db1ee38a56c320ed37e004a729f633882865",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:382:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 382,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 79027,
+        "end": 80128,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3af5480b453ae807fae7e5eab2b97d3e91941320487fa24254ac713831082ae1",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "3af5480b453ae807fae7e5eab2b97d3e91941320487fa24254ac713831082ae1",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1050:maini3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1050,
+      "provision": "maini3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 69909,
+        "end": 70474,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "a65b6ca8f85be3194629588e1d05dc57b442bcbddaac5b7e3f15ca3bd7fcfd05",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "a65b6ca8f85be3194629588e1d05dc57b442bcbddaac5b7e3f15ca3bd7fcfd05",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:307:p3@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 307,
+      "provision": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 45040,
+        "end": 45331,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "442cdc25f823ae4dbc820299bc678167d6aa5bad998d996d2a70c21d562b83f6",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "442cdc25f823ae4dbc820299bc678167d6aa5bad998d996d2a70c21d562b83f6",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1333:p1@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1333,
+      "provision": "p1",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 10447,
+        "end": 11284,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "d348b4cc34b274b52d9619d5d20a800498f76dcde1bdf6d9b7c9cd2189d3ecb1",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "d348b4cc34b274b52d9619d5d20a800498f76dcde1bdf6d9b7c9cd2189d3ecb1",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:590:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 590,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 168013,
+        "end": 168311,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "c2fc69b6a737acce9cd3a548122be3b82e16239d78aa990f98f56018c543f7ab",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "c2fc69b6a737acce9cd3a548122be3b82e16239d78aa990f98f56018c543f7ab",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:466:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 466,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 115936,
+        "end": 116193,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "bf6195f0f1549ebe9ffe7f4652672107a86d82bb12c8e09b1d0953aa196ce7eb",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "bf6195f0f1549ebe9ffe7f4652672107a86d82bb12c8e09b1d0953aa196ce7eb",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:555:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 555,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 156422,
+        "end": 158034,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "57d2758ed4c4997922bca5e2de28dd3615406d758a0eaace8b2e5b9cd58b6a6c",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "57d2758ed4c4997922bca5e2de28dd3615406d758a0eaace8b2e5b9cd58b6a6c",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:276:p2i5@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 276,
+      "provision": "p2i5",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 31557,
+        "end": 32703,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "5b2c82f86d0944a4f84aed8cac11c8a3c02f71cd5bf4de224562753db7049a99",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "5b2c82f86d0944a4f84aed8cac11c8a3c02f71cd5bf4de224562753db7049a99",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1659:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1659,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 84036,
+        "end": 84484,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "2496492156a644225b8cbe99402d2bab73cc19c047010afeba5eb56ddbd45907",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "2496492156a644225b8cbe99402d2bab73cc19c047010afeba5eb56ddbd45907",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1342,
+      "provision": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 16791,
+        "end": 17615,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1342:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1685:main@CIC:1685:whole:mitis_iudex_2015",
+      "category": "random",
+      "book": 7,
+      "canon": 1685,
+      "provision": "main",
+      "version_track": "registered_amendment_witness",
+      "score": "MAJOR",
+      "finding_ids": [
+        "ST5-002"
+      ],
+      "latin_source_span": {
+        "start": 95212,
+        "end": 95430,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "latin_sha256": "c1fe1f96cfb74bcc70c60da4cd68709d84cc0721d19e4f7b674b7e2d8bd2a8a6",
+        "source_text_sha256": "96f2e7f9322c68690421c330927dfc7966a16d5786554adc271c14a1d1ea29a5",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1685:whole:mitis_iudex_2015",
+        "instrument_id": "mitis_iudex_2015",
+        "effective_date": "2015-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "96f2e7f9322c68690421c330927dfc7966a16d5786554adc271c14a1d1ea29a5",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The registered Latin c.1685 text is paired with an English text from the c.1687 notification/register rule; translation pairing is materially wrong, though applicability remains unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:362:main@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 362,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 69402,
+        "end": 69787,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "f7a5a4dd1ae17cae6d76fc9df5756a6aca9a1e8182d2cc0309d56bb3a5528cc9",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "f7a5a4dd1ae17cae6d76fc9df5756a6aca9a1e8182d2cc0309d56bb3a5528cc9",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1398:main@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1398,
+      "provision": "main",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "UNRESOLVED",
+      "finding_ids": [],
+      "latin_source_span": null,
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "6a2daa6ac7ecb26268bbe132d09e1b067129c2ed373393f4614bd91c8867afe4",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "No exact Latin clause span is present in the frozen sample record; the legal text/version cannot be independently confirmed from this record.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:759:main@archive-9184880a33a2",
+      "category": "random",
+      "book": 3,
+      "canon": 759,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 5527,
+        "end": 5755,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "latin_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_text_sha256": "560b656923930052d944648a635eb137ddfc5e9ac69275d6524665f3e674da5f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "560b656923930052d944648a635eb137ddfc5e9ac69275d6524665f3e674da5f",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:878:main@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 878,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 17342,
+        "end": 17601,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1015:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1015,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 57460,
+        "end": 57925,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "3780e1cc632710d45f299c826afcf1a2a6051ca4e6ed007bc1b01afdfc1b80fc",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "3780e1cc632710d45f299c826afcf1a2a6051ca4e6ed007bc1b01afdfc1b80fc",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:667:p1@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 667,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 197856,
+        "end": 198720,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "7b7717473a8b84cf0a03d75cadf21b1ea7f9d25c9a5cc5dc2ab401eb2e1ae75b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "7b7717473a8b84cf0a03d75cadf21b1ea7f9d25c9a5cc5dc2ab401eb2e1ae75b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:74:main@reconciled",
+      "category": "random",
+      "book": 1,
+      "canon": 74,
+      "provision": "main",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 19635,
+        "end": 19792,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "4a981051500ca899171a33c2d8c3526bf9c0344e9396cd0c5262058255d237a9",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1308:p3@CIC:1308:whole:competentias_2022",
+      "category": "random",
+      "book": 5,
+      "canon": 1308,
+      "provision": "p3",
+      "version_track": "registered_amendment_witness",
+      "score": "UNRESOLVED",
+      "finding_ids": [],
+      "latin_source_span": null,
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "latin_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "source_text_sha256": "28edf2fb22f181aa577b498338985d91c900c2ed5e58e81a12ef2b2ab958cb9d",
+        "english_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "registered_amendment_bilingual_unreviewed",
+      "english_language_status": "unverified_translation",
+      "legislative_version": {
+        "id": "CIC:1308:whole:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "article": "9",
+        "operation": "replace",
+        "effective_date_recorded": "2022-02-15",
+        "history_complete": false,
+        "source_version_certified": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "28edf2fb22f181aa577b498338985d91c900c2ed5e58e81a12ef2b2ab958cb9d",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "No exact Latin clause span is present in the frozen sample record; the legal text/version cannot be independently confirmed from this record.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:550:p2@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 550,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 154768,
+        "end": 155349,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "999340f172743ffaf3b73e11271926159cae9260667fa54a8b8930cb7b9a6d9e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "999340f172743ffaf3b73e11271926159cae9260667fa54a8b8930cb7b9a6d9e",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1668:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1668,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 86038,
+        "end": 86566,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "a78cf603c4949ec1f7a3c8895d233d061e50273a1e71df24b0a97eb82e5c1c72",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "a78cf603c4949ec1f7a3c8895d233d061e50273a1e71df24b0a97eb82e5c1c72",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1506:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1506,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 36297,
+        "end": 36610,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "42d7cba16696811984b9ef57de87d476010fb2f4b1301580011bdbdb8abfa01d",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "42d7cba16696811984b9ef57de87d476010fb2f4b1301580011bdbdb8abfa01d",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1397:p3@CIC:1397:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1397,
+      "provision": "p3",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 39506,
+        "end": 40019,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "28e12c5846153138efbc03d466b887e68b99c25e7a5c096c9640afa4fa7254a1",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1397:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "28e12c5846153138efbc03d466b887e68b99c25e7a5c096c9640afa4fa7254a1",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1302:p2@archive-3a448a0dce8d",
+      "category": "random",
+      "book": 5,
+      "canon": 1302,
+      "provision": "p2",
+      "version_track": "archived_edition_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 18107,
+        "end": 19011,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "dc2819289ec57cb015b5a9c84ea721e97d99cd3baf1fbab25863f0a570101129",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "dc2819289ec57cb015b5a9c84ea721e97d99cd3baf1fbab25863f0a570101129",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1339:p2@1983-aas-85cd71a9fcf1",
+      "category": "random",
+      "book": 6,
+      "canon": 1339,
+      "provision": "p2",
+      "version_track": "pinned_1983_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 15152,
+        "end": 16139,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_text_sha256": "5f20f68db39363c4cfba2860ba82f0b4f1fa9628a37fae56a0ce69473b24d72b",
+        "english_url": null,
+        "version_track": "pinned_1983_archive_witness"
+      },
+      "alignment_status": "original_1983_Latin_OCR;_no_English_translation",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": null,
+      "source_text_sha256": "5f20f68db39363c4cfba2860ba82f0b4f1fa9628a37fae56a0ce69473b24d72b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:675:p3@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 675,
+      "provision": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 201475,
+        "end": 201888,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "981c804eb65eda37f4af2771398d9213b3cdda7d094e8f518f0ee6c5ec2863c4",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "981c804eb65eda37f4af2771398d9213b3cdda7d094e8f518f0ee6c5ec2863c4",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1503:p1@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1503,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 34443,
+        "end": 34794,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "a474210962341814a17e04d10ad867119fcf109586b253d7ef749f129028a025",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "a474210962341814a17e04d10ad867119fcf109586b253d7ef749f129028a025",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1190:p1@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1190,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 115359,
+        "end": 115700,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "8cbd084145e31e8cff0a46974aabc319a693ecd2fcd212c7fbaf5ecbeba57136",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "8cbd084145e31e8cff0a46974aabc319a693ecd2fcd212c7fbaf5ecbeba57136",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1169,
+      "provision": "p2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 109402,
+        "end": 109803,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "36e9c42b1193918681ad9ab7d5db2dddbe48715f4cf9c992324fed8579c978db",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "36e9c42b1193918681ad9ab7d5db2dddbe48715f4cf9c992324fed8579c978db",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1597:main@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1597,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 60945,
+        "end": 61057,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "6934924aadfd2421cd77b48c41994a3cdf704ae0fe0f7c81247eadf7fdc0cd50",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "6934924aadfd2421cd77b48c41994a3cdf704ae0fe0f7c81247eadf7fdc0cd50",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1177:p3@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 1177,
+      "provision": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "CRITICAL",
+      "finding_ids": [
+        "ST5-001"
+      ],
+      "latin_source_span": null,
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "571ec7c5fe333607eac42d42180b264d0f4c7cdd1423fce28c0dfd98d200c252",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "english_only",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "571ec7c5fe333607eac42d42180b264d0f4c7cdd1423fce28c0dfd98d200c252",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "English-only text is stored as the Latin fallback while a Latin page-level witness object makes mechanically_assessed true; no exact Latin clause span exists.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1548:p2i2@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1548,
+      "provision": "p2i2",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 47373,
+        "end": 47960,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "862728f9268bacd1c02d9dbc18fa8d71735eaea1d4cbb04079caf4be20c6a7b0",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "862728f9268bacd1c02d9dbc18fa8d71735eaea1d4cbb04079caf4be20c6a7b0",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:837:p1@archive-853b93dd0ad7",
+      "category": "random",
+      "book": 4,
+      "canon": 837,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 1703,
+        "end": 2263,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "cd7facb2c50e9eafc803871745e2e5717cf8dd52ef27aa32850bb46f6179bf4b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "cd7facb2c50e9eafc803871745e2e5717cf8dd52ef27aa32850bb46f6179bf4b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1512:maini3@archive-7eb4bdf06c28",
+      "category": "random",
+      "book": 7,
+      "canon": 1512,
+      "provision": "maini3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 38503,
+        "end": 38987,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "latin_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_text_sha256": "5aac1c9d96404273d46eacc949758cb34b155223c0afbf4e48516f6f979db54e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "5aac1c9d96404273d46eacc949758cb34b155223c0afbf4e48516f6f979db54e",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:383:p4@archive-be259afe3e25",
+      "category": "random",
+      "book": 2,
+      "canon": 383,
+      "provision": "p4",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 80128,
+        "end": 81047,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "ef6c64b550f5693eb050788510b7bcf053d2581fa070a232f4d58e68883e159b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "ef6c64b550f5693eb050788510b7bcf053d2581fa070a232f4d58e68883e159b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "category": "random",
+      "book": 6,
+      "canon": 1382,
+      "provision": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 33901,
+        "end": 34348,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1382:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:751:main@archive-9184880a33a2",
+      "category": "random",
+      "book": 3,
+      "canon": 751,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 2695,
+        "end": 3005,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "latin_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_text_sha256": "818ce8d74243f05625f22fac1a77c52c6d42f28ccc5088880fc0416923350eef",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "818ce8d74243f05625f22fac1a77c52c6d42f28ccc5088880fc0416923350eef",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1183,
+      "provision": "p1",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 113264,
+        "end": 113755,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "d7f96a2e8de718532336a0d5021dabdb9b7ea263fedde300bb4bf8730ab6e702",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "d7f96a2e8de718532336a0d5021dabdb9b7ea263fedde300bb4bf8730ab6e702",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1354,
+      "provision": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 21611,
+        "end": 22033,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1354:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1328:p1@CIC:1328:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1328,
+      "provision": "p1",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 7766,
+        "end": 8359,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1328:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:531:main@archive-be259afe3e25",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 531,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 144959,
+        "end": 145370,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "3e1d08a2e7869c674762c825092c5d7d40bf6c3981a5a09f5c6b663ea86c99b7",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "3e1d08a2e7869c674762c825092c5d7d40bf6c3981a5a09f5c6b663ea86c99b7",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1290:main@archive-3a448a0dce8d",
+      "category": "high_risk",
+      "book": 5,
+      "canon": 1290,
+      "provision": "main",
+      "version_track": "archived_edition_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 13540,
+        "end": 13890,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+        "latin_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+        "source_text_sha256": "43e3da6e8bd8c53bb29390dcffd50ce991ff1507e73c3e46a1b8f47db9751a4f",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+        "version_track": "archived_edition_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "43e3da6e8bd8c53bb29390dcffd50ce991ff1507e73c3e46a1b8f47db9751a4f",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:112:main@CIC:112:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 112,
+      "provision": "main",
+      "version_track": "registered_amendment_witness",
+      "score": "UNRESOLVED",
+      "finding_ids": [],
+      "latin_source_span": null,
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "unreviewed",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": {
+        "id": "CIC:112:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "effective_date": null,
+        "effective_day": null,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "f10ba43989f7e296f95f945a3a138e8d52bda947d7171516b2659345ef023500",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "No exact Latin clause span is present in the frozen sample record; the legal text/version cannot be independently confirmed from this record.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:91:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 91,
+      "provision": "main",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 24103,
+        "end": 24357,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "c4190b0dc53794ff0b928671d815c58c47c328f941f884e8fb3a92b502a19f2e",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1183:p3@archive-853b93dd0ad7",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1183,
+      "provision": "p3",
+      "version_track": "pinned_archive_page_witness",
+      "score": "CRITICAL",
+      "finding_ids": [
+        "ST5-001"
+      ],
+      "latin_source_span": null,
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "latin_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_text_sha256": "f840ff660956c4d98ea172dd20a9f8b37c90f682cebac58cb043b969a66a386a",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "english_only",
+      "english_language_status": "unreviewed",
+      "legislative_version": null,
+      "source_text_sha256": "f840ff660956c4d98ea172dd20a9f8b37c90f682cebac58cb043b969a66a386a",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "English-only text is stored as the Latin fallback while a Latin page-level witness object makes mechanically_assessed true; no exact Latin clause span exists.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:203:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 203,
+      "provision": "p2",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 64706,
+        "end": 65108,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "7a4c140b8a01121099235300f4e96dbe03b178bd8c1c0efcf1778a6e5fdbddad",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:135:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 135,
+      "provision": "p2",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 42340,
+        "end": 42999,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "b5b9a20aaa495ff437ebbd5f4a5e988385f21a15ca52e31454ac8806314fac8c",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1673:p4@CIC:1673:whole:mitis_iudex_2015",
+      "category": "high_risk",
+      "book": 7,
+      "canon": 1673,
+      "provision": "p4",
+      "version_track": "registered_amendment_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 87945,
+        "end": 89204,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+        "latin_sha256": "c1fe1f96cfb74bcc70c60da4cd68709d84cc0721d19e4f7b674b7e2d8bd2a8a6",
+        "source_text_sha256": "f38cc7dc0413c882ecee6ac607bf689c93bd5bad92a5d021a47d08c1831a3354",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1673:whole:mitis_iudex_2015",
+        "instrument_id": "mitis_iudex_2015",
+        "effective_date": "2015-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "f38cc7dc0413c882ecee6ac607bf689c93bd5bad92a5d021a47d08c1831a3354",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 237,
+      "provision": "p2",
+      "version_track": "registered_amendment_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 13259,
+        "end": 13769,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "latin_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+        "source_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+        "english_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "unreviewed",
+      "english_language_status": "versioned_translation_available",
+      "legislative_version": {
+        "id": "CIC:237:p2:competentias_2022",
+        "instrument_id": "competentias_2022",
+        "effective_date": "2022-02-15",
+        "effective_day": 738201,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:61:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 61,
+      "provision": "main",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 16219,
+        "end": 16381,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "c0b252bd39e51b54e5d680780bcfbacff2b573e5174f999d8bb0fe5755845154",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:367:main@archive-be259afe3e25",
+      "category": "high_risk",
+      "book": 2,
+      "canon": 367,
+      "provision": "main",
+      "version_track": "pinned_archive_page_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 72515,
+        "end": 72736,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_text_sha256": "786364350439b053c3fd1559f56897c410de376e7d1dbc1269889acb41307060",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+        "version_track": "pinned_archive_page_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "786364350439b053c3fd1559f56897c410de376e7d1dbc1269889acb41307060",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1109:main@CIC:1109:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 4,
+      "canon": 1109,
+      "provision": "main",
+      "version_track": "registered_amendment_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 89401,
+        "end": 89742,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "registered_latin_only",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1109:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "operation": "replace",
+        "effective_date": null,
+        "earlier_history_complete": false,
+        "supersedes": [],
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "629f5b2b9ea95441363609c4eb3675222063618960a1e5c01c26feacd2a3735b",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:26:main@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 26,
+      "provision": "main",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 7164,
+        "end": 7562,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann23-28_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "52d2f389a02150ae77c9e28c0eada5730da3396372e73b86474bbf6dd61945d9",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:33:p2@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 33,
+      "provision": "p2",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 8905,
+        "end": 9329,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann29-34_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "cacf9b04acfd04119013a92dabc5741af9011eb8440164e91bb60e7360fb94b1",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:112:p3@CIC:112:whole:de_concordia_2016",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 112,
+      "provision": "p3",
+      "version_track": "registered_amendment_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 30615,
+        "end": 31618,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+        "latin_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+        "source_text_sha256": "2800e2f5426181464d7008df4f81b97f7bfbe93594d4d2a3fd78befc2f15eced",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+        "version_track": "registered_amendment_witness"
+      },
+      "alignment_status": "registered_latin_only",
+      "english_language_status": "translation_unavailable",
+      "legislative_version": {
+        "id": "CIC:112:whole:de_concordia_2016",
+        "instrument_id": "de_concordia_2016",
+        "effective_date": null,
+        "effective_day": null,
+        "supersedes": [],
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "2800e2f5426181464d7008df4f81b97f7bfbe93594d4d2a3fd78befc2f15eced",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "english_translation_unavailable",
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
+      "category": "high_risk",
+      "book": 6,
+      "canon": 1337,
+      "provision": "p2",
+      "version_track": "registered_2021_replacement_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 13906,
+        "end": 14332,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "latin_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "source_text_sha256": "5114111d84999a6f68bfd23ca9d44670cd3b5504068bd09c43de92433f54502e",
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "version_track": "registered_2021_replacement_witness"
+      },
+      "alignment_status": "registered_bilingual_unreviewed",
+      "english_language_status": "unreviewed",
+      "legislative_version": {
+        "id": "CIC:1337:whole:pascite_gregem_dei_2021",
+        "instrument_id": "pascite_gregem_dei_2021",
+        "operation": "replace",
+        "promulgation_date": null,
+        "effective_date": "2021-12-08",
+        "earlier_history_complete": false,
+        "law_in_force_certified": false
+      },
+      "source_text_sha256": "5114111d84999a6f68bfd23ca9d44670cd3b5504068bd09c43de92433f54502e",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "authority_requires_case_review",
+        "earlier_version_history_incomplete",
+        "exception_or_dispensation_requires_case_review",
+        "jurisdiction_requires_case_review",
+        "legislative_history_and_effective_scope_unverified"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    },
+    {
+      "audit_id": "CIC:142:p1@reconciled",
+      "category": "high_risk",
+      "book": 1,
+      "canon": 142,
+      "provision": "p1",
+      "version_track": "reconciled_archive_witness",
+      "score": "PASS",
+      "finding_ids": [],
+      "latin_source_span": {
+        "start": 45339,
+        "end": 45850,
+        "coordinate": "normalized_page_text"
+      },
+      "source": {
+        "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "latin_sha256": null,
+        "source_text_sha256": null,
+        "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+        "version_track": "reconciled_archive_witness"
+      },
+      "alignment_status": "unreviewed_same_id",
+      "english_language_status": "language_unverified",
+      "legislative_version": null,
+      "source_text_sha256": "17b0663f8331b4c481a417800f55bf49ee36ed2e6b6b25263cb9e3682ee74f03",
+      "stage5_status": "assessed_pending_integration",
+      "mechanically_assessed": true,
+      "saved_latin_gap_review": null,
+      "unresolved_applicability": [
+        "english_witness_status_requires_review",
+        "exception_or_dispensation_requires_case_review",
+        "legislative_history_and_effective_scope_unverified",
+        "precedence_or_conflict_requires_case_review",
+        "temporal_requires_case_review"
+      ],
+      "assessment": "The Stage 5 screen preserves the pinned record, labels its assessment pending, and leaves legal applicability unconfirmed.",
+      "law_in_force_certified": false
+    }
+  ],
+  "systematic_findings": [
+    {
+      "finding_id": "ST5-001",
+      "severity": "CRITICAL",
+      "title": "English-only fallback is credited as exact Latin support",
+      "affected_sample_rows": 2,
+      "estimated_candidate_scope": 13,
+      "scope_basis": "The frozen reconciled inventory has 15 raw clauses with latin_text=null, nonempty English text, and alignment_status=english_only. Matching by canon and provision to the frozen final Stage 5 progress confirms 13 rows still marked english_only with mechanically_assessed=true, source_span_present=true, and no latin_gap_review. Two candidates were excluded from the confirmed scope because the final progress row reflects a recovered split or registered bilingual amendment. The assessor source path uses latin_text or text and treats any source_witness object as Latin witness support.",
+      "evidence": "tools/stage5_applicability_review.py: assess_clause; frozen current-baseline reconciled inventory and Stage 5 progress."
+    },
+    {
+      "finding_id": "ST5-002",
+      "severity": "MAJOR",
+      "title": "Mitis Iudex c.1685 paired English text is from another provision",
+      "affected_sample_rows": 1,
+      "evidence": "Stage 5 sample text hash and official Latin Motu Proprio c.1685 versus the paired Book VII English archive text."
+    }
+  ],
+  "authority_checks": [
+    {
+      "instrument": "Pascite gregem Dei",
+      "verified_fact": "Promulgated 23 May 2021; revised Book VI takes effect 8 December 2021 and abrogates the 1983 Book VI.",
+      "url": "https://www.vatican.va/content/francesco/la/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html"
+    },
+    {
+      "instrument": "Mitis Iudex Dominus Iesus",
+      "verified_fact": "The 2015 amendments state an effective date of 8 December 2015.",
+      "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"
+    },
+    {
+      "instrument": "Competentias quasdam decernere",
+      "verified_fact": "Promulgated 11 February 2022; takes effect 15 February 2022; c.1308 §3 text is present.",
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"
+    },
+    {
+      "instrument": "De concordia inter Codices",
+      "verified_fact": "Official text replaces c.112 and records promulgation by publication; the sample registry has no effective date, so no boundary conclusion is made.",
+      "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2016/09/15/0646/01457.html"
+    }
+  ]
+}

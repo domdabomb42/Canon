@@ -1,0 +1,502 @@
+[
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "index_heading": "LIBER I",
+    "language": "la",
+    "cache": "data/raw/2c8c22997ae76945.html",
+    "canons": 203,
+    "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+    "lock_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "index_heading": "LIBER II",
+    "language": "la",
+    "cache": "data/raw/866548292b71c90c.html",
+    "canons": 543,
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+    "index_heading": "LIBER III",
+    "language": "la",
+    "cache": "data/raw/50002063631f889c.html",
+    "canons": 87,
+    "sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+    "lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "index_heading": "LIBER IV",
+    "language": "la",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "canons": 420,
+    "sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberV_la.html",
+    "index_heading": "LIBER V",
+    "language": "la",
+    "cache": "data/raw/6726f944ccedd94e.html",
+    "canons": 57,
+    "sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+    "lock_sha256": "3a448a0dce8db395aafb563b2e6c9325a08ccc3709eb4ae65ccb7389e2147748",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+    "index_heading": "LIBER VI",
+    "language": "la",
+    "cache": "data/raw/0c0ca7af5b981b96.html",
+    "canons": 89,
+    "sha256": "8a85a5ec741dbc051f8f23b29a8bec86a9e96cbbba621d83064ab48be2e17d51",
+    "lock_sha256": "8a85a5ec741dbc051f8f23b29a8bec86a9e96cbbba621d83064ab48be2e17d51",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+    "index_heading": "LIBER VII",
+    "language": "la",
+    "cache": "data/raw/8074cb56d53601e7.html",
+    "canons": 353,
+    "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+    "lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann1-6_en.html",
+    "index_heading": "BOOK I. GENERAL NORMS",
+    "language": "en",
+    "cache": "data/raw/f8300d78a2ce3859.html",
+    "canons": 6,
+    "sha256": "a16345e242cea5ef90d2254de3a56e92e8e7f37a11eb5064f30ee6466f4748a6",
+    "lock_sha256": "a16345e242cea5ef90d2254de3a56e92e8e7f37a11eb5064f30ee6466f4748a6",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html",
+    "index_heading": "TITLE I. ECCLESIASTICAL LAWS (Cann. 7 - 22)",
+    "language": "en",
+    "cache": "data/raw/9ca2d4c35343aab5.html",
+    "canons": 16,
+    "sha256": "b7f054a10602299601e64a0a3a810293bdb69d7faa14ed365054caa2286aa08f",
+    "lock_sha256": "b7f054a10602299601e64a0a3a810293bdb69d7faa14ed365054caa2286aa08f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann23-28_en.html",
+    "index_heading": "TITLE II. CUSTOM (Cann. 23 - 28)",
+    "language": "en",
+    "cache": "data/raw/66e1af434d5e94a3.html",
+    "canons": 6,
+    "sha256": "924caad0db1d7130a8c7318178cdc0f90677adeca46027a24e3eb8e2458a5b61",
+    "lock_sha256": "924caad0db1d7130a8c7318178cdc0f90677adeca46027a24e3eb8e2458a5b61",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann29-34_en.html",
+    "index_heading": "TITLE III. GENERAL DECREES AND INSTRUCTIONS (Cann. 29 - 34)",
+    "language": "en",
+    "cache": "data/raw/6ec3f68a30e382bd.html",
+    "canons": 6,
+    "sha256": "67a57a78fb6fa29a02667e268d60e140129826847af397ff064a3abbea584ccf",
+    "lock_sha256": "67a57a78fb6fa29a02667e268d60e140129826847af397ff064a3abbea584ccf",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+    "index_heading": "TITLE IV. SINGULAR ADMINISTRATIVE ACTS (Cann. 35 - 93)",
+    "language": "en",
+    "cache": "data/raw/1a15f90dfebafcf5.html",
+    "canons": 59,
+    "sha256": "95c544ceaeaa742cb9104e7c1688e63c24c442fe64425dba563c19d69570311f",
+    "lock_sha256": "95c544ceaeaa742cb9104e7c1688e63c24c442fe64425dba563c19d69570311f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann94-95_en.html",
+    "index_heading": "TITLE V. STATUTES AND RULES OF ORDER (Cann. 94 - 95)",
+    "language": "en",
+    "cache": "data/raw/385e06d14969424a.html",
+    "canons": 2,
+    "sha256": "f12a84a2b99fcc934ebf22ac18297260397dd9324f5b88ea5c331bb47f75ee80",
+    "lock_sha256": "f12a84a2b99fcc934ebf22ac18297260397dd9324f5b88ea5c331bb47f75ee80",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+    "index_heading": "TITLE VI. PHYSICAL AND JURIDIC PERSONS (Cann. 96 - 123)",
+    "language": "en",
+    "cache": "data/raw/2723afd9b790e6f7.html",
+    "canons": 28,
+    "sha256": "f2fa43fa1a0dd8a0cb33e4f577a92ed50f6fb612d1bf76b4afe584b7eb124b15",
+    "lock_sha256": "f2fa43fa1a0dd8a0cb33e4f577a92ed50f6fb612d1bf76b4afe584b7eb124b15",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann124-128_en.html",
+    "index_heading": "TITLE VII. JURIDIC ACTS (Cann. 124 - 128)",
+    "language": "en",
+    "cache": "data/raw/20aaa0e9a2fde4cc.html",
+    "canons": 5,
+    "sha256": "bf372e98d64b00e01b0a9975d0c1927114e9942bde59cded5437afa99c2812d3",
+    "lock_sha256": "bf372e98d64b00e01b0a9975d0c1927114e9942bde59cded5437afa99c2812d3",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+    "index_heading": "TITLE VIII. THE POWER OF GOVERNANCE (Cann. 129 - 144)",
+    "language": "en",
+    "cache": "data/raw/64a239bb46fed7b4.html",
+    "canons": 16,
+    "sha256": "15e12e7a7622ff39fb77d5370974f0db027e06775d88ac7a8c88f6ad95809048",
+    "lock_sha256": "15e12e7a7622ff39fb77d5370974f0db027e06775d88ac7a8c88f6ad95809048",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+    "index_heading": "TITLE IX. ECCLESIASTICAL OFFICES (Cann. 145 - 196)",
+    "language": "en",
+    "cache": "data/raw/2162d4c8d8adcfa4.html",
+    "canons": 52,
+    "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+    "lock_sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann197-199_en.html",
+    "index_heading": "TITLE X. PRESCRIPTION (Cann. 197 - 199)",
+    "language": "en",
+    "cache": "data/raw/6ead1c122ade7ab2.html",
+    "canons": 3,
+    "sha256": "0e783517ee01048f37b6b88cf932e1cd2973d5eef38d0b09398aa1f958017e5a",
+    "lock_sha256": "0e783517ee01048f37b6b88cf932e1cd2973d5eef38d0b09398aa1f958017e5a",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+    "index_heading": "TITLE XI. COMPUTATION OF TIME (Cann. 200 - 203)",
+    "language": "en",
+    "cache": "data/raw/e9b11418f978fb49.html",
+    "canons": 4,
+    "sha256": "63603f6321adc8320a0305ab35de3386da45613d7364aae690025b745649794d",
+    "lock_sha256": "63603f6321adc8320a0305ab35de3386da45613d7364aae690025b745649794d",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann204-207_en.html",
+    "index_heading": "PART I. THE CHRISTIAN FAITHFUL (Cann. 204 - 207)",
+    "language": "en",
+    "cache": "data/raw/11d6bd6bf63072e0.html",
+    "canons": 4,
+    "sha256": "84395b3cb013932731307f4b60bb6db87f7c120a177f64b70e0e471c2273e577",
+    "lock_sha256": "84395b3cb013932731307f4b60bb6db87f7c120a177f64b70e0e471c2273e577",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "index_heading": "TITLE I. THE OBLIGATIONS AND RIGHTS OF ALL THE CHRISTIAN FAITHFUL (Cann. 208 - 223)",
+    "language": "en",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "canons": 122,
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+    "index_heading": "PART II. THE HIERARCHICAL CONSTITUTION OF THE CHURCH",
+    "language": "en",
+    "cache": "data/raw/cd9feca5f097979e.html",
+    "canons": 63,
+    "sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+    "lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann330-367_en.html",
+    "index_heading": "SECTION I. THE SUPREME AUTHORITY OF THE CHURCH (Cann. 330 - 367)",
+    "language": "en",
+    "cache": "data/raw/7f03400c5231b1ab.html",
+    "canons": 38,
+    "sha256": "037d57e97a40b74f06e7d91c2d38367139101a6fe3a1055014601f46aa49835b",
+    "lock_sha256": "037d57e97a40b74f06e7d91c2d38367139101a6fe3a1055014601f46aa49835b",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+    "index_heading": "TITLE II. GROUPINGS OF PARTICULAR CHURCHES (Cann. 431 - 459)",
+    "language": "en",
+    "cache": "data/raw/08d6761d398a9b4c.html",
+    "canons": 29,
+    "sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+    "lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann460-572_en.html",
+    "index_heading": "TITLE III. THE INTERNAL ORDERING OF PARTICULAR CHURCHES (Cann. 460 - 572)",
+    "language": "en",
+    "cache": "data/raw/7da5e26a4b909eb0.html",
+    "canons": 113,
+    "sha256": "4f0ae89044805518715766b004181616aaa5a5488faa126d4709e775360220b9",
+    "lock_sha256": "4f0ae89044805518715766b004181616aaa5a5488faa126d4709e775360220b9",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann573-606_en.html",
+    "index_heading": "PART III. INSTITUTES OF CONSECRATED LIFE AND SOCIETIES OF APOSTOLIC LIFE",
+    "language": "en",
+    "cache": "data/raw/5731c0f1a434f7c6.html",
+    "canons": 34,
+    "sha256": "7f0c2de1f5decfb17b7332fe641a38bd61b11910098fe23af68620041baa103f",
+    "lock_sha256": "7f0c2de1f5decfb17b7332fe641a38bd61b11910098fe23af68620041baa103f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+    "index_heading": "TITLE II. RELIGIOUS INSTITUTES (Cann. 607 - 709)",
+    "language": "en",
+    "cache": "data/raw/0cc0464e6845f09c.html",
+    "canons": 103,
+    "sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+    "lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
+    "index_heading": "TITLE III. SECULAR INSTITUTES (Cann. 710 - 730)",
+    "language": "en",
+    "cache": "data/raw/3f73bcdbf7f179c9.html",
+    "canons": 21,
+    "sha256": "d88c35aca419143b7e0f41ded7a2798160c30c10cd4f5ba7b73cafa7872d5aae",
+    "lock_sha256": "d88c35aca419143b7e0f41ded7a2798160c30c10cd4f5ba7b73cafa7872d5aae",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann731-746_en.html",
+    "index_heading": "SECTION II. SOCIETIES OF APOSTOLIC LIFE (Cann. 731 - 746)",
+    "language": "en",
+    "cache": "data/raw/94953003ba8825a6.html",
+    "canons": 16,
+    "sha256": "c70fd68e0a5e6902e46edc9ec03ca629c105e0f00461e8cd3a8ce50455002e98",
+    "lock_sha256": "c70fd68e0a5e6902e46edc9ec03ca629c105e0f00461e8cd3a8ce50455002e98",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+    "index_heading": "BOOK III. THE TEACHING FUNCTION OF THE CHURCH (747 - 755)",
+    "language": "en",
+    "cache": "data/raw/2cb43a504e7f86d5.html",
+    "canons": 9,
+    "sha256": "70557828583e84ca0cf6a180b4384a2d19e77d6edcd1a4dcd4373333330fcaee",
+    "lock_sha256": "70557828583e84ca0cf6a180b4384a2d19e77d6edcd1a4dcd4373333330fcaee",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+    "index_heading": "TITLE I. THE MINISTRY OF THE DIVINE WORD (Cann. 756 - 780)",
+    "language": "en",
+    "cache": "data/raw/784b24edb0a14751.html",
+    "canons": 25,
+    "sha256": "449d8970dfcd232c5882ac860f677b1aac66f23c2a59abda366b130356ce4bd0",
+    "lock_sha256": "449d8970dfcd232c5882ac860f677b1aac66f23c2a59abda366b130356ce4bd0",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann781-792_en.html",
+    "index_heading": "TITLE II. THE MISSIONARY ACTION OF THE CHURCH (Cann. 781 - 792)",
+    "language": "en",
+    "cache": "data/raw/3d7ded0f6c3c1adb.html",
+    "canons": 12,
+    "sha256": "0e3e665ae01766faedeaa5102d16cf9fce9fea0f1f4e30e7ac4146157f803ee0",
+    "lock_sha256": "0e3e665ae01766faedeaa5102d16cf9fce9fea0f1f4e30e7ac4146157f803ee0",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+    "index_heading": "TITLE III. CATHOLIC EDUCATION (Cann. 793 - 821)",
+    "language": "en",
+    "cache": "data/raw/18ca847ee72ed1af.html",
+    "canons": 29,
+    "sha256": "2bf59a58616927b6d17717a36e790a29cdcf183caba399f2443fc3be3c9c222b",
+    "lock_sha256": "2bf59a58616927b6d17717a36e790a29cdcf183caba399f2443fc3be3c9c222b",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+    "index_heading": "TITLE IV. INSTRUMENTS OF SOCIAL COMMUNICATION AND BOOKS IN PARTICULAR (Cann. 822 - 832)",
+    "language": "en",
+    "cache": "data/raw/84d47fbd8c844d6d.html",
+    "canons": 12,
+    "sha256": "f4eaece219c66dd149b66163c4f7ffef3f4db317db07af64a50464102ef91c5f",
+    "lock_sha256": "f4eaece219c66dd149b66163c4f7ffef3f4db317db07af64a50464102ef91c5f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "index_heading": "BOOK IV. FUNCTION OF THE CHURCH (Cann. 834 - 848)",
+    "language": "en",
+    "cache": "data/raw/93c0edb1d6978e26.html",
+    "canons": 45,
+    "sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "lock_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "index_heading": "TITLE II. THE SACRAMENT OF CONFIRMATION (Cann. 879 - 896)",
+    "language": "en",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "canons": 80,
+    "sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "lock_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann959-997_en.html",
+    "index_heading": "TITLE IV. THE SACRAMENT OF PENANCE (Cann. 959 - 997)",
+    "language": "en",
+    "cache": "data/raw/5174b58b4a0d761f.html",
+    "canons": 39,
+    "sha256": "b83d04c4a44d6d73e28909396935200b0684e1bd4ca1acead07d5b28fb032d49",
+    "lock_sha256": "b83d04c4a44d6d73e28909396935200b0684e1bd4ca1acead07d5b28fb032d49",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+    "index_heading": "TITLE V. THE SACRAMENT OF THE ANOINTING OF THE SICK (Cann. 998 - 1007)",
+    "language": "en",
+    "cache": "data/raw/2aecd4be6318f6b1.html",
+    "canons": 168,
+    "sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+    "lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1166-1190_en.html",
+    "index_heading": "PART II : THE OTHER ACTS OF DIVINE WORSHIP",
+    "language": "en",
+    "cache": "data/raw/dd348e775fb377a6.html",
+    "canons": 25,
+    "sha256": "6445a7f1dc883e14e01817d4857cc8778d2a9a6db3b418275e78fe3107d1ee74",
+    "lock_sha256": "6445a7f1dc883e14e01817d4857cc8778d2a9a6db3b418275e78fe3107d1ee74",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1191-1204_en.html",
+    "index_heading": "TITLE V. A VOW AND AN OATH (Cann. 1191 - 1204)",
+    "language": "en",
+    "cache": "data/raw/47b38fdd6c1bc835.html",
+    "canons": 14,
+    "sha256": "1ec0b787208b3c6e2197b68afbb218042ec70e91713e378e4a439ec068c33fc1",
+    "lock_sha256": "1ec0b787208b3c6e2197b68afbb218042ec70e91713e378e4a439ec068c33fc1",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1205-1243_en.html",
+    "index_heading": "PART III : SACRED PLACES AND TIMES",
+    "language": "en",
+    "cache": "data/raw/9fe57448817e9125.html",
+    "canons": 39,
+    "sha256": "e0e586c483ad32b446a57f7e0d6f0960f102bb690f04d68d09953743c1ef19b7",
+    "lock_sha256": "e0e586c483ad32b446a57f7e0d6f0960f102bb690f04d68d09953743c1ef19b7",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1244-1253_en.html",
+    "index_heading": "TITLE II. SACRED TIMES (Cann. 1244 - 1258)",
+    "language": "en",
+    "cache": "data/raw/b094dc3ef8e6b502.html",
+    "canons": 10,
+    "sha256": "2dc7e394d955eab7cb2724460bcbd67d3f28f63cb91696a9a1fa9f6dae5211e3",
+    "lock_sha256": "2dc7e394d955eab7cb2724460bcbd67d3f28f63cb91696a9a1fa9f6dae5211e3",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib5-cann1254-1310_en.html",
+    "index_heading": "BOOK V. THE TEMPORAL GOODS OF THE CHURCH",
+    "language": "en",
+    "cache": "data/raw/69e08fca497758b3.html",
+    "canons": 57,
+    "sha256": "c75ff659c116f2054dbc7ebefa57dd42a69c3bca617c57cfa793df4db8e4e34f",
+    "lock_sha256": "c75ff659c116f2054dbc7ebefa57dd42a69c3bca617c57cfa793df4db8e4e34f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1311-1363_en.html",
+    "index_heading": "BOOK VI. PENAL SANCTIONS IN THE CHURCH",
+    "language": "en",
+    "cache": "data/raw/ad31b5dacdcd9a00.html",
+    "canons": 53,
+    "sha256": "d698995e807fc195267b73ad2b8341cc1373cd62bdb4022b42c717d105f6373f",
+    "lock_sha256": "d698995e807fc195267b73ad2b8341cc1373cd62bdb4022b42c717d105f6373f",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6-cann1364-1399_en.html",
+    "index_heading": "PART II. PARTICULAR OFFENCES AND THE PENALTIES ESTABLISHED FOR THEM",
+    "language": "en",
+    "cache": "data/raw/b3a7eedbf9445ad5.html",
+    "canons": 36,
+    "sha256": "94b1139b5abeee88f9dd40f40245c7f2ee3f55ed9b9e710c97068175e0746734",
+    "lock_sha256": "94b1139b5abeee88f9dd40f40245c7f2ee3f55ed9b9e710c97068175e0746734",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html",
+    "index_heading": "BOOK VII PROCESSES",
+    "language": "en",
+    "cache": "data/raw/95a6a71cc6e1c960.html",
+    "canons": 101,
+    "sha256": "40912eb5ad36f3c19cca69c1439e51d1baac74afbebb6dee711e5f0936dfbf5c",
+    "lock_sha256": "40912eb5ad36f3c19cca69c1439e51d1baac74afbebb6dee711e5f0936dfbf5c",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+    "index_heading": "PART II. THE CONTENTIOUS TRIAL",
+    "language": "en",
+    "cache": "data/raw/31eef94cd49c2c7c.html",
+    "canons": 170,
+    "sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+    "lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1671-1716_en.html",
+    "index_heading": "PART III. CERTAIN SPECIAL PROCESSES",
+    "language": "en",
+    "cache": "data/raw/cd8506361572d704.html",
+    "canons": 46,
+    "sha256": "a0731fe9d5d0500ecb5d38fb008bd41c4f130bd5b7f1b267d47bbebd80a1fd64",
+    "lock_sha256": "a0731fe9d5d0500ecb5d38fb008bd41c4f130bd5b7f1b267d47bbebd80a1fd64",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1717-1731_en.html",
+    "index_heading": "PART IV. THE PENAL PROCESS (Cann. 1717 - 1731)",
+    "language": "en",
+    "cache": "data/raw/16ff9cc6f1ea7a0f.html",
+    "canons": 15,
+    "sha256": "165b07b668e154f0ff0eb767de5321cfc61fc332418b30e97c0c32c12c9fa587",
+    "lock_sha256": "165b07b668e154f0ff0eb767de5321cfc61fc332418b30e97c0c32c12c9fa587",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  },
+  {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1732-1752_en.html",
+    "index_heading": "PART V. THE METHOD OF PROCEEDING IN ADMINISTRATIVE RECOURSE AND IN THE REMOVAL OR TRANSFER OF PASTORS",
+    "language": "en",
+    "cache": "data/raw/67926fc8e9a98a91.html",
+    "canons": 21,
+    "sha256": "7a488f2f4667cfb1a4d886d73766145c0421578b473e4b0ccbe1fb79a374487b",
+    "lock_sha256": "7a488f2f4667cfb1a4d886d73766145c0421578b473e4b0ccbe1fb79a374487b",
+    "retrieval_record": "locked_cached_bytes; original_download_time_unknown"
+  }
+]
