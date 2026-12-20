@@ -34,6 +34,10 @@ def require_integrated_inventory():
                 raise ValueError(f"Individual compile evidence missing for {row['stable_id']}")
             if row["final_severity"] == "UNRESOLVED" and not (row.get("unresolved_reason") or row.get("unresolved")):
                 raise ValueError(f"Unresolved receipt lacks precise blocker: {row['stable_id']}")
+            if row["final_severity"] in {"MAJOR", "CRITICAL"}:
+                raise ValueError(f"Residual {row['final_severity']} defect requires remediation or documented unresolved disposition: {row['stable_id']}")
+            if row["final_severity"] == "MINOR" and not (row.get("unresolved_reason") or row.get("unresolved") or row.get("qualification")):
+                raise ValueError(f"Minor residual lacks precise qualification: {row['stable_id']}")
         confirmed.extend(row["stable_id"] for row in receipts)
     integrated = [identity for entry in ledger if entry["status"] == "integrated_and_verified"
                   for identity in entry["batch_receipt_ids"]]

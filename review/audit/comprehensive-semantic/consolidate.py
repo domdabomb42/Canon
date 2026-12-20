@@ -79,6 +79,7 @@ def main():
         })
         receipts.extend({"worker": number, **row} for row in verified)
     unresolved = [row for row in receipts if row["final_severity"] == "UNRESOLVED"]
+    residual = [row for row in receipts if row["final_severity"] != "PASS"]
     findings = [row for row in receipts if row["initial_severity"] != "PASS" or row["final_severity"] != "PASS"]
     integrated_file = HERE / "integration-ledger.json"
     integrated = load(integrated_file) if integrated_file.exists() else []
@@ -119,14 +120,17 @@ def main():
         "distinct_reported_substantive_model_repair_ids": len(semantic_ids),
         "reported_structured_translation_discrepancies": translation_discrepancies,
         "corrected_receipts_without_repair_id": sum(not row.get("repair_id") for row in repaired),
-        "unresolved_receipts": len(unresolved), "integrated_batches": integrated,
+        "unresolved_receipts": len(unresolved),
+        "residual_nonpass_receipts": len(residual),
+        "residual_nonpass_grades": dict(Counter(row["final_severity"] for row in residual)),
+        "integrated_batches": integrated,
         "integrated_provisions": sum(batch["count"] for batch in integrated if batch["status"] == "integrated_and_verified"),
         "receipt_errors": errors,
         "full_verification_complete": False,
         "limits": "Worker receipts are provisional until reviewed, built and integrated. Unresolved grades remain unresolved. Rates include startup and interruptions.",
     }
     save(HERE / "summary.json", summary)
-    save(HERE / "unresolved.json", unresolved)
+    save(HERE / "unresolved.json", residual)
     with (HERE / "findings.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=["worker", "stable_id", "initial_severity", "final_severity", "corrected", "evidence"])
         writer.writeheader()
@@ -138,6 +142,7 @@ def main():
         f"Updated {now.isoformat()}. Baseline commit `{inventory['baseline_commit']}`.", "",
         f"**{len(receipts)}/{len(ids)} primary assessments with individual compile evidence recorded.** {len(ids)-len(receipts)} remaining, including {len(pending)} pending receipts.",
         f"Worker-reported corrected provision receipts: {summary['corrections_reported_by_workers']}. Unresolved: {len(unresolved)}.",
+        f"Residual non-PASS grades are retained in unresolved.json: {summary['residual_nonpass_grades']}.",
         f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
         f"Reported primary repair kinds by receipt: {dict(repair_kinds)}. Distinct repair IDs, including related repair references: {dict(distinct_kind_counts)}. Distinct substantive-model repair IDs with explicit type: {len(semantic_ids)}.",
         f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
