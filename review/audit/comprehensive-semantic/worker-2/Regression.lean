@@ -2,6 +2,7 @@ import CanonLaw.Stage4.ReligiousFormationAndProfession
 import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
 import CanonLaw.Stage4.ReligiousSeparation
 import CanonLaw.Stage4.ReligiousDismissal
+import CanonLaw.Stage4.SecularInstitutesAndSocieties
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -48,7 +49,7 @@ example (c : NovitiateAdmission) (notAdmitted : ¬ c.majorSuperiorAdmits) :
 -- invalidating by paragraph 1 alone.
 example (c : NovitiateAdmission)
     (age : c.ageAtLeastSeventeen) (unmarried : ¬ c.marriageContinues)
-    (noBond : ¬ (c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife))
+    (noBond : ¬ (c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife))
     (noCoercion : ¬ c.forceOrGraveFearOrMalice)
     (noConcealment : ¬ c.incorporationConcealed)
     (_extraProperLawImpediment : c.extraProperLawImpediment) :
@@ -85,7 +86,7 @@ example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
 -- Canon 643 paragraph 1, item 3: each present status suffices in the
 -- absence of a supplied Canon 684 exception.
 example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
-    (bond : c.boundByOtherConsecratedBond) (notTransfer : ¬ c.transferExceptionUnderCanon684) :
+    (bond : c.boundBySacredBondToConsecratedLifeInstitute) (notTransfer : ¬ c.transferExceptionUnderCanon684) :
     ¬ c.validlyAdmitted :=
   canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
     c h (Or.inl bond) notTransfer
@@ -668,15 +669,16 @@ example (n : NoviceFormation) (ended : n.novitiateCompleted)
     (doubt : n.suitabilityAssessment = .doubtful)
     (major : n.extensionGrantorIsMajorSuperior) (properLaw : n.extensionProperLawObserved)
     (six : n.extensionCompletedMonths = 6)
-    (noRemainder : ¬ n.extensionHasRemainderBeyondCompletedMonths) :
+    (noRemainder : ¬ n.extensionHasRemainderBeyondCompletedMonths)
+    (cap : ExtensionPreservesNovitiateCapByCanon648p3 n) :
     ProbationExtensionAuthorizedByCanon653p2 n :=
-  ⟨ended, doubt, major, properLaw, Or.inr ⟨six, noRemainder⟩⟩
+  ⟨ended, doubt, major, properLaw, Or.inr ⟨six, noRemainder⟩, cap⟩
 
 example (n : NoviceFormation) (six : n.extensionCompletedMonths = 6)
     (remainder : n.extensionHasRemainderBeyondCompletedMonths) :
     ¬ ProbationExtensionAuthorizedByCanon653p2 n := by
   intro h
-  rcases h.2.2.2.2 with shorter | exactSix
+  rcases h.2.2.2.2.1 with shorter | exactSix
   · rw [six] at shorter
     exact (by decide : ¬ (6 < 6)) shorter
   · exact exactSix.2 remainder
@@ -2706,3 +2708,1053 @@ example (c : C700NotificationCase) (window : C700RecourseWindow2023 c)
     (filed : c.recourseFiledToCompetentAuthority) (noSuspension : ¬ c.recourseHasSuspensiveEffect) :
     ¬ C700RecourseBy2023 c :=
   fun h => noSuspension (h.2.2.2 ⟨window, filed⟩)
+
+-- Pinned c700 archive has the 2023 thirty-day Latin, not the English witness's ten-day term.
+example (c : C700NotificationCase) (effect : C700NotificationEffect c)
+    (rightIndicated : c.decreeIndicatesRightOfRecourseToCompetentAuthority)
+    (deadlineIndicated : c.decreeIndicatesThirtyDayDeadlineFromReceiptOfNotification)
+    (noPetitionIndicated : c.decreeIndicatesRecourseWithoutPriorCanon1734p1Petition)
+    (noRequirement : ¬ c.priorCanon1734p1PetitionRequiredForRecourse)
+    (noRecourse : ¬ c.recourseFiledToCompetentAuthority) : C700RecourseBy2023 c :=
+  ⟨effect, fun _ => ⟨rightIndicated, deadlineIndicated, noPetitionIndicated⟩,
+    fun _ => noRequirement, fun h => False.elim (noRecourse h.2)⟩
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (valid : c.decreeAssertedValid) (noThirtyDayIndication : ¬ c.decreeIndicatesThirtyDayDeadlineFromReceiptOfNotification) :
+    ¬ C700RecourseBy2023 c :=
+  fun h => noThirtyDayIndication (h.2.1 ⟨issued, valid⟩).2.1
+
+-- Canon 701 legitimate dismissal terminates every profession-derived right and obligation
+-- and maintains the specific exercise bar pending either bishop route.
+example {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (dismissed : c.memberLegitimatelyDismissed) (right : Right) (arises : c.rightArisesFromProfession right)
+    (persists : ¬ c.rightCeasesIpsoFacto right) : ¬ C701Effects c :=
+  fun h => persists ((h dismissed).2.1 right arises)
+
+example {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (dismissed : c.memberLegitimatelyDismissed) (obligation : Obligation)
+    (arises : c.obligationArisesFromProfession obligation) (persists : ¬ c.obligationCeasesIpsoFacto obligation) :
+    ¬ C701Effects c :=
+  fun h => persists ((h dismissed).2.2.1 obligation arises)
+
+example {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (dismissed : c.memberLegitimatelyDismissed) (barCondition : C701OrderExerciseBarCondition c)
+    (exercises : c.memberCanExerciseSacredOrders) : ¬ C701Effects c :=
+  fun h => (h dismissed).2.2.2 barCondition exercises
+
+example {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (permission : c.bishopFoundAtLeastPermitsExerciseOfSacredOrders) : ¬ C701OrderExerciseBarCondition c :=
+  fun h => h.2.2 permission
+
+-- Canon 702 paragraph 1 bars every work-based claim from the same religious institute
+-- for those who legitimately depart or are legitimately dismissed.
+example {Work : Type} (c : C702SeparationCase Work) (departed : c.legitimatelyDepartedFromReligiousInstitute)
+    (work : Work) (performed : c.workPerformedInThatInstitute work)
+    (claim : c.canClaimFromSameInstituteOnAccountOfWork work) : ¬ C702p1NoWorkClaim c :=
+  fun h => h (Or.inl departed) work performed claim
+
+example {Work : Type} (c : C702SeparationCase Work) (dismissed : c.legitimatelyDismissedFromReligiousInstitute)
+    (work : Work) (performed : c.workPerformedInThatInstitute work)
+    (claim : c.canClaimFromSameInstituteOnAccountOfWork work) : ¬ C702p1NoWorkClaim c :=
+  fun h => h (Or.inr dismissed) work performed claim
+
+-- Canon 702 paragraph 2 retains the institute's duties of equity and evangelical charity for separation.
+example {Work : Type} (c : C702SeparationCase Work) (departed : c.legitimatelyDepartedFromReligiousInstitute)
+    (noCharity : ¬ c.sameInstituteObservesEvangelicalCharityTowardSeparatedMember) :
+    ¬ C702p2Equity c :=
+  fun h => noCharity (h (Or.inl departed)).2
+
+example {Work : Type} (c : C702SeparationCase Work) (other : c.memberSeparatedFromInstituteInAnotherWay)
+    (noEquity : ¬ c.sameInstituteObservesEquityTowardSeparatedMember) : ¬ C702p2Equity c :=
+  fun h => noEquity (h (Or.inr (Or.inr other))).1
+
+-- Canon 703 separates immediate house expulsion permission from conditional lawful process/referral.
+example (c : C703Case) (member : c.memberOfReligiousInstitute)
+    (scandal : c.graveExternalScandal) : C703RemovalAuthorized c .majorSuperior :=
+  ⟨member, Or.inl scandal, Or.inl rfl⟩
+
+example (c : C703Case) (authority : C703RemovalAuthorized c c.expellingAuthority)
+    (notExpelled : ¬ c.memberExpelledFromReligiousHouseUnderCanon703) :
+    C703RemovalAuthorized c c.expellingAuthority ∧ C703Removal c :=
+  ⟨authority, fun h => False.elim (notExpelled h)⟩
+
+example (c : C703Case) (expelled : c.memberExpelledFromReligiousHouseUnderCanon703)
+    (localActor : c.expellingAuthority = .localSuperior) (noDanger : ¬ c.dangerInDelay) : ¬ C703Removal c := by
+  intro h
+  rcases (h expelled).1.2.2 with major | localRoute
+  · exact C703RemovalAuthority.noConfusion (localActor.symm.trans major)
+  · exact noDanger localRoute.2.1
+
+example (c : C703Case) (expelled : c.memberExpelledFromReligiousHouseUnderCanon703)
+    (notImmediate : ¬ c.expulsionImmediate) : ¬ C703Removal c :=
+  fun h => notImmediate (h expelled).2
+
+example (c : C703Case) (expelled : c.memberExpelledFromReligiousHouseUnderCanon703)
+    (necessary : c.followUpNecessary) (noProcess : ¬ c.majorSuperiorEnsuresDismissalProcessInitiatedAccordingToLaw)
+    (noReferral : ¬ c.majorSuperiorRefersMatterToApostolicSee) : ¬ C703FollowUp c :=
+  fun h => (h ⟨expelled, necessary⟩).elim noProcess noReferral
+
+-- Canon 704 requires the c592(1) report for Apostolic See to mention every separated member,
+-- regardless of separation route.
+example {Member : Type} (r : ReligiousSeparationReport Member)
+    (report : r.reportIsCanon592p1ReportToBeSentToApostolicSee) (member : Member)
+    (separated : r.memberSeparatedFromInstituteInAnyWay member)
+    (notMentioned : ¬ r.reportMentionsSeparatedMember member) : ¬ SeparationReportByCanon704 r :=
+  fun h => notMentioned (h report member separated)
+
+example {Member : Type} (r : ReligiousSeparationReport Member)
+    (otherReport : ¬ r.reportIsCanon592p1ReportToBeSentToApostolicSee) :
+    SeparationReportByCanon704 r :=
+  fun h => False.elim (otherReport h)
+
+-- Canon 705 preserves institute membership and vow-specific subjection to Roman Pontiff,
+-- and exempts each obligation personally and prudently judged incompatible by bishop.
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (obligation : Obligation) (judged : b.bishopHimselfPrudentlyJudgesObligationIncompatibleWithHisCondition obligation)
+    (bound : b.boundByObligation obligation) : ¬ ReligiousBishopByCanon705 b :=
+  fun h => (h raised).2.2 obligation judged bound
+
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (notMember : ¬ b.remainsMemberOfOwnInstitute) : ¬ ReligiousBishopByCanon705 b :=
+  fun h => notMember (h raised).1
+
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (otherSubjection : ¬ b.subjectOnlyToRomanPontiffByVirtueOfVowOfObedience) :
+    ¬ ReligiousBishopByCanon705 b :=
+  fun h => otherSubjection (h raised).2.1
+
+-- Canon 706's lead-in refers to the religious raised to episcopate identified in canon 705.
+example (b : ReligiousBishopStatusAndGoods) (notRaised : ¬ b.religiousRaisedToEpiscopate) :
+    GoodsOfReligiousBishopByCanon706 b :=
+  fun h => False.elim (notRaised h)
+
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (h : GoodsOfReligiousBishopByCanon706 b) :
+    GoodsOfReligiousBishopByCanon706p1 b ∧ GoodsOfReligiousBishopByCanon706p2 b ∧ DonorIntentionByCanon706p3 b :=
+  h raised
+
+-- Canon 706 item 1 distinguishes use, usufruct and administration from property acquisition,
+-- with both diocesan bishop and c381 paragraph 2 equivalents for particular Church.
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (lost : b.lostOwnershipByProfession) (accruing : b.goodsAccruingToBishop)
+    (notUsufruct : ¬ b.bishopHasUsufructOfAccruingGoods) : ¬ GoodsOfReligiousBishopByCanon706p1 b :=
+  fun h => notUsufruct (h ⟨raised, lost, accruing⟩).2.1
+
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (lost : b.lostOwnershipByProfession) (accruing : b.goodsAccruingToBishop)
+    (diocesan : b.bishopIsDiocesanBishop) (notChurch : ¬ b.bishopAcquiresPropertyForParticularChurch) :
+    ¬ GoodsOfReligiousBishopByCanon706p1 b :=
+  fun h => notChurch ((h ⟨raised, lost, accruing⟩).2.2.2.1 (Or.inl diocesan))
+
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (lost : b.lostOwnershipByProfession) (accruing : b.goodsAccruingToBishop)
+    (otherOffice : ¬ (b.bishopIsDiocesanBishop ∨ b.bishopIsOtherPersonMentionedInCanon381p2))
+    (cannotPossess : ¬ b.ownInstituteCapableOfPossessing)
+    (notSee : ¬ b.bishopAcquiresPropertyForApostolicSee) : ¬ GoodsOfReligiousBishopByCanon706p1 b :=
+  fun h => notSee (((h ⟨raised, lost, accruing⟩).2.2.2.2 otherOffice).2 cannotPossess)
+
+example (b : ReligiousBishopStatusAndGoods) (notRaised : ¬ b.religiousRaisedToEpiscopate) :
+    GoodsOfReligiousBishopByCanon706p1 b :=
+  fun h => False.elim (notRaised h.1)
+
+-- Canon 706 item 2 covers the alternative of retained ownership and each element of restoration.
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (notLost : ¬ b.lostOwnershipByProfession) (h : GoodsOfReligiousBishopByCanon706p2 b) :
+    b.recoversUseOfPriorGoods ∧ b.recoversUsufructOfPriorGoods ∧
+    b.recoversAdministrationOfPriorGoods ∧ b.acquiresLaterAccruingGoodsFullyForHimself :=
+  h ⟨raised, notLost⟩
+
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (notLost : ¬ b.lostOwnershipByProfession) (notAdministration : ¬ b.recoversAdministrationOfPriorGoods) :
+    ¬ GoodsOfReligiousBishopByCanon706p2 b :=
+  fun h => notAdministration (h ⟨raised, notLost⟩).2.2.1
+
+example (b : ReligiousBishopStatusAndGoods) (lost : b.lostOwnershipByProfession) :
+    GoodsOfReligiousBishopByCanon706p2 b :=
+  fun h => False.elim (h.2 lost)
+
+example (b : ReligiousBishopStatusAndGoods) (outside : ¬ b.religiousRaisedToEpiscopate) :
+    GoodsOfReligiousBishopByCanon706p2 b :=
+  fun h => False.elim (outside h.1)
+
+-- Canon 643 paragraph 1 item 3: aliquo covers an institute of consecrated life,
+-- independently of whether the institute of the existing bond is the target.
+example (c : NovitiateAdmission) (sameInstitute : Prop) (_same : sameInstitute)
+    (bond : c.boundBySacredBondToConsecratedLifeInstitute)
+    (noException : ¬ c.transferExceptionUnderCanon684) :
+    Canon643BondImpedimentByCanon643p1i3 c := ⟨Or.inl bond, noException⟩
+
+example (c : NovitiateAdmission) (sameInstitute : Prop) (_different : ¬ sameInstitute)
+    (bond : c.boundBySacredBondToConsecratedLifeInstitute)
+    (noException : ¬ c.transferExceptionUnderCanon684) :
+    Canon643BondImpedimentByCanon643p1i3 c := ⟨Or.inl bond, noException⟩
+
+example (c : NovitiateAdmission) (_bond : c.boundBySacredBondToConsecratedLifeInstitute)
+    (exception : c.transferExceptionUnderCanon684) :
+    ¬ Canon643BondImpedimentByCanon643p1i3 c :=
+  fun h => h.2 exception
+
+-- Canon 706 item 3 applies to non-personal accruals under either ownership status.
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (accrued : b.goodsAccruingToBishop) (nonpersonal : b.goodsDoNotAccrueInViewOfBishopsPerson)
+    (_lost : b.lostOwnershipByProfession) (h : DonorIntentionByCanon706p3 b) :
+    b.bishopDisposesOfGoodsAccordingToDonorsIntention :=
+  h ⟨raised, accrued, nonpersonal⟩
+
+example (b : ReligiousBishopStatusAndGoods) (raised : b.religiousRaisedToEpiscopate)
+    (accrued : b.goodsAccruingToBishop) (nonpersonal : b.goodsDoNotAccrueInViewOfBishopsPerson)
+    (_retained : ¬ b.lostOwnershipByProfession)
+    (notDisposedAsIntended : ¬ b.bishopDisposesOfGoodsAccordingToDonorsIntention) :
+    ¬ DonorIntentionByCanon706p3 b :=
+  fun h => notDisposedAsIntended (h ⟨raised, accrued, nonpersonal⟩)
+
+example (b : ReligiousBishopStatusAndGoods) (personal : ¬ b.goodsDoNotAccrueInViewOfBishopsPerson) :
+    DonorIntentionByCanon706p3 b :=
+  fun h => False.elim (personal h.2.2)
+
+-- Canon 707 paragraph 1 grants choice; an actual decision to reside elsewhere is unnecessary.
+example (b : ReligiousBishopStatusAndGoods) (retired : b.retiredReligiousBishop)
+    (unrestricted : ¬ b.apostolicSeeProvidedResidenceOtherwise)
+    (actualOutsideChoice : Prop) (_noChoice : ¬ actualOutsideChoice)
+    (h : RetiredReligiousBishopResidenceByCanon707p1 b) :
+    b.retiredBishopMayChooseResidenceEvenOutsideInstituteHouses :=
+  h ⟨retired, unrestricted⟩
+
+example (b : ReligiousBishopStatusAndGoods) (retired : b.retiredReligiousBishop)
+    (unrestricted : ¬ b.apostolicSeeProvidedResidenceOtherwise)
+    (noFaculty : ¬ b.retiredBishopMayChooseResidenceEvenOutsideInstituteHouses) :
+    ¬ RetiredReligiousBishopResidenceByCanon707p1 b :=
+  fun h => noFaculty (h ⟨retired, unrestricted⟩)
+
+example (b : ReligiousBishopStatusAndGoods) (seeProvided : b.apostolicSeeProvidedResidenceOtherwise) :
+    RetiredReligiousBishopResidenceByCanon707p1 b :=
+  fun h => False.elim (h.2 seeProvided)
+
+-- Canon 707 paragraph 2: canon 402 paragraph 2 is the diocesan-service route;
+-- the institute can undertake support, and the See provides otherwise without diocesan service.
+example (b : ReligiousBishopStatusAndGoods) (retired : b.retiredReligiousBishop)
+    (served : b.servedDiocese) (notWilling : ¬ b.instituteWishesToProvideSupport)
+    (h : RetiredReligiousBishopSupportByCanon707p2 b) :
+    b.bishopsConferenceTakesCareOfSupport ∧ b.primarySupportObligationOfServedDioceseRespected :=
+  (h retired).2.1 ⟨served, notWilling⟩
+
+example (b : ReligiousBishopStatusAndGoods) (retired : b.retiredReligiousBishop)
+    (served : b.servedDiocese) (notWilling : ¬ b.instituteWishesToProvideSupport)
+    (notPrimary : ¬ b.primarySupportObligationOfServedDioceseRespected) :
+    ¬ RetiredReligiousBishopSupportByCanon707p2 b :=
+  fun h => notPrimary ((h retired).2.1 ⟨served, notWilling⟩).2
+
+example (b : ReligiousBishopStatusAndGoods) (retired : b.retiredReligiousBishop)
+    (notServed : ¬ b.servedDiocese) (notSee : ¬ b.apostolicSeeProvidesSupportAnotherWay) :
+    ¬ RetiredReligiousBishopSupportByCanon707p2 b :=
+  fun h => notSee ((h retired).2.2.2 notServed)
+
+example (b : ReligiousBishopStatusAndGoods)
+    (served : b.servedDiocese) (willing : b.instituteWishesToProvideSupport)
+    (support : b.appropriateAndWorthySupportProvided) (provided : b.instituteProvidesSupport)
+    (_noSee : ¬ b.apostolicSeeProvidesSupportAnotherWay) :
+    RetiredReligiousBishopSupportByCanon707p2 b :=
+  fun _ => ⟨support, fun h => False.elim (h.2 willing), fun _ => provided,
+    fun h => False.elim (h served)⟩
+
+example (b : ReligiousBishopStatusAndGoods) (notRetired : ¬ b.retiredReligiousBishop) :
+    RetiredReligiousBishopSupportByCanon707p2 b :=
+  fun h => False.elim (notRetired h)
+
+-- Canon 708 allows association for distinct purposes, preserving institute identity.
+example (c : MajorSuperiorConference) (major : c.proposedAssociationOfMajorSuperiors)
+    (council : c.proposedAssociationInCouncil) (affairs : c.cooperativeEffortsForCommonAffairs)
+    (autonomy : c.eachInstituteRetainsAutonomy) (character : c.eachInstituteRetainsCharacter)
+    (spirit : c.eachInstituteRetainsProperSpirit) (_noAssociation : ¬ c.associationUnderCanon708Occurs) :
+    ConferenceAssociationAuthorizedByCanon708 c :=
+  canon708_major_superiors_may_associate_for_common_purposes_preserving_autonomy
+    c major (Or.inr council) (Or.inr (Or.inl affairs)) autonomy character spirit
+
+example (c : MajorSuperiorConference) (actual : c.associationUnderCanon708Occurs)
+    (noAutonomy : ¬ c.eachInstituteRetainsAutonomy) :
+    ¬ ConferenceOfSuperiorsByCanon708 c :=
+  fun h => noAutonomy (h actual).2.2.2.1
+
+example (c : MajorSuperiorConference) (actual : c.associationUnderCanon708Occurs)
+    (noPurpose : ¬ c.cooperativeEffortsForFullerAttainmentOfIndividualInstitutesPurposes)
+    (noAffairs : ¬ c.cooperativeEffortsForCommonAffairs)
+    (noCoordinationWithBishops : ¬ c.coordinationAndCooperationWithIndividualBishops) :
+    ¬ ConferenceOfSuperiorsByCanon708 c := by
+  intro h
+  rcases (h actual).2.2.1 with purpose | affairs | cooperation
+  · exact noPurpose purpose
+  · exact noAffairs affairs
+  · exact noCoordinationWithBishops cooperation.2
+
+example (c : MajorSuperiorConference) (noAssociation : ¬ c.associationUnderCanon708Occurs) :
+    ConferenceOfSuperiorsByCanon708 c :=
+  fun h => False.elim (noAssociation h)
+
+-- Canon 709 requires own approved statutes and continuous direction and reserves erection.
+example (c : MajorSuperiorConference) (existing : c.existingMajorSuperiorConference)
+    (h : ConferenceStatutesByCanon709 c) :
+    c.hasOwnStatutes ∧ c.statutesApprovedByHolySee ∧ c.remainsUnderSupremeDirectionOfHolySee :=
+  h.1 existing
+
+example (c : MajorSuperiorConference) (existing : c.existingMajorSuperiorConference)
+    (noStatutes : ¬ c.hasOwnStatutes) : ¬ ConferenceStatutesByCanon709 c :=
+  fun h => noStatutes (h.1 existing).1
+
+example (c : MajorSuperiorConference) (erected : c.erectionOfMajorSuperiorConferenceOccurs)
+    (_juridicPerson : c.erectionForm = .conferenceAsJuridicPerson) (noSee : ¬ c.erectionActorIsHolySee) :
+    ¬ ConferenceStatutesByCanon709 c :=
+  fun h => noSee (h.2 erected)
+
+example (c : MajorSuperiorConference) (erected : c.erectionOfMajorSuperiorConferenceOccurs)
+    (_noJuridicPerson : c.erectionForm = .conferenceWithoutJuridicPersonStatus) (noSee : ¬ c.erectionActorIsHolySee) :
+    ¬ ConferenceStatutesByCanon709 c :=
+  fun h => noSee (h.2 erected)
+
+example (c : MajorSuperiorConference) (see : c.erectionActorIsHolySee)
+    (_juridicPerson : c.erectionForm = .conferenceAsJuridicPerson)
+    (_notErected : ¬ c.erectionOfMajorSuperiorConferenceOccurs) :
+    ConferenceErectionCompetenceByCanon709 c := see
+
+-- Authentic interpretation of canon 684 paragraph 3 (AAS 79, 1249).
+example (t : AutonomousMonasteryTransfer) (temporary : t.transferSubjectProfessedTemporaryVows)
+    (_notPerpetual : ¬ t.transferSubjectProfessedPerpetualVows)
+    (suiIuris : t.originMonasteryIsSuiIuris) (another : t.receivingMonasteryIsAnotherMonastery)
+    (related : t.sameInstitute) : AutonomousMonasteryTransferScopeByCanon684p3 t :=
+  autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession
+    t (Or.inl temporary) suiIuris another (Or.inl related)
+
+example (t : AutonomousMonasteryTransfer) (perpetual : t.transferSubjectProfessedPerpetualVows)
+    (_notTemporary : ¬ t.transferSubjectProfessedTemporaryVows)
+    (suiIuris : t.originMonasteryIsSuiIuris) (another : t.receivingMonasteryIsAnotherMonastery)
+    (related : t.sameFederation) : AutonomousMonasteryTransferScopeByCanon684p3 t :=
+  autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession
+    t (Or.inr perpetual) suiIuris another (Or.inr (Or.inl related))
+
+example (t : AutonomousMonasteryTransfer) (noTemporary : ¬ t.transferSubjectProfessedTemporaryVows)
+    (noPerpetual : ¬ t.transferSubjectProfessedPerpetualVows) : ¬ AutonomousMonasteryTransferScopeByCanon684p3 t :=
+  fun h => h.1.elim noTemporary noPerpetual
+
+-- Authentic interpretation of canons 705-707 (AAS 78, 1324).
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (h : ReligiousBishopVoiceByAuthenticInterpretation1986 b) :
+    ¬ b.hasActiveVoiceInOwnInstitute ∧ ¬ b.hasPassiveVoiceInOwnInstitute := h raised
+
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (voice : b.hasActiveVoiceInOwnInstitute) : ¬ ReligiousBishopVoiceByAuthenticInterpretation1986 b :=
+  fun h => (h raised).1 voice
+
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (raised : b.religiousRaisedToEpiscopate)
+    (voice : b.hasPassiveVoiceInOwnInstitute) : ¬ ReligiousBishopVoiceByAuthenticInterpretation1986 b :=
+  fun h => (h raised).2 voice
+
+example {Obligation : Type} (b : ReligiousBishopStatus Obligation) (outside : ¬ b.religiousRaisedToEpiscopate) :
+    ReligiousBishopVoiceByAuthenticInterpretation1986 b :=
+  fun h => False.elim (outside h)
+
+-- Authentic interpretation concerning Rota auditors (AAS 80, 1818-1819).
+example {Matter : Type} (r : RotaReligiousAuditorCase Matter)
+    (appointed : r.religiousAppointedPrelateAuditorOfRomanRota) (m : Matter)
+    (outsideOffice : ¬ r.pertainsToExerciseOfOwnOffice m)
+    (h : RotaReligiousAuditorExemptionByAuthenticInterpretation1988 r) :
+    ¬ r.isExemptFromReligiousOrdinaryByAnalogyToReligiousBishops m ∧
+      ¬ r.isExemptFromProfessionObligationsByAnalogyToReligiousBishops m :=
+  h appointed m outsideOffice
+
+example {Matter : Type} (r : RotaReligiousAuditorCase Matter)
+    (appointed : r.religiousAppointedPrelateAuditorOfRomanRota) (m : Matter)
+    (outsideOffice : ¬ r.pertainsToExerciseOfOwnOffice m)
+    (exempt : r.isExemptFromReligiousOrdinaryByAnalogyToReligiousBishops m) :
+    ¬ RotaReligiousAuditorExemptionByAuthenticInterpretation1988 r :=
+  fun h => (h appointed m outsideOffice).1 exempt
+
+example {Matter : Type} (r : RotaReligiousAuditorCase Matter)
+    (appointed : r.religiousAppointedPrelateAuditorOfRomanRota) (m : Matter)
+    (outsideOffice : ¬ r.pertainsToExerciseOfOwnOffice m)
+    (exempt : r.isExemptFromProfessionObligationsByAnalogyToReligiousBishops m) :
+    ¬ RotaReligiousAuditorExemptionByAuthenticInterpretation1988 r :=
+  fun h => (h appointed m outsideOffice).2 exempt
+
+example {Matter : Type} (r : RotaReligiousAuditorCase Matter)
+    (allOfficeMatters : ∀ m, r.pertainsToExerciseOfOwnOffice m) :
+    RotaReligiousAuditorExemptionByAuthenticInterpretation1988 r :=
+  fun _ m outsideOffice => False.elim (outsideOffice (allOfficeMatters m))
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties
+
+-- Canon 710 characterizes the recognized institute and the faithful's aims.
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (h : SecularInstituteByCanon710 m) :
+    m.membersInstituteIsInstituteOfConsecratedLife ∧ m.memberIsChristianFaithful ∧
+    m.livesInWorld ∧ m.strivesForPerfectionOfCharity ∧
+    m.seeksToContributeToSanctificationOfWorldEspeciallyFromWithin :=
+  h member
+
+example (m : SecularInstituteMember)
+    (institute : m.membersInstituteIsInstituteOfConsecratedLife) (faithful : m.memberIsChristianFaithful)
+    (lives : m.livesInWorld) (strives : m.strivesForPerfectionOfCharity)
+    (seeks : m.seeksToContributeToSanctificationOfWorldEspeciallyFromWithin)
+    (actualWorldSanctified : Prop) (_noOutcome : ¬ actualWorldSanctified) :
+    SecularInstituteByCanon710 m :=
+  fun _ => ⟨institute, faithful, lives, strives, seeks⟩
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (noAim : ¬ m.seeksToContributeToSanctificationOfWorldEspeciallyFromWithin) :
+    ¬ SecularInstituteByCanon710 m :=
+  fun h => noAim (h member).2.2.2.2
+
+example (m : SecularInstituteMember) (noMember : ¬ m.incorporatedInSecularInstitute) :
+    SecularInstituteByCanon710 m :=
+  fun h => False.elim (noMember h)
+
+-- Canon 711 concerns the effect of consecration itself, with the express reservation.
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (consecrated : m.consecratedBySacredBond) (h : CanonicalConditionByCanon711 m)
+    (lay : m.canonicalConditionBeforeConsecration = .lay) :
+    m.canonicalConditionResultingFromConsecrationAlone = .lay :=
+  (h ⟨member, consecrated⟩).1.trans lay
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (consecrated : m.consecratedBySacredBond) (h : CanonicalConditionByCanon711 m)
+    (cleric : m.canonicalConditionBeforeConsecration = .clerical) :
+    m.canonicalConditionResultingFromConsecrationAlone = .clerical :=
+  (h ⟨member, consecrated⟩).1.trans cleric
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (consecrated : m.consecratedBySacredBond) (noPreservation : ¬ m.prescriptsForInstitutesOfConsecratedLifeObserved) :
+    ¬ CanonicalConditionByCanon711 m :=
+  fun h => noPreservation (h ⟨member, consecrated⟩).2
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (consecrated : m.consecratedBySacredBond)
+    (lay : m.canonicalConditionBeforeConsecration = .lay)
+    (cleric : m.canonicalConditionResultingFromConsecrationAlone = .clerical) :
+    ¬ CanonicalConditionByCanon711 m :=
+  fun h => CanonicalLayClericalCondition.noConfusion (cleric.symm.trans ((h ⟨member, consecrated⟩).1.trans lay))
+
+-- Canon 712 preserves each other prescript and the institute's proper secularity.
+example (s : SecularConstitutionAndLife) (h : SacredBondConstitutionByCanon712 s) :
+    s.sacredBondsAssumeChastityCounsel ∧ s.sacredBondsAssumePovertyCounsel ∧
+      s.sacredBondsAssumeObedienceCounsel :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+example (s : SecularConstitutionAndLife) (noSecularity : ¬ s.properSecularityPreservedInWayOfLife) :
+    ¬ SacredBondConstitutionByCanon712 s :=
+  fun h => noSecularity h.2.2.2.2.2.1
+
+example (s : SecularConstitutionAndLife) (noCanon600 : ¬ s.canon600PovertyRequirementPreserved) :
+    ¬ SacredBondConstitutionByCanon712 s :=
+  fun h => noCanon600 h.2.2.2.2.2.2.2.2.1
+
+example (s : SecularConstitutionAndLife) (noObedience : ¬ s.sacredBondsAssumeObedienceCounsel) :
+    ¬ SacredBondConstitutionByCanon712 s :=
+  fun h => noObedience h.2.2.2.1
+
+-- Canon 713 paragraph 1 distinguishes expressing/exercising consecration and apostolic aims.
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (h : SecularApostolateByCanon713 m) : m.exercisesOwnConsecrationInApostolicActivity :=
+  (h member).2.1
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (noExercise : ¬ m.exercisesOwnConsecrationInApostolicActivity) :
+    ¬ SecularApostolateByCanon713 m :=
+  fun h => noExercise (h member).2.1
+
+example (m : SecularInstituteMember)
+    (expresses : m.expressesOwnConsecrationInApostolicActivity)
+    (exercises : m.exercisesOwnConsecrationInApostolicActivity)
+    (leaven : m.strivesLikeLeavenToImbueAllThingsWithGospelSpirit)
+    (strengthening : m.strivesForStrengtheningOfBodyOfChrist)
+    (growth : m.strivesForGrowthOfBodyOfChrist) (achievement : Prop) (_notAchieved : ¬ achievement) :
+    SecularApostolateByCanon713 m := fun _ => ⟨expresses, exercises, leaven, strengthening, growth⟩
+
+example (m : SecularInstituteMember) (outside : ¬ m.incorporatedInSecularInstitute) :
+    SecularApostolateByCanon713 m :=
+  fun h => False.elim (outside h)
+
+-- Canon 713 paragraph 2 expressly permits either of the lay means of evangelization.
+example (s : SecularConstitutionAndLife)
+    (inWorld : s.layParticipatesInChurchEvangelizationInWorld)
+    (fromWorld : s.layParticipatesInChurchEvangelizationFromWorld)
+    (christian : s.layWitnessesChristianLife) (fidelity : s.layWitnessesFidelityToOwnConsecration)
+    (service : s.layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife)
+    (_noTemporalAssistance : ¬ s.layOffersAssistanceToOrderTemporalThingsAccordingToGod) :
+    LaySecularApostolateByCanon713p2 s :=
+  fun _ => ⟨inWorld, fromWorld, Or.inl ⟨christian, fidelity⟩, service⟩
+
+example (s : SecularConstitutionAndLife)
+    (inWorld : s.layParticipatesInChurchEvangelizationInWorld)
+    (fromWorld : s.layParticipatesInChurchEvangelizationFromWorld)
+    (order : s.layOffersAssistanceToOrderTemporalThingsAccordingToGod)
+    (inform : s.layOffersAssistanceToInformWorldByPowerOfGospel)
+    (service : s.layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife)
+    (_noWitness : ¬ s.layWitnessesChristianLife) : LaySecularApostolateByCanon713p2 s :=
+  fun _ => ⟨inWorld, fromWorld, Or.inr ⟨order, inform⟩, service⟩
+
+example (s : SecularConstitutionAndLife) (lay : s.layMember)
+    (noService : ¬ s.layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife) :
+    ¬ LaySecularApostolateByCanon713p2 s :=
+  fun h => noService (h lay).2.2.2
+
+example (s : SecularConstitutionAndLife) (lay : s.layMember)
+    (noFidelity : ¬ s.layWitnessesFidelityToOwnConsecration)
+    (noInform : ¬ s.layOffersAssistanceToInformWorldByPowerOfGospel) :
+    ¬ LaySecularApostolateByCanon713p2 s :=
+  fun h => (h lay).2.2.1.elim (fun witness => noFidelity witness.2) (fun assistance => noInform assistance.2)
+
+example (s : SecularConstitutionAndLife) (notLay : ¬ s.layMember) :
+    LaySecularApostolateByCanon713p2 s := fun h => False.elim (notLay h)
+
+-- Canon 713 paragraph 3 identifies witness especially in the presbyterium,
+-- assistance through particular apostolic charity, and ministry among God's people.
+example (s : SecularConstitutionAndLife) (cleric : s.clericalMember)
+    (h : ClericalSecularApostolateByCanon713p3 s) :
+    s.clericHelpsBrothersByParticularApostolicCharityThroughWitness ∧
+    s.clericSanctifiesWorldBySacredMinistryAmongPeopleOfGod :=
+  (h cleric).2
+
+example (s : SecularConstitutionAndLife) (cleric : s.clericalMember)
+    (noAssistance : ¬ s.clericHelpsBrothersByParticularApostolicCharityThroughWitness) :
+    ¬ ClericalSecularApostolateByCanon713p3 s :=
+  fun h => noAssistance (h cleric).2.1
+
+example (s : SecularConstitutionAndLife) (notCleric : ¬ s.clericalMember) :
+    ClericalSecularApostolateByCanon713p3 s := fun h => False.elim (notCleric h)
+
+-- Canon 714 allows each of the three modes of life independently.
+example (s : SecularOrdinaryLife) (ordinary : s.ordinaryConditionsOfWorld)
+    (alone : s.livesAlone) (constitutions : s.followsConstitutions) :
+    OrdinarySecularLifeByCanon714 s := ⟨ordinary, Or.inl alone, constitutions⟩
+
+example (s : SecularOrdinaryLife) (ordinary : s.ordinaryConditionsOfWorld)
+    (family : s.livesInOwnFamily) (constitutions : s.followsConstitutions) :
+    OrdinarySecularLifeByCanon714 s := ⟨ordinary, Or.inr (Or.inl family), constitutions⟩
+
+example (s : SecularOrdinaryLife) (ordinary : s.ordinaryConditionsOfWorld)
+    (group : s.livesInFraternalGroup) (constitutions : s.followsConstitutions) :
+    OrdinarySecularLifeByCanon714 s := ⟨ordinary, Or.inr (Or.inr group), constitutions⟩
+
+example (s : SecularOrdinaryLife) (notConstitutions : ¬ s.followsConstitutions) :
+    ¬ OrdinarySecularLifeByCanon714 s := fun h => notConstitutions h.2.2
+
+-- Canon 715 paragraph 1 presupposes diocesan incardination, and then identifies dependence.
+example (m : SecularInstituteMember) (cleric : m.clericalMember)
+    (diocesan : m.clericIncardinatedInDiocese) (h : ClericalMemberAttachmentByCanon715p1 m) :
+    m.diocesanIncardinatedMemberSubjectToOwnDiocesanBishop ∧
+    m.mattersRegardingConsecratedLifeInOwnInstitutePreserved := h ⟨cleric, diocesan⟩
+
+example (m : SecularInstituteMember) (cleric : m.clericalMember)
+    (diocesan : m.clericIncardinatedInDiocese)
+    (noReservation : ¬ m.mattersRegardingConsecratedLifeInOwnInstitutePreserved) :
+    ¬ ClericalMemberAttachmentByCanon715p1 m :=
+  fun h => noReservation (h ⟨cleric, diocesan⟩).2
+
+example (m : SecularInstituteMember) (_cleric : m.clericalMember)
+    (notDiocesan : ¬ m.clericIncardinatedInDiocese) :
+    ClericalMemberAttachmentByCanon715p1 m :=
+  fun h => False.elim (notDiocesan h.2)
+
+-- Canon 715 paragraph 2 concerns actual institute incardination according to canon 266(3).
+example (m : SecularInstituteMember) (route : InstituteIncardinationRouteByCanon715p2 m)
+    (works : m.clericAssignedToProperInstituteWorks) (h : InstituteClericBishopDependenceByCanon715p2 m) :
+    m.clericSubjectToBishopLikeReligious := h ⟨route, Or.inl works⟩
+
+example (m : SecularInstituteMember) (route : InstituteIncardinationRouteByCanon715p2 m)
+    (governance : m.clericAssignedToInstituteGovernance)
+    (noDependence : ¬ m.clericSubjectToBishopLikeReligious) :
+    ¬ InstituteClericBishopDependenceByCanon715p2 m :=
+  fun h => noDependence (h ⟨route, Or.inr governance⟩)
+
+example (m : SecularInstituteMember)
+    (noGrant : ¬ m.incardinationInInstituteByApostolicSeeGrantUnderCanon266p3) :
+    ¬ InstituteIncardinationRouteByCanon715p2 m := fun h => noGrant h.2.2
+
+example (m : SecularInstituteMember) (_grant : m.incardinationInInstituteByApostolicSeeGrantUnderCanon266p3)
+    (notIncardinated : ¬ m.clericIncardinatedInInstitute) :
+    ¬ InstituteIncardinationRouteByCanon715p2 m := fun h => notIncardinated h.2.1
+
+example (m : SecularInstituteMember) (_route : InstituteIncardinationRouteByCanon715p2 m)
+    (noWorks : ¬ m.clericAssignedToProperInstituteWorks)
+    (noGovernance : ¬ m.clericAssignedToInstituteGovernance) :
+    InstituteClericBishopDependenceByCanon715p2 m :=
+  fun h => False.elim (h.2.elim noWorks noGovernance)
+
+-- Canon 716 paragraph 1 requires active participation according to proper law.
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (h : SecularMemberParticipationByCanon716p1 m) :
+    m.activeParticipationInInstitute ∧ m.participationInInstituteAccordingToProperLaw := h member
+
+example (m : SecularInstituteMember) (member : m.incorporatedInSecularInstitute)
+    (noProperLaw : ¬ m.participationInInstituteAccordingToProperLaw) :
+    ¬ SecularMemberParticipationByCanon716p1 m := fun h => noProperLaw (h member).2
+
+example (m : SecularInstituteMember) (active : m.activeParticipationInInstitute)
+    (proper : m.participationInInstituteAccordingToProperLaw) (fraternalUnity : Prop) (_noFraternalUnity : ¬ fraternalUnity) :
+    SecularMemberParticipationByCanon716p1 m := fun _ => ⟨active, proper⟩
+
+example (m : SecularInstituteMember) (outside : ¬ m.incorporatedInSecularInstitute) :
+    SecularMemberParticipationByCanon716p1 m := fun h => False.elim (outside h)
+
+-- Canon 716 paragraph 2 concerns relations between members of the same institute.
+example {Member : Type} (s : SecularMemberCommunion Member) (h : SecularMemberCommunionByCanon716p2 s)
+    (a b : Member) (same : s.membersOfSameSecularInstitute a b) :
+    s.preserveCommunionWithOneAnother a b ∧ s.solicitouslyCareForUnityOfSpirit a b ∧
+    s.solicitouslyCareForGenuineFraternity a b := h a b same
+
+example {Member : Type} (s : SecularMemberCommunion Member) (a b : Member)
+    (same : s.membersOfSameSecularInstitute a b)
+    (noCare : ¬ s.solicitouslyCareForGenuineFraternity a b) :
+    ¬ SecularMemberCommunionByCanon716p2 s := fun h => noCare (h a b same).2.2
+
+example {Member : Type} (s : SecularMemberCommunion Member)
+    (noSame : ∀ a b, ¬ s.membersOfSameSecularInstitute a b) :
+    SecularMemberCommunionByCanon716p2 s := fun a b h => False.elim (noSame a b h)
+
+-- Canon 717 paragraph 1 separates each required constitutional definition.
+example (s : SecularConstitutionAndLife)
+    (governance : s.constitutionsDefineGovernanceMode)
+    (term : s.constitutionsDefineModeratorTerm)
+    (designation : s.constitutionsDefineModeratorDesignation) :
+    SecularGovernanceConstitutionByCanon717p1 s := ⟨governance, term, designation⟩
+
+example (s : SecularConstitutionAndLife) (noTerm : ¬ s.constitutionsDefineModeratorTerm) :
+    ¬ SecularGovernanceConstitutionByCanon717p1 s := fun h => noTerm h.2.1
+
+example (s : SecularConstitutionAndLife) (noDesignation : ¬ s.constitutionsDefineModeratorDesignation) :
+    ¬ SecularGovernanceConstitutionByCanon717p1 s := fun h => noDesignation h.2.2
+
+-- Canon 717 paragraph 2 restricts designation, independently of later assumption of the office.
+example (m : SecularInstituteMember) (designation : m.designatedAsSupremeModerator)
+    (h : SecularModeratorEligibilityByCanon717p2 m) : m.definitivelyIncorporatedInInstituteAtDesignation :=
+  h designation
+
+example (m : SecularInstituteMember) (designation : m.designatedAsSupremeModerator)
+    (holdsOffice : Prop) (_notYetHolds : ¬ holdsOffice)
+    (notDefinitive : ¬ m.definitivelyIncorporatedInInstituteAtDesignation) :
+    ¬ SecularModeratorEligibilityByCanon717p2 m := fun h => notDefinitive (h designation)
+
+example (m : SecularInstituteMember) (notDesignated : ¬ m.designatedAsSupremeModerator)
+    (_definitive : m.definitivelyIncorporatedInInstituteAtDesignation) :
+    SecularModeratorEligibilityByCanon717p2 m := fun h => False.elim (notDesignated h)
+
+-- Canon 717 paragraph 3 places care for both aims on those charged with governance.
+example (s : SecularConstitutionAndLife) (governor : s.placedInChargeOfGovernanceOfInstitute)
+    (h : ModeratorParticipationDutyByCanon717p3 s) :
+    s.takesCareThatInstituteUnityOfSpiritIsPreserved ∧
+    s.takesCareThatActiveParticipationOfMembersIsPromoted := h governor
+
+example (s : SecularConstitutionAndLife) (governor : s.placedInChargeOfGovernanceOfInstitute)
+    (noCare : ¬ s.takesCareThatActiveParticipationOfMembersIsPromoted) :
+    ¬ ModeratorParticipationDutyByCanon717p3 s := fun h => noCare (h governor).2
+
+example (s : SecularConstitutionAndLife)
+    (unity : s.takesCareThatInstituteUnityOfSpiritIsPreserved)
+    (participation : s.takesCareThatActiveParticipationOfMembersIsPromoted)
+    (actualFullParticipation : Prop) (_notAchieved : ¬ actualFullParticipation) :
+    ModeratorParticipationDutyByCanon717p3 s := fun _ => ⟨unity, participation⟩
+
+example (s : SecularConstitutionAndLife) (outside : ¬ s.placedInChargeOfGovernanceOfInstitute) :
+    ModeratorParticipationDutyByCanon717p3 s := fun h => False.elim (outside h)
+
+-- Canon 718 concerns administration of institute goods and particular duties to working members.
+example (s : SecularConstitutionAndLife) (h : SecularGoodsAdministrationByCanon718 s) :
+    s.administrationOfInstituteGoodsGovernedByBookV ∧
+    s.administrationOfInstituteGoodsGovernedByInstituteProperLaw :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+example (s : SecularConstitutionAndLife)
+    (notBookV : ¬ s.administrationOfInstituteGoodsGovernedByBookV) :
+    ¬ SecularGoodsAdministrationByCanon718 s := fun h => notBookV h.2.2.1
+
+example (s : SecularConstitutionAndLife)
+    (_generalDuties : s.properLawDefinesInstituteObligationsTowardWorkingMembers)
+    (notFinancial : ¬ s.properLawDefinesEspeciallyFinancialObligationsTowardWorkingMembers) :
+    ¬ SecularGoodsAdministrationByCanon718 s := fun h => notFinancial h.2.2.2.2.2
+
+-- Canon 649: two interrupted counted spells of eight days have different
+-- makeup outcomes under the two explicit readings of its second sentence.
+example (n : NovitiateValidity) (spells : n.countedAbsencesInDays = [8, 8])
+    (scope : n.makeupAbsenceScope = .combinedAbsences) : AbsenceNeedsMakeupByCanon649p1 n := by
+  unfold AbsenceNeedsMakeupByCanon649p1 NovitiateValidity.assessedAbsenceDaysForMakeup
+  rw [scope, spells]
+  decide
+
+example (n : NovitiateValidity) (spells : n.countedAbsencesInDays = [8, 8])
+    (scope : n.makeupAbsenceScope = .eachUninterruptedAbsence) : ¬ AbsenceNeedsMakeupByCanon649p1 n := by
+  unfold AbsenceNeedsMakeupByCanon649p1 NovitiateValidity.assessedAbsenceDaysForMakeup
+  rw [scope, spells]
+  decide
+
+-- Canon 653 paragraph 2 and canon 648 paragraph 3: the six-month faculty alone
+-- cannot excuse an excessive novitiate if the extension is counted within it.
+example (n : NoviceFormation) (scope : n.extendedProbationNovitiateScope = .includedInNovitiate)
+    (beyond : ¬ MaximumNovitiateByCanon648p3 n.novitiateDurationIfIncludingExtension) :
+    ¬ ProbationExtensionAuthorizedByCanon653p2 n :=
+  fun h => beyond (h.2.2.2.2.2.2 scope)
+
+example (n : NoviceFormation) (scope : n.extendedProbationNovitiateScope = .separatePostNovitiateProbation)
+    (beforeCap : MaximumNovitiateByCanon648p3 n.novitiateDurationBeforeExtension)
+    (_wouldExceed : ¬ MaximumNovitiateByCanon648p3 n.novitiateDurationIfIncludingExtension) :
+    ExtensionPreservesNovitiateCapByCanon648p3 n :=
+  ⟨beforeCap, fun h => ExtendedProbationNovitiateScope.noConfusion (scope.symm.trans h)⟩
+
+example (n : NoviceFormation)
+    (overBefore : ¬ MaximumNovitiateByCanon648p3 n.novitiateDurationBeforeExtension) :
+    ¬ ExtensionPreservesNovitiateCapByCanon648p3 n := fun h => overBefore h.1
+
+-- Canon 719 paragraph 1 jointly prescribes the four spiritual practices.
+example (s : SecularConstitutionAndLife) (prayer : s.diligentPrayer)
+    (scripture : s.fittingScriptureReading) (retreat : s.annualRetreat)
+    (other : s.otherSpiritualExercisesUnderProperLaw)
+    (achievedApostolicAim : Prop) (_notAchieved : ¬ achievedApostolicAim) :
+    SecularSpiritualLifeByCanon719p1 s := ⟨prayer, scripture, retreat, other⟩
+
+example (s : SecularConstitutionAndLife) (notAnnual : ¬ s.annualRetreat) :
+    ¬ SecularSpiritualLifeByCanon719p1 s := fun h => notAnnual h.2.2.1
+
+example (s : SecularConstitutionAndLife) (notProper : ¬ s.otherSpiritualExercisesUnderProperLaw) :
+    ¬ SecularSpiritualLifeByCanon719p1 s := fun h => notProper h.2.2.2
+
+-- Canon 719 paragraph 2 conditions daily frequency, not source or strength.
+example (s : SecularConstitutionAndLife) (_notPossible : ¬ s.dailyEucharisticCelebrationPossible)
+    (h : SecularEucharisticLifeByCanon719p2 s) :
+    s.eucharisticCelebrationSourceOfWholeConsecratedLife ∧
+      s.eucharisticCelebrationStrengthOfWholeConsecratedLife := ⟨h.1, h.2.1⟩
+
+example (s : SecularConstitutionAndLife) (possible : s.dailyEucharisticCelebrationPossible)
+    (notDaily : ¬ s.eucharisticCelebrationDaily) :
+    ¬ SecularEucharisticLifeByCanon719p2 s := fun h => notDaily (h.2.2 possible)
+
+example (s : SecularConstitutionAndLife) (notPossible : ¬ s.dailyEucharisticCelebrationPossible)
+    (source : s.eucharisticCelebrationSourceOfWholeConsecratedLife)
+    (strength : s.eucharisticCelebrationStrengthOfWholeConsecratedLife) :
+    SecularEucharisticLifeByCanon719p2 s :=
+  ⟨source, strength, fun p => False.elim (notPossible p)⟩
+
+-- Canon 719 paragraph 3 joins freely approaching sacramental penance and frequent reception.
+example (s : SecularConstitutionAndLife) (free : s.approachesSacramentOfPenanceFreely)
+    (frequent : s.receivesSacramentOfPenanceFrequently) :
+    SecularPenanceByCanon719p3 s := ⟨free, frequent⟩
+
+example (s : SecularConstitutionAndLife) (notFree : ¬ s.approachesSacramentOfPenanceFreely) :
+    ¬ SecularPenanceByCanon719p3 s := fun h => notFree h.1
+
+example (s : SecularConstitutionAndLife) (notFrequent : ¬ s.receivesSacramentOfPenanceFrequently) :
+    ¬ SecularPenanceByCanon719p3 s := fun h => notFrequent h.2
+
+-- Canon 719 paragraph 4 grants freedom to seek moderator counsel if desired.
+example (s : SecularConstitutionAndLife) (direction : s.obtainsNecessaryConscienceDirectionFreely)
+    (freedom : s.freeToSeekSuchCounselEvenFromOwnModerators)
+    (notRequested : ¬ s.actuallySeeksSuchCounselFromOwnModerators) :
+    SecularConscienceDirectionByCanon719p4 s :=
+  ⟨direction, freedom, fun h => False.elim (notRequested h)⟩
+
+example (s : SecularConstitutionAndLife)
+    (request : s.actuallySeeksSuchCounselFromOwnModerators)
+    (noWish : ¬ s.wishesToSeekSuchCounselFromOwnModerators) :
+    ¬ SecularConscienceDirectionByCanon719p4 s := fun h => noWish (h.2.2 request)
+
+example (s : SecularConstitutionAndLife)
+    (noDirection : ¬ s.obtainsNecessaryConscienceDirectionFreely) :
+    ¬ SecularConscienceDirectionByCanon719p4 s := fun h => noDirection h.1
+
+-- Canon 720 reserves four admission purposes to major moderator acting with own council by constitutions.
+example (s : SecularConstitutionAndLife) (intent : s.proposedAdmissionPurpose = .definitiveSacredBonds)
+    (major : s.admissionActorIsMajorModerator) (council : s.admissionActorActsWithOwnCouncil)
+    (constitutions : s.admissionAuthorityAccordingToConstitutions)
+    (_noAdmission : ¬ s.actualAdmissionUnderCanon720) :
+    SecularAdmissionRightByCanon720 s :=
+  ⟨Or.inr (Or.inr (Or.inr intent)), major, council, constitutions⟩
+
+example (s : SecularConstitutionAndLife) (actual : s.actualAdmissionUnderCanon720)
+    (noOwnCouncil : ¬ s.admissionActorActsWithOwnCouncil) :
+    ¬ SecularAdmissionCompetenceByCanon720 s := fun h => noOwnCouncil (h actual).2.2.1
+
+example (s : SecularConstitutionAndLife) (intent : s.proposedAdmissionPurpose = .other) :
+    ¬ SecularAdmissionRightByCanon720 s := by
+  intro h
+  rcases h.1 with probation | temporary | perpetual | definitive
+  · exact SecularAdmissionPurpose.noConfusion (intent.symm.trans probation)
+  · exact SecularAdmissionPurpose.noConfusion (intent.symm.trans temporary)
+  · exact SecularAdmissionPurpose.noConfusion (intent.symm.trans perpetual)
+  · exact SecularAdmissionPurpose.noConfusion (intent.symm.trans definitive)
+
+-- Canon 721 paragraph 1 lead-in attaches invalidity to any stated impediment.
+example (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (impediment : ¬ f.candidateOfAgeOfMajority ∨ (f.currentlyBoundBySacredBondInConsecratedLifeInstitute ∨ f.incorporatedInSocietyOfApostolicLife) ∨ f.continuingMarriage) :
+    ¬ f.validlyAdmittedToProbation := h impediment
+
+example (f : SecularInstituteFormation) (majority : f.candidateOfAgeOfMajority)
+    (notBound : ¬ (f.currentlyBoundBySacredBondInConsecratedLifeInstitute ∨ f.incorporatedInSocietyOfApostolicLife)) (notMarried : ¬ f.continuingMarriage)
+    (_notValid : ¬ f.validlyAdmittedToProbation) : InvalidInitialProbationByCanon721p1 f :=
+  fun h => False.elim (h.elim (fun underage => underage majority) (fun remaining => remaining.elim notBound notMarried))
+
+-- Canon 721 paragraph 1 item 1 preserves the eighteen-year canonical majority boundary.
+example (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (age : f.candidateCompletedAgeYears = 17) : ¬ f.validlyAdmittedToProbation := by
+  apply canon721p1i1_candidate_below_legal_majority_not_validly_admitted f h
+  unfold SecularInstituteFormation.candidateOfAgeOfMajority
+  rw [age]
+  decide
+
+example (f : SecularInstituteFormation) (age : f.candidateCompletedAgeYears = 18) :
+    f.candidateOfAgeOfMajority := by
+  unfold SecularInstituteFormation.candidateOfAgeOfMajority
+  rw [age]
+  decide
+
+-- Canon 721 paragraph 1 item 2: each branch independently precludes valid admission.
+example (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (bond : f.currentlyBoundBySacredBondInConsecratedLifeInstitute) :
+    ¬ f.validlyAdmittedToProbation :=
+  canon721p1i2_sacred_bond_or_society_incorporation_precludes_valid_admission f h (Or.inl bond)
+
+example (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (society : f.incorporatedInSocietyOfApostolicLife)
+    (_notBound : ¬ f.currentlyBoundBySacredBondInConsecratedLifeInstitute) :
+    ¬ f.validlyAdmittedToProbation :=
+  canon721p1i2_sacred_bond_or_society_incorporation_precludes_valid_admission f h (Or.inr society)
+
+-- Canon 721 paragraph 1 item 3: the continuing marriage itself suffices.
+example (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (marriage : f.continuingMarriage) : ¬ f.validlyAdmittedToProbation :=
+  h (Or.inr (Or.inr marriage))
+
+example (f : SecularInstituteFormation) (majority : f.candidateOfAgeOfMajority)
+    (notBound : ¬ f.currentlyBoundBySacredBondInConsecratedLifeInstitute)
+    (notSociety : ¬ f.incorporatedInSocietyOfApostolicLife)
+    (notContinuing : ¬ f.continuingMarriage) (pastMarriage : Prop) (_past : pastMarriage) :
+    InvalidInitialProbationByCanon721p1 f := by
+  intro h
+  rcases h with underage | (bond | society) | marriage
+  · exact False.elim (underage majority)
+  · exact False.elim (notBound bond)
+  · exact False.elim (notSociety society)
+  · exact False.elim (notContinuing marriage)
+
+-- Canon 721 paragraph 2 authorizes additional impediments (including invalidating ones)
+-- and attached conditions; it does not demand that constitutions enact them.
+example (d : SecularProbationAndDeparture) (_none : ¬ d.constitutionsSetAdditionalValidityImpediment) :
+    SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2 .attachedCondition :=
+  canon721p2_constitutions_may_establish_impediments_or_conditions.2.2
+
+example : SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2 .additionalNonInvalidatingImpediment :=
+  canon721p2_constitutions_may_establish_impediments_or_conditions.1
+
+example (d : SecularProbationAndDeparture) (h : AdditionalAdmissionImpedimentByCanon721p2 d)
+    (enacted : d.constitutionsSetAdditionalValidityImpediment) (present : d.additionalValidityImpedimentPresent) :
+    ¬ d.initialProbationValid := h ⟨enacted, present⟩
+
+example (d : SecularProbationAndDeparture) (notInvalidating : ¬ d.constitutionsSetAdditionalValidityImpediment) :
+    AdditionalAdmissionImpedimentByCanon721p2 d := fun h => False.elim (notInvalidating h.1)
+
+-- Canon 721 paragraph 3 prescribes a maturity requirement for actual reception;
+-- paragraph 1 explicitly addresses validity, unlike paragraph 3.
+example (f : SecularInstituteFormation) (received : f.candidateActuallyReceivedToInitialProbation)
+    (_invalid : ¬ f.validlyAdmittedToProbation)
+    (h : ProbationMaturityByCanon721p3 f) :
+    f.candidateHasMaturityNecessaryToLeadProperInstituteLifeRightly := h received
+
+example (f : SecularInstituteFormation) (received : f.candidateActuallyReceivedToInitialProbation)
+    (immature : ¬ f.candidateHasMaturityNecessaryToLeadProperInstituteLifeRightly) :
+    ¬ ProbationMaturityByCanon721p3 f := fun h => immature (h received)
+
+example (f : SecularInstituteFormation) (notReceived : ¬ f.candidateActuallyReceivedToInitialProbation) :
+    ProbationMaturityByCanon721p3 f := fun h => False.elim (notReceived h)
+
+-- Canon 722 paragraph 1 concerns the aims of the initial probation program.
+example (d : SecularProbationAndDeparture)
+    (vocation : d.initialProbationOrderedTowardBetterUnderstandingOfOwnInstituteSpecificDivineVocation)
+    (spirit : d.initialProbationOrderedTowardTrainingInInstituteSpirit)
+    (life : d.initialProbationOrderedTowardTrainingInInstituteWayOfLife)
+    (candidateUnderstands : Prop) (_notYetUnderstands : ¬ candidateUnderstands) :
+    InitialProbationProgramByCanon722p1 d := ⟨vocation, spirit, life⟩
+
+example (d : SecularProbationAndDeparture)
+    (noSpirit : ¬ d.initialProbationOrderedTowardTrainingInInstituteSpirit) :
+    ¬ InitialProbationProgramByCanon722p1 d := fun h => noSpirit h.2.1
+
+example (d : SecularProbationAndDeparture)
+    (noLife : ¬ d.initialProbationOrderedTowardTrainingInInstituteWayOfLife) :
+    ¬ InitialProbationProgramByCanon722p1 d := fun h => noLife h.2.2
+
+-- Canon 722 paragraph 2 requires instruction and suitable employed evangelization forms.
+example (d : SecularProbationAndDeparture) (h : CandidateFormationByCanon722p2 d) :
+    d.candidateTaughtToTurnWholeLifeIntoApostolate ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteCharacter := ⟨h.2.1, h.2.2.2.2⟩
+
+example (d : SecularProbationAndDeparture)
+    (noInstruction : ¬ d.candidateTaughtToTurnWholeLifeIntoApostolate) :
+    ¬ CandidateFormationByCanon722p2 d := fun h => noInstruction h.2.1
+
+example (d : SecularProbationAndDeparture)
+    (_purpose : d.candidateEmploysEvangelizationFormsBetterRespondingToInstitutePurpose)
+    (_spirit : d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteSpirit)
+    (noCharacter : ¬ d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteCharacter) :
+    ¬ CandidateFormationByCanon722p2 d := fun h => noCharacter h.2.2.2.2
+
+-- Canon 722 paragraph 3 distinguishes minimum constitution term and actual
+-- time before first sacred bonds, including longer constitutional periods.
+example (d : SecularProbationAndDeparture)
+    (mode : d.constitutionsDefineInitialProbationMode) (duration : d.constitutionsDefineInitialProbationDuration)
+    (prescribed : d.constitutionPrescribedInitialProbationFullYears = 2)
+    (completed : d.initialProbationCompletedYearsBeforeFirstSacredBonds = 2)
+    (proper : d.constitutionPrescribedProbationDurationCompletedBeforeFirstBonds) :
+    ProbationDurationByCanon722p3 d := by
+  refine ⟨mode, duration, ?_, fun _ => ⟨?_, proper⟩⟩
+  · rw [prescribed]
+    decide
+  · rw [completed]
+    decide
+
+example (d : SecularProbationAndDeparture) (prescribed : d.constitutionPrescribedInitialProbationFullYears = 1) :
+    ¬ ProbationDurationByCanon722p3 d := by
+  intro h
+  have duration := h.2.2.1
+  rw [prescribed] at duration
+  exact (by decide : ¬ (2 ≤ 1)) duration
+
+example (d : SecularProbationAndDeparture) (bonds : d.firstSacredBondsAssumed)
+    (completed : d.initialProbationCompletedYearsBeforeFirstSacredBonds = 1) :
+    ¬ ProbationDurationByCanon722p3 d := by
+  intro h
+  have duration := (h.2.2.2 bonds).1
+  rw [completed] at duration
+  exact (by decide : ¬ (2 ≤ 1)) duration
+
+example (d : SecularProbationAndDeparture) (bonds : d.firstSacredBondsAssumed)
+    (notCompleted : ¬ d.constitutionPrescribedProbationDurationCompletedBeforeFirstBonds) :
+    ¬ ProbationDurationByCanon722p3 d := fun h => notCompleted (h.2.2.2 bonds).2
+
+-- Canon 723 paragraph 1 expressly allows the suitable candidate to depart.
+example (f : SecularInstituteFormation)
+    (departed : f.candidateDepartsFromInstituteAfterProbation)
+    (_notBound : ¬ f.candidateAssumesChastityCounselStrengthenedBySacredBond) :
+    FirstIncorporationByCanon723p1 f := fun _ => Or.inr departed
+
+example (f : SecularInstituteFormation) (elapsed : f.initialProbationTimeElapsed)
+    (suitable : f.candidateJudgedSuitableAfterProbation)
+    (noPoverty : ¬ f.candidateAssumesPovertyCounselStrengthenedBySacredBond)
+    (notDeparted : ¬ f.candidateDepartsFromInstituteAfterProbation) :
+    ¬ FirstIncorporationByCanon723p1 f :=
+  fun h => (h ⟨elapsed, suitable⟩).elim (fun bonds => noPoverty bonds.2.1) notDeparted
+
+example (f : SecularInstituteFormation) (notElapsed : ¬ f.initialProbationTimeElapsed) :
+    FirstIncorporationByCanon723p1 f :=
+  fun h => False.elim (notElapsed h.1)
+
+-- Canon 723 paragraph 2: first incorporation is temporary, constitution-governed,
+-- and the prescribed term has a five-full-year inclusive minimum.
+example (f : SecularInstituteFormation) (first : f.firstIncorporationOccurs)
+    (permanent : ¬ f.firstIncorporationIsTemporary) :
+    ¬ MinimumTemporaryIncorporationByCanon723p2 f := fun h => permanent (h first).1
+
+example (f : SecularInstituteFormation) (temporary : f.firstIncorporationIsTemporary)
+    (proper : f.firstIncorporationTermAccordingToConstitutions)
+    (years : f.firstIncorporationTermFullYears = 5) :
+    MinimumTemporaryIncorporationByCanon723p2 f := by
+  intro _
+  refine ⟨temporary, proper, ?_⟩
+  unfold SecularInstituteFormation.temporaryIncorporationAtLeastFiveYears
+  rw [years]
+  decide
+
+example (f : SecularInstituteFormation) (first : f.firstIncorporationOccurs)
+    (years : f.firstIncorporationTermFullYears = 4) :
+    ¬ MinimumTemporaryIncorporationByCanon723p2 f := by
+  intro h
+  have bound := (h first).2.2
+  unfold SecularInstituteFormation.temporaryIncorporationAtLeastFiveYears at bound
+  rw [years] at bound
+  exact (by decide : ¬ (5 ≤ 4)) bound
+
+-- Canon 723 paragraph 3 requires admission after actual expiry and suitable judgment;
+-- definitive incorporation preserves temporary regularly renewed bonds.
+example (f : SecularInstituteFormation)
+    (definitive : f.admittedToDefinitiveIncorporation)
+    (temporary : f.definitiveIncorporationUsesTemporaryBonds)
+    (renewed : f.definitiveIncorporationTemporaryBondsAlwaysToBeRenewed)
+    (_notPerpetual : ¬ f.admittedToPerpetualIncorporation) :
+    FurtherIncorporationByCanon723p3 f := ⟨fun _ => Or.inr definitive, fun _ => ⟨temporary, renewed⟩⟩
+
+example (f : SecularInstituteFormation) (elapsed : f.firstTemporaryIncorporationPeriodElapsed)
+    (suitable : f.memberJudgedSuitableAfterTemporaryIncorporation)
+    (notPerpetual : ¬ f.admittedToPerpetualIncorporation) (notDefinitive : ¬ f.admittedToDefinitiveIncorporation) :
+    ¬ FurtherIncorporationByCanon723p3 f :=
+  fun h => (h.1 ⟨elapsed, suitable⟩).elim notPerpetual notDefinitive
+
+example (f : SecularInstituteFormation) (definitive : f.admittedToDefinitiveIncorporation)
+    (noRenewal : ¬ f.definitiveIncorporationTemporaryBondsAlwaysToBeRenewed) :
+    ¬ FurtherIncorporationByCanon723p3 f := fun h => noRenewal (h.2 definitive).2
+
+example (f : SecularInstituteFormation) (_minimum : f.temporaryIncorporationAtLeastFiveYears)
+    (notElapsed : ¬ f.firstTemporaryIncorporationPeriodElapsed)
+    (notDefinitive : ¬ f.admittedToDefinitiveIncorporation) :
+    FurtherIncorporationByCanon723p3 f :=
+  ⟨fun h => False.elim (notElapsed h.1), fun h => False.elim (notDefinitive h)⟩
+
+-- Canon 723 paragraph 4 equivalence concerns every specific effect set in constitutions.
+example {Effect : Type} (d : DefinitiveSecularIncorporationEffects Effect)
+    (h : DefinitiveIncorporationEffectsByCanon723p4 d) (definitive : d.definitiveIncorporation)
+    (effect : Effect) (specified : d.constitutionsSpecifyJuridicEffectForEquivalence effect) :
+    d.definitiveIncorporationEffectEquivalentToPerpetual effect := h.2 definitive effect specified
+
+example {Effect : Type} (d : DefinitiveSecularIncorporationEffects Effect)
+    (specifiedRoute : d.constitutionsProvideForDefinitiveIncorporation)
+    (noSpecified : ∀ effect, ¬ d.constitutionsSpecifyJuridicEffectForEquivalence effect) :
+    ¬ DefinitiveIncorporationEffectsByCanon723p4 d :=
+  fun h => Exists.elim (h.1 (Or.inl specifiedRoute)) (fun e specified => noSpecified e specified)
+
+example {Effect : Type} (d : DefinitiveSecularIncorporationEffects Effect)
+    (definitive : d.definitiveIncorporation) (e : Effect)
+    (specified : d.constitutionsSpecifyJuridicEffectForEquivalence e)
+    (different : ¬ d.definitiveIncorporationEffectEquivalentToPerpetual e) :
+    ¬ DefinitiveIncorporationEffectsByCanon723p4 d :=
+  fun h => different (h.2 definitive e specified)
+
+example : DefinitiveIncorporationEffectsByCanon723p4
+    { constitutionsProvideForDefinitiveIncorporation := True
+      definitiveIncorporation := True
+      constitutionsSpecifyJuridicEffectForEquivalence := fun effect : Bool => effect = true
+      definitiveIncorporationEffectEquivalentToPerpetual := fun effect : Bool => effect = true } := by
+  refine ⟨fun _ => ⟨true, rfl⟩, ?_⟩
+  intro _ _ specified
+  exact specified
+
+example {Effect : Type} (d : DefinitiveSecularIncorporationEffects Effect)
+    (noRoute : ¬ d.constitutionsProvideForDefinitiveIncorporation)
+    (notDefinitive : ¬ d.definitiveIncorporation) :
+    DefinitiveIncorporationEffectsByCanon723p4 d :=
+  ⟨fun h => False.elim (h.elim noRoute notDefinitive), fun h => False.elim (notDefinitive h)⟩
+
+-- Canon 724 paragraph 1 requires continued ongoing formation under constitutions.
+example (d : SecularProbationAndDeparture) (first : d.firstSacredBondsAssumed)
+    (h : ContinuingSecularFormationByCanon724p1 d) :
+    d.formationContinuesWithoutInterruptionAfterFirstBonds ∧
+    d.formationAfterFirstBondsAccordingToConstitutions := h first
+
+example (d : SecularProbationAndDeparture) (first : d.firstSacredBondsAssumed)
+    (_continued : d.formationContinuesWithoutInterruptionAfterFirstBonds)
+    (notProper : ¬ d.formationAfterFirstBondsAccordingToConstitutions) :
+    ¬ ContinuingSecularFormationByCanon724p1 d := fun h => notProper (h first).2
+
+example (d : SecularProbationAndDeparture) (beforeFirst : ¬ d.firstSacredBondsAssumed) :
+    ContinuingSecularFormationByCanon724p1 d := fun h => False.elim (beforeFirst h)
+
+-- Canon 724 paragraph 2: parity of progression and serious moderator care are distinct.
+example (d : SecularProbationAndDeparture) (member : d.formationSubjectIsSecularInstituteMember)
+    (h : IntegralSecularFormationByCanon724p2 d) :
+    d.memberFormedInDivineThings ∧ d.memberFormedInHumanThings ∧
+    d.divineAndHumanFormationProceedConcurrently ∧
+    d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation := h member
+
+example (d : SecularProbationAndDeparture) (member : d.formationSubjectIsSecularInstituteMember)
+    (_divine : d.memberFormedInDivineThings) (_human : d.memberFormedInHumanThings)
+    (notConcurrent : ¬ d.divineAndHumanFormationProceedConcurrently) :
+    ¬ IntegralSecularFormationByCanon724p2 d := fun h => notConcurrent (h member).2.2.1
+
+example (d : SecularProbationAndDeparture) (member : d.formationSubjectIsSecularInstituteMember)
+    (noCare : ¬ d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation) :
+    ¬ IntegralSecularFormationByCanon724p2 d := fun h => noCare (h member).2.2.2
+
+example (d : SecularProbationAndDeparture) (outside : ¬ d.formationSubjectIsSecularInstituteMember) :
+    IntegralSecularFormationByCanon724p2 d := fun h => False.elim (outside h)

@@ -22,7 +22,7 @@ structure NovitiateAdmission where
   canon220ProtectionObserved : Prop
   completedAgeYears : Nat
   marriageContinues : Prop
-  boundByOtherConsecratedBond : Prop
+  boundBySacredBondToConsecratedLifeInstitute : Prop
   incorporatedInSocietyOfApostolicLife : Prop
   transferExceptionUnderCanon684 : Prop
   candidateInducedToEnterByForce : Prop
@@ -91,13 +91,13 @@ def AdmissionQualityByCanon642 (c : NovitiateAdmission) : Prop :=
 
 def InvalidAdmissionByCanon643p1 (c : NovitiateAdmission) : Prop :=
   (¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
-    ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+    ((c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife) ∧
       ¬ c.transferExceptionUnderCanon684) ∨
     c.forceOrGraveFearOrMalice ∨ c.incorporationConcealed) →
     ¬ c.validlyAdmitted
 
 def Canon643BondImpedimentByCanon643p1i3 (c : NovitiateAdmission) : Prop :=
-  (c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+  (c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife) ∧
     ¬ c.transferExceptionUnderCanon684
 
 /-- Types of proper-law provision expressly contemplated by canon 643
@@ -228,14 +228,14 @@ theorem canon645p4_superior_may_request_necessary_confidential_information
 theorem invalid_novitiate_impediment_precludes_valid_admission
     (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
     (impediment : ¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
-      ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+      ((c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife) ∧
         ¬ c.transferExceptionUnderCanon684) ∨
       c.forceOrGraveFearOrMalice ∨ c.incorporationConcealed) :
     ¬ c.validlyAdmitted := h impediment
 
 theorem canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
     (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
-    (bondOrIncorporation : c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife)
+    (bondOrIncorporation : c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife)
     (notTransfer : ¬ c.transferExceptionUnderCanon684) :
     ¬ c.validlyAdmitted :=
   h (Or.inr (Or.inr (Or.inl ⟨bondOrIncorporation, notTransfer⟩)))
@@ -249,6 +249,13 @@ inductive NovitiateHouseChangeKind
   | erection
   | transfer
   | suppression
+
+/-- Explicit conditional readings of the fifteen-day makeup threshold.
+The invalidating three-month threshold always aggregates absences. -/
+inductive MakeupAbsenceScope
+  | combinedAbsences
+  | eachUninterruptedAbsence
+  deriving DecidableEq
 
 structure NovitiateValidity where
   novitiateValid : Prop
@@ -268,7 +275,8 @@ structure NovitiateValidity where
   totalDurationHasRemainderBeyondCompletedYears : Prop
   assessedTotalAbsenceCompletedMonths : Nat
   assessedTotalAbsenceHasRemainderBeyondCompletedMonths : Prop
-  assessedAbsenceDaysForMakeup : Nat
+  countedAbsencesInDays : List Nat
+  makeupAbsenceScope : MakeupAbsenceScope
   absenceAccountingPreservesCanon647p3 : Prop
   absenceAccountingPreservesCanon648p2 : Prop
   requiredAbsenceMadeUp : Prop
@@ -333,6 +341,14 @@ def AbsenceBeyondThreeMonthsByCanon649p1 (n : NovitiateValidity) : Prop :=
   3 < n.assessedTotalAbsenceCompletedMonths ∨
     (n.assessedTotalAbsenceCompletedMonths = 3 ∧
       n.assessedTotalAbsenceHasRemainderBeyondCompletedMonths)
+
+/-- The list contains assessed counted absences after preserving canons
+647(3) and 648(2). The scope parameter makes the two possible readings
+of the second sentence distinguishable without a default interpretation. -/
+def NovitiateValidity.assessedAbsenceDaysForMakeup (n : NovitiateValidity) : Nat :=
+  match n.makeupAbsenceScope with
+  | .combinedAbsences => n.countedAbsencesInDays.foldl Nat.add 0
+  | .eachUninterruptedAbsence => n.countedAbsencesInDays.foldl max 0
 
 def AbsenceNeedsMakeupByCanon649p1 (n : NovitiateValidity) : Prop :=
   15 < n.assessedAbsenceDaysForMakeup
@@ -455,6 +471,13 @@ inductive NoviceSuitabilityAssessment
   | unsuitable
   | doubtful
 
+/-- Whether extended probation after a completed novitiate remains counted
+as novitiate duration under canon 648 paragraph 3 is explicit. -/
+inductive ExtendedProbationNovitiateScope
+  | includedInNovitiate
+  | separatePostNovitiateProbation
+  deriving DecidableEq
+
 structure NoviceFormation where
   novitiateBeginsLifeInInstitute : Prop
   novitiateAimsAtUnderstandingInstituteSpecificDivineVocation : Prop
@@ -491,6 +514,9 @@ structure NoviceFormation where
   extensionProperLawObserved : Prop
   extensionCompletedMonths : Nat
   extensionHasRemainderBeyondCompletedMonths : Prop
+  extendedProbationNovitiateScope : ExtendedProbationNovitiateScope
+  novitiateDurationBeforeExtension : NovitiateValidity
+  novitiateDurationIfIncludingExtension : NovitiateValidity
   novicesFormedUnderDirector : Prop
   formationMethodSetByProperLaw : Prop
   formationFollowsProperLawProgram : Prop
@@ -611,11 +637,20 @@ def FormationFocusByCanon652p5 (n : NoviceFormation) : Prop :=
 
 /-- A doubtful judgment permits, but does not mandate, a bounded probation
 extension by the major superior according to proper law. -/
+def ExtensionPreservesNovitiateCapByCanon648p3 (n : NoviceFormation) : Prop :=
+  MaximumNovitiateByCanon648p3 n.novitiateDurationBeforeExtension ∧
+  (n.extendedProbationNovitiateScope = .includedInNovitiate →
+    MaximumNovitiateByCanon648p3 n.novitiateDurationIfIncludingExtension)
+
+/-- The canon 653 paragraph 2 faculty is conditioned by its own six-month
+cap; cross-canon assessment of the extension also preserves canon 648
+paragraph 3 according to the stated scope. -/
 def ProbationExtensionAuthorizedByCanon653p2 (n : NoviceFormation) : Prop :=
   n.novitiateCompleted ∧ n.suitabilityAssessment = .doubtful ∧
   n.extensionGrantorIsMajorSuperior ∧ n.extensionProperLawObserved ∧
   (n.extensionCompletedMonths < 6 ∨
-    (n.extensionCompletedMonths = 6 ∧ ¬ n.extensionHasRemainderBeyondCompletedMonths))
+    (n.extensionCompletedMonths = 6 ∧ ¬ n.extensionHasRemainderBeyondCompletedMonths)) ∧
+  ExtensionPreservesNovitiateCapByCanon648p3 n
 
 def NoviceDispositionByCanon653p2 (n : NoviceFormation) : Prop :=
   n.novitiateCompleted →

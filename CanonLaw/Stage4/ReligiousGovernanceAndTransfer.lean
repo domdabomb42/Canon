@@ -414,25 +414,82 @@ theorem canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligati
       t.oldRightsCeaseOnNewProfession ∧ t.oldObligationsCeaseOnNewProfession :=
   h ⟨transferred, profession⟩
 
+inductive MajorSuperiorConferenceErectionForm
+  | conferenceWithoutJuridicPersonStatus
+  | conferenceAsJuridicPerson
+
 structure MajorSuperiorConference where
-  commonActionUseful : Prop
-  conferencePromotesInstituteLife : Prop
+  proposedAssociationOfMajorSuperiors : Prop
+  proposedAssociationInConference : Prop
+  proposedAssociationInCouncil : Prop
+  cooperativeEffortsForFullerAttainmentOfIndividualInstitutesPurposes : Prop
+  cooperativeEffortsForCommonAffairs : Prop
+  coordinationAndCooperationWithEpiscopalConferences : Prop
+  coordinationAndCooperationWithIndividualBishops : Prop
+  eachInstituteRetainsAutonomy : Prop
+  eachInstituteRetainsCharacter : Prop
+  eachInstituteRetainsProperSpirit : Prop
+  associationUnderCanon708Occurs : Prop
+  existingMajorSuperiorConference : Prop
+  hasOwnStatutes : Prop
   statutesApprovedByHolySee : Prop
-  HolySeeApprovalRequired : Prop
+  remainsUnderSupremeDirectionOfHolySee : Prop
+  erectionOfMajorSuperiorConferenceOccurs : Prop
+  erectionForm : MajorSuperiorConferenceErectionForm
+  erectionActorIsHolySee : Prop
+
+/-- Faculty of useful association for the three expressed purposes.
+Approval and erection requirements of canon 709 remain distinct. -/
+def ConferenceAssociationAuthorizedByCanon708 (c : MajorSuperiorConference) : Prop :=
+  c.proposedAssociationOfMajorSuperiors ∧
+    (c.proposedAssociationInConference ∨ c.proposedAssociationInCouncil) ∧
+    (c.cooperativeEffortsForFullerAttainmentOfIndividualInstitutesPurposes ∨
+      c.cooperativeEffortsForCommonAffairs ∨
+      (c.coordinationAndCooperationWithEpiscopalConferences ∧
+        c.coordinationAndCooperationWithIndividualBishops)) ∧
+    c.eachInstituteRetainsAutonomy ∧ c.eachInstituteRetainsCharacter ∧
+    c.eachInstituteRetainsProperSpirit
 
 def ConferenceOfSuperiorsByCanon708 (c : MajorSuperiorConference) : Prop :=
-  c.commonActionUseful → c.conferencePromotesInstituteLife
+  c.associationUnderCanon708Occurs → ConferenceAssociationAuthorizedByCanon708 c
+
+/-- Exclusive competence to erect the conference, including as juridic person;
+other requirements for particular acts of erection are assessed separately. -/
+def ConferenceErectionCompetenceByCanon709 (c : MajorSuperiorConference) : Prop :=
+  c.erectionActorIsHolySee
 
 def ConferenceStatutesByCanon709 (c : MajorSuperiorConference) : Prop :=
-  c.HolySeeApprovalRequired → c.statutesApprovedByHolySee
+  (c.existingMajorSuperiorConference →
+    c.hasOwnStatutes ∧ c.statutesApprovedByHolySee ∧ c.remainsUnderSupremeDirectionOfHolySee) ∧
+  (c.erectionOfMajorSuperiorConferenceOccurs → ConferenceErectionCompetenceByCanon709 c)
 
-theorem superior_conferences_promote_common_institute_life
+theorem canon708_major_superiors_may_associate_for_common_purposes_preserving_autonomy
+    (c : MajorSuperiorConference)
+    (major : c.proposedAssociationOfMajorSuperiors)
+    (form : c.proposedAssociationInConference ∨ c.proposedAssociationInCouncil)
+    (purpose : c.cooperativeEffortsForFullerAttainmentOfIndividualInstitutesPurposes ∨
+      c.cooperativeEffortsForCommonAffairs ∨
+      (c.coordinationAndCooperationWithEpiscopalConferences ∧
+        c.coordinationAndCooperationWithIndividualBishops))
+    (autonomy : c.eachInstituteRetainsAutonomy) (character : c.eachInstituteRetainsCharacter)
+    (spirit : c.eachInstituteRetainsProperSpirit) : ConferenceAssociationAuthorizedByCanon708 c :=
+  ⟨major, form, purpose, autonomy, character, spirit⟩
+
+theorem canon708_actual_association_requires_expressed_scope
     (c : MajorSuperiorConference) (h : ConferenceOfSuperiorsByCanon708 c)
-    (useful : c.commonActionUseful) : c.conferencePromotesInstituteLife := h useful
+    (actual : c.associationUnderCanon708Occurs) : ConferenceAssociationAuthorizedByCanon708 c :=
+  h actual
 
 theorem major_superior_conference_statutes_are_approved_by_holy_see
     (c : MajorSuperiorConference) (h : ConferenceStatutesByCanon709 c)
-    (required : c.HolySeeApprovalRequired) : c.statutesApprovedByHolySee := h required
+    (existing : c.existingMajorSuperiorConference) :
+    c.hasOwnStatutes ∧ c.statutesApprovedByHolySee ∧ c.remainsUnderSupremeDirectionOfHolySee :=
+  h.1 existing
+
+theorem canon709_erection_of_conference_is_exclusive_to_holy_see
+    (c : MajorSuperiorConference) (h : ConferenceStatutesByCanon709 c)
+    (actual : c.erectionOfMajorSuperiorConferenceOccurs) :
+    ConferenceErectionCompetenceByCanon709 c := h.2 actual
 
 /-! Religious life clauses 662-680 distinguish spiritual obligations,
 institute-specific enclosure, temporal goods, apostolic character, and
@@ -1157,7 +1214,8 @@ inductive CanonicalInstituteForm
   deriving DecidableEq
 
 structure AutonomousMonasteryTransfer where
-  transferSubjectIsReligious : Prop
+  transferSubjectProfessedTemporaryVows : Prop
+  transferSubjectProfessedPerpetualVows : Prop
   originMonasteryIsSuiIuris : Prop
   receivingMonasteryIsAnotherMonastery : Prop
   sameInstitute : Prop
@@ -1179,6 +1237,11 @@ structure AutonomousMonasteryTransfer where
   transferDestinationForm : CanonicalInstituteForm
   holySeePermissionGranted : Prop
   holySeeMandatesObserved : Prop
+
+/-- The 1987 authentic interpretation of canon 684 paragraph 3 expressly
+includes both temporarily and perpetually professed religious. -/
+def AutonomousMonasteryTransfer.transferSubjectIsReligious (t : AutonomousMonasteryTransfer) : Prop :=
+  t.transferSubjectProfessedTemporaryVows ∨ t.transferSubjectProfessedPerpetualVows
 
 def AutonomousMonasteryTransferScopeByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
   t.transferSubjectIsReligious ∧ t.originMonasteryIsSuiIuris ∧ t.receivingMonasteryIsAnotherMonastery ∧
@@ -1210,6 +1273,14 @@ def CrossFormTransferScopeByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop 
 def CrossFormTransferByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop :=
   t.transferBetweenInstitutesOrSocietyOccurs ∧ CrossFormTransferScopeByCanon684p5 t →
     t.holySeePermissionGranted ∧ t.holySeeMandatesObserved
+
+theorem autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession
+    (t : AutonomousMonasteryTransfer)
+    (religious : t.transferSubjectProfessedTemporaryVows ∨ t.transferSubjectProfessedPerpetualVows)
+    (origin : t.originMonasteryIsSuiIuris) (another : t.receivingMonasteryIsAnotherMonastery)
+    (related : t.sameInstitute ∨ t.sameFederation ∨ t.sameConfederation) :
+    AutonomousMonasteryTransferScopeByCanon684p3 t :=
+  ⟨religious, origin, another, related⟩
 
 theorem canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter
     (t : AutonomousMonasteryTransfer) (h : AutonomousMonasteryTransferByCanon684p3 t)

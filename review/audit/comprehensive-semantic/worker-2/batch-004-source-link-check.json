@@ -1,0 +1,74 @@
+{
+  "batch": 4,
+  "coverage_rows": 1127,
+  "assessed_rows": 50,
+  "source_link_mappings": 126,
+  "alternate_source_rows_verified": 3,
+  "pre_post_regeneration_correction_rows": [
+    [
+      "CIC:703:main@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:713:p2@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:724:p2@archive-be259afe3e25",
+      true
+    ]
+  ],
+  "supplementary_proposal_source_checks": [
+    {
+      "effect_id": "authentic_interpretation_684p3_1987",
+      "source": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can684-par3.html",
+      "slice_count": 1,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_684p3_1987",
+      "source": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "slice_count": 2,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_religious_bishop_voice_1986",
+      "source": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann705-707.html",
+      "slice_count": 1,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_religious_bishop_voice_1986",
+      "source": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "slice_count": 2,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_rota_religious_auditors_1988",
+      "source": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann705-707.html",
+      "slice_count": 1,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_rota_religious_auditors_1988",
+      "source": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "slice_count": 2,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_700_1986_historical",
+      "source": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can700.html",
+      "slice_count": 1,
+      "verified": true
+    },
+    {
+      "effect_id": "authentic_interpretation_700_1986_historical",
+      "source": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "slice_count": 1,
+      "verified": true
+    }
+  ],
+  "supplementary_proposed_declarations": 6,
+  "supplementary_context_registry_pending": true,
+  "issues": []
+}
