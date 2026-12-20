@@ -75,14 +75,24 @@ def BoundByCanon12p3 (c : TerritorialLawCase) : Prop :=
 def TerritorialPresumptionByCanon13p1
     (c : TerritorialLawCase) : Prop :=
   c.reach = .particular ∧ c.exceptionSurveyComplete ∧
-  ¬ (∃ witness, c.evidentPersonal = some witness ∧
-    c.identifiesPersonalException witness c.law)
+  ¬ (∃ witness, c.identifiesPersonalException witness c.law)
 
 theorem presumed_territorial_law_is_not_established_personal
     (c : TerritorialLawCase)
     (territorial : TerritorialPresumptionByCanon13p1 c) :
     ¬ c.personallyDirected c.law :=
-  fun personal => territorial.2.2 (c.personalRequiresEvidence personal)
+  fun personal => by
+    rcases c.personalRequiresEvidence personal with ⟨witness, _, identifies⟩
+    exact territorial.2.2 ⟨witness, identifies⟩
+
+/-- Contrary evidence defeats the territorial presumption independently of
+    whether it has been selected into the summary field. -/
+theorem personal_evidence_blocks_territorial_presumption
+    (c : TerritorialLawCase) (witness : VersionId)
+    (identifies : c.identifiesPersonalException witness c.law) :
+    ¬ TerritorialPresumptionByCanon13p1 c := by
+  intro territorial
+  exact territorial.2.2 ⟨witness, identifies⟩
 
 def TravelerAtDestination (c : TerritorialLawCase) : Prop :=
   travelerAt c.home c.person c.place c.time
@@ -92,6 +102,8 @@ def TravelerOwnLawExceptionByCanon13n1
   c.reach = .particular ∧
   c.place ≠ c.lawTerritory ∧
   TravelerAtDestination c ∧
+  (c.home.domicile c.person c.lawTerritory c.time ∨
+    c.home.quasiDomicile c.person c.lawTerritory c.time) ∧
   (c.harmInHomeTerritory c.law c.person c.lawTerritory ∨
     c.personallyDirected c.law)
 
@@ -136,9 +148,15 @@ theorem traveler_absent_from_home_needs_harm_or_personal_law
     (notPersonal : ¬ c.personallyDirected c.law) :
     ¬ BoundTravelerByCanon13n1 c := by
   intro bound
-  rcases bound.1.2.2.2 with harm | personal
+  rcases bound.1.2.2.2.2 with harm | personal
   · exact noHarm harm
   · exact notPersonal personal
+
+theorem traveler_own_law_requires_home_in_law_territory
+    (c : TerritorialLawCase) (bound : BoundTravelerByCanon13n1 c) :
+    c.home.domicile c.person c.lawTerritory c.time ∨
+      c.home.quasiDomicile c.person c.lawTerritory c.time :=
+  bound.1.2.2.2.1
 
 theorem ordinary_destination_law_does_not_bind_traveler_by_canon13
     (c : TerritorialLawCase)

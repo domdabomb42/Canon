@@ -19,6 +19,8 @@ structure CustomRevocationCase where
   establishedPriorForce : targetInForce target operativeAt
   laterCustom : CustomId
   laterLaw : VersionId
+  laterCustomInForce : CustomId → Instant → Prop
+  laterLawInForce : VersionId → Instant → Prop
   contraryCustom : CustomId → CustomId → Prop
   contraryLaw : VersionId → CustomId → Prop
   lawUniversal : VersionId → Prop
@@ -33,14 +35,27 @@ def LawExceptionByCanon28 (c : CustomRevocationCase) : Prop :=
 
 inductive RevokedByCanon28 (c : CustomRevocationCase) : Prop where
   | contraryCustom : c.contraryCustom c.laterCustom c.target →
+      c.laterCustomInForce c.laterCustom c.operativeAt →
       RevokedByCanon28 c
   | contraryLaw : c.contraryLaw c.laterLaw c.target →
+      c.laterLawInForce c.laterLaw c.operativeAt →
       ¬ LawExceptionByCanon28 c → RevokedByCanon28 c
 
 theorem contrary_later_custom_revokes_prior_custom
     (c : CustomRevocationCase)
-    (contrary : c.contraryCustom c.laterCustom c.target) :
-    RevokedByCanon28 c := .contraryCustom contrary
+    (contrary : c.contraryCustom c.laterCustom c.target)
+    (force : c.laterCustomInForce c.laterCustom c.operativeAt) :
+    RevokedByCanon28 c := .contraryCustom contrary force
+
+theorem custom_or_law_without_force_cannot_revoke
+    (c : CustomRevocationCase)
+    (noCustomForce : ¬ c.laterCustomInForce c.laterCustom c.operativeAt)
+    (noLawForce : ¬ c.laterLawInForce c.laterLaw c.operativeAt) :
+    ¬ RevokedByCanon28 c := by
+  intro revoked
+  cases revoked with
+  | contraryCustom _ force => exact noCustomForce force
+  | contraryLaw _ force _ => exact noLawForce force
 
 theorem unmentioned_centenary_custom_blocks_law_route
     (c : CustomRevocationCase)

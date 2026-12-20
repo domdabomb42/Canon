@@ -56,6 +56,21 @@ inductive InterpretationKind where
   | declaresCertain | restricts | extends | explainsDoubt
   deriving DecidableEq
 
+/-- The duty to promulgate follows from authentic issuance in law form.
+    No actual promulgation event is required to establish this duty. -/
+def MustPromulgateLawFormInterpretationByCanon16p2
+    (c : AuthenticInterpretationCase) (v : VersionId)
+    (issuedAsLaw : ActId → VersionId → Prop) : Prop :=
+  AuthenticByCanon16p1 c ∧ issuedAsLaw c.interpretation v
+
+theorem authentic_law_form_requires_promulgation
+    (c : AuthenticInterpretationCase) (v : VersionId)
+    (issuedAsLaw : ActId → VersionId → Prop)
+    (authentic : AuthenticByCanon16p1 c)
+    (lawForm : issuedAsLaw c.interpretation v) :
+    MustPromulgateLawFormInterpretationByCanon16p2 c v issuedAsLaw :=
+  ⟨authentic, lawForm⟩
+
 structure LawFormInterpretation where
   base : AuthenticInterpretationCase
   version : VersionId
@@ -103,18 +118,19 @@ inductive ParticularForm where | judicialSentence | administrativeAct
 structure ParticularInterpretation where
   base : AuthenticInterpretationCase
   form : ParticularForm
+  /-- Competence to issue this particular judicial or administrative act
+      is distinct from c.16 §1 authentic interpretation power. -/
+  competentForParticularAct : SubjectId → ParticularForm → ActId → Prop
   person : SubjectId
   matter : String
   addressedTo : ActId → SubjectId → Prop
   identifiedPerson : addressedTo base.interpretation person
-  addressedOnlyTo : ∀ p, addressedTo base.interpretation p → p = person
   concernsMatter : ActId → String → Prop
   identifiedMatter : concernsMatter base.interpretation matter
-  concernsOnlyMatter : ∀ m, concernsMatter base.interpretation m → m = matter
 
 def BindsByCanon16p3 (c : ParticularInterpretation)
     (person : SubjectId) (matter : String) : Prop :=
-  AuthenticByCanon16p1 c.base ∧
+  c.competentForParticularAct c.base.issuer c.form c.base.interpretation ∧
   c.addressedTo c.base.interpretation person ∧
   c.concernsMatter c.base.interpretation matter
 
@@ -128,8 +144,20 @@ theorem particular_interpretation_cannot_bind_unaddressed_person
 theorem particular_interpretation_has_no_general_personal_scope
     (c : ParticularInterpretation) (person : SubjectId) (matter : String)
     (bound : BindsByCanon16p3 c person matter) :
-    person = c.person ∧ matter = c.matter :=
-  ⟨c.addressedOnlyTo person bound.2.1,
-    c.concernsOnlyMatter matter bound.2.2⟩
+    c.addressedTo c.base.interpretation person ∧
+      c.concernsMatter c.base.interpretation matter := bound.2
+
+theorem competent_particular_interpretation_binds_addressed_scope
+    (c : ParticularInterpretation) (person : SubjectId) (matter : String)
+    (competent : c.competentForParticularAct c.base.issuer c.form c.base.interpretation)
+    (addressed : c.addressedTo c.base.interpretation person)
+    (concerns : c.concernsMatter c.base.interpretation matter) :
+    BindsByCanon16p3 c person matter := ⟨competent, addressed, concerns⟩
+
+theorem particular_interpretation_cannot_affect_unaddressed_matter
+    (c : ParticularInterpretation) (person : SubjectId) (matter : String)
+    (unaddressed : ¬ c.concernsMatter c.base.interpretation matter) :
+    ¬ BindsByCanon16p3 c person matter :=
+  fun bound => unaddressed bound.2.2
 
 end CanonLaw.Stage4.AuthenticInterpretation

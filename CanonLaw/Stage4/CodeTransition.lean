@@ -34,13 +34,20 @@ structure CustomTransitionCase where
   ordinaryOfPlace : SubjectId → CustomId → Prop
   judgesCannotRemoveDueToCircumstances : SubjectId → CustomId → Prop
 
+/-- An express Code exception prevents automatic suppression by the
+    residual contrary-custom route; its own terms determine the consequence. -/
+def HasExpressExceptionByCanon5p1 (c : CustomTransitionCase) : Prop :=
+  ∃ exception, c.expressCodeException exception c.custom
+
+/-- Tolerance is a possibility for non-reprobated, contrary, centenary or
+    immemorial customs with the required judgment. Reprobation precludes it. -/
 def TolerableContraryCustomByCanon5p1
     (c : CustomTransitionCase) : Prop :=
-  (∃ exception, c.selectedException = some exception ∧
-    c.expressCodeException exception c.custom) ∨
-  ((c.centenary c.custom ∨ c.immemorial c.custom) ∧
+  c.relation = .contrary ∧
+    ¬ c.expresslyReprobated c.code c.custom ∧
+    (c.centenary c.custom ∨ c.immemorial c.custom) ∧
     c.ordinaryOfPlace c.ordinary c.custom ∧
-    c.judgesCannotRemoveDueToCircumstances c.ordinary c.custom)
+    c.judgesCannotRemoveDueToCircumstances c.ordinary c.custom
 
 inductive SuppressedByCanon5p1 (c : CustomTransitionCase) : Prop where
   | reprobated : c.relation = .contrary →
@@ -49,6 +56,7 @@ inductive SuppressedByCanon5p1 (c : CustomTransitionCase) : Prop where
   | otherContrary : c.relation = .contrary →
       ¬ c.expresslyReprobated c.code c.custom →
       c.exceptionSurveyComplete →
+      ¬ HasExpressExceptionByCanon5p1 c →
       ¬ TolerableContraryCustomByCanon5p1 c →
       SuppressedByCanon5p1 c
 
@@ -66,15 +74,28 @@ theorem express_reprobation_suppresses_and_bars_revival
 
 theorem centenary_custom_needs_ordinary_judgment_for_tolerance
     (c : CustomTransitionCase)
-    (noExpress : c.selectedException = none)
+    (_noExpress : c.selectedException = none)
     (noJudgment : ¬ c.judgesCannotRemoveDueToCircumstances
       c.ordinary c.custom) :
     ¬ TolerableContraryCustomByCanon5p1 c := by
   intro tolerated
-  rcases tolerated with ⟨exception, selected, _⟩ | ⟨_, _, judgment⟩
-  · rw [noExpress] at selected
-    cases selected
-  · exact noJudgment judgment
+  exact noJudgment tolerated.2.2.2.2
+
+theorem reprobated_custom_cannot_be_tolerated (c : CustomTransitionCase)
+    (reprobated : c.expresslyReprobated c.code c.custom) :
+    ¬ TolerableContraryCustomByCanon5p1 c := by
+  intro tolerated
+  exact tolerated.2.1 reprobated
+
+theorem express_exception_prevents_residual_suppression
+    (c : CustomTransitionCase)
+    (notReprobated : ¬ c.expresslyReprobated c.code c.custom)
+    (excepted : HasExpressExceptionByCanon5p1 c) :
+    ¬ SuppressedByCanon5p1 c := by
+  intro suppressed
+  cases suppressed with
+  | reprobated _ rep => exact notReprobated rep
+  | otherContrary _ _ _ noExcept _ => exact noExcept excepted
 
 inductive PreservedByCanon5p2 (c : CustomTransitionCase) : Prop where
   | beyond : c.relation = .beyondLaw → PreservedByCanon5p2 c
@@ -119,8 +140,7 @@ def ContraryParticularByCanon6n2 (c : AbrogationCase) : Prop :=
   c.particularLaw c.oldVersion ∧
   c.contraryToCode c.oldVersion c.code1983 ∧
   c.exceptionSurveyComplete ∧
-  (∀ exception, c.exceptionProvision = some exception →
-    ¬ c.expresslyExceptsParticular exception c.oldVersion)
+  (∀ exception, ¬ c.expresslyExceptsParticular exception c.oldVersion)
 
 def ApostolicPenalByCanon6n3 (c : AbrogationCase) : Prop :=
   (c.universalLaw c.oldVersion ∨ c.particularLaw c.oldVersion) ∧
@@ -170,11 +190,20 @@ theorem wholly_reordered_universal_disciplinary_law_is_abrogated
 
 theorem expressly_excepted_particular_law_avoids_canon6_contrary_route
     (c : AbrogationCase) (exception : VersionId)
-    (selected : c.exceptionProvision = some exception)
+    (_selected : c.exceptionProvision = some exception)
     (excepted : c.expresslyExceptsParticular exception c.oldVersion) :
     ¬ ContraryParticularByCanon6n2 c := by
   intro ⟨_, _, _, noException⟩
-  exact noException exception selected excepted
+  exact noException exception excepted
+
+/-- An express exception bars this route even if a separate selection field
+    has omitted the witness. -/
+theorem any_express_exception_blocks_particular_abrogation
+    (c : AbrogationCase) (exception : VersionId)
+    (excepted : c.expresslyExceptsParticular exception c.oldVersion) :
+    ¬ ContraryParticularByCanon6n2 c := by
+  intro contrary
+  exact contrary.2.2.2 exception excepted
 
 theorem contained_penal_law_avoids_canon6_penal_abrogation_route
     (c : AbrogationCase)

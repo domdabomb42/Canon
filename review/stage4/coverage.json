@@ -19,7 +19,7 @@
       "lean_module": "CanonLaw.Stage4.CodeScope",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.CodeScope.BookI.Canon1.concerns",
+        "CanonLaw.BookI.Canon1.concerns",
         "CanonLaw.Stage4.CodeScope.CanonScopeCase",
         "CanonLaw.Stage4.CodeScope.RegardedByCodeByCanon1",
         "CanonLaw.Stage4.CodeScope.latin_church_is_within_canon1_scope",
@@ -182,11 +182,14 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CodeTransition.CustomTransitionCase",
+        "CanonLaw.Stage4.CodeTransition.HasExpressExceptionByCanon5p1",
         "CanonLaw.Stage4.CodeTransition.TolerableContraryCustomByCanon5p1",
         "CanonLaw.Stage4.CodeTransition.SuppressedByCanon5p1",
         "CanonLaw.Stage4.CodeTransition.NoRevivalByCanon5p1",
         "CanonLaw.Stage4.CodeTransition.express_reprobation_suppresses_and_bars_revival",
-        "CanonLaw.Stage4.CodeTransition.centenary_custom_needs_ordinary_judgment_for_tolerance"
+        "CanonLaw.Stage4.CodeTransition.centenary_custom_needs_ordinary_judgment_for_tolerance",
+        "CanonLaw.Stage4.CodeTransition.reprobated_custom_cannot_be_tolerated",
+        "CanonLaw.Stage4.CodeTransition.express_exception_prevents_residual_suppression"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -336,7 +339,8 @@
         "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryParticular",
         "CanonLaw.Stage4.CodeTransition.contrary_universal_law_is_abrogated_at_transition",
         "CanonLaw.Stage4.CodeTransition.contrary_particular_law_without_identified_exception_is_abrogated",
-        "CanonLaw.Stage4.CodeTransition.expressly_excepted_particular_law_avoids_canon6_contrary_route"
+        "CanonLaw.Stage4.CodeTransition.expressly_excepted_particular_law_avoids_canon6_contrary_route",
+        "CanonLaw.Stage4.CodeTransition.any_express_exception_blocks_particular_abrogation"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -523,6 +527,7 @@
         "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8",
         "CanonLaw.Stage4.LawPromulgationAndForce.InForceByCanon8",
         "CanonLaw.Stage4.LawPromulgationAndForce.default_universal_law_waits_three_calendar_months",
+        "CanonLaw.Stage4.LawPromulgationAndForce.universal_force_cannot_precede_promulgation",
         "CanonLaw.Stage4.LawPromulgationAndForce.unpublished_version_has_no_canon8_force_route"
       ],
       "source_provenance": {
@@ -557,10 +562,12 @@
       "lean_module": "CanonLaw.Stage4.LawPromulgationAndForce",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particularAAS",
         "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particular",
         "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularDefault",
         "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularSpecial",
-        "CanonLaw.Stage4.LawPromulgationAndForce.default_particular_law_waits_one_calendar_month"
+        "CanonLaw.Stage4.LawPromulgationAndForce.default_particular_law_waits_one_calendar_month",
+        "CanonLaw.Stage4.LawPromulgationAndForce.particular_force_cannot_precede_promulgation"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -628,8 +635,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "english_substantive_wording_error",
+      "english_language_status": "english_wording_unusable_for_disqualification",
       "lean_module": "CanonLaw.Stage4.ExpressInvalidity",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -652,8 +659,8 @@
           "end": 1102,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "english_substantive_wording_error",
+        "english_language_status": "english_wording_unusable_for_disqualification"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -779,8 +786,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "english_conjunction_scope_ambiguous",
+      "english_language_status": "english_wording_ambiguous_for_conjunctive_subject_scope",
       "lean_module": "CanonLaw.Stage4.TerritorialLawScope",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -801,8 +808,8 @@
           "end": 1805,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "english_conjunction_scope_ambiguous",
+        "english_language_status": "english_wording_ambiguous_for_conjunctive_subject_scope"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -820,7 +827,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.TerritorialLawScope.TerritorialPresumptionByCanon13p1",
-        "CanonLaw.Stage4.TerritorialLawScope.presumed_territorial_law_is_not_established_personal"
+        "CanonLaw.Stage4.TerritorialLawScope.presumed_territorial_law_is_not_established_personal",
+        "CanonLaw.Stage4.TerritorialLawScope.personal_evidence_blocks_territorial_presumption"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -893,7 +901,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1",
-        "CanonLaw.Stage4.TerritorialLawScope.traveler_absent_from_home_needs_harm_or_personal_law"
+        "CanonLaw.Stage4.TerritorialLawScope.traveler_absent_from_home_needs_harm_or_personal_law",
+        "CanonLaw.Stage4.TerritorialLawScope.traveler_own_law_requires_home_in_law_territory"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1038,7 +1047,9 @@
         "CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase",
         "CanonLaw.Stage4.DoubtAndIgnorance.ExpressExceptionByCanon15p1",
         "CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1",
-        "CanonLaw.Stage4.DoubtAndIgnorance.ignorance_does_not_defeat_effect_without_express_exception"
+        "CanonLaw.Stage4.DoubtAndIgnorance.ignorance_does_not_defeat_effect_without_express_exception",
+        "CanonLaw.Stage4.DoubtAndIgnorance.error_does_not_defeat_effect_without_express_exception",
+        "CanonLaw.Stage4.DoubtAndIgnorance.express_knowledge_exception_blocks_canon15p1_default"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1074,6 +1085,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase",
         "CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject",
+        "CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceOrErrorByCanon15p2",
         "CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceByCanon15p2",
         "CanonLaw.Stage4.DoubtAndIgnorance.ignorance_of_own_fact_is_not_presumed",
         "CanonLaw.Stage4.DoubtAndIgnorance.proven_knowledge_rebuts_other_fact_presumption"
@@ -1148,6 +1160,8 @@
       "lean_module": "CanonLaw.Stage4.AuthenticInterpretation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.AuthenticInterpretation.MustPromulgateLawFormInterpretationByCanon16p2",
+        "CanonLaw.Stage4.AuthenticInterpretation.authentic_law_form_requires_promulgation",
         "CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation",
         "CanonLaw.Stage4.AuthenticInterpretation.InterpretationKind",
         "CanonLaw.Stage4.AuthenticInterpretation.LawForceByCanon16p2",
@@ -1190,7 +1204,9 @@
         "CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation",
         "CanonLaw.Stage4.AuthenticInterpretation.ParticularForm",
         "CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3",
-        "CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_has_no_general_personal_scope"
+        "CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_has_no_general_personal_scope",
+        "CanonLaw.Stage4.AuthenticInterpretation.competent_particular_interpretation_binds_addressed_scope",
+        "CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_cannot_affect_unaddressed_matter"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1300,7 +1316,8 @@
         "CanonLaw.Stage4.LawInterpretiveMethods.LacunaByCanon19",
         "CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19",
         "CanonLaw.Stage4.LawInterpretiveMethods.penal_case_cannot_use_canon19_lacuna_route",
-        "CanonLaw.Stage4.LawInterpretiveMethods.omitted_similar_law_violates_canon19_method"
+        "CanonLaw.Stage4.LawInterpretiveMethods.omitted_similar_law_violates_canon19_method",
+        "CanonLaw.Stage4.LawInterpretiveMethods.omitted_relevant_similar_law_violates_canon19_method"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1338,7 +1355,8 @@
         "CanonLaw.Stage4.LawSuccessionAndReception.DisplacementGroundByCanon20",
         "CanonLaw.Stage4.LawSuccessionAndReception.ProtectedEarlierLawByCanon20",
         "CanonLaw.Stage4.LawSuccessionAndReception.DisplacedByCanon20",
-        "CanonLaw.Stage4.LawSuccessionAndReception.later_universal_law_does_not_displace_unmentioned_particular_law"
+        "CanonLaw.Stage4.LawSuccessionAndReception.later_universal_law_does_not_displace_unmentioned_particular_law",
+        "CanonLaw.Stage4.LawSuccessionAndReception.express_displacement_defeats_protection"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1374,6 +1392,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase",
         "CanonLaw.Stage4.LawSuccessionAndReception.DispositionByCanon21",
+        "CanonLaw.Stage4.LawSuccessionAndReception.DispositionCompliesByCanon21",
+        "CanonLaw.Stage4.LawSuccessionAndReception.presuming_revocation_in_doubt_violates_canon21",
         "CanonLaw.Stage4.LawSuccessionAndReception.HarmonizationDutyByCanon21",
         "CanonLaw.Stage4.LawSuccessionAndReception.doubtful_revocation_cannot_be_presumed",
         "CanonLaw.Stage4.LawSuccessionAndReception.harmonizable_doubt_requires_harmonized_reading"
@@ -1413,7 +1433,9 @@
         "CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase",
         "CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22",
         "CanonLaw.Stage4.LawSuccessionAndReception.civil_effect_conflicting_with_divine_law_is_not_received",
-        "CanonLaw.Stage4.LawSuccessionAndReception.identified_canonical_exception_blocks_civil_effect"
+        "CanonLaw.Stage4.LawSuccessionAndReception.identified_canonical_exception_blocks_civil_effect",
+        "CanonLaw.Stage4.LawSuccessionAndReception.any_canonical_exception_blocks_civil_effect",
+        "CanonLaw.Stage4.LawSuccessionAndReception.received_effect_requires_same_referred_matter"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1521,7 +1543,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CustomFormation.ReasonableByCanon24p2",
-        "CanonLaw.Stage4.CustomFormation.express_reprobation_blocks_contrary_custom_force"
+        "CanonLaw.Stage4.CustomFormation.express_reprobation_blocks_contrary_custom_force",
+        "CanonLaw.Stage4.CustomFormation.any_express_reprobation_blocks_nonconforming_custom_force"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1560,6 +1583,7 @@
         "CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26",
         "CanonLaw.Stage4.CustomFormation.custom_without_law_receiving_community_lacks_canon25_force",
         "CanonLaw.Stage4.CustomFormation.custom_without_legal_intent_lacks_canon25_force",
+        "CanonLaw.Stage4.CustomFormation.qualified_custom_requires_intent_in_observation_period",
         "CanonLaw.Stage4.CustomFormation.custom_not_introduced_by_faithful_lacks_canon25_force"
       ],
       "source_provenance": {
@@ -1595,10 +1619,13 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CustomFormation.ThirtyContinuousCompleteYears",
+        "CanonLaw.Stage4.CustomFormation.LegitimatelyObservedThirtyYearsByCanon26",
         "CanonLaw.Stage4.CustomFormation.DurationOrApprovalByCanon26",
         "CanonLaw.Stage4.CustomFormation.FutureCustomAllowedByCanon26",
         "CanonLaw.Stage4.CustomFormation.thirty_year_route_requires_completed_period",
-        "CanonLaw.Stage4.CustomFormation.prohibitory_clause_requires_ancient_custom"
+        "CanonLaw.Stage4.CustomFormation.prohibitory_clause_requires_ancient_custom",
+        "CanonLaw.Stage4.CustomFormation.unlawful_observation_without_approval_lacks_canon26_route",
+        "CanonLaw.Stage4.CustomFormation.beyond_law_custom_does_not_need_ancient_prohibition_exception"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1675,7 +1702,8 @@
         "CanonLaw.Stage4.CustomRevocation.LawExceptionByCanon28",
         "CanonLaw.Stage4.CustomRevocation.RevokedByCanon28",
         "CanonLaw.Stage4.CustomRevocation.universal_law_without_mention_does_not_revoke_particular_custom",
-        "CanonLaw.Stage4.CustomRevocation.unmentioned_centenary_custom_blocks_law_route"
+        "CanonLaw.Stage4.CustomRevocation.unmentioned_centenary_custom_blocks_law_route",
+        "CanonLaw.Stage4.CustomRevocation.custom_or_law_without_force_cannot_revoke"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -1784,6 +1812,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryPurpose",
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization",
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.MayIssueExecutoryDecreeByCanon31p1",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_power_within_competence_can_issue_executory_decree",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.outside_competence_blocks_executory_decree_issuance"
@@ -1820,6 +1850,8 @@
       "lean_module": "CanonLaw.Stage4.GeneralDecreesAndInstructions",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.MustFollowCanon8ByCanon31p2",
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.issued_executory_decree_requires_canon8",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.ForceBeginsByCanon31p2",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.promulgated_executory_decree_begins_with_canon8_term",
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.unpromulgated_executory_decree_has_no_canon31_force"
@@ -1857,7 +1889,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.GeneralDecreesAndInstructions.ObligedByCanon32",
-        "CanonLaw.Stage4.GeneralDecreesAndInstructions.decree_binds_only_person_bound_by_parent_law"
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.decree_binds_only_person_bound_by_parent_law",
+        "CanonLaw.Stage4.GeneralDecreesAndInstructions.nonoperative_decree_does_not_bind_by_canon32"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",

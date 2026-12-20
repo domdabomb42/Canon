@@ -42,8 +42,7 @@ def RightRoute (reading : Reading) (c : TransitionTitleCase) : Prop :=
 
 def NoExpressRevocation (c : TransitionTitleCase) : Prop :=
   c.revocationSurveyComplete ∧
-  ∀ version, c.selectedRevocation = some version →
-    ¬ c.expressCodeRevocation version c.title
+  ∀ version, ¬ c.expressCodeRevocation version c.title
 
 def ProtectedByCanon4 (reading : Reading)
     (c : TransitionTitleCase) : Prop :=
@@ -66,11 +65,11 @@ theorem protected_title_retains_exact_terms
 theorem express_revocation_blocks_both_readings
     (reading : Reading) (c : TransitionTitleCase)
     (version : VersionId)
-    (selected : c.selectedRevocation = some version)
+    (_selected : c.selectedRevocation = some version)
     (express : c.expressCodeRevocation version c.title) :
     ¬ ProtectedByCanon4 reading c := by
   intro protection
-  exact protection.2.2.2.1.2 version selected express
+  exact protection.2.2.2.1.2 version express
 
 theorem shared_conditions_protection_implies_independent_protection
     (c : TransitionTitleCase)
