@@ -1,12 +1,15 @@
 {
-  "generated_at_utc": "2026-12-20T16:29:58.971130+00:00",
+  "generated_at_utc": "2026-12-20T23:54:19.826119+00:00",
   "scope": "Live primary JSONL receipts with final_severity UNRESOLVED; excludes MINOR residuals",
   "cutover_receipt_ordinals": {
-    "1": 206,
-    "2": 155,
-    "3": 162
+    "1": 207,
+    "2": 157,
+    "3": 164,
+    "4": 0,
+    "5": 0,
+    "6": 0
   },
-  "total_unresolved": 299,
+  "total_unresolved": 416,
   "lacking_any_required_field": 299,
   "missing_by_field": {
     "stable_id": 0,
@@ -17,14 +20,14 @@
   },
   "by_initial_severity": {
     "CRITICAL": {
-      "total": 16,
+      "total": 18,
       "lacking_any": 16,
       "supporting_evidence": 16,
       "attempted_repairs": 16,
       "recommended_resolution": 16
     },
     "MAJOR": {
-      "total": 239,
+      "total": 342,
       "lacking_any": 239,
       "supporting_evidence": 239,
       "attempted_repairs": 239,
@@ -38,14 +41,14 @@
       "recommended_resolution": 8
     },
     "PASS": {
-      "total": 2,
+      "total": 11,
       "lacking_any": 2,
       "supporting_evidence": 2,
       "attempted_repairs": 2,
       "recommended_resolution": 2
     },
     "UNRESOLVED": {
-      "total": 34,
+      "total": 37,
       "lacking_any": 34,
       "supporting_evidence": 34,
       "attempted_repairs": 34,
@@ -54,25 +57,34 @@
   },
   "by_worker": {
     "1": {
-      "total": 189,
+      "total": 213,
       "lacking_any": 189,
       "supporting_evidence": 189,
       "attempted_repairs": 189,
       "recommended_resolution": 189
     },
     "2": {
-      "total": 66,
+      "total": 69,
       "lacking_any": 66,
       "supporting_evidence": 66,
       "attempted_repairs": 66,
       "recommended_resolution": 66
     },
     "3": {
-      "total": 44,
+      "total": 48,
       "lacking_any": 44,
       "supporting_evidence": 44,
       "attempted_repairs": 44,
       "recommended_resolution": 44
+    },
+    "4": {
+      "total": 30
+    },
+    "5": {
+      "total": 24
+    },
+    "6": {
+      "total": 32
     }
   },
   "incomplete": [

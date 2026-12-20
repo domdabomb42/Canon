@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from unresolved_fields import validate_new
 from unresolved_policy import evaluate, load_reviews, load_triage
-from assignment_support import load_manifest, validate_receipt_sequence
+from assignment_support import load_manifest, validate_receipt_sequence, worker_audit_folder
 
 HERE = Path(__file__).resolve().parent
 GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
@@ -25,6 +26,10 @@ def save(path: Path, value):
     temporary.replace(path)
 
 
+def digest(path: Path):
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
 def main():
     now = datetime.now(timezone.utc)
     inventory = load(HERE / "inventory.json")
@@ -36,9 +41,19 @@ def main():
     baseline = load(HERE / "baseline.json")
     elapsed_hours = max((now - datetime.fromisoformat(baseline["frozen_at_utc"])).total_seconds() / 3600, 1 / 3600)
     workers, receipts, pending, errors = [], [], [], []
+    source_snapshots = {}
+    folders = {}
     for assignment in assignments["workers"]:
         number = assignment["worker"]
-        folder = HERE / f"worker-{number}"
+        folder = worker_audit_folder(HERE, assignment)
+        folders[number] = folder
+        source_snapshots[number] = {
+            name: digest(folder / name)
+            for name in ("assessments.jsonl", "checkpoint.json", "unresolved_triage.jsonl")
+        }
+    for assignment in assignments["workers"]:
+        number = assignment["worker"]
+        folder = folders[number]
         checkpoint = load(folder / "checkpoint.json")
         rows = []
         for line_number, line in enumerate((folder / "assessments.jsonl").read_text(encoding="utf-8-sig").splitlines(), 1):
@@ -86,6 +101,13 @@ def main():
             "estimated_remaining_hours": round(remaining / rate, 2) if rate else None,
         })
         receipts.extend({"worker": number, **row} for row in verified)
+    # A worker may append or amend evidence while consolidation is reading.
+    # Never publish a partial summary from a mixed live state; rerun when all
+    # source hashes remain stable for the full pass.
+    for number, folder in folders.items():
+        current = {name: digest(folder / name) for name in source_snapshots[number]}
+        if current != source_snapshots[number]:
+            raise RuntimeError(f"worker {number} changed during consolidation; retry")
     unresolved = [row for row in receipts if row["final_severity"] == "UNRESOLVED"]
     residual = [row for row in receipts if row["final_severity"] != "PASS"]
     findings = [row for row in receipts if row["initial_severity"] != "PASS" or row["final_severity"] != "PASS"]

@@ -9,7 +9,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
-from assignment_support import workers as assigned_workers
+from assignment_support import workers as assigned_workers, worker_audit_folder
 
 CATEGORIES = {"CATEGORY_1", "CATEGORY_2", "CATEGORY_3"}
 STATUSES = {"open", "resolved", "blocked_source", "blocked_external"}
@@ -31,7 +31,7 @@ def load_triage(here: Path):
     latest, errors = {}, []
     for assignment in assigned_workers(here):
         worker = assignment["worker"]
-        path = here / f"worker-{worker}" / "unresolved_triage.jsonl"
+        path = worker_audit_folder(here, assignment) / "unresolved_triage.jsonl"
         if not path.exists():
             continue
         for line_number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):

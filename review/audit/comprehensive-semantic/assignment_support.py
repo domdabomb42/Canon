@@ -41,6 +41,22 @@ def worker(here: Path, number: int) -> dict:
     raise ValueError(f"Worker {number} is not in the active assignment")
 
 
+def worker_audit_folder(here: Path, assignment: dict) -> Path:
+    """Prefer the assigned live worktree; fall back to the central mirror.
+
+    Read-only consolidation must inspect active worker journals rather than
+    treating central mirrors as current. The mirror fallback keeps frozen
+    reports reproducible in clones that do not have the original worktrees.
+    """
+    number = assignment["worker"]
+    worktree = assignment.get("worktree")
+    if worktree:
+        live = Path(worktree) / "review" / "audit" / "comprehensive-semantic" / f"worker-{number}"
+        if (live / "assessments.jsonl").is_file():
+            return live
+    return here / f"worker-{number}"
+
+
 def validate_receipt_sequence(expected: list[str], actual: list[str], *, complete: bool = False) -> None:
     """Reject reordered, duplicate, missing, or unauthorized assignment IDs."""
     if len(actual) != len(set(actual)):

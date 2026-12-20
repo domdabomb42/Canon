@@ -1,0 +1,38 @@
+{
+  "source_id": "praedicate-evangelium-2022-art124-extension-of-absence",
+  "title": "Apostolic Constitution Praedicate Evangelium",
+  "promulgated_by": "Pope Francis",
+  "date": "2022-03-19",
+  "source_type": "promulgated apostolic constitution",
+  "language": "English",
+  "source_url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.pdf",
+  "local_file": "review/audit/comprehensive-semantic/authoritative-sources/praedicate-evangelium-2022-en.pdf",
+  "local_file_sha256": "b0a97f9375b1400780e7e140e9a4a9413e28fa9435abdf171b5c3170a6734874",
+  "official_dicastery_profile_url": "https://www.vatican.va/content/romancuria/en/dicasteri/dicastero-vita-consacrata/profilo.html",
+  "official_dicastery_profile_local_file": "review/audit/comprehensive-semantic/authoritative-sources/dicastery-profile-praedicate-evangelium-art124.html",
+  "official_dicastery_profile_sha256": "f5954bc433cd4b18f3c2dfccee7725357713113502ea41ac4faa04e3fe62a629",
+  "pdf_page_number": 41,
+  "page_normalization": "pypdf 6.21.4 extract_text followed by Unicode whitespace collapse",
+  "normalized_page_sha256": "70526bab3abfb6be06464c0344e1dca0c2368769f7dbbc631f0472427b79979f",
+  "page_raster": "review/audit/comprehensive-semantic/authoritative-sources/praedicate-evangelium-2022-en-page-41.png",
+  "page_raster_sha256": "931cfaf8f64abc21e1a010275456feccbd585615a0c67a8c4c6640606e265fa7",
+  "transcription_note": "The page raster visibly prints the section signs. pypdf and the Vatican profile HTML extraction each return U+FFFD for those two heading glyphs; the untouched source files and raster are preserved. Hashes below bind to the extracted strings, not a reconstructed glyph.",
+  "relevant_span": {
+    "start": 1141,
+    "end": 1481,
+    "sha256": "0201bf617811f59d731d8feb2ab69f885c87361ce7424633ca87060b933ab508",
+    "text": "2. the extension of absence and exclaustration beyond the term granted by the supreme Moderators; 3. the indult for members in perpetual vows to depart from Institutes of Consecrated Life or Societies of Apostolic Life of Pontifical right; 4. imposed exclaustration; 5. the examination of appeals against the decree of dismissal of members."
+  },
+  "scope_span": {
+    "start": 403,
+    "end": 971,
+    "sha256": "2a3b268735fa2f5b4c52f233c3459d1d010d370e013c080881cc3e2717ed36b5",
+    "text": "Art. 124 �1. In accordance with canonical norms, the Dicastery deals with matters belonging to the competence of the Apostolic See regarding the life and activity of the Institutes of Consecrated Life and Societies of Apostolic Life, particularly with regard to: 1. the approval of Constitutions and their amendments; 2. ordinary government and discipline of members; 3. the incorporation and formation of members, including through specific norms and directives; 4. temporal goods and their administration; 5. the apostolate; 6. extraordinary measures of governance."
+  },
+  "relevance": "Primary promulgated text independently assigns the Dicastery competence for extension of absence beyond the term granted by supreme Moderators and states that the Dicastery's scope includes Societies of Apostolic Life. Read alongside c. 745, this supplies an authoritative basis for conditionally representing a reserved extension route without relying on or authenticating the private reply reported by the 2025 secondary article.",
+  "limits": [
+    "This source does not verify the existence, date, addressee, wording, or exact case scope of the private Dicastery reply reported in the 2025 article.",
+    "The model still requires an actual qualifying extension and Dicastery approval; this record does not assert any individual grant or current law-in-force certification.",
+    "The mapping of the term 'absence' in Art. 124 §2, 2 to a c. 745 indult to live outside a Society remains explicit in the statutory context and must not be generalized to unrelated absence categories."
+  ]
+}

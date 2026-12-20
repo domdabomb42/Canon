@@ -10,7 +10,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from assignment_support import workers as assigned_workers
+from assignment_support import workers as assigned_workers, worker_audit_folder
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = ("stable_id", "specific_reason", "supporting_evidence",
@@ -52,7 +52,7 @@ def validate_new(row, worker, ordinal):
 def receipt_rows():
     for assignment in assigned_workers(HERE):
         worker = assignment["worker"]
-        path = HERE / f"worker-{worker}" / "assessments.jsonl"
+        path = worker_audit_folder(HERE, assignment) / "assessments.jsonl"
         for ordinal, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
             if line.strip():
                 yield worker, ordinal, json.loads(line)
