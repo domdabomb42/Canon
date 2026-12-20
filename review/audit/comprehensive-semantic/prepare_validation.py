@@ -37,7 +37,7 @@ def main():
             if row["stable_id"].endswith("@reconciled"):
                 archive_source = archive[(int(row["canon"]), row["clause"])]
                 for field in ("latin_text", "english_text", "latin_source_span", "english_source_span",
-                              "source_witness", "translation_witness", "raw_latin_text",
+                              "source_witness", "translation_witness", "raw_latin_text", "raw_source_witness",
                               "controlling_latin_text", "controlling_source_witness"):
                     if field not in row:
                         row[field] = archive_source.get(field)
@@ -53,7 +53,7 @@ def main():
             "source_witness", "source_provenance", "translation_witness", "source_transcription_status",
             "english_language_status", "alignment_status", "translation_semantic_discrepancy",
             "latin_source_span", "english_source_span",
-            "source_correction_id", "source_anomaly", "raw_latin_text", "official_erratum_witness",
+            "source_correction_id", "source_anomaly", "raw_latin_text", "raw_source_witness", "official_erratum_witness",
             "controlling_latin_text", "controlling_source_witness",
         )}
 

@@ -781,7 +781,9 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         original_witness = row.get("source_witness") or {}
         controlling_witness = row.get("controlling_source_witness") or {}
         raw_provenance = dict(row.get("source_provenance") or {})
-        if original_witness and original_witness != controlling_witness:
+        if row.get("raw_source_witness"):
+            raw_provenance["raw_web_witness"] = row["raw_source_witness"]
+        elif original_witness and original_witness != controlling_witness:
             raw_provenance["raw_web_witness"] = original_witness
         anomaly = row.get("source_anomaly") or {}
         raw_latin = row.get("raw_latin_text")

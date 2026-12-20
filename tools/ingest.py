@@ -111,6 +111,25 @@ def corrective_clause_metadata(identifier: str, clause_id: str, raw_clauses: dic
         "controlling_source_witness": correction["controlling_witness_coordinates"],
     }
 
+def exact_raw_clause_witness(raw_clause: str, containing_span: dict, page_text: str,
+                             url: str, source_sha256: str) -> dict:
+    """Locate a corrective clause within its original pinned canon span."""
+    start, end = containing_span["start"], containing_span["end"]
+    if not 0 <= start < end <= len(page_text):
+        raise ValueError(f"Invalid archived canon span: {url}:{start}:{end}")
+    containing_text = page_text[start:end]
+    if containing_text.count(raw_clause) != 1:
+        raise ValueError(f"Raw corrective clause not uniquely located in archived canon: {url}:{start}")
+    clause_start = start + containing_text.index(raw_clause)
+    return {
+        "source_url": url, "source_sha256": source_sha256,
+        "coordinate": "normalized_page_text", "start": clause_start,
+        "end": clause_start + len(raw_clause),
+        "clause_text_sha256": hashlib.sha256(raw_clause.encode("utf-8")).hexdigest(),
+        "containing_canon_span": {"start": start, "end": end},
+    }
+
+
 def build(offline:bool)->dict:
     indexes={lang:soup_for(cached_get(url,offline)[0]) for lang,url in INDEX.items()}
     editions={};source_manifest=[]
@@ -126,6 +145,7 @@ def build(offline:bool)->dict:
         editions[lang]=edition
     ids=sorted(set(editions['la'])|set(editions['en']),key=int)
     canons=[]
+    corrective_source_pages = {}
     correction_file = ROOT / "data/source_corrections.json"
     recorded_corrections = json.loads(correction_file.read_text(encoding="utf-8"))["corrections"] if correction_file.exists() else []
     explicit_source_corrections = {
@@ -155,7 +175,16 @@ def build(offline:bool)->dict:
                             'english_source_span':english.get('source_span') if et is not None else None})
             correction = explicit_source_corrections.get((identifier, cid))
             if correction:
-                clauses[-1].update(corrective_clause_metadata(identifier, cid, raw_la, correction))
+                metadata = corrective_clause_metadata(identifier, cid, raw_la, correction)
+                url = latin["url"]
+                if url not in corrective_source_pages:
+                    raw, _, source_metadata = cached_get(url, offline)
+                    corrective_source_pages[url] = (normalize(soup_for(raw).get_text(" ", strip=True)),
+                                                     source_metadata["sha256"])
+                page_text, source_sha256 = corrective_source_pages[url]
+                metadata["raw_source_witness"] = exact_raw_clause_witness(
+                    metadata["raw_latin_text"], latin["source_span"], page_text, url, source_sha256)
+                clauses[-1].update(metadata)
         assessment=assessments.get(identifier,{'relation':'unreviewed','instrument':None})
         any_latin_on_english=any(q['english_language_status']=='latin_in_english_page' for q in clauses)
         translation_status=('unavailable_in_source_page' if not english or not english['text'] else

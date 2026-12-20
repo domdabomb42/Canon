@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from source_parser import candidates, normalize, select
-from ingest import apply_recorded_source_correction, corrective_clause_metadata, parse_canons
+from ingest import apply_recorded_source_correction, corrective_clause_metadata, exact_raw_clause_witness, parse_canons
 from subdivisions import split_clauses
 from aas_erratum_witness import verify_composite_aas_witness
 
@@ -20,6 +20,7 @@ class SourceParserTests(unittest.TestCase):
         corrections = [row for row in registered if row.get("controlling_witness_coordinates")]
         self.assertTrue({"WEB-36-P1", "WEB-38-MAIN", "WEB-659-P2", "WEB-52-MAIN"} <= {row["id"] for row in corrections})
         parsed_sources = {}
+        normalized_pages = {}
         for correction in corrections:
             identifier = correction["canon"]
             correction_id = correction["id"]
@@ -29,6 +30,8 @@ class SourceParserTests(unittest.TestCase):
                     raw = (ROOT / source["cache"]).read_bytes()
                     self.assertEqual(__import__("hashlib").sha256(raw).hexdigest(), source["sha256"])
                     parsed_sources[source["url"]] = parse_canons(raw, source["url"])
+                    normalized_pages[source["url"]] = normalize(BeautifulSoup(raw.decode("windows-1252", errors="replace"),
+                        "html.parser").get_text(" ", strip=True))
                 witness = dict(parsed_sources[source["url"]][identifier])
                 original = witness["text"]
                 source_span = dict(witness["source_span"])
@@ -45,6 +48,12 @@ class SourceParserTests(unittest.TestCase):
                 self.assertEqual(metadata["raw_latin_text"], raw_clauses[correction["provision"]]["text"])
                 self.assertEqual(metadata["controlling_latin_text"], correction["controlling_witness_latin_text"])
                 self.assertEqual(metadata["controlling_source_witness"], correction["controlling_witness_coordinates"])
+                page = normalized_pages[source["url"]]
+                raw_witness = exact_raw_clause_witness(metadata["raw_latin_text"], source_span, page,
+                                                       source["url"], source["sha256"])
+                self.assertEqual(page[raw_witness["start"]:raw_witness["end"]], metadata["raw_latin_text"])
+                self.assertEqual(raw_witness["clause_text_sha256"], __import__("hashlib").sha256(
+                    metadata["raw_latin_text"].encode("utf-8")).hexdigest())
 
     def test_composite_erratum_verifies_two_exact_witnesses_without_contiguous_span(self):
         registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
