@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -580,6 +581,47 @@ def all_provisions() -> list[dict]:
     return result
 
 
+def supplementary_claims(provision: dict) -> list[str]:
+    if provision.get("supplementary_authority_mapping_anchor") is True and provision.get("supplementary_authority_effect_id"):
+        return provision.get("supplementary_authority_declarations", [])
+    return []
+
+
+def all_claimed_declarations(provision: dict) -> list[str]:
+    return provision.get("lean_declarations", []) + supplementary_claims(provision)
+
+
+def supplementary_link(provision: dict, declaration: str) -> dict:
+    short = declaration.rsplit(".", 1)[-1]
+    if any(name.rsplit(".", 1)[-1] == short for name in supplementary_claims(provision)):
+        return {"mapping_relationship": "supplementary_authority_instrument",
+                "supplementary_authority_effect_id": provision["supplementary_authority_effect_id"]}
+    return {}
+
+
+@lru_cache(maxsize=8)
+def supplementary_source_reference(effect_id: str) -> dict:
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from build_ledger import reconstruct_nontextual_source_witnesses
+    effects = read_json(ROOT / "data/amendments/nontextual_effects.json")["effects"]
+    effect = next(entry for entry in effects if entry["id"] == effect_id)
+    reconstructed = reconstruct_nontextual_source_witnesses(effect)
+    result = {"supplementary_authority_source": effect,
+              "alignment_status": "supplementary_authority_source_slices_verified",
+              "legislative_applicability": "not_certified"}
+    for role, text_field, witness_field in (("Latin original", "latin_text", "source_witness"),
+                                           ("English translation", "english_text", "translation_witness")):
+        witness = next(w for w in reconstructed if w["role"] == role)
+        slices = [span for span in witness["slices"] if span["role"] == "faculty"]
+        text = " ".join(span["text"] for span in slices)
+        result[text_field] = text
+        result[witness_field] = {"source_url": witness["url"], "source_sha256": witness["sha256"],
+            "coordinate": "normalized_nontextual_instrument_block_slices", "slices": slices,
+            "clause_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+    return result
+
+
 def provision_declarations(p: dict, by_file_short: dict, *, include_theorems: bool = False,
                           by_short: dict | None = None) -> list[str]:
     raw_paths = set(p.get("supporting_lean_modules", [])) | set(p.get("mapping_modules", []))
@@ -588,7 +630,7 @@ def provision_declarations(p: dict, by_file_short: dict, *, include_theorems: bo
     for raw in raw_paths:
         if raw.endswith(".lean"): paths.add(raw.replace("\\", "/"))
         elif raw.startswith("CanonLaw."): paths.add(raw.replace(".", "/") + ".lean")
-    claims = set(p.get("lean_declarations", []))
+    claims = set(all_claimed_declarations(p))
     names = set()
     for path in paths:
         for c in claims:
@@ -661,21 +703,21 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
     for name, linked in decl_to_provisions.items():
         record = by_name.get(name)
         if not record:
-            for p in linked: provision_rows.append({"book": p["stage8_book"], "canon": p["canon"], "clause": p["clause"], "stable_id": p.get("stable_id"), "version_track": p.get("version_track"), "declaration": name, "status": "no_elaborated_definition_export"})
+            for p in linked: provision_rows.append({"book": p["stage8_book"], "canon": p["canon"], "clause": p["clause"], "stable_id": p.get("stable_id"), "version_track": p.get("version_track"), "declaration": name, "status": "no_elaborated_definition_export", **supplementary_link(p, name)})
             abstentions["no_elaborated_definition_export"] += 1
             continue
         try:
             mapping = Translator(record).translate()
         except Unsupported as exc:
             abstentions[str(exc)] += 1
-            for p in linked: provision_rows.append({"book": p["stage8_book"], "canon": p["canon"], "clause": p["clause"], "stable_id": p.get("stable_id"), "version_track": p.get("version_track"), "declaration": name, "status": "abstained_unsupported", "reason": str(exc)})
+            for p in linked: provision_rows.append({"book": p["stage8_book"], "canon": p["canon"], "clause": p["clause"], "stable_id": p.get("stable_id"), "version_track": p.get("version_track"), "declaration": name, "status": "abstained_unsupported", "reason": str(exc), **supplementary_link(p, name)})
             continue
         declaration = next((d for d in decls if d["name"] == name), {})
         mapping["source"]["extraction_normalization_policy"] = record.get("normalization_policy", [])
         actual_short = name.rsplit(".", 1)[-1]
         mapping["provision_refs"] = [{"book": p["stage8_book"], "canon": p["canon"], "clause": p["clause"],
             "stable_id": p.get("stable_id"), "version_track": p.get("version_track"),
-            "claimed_declarations": [c for c in p.get("lean_declarations", [])
+            "claimed_declarations": [c for c in all_claimed_declarations(p)
                 if c.rsplit(".", 1)[-1] == actual_short],
             "declared_module": p.get("lean_module"),
             "resolved_declaration": name,
@@ -687,7 +729,10 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
             "source_witness": p.get("source_witness") or p.get("source"),
             "alignment_status": p.get("alignment_status"),
             "mathematical_formalization": p.get("mathematical_formalization"),
-            "legislative_applicability": p.get("legislative_applicability", "not_certified")} for p in linked]
+            "legislative_applicability": p.get("legislative_applicability", "not_certified"),
+            **supplementary_link(p, name),
+            **(supplementary_source_reference(p["supplementary_authority_effect_id"])
+               if supplementary_link(p, name) else {})} for p in linked]
         mapping["declaration_inventory"] = declaration
         proof = certificate_text(mapping)
         mapping["proof_correspondence"] = "certificate_generated_pending_compile" if proof else "no_renderable_correspondence_certificate"
@@ -698,7 +743,7 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
                 provision_rows.append({"book": p["stage8_book"], "canon": p["canon"],
                     "clause": p["clause"], "stable_id": p.get("stable_id"), "version_track": p.get("version_track"),
                     "declaration": name, "status": "abstained_unsupported",
-                    "reason": "no_renderable_correspondence_certificate"})
+                    "reason": "no_renderable_correspondence_certificate", **supplementary_link(p, name)})
             continue
         mappings.append(mapping)
         status = "translated" if compile_solver else "not_solver_checked"
@@ -722,11 +767,12 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
                 "mapping_role": mapping["role"],
                 "status": status, "logical_features": mapping["logical_features"],
                 "proof_correspondence": mapping["proof_correspondence"],
-                "legislative_applicability": p.get("legislative_applicability", "not_certified")})
+                "legislative_applicability": p.get("legislative_applicability", "not_certified"),
+                **supplementary_link(p, name)})
     def provision_key(p: dict) -> tuple:
         return (p.get("stage8_book", p.get("book")), p.get("stable_id") or
             (p.get("canon"), p.get("clause"), p.get("version_track")))
-    represented = {provision_key(r) for r in provision_rows}
+    represented = {provision_key(r) for r in provision_rows if not r.get("supplementary_authority_effect_id")}
     for p in candidates:
         if provision_key(p) not in represented:
             provision_rows.append({"book": p["stage8_book"], "canon": p.get("canon"),
@@ -747,21 +793,26 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
     for book in range(1, 8):
         eligible = [p for p in candidates if p["stage8_book"] == book]
         provision_map_rows = [r for r in provision_rows if r["book"] == book]
+        statutory_rows = [r for r in provision_map_rows if not r.get("supplementary_authority_effect_id")]
         book_mappings = [m for m in mappings if any(x["book"] == book for x in m["provision_refs"])]
         book_provision_key = lambda r: (r["book"], r.get("stable_id") or
             (r["canon"], r["clause"], r.get("version_track")))
-        mapped_keys = {book_provision_key(r) for r in provision_map_rows if r.get("mapping_id")}
+        mapped_keys = {book_provision_key(r) for r in statutory_rows if r.get("mapping_id")}
         eligible_keys = {provision_key(p) for p in eligible}
         by_book[str(book)] = {"eligible_completed_provisions": len(eligible),
             "provisions_with_rule_mapping": len(mapped_keys),
             "unmapped_eligible_provisions": len(eligible_keys - mapped_keys),
             "unlinked_eligible_provisions": sum(r["status"] == "no_linked_declaration" for r in provision_map_rows),
-            "provisions_with_definition_mapping": len({book_provision_key(r) for r in provision_map_rows
+            "provisions_with_definition_mapping": len({book_provision_key(r) for r in statutory_rows
                 if r.get("mapping_id") and r.get("mapping_role") == "definition"}),
-            "provisions_with_theorem_mapping": len({book_provision_key(r) for r in provision_map_rows
+            "provisions_with_theorem_mapping": len({book_provision_key(r) for r in statutory_rows
                 if r.get("mapping_id") and r.get("mapping_role") == "source_theorem_rule_schema"}),
-            "provision_declaration_mappings": sum(1 for r in provision_map_rows if r.get("mapping_id")),
-            "solver_checked_provision_declaration_rows": sum(1 for r in provision_map_rows if r["status"] == "compiled_and_sat_checked"),
+            "provision_declaration_mappings": sum(1 for r in statutory_rows if r.get("mapping_id")),
+            "supplementary_authority_declaration_mappings": sum(1 for r in provision_map_rows
+                if r.get("mapping_id") and r.get("supplementary_authority_effect_id")),
+            "solver_checked_provision_declaration_rows": sum(1 for r in statutory_rows if r["status"] == "compiled_and_sat_checked"),
+            "supplementary_authority_solver_checked_rows": sum(1 for r in provision_map_rows
+                if r["status"] == "compiled_and_sat_checked" and r.get("supplementary_authority_effect_id")),
             "proof_candidates": sum(1 for m in certs if any(x["book"] == book for x in m["provision_refs"])),
             "numeric_threshold_definition_mappings": sum("numeric_threshold" in m["logical_features"] for m in book_mappings)}
     result = {"method": "Lean-environment definition and theorem-type extraction plus strict structural templates",
@@ -781,6 +832,7 @@ def build_mappings(*, compile_solver: bool = True) -> dict:
             "numeric_threshold_definition_mappings": sum("numeric_threshold" in m["logical_features"] for m in mappings),
             "eligible_completed_provisions": sum(v["eligible_completed_provisions"] for v in by_book.values()),
             "provisions_with_rule_mapping": sum(v["provisions_with_rule_mapping"] for v in by_book.values()),
+            "supplementary_authority_declaration_mappings": sum(v["supplementary_authority_declaration_mappings"] for v in by_book.values()),
             "unmapped_eligible_provisions": sum(v["unmapped_eligible_provisions"] for v in by_book.values()),
             "unlinked_eligible_provisions": sum(v["unlinked_eligible_provisions"] for v in by_book.values()),
             "per_book": by_book,

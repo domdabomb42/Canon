@@ -6,6 +6,27 @@ from research.stage8 import engine
 
 
 class Stage8EngineTests(unittest.TestCase):
+    def test_supplementary_authority_mapping_is_source_specific_and_single_anchor(self):
+        from research.stage8.mapping import provision_declarations, supplementary_link, supplementary_source_reference
+        from hashlib import sha256
+        module = "CanonLaw.Stage4.ReligiousDismissal"
+        file = "CanonLaw/Stage4/ReligiousDismissal.lean"
+        primary, supplemental = module + ".PrimaryRule", module + ".SupplementalRule"
+        provision = {"lean_module": module, "lean_declarations": [primary],
+            "supplementary_authority_declarations": [supplemental],
+            "supplementary_authority_effect_id": "rescript_699_2026", "supplementary_authority_mapping_anchor": True}
+        by_file = {(file, name.rsplit(".", 1)[-1]): [{"kind": "def", "name": name}]
+                   for name in (primary, supplemental)}
+        self.assertEqual(set(provision_declarations(provision, by_file)), {primary, supplemental})
+        archive = {**provision, "supplementary_authority_mapping_anchor": False}
+        self.assertEqual(provision_declarations(archive, by_file), [primary])
+        self.assertEqual(supplementary_link(provision, primary), {})
+        self.assertEqual(supplementary_link(provision, supplemental)["supplementary_authority_effect_id"], "rescript_699_2026")
+        source = supplementary_source_reference("rescript_699_2026")
+        self.assertIn("Superior maior monasterii", source["latin_text"])
+        self.assertEqual(sha256(source["latin_text"].encode("utf-8")).hexdigest(), source["source_witness"]["clause_text_sha256"])
+        self.assertEqual(source["legislative_applicability"], "not_certified")
+
     def test_legislative_unknowns_are_distinct_from_explicit_negative_evidence(self):
         from research.stage8.legislative_certification import _field_evidence, _applicability_blockers, _source_witness_complete
         missing = _field_evidence({}, "fully_integrated")

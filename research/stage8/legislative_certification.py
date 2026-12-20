@@ -43,7 +43,7 @@ def certify() -> dict:
     mappings = json.loads((RESULTS / "definition-mappings.json").read_text(encoding="utf-8"))
     linked: dict[str, list[dict]] = defaultdict(list)
     for mapping in mappings.get("provision_mappings", []):
-        if mapping.get("status") != "compiled_and_sat_checked":
+        if mapping.get("status") != "compiled_and_sat_checked" or mapping.get("supplementary_authority_effect_id"):
             continue
         stable_id = mapping.get("stable_id") or (
             f"CIC:{mapping['canon']}:{mapping['clause']}@reconciled"

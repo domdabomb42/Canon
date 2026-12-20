@@ -72,11 +72,10 @@ def verify_source(identifier:str,url:str,source:dict,offline:bool):
     if hashlib.sha256(path.read_bytes()).hexdigest()!=source['sha256']:
         raise ValueError(f'Cached instrument differs from lock: {identifier}')
 
-def verify_nontextual_source_witnesses(effect: dict, offline: bool = True) -> bool:
+def reconstruct_nontextual_source_witnesses(effect: dict, offline: bool = True) -> list[dict]:
     """Reconstruct exact source slices for supplementary authority instruments."""
     witnesses = effect.get('source_witnesses', [])
-    if not witnesses:
-        return False
+    reconstructed = []
     for witness in witnesses:
         if not witness.get('slices'):
             raise ValueError(f"Missing supplementary source slices: {witness['id']}")
@@ -86,13 +85,21 @@ def verify_nontextual_source_witnesses(effect: dict, offline: bool = True) -> bo
             raise ValueError(f"Supplementary source cache path differs: {witness['id']}")
         soup = BeautifulSoup(path.read_bytes().decode(witness['encoding']), 'html.parser')
         blocks = [normalize(block.get_text(' ', strip=True)) for block in soup.select(witness['block_selector'])]
+        slices = []
         for span in witness['slices']:
             index, start, end = span['paragraph_index'], span['start'], span['end']
             if not 0 <= index < len(blocks) or not 0 <= start < end <= len(blocks[index]):
                 raise ValueError(f"Invalid supplementary source coordinates: {witness['id']}")
-            if hashlib.sha256(blocks[index][start:end].encode('utf-8')).hexdigest() != span['sha256']:
+            text = blocks[index][start:end]
+            if hashlib.sha256(text.encode('utf-8')).hexdigest() != span['sha256']:
                 raise ValueError(f"Supplementary source slice hash mismatch: {witness['id']}")
-    return True
+            slices.append({**span, 'text': text})
+        reconstructed.append({**witness, 'slices': slices})
+    return reconstructed
+
+
+def verify_nontextual_source_witnesses(effect: dict, offline: bool = True) -> bool:
+    return bool(reconstruct_nontextual_source_witnesses(effect, offline))
 
 
 def build(offline:bool=False):

@@ -141,7 +141,8 @@ def run() -> dict:
     def provision_key(row):
         return (row.get("stage8_book", row.get("book")), row.get("stable_id") or
                 (row.get("canon"), row.get("clause"), row.get("version_track")))
-    mapped_provisions = {provision_key(row) for row in rows if row.get("mapping_id")}
+    mapped_provisions = {provision_key(row) for row in rows
+                         if row.get("mapping_id") and not row.get("supplementary_authority_effect_id")}
     blocked = []
     for provision in all_provisions():
         key = provision_key(provision)

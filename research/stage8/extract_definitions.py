@@ -61,7 +61,7 @@ def generate_source() -> tuple[Path, list[dict]]:
         "export_reason": "not among extracted Prop-valued Stage4 definitions or linked source theorem types"}
         for n in sorted(missing_names)]
     stage4_theorem_set = {d["name"] for d in decls if d["kind"] == "theorem"}
-    from mapping import all_provisions, provision_declarations
+    from mapping import all_provisions, provision_declarations, all_claimed_declarations
     by_file_short = {}
     by_short = {}
     for d in decls:
@@ -76,7 +76,7 @@ def generate_source() -> tuple[Path, list[dict]]:
     for p in stage4_candidates:
         for name in provision_declarations(p, by_file_short, include_theorems=True, by_short=by_short):
             if name in stage4_theorem_set: stage4_theorem_names.add(name)
-        for claim in p.get("lean_declarations", []):
+        for claim in all_claimed_declarations(p):
             if claim.rsplit(".", 1)[0] in inductive_names:
                 stage4_constructor_names.add(claim)
     stage4_theorem_names.update(stage4_constructor_names)
