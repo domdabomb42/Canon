@@ -200056,7 +200056,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1348_acquittal_does_not_itself_establish_guilt"
+            "CanonLaw.Stage4.PenalLaw.canon1348_acquittal_does_not_itself_establish_guilt",
+            "CanonLaw.Stage4.PenalLaw.canon1348_penal_remedy_requires_warranting_circumstances",
+            "CanonLaw.Stage4.PenalLaw.canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200103,7 +200105,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1348_acquittal_does_not_itself_establish_guilt"
+            "CanonLaw.Stage4.PenalLaw.canon1348_acquittal_does_not_itself_establish_guilt",
+            "CanonLaw.Stage4.PenalLaw.canon1348_penal_remedy_requires_warranting_circumstances",
+            "CanonLaw.Stage4.PenalLaw.canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200205,8 +200209,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1349_2021_proportionate_nonperpetual_selection_meets_screen",
+            "CanonLaw.Stage4.PenalLaw.canon1349_2021_requires_both_proportionality_parameters",
             "CanonLaw.Stage4.PenalLaw.canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_indeterminate_case",
-            "CanonLaw.Stage4.PenalLaw.canon1349_indeterminate_harsher_penalty_needs_absolute_gravity",
             "CanonLaw.Stage4.PenalLaw.canon1349_prohibits_perpetual_penalty_selection"
           ],
           "stage4_formalization_status": "complete",
@@ -200259,7 +200264,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1349_1983_graver_indeterminate_penalty_needs_whole_gravity"
+            "CanonLaw.Stage4.PenalLaw.canon1349_1983_graver_indeterminate_penalty_needs_whole_gravity",
+            "CanonLaw.Stage4.PenalLaw.canon1349_1983_nonperpetual_ordinary_or_gravity_required_selection_meets_screen",
+            "CanonLaw.Stage4.PenalLaw.canon1349_1983_perpetual_penalty_never_selected_on_this_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200364,6 +200371,7 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1350p1_dismissal_is_outside_the_general_support_protection",
+            "CanonLaw.Stage4.PenalLaw.canon1350p1_no_required_means_may_be_lost_under_safeguard",
             "CanonLaw.Stage4.PenalLaw.canon1350p1_penalty_except_dismissal_protects_necessary_sustenance"
           ],
           "stage4_formalization_status": "complete",
@@ -200395,20 +200403,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 10,
-                "start": 871,
-                "end": 1069,
-                "text_sha256": "cf8ecc43b06c650987d6a39a7225724a8cfde9048dc0edb8175205dfea9a8fb0",
-                "registered_slice_sha256": "74d4210b975111af66b4bb671cd49a37061268f07c4a3707484adcf6d9e00b31"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 871,
+            "end": 1068,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "cf8ecc43b06c650987d6a39a7225724a8cfde9048dc0edb8175205dfea9a8fb0",
+            "text_sha256": "7aa480469bef5ad41a10bb91ed7ccfb7aee1f2d82b14634f12bb7a4146f93ed1",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -200446,6 +200447,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1350p2_2021_best_feasible_nonconferral_care_meets_local_screen",
+            "CanonLaw.Stage4.PenalLaw.canon1350p2_2021_prohibited_conferral_no_this_care_screen",
             "CanonLaw.Stage4.PenalLaw.canon1350p2_ordinary_provides_for_needy_dismissed_cleric"
           ],
           "stage4_formalization_status": "complete",
@@ -200497,7 +200500,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1350p1_1983_nondismissal_penalty_protects_clerical_sustenance"
+            "CanonLaw.Stage4.PenalLaw.canon1350p1_1983_nondismissal_penalty_protects_clerical_sustenance",
+            "CanonLaw.Stage4.PenalLaw.canon1350p1_dismissal_is_outside_the_general_support_protection",
+            "CanonLaw.Stage4.PenalLaw.canon1350p1_no_required_means_may_be_lost_under_safeguard"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200545,6 +200550,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1350p2_1983_best_possible_care_proposal_meets_local_screen",
             "CanonLaw.Stage4.PenalLaw.canon1350p2_1983_need_creates_care_duty_without_assuming_provision"
           ],
           "stage4_formalization_status": "complete",
@@ -200648,6 +200654,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1351_2021_declaring_authority_right_ceasing_does_not_end_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1351_2021_penalty_binds_at_place_without_applicable_exception",
             "CanonLaw.Stage4.PenalLaw.canon1351_express_legal_exception_blocks_continuity_rule",
             "CanonLaw.Stage4.PenalLaw.canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise"
           ],
@@ -200701,7 +200709,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1351_1983_penalty_binds_everywhere_after_authority_ceases"
+            "CanonLaw.Stage4.PenalLaw.canon1351_1983_authoritys_right_ending_does_not_end_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1351_1983_penalty_binds_everywhere_after_authority_ceases",
+            "CanonLaw.Stage4.PenalLaw.canon1351_express_legal_exception_blocks_continuity_rule"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200801,7 +200811,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1352p1_danger_of_death_suspends_sacramental_prohibition"
+            "CanonLaw.Stage4.PenalLaw.canon1352p1_danger_of_death_suspends_sacramental_prohibition",
+            "CanonLaw.Stage4.PenalLaw.canon1352p1_no_current_danger_no_suspension_under_this_clause"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200882,6 +200893,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1352p2_2021_current_local_risk_suspends_affected_observance",
+            "CanonLaw.Stage4.PenalLaw.canon1352p2_2021_partial_suspension_does_not_establish_whole",
             "CanonLaw.Stage4.PenalLaw.canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension"
           ],
           "stage4_formalization_status": "complete",
@@ -200929,7 +200942,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1352p1_1983_danger_of_death_suspends_sacrament_prohibition"
+            "CanonLaw.Stage4.PenalLaw.canon1352p1_1983_danger_of_death_suspends_sacrament_prohibition",
+            "CanonLaw.Stage4.PenalLaw.canon1352p1_no_current_danger_no_suspension_under_this_clause"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -200976,7 +200990,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1352p2_1983_undeclared_nonnotorious_penalty_suspends_only_for_risk"
+            "CanonLaw.Stage4.PenalLaw.canon1352p2_1983_undeclared_nonnotorious_penalty_suspends_only_for_risk",
+            "CanonLaw.Stage4.PenalLaw.canon1352p2_1983_whole_suspension_requires_every_component",
+            "CanonLaw.Stage4.PenalLaw.canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -201122,6 +201138,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1353_filed_appeal_or_recourse_suspends_execution",
             "CanonLaw.Stage4.PenalLaw.canon1353_no_appeal_means_no_suspensive_effect_under_this_rule"
           ],
           "stage4_formalization_status": "complete",
@@ -201227,6 +201244,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1354p1_2021_same_norm_dispensation_or_exemption_establishes_competence",
             "CanonLaw.Stage4.PenalLaw.canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence"
           ],
           "stage4_formalization_status": "complete",
@@ -201310,6 +201328,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1354p2_2021_actual_grant_establishes_additional_competence",
+            "CanonLaw.Stage4.PenalLaw.canon1354p2_2021_constituting_norm_can_grant_remission_power",
             "CanonLaw.Stage4.PenalLaw.canon1354p2_without_specific_law_or_precept_empowerment_no_competence"
           ],
           "stage4_formalization_status": "complete",
@@ -201391,6 +201411,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1354p3_2021_qualified_strict_scope_respects_reservation",
+            "CanonLaw.Stage4.PenalLaw.canon1354p3_no_extra_case_under_respected_strict_interpretation",
             "CanonLaw.Stage4.PenalLaw.canon1354p3_reservation_must_be_interpreted_strictly"
           ],
           "stage4_formalization_status": "complete",
@@ -201445,7 +201467,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1354p1_1983_dispensation_or_exemption_is_additional_remission_power"
+            "CanonLaw.Stage4.PenalLaw.canon1354p1_1983_dispensation_or_exemption_is_additional_remission_power",
+            "CanonLaw.Stage4.PenalLaw.canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -201494,7 +201517,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1354p2_1983_law_or_precept_can_grant_other_remission_power"
+            "CanonLaw.Stage4.PenalLaw.canon1354p2_1983_actual_grant_establishes_additional_competence",
+            "CanonLaw.Stage4.PenalLaw.canon1354p2_1983_law_or_precept_can_grant_other_remission_power",
+            "CanonLaw.Stage4.PenalLaw.canon1354p2_without_specific_law_or_precept_empowerment_no_competence"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -201516,13 +201541,13 @@
           "source": {
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-            "source_text_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+            "source_text_sha256": "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141",
             "english_url": null,
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "pinned_1983_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
+          "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
           "translation_span": null,
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
@@ -201530,7 +201555,7 @@
             "end": 19313
           },
           "legislative_version": null,
-          "latin_excerpt_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+          "latin_excerpt_sha256": "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141",
           "latin_text_present": true,
           "english_witness_text_present": false,
           "english_text_present": false,
@@ -201541,7 +201566,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1354p3_1983_reserved_remission_requires_strict_interpretation"
+            "CanonLaw.Stage4.PenalLaw.canon1354p3_1983_qualified_matching_strict_scope_respects_reservation",
+            "CanonLaw.Stage4.PenalLaw.canon1354p3_1983_reserved_remission_requires_strict_interpretation",
+            "CanonLaw.Stage4.PenalLaw.canon1354p3_no_extra_case_under_respected_strict_interpretation"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -201554,8 +201581,66 @@
           "unresolved_applicability": [
             "english_translation_unavailable",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
-          ]
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
+          ],
+          "historical_editorial_source_correction": {
+            "ocr_normalized_clause_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+            "replacement_from": "reservaverit.,",
+            "replacement_to": "reservaverit,",
+            "correction_method": "editorial_punctuation_normalization",
+            "raw_observed_reading": "reservaverit.,",
+            "normalized_reading": "reservaverit,",
+            "printed_edition_corroboration": {
+              "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+              "publisher": "Libreria Editrice Vaticana",
+              "publication_year": 1983,
+              "isbn": [
+                "88-209-1418-2",
+                "88-209-1419-0"
+              ],
+              "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+              "title_page": {
+                "leaf_number": 4,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+                "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+              },
+              "colophon_page": {
+                "leaf_number": 5,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+                "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+              },
+              "agent_visual_collation_complete": true,
+              "independent_review_pending": true,
+              "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+              "clause_page": {
+                "printed_page": 235,
+                "leaf_number": 266,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n266.jpg",
+                "image_sha256": "f3afd48c0d0ee3569c0ca9ae40f8d82cbe2e2191c7be8775d64fc70893956cb6",
+                "image_dimensions_px": [
+                  1500,
+                  2300
+                ],
+                "clause_crop_xyxy_px": [
+                  140,
+                  1990,
+                  1380,
+                  2110
+                ]
+              },
+              "observed_corrected_reading": "reservaverit,"
+            },
+            "rendered_pdf_page_zero_based": 265,
+            "original_print_verified": false,
+            "independent_review_pending": true,
+            "corroborating_witnesses": [
+              "https://www.canonlaw.info/1983vatorig.htm",
+              "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+            ],
+            "qualification": "The pinned OCR-retypeset AAS PDF visibly reads reservaverit., matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 235 visibly reads reservaverit,. Removing the anomalous period has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+          }
         }
       ],
       "mechanically_assessed": true,
@@ -201568,7 +201653,9 @@
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
-        "precedence_or_conflict_requires_case_review"
+        "precedence_or_conflict_requires_case_review",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
@@ -201641,8 +201728,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
-            "CanonLaw.Stage4.PenalLaw.canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1355_reserved_penalty_excludes_remission_under_this_rule",
+            "CanonLaw.Stage4.PenalLaw.canon1355p1_2021_each_listed_route_needs_common_scope",
+            "CanonLaw.Stage4.PenalLaw.canon1355p1_2021_exact_mode_stage_law_and_no_reservation_establish_scope"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -201900,7 +201988,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession"
+            "CanonLaw.Stage4.PenalLaw.canon1355_reserved_penalty_excludes_remission_under_this_rule",
+            "CanonLaw.Stage4.PenalLaw.canon1355p2_2021_each_listed_route_needs_undeclared_automatic_scope",
+            "CanonLaw.Stage4.PenalLaw.canon1355p2_2021_undeclared_automatic_law_penalty_unreserved_scope"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -202196,6 +202286,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1355p1_1983_law_and_actual_stage_and_no_apostolic_reservation_establish_scope",
             "CanonLaw.Stage4.PenalLaw.canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route"
           ],
           "stage4_formalization_status": "complete",
@@ -202244,7 +202335,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route",
-            "CanonLaw.Stage4.PenalLaw.canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+            "CanonLaw.Stage4.PenalLaw.canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
+            "CanonLaw.Stage4.PenalLaw.canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -202457,6 +202549,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1356p1_actual_nonapostolic_precept_penalty_establishes_parent_scope",
             "CanonLaw.Stage4.PenalLaw.canon1356p1_apostolic_see_precept_is_outside_these_remission_powers"
           ],
           "stage4_formalization_status": "complete",
@@ -202790,6 +202883,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1356p2_actual_eligible_person_consulted_before_remission",
             "CanonLaw.Stage4.PenalLaw.canon1356p2_consultation_or_extraordinary_impossibility_is_required",
             "CanonLaw.Stage4.PenalLaw.canon1356p2_extraordinary_impossibility_satisfies_consultation_gate"
           ],
@@ -202839,6 +202933,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1356p1_1983_actual_precept_penalty_and_nonapostolic_author_establish_scope",
             "CanonLaw.Stage4.PenalLaw.canon1356p1_1983_apostolic_precept_excludes_both_listed_routes"
           ],
           "stage4_formalization_status": "complete",
@@ -202861,13 +202956,13 @@
           "source": {
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-            "source_text_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+            "source_text_sha256": "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
             "english_url": null,
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "pinned_1983_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
+          "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
           "translation_span": null,
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
@@ -202875,7 +202970,7 @@
             "end": 20222
           },
           "legislative_version": null,
-          "latin_excerpt_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+          "latin_excerpt_sha256": "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
           "latin_text_present": true,
           "english_witness_text_present": false,
           "english_text_present": false,
@@ -202904,8 +202999,66 @@
             "english_translation_unavailable",
             "english_witness_status_requires_review",
             "jurisdiction_requires_case_review",
-            "legislative_history_and_effective_scope_unverified"
-          ]
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
+          ],
+          "historical_editorial_source_correction": {
+            "ocr_normalized_clause_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+            "replacement_from": "Ordinarius'",
+            "replacement_to": "Ordinarius",
+            "correction_method": "editorial_punctuation_normalization",
+            "raw_observed_reading": "Ordinarius'",
+            "normalized_reading": "Ordinarius",
+            "printed_edition_corroboration": {
+              "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+              "publisher": "Libreria Editrice Vaticana",
+              "publication_year": 1983,
+              "isbn": [
+                "88-209-1418-2",
+                "88-209-1419-0"
+              ],
+              "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+              "title_page": {
+                "leaf_number": 4,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+                "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+              },
+              "colophon_page": {
+                "leaf_number": 5,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+                "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+              },
+              "agent_visual_collation_complete": true,
+              "independent_review_pending": true,
+              "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+              "clause_page": {
+                "printed_page": 236,
+                "leaf_number": 267,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n267.jpg",
+                "image_sha256": "2c025baf0ec812b04b2da6bebdcd98515cab7fa4ed896e6e6f36625e07a1e473",
+                "image_dimensions_px": [
+                  1500,
+                  2300
+                ],
+                "clause_crop_xyxy_px": [
+                  220,
+                  860,
+                  1210,
+                  925
+                ]
+              },
+              "observed_corrected_reading": "Ordinarius"
+            },
+            "rendered_pdf_page_zero_based": 266,
+            "original_print_verified": false,
+            "independent_review_pending": true,
+            "corroborating_witnesses": [
+              "https://www.canonlaw.info/1983vatorig.htm",
+              "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+            ],
+            "qualification": "The pinned OCR-retypeset AAS PDF visibly reads Ordinarius'. Distinct 1983 Libreria Editrice Vaticana printed edition p. 236 visibly reads Ordinarius without apostrophe. Removing the anomalous apostrophe has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+          }
         },
         {
           "provision": "p1i2",
@@ -202989,6 +203142,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1356p2_1983_actual_author_consulted_before_remission",
+            "CanonLaw.Stage4.PenalLaw.canon1356p2_1983_extraordinary_circumstances_cause_impossibility",
             "CanonLaw.Stage4.PenalLaw.canon1356p2_1983_no_author_consultation_needs_extraordinary_impossibility"
           ],
           "stage4_formalization_status": "complete",
@@ -203017,7 +203172,9 @@
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "jurisdiction_requires_case_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
@@ -203128,20 +203285,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 11,
-                "start": 1733,
-                "end": 2232,
-                "text_sha256": "b051f624041a1f4aec6fff08b9a225db04344ed3918ec975d04f0daa88841665",
-                "registered_slice_sha256": "89fb4b300028fa3bfa22676b8cb1a14db1725b91165ce71680d651e5021b966f"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 1733,
+            "end": 2231,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "b051f624041a1f4aec6fff08b9a225db04344ed3918ec975d04f0daa88841665",
+            "text_sha256": "6e28afd23fe9de03ee51b6581a2745ff4c1c9fde0f862f74c39c856effca041a",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -203186,7 +203336,10 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1357p2_2021_remission_creates_referral_duty"
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_2021_remission_creates_referral_duty",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_anonymous_recourse_via_confessor_is_permitted",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_failure_to_refer_within_month_fails_referral_burden",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_urgent_repair_extent_requires_imposition"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -203320,7 +203473,11 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict"
+            "CanonLaw.Stage4.PenalLaw.canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict",
+            "CanonLaw.Stage4.PenalLaw.canon1357p1_declared_censure_cannot_use_undeclared_confessional_remission_route",
+            "CanonLaw.Stage4.PenalLaw.canon1357p1_suspension_has_no_confessional_exception_route",
+            "CanonLaw.Stage4.PenalLaw.canon1357p1_undeclared_excommunication_with_faculty_and_hardship_permits_remission",
+            "CanonLaw.Stage4.PenalLaw.canon1357p1_undeclared_interdict_with_faculty_and_hardship_permits_remission"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -203375,7 +203532,10 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1357p2_1983_remission_creates_referral_duty"
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_1983_remission_creates_referral_duty",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_anonymous_recourse_via_confessor_is_permitted",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_failure_to_refer_within_month_fails_referral_burden",
+            "CanonLaw.Stage4.PenalLaw.canon1357p2_urgent_repair_extent_requires_imposition"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -203672,7 +203832,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1358p1_1983_departure_creates_non_denial_duty"
+            "CanonLaw.Stage4.PenalLaw.canon1358p1_1983_departure_creates_non_denial_duty",
+            "CanonLaw.Stage4.PenalLaw.canon1358p1_1983_mismatched_contumacy_cannot_establish_remission_condition"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -279201,6 +279362,16 @@
       "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
       "prior_latin_excerpt_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
       "corrected_latin_excerpt_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386"
+    },
+    {
+      "stable_id": "CIC:1354:p3@1983-aas-85cd71a9fcf1",
+      "prior_latin_excerpt_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+      "corrected_latin_excerpt_sha256": "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141"
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
+      "prior_latin_excerpt_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+      "corrected_latin_excerpt_sha256": "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee"
     }
   ],
   "source_inventory_reassessment": {
@@ -279860,6 +280031,128 @@
         "qualification": "The pinned OCR-retypeset AAS PDF visibly reads alitfer, agreeing with extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 234 visibly reads aliter, independently collated by the coordinator from the exact image hash and crop recorded here. The revised authoritative Latin text also reads aliter. The normalized reading is independently corroborated; the original AAS physical print remains unverified, and the source distinction is preserved."
       },
       "independent_review_pending": false
+    },
+    {
+      "stable_id": "CIC:1354:p3@1983-aas-85cd71a9fcf1",
+      "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+      "editorial_correction": {
+        "ocr_normalized_clause_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+        "replacement_from": "reservaverit.,",
+        "replacement_to": "reservaverit,",
+        "correction_method": "editorial_punctuation_normalization",
+        "raw_observed_reading": "reservaverit.,",
+        "normalized_reading": "reservaverit,",
+        "printed_edition_corroboration": {
+          "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+          "publisher": "Libreria Editrice Vaticana",
+          "publication_year": 1983,
+          "isbn": [
+            "88-209-1418-2",
+            "88-209-1419-0"
+          ],
+          "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+          "title_page": {
+            "leaf_number": 4,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+            "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+          },
+          "colophon_page": {
+            "leaf_number": 5,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+            "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+          },
+          "agent_visual_collation_complete": true,
+          "independent_review_pending": true,
+          "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+          "clause_page": {
+            "printed_page": 235,
+            "leaf_number": 266,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n266.jpg",
+            "image_sha256": "f3afd48c0d0ee3569c0ca9ae40f8d82cbe2e2191c7be8775d64fc70893956cb6",
+            "image_dimensions_px": [
+              1500,
+              2300
+            ],
+            "clause_crop_xyxy_px": [
+              140,
+              1990,
+              1380,
+              2110
+            ]
+          },
+          "observed_corrected_reading": "reservaverit,"
+        },
+        "rendered_pdf_page_zero_based": 265,
+        "original_print_verified": false,
+        "independent_review_pending": true,
+        "corroborating_witnesses": [
+          "https://www.canonlaw.info/1983vatorig.htm",
+          "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+        ],
+        "qualification": "The pinned OCR-retypeset AAS PDF visibly reads reservaverit., matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 235 visibly reads reservaverit,. Removing the anomalous period has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+      },
+      "independent_review_pending": true
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
+      "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+      "editorial_correction": {
+        "ocr_normalized_clause_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+        "replacement_from": "Ordinarius'",
+        "replacement_to": "Ordinarius",
+        "correction_method": "editorial_punctuation_normalization",
+        "raw_observed_reading": "Ordinarius'",
+        "normalized_reading": "Ordinarius",
+        "printed_edition_corroboration": {
+          "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+          "publisher": "Libreria Editrice Vaticana",
+          "publication_year": 1983,
+          "isbn": [
+            "88-209-1418-2",
+            "88-209-1419-0"
+          ],
+          "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+          "title_page": {
+            "leaf_number": 4,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+            "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+          },
+          "colophon_page": {
+            "leaf_number": 5,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+            "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+          },
+          "agent_visual_collation_complete": true,
+          "independent_review_pending": true,
+          "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+          "clause_page": {
+            "printed_page": 236,
+            "leaf_number": 267,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n267.jpg",
+            "image_sha256": "2c025baf0ec812b04b2da6bebdcd98515cab7fa4ed896e6e6f36625e07a1e473",
+            "image_dimensions_px": [
+              1500,
+              2300
+            ],
+            "clause_crop_xyxy_px": [
+              220,
+              860,
+              1210,
+              925
+            ]
+          },
+          "observed_corrected_reading": "Ordinarius"
+        },
+        "rendered_pdf_page_zero_based": 266,
+        "original_print_verified": false,
+        "independent_review_pending": true,
+        "corroborating_witnesses": [
+          "https://www.canonlaw.info/1983vatorig.htm",
+          "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+        ],
+        "qualification": "The pinned OCR-retypeset AAS PDF visibly reads Ordinarius'. Distinct 1983 Libreria Editrice Vaticana printed edition p. 236 visibly reads Ordinarius without apostrophe. Removing the anomalous apostrophe has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+      },
+      "independent_review_pending": true
     }
   ]
 }

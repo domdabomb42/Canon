@@ -20906,6 +20906,59 @@
     "verification_output": "'worker1_c183p2_admission_without_notice_has_duty_but_no_loss_effect' does not depend on any axioms\n'worker1_c183p2_timely_refusal_is_response_not_silence' does not depend on any axioms\n'worker1_c183p2_eight_useful_days_still_open_no_ineffectiveness' does not depend on any axioms\n'worker1_c183p2_elapsed_complete_silence_no_effect' does not depend on any axioms\n'worker1_c183p2_repeat_notice_cannot_reset_response_clock' does not depend on any axioms\n'worker1_c183p2_wrong_presider_response_no_timely_acceptance' does not depend on any axioms\n"
   },
   {
+    "worker": 1,
+    "stable_id": "CIC:183:p3@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c183p3-immediate-office-effect-of-first-timely-operative-admission-acceptance",
+    "semantic_comparison": "Latin accepting admitted postulation gives office in full right immediately; English conforms. Prior FullOfficeByCanon183p3 combined existence of some timely acceptance with independently selected response tuple time, no same actual result or admission identity and no lawful office title/operative admission condition. Revised exact actual first timely acceptance act of same admitted postulation, communicated to original president after first actual received notice under c183 §2 and c177 §1 response procedure. Complete response survey and earliest actual timely acceptance prevent a duplicate later response being counted as a fresh acquisition. Independent legal canonical office postulation title and operative admission covering same impediment/candidate/office at the acceptance instant (including required dispensation as legal evidence, not invented separate act) prevent mere notification or pending/expired legal admission from creating office. Full-right effect immediately at exact acceptance, no later confirmation requirement introduced. Other office title, actual possession or continuing legal status not inferred.",
+    "boundary_case": "Actual timely acceptance of operative admitted canonical office postulation effects full-right acquisition at acceptance instant. Mere admission or notification without acceptance has no such effect; a response before deadline for another admission cannot establish title here. A second later duplicate acceptance cannot newly confer full office. Inoperative admission, unresolved impediment or non-office postulation cannot qualify. Acceptance after response clock elapsed cannot reconstruct timely route.",
+    "regression": "open CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p3_first_timely_same_admission_acceptance_immediately_full_office\n    (c : PostulationCase) admission act time\n    (first : FirstTimelyAcceptanceByCanon183p3 c admission act time)\n    (title : AdmittedOfficePostulationTitleByCanon183p3 c admission time) :\n    FullOfficeByCanon183p3 c time :=\n  admitted_postulation_accepted_on_time_confers_full_office c time admission act first title\n#print axioms worker1_c183p3_first_timely_same_admission_acceptance_immediately_full_office\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p3_admitted_notified_without_acceptance_no_full_office\n    (c : PostulationCase) time (_notified : AdmittedAndNotifiedByCanon183p2 c)\n    (none : ¬ TimelyAcceptanceByCanon183p2 c) :\n    ¬ FullOfficeByCanon183p3 c time := by\n  intro acquired\n  cases acquired with\n  | accepted admission act first _ => exact none ⟨admission,act,time,first.1⟩\n#print axioms worker1_c183p3_admitted_notified_without_acceptance_no_full_office\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p3_inoperative_admission_cannot_confer_office\n    (c : PostulationCase) time\n    (none : ∀ admission, ¬ c.admissionOperativeAt admission c.postulationAct c.impediment c.office c.candidate time) :\n    ¬ FullOfficeByCanon183p3 c time := by\n  intro acquired\n  cases acquired with\n  | accepted admission _ _ title => exact none admission title.2\n#print axioms worker1_c183p3_inoperative_admission_cannot_confer_office\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p3_earlier_timely_acceptance_blocks_second_acquisition\n    (c : PostulationCase) admission act earlier later\n    (acceptedEarlier : TimelyPostulationResponseActByCanon183p2 c admission act .accepts earlier)\n    (before : earlier.tick < later.tick) : ¬ FullOfficeByCanon183p3 c later := by\n  intro acquired\n  cases acquired with\n  | accepted _ _ first _ => exact (Nat.not_le_of_gt before) (first.2.2 admission act earlier acceptedEarlier)\n#print axioms worker1_c183p3_earlier_timely_acceptance_blocks_second_acquisition\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p3_nonoffice_postulation_not_canonical_provision\n    (c : PostulationCase) time\n    (notOffice : ¬ c.canonicalOfficePostulation c.postulationAct c.election.event.id c.office c.candidate) :\n    ¬ FullOfficeByCanon183p3 c time := by\n  intro acquired\n  cases acquired with\n  | accepted _ _ _ title => exact notOffice title.1\n#print axioms worker1_c183p3_nonoffice_postulation_not_canonical_provision",
+    "canon": 183,
+    "clause": "p3",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PostulationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PostulationProcedure.FullOfficeByCanon183p3",
+      "CanonLaw.Stage4.PostulationProcedure.admitted_postulation_accepted_on_time_confers_full_office"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 58720,
+        "end": 59023
+      },
+      "exact_span": "Can. 183 — § 1. Non admissa ab auctoritate competenti postulatione, ius eligendi ad collegium vel coetum redit. § 2. Quod si postulatio admissa fuerit, id significetur postulato, qui respondere debet ad normam can. 177, § 1. § 3. Qui admissam postulationem acceptat, pleno iure statim officium obtinet. ",
+      "text": "Qui admissam postulationem acceptat, pleno iure statim officium obtinet."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 14963,
+        "end": 15364
+      },
+      "exact_span": "Can. 183 §1. If a postulation has not been admitted by the competent authority, the right of electing reverts to the college or group. §2. If a postulation has been admitted, however, this is to be made known to the person postulated, who must respond according to the norm of can. 177, §1. §3. A person who accepts a postulation which has been admitted acquires the office in full right immediately. ",
+      "text": "A person who accepts a postulation which has been admitted acquires the office in full right immediately."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T23:03:03.818698+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c183p3_first_timely_same_admission_acceptance_immediately_full_office' does not depend on any axioms\n'worker1_c183p3_admitted_notified_without_acceptance_no_full_office' does not depend on any axioms\n'worker1_c183p3_inoperative_admission_cannot_confer_office' does not depend on any axioms\n'worker1_c183p3_earlier_timely_acceptance_blocks_second_acquisition' does not depend on any axioms\n'worker1_c183p3_nonoffice_postulation_not_canonical_provision' does not depend on any axioms\n"
+  },
+  {
     "worker": 2,
     "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
     "meaning": "Admission is invalid for someone currently bound by a sacred bond to an institute of consecrated life or already incorporated in a society of apostolic life, subject to preservation of canon 684. Both branches independently trigger the rule, with the transfer context affecting its application.",
@@ -29032,5 +29085,121 @@
     },
     "post_repair_english_text": "Whenever the offender had only an imperfect use of reason, or committed the offence out of necessity or grave fear or in the heat of passion or, without prejudice to the provision of can. 1326 § 1 n. 4, with a mind disturbed by drunkenness or a similar cause, the judge can refrain from inflicting any punishment if he considers that the person’s reform may be better accomplished in some other way; the offender, however, must be punished if there is no other way to provide for the restoration of justice and the repair of any scandal that may have been caused.",
     "post_repair_source_mapping_verification": "Regenerated version-specific Book VI clause mapping, exact Latin clause hash and, when available, exact registered English hash/slice or alternate extraction verified. Source applicability and qualified semantic review separate."
+  },
+  {
+    "worker": 3,
+    "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+    "canon": 1358,
+    "clause": "p1",
+    "source_witness": {
+      "source_id": "pascite_2021_la",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "coordinate": "normalized_registered_block_text_slices",
+      "clause_text_sha256": "403fc12fd94879d7e43bb4f9c95009db7eaca8648582f20cef55baa991fc5c66",
+      "slices": [
+        {
+          "paragraph_index": 8,
+          "start": 2254,
+          "end": 2427,
+          "text_sha256": "403fc12fd94879d7e43bb4f9c95009db7eaca8648582f20cef55baa991fc5c66",
+          "registered_slice_sha256": "e892834de063fb6d8c05caafe06f8b726e6f084dc635d4048c412a2b861e8df7"
+        }
+      ]
+    },
+    "latin_text": "Remissio censurae dari non potest nisi delinquenti qui a contumacia, ad normam can. 1347, § 2, recesserit; recedenti autem denegari nequit, salvo praescripto can. 1361, § 4.",
+    "english_text": "The remission of a censure cannot be granted except to an offender whose contempt has been purged in accordance with can. 1347 § 2. However, once the contempt has been purged, the remission cannot be refused, without prejudice to the provision of can. 1361 § 4.",
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "CensureRemissionCaseByCanon1358",
+      "CensureRemissionMayBeGrantedByCanon1358p1",
+      "CensureRemissionNotDeniedByCanon1358p1",
+      "canon1358p1_censure_not_remitted_while_contumacy_remains",
+      "canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+      "canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+      "canon1358p1_denial_after_contumacy_and_reparation_fails"
+    ],
+    "source_verification": "Official revised Latin p8 and English p11–12 render remissio censurae dari non potest nisi ... ad normam can.1347, §2 ... recedenti autem denegari nequit, salvo praescripto can.1361, §4. c1347 §2 revised explicitly true repentance and actual suitable repair or serious promise. c1361 §4 revised Latin p9 and English p12: remissio dari non debet donec, prudenti arbitrio Ordinarii, damnum forte illatum reus reparaverit; exact direct statutory qualification. Separate official Dicastery Penal Sanctions User Guide §§76,80 printed pp94–95,98 (PDF indices93–94,97, SHA256 605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9) interprets external forum repair and allows possible remission despite incomplete repair with good disposition, reasonably trusted commitment and no scandal/other damage. Coordinator independently confirmed tension.",
+    "translation_status": "English preserves statutory c1347 reference and c1361 qualifier. Dicastery guide is secondary explanatory interpretive witness, not an alternative translation of §1.",
+    "meaning": "Actual censure only after same-delict departure as c1347 §2. Qualified remitter then under non-denial duty subject to c1361 §4 repair rule. Distinguish source-text literal prior harm repair/no harm and guide's possible external forum remission before completion of repair on qualified additional facts. Actual duty, actual violation and authority competence separate.",
+    "lean_analysis": "Frozen model used unrelated contumacy/damage/repaired Booleans and defined non-denial as implication to actual denial false (requiring compliance, conflating obligation). Repaired typed actual attached censure/penitent/delict identity, direct audited c1347 §2 bridge, reviewed no-harm or prudent Ordinary same-case repair with precise actor/act, explicit qualified non-denial duty separated from actual refusal compliance. Added separately scoped guide early-remission possibility, no automatic right or implied legal equivalence. Source-tension remains Category 1, not technical verification blocker.",
+    "counterexamples": "Actual same-delict genuine repentance with serious promise but unrepaired harm meets c1347 departure and original c1358; under literal revised c1361 requirement fails. In an external-forum case with same actual censure, qualified authority, good dispositions, Ordinary reasonably trusts commitment and judges no resulting scandal/other harm, Guide §80 allows possible remission despite incomplete repair, while literal source reading blocks. Unrelated damage repair or arbitrary authority cannot qualify; unknown damage status does not establish no harm. Same actual departure and reviewed completed repair or no harm yields qualified non-denial duty even when actual refusal occurs (course-of-action violates compliance).",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": true,
+    "repair_id": "c1358p1-actual-censure-and-same-delict-contumacy",
+    "repair_kind": "combined",
+    "related_repair_kinds": {
+      "c1358p1-revised-reparation-condition-and-deontic-duty": "substantive_model"
+    },
+    "correction": "Typed actual censure relative to same delict, c1347 departure, precisely scoped c1361 no harm/prudent Ordinary repair; distinguish duty and actual refusal, and explicit guide's external forum qualified early-remission conditional possibility. No source law-in-force claim.",
+    "unresolved": "Category 1 only: direct revised statutory c1361 §4 prior repair wording and official Guide §80's conditional permission for incomplete reparation remain materially competing readings of this qualification; internal sacramental forum separately addressed by c1357. No independent authentic interpretation resolving scope/tension identified. Coordinator provisionally accepts independent disposition, final acceptance bound to evidence.",
+    "specific_reason": "In the concrete external-forum case of actual unrepaired harm with true repentance, a serious repair promise, trusted commitment, good dispositions and no further scandal/harm, direct statutory prior-repair reading blocks and official Dicastery Guide §80 permits possible remission. Guide also treats c1361 §4 as external forum only; canon's wording does not explicitly say this. Scope/controller of these readings requires qualified canonical review.",
+    "supporting_evidence": [
+      "Revised Latin c1358 §1 official PDF p8 and c1361 §4 p9, registered English p11–12, exact clause source hashes preserved.",
+      "c1347 §2 genuine repentance plus actual repair or serious promise, direct typed bridge repaired earlier batch.",
+      "Dicastery Penal Sanctions User Guide §§76,80 printed pp94–95,98, exact SHA 605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9, https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "Coordinator independently reviewed source tension and provisionally accepted Category 1 conditional disposition; Guide secondary, not promulgated authentic interpretation."
+    ],
+    "attempted_repairs": [
+      "Collated exact revised c1358/c1361 Latin and English, c1347 departure definition and official Guide §76/80 with separate forum scope.",
+      "Modeled both literal qualified repair gate and separately labeled guide conditional possibility, including actual same censure, external forum, good dispositions, trusted commitment and no additional scandal/harm, with divergent-case regression.",
+      "Preserved independent c1357 sacramental forum route and examined source-relative effects without asserting global consistency or applicability."
+    ],
+    "recommended_resolution": "Qualified canonical reviewer to determine whether and when the guide's pastoral interpretation constitutes sufficient prior repair or exception under c1361 §4 as incorporated in c1358 §1, including forum scope. Until then retain both conditional readings and explicit unresolved classification.",
+    "qualification": "Source text model requires qualified actual facts. Guide conditional possibility separate, neither promulgated authentic interpretation nor legal conclusion; no current-law or validity claims. Remaining ambiguity narrowly limited to controlling interpretation.",
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch006.lean",
+    "compile_status": "passed",
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.CensureRemissionScopeByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.CensureContumacyCaseByCanon1347",
+      "CanonLaw.Stage4.PenalLaw.ContumacyDepartedByCanon1347p2",
+      "CanonLaw.Stage4.PenalLaw.SameCensureContumacyDepartedByCanon1358p1",
+      "CanonLaw.Stage4.PenalLaw.QualifiedCensureRemitterByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.CensureRemissionReparationByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.ReparationConditionForCensureRemissionByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.CensureRemissionMayBeGrantedByCanon1358p1",
+      "CanonLaw.Stage4.PenalLaw.GuideReparationReviewByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.PossibleEarlyRemissionUnderGuideByCanon1358",
+      "CanonLaw.Stage4.PenalLaw.CensureRemissionNotDeniedByCanon1358p1",
+      "CanonLaw.Stage4.PenalLaw.NonDenialDutyCompliedWithByCanon1358p1",
+      "CanonLaw.Stage4.PenalLaw.canon1358p1_censure_not_remitted_while_contumacy_remains",
+      "CanonLaw.Stage4.PenalLaw.canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+      "CanonLaw.Stage4.PenalLaw.canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+      "CanonLaw.Stage4.PenalLaw.canon1358p1_denial_after_contumacy_and_reparation_fails"
+    ],
+    "post_repair_translation_witness": {
+      "text": "The remission of a censure cannot be granted except to an offender whose contempt has been purged in accordance with can. 1347 § 2. However, once the contempt has been purged, the remission cannot be refused, without prejudice to the provision of can. 1361 § 4.",
+      "source_id": "pascite_2021_en",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "text_sha256": "886a0113e82d6b41a5996abfb848869bd77512cd3c45f2f1f0ad3c478cafe800",
+      "coordinate": "normalized_registered_block_text_slices",
+      "slices": [
+        {
+          "paragraph_index": 11,
+          "start": 2436,
+          "end": 2598,
+          "text_sha256": "17307d7af42646818c9b97ce7a24064b1c3fda308005d1c774f87fa5774f2834",
+          "registered_slice_sha256": "987d8baeec777d784f2b60ea3208d0949fa2a9fdbcde4512f88e9c6a2ac8fe9b"
+        },
+        {
+          "paragraph_index": 12,
+          "start": 0,
+          "end": 98,
+          "text_sha256": "804b0a9b8d1c883dc5deb5bc1f082a97d4d9143ce3038b874ddf6c601d68e583",
+          "registered_slice_sha256": "a1152c05a539a1f9da70552996f06873e8e91485c89ede261118aa54c7c513bd"
+        }
+      ],
+      "language_status": "language_unverified"
+    },
+    "post_repair_english_text": "The remission of a censure cannot be granted except to an offender whose contempt has been purged in accordance with can. 1347 § 2. However, once the contempt has been purged, the remission cannot be refused, without prejudice to the provision of can. 1361 § 4.",
+    "related_repair_ids": [
+      "c1358p1-revised-reparation-condition-and-deontic-duty"
+    ],
+    "post_repair_source_mapping_verification": "Regenerated source-specific Book VI clause mapping, exact original and retained Latin hash, exact registered English hash/slices or alternate extraction, source PDF identity verified. Source applicability and qualified semantic review separate.",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch006.lean",
+    "completed_utc": "2026-12-20T22:54:07.766007+00:00"
   }
 ]

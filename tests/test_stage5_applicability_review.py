@@ -128,6 +128,8 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             "CIC:1326:p1i3@1983-aas-85cd71a9fcf1",
             "CIC:1327:main@1983-aas-85cd71a9fcf1",
             "CIC:1342:p3@1983-aas-85cd71a9fcf1",
+            "CIC:1354:p3@1983-aas-85cd71a9fcf1",
+            "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
             "CIC:1379:main@1983-aas-85cd71a9fcf1",
         })
         for canon, clause, version in (

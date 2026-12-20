@@ -1,0 +1,191 @@
+{
+  "worker": 3,
+  "batch": 6,
+  "worker_commit": "63dbac2c0ad35f254276294a7a8956c42fbf0d43",
+  "parent": "371f824f2e24f17fc229fd5d4b13c91c3491cc47",
+  "receipt_range": {
+    "start_inclusive": 250,
+    "end_exclusive": 300,
+    "count": 50
+  },
+  "batch_receipt_ids_sha256": "0e48520e06c608c5638a6eb9e548c3874474963f6aeaeffc8d8f52dff6c91a54",
+  "patch_sha256": "e894e3ccbcd880e666b8507fcf6954105fba446e86c991ab4aa46be8139dacdf",
+  "decision": "accepted_for_central_integration",
+  "reviewer": "primary_coordinator",
+  "reviewed_at_utc": "2026-12-20T23:21:59+00:00",
+  "verification": {
+    "passed": true,
+    "steps": [
+      {
+        "name": "lake-build",
+        "exit_code": 0,
+        "log_sha256": "2596fb37f7b300acb201442b2a740075f5e39a51f7dcb789f9cc03e41c33f443"
+      },
+      {
+        "name": "proof-audit",
+        "exit_code": 0,
+        "log_sha256": "d63cceec14f4acb529469e48341652f64c2f0bcc7ce329bd5418846f9c22221d"
+      },
+      {
+        "name": "regression-01",
+        "exit_code": 0,
+        "log_sha256": "f185388de7531a62a878811d23aa6433d4baee0c8dca32c44e7849d87d8a6adb"
+      },
+      {
+        "name": "regression-02",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "regression-03",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "regression-04",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "historical-witnesses",
+        "exit_code": 0,
+        "log_sha256": "c86d900b822a69c2e44d21c75d6e86bc23676dcdd897b004560e89072e9de2e0"
+      },
+      {
+        "name": "book-6-coverage",
+        "exit_code": 0,
+        "log_sha256": "42701a8e81eab3d23e7f5c63f608f19fcd985e01cba804a6e3b3328391752a3e"
+      },
+      {
+        "name": "reconciliation",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "seven-book-assessment",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "python-tests",
+        "exit_code": 0,
+        "log_sha256": "10cfece41574a605f7aa062991883bd8b8aea9cb414bd3f7237e74a7425d8f56"
+      }
+    ],
+    "main_proof_declarations": 2218,
+    "main_proof_violations": 0,
+    "focused_python_tests": 59,
+    "additional_focused_python_tests": 59,
+    "tests_after_source_registry_registration": "59 passed across Book VI inventory, source-omission, and Stage 5 applicability tests"
+  },
+  "semantic_review": {
+    "primary_receipts_reviewed": 50,
+    "all_ids_in_assigned_prefix": true,
+    "grades": {
+      "PASS": 49,
+      "UNRESOLVED": 1
+    },
+    "corrected_and_reverified": 50,
+    "new_category_1_proposals": 1,
+    "independently_reviewed_category_1": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+    "category_1_decision": "Accepted only as a narrowly conditional genuine interpretive uncertainty. Literal c.1361 ?4 and the explanatory Dicastery Guide ?80 outcomes remain separately modeled; no controlling legal outcome or applicability is claimed.",
+    "category_2_findings_resolved": 9,
+    "category_3_findings_resolved": 1,
+    "implementation_review": "Reviewed c.1358 identity and c.1347 departure linkage, the c.1361 repair predicate, separation of a non-denial duty from compliance/actual denial, and the Guide conditional model. Positive, negative, and boundary regression cases compiled. The broader batch changed the Book VI penal models, and the main Lake build, proof audit, cumulative Lean fixtures, source-omission fixture, witness regeneration, coverage, reconciliation, and seven-book assessment passed.",
+    "source_review": "Checked all 50 version-specific source mappings in the worker evidence and central generated Book VI inventory. Verified exact AAS c.1355 erratum page hashes and spans; visually collated separate LEV leaves 266 and 267 for the two historical editorial readings; confirmed their local image hashes. Corrected revised-text alternate extraction records were checked against pinned PDF identities and regression assertions. Original physical AAS printing is not claimed.",
+    "source_registry": "Registered AAS-1983-ERRATUM-1355-P1 with separate exact original, erratum and row-anchor spans; source PDF SHA verified. Added LEV leaf266 and leaf267 image witnesses with exact hashes.",
+    "scope_limit": "This batch decision is not corpus completion, law-in-force certification, or a global canonical interpretation."
+  },
+  "source_registry": {
+    "official_erratum_registered": 1,
+    "source_extraction_or_translation_findings_resolved": 9,
+    "lev_print_images_added": 2,
+    "source_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "physical_aas_original_verified": false
+  },
+  "independent_policy_reviews": [
+    {
+      "stable_id": "CIC:1354:p3@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1354p3-1983-corroborated-editorial-reservaverit-punctuation",
+      "decision": "accepted",
+      "proposal_sha256": "eacb810c16dff25fdf85460b7e2dc47174ed48302f3a217bb95dc958baebeb51"
+    },
+    {
+      "stable_id": "CIC:1355:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1355p1-1983-official-erratum-punctuation-provenance",
+      "decision": "accepted",
+      "proposal_sha256": "5aa67f33e822b8f91639bd00d55592a1ac098592951cb943698f103eb5f3c3c1"
+    },
+    {
+      "stable_id": "CIC:1350:p2@CIC:1350:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1350p2-2021-en-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "ba5dea9200fe6f4c9c64bfd57702b3afdd8c8ddd6f62970f285f1b6bf6dbf866"
+    },
+    {
+      "stable_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1354p1-2021-la-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "8f747e8b93367a4a3665dedf8fe83c988cd8627d7a6b731c50e3df6db05102ac"
+    },
+    {
+      "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1355p1i2-2021-la-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "15e49982fba91f24386bb01cb5a95e20ebc91b69ed9c583a46b763dd746b3f25"
+    },
+    {
+      "stable_id": "CIC:1356:p2@CIC:1356:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1356p2-2021-la-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "3da1ec1095301c45bcc220afc0eb5f8ec7d20c9c3576c5058eae85685b2b9d71"
+    },
+    {
+      "stable_id": "CIC:1357:p1@CIC:1357:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1357p1-2021-la-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "3cdac4d3b00e9713185903ff116c81b04d45649140ed3948d4c2f6b72ae126c6"
+    },
+    {
+      "stable_id": "CIC:1357:p2@CIC:1357:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1357p2-2021-en-exact-alternate-extraction",
+      "decision": "accepted",
+      "proposal_sha256": "dee2e3c9caaeb5fe3d77746e8bfcf774dad4f2025dcb0807f492b159a510bf52"
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1356p1i1-1983-corroborated-editorial-apostrophe",
+      "decision": "accepted",
+      "proposal_sha256": "f0a66f74441d0a1725cd2edd8a29bb0140ae675774eeef8f69c7b7e5f45e672c"
+    },
+    {
+      "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1358p1-2021-CATEGORY_1-literal-reparation-vs-guide-early-remission",
+      "decision": "accepted",
+      "proposal_sha256": "b55aef35da406b8d76f751c4202c77c1080097a2f020067ba51a98c650fedc5f"
+    },
+    {
+      "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1358p1-2021-CATEGORY_3-identified-contumacy-repair-and-nondenial-duty",
+      "decision": "accepted",
+      "proposal_sha256": "781f3e9a81c6ab2ed4d883e9b3192b9a6c554235809dc782faf84e83f25a03ee"
+    }
+  ],
+  "stage4_coverage_regenerated": true,
+  "stage5_stage4_metadata_synced": true,
+  "completion_gates_satisfied": false,
+  "open_category_1_uncertainties": [
+    "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+    "CIC:765:main@archive-9184880a33a2"
+  ],
+  "open_category_2_blockers": [
+    "CIC:705:main@archive-be259afe3e25",
+    "CIC:745:main@archive-9184880a33a2"
+  ],
+  "remaining_primary_assessments": null,
+  "final_downstream_rebuild": false,
+  "independent_390_item_validation_completed": false,
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6"
+}
