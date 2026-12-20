@@ -30,6 +30,7 @@ structure ResponseCase where
   decree : DecreesAndPrecepts.DecreeCase
   authority : SubjectId
   authorityMatches : authority = decree.act.issuer
+  authorityCompetentForDecree : Prop
   calendar : TimeComputation.CalendarCorrespondence
   dateAt : Instant → CalendarDate
   dateMonotone : ∀ a b, a.tick ≤ b.tick →
@@ -41,17 +42,22 @@ structure ResponseCase where
   request : Option ReceivedRequest
   interestedParty : SubjectId → ActId → Prop
   legitimatelyProposed : ActId → Prop
+  seeksThisDecree : ActId → ActId → Prop
   receivedByAuthority : ActId → SubjectId → Instant → Prop
-  alternative : Option AlternativeResponsePeriod
+  applicableAlternative : AlternativeResponsePeriod → Prop
+  alternativeSurveyComplete : ActId → Prop
   decreeGivenAt : ActId → Instant → Prop
   omissionAct : ActId
 
 inductive DutyToProvideByCanon57p1 (c : ResponseCase) : Prop where
   | lawOrdered (source : WitnessId) :
+      c.authorityCompetentForDecree →
       c.lawOrdersDecree source c.decree.act.identity →
       DutyToProvideByCanon57p1 c
   | requested (r : ReceivedRequest) :
+      c.authorityCompetentForDecree →
       c.request = some r →
+      c.seeksThisDecree r.identity c.decree.act.identity →
       c.interestedParty r.party r.identity →
       c.legitimatelyProposed r.identity →
       c.receivedByAuthority r.identity c.authority r.receivedAt →
@@ -65,14 +71,17 @@ def defaultThreeMonthDue (c : ResponseCase) (r : ReceivedRequest) :
 inductive Canon57Deadline (c : ResponseCase) (r : ReceivedRequest) :
     CalendarDate → Prop where
   | default :
-      c.alternative = none →
+      c.alternativeSurveyComplete r.identity →
+      (∀ a, a.request = r.identity → ¬ c.applicableAlternative a) →
       Canon57Deadline c r (defaultThreeMonthDue c r)
   | alternative (a : AlternativeResponsePeriod) :
-      c.alternative = some a → a.request = r.identity →
+      c.applicableAlternative a → a.request = r.identity →
       Canon57Deadline c r a.due
 
 def RequestQualifies (c : ResponseCase) (r : ReceivedRequest) : Prop :=
-  c.request = some r ∧ c.interestedParty r.party r.identity ∧
+  c.authorityCompetentForDecree ∧ c.request = some r ∧
+    c.seeksThisDecree r.identity c.decree.act.identity ∧
+    c.interestedParty r.party r.identity ∧
     c.legitimatelyProposed r.identity ∧
     c.receivedByAuthority r.identity c.authority r.receivedAt
 
@@ -94,18 +103,20 @@ theorem legitimate_received_request_creates_response_duty
     (c : ResponseCase) (r : ReceivedRequest)
     (qualifies : RequestQualifies c r) :
     DutyToProvideByCanon57p1 c :=
-  .requested r qualifies.1 qualifies.2.1 qualifies.2.2.1 qualifies.2.2.2
+  .requested r qualifies.1 qualifies.2.1 qualifies.2.2.1
+    qualifies.2.2.2.1 qualifies.2.2.2.2.1 qualifies.2.2.2.2.2
 
 theorem default_three_month_deadline_without_other_law
     (c : ResponseCase) (r : ReceivedRequest)
-    (none : c.alternative = none) :
+    (complete : c.alternativeSurveyComplete r.identity)
+    (none : ∀ a, a.request = r.identity → ¬ c.applicableAlternative a) :
     Canon57Deadline c r (defaultThreeMonthDue c r) :=
-  .default none
+  .default complete none
 
 theorem identified_alternative_selects_its_deadline
     (c : ResponseCase) (r : ReceivedRequest)
     (a : AlternativeResponsePeriod)
-    (selected : c.alternative = some a)
+    (selected : c.applicableAlternative a)
     (sameRequest : a.request = r.identity) :
     Canon57Deadline c r a.due :=
   .alternative a selected sameRequest
@@ -118,8 +129,9 @@ theorem default_deadline_is_later_than_receipt_date
 
 def DeadlinePassedAt (c : ResponseCase)
     (r : ReceivedRequest) (t : Instant) : Prop :=
-  ∃ due, Canon57Deadline c r due ∧
-    c.calendar.ordinalDay due < c.calendar.ordinalDay (c.dateAt t)
+  r.receivedAt.tick ≤ t.tick ∧
+    ∃ due, Canon57Deadline c r due ∧
+      c.calendar.ordinalDay due < c.calendar.ordinalDay (c.dateAt t)
 
 /-- Negative only for further recourse, not a substantive adverse decree. -/
 def PresumedNegativeForFurtherRecourseByCanon57p2
@@ -149,7 +161,7 @@ theorem deadline_day_itself_is_not_after_deadline
       c.calendar.ordinalDay due) :
     ¬ DeadlinePassedAt c r t := by
   intro passed
-  rcases passed with ⟨d, selected, later⟩
+  rcases passed.2 with ⟨d, selected, later⟩
   rw [uniqueDeadline d selected, sameDate] at later
   exact (Nat.lt_irrefl _) later
 
@@ -165,6 +177,7 @@ structure ResponseDamageCase where
   response : ResponseCase
   damage : CollegialAndJuridicActs.DamageCase
   sameOmissionAct : damage.act.id = response.omissionAct
+  sameResponsibleAuthority : damage.actor = response.authority
 
 theorem unlawful_damaging_omission_keeps_canon128_reparation_duty
     (c : ResponseDamageCase) (r : ReceivedRequest) (t : Instant)

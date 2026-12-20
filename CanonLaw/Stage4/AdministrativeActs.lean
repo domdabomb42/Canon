@@ -25,6 +25,11 @@ structure SingularAct where
   contraryLawOrCustom : Prop
   expressDerogation : Prop
 
+/-- A singular precept is a species of decree under c.49 even though
+    Kind tracks the specific form separately. -/
+def IsSingularDecreeKind (a : SingularAct) : Prop :=
+  a.kind = .decree ∨ a.kind = .precept
+
 def effectUnblocked (a : SingularAct) : Prop :=
   a.issuerCompetent ∧
     (¬ a.injuresAcquiredRight ∧ ¬ a.contraryLawOrCustom ∨ a.expressDerogation)
@@ -99,8 +104,9 @@ structure ExecutionRetryCase where
   firstExecution : Event
   firstOccurred : eventCoherent facts firstExecution
   firstRelated : facts.relatedEvent act.identity firstExecution.id
-  executorParticipated : facts.facts.participant act.identity executor .actor
-  erroneousExecution : EventId → Prop
+  executorOf : EventId → ActId → SubjectId → Prop
+  executorParticipated : executorOf firstExecution.id act.identity executor
+  erroneousExecution : EventId → SubjectId → Prop
   proposedRetry : EventId
   proposedAt : Instant
   retryLater : firstExecution.occurredAt.tick < proposedAt.tick
@@ -108,15 +114,17 @@ structure ExecutionRetryCase where
   stillExecutorAt : ActId → SubjectId → Instant → Prop
 
 def MayRetryByCanon45 (c : ExecutionRetryCase) : Prop :=
-  c.erroneousExecution c.firstExecution.id ∧
+  c.erroneousExecution c.firstExecution.id c.executor ∧
     c.retriesSameAct c.proposedRetry c.act.identity ∧
-    c.stillExecutorAt c.act.identity c.executor c.proposedAt
+    c.stillExecutorAt c.act.identity c.executor c.proposedAt ∧
+    c.proposedRetry ≠ c.firstExecution.id
 
 theorem erroneous_execution_allows_same_act_retry (c : ExecutionRetryCase)
-    (error : c.erroneousExecution c.firstExecution.id)
+    (error : c.erroneousExecution c.firstExecution.id c.executor)
     (same : c.retriesSameAct c.proposedRetry c.act.identity)
-    (stillExecutor : c.stillExecutorAt c.act.identity c.executor c.proposedAt) :
-    MayRetryByCanon45 c := ⟨error, same, stillExecutor⟩
+    (stillExecutor : c.stillExecutorAt c.act.identity c.executor c.proposedAt)
+    (newEvent : c.proposedRetry ≠ c.firstExecution.id) :
+    MayRetryByCanon45 c := ⟨error, same, stillExecutor, newEvent⟩
 
 theorem unrelated_retry_not_authorized_by_canon45 (c : ExecutionRetryCase)
     (different : ¬ c.retriesSameAct c.proposedRetry c.act.identity) :
@@ -159,32 +167,33 @@ administrative act. Other termination causes remain outside this rule. -/
 structure IssuerExpiryCase where
   act : SingularAct
   authorityExpiredAt : Instant
+  authorityExpiryOf : SubjectId → Instant → Prop
+  actualIssuerExpiry : authorityExpiryOf act.issuer authorityExpiredAt
   assessmentTime : Instant
   afterExpiry : authorityExpiredAt.tick ≤ assessmentTime.tick
   expressContrarySource : Option WitnessId
+  /-- An applicable legal witness expressly providing cessation of this act. -/
   expresslyEndsOnExpiry : WitnessId → ActId → Prop
 
 def ExpressExpiryException (c : IssuerExpiryCase) : Prop :=
-  ∃ witness, c.expressContrarySource = some witness ∧
-    c.expresslyEndsOnExpiry witness c.act.identity
+  ∃ witness, c.expresslyEndsOnExpiry witness c.act.identity
 
 def IssuerExpiryDoesNotTerminateByCanon46 (c : IssuerExpiryCase) : Prop :=
   ¬ ExpressExpiryException c
 
 theorem issuer_expiry_alone_does_not_terminate (c : IssuerExpiryCase)
-    (noException : c.expressContrarySource = none) :
+    (noException : ∀ witness, ¬ c.expresslyEndsOnExpiry witness c.act.identity) :
     IssuerExpiryDoesNotTerminateByCanon46 c := by
   intro exception
-  rcases exception with ⟨_, named, _⟩
-  rw [noException] at named
-  cases named
+  rcases exception with ⟨witness, ends⟩
+  exact noException witness ends
 
 theorem express_law_can_end_act_on_issuer_expiry (c : IssuerExpiryCase)
-    (witness : WitnessId) (named : c.expressContrarySource = some witness)
+    (witness : WitnessId) (_named : c.expressContrarySource = some witness)
     (ends : c.expresslyEndsOnExpiry witness c.act.identity) :
     ¬ IssuerExpiryDoesNotTerminateByCanon46 c := by
   intro persists
-  exact persists ⟨witness, named, ends⟩
+  exact persists ⟨witness, ends⟩
 
 /-- C.51 requires writing for a decree and reasons, at least summarily,
 when that decree is a decision. It states a duty, not automatic invalidity. -/
@@ -194,7 +203,7 @@ structure DecreeWritingCase where
   reasonsSummarilyExpressed : ActId → Prop
 
 def Canon51DutySatisfied (c : DecreeWritingCase) : Prop :=
-  c.act.kind = .decree →
+  IsSingularDecreeKind c.act →
     c.act.written ∧
       (c.isDecision c.act.identity → c.reasonsSummarilyExpressed c.act.identity)
 
@@ -209,7 +218,7 @@ theorem unwritten_decree_violates_canon51 (c : DecreeWritingCase)
     (decree : c.act.kind = .decree) (unwritten : ¬ c.act.written) :
     ¬ Canon51DutySatisfied c := by
   intro duty
-  exact unwritten (duty decree).1
+  exact unwritten (duty (Or.inl decree)).1
 
 theorem decision_without_reasons_violates_canon51 (c : DecreeWritingCase)
     (decree : c.act.kind = .decree)
@@ -217,7 +226,13 @@ theorem decision_without_reasons_violates_canon51 (c : DecreeWritingCase)
     (noReasons : ¬ c.reasonsSummarilyExpressed c.act.identity) :
     ¬ Canon51DutySatisfied c := by
   intro duty
-  exact noReasons ((duty decree).2 decision)
+  exact noReasons ((duty (Or.inl decree)).2 decision)
+
+theorem unwritten_precept_violates_canon51 (c : DecreeWritingCase)
+    (precept : c.act.kind = .precept) (unwritten : ¬ c.act.written) :
+    ¬ Canon51DutySatisfied c := by
+  intro duty
+  exact unwritten (duty (Or.inr precept)).1
 
 theorem nondecision_needs_no_reasons_under_canon51
     (c : DecreeWritingCase) (written : c.act.written)
@@ -236,26 +251,30 @@ structure DecreeRevocation where
 
 structure DecreeCessationCase where
   decree : SingularAct
-  isDecree : decree.kind = .decree
+  isDecree : IsSingularDecreeKind decree
   facts : CoherentFacts
   underlyingLaw : VersionId
   issuedToExecute : ActId → VersionId → Prop
   revocationRecorded : DecreeRevocation → Prop
   revocationLegitimate : DecreeRevocation → Prop
-  competentRevoker : SubjectId → ActId → Prop
+  competentRevoker : SubjectId → ActId → Instant → Prop
   lawCeasedAt : VersionId → Instant → Prop
 
 def CompetentDecreeRevocation (c : DecreeCessationCase) : Prop :=
   ∃ revocation time,
     c.revocationRecorded revocation ∧
     c.revocationLegitimate revocation ∧
-    c.competentRevoker revocation.issuer c.decree.identity ∧
+    c.competentRevoker revocation.issuer c.decree.identity time ∧
     revocation.target = c.decree.identity ∧
-    c.facts.facts.eventOccurred revocation.event time
+    c.facts.actEvent revocation.act = some revocation.event ∧
+    c.facts.facts.participant revocation.act revocation.issuer .actor ∧
+    c.facts.facts.eventOccurred revocation.event time ∧
+    c.decree.issuedAt.tick ≤ time.tick
 
 def ExecutedLawCeased (c : DecreeCessationCase) : Prop :=
   c.issuedToExecute c.decree.identity c.underlyingLaw ∧
-  ∃ time, c.lawCeasedAt c.underlyingLaw time
+  ∃ time, c.lawCeasedAt c.underlyingLaw time ∧
+    c.decree.issuedAt.tick ≤ time.tick
 
 inductive CeasedByCanon58p1 (c : DecreeCessationCase) : Prop where
   | revoked : CompetentDecreeRevocation c → CeasedByCanon58p1 c
@@ -288,21 +307,23 @@ structure PreceptCessationCase where
   legitimateDocument : ActId → Prop
   authorityExpiryEvent : EventId
   expiryTime : Instant
-  authorityEnded : SubjectId → EventId → Prop
+  authorityEnded : SubjectId → ActId → EventId → Prop
   expiryOccurred : facts.facts.eventOccurred authorityExpiryEvent expiryTime
 
 inductive CeasedByCanon58p2 (c : PreceptCessationCase) : Prop where
   | undocumentedExpiry :
       ¬ c.legitimateDocument c.precept.identity →
-      c.authorityEnded c.precept.issuer c.authorityExpiryEvent →
+      c.authorityEnded c.precept.issuer c.precept.identity c.authorityExpiryEvent →
+      c.precept.issuedAt.tick ≤ c.expiryTime.tick →
       CeasedByCanon58p2 c
 
 theorem undocumented_precept_ends_with_issuer_authority
     (c : PreceptCessationCase)
     (undocumented : ¬ c.legitimateDocument c.precept.identity)
-    (ended : c.authorityEnded c.precept.issuer c.authorityExpiryEvent) :
+    (ended : c.authorityEnded c.precept.issuer c.precept.identity c.authorityExpiryEvent)
+    (order : c.precept.issuedAt.tick ≤ c.expiryTime.tick) :
     CeasedByCanon58p2 c :=
-  CeasedByCanon58p2.undocumentedExpiry undocumented ended
+  CeasedByCanon58p2.undocumentedExpiry undocumented ended order
 
 theorem documented_precept_not_ended_by_this_route
     (c : PreceptCessationCase)
@@ -310,7 +331,7 @@ theorem documented_precept_not_ended_by_this_route
     ¬ CeasedByCanon58p2 c := by
   intro ended
   cases ended with
-  | undocumentedExpiry undocumented _ => exact undocumented documented
+  | undocumentedExpiry undocumented _ _ => exact undocumented documented
 
 /-- C.60's express prohibition is tied to an identified source and
 requester. Absence of such a prohibition permits a request for any rescript;
@@ -319,11 +340,11 @@ structure RescriptRequestCase where
   requestedRescript : ActId
   requester : SubjectId
   prohibitionWitness : WitnessId → Prop
-  expresslyProhibits : WitnessId → SubjectId → Prop
+  expresslyProhibits : WitnessId → SubjectId → ActId → Prop
 
 def ExpresslyProhibitedFromRequesting (c : RescriptRequestCase) : Prop :=
   ∃ witness, c.prohibitionWitness witness ∧
-    c.expresslyProhibits witness c.requester
+    c.expresslyProhibits witness c.requester c.requestedRescript
 
 def MayRequestByCanon60 (c : RescriptRequestCase) : Prop :=
   ¬ ExpresslyProhibitedFromRequesting c
@@ -337,7 +358,7 @@ theorem no_express_prohibition_allows_request (c : RescriptRequestCase)
 
 theorem express_prohibition_blocks_request (c : RescriptRequestCase)
     (witness : WitnessId) (identified : c.prohibitionWitness witness)
-    (prohibits : c.expresslyProhibits witness c.requester) :
+    (prohibits : c.expresslyProhibits witness c.requester c.requestedRescript) :
     ¬ MayRequestByCanon60 c := by
   intro permitted
   exact permitted ⟨witness, identified, prohibits⟩
@@ -353,13 +374,15 @@ structure RescriptTimingCase where
   delivered : rescript.communicatedAt = some letterGivenAt
   executorFlag : rescript.executorRequired = executor.isSome
   issuedBeforeDelivery : rescript.issuedAt.tick ≤ letterGivenAt.tick
+  executionOfRescriptBy : ActId → SubjectId → Instant → Prop
   executionAfterDelivery : ∀ t, rescript.executedAt = some t →
     letterGivenAt.tick ≤ t.tick
 
 def Canon62EffectAt (c : RescriptTimingCase) (t : Instant) : Prop :=
   match c.executor with
   | none => t = c.letterGivenAt
-  | some _ => c.rescript.executedAt = some t
+  | some executor => c.rescript.executedAt = some t ∧
+      c.executionOfRescriptBy c.rescript.identity executor t
 
 theorem rescript_without_executor_effective_on_delivery
     (c : RescriptTimingCase) (none : c.executor = none) :
@@ -369,9 +392,10 @@ theorem rescript_without_executor_effective_on_delivery
 theorem rescript_with_executor_effective_on_execution
     (c : RescriptTimingCase) (executor : SubjectId)
     (hasExecutor : c.executor = some executor) (t : Instant)
-    (executed : c.rescript.executedAt = some t) :
+    (executed : c.rescript.executedAt = some t)
+    (byExecutor : c.executionOfRescriptBy c.rescript.identity executor t) :
     Canon62EffectAt c t := by
-  simpa [Canon62EffectAt, hasExecutor] using executed
+  simpa [Canon62EffectAt, hasExecutor] using And.intro executed byExecutor
 
 theorem executor_rescript_without_execution_has_no_canon62_effect
     (c : RescriptTimingCase) (executor : SubjectId)
@@ -382,7 +406,7 @@ theorem executor_rescript_without_execution_has_no_canon62_effect
 
 theorem canon62_timing_agrees_with_existing_trigger
     (c : RescriptTimingCase) (t : Instant) :
-    Canon62EffectAt c t ↔ effectTriggered c.rescript t := by
+    Canon62EffectAt c t → effectTriggered c.rescript t := by
   cases executor : c.executor with
   | none =>
     have flag : c.rescript.executorRequired = false := by
@@ -391,53 +415,66 @@ theorem canon62_timing_agrees_with_existing_trigger
   | some person =>
     have flag : c.rescript.executorRequired = true := by
       simpa [executor] using c.executorFlag
-    simp [Canon62EffectAt, effectTriggered, executor, flag]
+    intro effect
+    have observed : c.rescript.executedAt = some t ∧
+        c.executionOfRescriptBy c.rescript.identity person t := by
+      simpa [Canon62EffectAt, executor] using effect
+    simpa [effectTriggered, flag] using observed.1
 
 /-- C.61 speaks about another identified beneficiary. Lack of assent does
 not itself prevent requesting; lack of acceptance does not itself prevent
 the c.62 effect. Accepted contrary wording remains a separate exception. -/
 structure RescriptForOtherCase where
-  timing : RescriptTimingCase
+  requestedRescript : ActId
   requester : SubjectId
   beneficiary : SubjectId
   otherPerson : requester ≠ beneficiary
   request : ActId
   requestsFor : ActId → ActId → SubjectId → Prop
-  actualRequest : requestsFor request timing.rescript.identity beneficiary
   requesterActor : ActId → SubjectId → Prop
-  actor : requesterActor request requester
   assentAt : SubjectId → Instant → Prop
   acceptanceAt : SubjectId → Instant → Prop
   exceptionEvident : ActId → Prop
   contraryClause : ActId → Prop
 
 def MayRequestForOtherByCanon61 (c : RescriptForOtherCase) : Prop :=
-  ¬ c.exceptionEvident c.timing.rescript.identity
+  ¬ c.exceptionEvident c.requestedRescript
 
 def MayTakeEffectForOtherByCanon61 (c : RescriptForOtherCase)
-    (t : Instant) : Prop :=
-  Canon62EffectAt c.timing t ∧
-  ¬ c.exceptionEvident c.timing.rescript.identity ∧
-  ¬ c.contraryClause c.timing.rescript.identity
+    (timing : RescriptTimingCase) (t : Instant) : Prop :=
+  timing.rescript.identity = c.requestedRescript ∧
+  timing.rescript.beneficiary = c.beneficiary ∧
+  c.requestsFor c.request c.requestedRescript c.beneficiary ∧
+  c.requesterActor c.request c.requester ∧
+  Canon62EffectAt timing t ∧
+  ¬ c.exceptionEvident c.requestedRescript ∧
+  ¬ c.contraryClause c.requestedRescript
 
 theorem assent_not_needed_for_request (c : RescriptForOtherCase)
-    (noException : ¬ c.exceptionEvident c.timing.rescript.identity)
-    (_withoutAssent : ¬ c.assentAt c.beneficiary c.timing.rescript.issuedAt) :
+    (t : Instant)
+    (noException : ¬ c.exceptionEvident c.requestedRescript)
+    (_withoutAssent : ¬ c.assentAt c.beneficiary t) :
     MayRequestForOtherByCanon61 c := noException
 
 theorem acceptance_not_needed_for_effect (c : RescriptForOtherCase)
-    (t : Instant) (effect : Canon62EffectAt c.timing t)
-    (noException : ¬ c.exceptionEvident c.timing.rescript.identity)
-    (noClause : ¬ c.contraryClause c.timing.rescript.identity)
+    (timing : RescriptTimingCase) (t : Instant)
+    (sameAct : timing.rescript.identity = c.requestedRescript)
+    (samePerson : timing.rescript.beneficiary = c.beneficiary)
+    (requested : c.requestsFor c.request c.requestedRescript c.beneficiary)
+    (actor : c.requesterActor c.request c.requester)
+    (effect : Canon62EffectAt timing t)
+    (noException : ¬ c.exceptionEvident c.requestedRescript)
+    (noClause : ¬ c.contraryClause c.requestedRescript)
     (_unaccepted : ¬ c.acceptanceAt c.beneficiary t) :
-    MayTakeEffectForOtherByCanon61 c t := ⟨effect, noException, noClause⟩
+    MayTakeEffectForOtherByCanon61 c timing t :=
+  ⟨sameAct, samePerson, requested, actor, effect, noException, noClause⟩
 
 theorem contrary_clause_blocks_canon61_effect_route
-    (c : RescriptForOtherCase) (t : Instant)
-    (clause : c.contraryClause c.timing.rescript.identity) :
-    ¬ MayTakeEffectForOtherByCanon61 c t := by
+    (c : RescriptForOtherCase) (timing : RescriptTimingCase) (t : Instant)
+    (clause : c.contraryClause c.requestedRescript) :
+    ¬ MayTakeEffectForOtherByCanon61 c timing t := by
   intro h
-  exact h.2.2 clause
+  exact h.2.2.2.2.2.2 clause
 
 /-- C.71's sole-beneficiary rescript creates no duty to use it on its own;
 an obligation from another identified canonical source remains possible. -/

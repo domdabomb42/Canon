@@ -341,7 +341,8 @@ DECLARATIONS = {
                      "CompetentExpressDerogation", "EffectByCanon38",
                      "acquired_right_injury_without_express_clause_blocks_matter",
                      "express_derogation_must_be_competent",
-                     "unrelated_clause_does_not_derogate_this_matter"],
+                     "unrelated_clause_does_not_derogate_this_matter",
+                    "unaddressed_law_conflict_blocks_matter", "ExpressClauseForMatter"],
     (29, "main"): ["LegislativeDecreeCase", "AuthorizedToIssueByCanons29and30",
                      "LawProperByCanon29",
                      "canon29_proper_legislative_decree_requires_community_capable_of_receiving_law"],
@@ -359,18 +360,25 @@ DECLARATIONS = {
                    "unpromulgated_executory_decree_has_no_canon31_force"],
     (32, "main"): ["ObligedByCanon32",
                      "decree_binds_only_person_bound_by_parent_law",
-                     "nonoperative_decree_does_not_bind_by_canon32"],
-    (33, "p1"): ["ClauseEligibleByCanon33p1",
-                    "contrary_executory_clause_has_no_force"],
+                     "nonoperative_decree_does_not_bind_by_canon32",
+                     "ceased_executory_decree_cannot_bind_by_canon32"],
+    (33, "p1"): ["ClauseEligibleByCanon33p1", "NonDerogationCompliesByCanon33p1",
+                    "executory_decree_derogation_violates_canon33p1",
+                    "contrary_executory_clause_has_no_force",
+                    "conflict_with_any_applicable_law_blocks_executory_clause"],
     (33, "p2"): ["CeasedByCanon33p2",
                     "issuer_expiry_alone_does_not_end_executory_decree"],
-    (34, "p1"): ["InstructionCase", "IssuableByCanon34p1",
+    (34, "p1"): ["InstructionCase", "InstructionAuthorization",
+                    "MayIssueInstructionByCanon34p1", "IssuableByCanon34p1",
                     "ObligedByCanon34p1", "instruction_does_not_bind_nonexecutor"],
-    (34, "p2"): ["OrdinanceEligibleByCanon34p2",
-                    "unreconcilable_instruction_clause_has_no_force"],
+    (34, "p2"): ["OrdinanceEligibleByCanon34p2", "NonDerogationCompliesByCanon34p2",
+                    "instruction_derogation_violates_canon34p2",
+                    "unreconcilable_instruction_clause_has_no_force",
+                    "irreconcilability_with_any_applicable_law_blocks_instruction"],
     (34, "p3"): ["CeasedByCanon34p3",
                     "parent_law_cessation_ends_instruction_without_revocation",
-                    "instruction_has_no_canon34p3_cessation_without_revocation_or_parent_law_end"],
+                    "instruction_has_no_canon34p3_cessation_without_revocation_or_parent_law_end",
+                    "ceased_instruction_cannot_bind_executor"],
     (23, "main"): ["FormationCase", "ApprovedByCanon23",
                      "QualifiedCustomByCanons23to26",
                      "custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_approval",
@@ -435,7 +443,9 @@ DECLARATIONS = {
     (36, "p1"): ["InterpretationCase", "RightsReading", "StrictCategory",
                     "WidthByCanon36p1", "ReadingByCanon36p1",
                     "penal_doubt_uses_strict_reading",
-                    "strict_and_broad_doubt_cannot_both_apply"],
+                    "strict_and_broad_doubt_cannot_both_apply",
+                    "restriction_of_personal_rights_requires_strict_width",
+                    "broad_proposal_conflicts_with_strict_doubt"],
     (36, "p2"): ["ApplicationByCanon36p2",
                     "unexpressed_case_cannot_be_extended"],
     (77, "main"): ["PrivilegeInterpretationCase",
@@ -938,16 +948,16 @@ DECLARATIONS = {
                     "GovernedAsLawByCanon94p3",
                     "promulgated_legislative_statute_prescript_uses_law_rules",
                     "nonlegislative_statute_has_no_canon94_lawlike_route"],
-    (64, "main"): ["FavorDenialHistory", "CurialDenialCase",
+    (64, "main"): ["FavorDenialRecord", "FavorDenialHistory", "CurialDenialCase",
                      "PenitentiaryInternalException", "CoveredOtherGrantor",
                      "InvalidByCanon64",
                      "other_lower_authority_without_initial_dicastery_assent_invalid",
                      "penitentiary_internal_exception_blocks_this_canon64_route"],
-    (65, "p1"): ["LocalDenialCase", "Canon65p1PetitionAllowed",
+    (65, "p1"): ["LocalPetitionCase", "LocalDenialCase", "LocalDenialCase.petitionCase", "Canon65p1PetitionAllowed",
                     "Canon65p1GrantPrerequisites",
                     "own_ordinary_denial_must_be_mentioned_in_new_petition",
                     "disclosed_denial_without_reasons_does_not_permit_grant"],
-    (65, "p2"): ["LocalAuthorityRole", "VicarRole",
+    (65, "p2"): ["LocalAuthorityRole", "VicarRole", "SameBishopAtRelevantTimes",
                     "InvalidByCanon65p2",
                     "another_vicar_of_same_bishop_cannot_grant_even_with_reasons"],
     (65, "p3"): ["InvalidByCanon65p3",
@@ -979,9 +989,10 @@ DECLARATIONS = {
                     "IsCanon59WrittenRescript",
                     "written_competent_requested_favor_is_canon59_rescript",
                     "unwritten_act_is_not_canon59_written_rescript"],
-    (59, "p2"): ["OralGrantKind", "OralPrescriptCase",
-                    "RescriptPrescriptExtendsToOralGrantByCanon59p2",
-                    "express_or_evident_exception_blocks_canon59_oral_extension"],
+    (59, "p2"): ["PrescriptExtensionGrantKind", "PrescriptExtensionCase",
+                    "QualifiesForPrescriptExtension",
+                    "RescriptPrescriptExtendsByCanon59p2",
+                    "express_or_evident_exception_blocks_canon59_extension"],
     (66, "main"): ["RescriptError", "HarmlessRescriptErrorCase",
                      "ProtectedFromListedErrorsByCanon66",
                      "multiple_listed_errors_do_not_invalidate_without_doubt",
@@ -1080,10 +1091,12 @@ DECLARATIONS = {
                     "PriorIssuerNoticeBeforeExecution",
                     "Canon40ExecutionPreconditions", "InvalidExecutionByCanon40",
                     "unverified_letter_without_prior_notice_invalidates_execution",
+                    "no_prior_authenticity_or_notice_invalidates_execution",
                     "authorized_prior_notice_satisfies_canon40_exception",
                     "notice_after_execution_cannot_satisfy_prior_exception"],
     (41, "main"): ["MereExecutorCase", "MayRefuseByCanon41",
-                    "MustSuspendByCanon41", "Canon41ImmediateIssuerNoticeDuty",
+                    "MustSuspendByCanon41", "RefusalCompliesByCanon41", "SuspensionCompliesByCanon41",
+                    "Canon41ImmediateIssuerNoticeDuty",
                     "MeetsCanon41ImmediateNotice",
                     "no_manifest_exception_prevents_refusal",
                     "person_based_inopportuneness_requires_suspension",
@@ -1097,7 +1110,7 @@ DECLARATIONS = {
     (43, "main"): ["SubstitutionCase",
                     "MaySubstituteExecutorByCanon43",
                     "PreparatoryAssignmentOccurred",
-                    "MayAssignPreparatoryActsByCanon43",
+                    "MayAssignPreparatoryActsByCanon43", "SubstitutionBarByCanon43",
                     "personal_selection_blocks_substitution",
                     "preparatory_assignment_survives_substitution_bar"],
     (50, "main"): ["InvestigationCase", "SoughtBeforeDecree",
@@ -1138,12 +1151,14 @@ DECLARATIONS = {
                     "competent_revocation_effective_from_notice",
                     "no_legitimate_notice_no_canon47_effect",
                     "notice_to_wrong_person_does_not_suffice",
-                    "unrelated_revocation_does_not_take_effect"],
+                    "unrelated_revocation_does_not_take_effect",
+                    "revocation_cannot_take_effect_before_issuance"],
     (79, "main"): ["PrivilegeRevocationCase",
                     "CeasedByRevocationUnderCanon79",
                     "canon79_privilege_cessation_requires_canon47_notice",
                     "unnotified_revocation_does_not_end_privilege_by_canon79"],
     (54, "p1"): ["DecreeNoticeCase", "EffectAtByCanon54p1",
+                    "ExecutedByAuthorizedExecutorAt", "decree_does_not_take_effect_before_issuance",
                     "entrusted_decree_needs_execution_for_canon54_effect",
                     "direct_decree_needs_authorized_notice_for_canon54_effect",
                     "executor_notification_alone_does_not_trigger_effect"],
@@ -1164,13 +1179,15 @@ DECLARATIONS = {
                     "Canon52DefaultObligationAt",
                     "decree_does_not_bind_unaddressed_person",
                     "decree_does_not_bind_undecided_matter",
-                    "addressed_person_bound_everywhere_absent_exception"],
+                    "addressed_person_bound_everywhere_absent_exception",
+                    "decree_does_not_bind_a_person_on_unassigned_matter"],
     (53, "main"): ["DecreeBreadth", "ContraryDecrees",
                     "PriorityByCanon53",
                     "specifically_expressed_particular_precedes_general",
                     "equally_general_later_decree_modifies_earlier_on_conflict",
                     "particular_priority_does_not_depend_on_issuance_order",
-                    "no_contrariety_means_no_canon53_priority"],
+                    "no_contrariety_means_no_canon53_priority",
+                     "equal_category_without_equal_specificity_no_temporal_priority"],
     (37, "main"): ["ExecutionWritingScope", "WritingCase",
                     "ExecutionWritingApplies", "MeetsCanon37WritingDuties",
                     "external_forum_act_requires_writing",
@@ -1370,7 +1387,7 @@ DECLARATIONS = {
                      "competent_particular_decision_is_canon48_decree",
                      "incompetent_issuer_does_not_meet_canon48"],
     (49, "main"): ["PreceptCase", "DirectedConduct", "Canon49SingularPrecept",
-                     "lawful_precept_is_particular_decree"],
+                     "lawful_precept_is_particular_decree", "precept_applies_only_to_recorded_addressees"],
     (80, "p1"): ["PrivilegeCase", "ActualRenunciation",
                     "CeasedByCanon80Renunciation",
                     "unaccepted_renunciation_does_not_end_privilege"],
@@ -1434,7 +1451,7 @@ DECLARATIONS = {
     (51, "main"): [
         "DecreeWritingCase", "Canon51DutySatisfied",
         "written_decision_with_reasons_satisfies_canon51",
-        "unwritten_decree_violates_canon51",
+        "unwritten_decree_violates_canon51", "unwritten_precept_violates_canon51",
         "decision_without_reasons_violates_canon51",
         "nondecision_needs_no_reasons_under_canon51",
     ],
@@ -1996,8 +2013,43 @@ UNTOUCHED_CLAUSES = {
 }
 
 
+def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
+    """Retain the archived Latin witness while exposing the collated AAS OCR text."""
+    if correction is None:
+        return {}
+    return {
+        "source_correction_id": correction["id"],
+        "latin_text": correction["controlling_witness_latin_text"],
+        "source_witness": correction["controlling_witness_coordinates"],
+        "source_transcription_status": correction["status"],
+        "source_anomaly": {
+            "correction_id": correction["id"],
+            "archive_latin_text": clause.get("raw_latin_text") or clause.get("latin_text"),
+            "archive_observed": correction["observed"],
+            "editorial_reading": correction["editorial_reading"],
+            "archive_text_retained": True,
+        },
+        "controlling_original_latin": {
+            "source_url": correction["controlling_witness"],
+            "location": correction["controlling_witness_location"],
+            "pdf_sha256": correction["controlling_witness_sha256"],
+            "local_pdf": "data/editions/book6_1983_aas.pdf",
+            "edition": "Vatican-hosted AAS OCR retypeset PDF",
+            "latin_text": correction["controlling_witness_latin_text"],
+            "corroboration": correction.get("additional_corroboration", []),
+            "review_limit": correction["review_limit"],
+        },
+    }
+
+
 def main() -> None:
     inventory = json.loads(SOURCE.read_text(encoding="utf-8"))["canons"]
+    corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+    correction_by_key = {
+        (int(correction["canon"]), correction["provision"]): correction
+        for correction in corrections
+        if correction["id"] in {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1", "WEB-63-P1", "WEB-63-P2", "WEB-65-P1"}
+    }
     provisions = []
     for canon in inventory[:203]:
         number = int(canon["id"])
@@ -2021,11 +2073,23 @@ def main() -> None:
                 "alignment_status": "english_reflects_earlier_wording"
                 if key == (111, "p2") else "english_substantive_wording_error"
                 if key == (10, "main") else "english_conjunction_scope_ambiguous"
-                if key == (12, "p3") else clause.get("alignment_status"),
+                if key == (12, "p3") else "latin_archive_omission_confirmed_aas_ocr"
+                if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
+                if key == (65, "p1") else "english_permission_scope_requires_review"
+                if key == (59, "p2") else clause.get("alignment_status"),
                 "english_language_status": "earlier_wording_unusable_for_latin_p2"
                 if key == (111, "p2") else "english_wording_unusable_for_disqualification"
                 if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
-                if key == (12, "p3") else clause.get("english_language_status"),
+                if key == (12, "p3") else "english_matches_aas_ocr_category_archive_latin_omits"
+                if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
+                if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+                if key == (59, "p2") else clause.get("english_language_status"),
                 "lean_module": f"CanonLaw.Stage4.{module}" if module else None,
                 "supporting_lean_modules": ["CanonLaw.Stage4.ReasonAdapters"]
                 if key == (97, "p2") else
@@ -2049,12 +2113,25 @@ def main() -> None:
                     "alignment_status": "english_reflects_earlier_wording"
                     if key == (111, "p2") else "english_substantive_wording_error"
                     if key == (10, "main") else "english_conjunction_scope_ambiguous"
-                    if key == (12, "p3") else clause.get("alignment_status"),
+                    if key == (12, "p3") else "latin_archive_omission_confirmed_aas_ocr"
+                    if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                    if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                    if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
+                    if key == (65, "p1") else "english_permission_scope_requires_review"
+                    if key == (59, "p2") else clause.get("alignment_status"),
                     "english_language_status": "earlier_wording_unusable_for_latin_p2"
                     if key == (111, "p2") else "english_wording_unusable_for_disqualification"
                     if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
-                    if key == (12, "p3") else clause.get("english_language_status"),
+                    if key == (12, "p3") else "english_matches_aas_ocr_category_archive_latin_omits"
+                    if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                    if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                    if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
+                    if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+                    if key == (59, "p2") else clause.get("english_language_status"),
                 },
+                **controlling_witness_metadata(correction_by_key.get(key), clause),
                 "interpretive_blocker": INTERPRETIVE_BLOCKERS.get(key),
                 "parameterized_interpretive_choice":
                     PARAMETERIZED_INTERPRETIVE_CHOICES.get(key),

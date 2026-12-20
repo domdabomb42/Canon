@@ -21,11 +21,13 @@ structure OralNotificationCase where
   noticeTime : Instant
   veryGraveReason : Prop
   writtenTextCannotBeHandedOver : Prop
+  veryGraveReasonPreventsHandingOver : Prop
   readTo : ActId → SubjectId → Instant → Prop
   present : SubjectId → Prop
   isNotary : SubjectId → Prop
   isWitness : SubjectId → Prop
-  observer : RequiredObservers present isNotary isWitness
+  observer : RequiredObservers (fun person => present person ∧ person ≠ decree.addressee)
+    isNotary isWitness
   recordPreparedAt : String → Instant → Prop
   recordsNotification : String → ActId → Instant → Prop
   signedAt : SubjectId → String → Instant → Prop
@@ -34,8 +36,10 @@ structure OralNotificationCase where
 record-and-signature duty is stated separately below. -/
 def DeemedKnownByCanon55 (c : OralNotificationCase) : Prop :=
   c.veryGraveReason ∧ c.writtenTextCannotBeHandedOver ∧
+    c.veryGraveReasonPreventsHandingOver ∧ c.decree.decree.act.written ∧
     c.present c.decree.addressee ∧
-    c.readTo c.decree.decree.act.identity c.decree.addressee c.noticeTime
+    c.readTo c.decree.decree.act.identity c.decree.addressee c.noticeTime ∧
+    c.decree.decree.act.issuedAt.tick ≤ c.noticeTime.tick
 
 def Canon55RecordAndSignatures (c : OralNotificationCase) : Prop :=
   ∃ record preparedAt, c.recordPreparedAt record preparedAt ∧
@@ -49,11 +53,14 @@ theorem grave_reason_and_observed_reading_deems_decree_known
     (c : OralNotificationCase)
     (grave : c.veryGraveReason)
     (cannotHand : c.writtenTextCannotBeHandedOver)
+    (prevents : c.veryGraveReasonPreventsHandingOver)
+    (written : c.decree.decree.act.written)
     (recipientPresent : c.present c.decree.addressee)
     (read : c.readTo c.decree.decree.act.identity
-      c.decree.addressee c.noticeTime) :
+      c.decree.addressee c.noticeTime)
+    (issued : c.decree.decree.act.issuedAt.tick ≤ c.noticeTime.tick) :
     DeemedKnownByCanon55 c :=
-  ⟨grave, cannotHand, recipientPresent, read⟩
+  ⟨grave, cannotHand, prevents, written, recipientPresent, read, issued⟩
 
 theorem no_grave_reason_blocks_canon55_route
     (c : OralNotificationCase) (noGrave : ¬ c.veryGraveReason) :
@@ -77,38 +84,40 @@ theorem canon55_notification_does_not_require_record_as_prior_event
     (c : OralNotificationCase)
     (known : DeemedKnownByCanon55 c) :
     c.readTo c.decree.decree.act.identity c.decree.addressee c.noticeTime :=
-  known.2.2.2
+  known.2.2.2.2.2.1
 
 structure SummonsNotificationCase where
   decree : DecreeEffectAndNotice.DecreeNoticeCase
   summonedAt : Instant
   appearanceDue : Instant
   summonsPrecedesAppearance : summonedAt.tick ≤ appearanceDue.tick
-  properlySummonedToReceiveOrHear : ActId → SubjectId → Instant → Prop
-  justCauseForNonappearanceOrRefusal : SubjectId → Instant → Prop
-  appeared : SubjectId → Instant → Prop
-  refusedToSign : SubjectId → Instant → Prop
-  refusalRequiresAppearance : ∀ person time,
-    refusedToSign person time → appeared person time
+  decreeIssuedByAppearance : decree.decree.act.issuedAt.tick ≤ appearanceDue.tick
+  properlySummonedToReceiveOrHear : ActId → SubjectId → Instant → Instant → Prop
+  justCauseForNonappearanceOrRefusal : ActId → SubjectId → Instant → Prop
+  /-- Appearance or refusal within the identified decree summons appointment. -/
+  appeared : ActId → SubjectId → Instant → Prop
+  refusedToSign : ActId → SubjectId → Instant → Prop
+  refusalRequiresAppearance : ∀ act person time,
+    refusedToSign act person time → appeared act person time
 
 inductive DeemedKnownByCanon56 (c : SummonsNotificationCase) : Prop where
   | absent :
       c.properlySummonedToReceiveOrHear c.decree.decree.act.identity
-        c.decree.addressee c.summonedAt →
-      ¬ c.justCauseForNonappearanceOrRefusal c.decree.addressee c.appearanceDue →
-      ¬ c.appeared c.decree.addressee c.appearanceDue →
+        c.decree.addressee c.summonedAt c.appearanceDue →
+      ¬ c.justCauseForNonappearanceOrRefusal c.decree.decree.act.identity c.decree.addressee c.appearanceDue →
+      ¬ c.appeared c.decree.decree.act.identity c.decree.addressee c.appearanceDue →
       DeemedKnownByCanon56 c
   | refusedSignature :
       c.properlySummonedToReceiveOrHear c.decree.decree.act.identity
-        c.decree.addressee c.summonedAt →
-      ¬ c.justCauseForNonappearanceOrRefusal c.decree.addressee c.appearanceDue →
-      c.refusedToSign c.decree.addressee c.appearanceDue →
+        c.decree.addressee c.summonedAt c.appearanceDue →
+      ¬ c.justCauseForNonappearanceOrRefusal c.decree.decree.act.identity c.decree.addressee c.appearanceDue →
+      c.refusedToSign c.decree.decree.act.identity c.decree.addressee c.appearanceDue →
       DeemedKnownByCanon56 c
 
 theorem justified_nonappearance_does_not_trigger_canon56
     (c : SummonsNotificationCase)
     (just : c.justCauseForNonappearanceOrRefusal
-      c.decree.addressee c.appearanceDue) :
+      c.decree.decree.act.identity c.decree.addressee c.appearanceDue) :
     ¬ DeemedKnownByCanon56 c := by
   intro known
   cases known with
@@ -118,7 +127,7 @@ theorem justified_nonappearance_does_not_trigger_canon56
 theorem no_proper_summons_does_not_trigger_canon56
     (c : SummonsNotificationCase)
     (improper : ¬ c.properlySummonedToReceiveOrHear
-      c.decree.decree.act.identity c.decree.addressee c.summonedAt) :
+      c.decree.decree.act.identity c.decree.addressee c.summonedAt c.appearanceDue) :
     ¬ DeemedKnownByCanon56 c := by
   intro known
   cases known with
@@ -127,8 +136,8 @@ theorem no_proper_summons_does_not_trigger_canon56
 
 theorem refusal_route_requires_actual_appearance
     (c : SummonsNotificationCase)
-    (refusal : c.refusedToSign c.decree.addressee c.appearanceDue) :
-    c.appeared c.decree.addressee c.appearanceDue :=
-  c.refusalRequiresAppearance _ _ refusal
+    (refusal : c.refusedToSign c.decree.decree.act.identity c.decree.addressee c.appearanceDue) :
+    c.appeared c.decree.decree.act.identity c.decree.addressee c.appearanceDue :=
+  c.refusalRequiresAppearance _ _ _ refusal
 
 end CanonLaw.Stage4.DecreeNotificationExceptions

@@ -3,8 +3,9 @@ import CanonLaw.Core.Coherence
 /-! C.36 §§1–2, c.77 and c.92, local clause witnesses in
 `data/processed/reconciled-candidate-inventory.json`. Semantic readings and
 factual classifications are supplied by an identified interpretive context.
-The extra rights-restriction category in the local English c.36 §1 witness is
-kept separate from the shorter Latin wording. -/
+The Vatican-hosted 1983 AAS OCR edition (PDF page index 36, printed p. 6) includes
+the rights-restriction category; the archived Latin HTML omitted words.
+The witness selection is retained for provenance, not as a legal choice. -/
 namespace CanonLaw.Stage4.AdministrativeInterpretation
 
 open CanonLaw.Ontology
@@ -31,6 +32,7 @@ structure InterpretationCase where
   contraryToBeneficialLaw : ActId → Prop
   expressed : ActId → CaseId → Prop
   selectedRightsReading : RightsReading
+  proposedWidth : Option Width
 
 def WordsAllow (c : InterpretationCase) : Prop :=
   c.properMeaning c.act c.words c.matter ∧
@@ -39,8 +41,7 @@ def WordsAllow (c : InterpretationCase) : Prop :=
 def StrictCategory (c : InterpretationCase) : Prop :=
   c.concernsLitigation c.act ∨ c.concernsPenalty c.act ∨
   c.harmsAcquiredRights c.act ∨ c.contraryToBeneficialLaw c.act ∨
-  (c.selectedRightsReading = .englishAdditionalRestriction ∧
-    c.restrictsPersonalRights c.act)
+  c.restrictsPersonalRights c.act
 
 inductive WidthByCanon36p1 (c : InterpretationCase) : Width → Prop where
   | strict : c.inDoubt c.act c.matter → StrictCategory c →
@@ -56,7 +57,7 @@ def OrdinaryReadingByCanon36p1 (c : InterpretationCase) : Prop :=
 def ReadingByCanon36p1 (c : InterpretationCase) : Prop :=
   WordsAllow c ∧
   (¬ c.inDoubt c.act c.matter ∨
-    ∃ width, WidthByCanon36p1 c width)
+    ∃ width, c.proposedWidth = some width ∧ WidthByCanon36p1 c width)
 
 def ApplicationByCanon36p2 (c : InterpretationCase) : Prop :=
   c.expressed c.act c.matter
@@ -74,6 +75,26 @@ theorem strict_and_broad_doubt_cannot_both_apply (c : InterpretationCase) :
   | strict _ category =>
     cases broad with
     | broad _ noCategory => exact noCategory category
+
+theorem restriction_of_personal_rights_requires_strict_width
+    (c : InterpretationCase)
+    (doubt : c.inDoubt c.act c.matter)
+    (restriction : c.restrictsPersonalRights c.act) :
+    WidthByCanon36p1 c .strict :=
+  .strict doubt (Or.inr (Or.inr (Or.inr (Or.inr restriction))))
+
+theorem broad_proposal_conflicts_with_strict_doubt
+    (c : InterpretationCase)
+    (doubt : c.inDoubt c.act c.matter)
+    (category : StrictCategory c)
+    (proposed : c.proposedWidth = some .broad) :
+    ¬ ReadingByCanon36p1 c := by
+  intro reading
+  rcases reading.2 with noDoubt | ⟨width, chosen, allowed⟩
+  · exact noDoubt doubt
+  · have same := Option.some.inj (chosen.symm.trans proposed)
+    rw [same] at allowed
+    exact strict_and_broad_doubt_cannot_both_apply c ⟨.strict doubt category, allowed⟩
 
 theorem unexpressed_case_cannot_be_extended (c : InterpretationCase)
     (unexpressed : ¬ c.expressed c.act c.matter) :

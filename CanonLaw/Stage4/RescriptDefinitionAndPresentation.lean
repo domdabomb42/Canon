@@ -47,29 +47,39 @@ theorem unwritten_act_is_not_canon59_written_rescript
   cases rescript with
   | atRequest _ _ written _ _ => exact unwritten written
 
-inductive OralGrantKind where | permission | favor
+/-- C.59 §2 names grants of permission and grants of favors by word
+of mouth. Permission need not be defined through an oral-favor record. -/
+inductive PrescriptExtensionGrantKind where | permission | oralFavor
 
-structure OralPrescriptCase where
-  grant : RescriptForumAndCrossReference.OralFavorCase
-  kind : OralGrantKind
+structure PrescriptExtensionCase where
+  grant : ActId
+  kind : PrescriptExtensionGrantKind
+  permissionGranted : ActId → Prop
+  oralFavorGranted : ActId → Prop
   rescriptPrescript : CanonId
   isRescriptPrescript : CanonId → Prop
   otherwiseEvident : CanonId → ActId → Prop
 
-inductive RescriptPrescriptExtendsToOralGrantByCanon59p2
-    (c : OralPrescriptCase) : Prop where
-  | default :
-      c.isRescriptPrescript c.rescriptPrescript →
-      ¬ c.otherwiseEvident c.rescriptPrescript c.grant.favor →
-      RescriptPrescriptExtendsToOralGrantByCanon59p2 c
+def QualifiesForPrescriptExtension (c : PrescriptExtensionCase) : Prop :=
+  match c.kind with
+  | .permission => c.permissionGranted c.grant
+  | .oralFavor => c.oralFavorGranted c.grant
 
-theorem express_or_evident_exception_blocks_canon59_oral_extension
-    (c : OralPrescriptCase)
-    (exception : c.otherwiseEvident c.rescriptPrescript c.grant.favor) :
-    ¬ RescriptPrescriptExtendsToOralGrantByCanon59p2 c := by
+inductive RescriptPrescriptExtendsByCanon59p2
+    (c : PrescriptExtensionCase) : Prop where
+  | default :
+      QualifiesForPrescriptExtension c →
+      c.isRescriptPrescript c.rescriptPrescript →
+      ¬ c.otherwiseEvident c.rescriptPrescript c.grant →
+      RescriptPrescriptExtendsByCanon59p2 c
+
+theorem express_or_evident_exception_blocks_canon59_extension
+    (c : PrescriptExtensionCase)
+    (exception : c.otherwiseEvident c.rescriptPrescript c.grant) :
+    ¬ RescriptPrescriptExtendsByCanon59p2 c := by
   intro route
   cases route with
-  | default _ noException => exact noException exception
+  | default _ _ noException => exact noException exception
 
 inductive RescriptError where
   | beneficiaryName | issuerName | residencePlace | matterDescription
@@ -81,22 +91,29 @@ structure HarmlessRescriptErrorCase where
   errors : List RescriptError
   atLeastOneError : errors ≠ []
   ordinary : SubjectId
-  ordinaryNoDoubtAboutPerson : SubjectId → ActId → Prop
+  actualError : RescriptError → ActId → Prop
+  errorsSound : ∀ e, e ∈ errors → actualError e rescript.identity
+  competentOrdinary : SubjectId → ActId → Prop
+  ordinaryNoDoubtAboutPerson : SubjectId → ActId → SubjectId → Prop
   ordinaryNoDoubtAboutMatter : SubjectId → ActId → Prop
 
 inductive ProtectedFromListedErrorsByCanon66
     (c : HarmlessRescriptErrorCase) : Prop where
   | noDoubt :
-      c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity →
+      c.competentOrdinary c.ordinary c.rescript.identity →
+      c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity c.rescript.beneficiary →
+      c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity c.rescript.issuer →
       c.ordinaryNoDoubtAboutMatter c.ordinary c.rescript.identity →
       ProtectedFromListedErrorsByCanon66 c
 
 theorem multiple_listed_errors_do_not_invalidate_without_doubt
     (c : HarmlessRescriptErrorCase)
-    (personClear : c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity)
+    (competent : c.competentOrdinary c.ordinary c.rescript.identity)
+    (beneficiaryClear : c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity c.rescript.beneficiary)
+    (issuerClear : c.ordinaryNoDoubtAboutPerson c.ordinary c.rescript.identity c.rescript.issuer)
     (matterClear : c.ordinaryNoDoubtAboutMatter c.ordinary c.rescript.identity) :
     ProtectedFromListedErrorsByCanon66 c :=
-  .noDoubt personClear matterClear
+  .noDoubt competent beneficiaryClear issuerClear matterClear
 
 theorem doubt_about_matter_blocks_canon66_protection_route
     (c : HarmlessRescriptErrorCase)
@@ -104,7 +121,7 @@ theorem doubt_about_matter_blocks_canon66_protection_route
     ¬ ProtectedFromListedErrorsByCanon66 c := by
   intro route
   cases route with
-  | noDoubt _ clear => exact doubt clear
+  | noDoubt _ _ _ clear => exact doubt clear
 
 structure ApostolicRescriptPresentationCase where
   timing : RescriptTimingCase
