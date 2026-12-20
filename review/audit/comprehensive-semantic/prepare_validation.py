@@ -46,9 +46,10 @@ def main():
     by_canon = defaultdict(list)
     for row in coverage:
         by_canon[row["canon"]].append(row)
+    nontextual_effects = {effect["id"]: effect for effect in load(ROOT / "data/amendments/nontextual_effects.json")["effects"]}
 
     def source(row):
-        return {field: row.get(field) for field in (
+        result = {field: row.get(field) for field in (
             "stable_id", "canon", "clause", "latin_text", "english_text", "version_track",
             "source_witness", "source_provenance", "translation_witness", "source_transcription_status",
             "english_language_status", "alignment_status", "translation_semantic_discrepancy",
@@ -56,6 +57,11 @@ def main():
             "source_correction_id", "source_anomaly", "raw_latin_text", "raw_source_witness", "official_erratum_witness",
             "controlling_latin_text", "controlling_source_witness",
         )}
+        effect_id = row.get("supplementary_authority_effect_id")
+        if effect_id:
+            result["supplementary_authority_source"] = nontextual_effects[effect_id]
+            result["supplementary_authority_mapping_anchor"] = row.get("supplementary_authority_mapping_anchor") is True
+        return result
 
     def exact_source(stable_id, canon, clause):
         if stable_id in by_stable:
@@ -108,11 +114,16 @@ def main():
                 names = sum((row.get(field) or [] for field in (
                     "lean_declarations", "proved_theorem_declarations", "substantive_theorem_declarations")), [])
                 packet["implementation"] = snippets(names, row.get("lean_module"))
+                if row.get("supplementary_authority_mapping_anchor"):
+                    packet["supplementary_implementation"] = snippets(row["supplementary_authority_declarations"], row.get("lean_module"))
             elif stage == 5:
                 packet["source"] = exact_source(row["stable_id"], row["canon"], row["provision"])
                 packet["canon_context"] = [source(r) for r in by_canon[row["canon"]]]
                 packet["stage5_record"] = stage5_records[row["stable_id"]]
                 packet["implementation"] = snippets(packet["stage5_record"].get("stage4_theorems") or [])
+                supplemental = packet["stage5_record"].get("supplementary_authority") or {}
+                if supplemental.get("mapping_anchor"):
+                    packet["supplementary_implementation"] = snippets(supplemental["model_declarations"])
             elif stage == 7:
                 packet["source"] = [source(r) for r in by_canon[row["source_canon"]]]
                 packet["target"] = [source(r) for r in by_canon[row["target_canon"]]]

@@ -884,6 +884,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
             "effect_id": supplementary_effect_id, "source_record": effect,
             "source_slices_verified": verified,
             "model_declarations": row.get("supplementary_authority_declarations", []),
+            "mapping_anchor": row.get("supplementary_authority_mapping_anchor") is True,
             "legal_applicability_certified": False,
         }
         issues.append("supplementary_authority_effective_scope_review_pending" if verified
