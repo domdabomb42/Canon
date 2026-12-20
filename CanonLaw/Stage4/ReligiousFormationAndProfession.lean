@@ -976,14 +976,36 @@ structure ContinuingFormation where
   formationContinuesAfterFirstProfession : Prop
   formationAimsAtFullerLifeProperToInstitute : Prop
   formationAimsAtMoreSuitableInstituteMission : Prop
-  properLawDefinesProgramAndDuration : Prop
-  formationSystematicAndAdapted : Prop
-  spiritualApostolicDoctrinalHuman : Prop
+  properLawDefinesFormationProgram : Prop
+  properLawDefinesFormationDuration : Prop
+  programAndDurationAttendToChurchNeeds : Prop
+  programAndDurationAttendToConditionsOfPeople : Prop
+  programAndDurationAttendToConditionsOfTimes : Prop
+  programAndDurationReflectRequirementsOfInstitutePurpose : Prop
+  programAndDurationReflectRequirementsOfInstituteCharacter : Prop
+  formationSystematic : Prop
+  formationAdaptedToMembersCapacity : Prop
+  formationSpiritual : Prop
+  formationApostolic : Prop
+  formationDoctrinal : Prop
+  formationPractical : Prop
+  suitableEcclesiasticalCredentialAppropriate : Prop
+  suitableEcclesiasticalCredentialObtained : Prop
+  suitableCivilCredentialAppropriate : Prop
+  suitableCivilCredentialObtained : Prop
   officeWouldImpedeFormation : Prop
   officeAssignedDuringFormation : Prop
-  formationForSacredOrdersFollowsUniversalAndInstituteStudyPlan : Prop
-  formationContinuesThroughLife : Prop
-  superiorProvidesTimeAndAssistance : Prop
+  taskWouldImpedeFormation : Prop
+  taskAssignedDuringFormation : Prop
+  formationSubjectPreparingForSacredOrders : Prop
+  formationForSacredOrdersFollowsUniversalLaw : Prop
+  formationForSacredOrdersFollowsInstituteStudyPlan : Prop
+  formationSubjectIsReligious : Prop
+  religiousDiligentlyPursuesSpiritualFormationThroughLife : Prop
+  religiousDiligentlyPursuesDoctrinalFormationThroughLife : Prop
+  religiousDiligentlyPursuesPracticalFormationThroughLife : Prop
+  superiorProvidesFormationResourcesForReligious : Prop
+  superiorProvidesFormationTimeForReligious : Prop
 
 /-- Applied to each member of each institute after first profession.
 The formation program must continue with both stated purposes. -/
@@ -999,39 +1021,78 @@ theorem canon659p1_all_members_continue_formation_after_first_profession
     f.formationAimsAtMoreSuitableInstituteMission :=
   h ⟨member, afterFirst⟩
 
-def ContinuingFormationByCanon659 (f : ContinuingFormation) : Prop :=
-  f.formationContinuesAfterFirstProfession ∧ f.properLawDefinesProgramAndDuration
+def ContinuingFormationProgramByCanon659p2 (f : ContinuingFormation) : Prop :=
+  f.properLawDefinesFormationProgram ∧ f.properLawDefinesFormationDuration ∧
+  f.programAndDurationAttendToChurchNeeds ∧
+  f.programAndDurationAttendToConditionsOfPeople ∧
+  f.programAndDurationAttendToConditionsOfTimes ∧
+  f.programAndDurationReflectRequirementsOfInstitutePurpose ∧
+  f.programAndDurationReflectRequirementsOfInstituteCharacter
 
 def FormationProtectionByCanon660p2 (f : ContinuingFormation) : Prop :=
-  f.officeWouldImpedeFormation → ¬ f.officeAssignedDuringFormation
+  f.formationSubjectIsInstituteMember →
+    (f.officeWouldImpedeFormation → ¬ f.officeAssignedDuringFormation) ∧
+    (f.taskWouldImpedeFormation → ¬ f.taskAssignedDuringFormation)
 
 def OrdersFormationByCanon659p3 (f : ContinuingFormation) : Prop :=
-  f.formationForSacredOrdersFollowsUniversalAndInstituteStudyPlan
+  (f.formationSubjectIsInstituteMember ∧ f.formationSubjectPreparingForSacredOrders) →
+    f.formationForSacredOrdersFollowsUniversalLaw ∧ f.formationForSacredOrdersFollowsInstituteStudyPlan
 
 def SystematicFormationByCanon660p1 (f : ContinuingFormation) : Prop :=
-  f.formationSystematicAndAdapted ∧ f.spiritualApostolicDoctrinalHuman
+  f.formationSystematic ∧ f.formationAdaptedToMembersCapacity ∧
+  f.formationSpiritual ∧ f.formationApostolic ∧ f.formationDoctrinal ∧ f.formationPractical ∧
+  (f.suitableEcclesiasticalCredentialAppropriate → f.suitableEcclesiasticalCredentialObtained) ∧
+  (f.suitableCivilCredentialAppropriate → f.suitableCivilCredentialObtained)
 
 def LifelongFormationByCanon661 (f : ContinuingFormation) : Prop :=
-  f.formationContinuesThroughLife ∧ f.superiorProvidesTimeAndAssistance
+  f.formationSubjectIsReligious →
+    f.religiousDiligentlyPursuesSpiritualFormationThroughLife ∧
+    f.religiousDiligentlyPursuesDoctrinalFormationThroughLife ∧
+    f.religiousDiligentlyPursuesPracticalFormationThroughLife ∧
+    f.superiorProvidesFormationResourcesForReligious ∧ f.superiorProvidesFormationTimeForReligious
 
-theorem religious_formation_continues_under_program_defined_by_proper_law
-    (f : ContinuingFormation) (h : ContinuingFormationByCanon659 f) :
-    f.formationContinuesAfterFirstProfession ∧ f.properLawDefinesProgramAndDuration := h
+theorem canon659p2_proper_law_defines_program_and_duration_with_stated_considerations
+    (f : ContinuingFormation) (h : ContinuingFormationProgramByCanon659p2 f) :
+    f.properLawDefinesFormationProgram ∧ f.properLawDefinesFormationDuration ∧
+    f.programAndDurationAttendToChurchNeeds ∧
+    f.programAndDurationAttendToConditionsOfPeople ∧
+    f.programAndDurationAttendToConditionsOfTimes ∧
+    f.programAndDurationReflectRequirementsOfInstitutePurpose ∧
+    f.programAndDurationReflectRequirementsOfInstituteCharacter := h
 
 theorem formation_impeding_office_is_excluded_during_formation
     (f : ContinuingFormation) (h : FormationProtectionByCanon660p2 f)
-    (impedes : f.officeWouldImpedeFormation) : ¬ f.officeAssignedDuringFormation := h impedes
+    (member : f.formationSubjectIsInstituteMember)
+    (impedes : f.officeWouldImpedeFormation) : ¬ f.officeAssignedDuringFormation :=
+  (h member).1 impedes
+
+theorem formation_impeding_task_is_excluded_during_formation
+    (f : ContinuingFormation) (h : FormationProtectionByCanon660p2 f)
+    (member : f.formationSubjectIsInstituteMember)
+    (impedes : f.taskWouldImpedeFormation) : ¬ f.taskAssignedDuringFormation :=
+  (h member).2 impedes
 
 theorem canon659p3_order_candidates_follow_universal_and_institute_study_plan
-    (f : ContinuingFormation) (h : OrdersFormationByCanon659p3 f) :
-    f.formationForSacredOrdersFollowsUniversalAndInstituteStudyPlan := h
+    (f : ContinuingFormation) (h : OrdersFormationByCanon659p3 f)
+    (member : f.formationSubjectIsInstituteMember)
+    (preparing : f.formationSubjectPreparingForSacredOrders) :
+    f.formationForSacredOrdersFollowsUniversalLaw ∧ f.formationForSacredOrdersFollowsInstituteStudyPlan :=
+  h ⟨member, preparing⟩
 
 theorem canon660p1_formation_is_systematic_and_integral
     (f : ContinuingFormation) (h : SystematicFormationByCanon660p1 f) :
-    f.formationSystematicAndAdapted ∧ f.spiritualApostolicDoctrinalHuman := h
+    f.formationSystematic ∧ f.formationAdaptedToMembersCapacity ∧
+  f.formationSpiritual ∧ f.formationApostolic ∧ f.formationDoctrinal ∧ f.formationPractical ∧
+  (f.suitableEcclesiasticalCredentialAppropriate → f.suitableEcclesiasticalCredentialObtained) ∧
+  (f.suitableCivilCredentialAppropriate → f.suitableCivilCredentialObtained) := h
 
 theorem canon661_religious_continue_formation_with_superiors_assistance
-    (f : ContinuingFormation) (h : LifelongFormationByCanon661 f) :
-    f.formationContinuesThroughLife ∧ f.superiorProvidesTimeAndAssistance := h
+    (f : ContinuingFormation) (h : LifelongFormationByCanon661 f)
+    (religious : f.formationSubjectIsReligious) :
+    f.religiousDiligentlyPursuesSpiritualFormationThroughLife ∧
+    f.religiousDiligentlyPursuesDoctrinalFormationThroughLife ∧
+    f.religiousDiligentlyPursuesPracticalFormationThroughLife ∧
+    f.superiorProvidesFormationResourcesForReligious ∧ f.superiorProvidesFormationTimeForReligious :=
+  h religious
 
 end CanonLaw.Stage4.ReligiousFormationAndProfession

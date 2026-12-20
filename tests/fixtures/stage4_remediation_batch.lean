@@ -115,14 +115,12 @@ example (g : ReligiousGovernanceNorms) (h : ParticipationExpressionByCanon633p2 
     g.participationUsedWithPrudentDiscretion /\
       g.participationMethodConformsToInstituteNatureAndPurpose := h
 
-example (r : ReligiousApostolateRelations) (h : EpiscopalVisitationByCanon683p1 r)
-    (visit : r.pastoralVisitationOrNecessity)
-    (work : r.churchOrOratoryHabituallyFrequentedByFaithful \/
-      (r.schoolEntrustedToReligious /\ Not r.schoolOpenOnlyToInstituteStudents) \/
-      (r.otherWorkEntrustedToReligious /\
-        r.otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal)) :
-    r.bishopHasCanon683p1VisitationFaculty /\ r.visitationMayBePersonallyOrByDelegate :=
-  canon683p1_eligible_work_is_within_bishops_visitation_faculty r h visit work
+example (r : ReligiousApostolateRelations) (bishop : r.diocesanBishop)
+    (occasion : r.timeOfPastoralVisitation \/ r.caseOfNecessityForVisitation)
+    (eligible : EligibleVisitationSiteByCanon683p1 r) :
+    EpiscopalVisitationAuthorizedByCanon683p1 r .personallyByDiocesanBishop /\
+      EpiscopalVisitationAuthorizedByCanon683p1 r .anotherPersonActingForDiocesanBishop :=
+  canon683p1_eligible_work_is_within_bishops_visitation_faculty r bishop occasion eligible
 
 example (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
     (scope : (r.school /\ r.religionCourse) \/ r.religiousInstructionThroughSocialMedia) :

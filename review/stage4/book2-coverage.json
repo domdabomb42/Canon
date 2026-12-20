@@ -12,8 +12,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1092,
-    "distinct_mapped_theorems": 1067
+    "stage4_module_theorem_declarations": 1109,
+    "distinct_mapped_theorems": 1084
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -45941,13 +45941,26 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
-        "ContinuingFormationByCanon659",
-        "religious_formation_continues_under_program_defined_by_proper_law"
+        "ContinuingFormationProgramByCanon659p2",
+        "canon659p2_proper_law_defines_program_and_duration_with_stated_considerations"
       ],
       "proved_theorem_declarations": [
-        "religious_formation_continues_under_program_defined_by_proper_law"
+        "canon659p2_proper_law_defines_program_and_duration_with_stated_considerations"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-659-P2",
+      "controlling_latin_text": "Quapropter ius proprium rationem definire debet huius institutionis eiusdemque durationis, attentis Ecclesiae necessitatibus atque hominum temporumque condicionibus, prout a fine et indole instituti exigitur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 151,
+        "page_text_sha256": "ace0d4326fb110929b99b077a5b9d8768f7f36e5293ff57ee9c7a8b8a1b0df86",
+        "start": 805,
+        "end": 1013,
+        "clause_text_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
     },
     {
       "stable_id": "CIC:659:p3@archive-be259afe3e25",
@@ -46089,10 +46102,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "FormationProtectionByCanon660p2",
-        "formation_impeding_office_is_excluded_during_formation"
+        "formation_impeding_office_is_excluded_during_formation",
+        "formation_impeding_task_is_excluded_during_formation"
       ],
       "proved_theorem_declarations": [
-        "formation_impeding_office_is_excluded_during_formation"
+        "formation_impeding_office_is_excluded_during_formation",
+        "formation_impeding_task_is_excluded_during_formation"
       ],
       "blocker": null
     },
@@ -46236,10 +46251,13 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ReligiousPrayerByCanon663p1",
-        "canon663p1_contemplation_and_prayer_union_is_first_duty"
+        "canon663p1_contemplation_and_prayer_union_is_first_duty",
+        "ForemostDutyIdentifiedByCanon663p1",
+        "canon663p1_identifies_both_foremost_duties"
       ],
       "proved_theorem_declarations": [
-        "canon663p1_contemplation_and_prayer_union_is_first_duty"
+        "canon663p1_contemplation_and_prayer_union_is_first_duty",
+        "canon663p1_identifies_both_foremost_duties"
       ],
       "blocker": null
     },
@@ -46530,10 +46548,15 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "CommonResidenceByCanon665p1",
-        "religious_common_residence_requires_house_or_permission"
+        "religious_common_residence_requires_house_or_permission",
+        "LongAbsenceDurationConditionByCanon665p1",
+        "LongAbsenceAuthorizationByCanon665p1",
+        "OwnHouseAbsenceAuthorizedByCanon665p1",
+        "canon665p1_lengthy_absence_requires_grant_and_authorization"
       ],
       "proved_theorem_declarations": [
-        "religious_common_residence_requires_house_or_permission"
+        "religious_common_residence_requires_house_or_permission",
+        "canon665p1_lengthy_absence_requires_grant_and_authorization"
       ],
       "blocker": null
     },
@@ -46579,10 +46602,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "AbandonmentByCanon665p2",
-        "prolonged_intended_abandonment_is_reported_to_holy_see"
+        "canon665p2_superiors_seek_and_help_member_return_and_persevere"
       ],
       "proved_theorem_declarations": [
-        "prolonged_intended_abandonment_is_reported_to_holy_see"
+        "canon665p2_superiors_seek_and_help_member_return_and_persevere"
       ],
       "blocker": null
     },
@@ -46628,6 +46651,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "CommunicationByCanon666",
+        "CommunicationRiskByCanon666",
         "canon666_communications_use_proper_discretion_and_protect_vocation"
       ],
       "proved_theorem_declarations": [
@@ -46731,7 +46755,20 @@
       "proved_theorem_declarations": [
         "canon667p2_contemplative_monasteries_observe_stricter_cloister"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-667-P2",
+      "controlling_latin_text": "Strictior disciplina clausurae in monasteriis ad vitam contemplativam ordinatis servanda est.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 5,
+        "end": 98,
+        "clause_text_sha256": "1a7ce39531354a0229d70537e29dcc185f2cb073ae94c388b9fc80a70992978e"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
     },
     {
       "stable_id": "CIC:667:p3@archive-be259afe3e25",
@@ -46783,7 +46820,20 @@
         "canon667p3_fully_contemplative_nuns_observe_papal_cloister",
         "canon667p3_other_nuns_monasteries_define_character_appropriate_cloister"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-667-P3",
+      "controlling_latin_text": "Monasteria monialium, quae integre ad vitam contemplativam ordinantur, clausuram papalem, iuxta normas scilicet ab Apostolica Sede datas, observare debent. Cetera monialium monasteria clausuram propriae indoli accommodatam et in constitutionibus definitam servent.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 104,
+        "end": 368,
+        "clause_text_sha256": "a68e1d941a062825d4cd4d57a8b1368c49eb0e86d41f7c54e6aee4d0207d9668"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
     },
     {
       "stable_id": "CIC:667:p4@archive-be259afe3e25",
@@ -46827,12 +46877,28 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "EpiscopalCloisterPermissionByCanon667p4",
-        "canon667p4_nonmember_cloister_access_is_cause_and_duration_limited"
+        "canon667p4_nonmember_cloister_access_is_cause_and_duration_limited",
+        "EpiscopalPersonalCloisterEntryAuthorizedByCanon667p4",
+        "EpiscopalOtherCloisterEntryAuthorizedByCanon667p4",
+        "EpiscopalNunCloisterExitAuthorizedByCanon667p4"
       ],
       "proved_theorem_declarations": [
         "canon667p4_nonmember_cloister_access_is_cause_and_duration_limited"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-667-P4",
+      "controlling_latin_text": "Episcopus dioecesanus facultatem habet ingrediendi, iusta de causa, intra clausuram monasteriorum monialium, quae sita sunt in sua dioecesi, atque permittendi, gravi de causa et assentiente Antistita, ut alii in clausuram admittantur, ac moniales ex ipsa egrediantur ad tempus vere necessarium.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 374,
+        "end": 668,
+        "clause_text_sha256": "66860c148268e6e47ee58db2f82757eb700319d96873aca6bb6a920141ac03a4"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
     },
     {
       "stable_id": "CIC:668:p1@archive-be259afe3e25",
@@ -46876,10 +46942,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "PreProfessionAdministrationByCanon668p1",
-        "first_profession_follows_prior_goods_administration_disposition"
+        "first_profession_follows_prior_goods_administration_disposition",
+        "canon668p1_civilly_valid_testament_must_precede_perpetual_profession"
       ],
       "proved_theorem_declarations": [
-        "first_profession_follows_prior_goods_administration_disposition"
+        "first_profession_follows_prior_goods_administration_disposition",
+        "canon668p1_civilly_valid_testament_must_precede_perpetual_profession"
       ],
       "blocker": null
     },
@@ -46925,10 +46993,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ChangeGoodsDispositionByCanon668p2",
-        "canon668p2_change_to_goods_disposition_requires_superior_permission"
+        "canon668p2_change_to_goods_disposition_requires_superior_permission",
+        "canon668p2_any_temporal_goods_act_requires_competent_superior_permission"
       ],
       "proved_theorem_declarations": [
-        "canon668p2_change_to_goods_disposition_requires_superior_permission"
+        "canon668p2_change_to_goods_disposition_requires_superior_permission",
+        "canon668p2_any_temporal_goods_act_requires_competent_superior_permission"
       ],
       "blocker": null
     },
@@ -46974,10 +47044,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "InstituteAcquisitionByCanon668p3",
-        "institute_acquires_goods_from_member_effort_or_institute_activity"
+        "institute_acquires_goods_from_member_effort_or_institute_activity",
+        "canon668p3_pension_subsidy_insurance_accrue_to_institute_unless_proper_law_otherwise"
       ],
       "proved_theorem_declarations": [
-        "institute_acquires_goods_from_member_effort_or_institute_activity"
+        "institute_acquires_goods_from_member_effort_or_institute_activity",
+        "canon668p3_pension_subsidy_insurance_accrue_to_institute_unless_proper_law_otherwise"
       ],
       "blocker": null
     },
@@ -47075,10 +47147,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "RenunciationEffectByCanon668p5",
-        "full_renunciation_required_by_institute_nature_ends_ownership"
+        "canon668p5_full_renunciation_ends_capacity_and_invalidates_acts_contrary_to_poverty",
+        "canon668p5_post_renunciation_accruals_ceded_to_institute_under_proper_law"
       ],
       "proved_theorem_declarations": [
-        "full_renunciation_required_by_institute_nature_ends_ownership"
+        "canon668p5_full_renunciation_ends_capacity_and_invalidates_acts_contrary_to_poverty",
+        "canon668p5_post_renunciation_accruals_ceded_to_institute_under_proper_law"
       ],
       "blocker": null
     },
@@ -47271,10 +47345,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ExternalOfficeByCanon671",
-        "external_office_requires_major_superior_permission"
+        "canon671_external_function_or_office_requires_legitimate_superior_permission"
       ],
       "proved_theorem_declarations": [
-        "external_office_requires_major_superior_permission"
+        "canon671_external_function_or_office_requires_legitimate_superior_permission"
       ],
       "blocker": null
     },
@@ -47320,12 +47394,22 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ReligiousObligationsByCanon672",
-        "canon672_religious_obligations_retain_clerical_and_permission_conditions"
+        "canon672_religious_obligations_retain_clerical_conditions",
+        "Canon285p4PermissionFacultyByCanon672",
+        "canon672_own_major_superior_of_pontifical_lay_institute_has_285p4_permission_faculty"
       ],
       "proved_theorem_declarations": [
-        "canon672_religious_obligations_retain_clerical_and_permission_conditions"
+        "canon672_religious_obligations_retain_clerical_conditions",
+        "canon672_own_major_superior_of_pontifical_lay_institute_has_285p4_permission_faculty"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "crossreference_mismatch",
+        "latin_crossreference": "canon 285 paragraph 4",
+        "english_crossreference": "canon 255 paragraph 4",
+        "controlling_witness": "Latin",
+        "note": "Exact pinned English preserved; cannot control final crossreference."
+      }
     },
     {
       "stable_id": "CIC:673:main@archive-be259afe3e25",
@@ -47417,11 +47501,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "ContemplativeInstituteCharacterizationByCanon674",
         "ContemplativeMinistryProtectionByCanon674",
-        "canon674_entirely_contemplative_member_is_not_summoned_to_active_pastoral_ministry"
+        "canon674_entirely_contemplative_institutes_hold_distinguished_place",
+        "canon674_entirely_contemplative_member_is_not_summoned_to_pastoral_assistance"
       ],
       "proved_theorem_declarations": [
-        "canon674_entirely_contemplative_member_is_not_summoned_to_active_pastoral_ministry"
+        "canon674_entirely_contemplative_institutes_hold_distinguished_place",
+        "canon674_entirely_contemplative_member_is_not_summoned_to_pastoral_assistance"
       ],
       "blocker": null
     },
@@ -47565,10 +47652,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ChurchMandateByCanon675p3",
-        "church_mandated_apostolate_requires_competent_mission"
+        "canon675p3_apostolic_action_in_name_mandate_and_communion_of_church"
       ],
       "proved_theorem_declarations": [
-        "church_mandated_apostolate_requires_competent_mission"
+        "canon675p3_apostolic_action_in_name_mandate_and_communion_of_church"
       ],
       "blocker": null
     },
@@ -47810,10 +47897,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "DualObedienceByCanon678p2",
-        "canon678p2_religious_subject_is_bound_by_bishop_and_superior"
+        "canon678p2_external_apostolate_retains_own_superiors_and_discipline",
+        "canon678p2_bishop_urges_obligation_if_case_warrants"
       ],
       "proved_theorem_declarations": [
-        "canon678p2_religious_subject_is_bound_by_bishop_and_superior"
+        "canon678p2_external_apostolate_retains_own_superiors_and_discipline",
+        "canon678p2_bishop_urges_obligation_if_case_warrants"
       ],
       "blocker": null
     },
@@ -47907,10 +47996,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "EpiscopalResidenceProhibitionAuthorizedByCanon679",
         "EpiscopalResidenceProhibitionByCanon679",
+        "canon679_conditions_authorize_residence_prohibition",
         "canon679_residence_prohibition_requires_extreme_cause_and_immediate_reference"
       ],
       "proved_theorem_declarations": [
+        "canon679_conditions_authorize_residence_prohibition",
         "canon679_residence_prohibition_requires_extreme_cause_and_immediate_reference"
       ],
       "blocker": null
@@ -47957,10 +48049,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "ApostolicCoordinationByCanon680",
-        "canon680_diocesan_coordination_preserves_institute_character"
+        "canon680_diocesan_coordination_preserves_institute_character",
+        "canon680_ordered_cooperation_and_all_apostolic_coordination_fostered"
       ],
       "proved_theorem_declarations": [
-        "canon680_diocesan_coordination_preserves_institute_character"
+        "canon680_diocesan_coordination_preserves_institute_character",
+        "canon680_ordered_cooperation_and_all_apostolic_coordination_fostered"
       ],
       "blocker": null
     },
@@ -48104,10 +48198,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "OfficeConferralByCanon682p1",
-        "ecclesiastical_office_conferral_hears_proper_superior"
+        "canon682p1_diocesan_bishop_appointment_requires_superior_presentation_or_assent"
       ],
       "proved_theorem_declarations": [
-        "ecclesiastical_office_conferral_hears_proper_superior"
+        "canon682p1_diocesan_bishop_appointment_requires_superior_presentation_or_assent"
       ],
       "blocker": null
     },
@@ -48152,11 +48246,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "EntrustedOfficeRemovalAuthorizedByCanon682p2",
         "RemovalOfEntrustedOfficeByCanon682p2",
-        "canon682p2_either_authority_can_remove_after_notifying_the_other"
+        "canon682p2_entrusting_authority_can_remove_after_informing_superior",
+        "canon682p2_superior_can_remove_after_informing_entrusting_authority",
+        "canon682p2_actual_removal_requires_authorized_actor_and_notice"
       ],
       "proved_theorem_declarations": [
-        "canon682p2_either_authority_can_remove_after_notifying_the_other"
+        "canon682p2_entrusting_authority_can_remove_after_informing_superior",
+        "canon682p2_superior_can_remove_after_informing_entrusting_authority",
+        "canon682p2_actual_removal_requires_authorized_actor_and_notice"
       ],
       "blocker": null
     },
@@ -48201,11 +48300,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "EligibleVisitationSiteByCanon683p1",
+        "EpiscopalVisitationAuthorizedByCanon683p1",
         "EpiscopalVisitationByCanon683p1",
-        "canon683p1_eligible_work_is_within_bishops_visitation_faculty"
+        "canon683p1_eligible_work_is_within_bishops_visitation_faculty",
+        "canon683p1_actual_visitation_requires_source_specific_authorization"
       ],
       "proved_theorem_declarations": [
-        "canon683p1_eligible_work_is_within_bishops_visitation_faculty"
+        "canon683p1_eligible_work_is_within_bishops_visitation_faculty",
+        "canon683p1_actual_visitation_requires_source_specific_authorization"
       ],
       "blocker": null
     },
@@ -48250,11 +48353,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "EpiscopalRemedyAuthorizedByCanon683p2",
         "EpiscopalRemedyByCanon683p2",
-        "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile"
+        "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile",
+        "canon683p2_actual_remedy_under_this_canon_requires_visitation_abuse_and_warning"
       ],
       "proved_theorem_declarations": [
-        "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile"
+        "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile",
+        "canon683p2_actual_remedy_under_this_canon_requires_visitation_abuse_and_warning"
       ],
       "blocker": null
     },
@@ -48299,11 +48405,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "TransferGrantAndConsentRequirementsByCanon684p1",
         "TransferByCanon684p1",
-        "perpetual_member_transfer_requires_receiving_and_senior_consents"
+        "canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents"
       ],
       "proved_theorem_declarations": [
-        "perpetual_member_transfer_requires_receiving_and_senior_consents"
+        "canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents"
       ],
       "blocker": null
     },
@@ -48348,11 +48455,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "ProbationRequirementForAdmissionByCanon684p2",
         "ProbationByCanon684p2",
-        "canon684p2_transfer_probation_precedes_perpetual_profession"
+        "canon684p2_transfer_probation_precedes_perpetual_profession",
+        "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"
       ],
       "proved_theorem_declarations": [
-        "canon684p2_transfer_probation_precedes_perpetual_profession"
+        "canon684p2_transfer_probation_precedes_perpetual_profession",
+        "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"
       ],
       "blocker": null
     },

@@ -1,4 +1,5 @@
 import CanonLaw.Stage4.ReligiousFormationAndProfession
+import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -969,3 +970,843 @@ example (f : ContinuingFormation) (member : f.formationSubjectIsInstituteMember)
     (noContinuation : ¬ f.formationContinuesAfterFirstProfession) :
     ¬ ContinuingFormationByCanon659p1 f :=
   fun h => noContinuation (h ⟨member, afterFirst⟩).1
+
+-- Canon 659 paragraph 2: program and duration under proper law must
+-- reflect the specified circumstances and institute requirements.
+example (f : ContinuingFormation)
+    (_program : f.properLawDefinesFormationProgram) (_duration : f.properLawDefinesFormationDuration)
+    (noChurchNeeds : ¬ f.programAndDurationAttendToChurchNeeds) :
+    ¬ ContinuingFormationProgramByCanon659p2 f :=
+  fun h => noChurchNeeds h.2.2.1
+
+example (f : ContinuingFormation)
+    (noCharacter : ¬ f.programAndDurationReflectRequirementsOfInstituteCharacter) :
+    ¬ ContinuingFormationProgramByCanon659p2 f :=
+  fun h => noCharacter h.2.2.2.2.2.2
+
+example (f : ContinuingFormation) (noDuration : ¬ f.properLawDefinesFormationDuration) :
+    ¬ ContinuingFormationProgramByCanon659p2 f :=
+  fun h => noDuration h.2.1
+
+-- Canon 659 paragraph 3 requires both normative sources for members
+-- preparing for sacred orders.
+example (f : ContinuingFormation) (member : f.formationSubjectIsInstituteMember)
+    (preparing : f.formationSubjectPreparingForSacredOrders)
+    (_universal : f.formationForSacredOrdersFollowsUniversalLaw)
+    (missingPlan : ¬ f.formationForSacredOrdersFollowsInstituteStudyPlan) :
+    ¬ OrdersFormationByCanon659p3 f :=
+  fun h => missingPlan (h ⟨member, preparing⟩).2
+
+example (f : ContinuingFormation) (notPreparing : ¬ f.formationSubjectPreparingForSacredOrders) :
+    OrdersFormationByCanon659p3 f :=
+  fun h => False.elim (notPreparing h.2)
+
+-- Canon 660 paragraph 1 requires practical formation and both relevant
+-- credential types when appropriate.
+example (f : ContinuingFormation) (noPractical : ¬ f.formationPractical) :
+    ¬ SystematicFormationByCanon660p1 f :=
+  fun h => noPractical h.2.2.2.2.2.1
+
+example (f : ContinuingFormation) (appropriate : f.suitableCivilCredentialAppropriate)
+    (notObtained : ¬ f.suitableCivilCredentialObtained) :
+    ¬ SystematicFormationByCanon660p1 f :=
+  fun h => notObtained (h.2.2.2.2.2.2.2 appropriate)
+
+example (f : ContinuingFormation) (appropriate : f.suitableEcclesiasticalCredentialAppropriate)
+    (notObtained : ¬ f.suitableEcclesiasticalCredentialObtained) :
+    ¬ SystematicFormationByCanon660p1 f :=
+  fun h => notObtained (h.2.2.2.2.2.2.1 appropriate)
+
+-- Canon 660 paragraph 2 separately excludes impeding offices and tasks.
+example (f : ContinuingFormation) (member : f.formationSubjectIsInstituteMember)
+    (impedes : f.taskWouldImpedeFormation) (assigned : f.taskAssignedDuringFormation)
+    (_notOffice : ¬ f.officeAssignedDuringFormation) :
+    ¬ FormationProtectionByCanon660p2 f :=
+  fun h => (h member).2 impedes assigned
+
+example (f : ContinuingFormation) (noOfficeImpediment : ¬ f.officeWouldImpedeFormation)
+    (noTaskImpediment : ¬ f.taskWouldImpedeFormation) :
+    FormationProtectionByCanon660p2 f :=
+  fun _ => ⟨fun h => False.elim (noOfficeImpediment h),
+    fun h => False.elim (noTaskImpediment h)⟩
+
+-- Canon 661 requires all three lifelong formation topics and both
+-- supporting resources from superiors.
+example (f : ContinuingFormation) (religious : f.formationSubjectIsReligious)
+    (noDoctrine : ¬ f.religiousDiligentlyPursuesDoctrinalFormationThroughLife) :
+    ¬ LifelongFormationByCanon661 f :=
+  fun h => noDoctrine (h religious).2.1
+
+example (f : ContinuingFormation) (religious : f.formationSubjectIsReligious)
+    (_time : f.superiorProvidesFormationTimeForReligious)
+    (noResources : ¬ f.superiorProvidesFormationResourcesForReligious) :
+    ¬ LifelongFormationByCanon661 f :=
+  fun h => noResources (h religious).2.2.2.1
+
+open CanonLaw.Stage4.ReligiousGovernanceAndTransfer
+
+-- Canon 662 identifies the Gospel following of Christ as supreme rule
+-- and locates its expression in the member's own institute constitutions.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (_follows : r.followsChristProposedInGospelAsSupremeRule)
+    (notOwnConstitution : ¬ r.gospelFollowingExpressedInOwnInstituteConstitutions) :
+    ¬ ReligiousSupremeRuleByCanon662 r :=
+  fun h => notOwnConstitution (h religious).2
+
+-- Canon 663 paragraph 1 attributes both contemplation and assiduous
+-- prayer union to the foremost category and requires both for religious.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (_contemplation : r.contemplationOfDivineThings)
+    (noUnion : ¬ r.assiduousUnionWithGodInPrayer) :
+    ¬ ReligiousPrayerByCanon663p1 r :=
+  fun h => noUnion (h religious).2
+
+example : ForemostDutyIdentifiedByCanon663p1 .assiduousUnionWithGodInPrayer :=
+  canon663p1_identifies_both_foremost_duties.2
+
+example : ¬ ForemostDutyIdentifiedByCanon663p1 .otherDuty := by
+  intro h
+  rcases h with h | h <;> cases h
+
+-- Canon 663 paragraph 2: all three efforts are required within ability.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (noDailyEffort : ¬ r.effortsTowardDailyEucharisticSacrificeWithinAbility) :
+    ¬ ReligiousEucharisticLifeByCanon663p2 r :=
+  fun h => noDailyEffort (h religious).1
+
+example (r : ReligiousRuleAndPrayer) (_religious : r.subjectIsReligious)
+    (sacrifice : r.effortsTowardDailyEucharisticSacrificeWithinAbility)
+    (communion : r.effortsTowardReceivingBodyOfChristWithinAbility)
+    (adoration : r.effortsTowardAdoringLordPresentInSacramentWithinAbility) :
+    ReligiousEucharisticLifeByCanon663p2 r :=
+  fun _ => ⟨sacrifice, communion, adoration⟩
+
+-- Canon 663 paragraph 3 preserves the clerical obligation only for clerics.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (cleric : r.clericalMember) (notPreserved : ¬ r.clericalHoursObligationPreserved) :
+    ¬ ReligiousPrayerPracticeByCanon663p3 r :=
+  fun h => notPreserved ((h religious).2.2.2.2.1 cleric)
+
+example (r : ReligiousRuleAndPrayer)
+    (scripture : r.scriptureReading) (mental : r.mentalPrayer)
+    (proper : r.liturgyOfHoursAccordingToProperLaw) (worthy : r.liturgyOfHoursCelebratedWorthily)
+    (nonclerical : ¬ r.clericalMember) (pious : r.otherPiousExercises) :
+    ReligiousPrayerPracticeByCanon663p3 r :=
+  fun _ => ⟨scripture, mental, proper, worthy, fun h => False.elim (nonclerical h), pious⟩
+
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (notWorthy : ¬ r.liturgyOfHoursCelebratedWorthily) :
+    ¬ ReligiousPrayerPracticeByCanon663p3 r :=
+  fun h => notWorthy (h religious).2.2.2.1
+
+-- Canon 663 paragraph 4 identifies the rosary as a means of special Marian veneration.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (_veneration : r.specialVenerationOfVirginMotherOfGod)
+    (noRosaryAsMeans : ¬ r.marianRosaryUsedAsMeansOfVeneration) :
+    ¬ MarianDevotionByCanon663p4 r :=
+  fun h => noRosaryAsMeans (h religious).2
+
+-- Canon 663 paragraph 5 concerns the annual retreat faithfully observed.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (notObserved : ¬ r.annualSacredRetreatFaithfullyObserved) :
+    ¬ AnnualRetreatByCanon663p5 r :=
+  fun h => notObserved (h religious)
+
+example (r : ReligiousRuleAndPrayer) (observed : r.annualSacredRetreatFaithfullyObserved) :
+    AnnualRetreatByCanon663p5 r :=
+  fun _ => observed
+
+-- Canon 664 identifies the sacrament of penance, not generic penance.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (noFrequentSacrament : ¬ r.approachesSacramentOfPenanceFrequently) :
+    ¬ ReligiousConversionAndPenanceByCanon664 r :=
+  fun h => noFrequentSacrament (h religious).2.2
+
+example (r : ReligiousRuleAndPrayer)
+    (conversion : r.persistentlyStrivesForInteriorConversionTowardGod)
+    (conscience : r.conscienceExaminedEvenDaily) (penance : r.approachesSacramentOfPenanceFrequently) :
+    ReligiousConversionAndPenanceByCanon664 r :=
+  fun _ => ⟨conversion, conscience, penance⟩
+
+-- Canon 665 paragraph 1: common life and own-house absence are distinct.
+example (r : ReligiousCommonLife) (member : r.member) (resides : r.livesInOwnHouse)
+    (notCommonLife : ¬ r.observesCommonLifeInOwnHouse) :
+    ¬ CommonResidenceByCanon665p1 r :=
+  fun h => notCommonLife ((h member).2.1 resides)
+
+-- A simple superior permission cannot bypass the special lengthy route.
+example (r : ReligiousCommonLife) (member : r.member)
+    (lengthy : r.lengthyAbsenceOutsideInstituteHouse) (_ordinaryPermission : r.permissionOfOwnSuperiorForAbsence)
+    (noCouncilConsent : ¬ r.consentOfMajorSuperiorsOwnCouncil) :
+    ¬ CommonResidenceByCanon665p1 r :=
+  fun h => noCouncilConsent ((h member).2.2.2 lengthy).2.2.2.2.1
+
+example (r : ReligiousCommonLife) (one : r.proposedLengthyAbsenceCompletedYears = 1)
+    (noResidual : ¬ r.proposedLengthyAbsenceHasResidualTime) :
+    LongAbsenceDurationConditionByCanon665p1 r :=
+  Or.inr (Or.inl ⟨one, noResidual⟩)
+
+example (r : ReligiousCommonLife) (one : r.proposedLengthyAbsenceCompletedYears = 1)
+    (residual : r.proposedLengthyAbsenceHasResidualTime)
+    (noIllness : ¬ r.lengthyAbsenceForCaringForIllHealth)
+    (noStudy : ¬ r.lengthyAbsenceForStudies)
+    (noApostolate : ¬ r.lengthyAbsenceForInstituteNamedApostolate) :
+    ¬ LongAbsenceDurationConditionByCanon665p1 r := by
+  intro h
+  rcases h with short | exactOne | illness | study | apostolate
+  · rw [one] at short
+    exact (by decide : ¬ (1 < 1)) short
+  · exact exactOne.2 residual
+  · exact noIllness illness
+  · exact noStudy study
+  · exact noApostolate apostolate
+
+example (r : ReligiousCommonLife) (study : r.lengthyAbsenceForStudies)
+    (noCouncilConsent : ¬ r.consentOfMajorSuperiorsOwnCouncil) :
+    LongAbsenceDurationConditionByCanon665p1 r ∧ ¬ LongAbsenceAuthorizationByCanon665p1 r :=
+  ⟨Or.inr (Or.inr (Or.inr (Or.inl study))),
+    fun h => noCouncilConsent h.2.2.2.1⟩
+
+-- Canon 665 paragraph 2 requires prompt solicitous seeking and help,
+-- with no twelve-month threshold.
+example (r : ReligiousCommonLife) (member : r.member)
+    (absence : r.illegitimatelyAbsentFromReligiousHouse) (intent : r.intentionToWithdrawFromAuthority)
+    (notSought : ¬ r.sameSuperiorsSolicitouslySeekMember) :
+    ¬ AbandonmentByCanon665p2 r :=
+  fun h => notSought (h ⟨member, absence, intent⟩).1
+
+example (r : ReligiousCommonLife) (h : AbandonmentByCanon665p2 r)
+    (member : r.member) (absence : r.illegitimatelyAbsentFromReligiousHouse)
+    (intent : r.intentionToWithdrawFromAuthority) :
+    r.sameSuperiorsHelpMemberReturn ∧ r.sameSuperiorsHelpMemberPersevereInVocation :=
+  (h ⟨member, absence, intent⟩).2
+
+example (r : ReligiousCommonLife) (noIntent : ¬ r.intentionToWithdrawFromAuthority) :
+    AbandonmentByCanon665p2 r :=
+  fun h => False.elim (noIntent h.2.2)
+
+-- Canon 666: both expressed concerns are retained, with their connective
+-- explicit until qualified interpretation resolves the scope.
+example (r : ReligiousCommonLife) (scope : CommunicationRiskScope)
+    (member : r.member) (uses : r.usesMeansOfSocialCommunication)
+    (harm : r.communicationHarmfulToOwnVocation)
+    (danger : r.communicationDangerousToConsecratedChastity) :
+    ¬ CommunicationByCanon666 r scope := by
+  intro h
+  have risk := (h ⟨member, uses⟩).2
+  cases scope
+  · exact risk ⟨harm, danger⟩
+  · exact risk (Or.inr danger)
+
+example (r : ReligiousCommonLife) (harm : r.communicationHarmfulToOwnVocation)
+    (noDanger : ¬ r.communicationDangerousToConsecratedChastity) :
+    CommunicationRiskByCanon666 r .independentCategories ∧
+    ¬ CommunicationRiskByCanon666 r .jointDescriptors :=
+  ⟨Or.inl harm, fun both => noDanger both.2⟩
+
+-- Canon 667 paragraph 1 reserves some part at all times, while respecting
+-- the house's own institute character, mission and proper law.
+example (c : ReligiousCloisterAndGoods) (house : c.houseIsReligiousHouse)
+    (notAlwaysReserved : ¬ c.someHousePartAlwaysReservedToMembersAlone) :
+    ¬ HouseCloisterByCanon667p1 c :=
+  fun h => notAlwaysReserved (h house).2.2.2
+
+example (c : ReligiousCloisterAndGoods) (house : c.houseIsReligiousHouse)
+    (_mission : c.houseCloisterAdaptedToMission)
+    (wrongCharacter : ¬ c.houseCloisterAdaptedToInstituteCharacter) :
+    ¬ HouseCloisterByCanon667p1 c :=
+  fun h => wrongCharacter (h house).1
+
+-- Canon 667 paragraph 2 requires stricter cloister for a monastery ordered
+-- to contemplative life, without extending that specific requirement to all houses.
+example (c : ReligiousCloisterAndGoods) (contemplative : c.monasteryContemplative)
+    (notStrict : ¬ c.stricterCloisterObserved) :
+    ¬ ContemplativeCloisterByCanon667p2 c :=
+  fun h => notStrict (h contemplative)
+
+example (c : ReligiousCloisterAndGoods) (notContemplative : ¬ c.monasteryContemplative) :
+    ContemplativeCloisterByCanon667p2 c :=
+  fun h => False.elim (notContemplative h)
+
+-- Canon 667 paragraph 3 distinguishes entirely contemplative nun
+-- monasteries from the remaining nun monasteries.
+example (c : ReligiousCloisterAndGoods) (nuns : c.monasteryOfNuns)
+    (entirely : c.entirelyContemplative) (wrongNorms : ¬ c.papalCloisterAccordingToApostolicSeeNorms) :
+    ¬ NunsCloisterByCanon667p3 c :=
+  fun h => wrongNorms (h ⟨nuns, entirely⟩).2
+
+example (c : ReligiousCloisterAndGoods) (nuns : c.monasteryOfNuns)
+    (notEntirely : ¬ c.entirelyContemplative)
+    (_constitutions : c.constitutionsDefineAdaptedCloister)
+    (_adapted : c.cloisterAdaptedToMonasteryCharacter)
+    (notObserved : ¬ c.constitutionallyDefinedAdaptedCloisterObserved) :
+    ¬ AdaptedNunsCloisterByCanon667p3 c :=
+  fun h => notObserved (h ⟨nuns, notEntirely⟩).2.2
+
+-- Canon 667 paragraph 4: the bishop's own faculty does not authorize
+-- a bishop from another diocese or replace the special permissions.
+example (c : ReligiousCloisterAndGoods) (entered : c.bishopPersonallyEntersCloister)
+    (outsideDiocese : ¬ c.cloisterActorIsDiocesanBishopOfMonasteryDiocese) :
+    ¬ EpiscopalCloisterPermissionByCanon667p4 c :=
+  fun h => outsideDiocese (h.1 entered).2.1
+
+example (c : ReligiousCloisterAndGoods) (permits : c.bishopPermitsOtherPersonsToEnter)
+    (noAssent : ¬ c.superiorAssentsToOtherAdmission)
+    (_exitAssent : c.superiorAssentsToNunsExit) :
+    ¬ EpiscopalCloisterPermissionByCanon667p4 c :=
+  fun h => noAssent (h.2.1 permits).2.2.2.1
+
+example (c : ReligiousCloisterAndGoods) (permits : c.bishopPermitsNunsToLeave)
+    (excessivePeriod : ¬ c.nunsExitPeriodTrulyNecessary) :
+    ¬ EpiscopalCloisterPermissionByCanon667p4 c :=
+  fun h => excessivePeriod (h.2.2 permits).2.2.2.2
+
+example (c : ReligiousCloisterAndGoods) (nuns : c.monasteryOfNuns)
+    (diocese : c.cloisterActorIsDiocesanBishopOfMonasteryDiocese)
+    (cause : c.diocesanBishopHasJustCauseToEnter)
+    (_notEntered : ¬ c.bishopPersonallyEntersCloister) :
+    EpiscopalPersonalCloisterEntryAuthorizedByCanon667p4 c :=
+  ⟨nuns, diocese, cause⟩
+
+-- Canon 668 paragraph 1 has two deadlines and a limited constitutional exception.
+example (g : ReligiousTemporalGoods) (first : g.firstProfession)
+    (_otherwise : g.constitutionsProvideOtherwiseForUseAndUsufruct)
+    (noCession : ¬ g.administrationCededBeforeProfession) :
+    ¬ PreProfessionAdministrationByCanon668p1 g :=
+  fun h => noCession (h.1 first).2.1
+
+example (g : ReligiousTemporalGoods) (first : g.firstProfession)
+    (defaultRule : ¬ g.constitutionsProvideOtherwiseForUseAndUsufruct)
+    (noUsufruct : ¬ g.freelyDisposedUsufructBeforeFirstProfession) :
+    ¬ PreProfessionAdministrationByCanon668p1 g :=
+  fun h => noUsufruct ((h.1 first).2.2 defaultRule).2
+
+example (g : ReligiousTemporalGoods) (perpetual : g.perpetualProfession)
+    (notValidCivilly : ¬ g.testamentValidAlsoInCivilLaw) :
+    ¬ PreProfessionAdministrationByCanon668p1 g :=
+  fun h => notValidCivilly (h.2 perpetual).2
+
+-- Canon 668 paragraph 2 reaches all temporal goods acts and identifies competent permission.
+example (g : ReligiousTemporalGoods) (change : g.changesDisposition)
+    (noCause : ¬ g.justCauseForDispositionChange) : ¬ ChangeGoodsDispositionByCanon668p2 g :=
+  fun h => noCause (h.1 change).1
+
+example (g : ReligiousTemporalGoods) (act : g.performsActRegardingTemporalGoods)
+    (noPermission : ¬ g.superiorPermissionForTemporalGoodsAct) :
+    ¬ ChangeGoodsDispositionByCanon668p2 g :=
+  fun h => noPermission (h.2 act).1
+
+example (g : ReligiousTemporalGoods) (act : g.performsActRegardingTemporalGoods)
+    (notCompetent : ¬ g.permittingSuperiorCompetentUnderProperLaw) :
+    ¬ ChangeGoodsDispositionByCanon668p2 g :=
+  fun h => notCompetent (h.2 act).2
+
+-- Canon 668 paragraph 3 includes all named benefits and limits the proper-law exception to those benefits.
+example (g : ReligiousTemporalGoods) (member : g.member)
+    (pension : g.acquisitionFromPension) (defaultRule : ¬ g.properLawProvidesOtherwiseForPensionSubsidyInsurance)
+    (notInstitute : ¬ g.acquisitionBelongsToInstitute) :
+    ¬ InstituteAcquisitionByCanon668p3 g :=
+  fun h => notInstitute (h.2 ⟨member, Or.inl pension, defaultRule⟩)
+
+example (g : ReligiousTemporalGoods) (member : g.member)
+    (subsidy : g.acquisitionFromSubsidy) (defaultRule : ¬ g.properLawProvidesOtherwiseForPensionSubsidyInsurance)
+    (notInstitute : ¬ g.acquisitionBelongsToInstitute) :
+    ¬ InstituteAcquisitionByCanon668p3 g :=
+  fun h => notInstitute (h.2 ⟨member, Or.inr (Or.inl subsidy), defaultRule⟩)
+
+example (g : ReligiousTemporalGoods) (member : g.member)
+    (insurance : g.acquisitionFromInsurance) (defaultRule : ¬ g.properLawProvidesOtherwiseForPensionSubsidyInsurance)
+    (notInstitute : ¬ g.acquisitionBelongsToInstitute) :
+    ¬ InstituteAcquisitionByCanon668p3 g :=
+  fun h => notInstitute (h.2 ⟨member, Or.inr (Or.inr insurance), defaultRule⟩)
+
+example (g : ReligiousTemporalGoods) (member : g.member)
+    (effort : g.acquisitionFromPersonalEffort) (_exception : g.properLawProvidesOtherwiseForPensionSubsidyInsurance)
+    (notInstitute : ¬ g.acquisitionBelongsToInstitute) :
+    ¬ InstituteAcquisitionByCanon668p3 g :=
+  fun h => notInstitute (h.1 ⟨member, Or.inl effort⟩)
+
+-- Canon 668 paragraph 4 requires full pre-profession renunciation and the later act's civil form.
+example (c : ReligiousCloisterAndGoods) (required : c.renunciationRequiredByInstituteNature)
+    (notFull : ¬ c.requiredFullRenunciationMade) : ¬ RenunciationBeforeProfessionByCanon668p4 c :=
+  fun h => notFull (h required).1
+
+example (c : ReligiousCloisterAndGoods)
+    (renounced : c.laterPartialOrFullRenunciationMadeByPerpetuallyProfessed)
+    (badForm : ¬ c.laterRenunciationCivillyValidAsFarAsPossible) :
+    ¬ LaterRenunciationByCanon668p4 c :=
+  fun h => badForm (h renounced).2.2
+
+example (c : ReligiousCloisterAndGoods)
+    (renounced : c.laterPartialOrFullRenunciationMadeByPerpetuallyProfessed)
+    (notPermitted : ¬ c.supremeModeratorPermitsLaterRenunciation) :
+    ¬ LaterRenunciationByCanon668p4 c :=
+  fun h => notPermitted (h renounced).2.1
+
+-- Canon 668 paragraph 5 removes capacity, invalidates contrary acts, and allocates later accruals.
+example (g : ReligiousTemporalGoods) (professed : g.professedReligious)
+    (required : g.renunciationRequiredByInstituteNature) (renounced : g.fullRenunciationMade)
+    (capacity : g.capacityToAcquire) : ¬ RenunciationEffectByCanon668p5 g :=
+  fun h => (h ⟨professed, required, renounced⟩).1 capacity
+
+example (g : ReligiousTemporalGoods) (professed : g.professedReligious)
+    (required : g.renunciationRequiredByInstituteNature) (renounced : g.fullRenunciationMade)
+    (capacity : g.capacityToPossess) : ¬ RenunciationEffectByCanon668p5 g :=
+  fun h => (h ⟨professed, required, renounced⟩).2.1 capacity
+
+example (g : ReligiousTemporalGoods) (professed : g.professedReligious)
+    (required : g.renunciationRequiredByInstituteNature) (renounced : g.fullRenunciationMade)
+    (contrary : g.actContraryToVowOfPoverty) (valid : g.actValid) :
+    ¬ RenunciationEffectByCanon668p5 g :=
+  fun h => (h ⟨professed, required, renounced⟩).2.2.1 contrary valid
+
+example (g : ReligiousTemporalGoods) (professed : g.professedReligious)
+    (required : g.renunciationRequiredByInstituteNature) (renounced : g.fullRenunciationMade)
+    (accrues : g.accruesAfterRenunciation) (notCeded : ¬ g.accrualCededToInstituteAccordingToProperLaw) :
+    ¬ RenunciationEffectByCanon668p5 g :=
+  fun h => notCeded ((h ⟨professed, required, renounced⟩).2.2.2 accrues)
+
+-- Canon 669 paragraph 1 governs the identifiable institute habit of the religious.
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (hasHabit : ¬ r.instituteLacksProperHabit) (notWorn : ¬ r.memberWearsInstituteHabit) :
+    ¬ ReligiousHabitByCanon669p1 r :=
+  fun h => notWorn (h ⟨religious, hasHabit⟩).1
+
+example (r : ReligiousRuleAndPrayer) (religious : r.subjectIsReligious)
+    (hasHabit : ¬ r.instituteLacksProperHabit) (notWitness : ¬ r.habitWitnessOfPoverty) :
+    ¬ ReligiousHabitByCanon669p1 r :=
+  fun h => notWitness (h ⟨religious, hasHabit⟩).2.2.2
+
+example (r : ReligiousRuleAndPrayer) (notReligious : ¬ r.subjectIsReligious) :
+    ReligiousHabitByCanon669p1 r :=
+  fun h => False.elim (notReligious h.1)
+
+-- Canon 669 paragraph 2 is the dress rule for clerical religious of institutes without a proper habit.
+example (r : ReligiousRuleAndPrayer) (cleric : r.clericalMember)
+    (noHabit : r.instituteLacksProperHabit) (notCompliant : ¬ r.clericalDressAccordingToCanon284) :
+    ¬ ClericalReligiousDressByCanon669p2 r :=
+  fun h => notCompliant (h ⟨cleric, noHabit⟩)
+
+example (r : ReligiousRuleAndPrayer) (notCleric : ¬ r.clericalMember) :
+    ClericalReligiousDressByCanon669p2 r :=
+  fun h => False.elim (notCleric h.1)
+
+-- Canon 670 requires every necessary thing for each member, not an aggregate satisfaction flag.
+example {Member Need : Type} (r : ReligiousVocationNeeds Member Need)
+    (member : Member) (need : Need) (belongs : r.memberOfInstitute member)
+    (necessary : r.necessaryForVocationUnderConstitutions member need)
+    (notSupplied : ¬ r.instituteSupplies member need) :
+    ¬ InstituteProvidesVocationNeedsByCanon670 r :=
+  fun h => notSupplied (h member need belongs necessary)
+
+example : InstituteProvidesVocationNeedsByCanon670
+    ({ memberOfInstitute := fun n : Nat => n = 1,
+       necessaryForVocationUnderConstitutions := fun _ k : Nat => k = 2,
+       instituteSupplies := fun n k => n = 1 ∧ k = 2 } : ReligiousVocationNeeds Nat Nat) :=
+  fun _ _ belongs necessary => ⟨belongs, necessary⟩
+
+-- Canon 671 reaches functions as well as offices and requires the legitimate superior's permission.
+example (r : ReligiousCommonLife) (member : r.member) (accepted : r.externalFunctionAccepted)
+    (noPermission : ¬ r.legitimateSuperiorPermissionForAcceptance) :
+    ¬ ExternalOfficeByCanon671 r :=
+  fun h => noPermission (h ⟨member, Or.inr accepted⟩)
+
+example (r : ReligiousCommonLife) (member : r.member) (accepted : r.externalOfficeAccepted)
+    (noPermission : ¬ r.legitimateSuperiorPermissionForAcceptance) :
+    ¬ ExternalOfficeByCanon671 r :=
+  fun h => noPermission (h ⟨member, Or.inl accepted⟩)
+
+example (r : ReligiousCommonLife) (notMember : ¬ r.member) : ExternalOfficeByCanon671 r :=
+  fun h => False.elim (notMember h.1)
+
+-- Canon 672 identifies five obligations, an additional clerical duty and a separate grant faculty.
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (notObserved : ¬ r.canon286Observed) : ¬ ReligiousObligationsByCanon672 r :=
+  fun h => notObserved (h member).2.2.1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (cleric : r.clericalReligiousMember) (notObserved : ¬ r.clericalCanon279p2Observed) :
+    ¬ ReligiousObligationsByCanon672 r :=
+  fun h => notObserved ((h member).2.2.2.2.2 cleric)
+
+example (r : ReligiousApostolateRelations) (_pontificalLay : r.layInstituteOfPontificalRight)
+    (a : r.canon277Observed) (b : r.canon285Observed) (c : r.canon286Observed)
+    (d : r.canon287Observed) (e : r.canon289Observed)
+    (clerical : r.clericalReligiousMember → r.clericalCanon279p2Observed) :
+    ReligiousObligationsByCanon672 r :=
+  fun _ => ⟨a, b, c, d, e, clerical⟩
+
+example (r : ReligiousApostolateRelations) (lay : r.layInstituteOfPontificalRight)
+    (major : r.permissionGrantorIsOwnMajorSuperior) : Canon285p4PermissionFacultyByCanon672 r :=
+  ⟨lay, major⟩
+
+example (r : ReligiousApostolateRelations) (notOwn : ¬ r.permissionGrantorIsOwnMajorSuperior) :
+    ¬ Canon285p4PermissionFacultyByCanon672 r :=
+  fun h => notOwn h.2
+
+-- Canon 673 gives primacy to consecrated witness and requires both means of fostering it.
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (notPrimary : ¬ r.apostolateConsistsPrimarilyInWitnessOfConsecratedLife) :
+    ¬ ReligiousWitnessByCanon673 r :=
+  fun h => notPrimary (h member).1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (noPenance : ¬ r.witnessFosteredByPenance) : ¬ ReligiousWitnessByCanon673 r :=
+  fun h => noPenance (h member).2.2
+
+example (r : ReligiousApostolateRelations) (notMember : ¬ r.religiousMember) : ReligiousWitnessByCanon673 r :=
+  fun member => False.elim (notMember member)
+
+-- Canon 674 protects contemplative members despite any urgency, and preserves the descriptive premises.
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (contemplative : r.instituteEntirelyContemplative) (urgentNeed : Prop) (_urgent : urgentNeed)
+    (summoned : r.summonedToAssistInPastoralMinistries) : ¬ ContemplativeMinistryProtectionByCanon674 r :=
+  fun h => h ⟨member, contemplative⟩ summoned
+
+example (r : ReligiousApostolateRelations) (notMember : ¬ r.religiousMember) :
+    ContemplativeMinistryProtectionByCanon674 r :=
+  fun h => False.elim (notMember h.1)
+
+example (r : ReligiousApostolateRelations) (contemplative : r.instituteEntirelyContemplative)
+    (notFruitful : ¬ r.extendsPeopleOfGodWithHiddenApostolicFruitfulness) :
+    ¬ ContemplativeInstituteCharacterizationByCanon674 r :=
+  fun h => notFruitful (h contemplative).2.2.2.2
+
+-- Canon 675 paragraph 1 applies to apostolic institutes and states that action belongs to their nature.
+example (r : ReligiousApostolateRelations) (dedicated : r.instituteDedicatedToApostolicWorks)
+    (notNature : ¬ r.apostolicActionBelongsToInstituteNature) : ¬ ApostolicInstituteLifeByCanon675p1 r :=
+  fun h => notNature (h dedicated).1
+
+example (r : ReligiousApostolateRelations) (dedicated : r.instituteDedicatedToApostolicWorks)
+    (member : r.religiousMember) (notSpirit : ¬ r.apostolicSpiritInWholeLife) :
+    ¬ ApostolicInstituteLifeByCanon675p1 r :=
+  fun h => notSpirit ((h dedicated).2.1 member)
+
+example (r : ReligiousApostolateRelations) (notDedicated : ¬ r.instituteDedicatedToApostolicWorks) :
+    ApostolicInstituteLifeByCanon675p1 r :=
+  fun h => False.elim (notDedicated h)
+
+-- Canon 675 paragraph 2 requires the same intimate union for every considered apostolic action.
+example {Action Union : Type} (r : ApostolicUnionPractice Action Union) (action : Action)
+    (apostolic : r.isApostolicAction action)
+    (noIntimateUnion : ∀ union, ¬ r.intimateUnionWithGod union) :
+    ¬ ApostolicUnionByCanon675p2 r := by
+  intro h
+  obtain ⟨union, intimate, _, _, _⟩ := h action apostolic
+  exact noIntimateUnion union intimate
+
+example : ¬ ApostolicUnionByCanon675p2
+    ({ isApostolicAction := fun _ : Unit => True,
+       intimateUnionWithGod := fun _ : Nat => True,
+       proceedsFromUnion := fun _ n => n = 0,
+       confirmsUnion := fun _ n => n = 1,
+       fostersUnion := fun _ _ => True } : ApostolicUnionPractice Unit Nat) := by
+  intro h
+  obtain ⟨n, _, origin, confirmed, _⟩ := h () trivial
+  exact Nat.zero_ne_one (origin.symm.trans confirmed)
+
+-- Canon 675 paragraph 3 makes name, mandate and communion consequences of apostolic action.
+example (a : ApostolicMission) (apostolic : a.isApostolicAction)
+    (noMandate : ¬ a.actionExercisedByMandateOfChurch) : ¬ ChurchMandateByCanon675p3 a :=
+  fun h => noMandate (h apostolic).2.1
+
+example (a : ApostolicMission) (apostolic : a.isApostolicAction)
+    (noCommunion : ¬ a.actionCarriedOutInCommunionOfChurch) : ¬ ChurchMandateByCanon675p3 a :=
+  fun h => noCommunion (h apostolic).2.2
+
+-- Canon 676 identifies participation through both kinds of mercy and service to people.
+example (r : ReligiousApostolateRelations) (lay : r.layInstitute)
+    (noCorporal : ¬ r.participatesChurchPastoralFunctionThroughCorporalWorksOfMercy) :
+    ¬ LayInstituteMercyByCanon676 r :=
+  fun h => noCorporal (h lay).2.1
+
+example (r : ReligiousApostolateRelations) (lay : r.layInstitute)
+    (noServices : ¬ r.rendersDiverseServicesToPeople) : ¬ LayInstituteMercyByCanon676 r :=
+  fun h => noServices (h lay).2.2.1
+
+example (r : ReligiousApostolateRelations) (lay : r.layInstitute)
+    (notFaithful : ¬ r.faithfullyPerseveresInVocationGrace) : ¬ LayInstituteMercyByCanon676 r :=
+  fun h => notFaithful (h lay).2.2.2
+
+-- Canon 677 paragraph 1 binds superiors and members to retention and prudent adaptation, including new means.
+example (r : ReligiousApostolateRelations) (superior : r.religiousSuperior)
+    (notRetained : ¬ r.faithfullyRetainsInstituteProperMission) : ¬ MissionRetentionByCanon677p1 r :=
+  fun h => notRetained (h (Or.inl superior)).1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (notAttentive : ¬ r.attentiveToNecessitiesOfPlaces) : ¬ MissionRetentionByCanon677p1 r :=
+  fun h => notAttentive (h (Or.inr member)).2.2.2.1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (needed : r.prudentAdaptationCallsForNewAndOpportuneMeans)
+    (notEmployed : ¬ r.newAndOpportuneMeansEmployed) : ¬ MissionRetentionByCanon677p1 r :=
+  fun h => notEmployed ((h (Or.inr member)).2.2.2.2.2 needed)
+
+-- Canon 677 paragraph 2 obliges special assistance directed to genuine spirit for every attached association.
+example {Association : Type} (r : AssociatedFaithfulAssistance Association) (a : Association)
+    (attached : r.associationOfChristianFaithfulAttachedToInstitute a)
+    (noCare : ¬ r.instituteAssistsWithSpecialCare a) :
+    ¬ AssociationAssistanceByCanon677p2 r :=
+  fun h => noCare (h a attached).1
+
+example {Association : Type} (r : AssociatedFaithfulAssistance Association) (a : Association)
+    (attached : r.associationOfChristianFaithfulAttachedToInstitute a)
+    (wrongPurpose : ¬ r.assistanceAimedAtImbuingGenuineSpiritOfOwnFamily a) :
+    ¬ AssociationAssistanceByCanon677p2 r :=
+  fun h => wrongPurpose (h a attached).2
+
+example : AssociationAssistanceByCanon677p2
+    ({ associationOfChristianFaithfulAttachedToInstitute := fun n : Nat => n = 1,
+       instituteAssistsWithSpecialCare := fun n => n = 1,
+       assistanceAimedAtImbuingGenuineSpiritOfOwnFamily := fun n => n = 1 } :
+       AssociatedFaithfulAssistance Nat) :=
+  fun _ attached => ⟨attached, attached⟩
+
+-- Canon 678 paragraph 1 names three matters and both duties of devoted submission and reverence.
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (care : r.matterRegardsCareOfSouls) (notSubject : ¬ r.religiousSubjectToBishopsPowerInMatter) :
+    ¬ BishopAuthorityOverApostolateByCanon678p1 r :=
+  fun h => notSubject (h ⟨member, Or.inl care⟩).1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (worship : r.matterRegardsPublicExerciseOfDivineWorship)
+    (noSubmission : ¬ r.religiousShowsDevotedSubmissionToBishop) :
+    ¬ BishopAuthorityOverApostolateByCanon678p1 r :=
+  fun h => noSubmission (h ⟨member, Or.inr (Or.inl worship)⟩).2.1
+
+example (r : ReligiousApostolateRelations) (member : r.religiousMember)
+    (works : r.matterRegardsOtherApostolicWorks) (noReverence : ¬ r.religiousShowsReverenceToBishop) :
+    ¬ BishopAuthorityOverApostolateByCanon678p1 r :=
+  fun h => noReverence (h ⟨member, Or.inr (Or.inr works)⟩).2.2
+
+-- Canon 678 paragraph 2 retains own-superior and discipline duties and gives bishops a conditional urging duty.
+example (a : ApostolicMission) (external : a.religiousMemberExercisesExternalApostolate)
+    (noDiscipline : ¬ a.religiousRemainsFaithfulToInstituteDiscipline) : ¬ DualObedienceByCanon678p2 a :=
+  fun h => noDiscipline (h external).2.1
+
+example (a : ApostolicMission) (external : a.religiousMemberExercisesExternalApostolate)
+    (warranted : a.caseWarrantsBishopUrgingThisObligation) (noUrging : ¬ a.bishopUrgesThisObligation) :
+    ¬ DualObedienceByCanon678p2 a :=
+  fun h => noUrging ((h external).2.2 warranted)
+
+example (a : ApostolicMission) (proper : a.religiousSubjectToOwnSuperiors)
+    (faithful : a.religiousRemainsFaithfulToInstituteDiscipline)
+    (notWarranted : ¬ a.caseWarrantsBishopUrgingThisObligation) : DualObedienceByCanon678p2 a :=
+  fun _ => ⟨proper, faithful, fun h => False.elim (notWarranted h)⟩
+
+-- Canon 678 paragraph 3 prevents unilateral organization by either side.
+example (r : ReligiousApostolateRelations) (organizing : r.organizingWorksOfReligiousApostolate)
+    (bishop : r.diocesanBishop)
+    (noConsultation : ¬ r.diocesanBishopProceedsThroughConsultationWithReligiousSuperiors) :
+    ¬ MutualConsultationByCanon678p3 r :=
+  fun h => noConsultation ((h organizing).1 bishop)
+
+example (r : ReligiousApostolateRelations) (organizing : r.organizingWorksOfReligiousApostolate)
+    (superior : r.religiousSuperior)
+    (noConsultation : ¬ r.religiousSuperiorProceedsThroughConsultationWithDiocesanBishops) :
+    ¬ MutualConsultationByCanon678p3 r :=
+  fun h => noConsultation ((h organizing).2 superior)
+
+-- Canon 679 confers a faculty, requires grave urgent cause and warning/neglect, and requires referral upon exercise.
+example (r : ReligiousApostolateRelations)
+    (authorized : EpiscopalResidenceProhibitionAuthorizedByCanon679 r)
+    (notProhibited : ¬ r.bishopProhibitsResidenceInDiocese) :
+    EpiscopalResidenceProhibitionAuthorizedByCanon679 r ∧ EpiscopalResidenceProhibitionByCanon679 r :=
+  ⟨authorized, fun prohibited => False.elim (notProhibited prohibited)⟩
+
+example (r : ReligiousApostolateRelations) (prohibited : r.bishopProhibitsResidenceInDiocese)
+    (notCause : ¬ r.urgentMostGraveCause) : ¬ EpiscopalResidenceProhibitionByCanon679 r :=
+  fun h => notCause (h prohibited).1.2.2.2.1
+
+example (r : ReligiousApostolateRelations) (prohibited : r.bishopProhibitsResidenceInDiocese)
+    (notWarned : ¬ r.membersOwnMajorSuperiorWarned) : ¬ EpiscopalResidenceProhibitionByCanon679 r :=
+  fun h => notWarned (h prohibited).1.2.2.2.2.1
+
+example (r : ReligiousApostolateRelations) (prohibited : r.bishopProhibitsResidenceInDiocese)
+    (noReferral : ¬ r.caseReferredImmediatelyToHolySee) : ¬ EpiscopalResidenceProhibitionByCanon679 r :=
+  fun h => noReferral (h prohibited).2
+
+-- Canon 680 requires both cooperation groups, coordination of all works, and preservation of each institute.
+example {Institute Work : Type} (r : ApostolicCoordinationRequirements Institute Work)
+    (work : Work) (included : r.apostolicWorkOrActivityInCoordinationContext work)
+    (notCoordinated : ¬ r.coordinationFosteredUnderDiocesanBishop work) :
+    ¬ ApostolicCoordinationByCanon680 r :=
+  fun h => notCoordinated (h.2.2.1 work included)
+
+example {Institute Work : Type} (r : ApostolicCoordinationRequirements Institute Work)
+    (institute : Institute) (included : r.instituteInCoordinationContext institute)
+    (notPreserved : ¬ r.lawsOfFoundationPreserved institute) : ¬ ApostolicCoordinationByCanon680 r :=
+  fun h => notPreserved (h.2.2.2 institute included).2.2
+
+example {Institute Work : Type} (r : ApostolicCoordinationRequirements Institute Work)
+    (notFostered : ¬ r.orderedCooperationBetweenInstitutesAndSecularClergyFostered) :
+    ¬ ApostolicCoordinationByCanon680 r :=
+  fun h => notFostered h.2.1
+
+-- Canon 681 paragraph 1 identifies the entrusting bishop's authority and direction and preserves superior rights.
+example (r : ReligiousApostolateRelations) (entrusted : r.diocesanBishopEntrustsWorkToReligious)
+    (notAuthority : ¬ r.entrustedWorkUnderSameBishopAuthority) : ¬ EntrustedWorkAuthorityByCanon681p1 r :=
+  fun h => notAuthority (h entrusted).1
+
+example (r : ReligiousApostolateRelations) (entrusted : r.diocesanBishopEntrustsWorkToReligious)
+    (notDirection : ¬ r.entrustedWorkUnderSameBishopDirection) : ¬ EntrustedWorkAuthorityByCanon681p1 r :=
+  fun h => notDirection (h entrusted).2.1
+
+example (r : ReligiousApostolateRelations) (entrusted : r.diocesanBishopEntrustsWorkToReligious)
+    (notPreserved : ¬ r.superiorRightsUnderCanon678p2p3Preserved) : ¬ EntrustedWorkAuthorityByCanon681p1 r :=
+  fun h => notPreserved (h entrusted).2.2
+
+-- Canon 681 paragraph 2 requires a written competent agreement defining each named subject expressly and accurately.
+example (a : ApostolicMission) (entrusted : a.workEntrustedToReligiousByDiocesanBishop)
+    (badAgreement : ¬ a.writtenAgreementBetweenDiocesanBishopAndCompetentInstituteSuperior) :
+    ¬ WrittenWorkAgreementByCanon681p2 a :=
+  fun h => badAgreement (h entrusted).1
+
+example (a : ApostolicMission) (entrusted : a.workEntrustedToReligiousByDiocesanBishop)
+    (badWork : ¬ a.agreementExpresslyAndAccuratelyDefinesWorkToBeAccomplished) :
+    ¬ WrittenWorkAgreementByCanon681p2 a :=
+  fun h => badWork (h entrusted).2.1
+
+example (a : ApostolicMission) (entrusted : a.workEntrustedToReligiousByDiocesanBishop)
+    (badMembers : ¬ a.agreementExpresslyAndAccuratelyDefinesMembersAssignedToWork) :
+    ¬ WrittenWorkAgreementByCanon681p2 a :=
+  fun h => badMembers (h entrusted).2.2.1
+
+example (a : ApostolicMission) (entrusted : a.workEntrustedToReligiousByDiocesanBishop)
+    (badEconomics : ¬ a.agreementExpresslyAndAccuratelyDefinesEconomicMatters) :
+    ¬ WrittenWorkAgreementByCanon681p2 a :=
+  fun h => badEconomics (h entrusted).2.2.2
+
+-- Canon 682 paragraph 1 requires presentation or assent by the competent superior, not mere hearing.
+example (a : ApostolicMission) (office : a.ecclesiasticalOfficeInDioceseConferredOnReligiousMember)
+    (noPresentation : ¬ a.competentSuperiorPresentsReligiousMember)
+    (noAssent : ¬ a.competentSuperiorAssentsToAppointment) : ¬ OfficeConferralByCanon682p1 a :=
+  fun h => (h office).2.elim noPresentation noAssent
+
+example (a : ApostolicMission) (office : a.ecclesiasticalOfficeInDioceseConferredOnReligiousMember)
+    (notAppointed : ¬ a.diocesanBishopAppointsReligiousMember) : ¬ OfficeConferralByCanon682p1 a :=
+  fun h => notAppointed (h office).1
+
+example (a : ApostolicMission) (appointment : a.diocesanBishopAppointsReligiousMember)
+    (assent : a.competentSuperiorAssentsToAppointment) : OfficeConferralByCanon682p1 a :=
+  fun _ => ⟨appointment, Or.inr assent⟩
+
+-- Canon 682 paragraph 2 gives two independent discretionary removal routes after notice.
+example (r : ReligiousApostolateRelations) (office : r.officeEntrustedToReligious)
+    (informed : r.entrustingAuthorityInformedReligiousSuperior)
+    (notRemoved : ¬ r.religiousRemovedFromEntrustedOffice) :
+    EntrustedOfficeRemovalAuthorizedByCanon682p2 r .entrustingAuthority ∧
+      RemovalOfEntrustedOfficeByCanon682p2 r :=
+  ⟨⟨office, Or.inl ⟨rfl, informed⟩⟩, fun h => False.elim (notRemoved h)⟩
+
+example (r : ReligiousApostolateRelations) (office : r.officeEntrustedToReligious)
+    (informed : r.religiousSuperiorInformedEntrustingAuthority) :
+    EntrustedOfficeRemovalAuthorizedByCanon682p2 r .religiousSuperior :=
+  ⟨office, Or.inr ⟨rfl, informed⟩⟩
+
+example (r : ReligiousApostolateRelations) (removed : r.religiousRemovedFromEntrustedOffice)
+    (actor : r.removalActor = .entrustingAuthority)
+    (notInformed : ¬ r.entrustingAuthorityInformedReligiousSuperior) :
+    ¬ RemovalOfEntrustedOfficeByCanon682p2 r := by
+  intro h
+  rcases (h removed).2 with good | wrong
+  · exact notInformed good.2
+  · exact EntrustedOfficeRemovalActor.noConfusion (actor.symm.trans wrong.1)
+
+example (r : ReligiousApostolateRelations) (removed : r.religiousRemovedFromEntrustedOffice)
+    (actor : r.removalActor = .other) : ¬ RemovalOfEntrustedOfficeByCanon682p2 r := by
+  intro h
+  rcases (h removed).2 with first | second
+  · exact EntrustedOfficeRemovalActor.noConfusion (actor.symm.trans first.1)
+  · exact EntrustedOfficeRemovalActor.noConfusion (actor.symm.trans second.1)
+
+-- Canon 683 paragraph 1 has a discretionary faculty, alternate occasion/method and an exclusive-school exclusion.
+example (r : ReligiousApostolateRelations) (school : r.visitationSite = .school)
+    (exclusive : r.schoolOpenOnlyToInstituteStudents)
+    (_otherReligion : r.otherWorkIsReligiousOrCharitable) :
+    ¬ EligibleVisitationSiteByCanon683p1 r := by
+  intro h
+  have notExclusive := h.2
+  rw [school] at notExclusive
+  exact notExclusive exclusive
+
+example (r : ReligiousApostolateRelations) (bishop : r.diocesanBishop)
+    (necessary : r.caseOfNecessityForVisitation) (eligible : EligibleVisitationSiteByCanon683p1 r)
+    (notVisited : ¬ r.bishopVisitsWorkUnderCanon683p1) :
+    EpiscopalVisitationAuthorizedByCanon683p1 r .anotherPersonActingForDiocesanBishop ∧
+      EpiscopalVisitationByCanon683p1 r :=
+  ⟨⟨bishop, Or.inr necessary, eligible, Or.inr rfl⟩, fun h => False.elim (notVisited h)⟩
+
+example (r : ReligiousApostolateRelations) (visited : r.bishopVisitsWorkUnderCanon683p1)
+    (notEligible : ¬ EligibleVisitationSiteByCanon683p1 r) : ¬ EpiscopalVisitationByCanon683p1 r :=
+  fun h => notEligible (h visited).2.2.1
+
+example (r : ReligiousApostolateRelations) (visited : r.bishopVisitsWorkUnderCanon683p1)
+    (method : r.visitationMethod = .other) : ¬ EpiscopalVisitationByCanon683p1 r := by
+  intro h
+  rcases (h visited).2.2.2 with personally | delegated
+  · exact Canon683VisitationMethod.noConfusion (method.symm.trans personally)
+  · exact Canon683VisitationMethod.noConfusion (method.symm.trans delegated)
+
+-- Canon 683 paragraph 2 gives a discretionary personal remedy following discovery and futile warning.
+example (r : ReligiousApostolateRelations) (authorized : EpiscopalRemedyAuthorizedByCanon683p2 r)
+    (noRemedy : ¬ r.bishopPersonallyProvidesRemedyOnOwnAuthorityUnderCanon683p2) :
+    EpiscopalRemedyAuthorizedByCanon683p2 r ∧ EpiscopalRemedyByCanon683p2 r :=
+  ⟨authorized, fun actual => False.elim (noRemedy actual)⟩
+
+example (r : ReligiousApostolateRelations) (remedy : r.bishopPersonallyProvidesRemedyOnOwnAuthorityUnderCanon683p2)
+    (notWarned : ¬ r.religiousSuperiorWarnedInVain) : ¬ EpiscopalRemedyByCanon683p2 r :=
+  fun h => notWarned (h remedy).2.2.2
+
+example (r : ReligiousApostolateRelations) (remedy : r.bishopPersonallyProvidesRemedyOnOwnAuthorityUnderCanon683p2)
+    (noAbuse : ¬ r.abuseDiscoveredInVisitation) : ¬ EpiscopalRemedyByCanon683p2 r :=
+  fun h => noAbuse (h remedy).2.2.1
+
+-- Canon 684 paragraph 1 requires both grants and both respective councils' consent for actual transfer.
+example (t : InstituteTransfer) (grants : TransferGrantAndConsentRequirementsByCanon684p1 t)
+    (notTransferred : ¬ t.transferredMember) :
+    TransferGrantAndConsentRequirementsByCanon684p1 t ∧ TransferByCanon684p1 t :=
+  ⟨grants, fun h => False.elim (notTransferred h.2.2)⟩
+
+example (t : InstituteTransfer) (perpetual : t.perpetualProfessionInOrigin)
+    (another : t.transferFromOwnInstituteToAnotherReligiousInstitute) (transfer : t.transferredMember)
+    (noGrant : ¬ t.receivingSupremeModeratorGrantsTransfer) : ¬ TransferByCanon684p1 t :=
+  fun h => noGrant (h ⟨perpetual, another, transfer⟩).2.1
+
+example (t : InstituteTransfer) (perpetual : t.perpetualProfessionInOrigin)
+    (another : t.transferFromOwnInstituteToAnotherReligiousInstitute) (transfer : t.transferredMember)
+    (noConsent : ¬ t.originSupremeModeratorsOwnCouncilConsents) : ¬ TransferByCanon684p1 t :=
+  fun h => noConsent (h ⟨perpetual, another, transfer⟩).2.2.1
+
+example (t : InstituteTransfer) (perpetual : t.perpetualProfessionInOrigin)
+    (another : t.transferFromOwnInstituteToAnotherReligiousInstitute) (transfer : t.transferredMember)
+    (noConsent : ¬ t.receivingSupremeModeratorsOwnCouncilConsents) : ¬ TransferByCanon684p1 t :=
+  fun h => noConsent (h ⟨perpetual, another, transfer⟩).2.2.2
+
+-- Canon 684 paragraph 2 allows only admission after completed three-year probation;
+-- refusal or denial triggers return except with an obtained secularization indult.
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (admitted : t.admittedToPerpetualProfessionInReceiving) (short : t.probationCompletedYears < 3) :
+    ¬ ProbationByCanon684p2 t :=
+  fun h => Nat.not_lt_of_ge (h.1 ⟨transferred, admitted⟩).2 short
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (admitted : t.admittedToPerpetualProfessionInReceiving) (notCompleted : ¬ t.probationCompleted) :
+    ¬ ProbationByCanon684p2 t :=
+  fun h => notCompleted (h.1 ⟨transferred, admitted⟩).1
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (refused : t.memberRefusesNewPerpetualProfession) (noIndult : ¬ t.memberObtainedIndultOfSecularization)
+    (notReturned : ¬ t.memberReturnsToOriginInstitute) : ¬ ProbationByCanon684p2 t :=
+  fun h => notReturned (h.2 ⟨transferred, Or.inl refused, noIndult⟩)
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (denied : t.competentSuperiorsDoNotAdmitToNewPerpetualProfession)
+    (noIndult : ¬ t.memberObtainedIndultOfSecularization)
+    (notReturned : ¬ t.memberReturnsToOriginInstitute) : ¬ ProbationByCanon684p2 t :=
+  fun h => notReturned (h.2 ⟨transferred, Or.inr denied, noIndult⟩)
+
+example (t : InstituteTransfer) (_probation : ProbationRequirementForAdmissionByCanon684p2 t)
+    (notAdmitted : ¬ t.admittedToPerpetualProfessionInReceiving)
+    (indult : t.memberObtainedIndultOfSecularization) : ProbationByCanon684p2 t :=
+  ⟨fun h => False.elim (notAdmitted h.2), fun h => False.elim (h.2.2 indult)⟩
