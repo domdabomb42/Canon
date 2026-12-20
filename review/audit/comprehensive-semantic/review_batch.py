@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from unresolved_fields import validate_new
+from unresolved_policy import issue_state, present
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -16,6 +17,45 @@ GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def validate_batch_triage(rows, worker, sidecar_text):
+    """Require a documented disposition for each residual receipt in a batch.
+
+    Coordinator acceptance is a separate, hash-bound review after the code
+    patch and regressions have been integrated on main.
+    """
+    latest = {}
+    for line in sidecar_text.splitlines():
+        if not line.strip():
+            continue
+        entry = json.loads(line)
+        if entry.get("worker") != worker or not present(entry.get("stable_id")):
+            raise ValueError("Committed triage has invalid worker or stable ID")
+        issues = entry.get("issues")
+        if not isinstance(issues, list):
+            raise ValueError("Committed triage issues must be a list")
+        ids = [issue.get("issue_id") for issue in issues if isinstance(issue, dict)]
+        if len(ids) != len(issues) or not all(map(present, ids)) or len(ids) != len(set(ids)):
+            raise ValueError("Committed triage issue IDs must be present and unique")
+        latest[entry["stable_id"]] = entry
+    for row in rows:
+        if row["final_severity"] == "PASS":
+            continue
+        stable = row["stable_id"]
+        entry = latest.get(stable)
+        if entry is None:
+            raise ValueError(f"Residual batch receipt lacks committed triage: {stable}")
+        issues = entry["issues"]
+        if not issues:
+            if entry.get("assessment_effect") != "no_open_issue" or not present(entry.get("supporting_evidence")):
+                raise ValueError(f"Empty triage lacks evidenced no-open-issue reconciliation: {stable}")
+            continue
+        for issue in issues:
+            category, state, reason = issue_state(issue)
+            if state not in {"review_pending", "blocked_source", "blocked_external"}:
+                raise ValueError(f"Unresolved batch defect is not remediated or documented as blocked: "
+                                 f"{stable} {issue['issue_id']} {category} {state}: {reason}")
 
 
 def main():
@@ -47,6 +87,13 @@ def main():
         status = row.get("verification_status", row.get("compile_status"))
         if str(status).lower() not in {"passed", "pass", "verified", "success", "compiled"}:
             raise ValueError(f"Missing individual compile result for {row['stable_id']}")
+    try:
+        sidecar = git("show", f"{commit}:{folder}/unresolved_triage.jsonl").decode("utf-8-sig")
+    except subprocess.CalledProcessError as exc:
+        if any(row["final_severity"] != "PASS" for row in records[start:end]):
+            raise ValueError("Residual batch receipts require a committed triage sidecar") from exc
+        sidecar = ""
+    validate_batch_triage(records[start:end], args.worker, sidecar)
     checkpoint = json.loads(git("show", f"{commit}:{folder}/checkpoint.json").decode("utf-8-sig"))
     if checkpoint["completed"] != end:
         raise ValueError("Committed checkpoint count disagrees with the batch prefix")
