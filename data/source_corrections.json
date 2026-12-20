@@ -381,6 +381,32 @@
         "end": 1085,
         "clause_text_sha256": "1b6573485f607f5c113994631577c097578e341afe33efc09687134a815101e8"
       }
+    },
+    {
+      "id": "WEB-684-P5",
+      "canon": "684",
+      "provision": "p5",
+      "language": "latin",
+      "observed": "ex ilis",
+      "editorial_reading": "ex illis",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 126, PDF page index 156",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset page 156 (printed p. 126) reads ex illis, corroborated by the pinned English phrase from them. This lexical correction does not by itself change legal applicability. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Ut ad institutum saeculare aut ad societatem vitae apostolicae vel ex illis ad institutum religiosum fiat transitus, requiritur licentia Sanctae Sedis, cuius mandatis standum est.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 156,
+        "page_text_sha256": "1ce4ac5793d94bcfbd84c2a150afccb9ac9a9e976e249d4f27d828fd8dffb64a",
+        "start": 1006,
+        "end": 1185,
+        "clause_text_sha256": "368268a335b76f4375282def9029a8c495cabce63707f350ea3b5054dc54f48d"
+      }
     }
   ],
   "official_errata_witnesses": [
