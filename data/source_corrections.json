@@ -479,6 +479,32 @@
         "end": 1691,
         "clause_text_sha256": "62693bd7b6caf58b6a233a2996010a0befddc97fa00686a439870405ff15dbce"
       }
+    },
+    {
+      "id": "WEB-105-P1",
+      "canon": "105",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "ilius",
+      "editorial_reading": "illius",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 15, PDF page index 45",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset p. 45 (printed p. 15) reads illius, corroborated by the pinned English reference to the person whose authority governs the minor. The spelling correction preserves raw archive and leaves physical print and applicability pending. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Minor necessario retinet domicilium et quasi-domicilium illius, cuius potestati subicitur. Infantia egressus potest etiam quasi-domicilium proprium acquirere; atque legitime ad normam iuris civilis emancipatus, etiam proprium domicilium.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 45,
+        "page_text_sha256": "d18848e76ca10848a2e5085b39b20abfe557820ec0fa544bf85b8b5d36c3d89e",
+        "start": 939,
+        "end": 1176,
+        "clause_text_sha256": "dbe5e893c750f375be851447a2ea8cb6f5be4518d82efbda3d34ab0518a6c944"
+      }
     }
   ],
   "official_errata_witnesses": [
