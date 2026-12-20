@@ -458,6 +458,24 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertIn("stage4_source_text_reconciliation_pending", provision["unresolved_applicability"])
                 self.assertFalse(provision["fully_integrated"])
 
+    def test_registered_alternate_extractions_retain_exact_previous_slices(self):
+        coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        alternates = [row for row in coverage if row.get("version_track") == "registered_2021_replacement_witness"
+                      and (row.get("source_anomaly") or {}).get("previous_extraction_witness")]
+        self.assertIn("CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
+                      {row["stable_id"] for row in alternates})
+        for row in alternates:
+            reviewed = assess_clause(row, roster[row["canon"] - 1], 6)
+            self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+            self.assertTrue(reviewed["registered_prior_extraction_span_verified"], row["stable_id"])
+            self.assertIn("source_transcription_review_pending", reviewed["unresolved_applicability"])
+            self.assertFalse(reviewed["fully_integrated"])
+            altered = {**row, "source_anomaly": {**row["source_anomaly"], "previous_extraction_text": "wrong extraction"}}
+            rejected = assess_clause(altered, roster[row["canon"] - 1], 6)
+            self.assertFalse(rejected["registered_prior_extraction_span_verified"])
+            self.assertIn("registered_prior_extraction_witness_verification_pending", rejected["unresolved_applicability"])
+
     def test_canon_1685_english_is_bound_to_revised_heading_witness(self):
         provision = next(p for p in self.state["records"][1684]["provisions"]
                          if p["stable_id"] == "CIC:1685:main@archive-7eb4bdf06c28")

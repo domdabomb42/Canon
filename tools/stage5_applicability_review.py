@@ -746,6 +746,27 @@ def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dic
     return recovered, "exact_clause_span_recovered_from_pinned_parent"
 
 
+def registered_prior_extraction_verified(row: dict, alternate: dict | None) -> bool:
+    """Verify the retained registered slices before crediting an alternate extraction."""
+    anomaly = row.get("source_anomaly")
+    if not alternate or not isinstance(anomaly, dict):
+        return False
+    previous = anomaly.get("previous_extraction_witness") or {}
+    text = anomaly.get("previous_extraction_text")
+    if not isinstance(text, str) or not text or previous.get("coordinate") != "normalized_registered_block_text_slices":
+        return False
+    registered, _ = exact_registered_clause_witness(row, text)
+    if (registered is None or any(previous.get(key) != registered.get(key) for key in
+            ("source_url", "source_sha256", "clause_text_sha256"))
+            or alternate.get("source_sha256") != registered.get("source_sha256")):
+        return False
+    raw_slices = [(p.get("paragraph_index"), p.get("start"), p.get("end"),
+                   p.get("text_sha256") or p.get("slice_sha256")) for p in previous.get("slices", [])]
+    registered_slices = [(p["paragraph_index"], p["start"], p["end"], p["slice_sha256"])
+                         for p in registered["slices"]]
+    return raw_slices == registered_slices
+
+
 def row_stable_id(row: dict, canon: int | None = None) -> str:
     canon = int(row.get("canon", canon))
     clause = str(row.get("clause") or row.get("id") or "main")
@@ -840,6 +861,13 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     if erratum:
         issues.append("official_erratum_applicability_review_pending" if erratum_verified
                       else "official_erratum_witness_verification_pending")
+    source_anomaly = row.get("source_anomaly")
+    has_prior_extraction = isinstance(source_anomaly, dict) and "previous_extraction_witness" in source_anomaly
+    prior_extraction_verified = bool(has_prior_extraction and registered_prior_extraction_verified(row, witness))
+    if has_prior_extraction:
+        issues.append("source_transcription_review_pending")
+        if not prior_extraction_verified:
+            issues.append("registered_prior_extraction_witness_verification_pending")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
         issues.append("earlier_version_history_incomplete")
     witness_present = witness is not None
@@ -868,6 +896,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         **({"translation_semantic_discrepancy": translation_discrepancy} if translation_discrepancy else {}),
         **({"official_erratum_witness": erratum, "official_erratum_span_verified": erratum_verified}
            if erratum else {}),
+        **({"registered_alternate_extraction": source_anomaly,
+            "registered_prior_extraction_span_verified": prior_extraction_verified} if has_prior_extraction else {}),
         **({"historical_editorial_source_correction": witness["editorial_correction"]}
            if witness and witness.get("editorial_correction") else {}),
         **({"editorial_source_correction": {
@@ -1382,7 +1412,8 @@ def main() -> None:
                             "registered_source_sha256": (registered_raw.get("source_witness") or {}).get("source_sha256"),
                             "legal_or_effective_date_conclusion": False,
                         }
-                        if stage4_raw.get("source_anomaly"):
+                        alternate, _ = exact_other_pdf_witness(stage4_raw, stage4_latin)
+                        if registered_prior_extraction_verified(stage4_raw, alternate):
                             alignment.update({
                                 "resolution_status": "stage4_alternate_extraction_selected_from_same_locked_pdf",
                                 "method": "Stage 4 records a PyMuPDF alternate extraction for the exact page; the registered pypdf slice contains the documented internal-space artifact",
