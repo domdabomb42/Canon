@@ -3,6 +3,7 @@ import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
 import CanonLaw.Stage4.ReligiousSeparation
 import CanonLaw.Stage4.ReligiousDismissal
 import CanonLaw.Stage4.SecularInstitutesAndSocieties
+import CanonLaw.Stage4.TeachingAuthority
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -1140,7 +1141,7 @@ example (r : ReligiousCommonLife) (member : r.member) (resides : r.livesInOwnHou
 
 -- A simple superior permission cannot bypass the special lengthy route.
 example (r : ReligiousCommonLife) (member : r.member)
-    (lengthy : r.lengthyAbsenceOutsideInstituteHouse) (_ordinaryPermission : r.permissionOfOwnSuperiorForAbsence)
+    (lengthy : r.lengthyAbsenceFromAssignedOwnHouse) (_ordinaryPermission : r.permissionOfOwnSuperiorForAbsence)
     (noCouncilConsent : ¬ r.consentOfMajorSuperiorsOwnCouncil) :
     ¬ CommonResidenceByCanon665p1 r :=
   fun h => noCouncilConsent ((h member).2.2.2 lengthy).2.2.2.2.1
@@ -2263,9 +2264,9 @@ example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGro
   fun h => delay (h ⟨member, ground⟩).2.2.1
 
 example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
-    (established : c.declarationJuridicallyEstablished)
+    (established : c.declarationJuridicallyEstablishedUnderAbsenceGround)
     (notConfirmed : ¬ c.declarationActuallyConfirmed) : ¬ C694p3Confirmation c :=
-  fun h => notConfirmed (h ⟨member, absence, established⟩).1
+  fun h => notConfirmed (h ⟨member, absence, Or.inr established⟩).2.1
 
 example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
     (see : c.declarationConfirmingAuthority = .holySee) : ¬ C694p3ConfirmationCompetence c := by
@@ -2309,17 +2310,17 @@ example (c : C694Case) (noContract : ¬ c.contractedMarriage) (noAttempt : ¬ c.
 -- Canon 694 item 3 uses twelve continuous completed months, the c665(2) absence and required unlocatability assessment.
 example (c : C694Case) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
     (exactlyTwelve : c.continuousAbsenceCompletedMonths = 12)
-    (unlocatableCondition : c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
-    C694AbsenceGround c :=
-  ⟨absence, by omega, unlocatableCondition⟩
+    (unlocatableCondition : c.sameMemberUnlocatableThroughoutRequiredContinuousPeriod)
+    (timing : C694AbsenceTimingBy2019Circular c) : C694AbsenceGround c :=
+  ⟨absence, by omega, unlocatableCondition, timing⟩
 
 example (c : C694Case) (notIllegitimate : ¬ c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2) :
     ¬ C694AbsenceGround c :=
   fun h => notIllegitimate h.1
 
-example (c : C694Case) (conditionNotEstablished : ¬ c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
+example (c : C694Case) (conditionNotEstablished : ¬ c.sameMemberUnlocatableThroughoutRequiredContinuousPeriod) :
     ¬ C694AbsenceGround c :=
-  fun h => conditionNotEstablished h.2.2
+  fun h => conditionNotEstablished h.2.2.1
 
 -- Canon 694 paragraph 2 requires the fact declaration for juridical establishment after evidence, without delay.
 example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
@@ -2332,7 +2333,7 @@ example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGro
 
 example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
     (notJuridicalPurpose : ¬ c.declarationForJuridicalEstablishmentOfDismissal) : ¬ C694Declaration c :=
-  fun h => notJuridicalPurpose (h ⟨member, ground⟩).2.2.2
+  fun h => notJuridicalPurpose (h ⟨member, ground⟩).2.2.2.1
 
 -- Canon 694 paragraph 3 requires confirmation to juridically establish the item-3 declaration.
 example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
@@ -2347,8 +2348,12 @@ example (c : C694Case) (notDiocesan : ¬ c.instituteOfDiocesanRight)
 example (c : C694Case) (notItem3 : ¬ C694AbsenceGround c) : C694p3Confirmation c :=
   fun h => False.elim (notItem3 h.2.1)
 
-example (c : C694Case) (notEstablished : ¬ c.declarationJuridicallyEstablished) : C694p3Confirmation c :=
-  fun h => False.elim (notEstablished h.2.2)
+example (c : C694Case) (notIssued : ¬ c.declarationIssuedUnderAbsenceGround)
+    (notEstablished : ¬ c.declarationJuridicallyEstablishedUnderAbsenceGround) : C694p3Confirmation c := by
+  intro h
+  rcases h.2.2 with issued | established
+  · exact False.elim (notIssued issued)
+  · exact False.elim (notEstablished established)
 
 -- Canon 695 paragraph 1 revised source, individual delict grounds and delict-specific exception.
 example {Delict : Type} (c : C695Case Delict) (excepted other : Delict)
@@ -3758,3 +3763,1787 @@ example (d : SecularProbationAndDeparture) (member : d.formationSubjectIsSecular
 
 example (d : SecularProbationAndDeparture) (outside : ¬ d.formationSubjectIsSecularInstituteMember) :
     IntegralSecularFormationByCanon724p2 d := fun h => False.elim (outside h)
+
+-- Retrospective review of canon 665 paragraph 1: a lengthy absence from
+-- the assigned house remains an absence even if spent within another institute house.
+example (r : ReligiousCommonLife) (member : r.member)
+    (lengthy : r.lengthyAbsenceFromAssignedOwnHouse)
+    (residesInAnotherInstituteHouse : Prop) (_atAnotherHouse : residesInAnotherInstituteHouse)
+    (_ordinaryPermission : r.permissionOfOwnSuperiorForAbsence)
+    (missingCouncil : ¬ r.consentOfMajorSuperiorsOwnCouncil) :
+    ¬ CommonResidenceByCanon665p1 r :=
+  fun h => missingCouncil ((h member).2.2.2 lengthy).2.2.2.2.1
+
+example (r : ReligiousCommonLife) (member : r.member)
+    (lengthy : r.lengthyAbsenceFromAssignedOwnHouse)
+    (residesInAnotherInstituteHouse : Prop) (_another : residesInAnotherInstituteHouse)
+    (year : r.proposedLengthyAbsenceCompletedYears = 1)
+    (residual : r.proposedLengthyAbsenceHasResidualTime)
+    (notIllness : ¬ r.lengthyAbsenceForCaringForIllHealth)
+    (notStudy : ¬ r.lengthyAbsenceForStudies)
+    (notApostolate : ¬ r.lengthyAbsenceForInstituteNamedApostolate) :
+    ¬ CommonResidenceByCanon665p1 r := by
+  intro h
+  have cap := ((h member).2.2.2 lengthy).2.2.2.2.2.2
+  rcases cap with before | exactYear | illness | study | apostolate
+  · rw [year] at before
+    exact (by decide : ¬ (1 < 1)) before
+  · exact exactYear.2 residual
+  · exact notIllness illness
+  · exact notStudy study
+  · exact notApostolate apostolate
+
+-- A legitimately reassigned house is the new own house; the prior house
+-- is not the operative assigned house in this residence case.
+example (r : ReligiousCommonLife) (atOwn : r.livesInOwnHouse)
+    (common : r.observesCommonLifeInOwnHouse) (notAbsent : ¬ r.absentFromOwnHouse)
+    (notLengthy : ¬ r.lengthyAbsenceFromAssignedOwnHouse)
+    (_noMajorGrant : ¬ r.lengthyAbsencePermissionActuallyGranted) :
+    CommonResidenceByCanon665p1 r :=
+  fun _ => ⟨Or.inl atOwn, fun _ => common, fun h => False.elim (notAbsent h),
+    fun h => False.elim (notLengthy h)⟩
+
+example (r : ReligiousCommonLife) (member : r.member)
+    (lengthyProposed : r.lengthyAbsenceProposedFromAssignedOwnHouse)
+    (major : r.lengthyAbsenceGrantorIsMajorSuperior) (council : r.consentOfMajorSuperiorsOwnCouncil)
+    (justCause : r.justCauseForLengthyAbsence) (study : r.lengthyAbsenceForStudies)
+    (grant : r.lengthyAbsencePermissionActuallyGranted)
+    (anotherHouse : Prop) (_atAnotherHouse : anotherHouse) (_noOrdinaryPermission : ¬ r.permissionOfOwnSuperiorForAbsence)
+    (notOwn : ¬ r.livesInOwnHouse) : CommonResidenceByCanon665p1 r := by
+  have authority : LongAbsenceAuthorizationByCanon665p1 r :=
+    ⟨member, lengthyProposed, major, council, justCause, Or.inr (Or.inr (Or.inr (Or.inl study)))⟩
+  have authorized : OwnHouseAbsenceAuthorizedByCanon665p1 r := Or.inr ⟨grant, authority⟩
+  exact fun _ => ⟨Or.inr authorized, fun own => False.elim (notOwn own), fun _ => authorized, fun _ => ⟨grant, authority⟩⟩
+
+example (r : ReligiousCommonLife) (ordinary : r.permissionOfOwnSuperiorForAbsence)
+    (notOwn : ¬ r.livesInOwnHouse) (notLengthy : ¬ r.lengthyAbsenceFromAssignedOwnHouse) :
+    CommonResidenceByCanon665p1 r :=
+  fun _ => ⟨Or.inr (Or.inl ordinary), fun own => False.elim (notOwn own), fun _ => Or.inl ordinary,
+    fun h => False.elim (notLengthy h)⟩
+
+-- Canon 725 associates other faithful by a constitution-defined bond,
+-- with the faculty distinct from actual association.
+example (d : SecularProbationAndDeparture)
+    (faithful : d.proposedAssociateIsOtherChristianFaithful)
+    (bond : d.proposedAssociationBondDeterminedInConstitutions)
+    (_notAssociated : ¬ d.actualAssociationUnderCanon725Occurs) :
+    SecularInstituteAssociationAuthorizedByCanon725 d := ⟨faithful, bond⟩
+
+example (d : SecularProbationAndDeparture) (associated : d.actualAssociationUnderCanon725Occurs)
+    (noBond : ¬ d.proposedAssociationBondDeterminedInConstitutions) :
+    ¬ SecularInstituteAssociationByCanon725 d := fun h => noBond (h associated).1.2
+
+example (d : SecularProbationAndDeparture) (associated : d.actualAssociationUnderCanon725Occurs)
+    (noMission : ¬ d.associatesParticipateInInstituteMission) :
+    ¬ SecularInstituteAssociationByCanon725 d := fun h => noMission (h associated).2.2.2
+
+example (d : SecularProbationAndDeparture) (notAssociated : ¬ d.actualAssociationUnderCanon725Occurs) :
+    SecularInstituteAssociationByCanon725 d := fun h => False.elim (notAssociated h)
+
+-- Canon 726 paragraph 1 affords freedom to leave and a distinct conditioned power to exclude;
+-- neither is necessarily exercised.
+example (d : SecularProbationAndDeparture) (free : d.memberFreeToLeaveAtExpiry)
+    (notExcluded : ¬ d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs) :
+    EndTemporaryIncorporationByCanon726p1 d :=
+  ⟨fun _ => free, fun h => False.elim (notExcluded h)⟩
+
+example (d : SecularProbationAndDeparture) (expired : d.temporaryIncorporationPeriodExpired)
+    (major : d.exclusionActorIsMajorModerator) (heard : d.majorModeratorsOwnCouncilHeardBeforeExclusion)
+    (cause : d.justCauseForExclusion) (_notExcluded : ¬ d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs) :
+    ExclusionFromBondRenewalAuthorizedByCanon726p1 d := ⟨expired, major, heard, cause⟩
+
+example (d : SecularProbationAndDeparture) (excluded : d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs)
+    (notExpired : ¬ d.temporaryIncorporationPeriodExpired) :
+    ¬ EndTemporaryIncorporationByCanon726p1 d := fun h => notExpired (h.2 excluded).1
+
+example (d : SecularProbationAndDeparture) (excluded : d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs)
+    (notHeard : ¬ d.majorModeratorsOwnCouncilHeardBeforeExclusion) :
+    ¬ EndTemporaryIncorporationByCanon726p1 d := fun h => notHeard (h.2 excluded).2.2.1
+
+-- Canon 726 paragraph 2 provides a grave-cause indult faculty, not compelled grant.
+example (d : SecularProbationAndDeparture)
+    (temporary : d.memberTemporarilyIncorporated) (petition : d.memberFreelyPetitionsDepartureIndult)
+    (grave : d.graveCauseForDeparture) (supreme : d.departureIndultGrantorIsSupremeModerator)
+    (consent : d.supremeModeratorsOwnCouncilConsentsToDepartureIndult)
+    (_notGranted : ¬ d.temporaryDepartureIndultGrantedUnderCanon726p2) :
+    TemporaryDepartureIndultAuthorizedByCanon726p2 d := ⟨temporary, petition, grave, supreme, consent⟩
+
+example (d : SecularProbationAndDeparture) (granted : d.temporaryDepartureIndultGrantedUnderCanon726p2)
+    (notTemporary : ¬ d.memberTemporarilyIncorporated) : ¬ TemporaryDepartureIndultByCanon726p2 d :=
+  fun h => notTemporary (h granted).1
+
+example (d : SecularProbationAndDeparture) (granted : d.temporaryDepartureIndultGrantedUnderCanon726p2)
+    (notGrave : ¬ d.graveCauseForDeparture) : ¬ TemporaryDepartureIndultByCanon726p2 d :=
+  fun h => notGrave (h granted).2.2.1
+
+example (d : SecularProbationAndDeparture) (notGranted : ¬ d.temporaryDepartureIndultGrantedUnderCanon726p2)
+    (_petition : d.memberFreelyPetitionsDepartureIndult) (_grave : d.graveCauseForDeparture) :
+    TemporaryDepartureIndultByCanon726p2 d := fun h => False.elim (notGranted h)
+
+-- Canon 727 paragraph 1: both routes require serious deliberation; the
+-- non-pontifical episcopal route is additional and constitution-dependent.
+example (d : SecularProbationAndDeparture) (serious : d.departureSeriouslyConsideredBeforeLord)
+    (apostolic : d.apostolicSeeDepartureIndultSoughtThroughSupremeModerator)
+    (noBishop : ¬ d.departureIndultSoughtFromDiocesanBishop) :
+    PerpetualSecularDepartureByCanon727p1 d :=
+  ⟨fun _ => ⟨serious, Or.inl apostolic⟩, fun h => False.elim (noBishop h.2)⟩
+
+example (d : SecularProbationAndDeparture) (serious : d.departureSeriouslyConsideredBeforeLord)
+    (bishop : d.departureIndultSoughtFromDiocesanBishop)
+    (notPontifical : ¬ d.instituteOfPontificalRight)
+    (constitution : d.diocesanBishopAuthorityDefinedByConstitutions) :
+    PerpetualSecularDepartureByCanon727p1 d :=
+  ⟨fun wishes => ⟨serious, Or.inr ⟨bishop, wishes, notPontifical, constitution⟩⟩,
+    fun h => ⟨h.1, notPontifical, constitution⟩⟩
+
+example (d : SecularProbationAndDeparture) (wishes : d.perpetuallyIncorporatedMemberWishesToDepart)
+    (notSerious : ¬ d.departureSeriouslyConsideredBeforeLord) :
+    ¬ PerpetualSecularDepartureByCanon727p1 d := fun h => notSerious (h.1 wishes).1
+
+example (d : SecularProbationAndDeparture) (wishes : d.perpetuallyIncorporatedMemberWishesToDepart)
+    (bishop : d.departureIndultSoughtFromDiocesanBishop) (pontifical : d.instituteOfPontificalRight) :
+    ¬ PerpetualSecularDepartureByCanon727p1 d := fun h => ((h.2 ⟨wishes, bishop⟩).2.1) pontifical
+
+example (d : SecularProbationAndDeparture) (wishes : d.perpetuallyIncorporatedMemberWishesToDepart)
+    (bishop : d.departureIndultSoughtFromDiocesanBishop)
+    (noConstitution : ¬ d.diocesanBishopAuthorityDefinedByConstitutions) :
+    ¬ PerpetualSecularDepartureByCanon727p1 d := fun h => noConstitution (h.2 ⟨wishes, bishop⟩).2.2
+
+example (d : SecularProbationAndDeparture) (notWishes : ¬ d.perpetuallyIncorporatedMemberWishesToDepart) :
+    PerpetualSecularDepartureByCanon727p1 d :=
+  ⟨fun h => False.elim (notWishes h), fun h => False.elim (notWishes h.1)⟩
+
+-- Canon 727 paragraph 2 applies both conditions of canon 693 to
+-- the same institute-incardinated cleric's departure.
+example (d : SecularProbationAndDeparture)
+    (cleric : d.canon693DepartureCase.memberIsCleric)
+    (grantRule : ClericDepartureByCanon693 d.canon693DepartureCase)
+    (experimentRule : AdExperimentumIncardinationByCanon693 d.canon693DepartureCase)
+    (sameGrant : d.legitimateDepartureIndultGranted → d.canon693DepartureCase.indultGranted) :
+    ClericalDepartureCrossReferenceByCanon727p2 d := fun _ => ⟨cleric, grantRule, experimentRule, sameGrant⟩
+
+example (d : SecularProbationAndDeparture)
+    (cleric : d.instituteIncardinatedCleric) (grant : d.canon693DepartureCase.indultGranted)
+    (noIncardination : ¬ d.canon693DepartureCase.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese)
+    (noExperiment : ¬ d.canon693DepartureCase.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum) :
+    ¬ ClericalDepartureCrossReferenceByCanon727p2 d := by
+  intro h
+  rcases (h cleric).2.1 ⟨(h cleric).1, grant⟩ with incardination | experiment
+  · exact noIncardination incardination
+  · exact noExperiment experiment
+
+example (d : SecularProbationAndDeparture)
+    (cleric : d.instituteIncardinatedCleric)
+    (received : d.canon693DepartureCase.bishopReceivesMemberAdExperimentum)
+    (fiveYears : 5 ≤ d.canon693DepartureCase.experimentCompletedYears)
+    (notRefused : ¬ d.canon693DepartureCase.receivingBishopRefusedMemberByEndOfFiveYears)
+    (h : ClericalDepartureCrossReferenceByCanon727p2 d) :
+    d.canon693DepartureCase.incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark :=
+  (h cleric).2.2.1 ⟨(h cleric).1, received, fiveYears, notRefused⟩
+
+example (d : SecularProbationAndDeparture) (notCleric : ¬ d.instituteIncardinatedCleric) :
+    ClericalDepartureCrossReferenceByCanon727p2 d := fun h => False.elim (notCleric h)
+
+
+example (d : SecularProbationAndDeparture)
+    (cleric : d.instituteIncardinatedCleric) (legitimateGrant : d.legitimateDepartureIndultGranted)
+    (noGrant : ¬ d.canon693DepartureCase.indultGranted) :
+    ¬ ClericalDepartureCrossReferenceByCanon727p2 d :=
+  fun h => noGrant ((h cleric).2.2.2 legitimateGrant)
+
+-- Canon 728: the cessation resulting from legitimate grant covers every
+-- incorporation bond, right and obligation, with no unrelated right affected.
+example (d : SecularProbationAndDeparture)
+    (bonds : ∀ item, d.bondOfIncorporation item → d.departureItemCeases item)
+    (rights : ∀ item, d.rightArisesFromIncorporation item → d.departureItemCeases item)
+    (obligations : ∀ item, d.obligationArisesFromIncorporation item → d.departureItemCeases item) :
+    LegitimateDepartureEffectsByCanon728 d := fun _ => ⟨bonds, rights, obligations⟩
+
+example (d : SecularProbationAndDeparture) (item : d.departureItem)
+    (grant : d.legitimateDepartureIndultGranted) (bond : d.bondOfIncorporation item)
+    (retained : ¬ d.departureItemCeases item) : ¬ LegitimateDepartureEffectsByCanon728 d :=
+  fun h => retained ((h grant).1 item bond)
+
+example (d : SecularProbationAndDeparture) (item : d.departureItem)
+    (grant : d.legitimateDepartureIndultGranted) (right : d.rightArisesFromIncorporation item)
+    (retained : ¬ d.departureItemCeases item) : ¬ LegitimateDepartureEffectsByCanon728 d :=
+  fun h => retained ((h grant).2.1 item right)
+
+example (d : SecularProbationAndDeparture) (item : d.departureItem)
+    (grant : d.legitimateDepartureIndultGranted) (obligation : d.obligationArisesFromIncorporation item)
+    (retained : ¬ d.departureItemCeases item) : ¬ LegitimateDepartureEffectsByCanon728 d :=
+  fun h => retained ((h grant).2.2 item obligation)
+
+example (d : SecularProbationAndDeparture) (notGrant : ¬ d.legitimateDepartureIndultGranted) :
+    LegitimateDepartureEffectsByCanon728 d := fun h => False.elim (notGrant h)
+
+example (d : SecularProbationAndDeparture) (item : d.departureItem)
+    (externalBond : ¬ d.bondOfIncorporation item)
+    (externalRight : ¬ d.rightArisesFromIncorporation item)
+    (externalObligation : ¬ d.obligationArisesFromIncorporation item)
+    (othersCease : ∀ other, other ≠ item → d.departureItemCeases other) :
+    LegitimateDepartureEffectsByCanon728 d := by
+  refine fun _ => ⟨?_, ?_, ?_⟩
+  · intro other bond
+    exact othersCease other (fun eq => externalBond (eq ▸ bond))
+  · intro other right
+    exact othersCease other (fun eq => externalRight (eq ▸ right))
+  · intro other obligation
+    exact othersCease other (fun eq => externalObligation (eq ▸ obligation))
+
+-- Canon 729 2019 witness: secular-institute dismissal does not
+-- automatically incorporate canon 694 paragraph 1 item 3.
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (defection : c.automaticDismissalCase.notoriouslyDefectedFromCatholicFaith) :
+    C729SecularDismissalRoute c := Or.inl (Or.inl defection)
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (_absence : C694AbsenceGround c.automaticDismissalCase)
+    (notDefection : ¬ c.automaticDismissalCase.notoriouslyDefectedFromCatholicFaith)
+    (notMarriage : ¬ C694MarriageGround c.automaticDismissalCase)
+    (noPenal : ¬ C695MandatoryDismissal c.penalDismissalCase)
+    (noOther : ¬ ∃ cause, C729OtherCause c cause) : ¬ C729SecularDismissalRoute c := by
+  intro h
+  rcases h with (defection | marriage) | (penal | other)
+  · exact notDefection defection
+  · exact notMarriage marriage
+  · exact noPenal penal.1
+  · exact noOther other
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (constitutions : c.constitutionDeterminesOtherDismissalCauses)
+    (stipulated : c.otherCauseStipulatedInConstitutions cause)
+    (grave : c.otherCauseProportionatelyGrave cause) (external : c.otherCauseExternal cause)
+    (imputable : c.otherCauseImputable cause) (proven : c.otherCauseJuridicallyProven cause)
+    (procedure : c.procedure697to700ObservedForOtherCause cause) :
+    C729SecularDismissalRoute c :=
+  Or.inr (Or.inr ⟨cause, constitutions, stipulated, grave, external, imputable, proven, procedure⟩)
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (notGrave : ¬ c.otherCauseProportionatelyGrave cause) :
+    ¬ C729OtherCause c cause := fun h => notGrave h.2.2.1
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (notExternal : ¬ c.otherCauseExternal cause) :
+    ¬ C729OtherCause c cause := fun h => notExternal h.2.2.2.1
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (notImputable : ¬ c.otherCauseImputable cause) :
+    ¬ C729OtherCause c cause := fun h => notImputable h.2.2.2.2.1
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (notProven : ¬ c.otherCauseJuridicallyProven cause) :
+    ¬ C729OtherCause c cause := fun h => notProven h.2.2.2.2.2.1
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) (notProcedure : ¬ c.procedure697to700ObservedForOtherCause cause) :
+    ¬ C729OtherCause c cause := fun h => notProcedure h.2.2.2.2.2.2
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (h : C729SecularDismissalRules c) (member : c.memberOfSecularInstitute)
+    (dismissed : c.dismissalEffectCase.memberLegitimatelyDismissed)
+    (bar : C701OrderExerciseBarCondition c.dismissalEffectCase) :
+    ¬ c.dismissalEffectCase.memberCanExerciseSacredOrders := ((h member).2.2.2 dismissed).2.2.2 bar
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (member : c.memberOfSecularInstitute)
+    (noAdditionalCauseDutyPerformance : ¬ c.constitutionDeterminesOtherDismissalCauses) :
+    ¬ C729AdditionalConstitutionalDuty c := fun h => noAdditionalCauseDutyPerformance (h member)
+
+-- Positive affirmative-duty interpretation of c729: the common scheme
+-- and the additional constitutional determination are jointly satisfied.
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (common : C729SecularDismissalRules c)
+    (determination : c.constitutionDeterminesOtherDismissalCauses) :
+    C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c :=
+  ⟨common, fun _ => determination⟩
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (affirmative : C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c)
+    (member : c.memberOfSecularInstitute) : c.constitutionDeterminesOtherDismissalCauses :=
+  affirmative.2 member
+
+-- The pinned archive c729 repeats the post-2019 restriction, and a penal
+-- ground without the required process does not establish a legitimate route.
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (penal : C695MandatoryDismissal c.penalDismissalCase)
+    (completed : c.canon695DismissalProcedureCompleted) :
+    C729SecularDismissalRoute c := Or.inr (Or.inl ⟨penal, completed⟩)
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (_penal : C695MandatoryDismissal c.penalDismissalCase)
+    (incomplete : ¬ c.canon695DismissalProcedureCompleted)
+    (noAutomatic : ¬ C729FirstTwoAutomaticGrounds c.automaticDismissalCase)
+    (noOther : ¬ ∃ cause, C729OtherCause c cause) :
+    ¬ C729SecularDismissalRoute c := by
+  intro h
+  rcases h with automatic | (penal | other)
+  · exact noAutomatic automatic
+  · exact incomplete penal.2
+  · exact noOther other
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (notMember : ¬ c.memberOfSecularInstitute) : C729SecularDismissalRules c :=
+  fun h => False.elim (notMember h)
+
+-- Canon 730: map exact temporal and authority obligations of secular transfer,
+-- and limit the See route to the specified source/destination pairs.
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (origin : d.transferOriginForm = .secularInstitute)
+    (destination : d.transferDestinationForm = .societyOfApostolicLife)
+    (h : SecularTransferByCanon730 d) :
+    d.apostolicSeeTransferPermission ∧ d.apostolicSeeMandatesObserved :=
+  h.2 ⟨transfer, Or.inl ⟨origin, Or.inr destination⟩⟩
+
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (origin : d.transferOriginForm = .religiousInstitute)
+    (destination : d.transferDestinationForm = .secularInstitute)
+    (noPermission : ¬ d.apostolicSeeTransferPermission) :
+    ¬ SecularTransferByCanon730 d :=
+  fun h => noPermission (h.2 ⟨transfer, Or.inr ⟨Or.inl origin, destination⟩⟩).1
+
+example (d : SecularProbationAndDeparture)
+    (origin : d.transferOriginForm = .religiousInstitute)
+    (destination : d.transferDestinationForm = .societyOfApostolicLife) :
+    ¬ SecularCrossFormTransferScopeByCanon730 d := by
+  intro h
+  rcases h with h | h
+  · rw [origin] at h
+    exact CanonicalInstituteForm.noConfusion h.1
+  · rw [destination] at h
+    exact CanonicalInstituteForm.noConfusion h.2
+
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (scope : SecularToSecularTransferScopeByCanon730 d)
+    (perpetual : d.transferMemberPerpetuallyIncorporatedAtOrigin)
+    (noConsent : ¬ d.adaptedTransferCase.receivingSupremeModeratorsOwnCouncilConsents) :
+    ¬ SecularTransferByCanon730 d := fun h => noConsent ((h.1 ⟨transfer, scope⟩).1 (Or.inl perpetual)).2.2.2
+
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (scope : SecularToSecularTransferScopeByCanon730 d)
+    (admitted : d.admittedToPerpetualIncorporationInReceiving)
+    (tooShort : d.adaptedTransferCase.probationCompletedYears < 3) :
+    ¬ SecularTransferByCanon730 d := fun h => (Nat.not_le_of_gt tooShort) ((h.1 ⟨transfer, scope⟩).2.1 admitted).2
+
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (scope : SecularToSecularTransferScopeByCanon730 d)
+    (h : SecularTransferByCanon730 d) (notIncorporated : ¬ d.newIncorporationOccurs) :
+    d.originSacredBondsRemainBeforeNewIncorporation :=
+  ((h.1 ⟨transfer, scope⟩).2.2.2.2.2.2.1 notIncorporated).1
+
+example (d : SecularProbationAndDeparture) (notTransfer : ¬ d.secularTransferOccurs) :
+    SecularTransferByCanon730 d :=
+  ⟨fun h => False.elim (notTransfer h.1), fun h => False.elim (notTransfer h.1)⟩
+
+
+example (d : SecularProbationAndDeparture) (transfer : d.secularTransferOccurs)
+    (scope : SecularToSecularTransferScopeByCanon730 d)
+    (definitive : d.transferMemberDefinitiveIncorporationEquivalentForThisEffectByCanon723p4)
+    (noConsent : ¬ d.adaptedTransferCase.receivingSupremeModeratorsOwnCouncilConsents) :
+    ¬ SecularTransferByCanon730 d :=
+  fun h => noConsent ((h.1 ⟨transfer, scope⟩).1 (Or.inr definitive)).2.2.2
+
+-- Canon 731 paragraph 1 characterizes a society in all the distinct
+-- respects stated, including proper apostolic end and perfection of charity.
+example (s : SocietyOfApostolicLife)
+    (resemblance : s.societyResemblesInstitutesOfConsecratedLife)
+    (noVows : s.withoutReligiousVows) (purpose : s.pursuesApostolicPurposeProperToSociety)
+    (common : s.fraternalLifeInCommonAccordingToSocietysProperWay)
+    (charity : s.strivesForPerfectionOfCharityThroughObservanceOfConstitutions) :
+    SocietyCharacterByCanon731 s := ⟨resemblance, noVows, purpose, common, charity⟩
+
+example (s : SocietyOfApostolicLife)
+    (notCharity : ¬ s.strivesForPerfectionOfCharityThroughObservanceOfConstitutions) :
+    ¬ SocietyCharacterByCanon731 s := fun h => notCharity h.2.2.2.2
+
+example (s : SocietyOfApostolicLife)
+    (notOwnCommonLife : ¬ s.fraternalLifeInCommonAccordingToSocietysProperWay) :
+    ¬ SocietyCharacterByCanon731 s := fun h => notOwnCommonLife h.2.2.2.1
+
+example (s : SocietyOfApostolicLife)
+    (noVows : s.withoutReligiousVows) (_otherBond : s.constitutionsMaySpecifyOtherBond)
+    (resemblance : s.societyResemblesInstitutesOfConsecratedLife)
+    (purpose : s.pursuesApostolicPurposeProperToSociety)
+    (common : s.fraternalLifeInCommonAccordingToSocietysProperWay)
+    (charity : s.strivesForPerfectionOfCharityThroughObservanceOfConstitutions) :
+    SocietyCharacterByCanon731 s := ⟨resemblance, noVows, purpose, common, charity⟩
+
+-- Canon 731 paragraph 2 identifies the special society class by
+-- its constitution-defined evangelical-counsel bond, without a duplicate flag.
+example (s : SocietyMemberAndGovernance)
+    (assumed : s.memberAssumesEvangelicalCounselsByConstitutionalBond) :
+    SocietyCounselBondByCanon731p2 s := fun _ => assumed
+
+example (s : SocietyMemberAndGovernance)
+    (counselSociety : s.societyConstitutionsDefineEvangelicalCounselBond)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (notAssumed : ¬ s.memberAssumesEvangelicalCounselsByConstitutionalBond) :
+    ¬ SocietyCounselBondByCanon731p2 s := fun h => notAssumed (h ⟨counselSociety, member⟩)
+
+example (s : SocietyMemberAndGovernance)
+    (notCounselSociety : ¬ s.societyConstitutionsDefineEvangelicalCounselBond) :
+    SocietyCounselBondByCanon731p2 s := fun h => False.elim (notCounselSociety h.1)
+
+example (s : SocietyMemberAndGovernance)
+    (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    SocietyCounselBondByCanon731p2 s := fun h => False.elim (notMember h.2)
+
+-- Canon 732: precise canon ranges and nature preservation, with conditional
+-- application of the additional five norms only in the subclass of 731 p2.
+example (s : SocietyMemberAndGovernance) (h : ConsecratedLifeNormsByCanon732 s) :
+    s.consecratedLifeCanonAppliesToSociety 606 ∧ s.societyNaturePreservedInApplication 606 :=
+  h.1 606 (Or.inr rfl)
+
+example (s : SocietyMemberAndGovernance) (h : ConsecratedLifeNormsByCanon732 s) :
+    s.consecratedLifeCanonAppliesToSociety 578 ∧ s.societyNaturePreservedInApplication 578 :=
+  h.1 578 (Or.inl ⟨by decide, by decide⟩)
+
+example (s : SocietyMemberAndGovernance)
+    (notNature : ¬ s.societyNaturePreservedInApplication 597) :
+    ¬ ConsecratedLifeNormsByCanon732 s :=
+  fun h => notNature (h.1 597 (Or.inl ⟨by decide, by decide⟩)).2
+
+example (s : SocietyMemberAndGovernance) (counsel : s.societyConstitutionsDefineEvangelicalCounselBond)
+    (missing : ¬ s.consecratedLifeCanonAppliesToSociety 602) :
+    ¬ ConsecratedLifeNormsByCanon732 s := fun h => missing (h.2 counsel 602 ⟨by decide, by decide⟩)
+
+example (s : SocietyMemberAndGovernance)
+    (ordinary : ∀ canon, Canon732OrdinarilyReferencedNorm canon →
+      s.consecratedLifeCanonAppliesToSociety canon ∧ s.societyNaturePreservedInApplication canon)
+    (notCounsel : ¬ s.societyConstitutionsDefineEvangelicalCounselBond)
+    (_notAdditional : ¬ s.consecratedLifeCanonAppliesToSociety 598) :
+    ConsecratedLifeNormsByCanon732 s := ⟨ordinary, fun h => False.elim (notCounsel h)⟩
+
+example : ¬ Canon732OrdinarilyReferencedNorm 598 := by unfold Canon732OrdinarilyReferencedNorm; decide
+example : ¬ Canon732OrdinarilyReferencedNorm 605 := by unfold Canon732OrdinarilyReferencedNorm; decide
+example : ¬ Canon732CounselSocietyReferencedNorm 603 := by unfold Canon732CounselSocietyReferencedNorm; decide
+
+-- Canon 733 paragraph 1: competent authority and prior written consent
+-- qualify actual erection/establishment; suppression consultation is separate.
+example (s : SocietyOfApostolicLife) (competent : s.competentSocietyAuthority)
+    (consent : s.diocesanBishopPriorWrittenConsent) (consulted : s.diocesanBishopConsultedAboutSuppression) :
+    SocietyHouseByCanon733p1 s := ⟨fun _ => ⟨competent, consent⟩, fun _ => consulted⟩
+
+example (s : SocietyOfApostolicLife) (erected : s.houseErected)
+    (missingConsent : ¬ s.diocesanBishopPriorWrittenConsent) :
+    ¬ SocietyHouseByCanon733p1 s := fun h => missingConsent (h.1 (Or.inl erected)).2
+
+example (s : SocietyOfApostolicLife) (community : s.localCommunityEstablished)
+    (notCompetent : ¬ s.competentSocietyAuthority) :
+    ¬ SocietyHouseByCanon733p1 s := fun h => notCompetent (h.1 (Or.inr community)).1
+
+example (s : SocietyOfApostolicLife) (suppression : s.suppressionOfHouseOrLocalCommunityUnderConsideration)
+    (notConsulted : ¬ s.diocesanBishopConsultedAboutSuppression) :
+    ¬ SocietyHouseByCanon733p1 s := fun h => notConsulted (h.2 suppression)
+
+example (s : SocietyOfApostolicLife) (notHouse : ¬ s.houseErected)
+    (notCommunity : ¬ s.localCommunityEstablished)
+    (notSuppression : ¬ s.suppressionOfHouseOrLocalCommunityUnderConsideration)
+    (_authority : SocietyHouseErectionAuthorizedByCanon733p1 s) :
+    SocietyHouseByCanon733p1 s := by
+  refine ⟨?_, fun h => False.elim (notSuppression h)⟩
+  intro h
+  rcases h with house | community
+  · exact False.elim (notHouse house)
+  · exact False.elim (notCommunity community)
+
+-- Canon 733 paragraph 2: the consent entails an oratory right with
+-- Eucharistic use, without compelling exercise of the right or immediate acts.
+example (s : SocietyMemberAndGovernance) (oratory : s.rightToHaveAtLeastOratoryInThatHouse)
+    (celebration : s.rightIncludesOratoryForEucharisticCelebration)
+    (reservation : s.rightIncludesOratoryForEucharisticReservation)
+    (notEstablished : ¬ s.oratoryActuallyEstablishedInThatHouse) :
+    SocietyOratoryRightByCanon733p2 s :=
+  fun _ => ⟨oratory, celebration, reservation, fun h => False.elim (notEstablished h)⟩
+
+example (s : SocietyMemberAndGovernance) (consent : s.societyCase.diocesanBishopPriorWrittenConsent)
+    (noRight : ¬ s.rightToHaveAtLeastOratoryInThatHouse) :
+    ¬ SocietyOratoryRightByCanon733p2 s := fun h => noRight (h consent).1
+
+example (s : SocietyMemberAndGovernance) (consent : s.societyCase.diocesanBishopPriorWrittenConsent)
+    (noReservation : ¬ s.rightIncludesOratoryForEucharisticReservation) :
+    ¬ SocietyOratoryRightByCanon733p2 s := fun h => noReservation (h consent).2.2.1
+
+example (s : SocietyMemberAndGovernance) (consent : s.societyCase.diocesanBishopPriorWrittenConsent)
+    (established : s.oratoryActuallyEstablishedInThatHouse)
+    (notPrescribed : ¬ s.eucharisticCelebrationPrescribedForThatOratory) :
+    ¬ SocietyOratoryRightByCanon733p2 s := fun h => notPrescribed ((h consent).2.2.2 established).1
+
+example (s : SocietyMemberAndGovernance)
+    (noConsent : ¬ s.societyCase.diocesanBishopPriorWrittenConsent) :
+    SocietyOratoryRightByCanon733p2 s := fun h => False.elim (noConsent h)
+
+-- Canon 734: constitutional governance observes each exact referenced
+-- canon in its application according to the particular society's nature.
+example (s : SocietyMemberAndGovernance) (constitutions : s.governanceByConstitutions)
+    (observance : ∀ canon, Canon734GovernanceReferencedNorm canon →
+      s.governanceCanonObservedAccordingToSocietyNature canon) :
+    SocietyGovernanceByCanon734 s := ⟨constitutions, observance⟩
+
+example (s : SocietyMemberAndGovernance) (h : SocietyGovernanceByCanon734 s) :
+    s.governanceCanonObservedAccordingToSocietyNature 617 := h.2 617 ⟨by decide, by decide⟩
+
+example (s : SocietyMemberAndGovernance)
+    (missing : ¬ s.governanceCanonObservedAccordingToSocietyNature 633) :
+    ¬ SocietyGovernanceByCanon734 s := fun h => missing (h.2 633 ⟨by decide, by decide⟩)
+
+example (s : SocietyMemberAndGovernance) (notConstitutional : ¬ s.governanceByConstitutions) :
+    ¬ SocietyGovernanceByCanon734 s := fun h => notConstitutional h.1
+
+example : ¬ Canon734GovernanceReferencedNorm 616 := by unfold Canon734GovernanceReferencedNorm; decide
+example : ¬ Canon734GovernanceReferencedNorm 634 := by unfold Canon734GovernanceReferencedNorm; decide
+
+
+-- Canon 735 paragraph 1 covers all four determinations by the proper law
+-- of the very society, with both existing entry points sharing the same rule.
+example (s : SocietyMemberAndGovernance)
+    (admission : s.societyCase.societysProperLawDeterminesAdmission)
+    (probation : s.societyCase.societysProperLawDeterminesProbation)
+    (incorporation : s.societyCase.societysProperLawDeterminesIncorporation)
+    (formation : s.societyCase.societysProperLawDeterminesFormation) :
+    SocietyAdmissionAndFormationByCanon735p1 s := ⟨admission, probation, incorporation, formation⟩
+
+example (s : SocietyMemberAndGovernance)
+    (missing : ¬ s.societyCase.societysProperLawDeterminesIncorporation) :
+    ¬ SocietyAdmissionAndFormationByCanon735p1 s := fun h => missing h.2.2.1
+
+example (s : SocietyMemberAndGovernance)
+    (missing : ¬ s.societyCase.societysProperLawDeterminesProbation) :
+    ¬ SocietyAdmissionAndFormationByCanon735p1 s := fun h => missing h.2.1
+
+example (s : SocietyMemberAndGovernance) :
+    SocietyAdmissionAndFormationByCanon735p1 s ↔ SocietyFormationByCanon735p1 s.societyCase := Iff.rfl
+
+-- Canon 735 paragraph 2: the actual society admission triggers the
+-- cited admission conditions; validity and permitted admission stay distinct.
+example (s : SocietyMemberAndGovernance)
+    (h : SocietyAdmissionConditionsByCanon735p2 s)
+    (admitted : s.societyAdmissionOccurs) :
+    s.adaptedAdmissionCandidate.baptismProofPresentedBeforeAdmission :=
+  (h.2.2.2.2.2.1 admitted).1
+
+example (s : SocietyMemberAndGovernance)
+    (marriage : s.adaptedAdmissionCandidate.marriageContinues)
+    (valid : s.adaptedAdmissionCandidate.validlyAdmitted) :
+    ¬ SocietyAdmissionConditionsByCanon735p2 s := fun h =>
+      (h.2.1 (Or.inr (Or.inl marriage))) valid
+
+example (s : SocietyMemberAndGovernance) (admitted : s.societyAdmissionOccurs)
+    (debt : s.adaptedAdmissionCandidate.candidateBurdenedByDebt)
+    (noRepayment : ¬ s.adaptedAdmissionCandidate.candidateCanRepayDebt) :
+    ¬ SocietyAdmissionConditionsByCanon735p2 s := fun h => noRepayment (h.2.2.2.2.1 admitted debt)
+
+example (s : SocietyMemberAndGovernance)
+    (h : SocietyAdmissionConditionsByCanon735p2 s)
+    (_notAuthority : ¬ s.adaptedAdmissionCandidate.admissionActorIsMajorSuperior)
+    (admitted : s.societyAdmissionOccurs) :
+    s.adaptedAdmissionCandidate.candidateHealthAdequate := (h.1 admitted).2.1
+
+example (s : SocietyMemberAndGovernance) (admitted : s.societyAdmissionOccurs)
+    (cleric : s.adaptedAdmissionCandidate.secularCleric)
+    (notConsulted : ¬ s.adaptedAdmissionCandidate.properOrdinaryConsultedBeforeAdmission) :
+    ¬ SocietyAdmissionConditionsByCanon735p2 s :=
+  fun h => notConsulted (h.2.2.2.1 ⟨cleric, admitted⟩)
+
+example (s : SocietyMemberAndGovernance)
+    (admission : s.societyAdmissionOccurs)
+    (notProperLaw : ¬ s.adaptedAdmissionCandidate.properLawAdmissionNormObserved) :
+    ¬ SocietyAdmissionConditionsByCanon735p2 s :=
+  fun h => notProperLaw (h.2.2.2.2.2.2.2.2.2 admission)
+
+-- Canon 735 paragraph 3: method, formation domains, two adaptation
+-- criteria, and preparation for both the society's mission and life.
+example (s : SocietyMemberAndGovernance)
+    (probation : s.societyCase.societysProperLawDeterminesProbation)
+    (formation : s.societyCase.societysProperLawDeterminesFormation)
+    (manner : s.properLawDeterminesMannerOfProbationAndFormation)
+    (doctrinal : s.programProvidesDoctrinalFormation)
+    (spiritual : s.programProvidesSpiritualFormation)
+    (apostolic : s.programProvidesApostolicFormation)
+    (purpose : s.programMannerAdaptedToSocietyPurpose)
+    (character : s.programMannerAdaptedToSocietyCharacter)
+    (vocation : s.programAimsAtMembersRecognitionOfDivineVocation)
+    (mission : s.programSuitablyPreparesMembersForSocietyMission)
+    (life : s.programSuitablyPreparesMembersForSocietyLife) :
+    SocietyFormationProgramByCanon735p3 s :=
+  ⟨probation, formation, manner, doctrinal, spiritual, apostolic, purpose, character, vocation, mission, life⟩
+
+example (s : SocietyMemberAndGovernance) (notDoctrinal : ¬ s.programProvidesDoctrinalFormation) :
+    ¬ SocietyFormationProgramByCanon735p3 s := fun h => notDoctrinal h.2.2.2.1
+
+example (s : SocietyMemberAndGovernance) (notCharacter : ¬ s.programMannerAdaptedToSocietyCharacter) :
+    ¬ SocietyFormationProgramByCanon735p3 s := fun h => notCharacter h.2.2.2.2.2.2.2.1
+
+example (s : SocietyMemberAndGovernance) (notLife : ¬ s.programSuitablyPreparesMembersForSocietyLife) :
+    ¬ SocietyFormationProgramByCanon735p3 s := fun h => notLife h.2.2.2.2.2.2.2.2.2.2
+
+example (s : SocietyMemberAndGovernance)
+    (notDivineVocationAim : ¬ s.programAimsAtMembersRecognitionOfDivineVocation) :
+    ¬ SocietyFormationProgramByCanon735p3 s := fun h => notDivineVocationAim h.2.2.2.2.2.2.2.2.1
+
+-- Canon 736 paragraph 1 applies to clerics of the clerical society,
+-- with only an actually applicable constitutional exception.
+example (s : SocietyOfApostolicLife) (incardinated : s.clericIncardinatedInSociety) :
+    ClericalSocietyIncardinationByCanon736p1 s := fun _ => incardinated
+
+example (s : SocietyOfApostolicLife) (clerical : s.clericalSociety)
+    (cleric : s.memberIsClericOfThisSociety)
+    (noException : ¬ s.constitutionsProvideOtherwiseForThisClericsIncardination)
+    (notIncardinated : ¬ s.clericIncardinatedInSociety) :
+    ¬ ClericalSocietyIncardinationByCanon736p1 s :=
+  fun h => notIncardinated (h ⟨clerical, cleric, noException⟩)
+
+example (s : SocietyOfApostolicLife) (notCleric : ¬ s.memberIsClericOfThisSociety) :
+    ClericalSocietyIncardinationByCanon736p1 s := fun h => False.elim (notCleric h.2.1)
+
+example (s : SocietyOfApostolicLife)
+    (exception : s.constitutionsProvideOtherwiseForThisClericsIncardination) :
+    ClericalSocietyIncardinationByCanon736p1 s := fun h => False.elim (h.2.2 exception)
+
+-- Canon 736 paragraph 2 covers studies and reception of orders,
+-- including an as-yet unordained candidate, while retaining paragraph 1.
+example (s : SocietyMemberAndGovernance)
+    (study : s.secularClericStudyNormsObserved) (orders : s.secularClericReceptionOfOrdersNormsObserved)
+    (incardinationRule : ClericalSocietyIncardinationByCanon736p1 s.societyCase) :
+    SocietyClericStudyByCanon736p2 s := ⟨fun _ => study, fun _ => orders, incardinationRule⟩
+
+example (s : SocietyMemberAndGovernance)
+    (_notYetCleric : ¬ s.societyCase.memberIsClericOfThisSociety)
+    (orders : s.societyReceptionOfOrdersMatterConcernsCandidate)
+    (notNorms : ¬ s.secularClericReceptionOfOrdersNormsObserved) :
+    ¬ SocietyClericStudyByCanon736p2 s := fun h => notNorms (h.2.1 orders)
+
+example (s : SocietyMemberAndGovernance)
+    (study : s.societyStudyProgramMatterConcernsClericOrCandidate)
+    (notNorms : ¬ s.secularClericStudyNormsObserved) :
+    ¬ SocietyClericStudyByCanon736p2 s := fun h => notNorms (h.1 study)
+
+example (s : SocietyMemberAndGovernance)
+    (badIncardination : ¬ ClericalSocietyIncardinationByCanon736p1 s.societyCase) :
+    ¬ SocietyClericStudyByCanon736p2 s := fun h => badIncardination h.2.2
+
+example (s : SocietyMemberAndGovernance)
+    (notStudy : ¬ s.societyStudyProgramMatterConcernsClericOrCandidate)
+    (notOrders : ¬ s.societyReceptionOfOrdersMatterConcernsCandidate)
+    (incardinationRule : ClericalSocietyIncardinationByCanon736p1 s.societyCase) :
+    SocietyClericStudyByCanon736p2 s :=
+  ⟨fun h => False.elim (notStudy h), fun h => False.elim (notOrders h), incardinationRule⟩
+
+-- Canon 737: incorporation entails each constitution-defined obligation
+-- and right, plus the society's care according to those constitutions.
+example (s : SocietyMemberAndGovernance)
+    (same : s.definitivelyIncorporated → s.memberIncorporatedInSociety)
+    (rights : ∀ item, s.constitutionDefinesIncorporationRight item → s.memberBearsIncorporationRight item)
+    (obligations : ∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item)
+    (care : s.societyCaresToLeadMemberToPurposeOfProperVocationAccordingToConstitutions) :
+    SocietyIncorporationByCanon737 s := ⟨same, fun _ => ⟨rights, obligations, care⟩⟩
+
+example (s : SocietyMemberAndGovernance) (incorporated : s.memberIncorporatedInSociety)
+    (item : s.incorporationItem) (defined : s.constitutionDefinesIncorporationRight item)
+    (absent : ¬ s.memberBearsIncorporationRight item) :
+    ¬ SocietyIncorporationByCanon737 s := fun h => absent ((h.2 incorporated).1 item defined)
+
+example (s : SocietyMemberAndGovernance) (incorporated : s.memberIncorporatedInSociety)
+    (item : s.incorporationItem) (defined : s.constitutionDefinesIncorporationObligation item)
+    (absent : ¬ s.memberBearsIncorporationObligation item) :
+    ¬ SocietyIncorporationByCanon737 s := fun h => absent ((h.2 incorporated).2.1 item defined)
+
+example (s : SocietyMemberAndGovernance) (incorporated : s.memberIncorporatedInSociety)
+    (noCare : ¬ s.societyCaresToLeadMemberToPurposeOfProperVocationAccordingToConstitutions) :
+    ¬ SocietyIncorporationByCanon737 s := fun h => noCare (h.2 incorporated).2.2
+
+example (s : SocietyMemberAndGovernance)
+    (notDefinitive : ¬ s.definitivelyIncorporated) (notIncorporated : ¬ s.memberIncorporatedInSociety) :
+    SocietyIncorporationByCanon737 s :=
+  ⟨fun h => False.elim (notDefinitive h), fun h => False.elim (notIncorporated h)⟩
+
+
+-- Canon 738 paragraph 1: all members, internal life or discipline,
+-- and their proper moderator's constitutional authority, independent of
+-- the separate external authority rule of paragraph 2.
+example (s : SocietyMemberAndGovernance)
+    (subject : s.societyCase.memberSubjectToProperModeratorAccordingToConstitutions) :
+    SocietyInternalAuthorityByCanon738p1 s := fun _ => subject
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (internal : s.societyCase.matterConcernsInternalLife)
+    (notSubject : ¬ s.societyCase.memberSubjectToProperModeratorAccordingToConstitutions) :
+    ¬ SocietyInternalAuthorityByCanon738p1 s := fun h => notSubject (h ⟨member, Or.inl internal⟩)
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (discipline : s.societyCase.matterConcernsSocietyDiscipline)
+    (notSubject : ¬ s.societyCase.memberSubjectToProperModeratorAccordingToConstitutions) :
+    ¬ SocietyInternalAuthorityByCanon738p1 s := fun h => notSubject (h ⟨member, Or.inr discipline⟩)
+
+example (s : SocietyMemberAndGovernance) (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    SocietyInternalAuthorityByCanon738p1 s := fun h => False.elim (notMember h.1)
+
+example (s : SocietyMemberAndGovernance)
+    (notInternal : ¬ s.societyCase.matterConcernsInternalLife)
+    (notDiscipline : ¬ s.societyCase.matterConcernsSocietyDiscipline) :
+    SocietyInternalAuthorityByCanon738p1 s := by
+  intro h
+  rcases h.2 with internal | discipline
+  · exact False.elim (notInternal internal)
+  · exact False.elim (notDiscipline discipline)
+
+-- Canon 738 paragraph 2: the same member is subject to the diocesan
+-- bishop in the three external matter classes, considering cc.679-683.
+example (s : SocietyMemberAndGovernance)
+    (subject : s.societyCase.memberSubjectToDiocesanBishopInThisMatter)
+    (attention : ∀ canon, Canon738p2ReferencedNorm canon → s.societyCase.authorityReferenceCanonConsidered canon) :
+    SocietyExternalAuthorityByCanon738p2 s := fun _ => ⟨subject, attention⟩
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (work : s.societyCase.matterConcernsOtherApostolicWorks)
+    (notSubject : ¬ s.societyCase.memberSubjectToDiocesanBishopInThisMatter) :
+    ¬ SocietyExternalAuthorityByCanon738p2 s :=
+  fun h => notSubject (h ⟨member, Or.inr (Or.inr work)⟩).1
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (worship : s.societyCase.matterConcernsPublicWorship)
+    (ignored : ¬ s.societyCase.authorityReferenceCanonConsidered 683) :
+    ¬ SocietyExternalAuthorityByCanon738p2 s :=
+  fun h => ignored ((h ⟨member, Or.inl worship⟩).2 683 ⟨by decide, by decide⟩)
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (souls : s.societyCase.matterConcernsCareOfSouls)
+    (h : SocietyExternalAuthorityByCanon738p2 s) :
+    s.societyCase.authorityReferenceCanonConsidered 679 :=
+  (h ⟨member, Or.inr (Or.inl souls)⟩).2 679 ⟨by decide, by decide⟩
+
+example (s : SocietyMemberAndGovernance)
+    (notPublic : ¬ s.societyCase.matterConcernsPublicWorship)
+    (notSouls : ¬ s.societyCase.matterConcernsCareOfSouls)
+    (notWork : ¬ s.societyCase.matterConcernsOtherApostolicWorks) :
+    SocietyExternalAuthorityByCanon738p2 s := by
+  intro h
+  rcases h.2 with worship | (souls | work)
+  · exact False.elim (notPublic worship)
+  · exact False.elim (notSouls souls)
+  · exact False.elim (notWork work)
+
+example : ¬ Canon738p2ReferencedNorm 678 := by unfold Canon738p2ReferencedNorm; decide
+example : ¬ Canon738p2ReferencedNorm 684 := by unfold Canon738p2ReferencedNorm; decide
+
+-- Canon 738 paragraph 3: one of the two actual instruments defines
+-- the relationship of the diocesan-incardinated society member with his own bishop.
+example (s : SocietyMemberAndGovernance)
+    (constitution : s.societyCase.constitutionsDefineMemberRelationWithOwnBishop) :
+    DiocesanIncardinateRelationByCanon738p3 s := fun _ => Or.inl constitution
+
+example (s : SocietyMemberAndGovernance)
+    (agreement : s.societyCase.particularAgreementDefinesMemberRelationWithOwnBishop) :
+    DiocesanIncardinateRelationByCanon738p3 s := fun _ => Or.inr agreement
+
+example (s : SocietyMemberAndGovernance)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (incardinated : s.societyCase.memberIncardinatedInDiocese)
+    (noConstitution : ¬ s.societyCase.constitutionsDefineMemberRelationWithOwnBishop)
+    (noAgreement : ¬ s.societyCase.particularAgreementDefinesMemberRelationWithOwnBishop) :
+    ¬ DiocesanIncardinateRelationByCanon738p3 s := by
+  intro h
+  rcases h ⟨member, incardinated⟩ with constitution | agreement
+  · exact noConstitution constitution
+  · exact noAgreement agreement
+
+example (s : SocietyMemberAndGovernance) (notDiocesan : ¬ s.societyCase.memberIncardinatedInDiocese) :
+    DiocesanIncardinateRelationByCanon738p3 s := fun h => False.elim (notDiocesan h.2)
+
+-- Canon 739 says members, while each common clerical obligation may
+-- have its own evident nature/context exception, leaving proper-law duties.
+example (s : SocietyMemberAndGovernance)
+    (proper : ∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item)
+    (common : ∀ duty, s.isCommonClericalObligation duty → s.memberBearsCommonClericalObligation duty) :
+    CommonClericalObligationsByCanon739 s :=
+  fun _ => ⟨proper, fun duty h _ _ => common duty h⟩
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (_notCleric : ¬ s.societyCase.memberIsClericOfThisSociety)
+    (duty : s.commonClericalObligation) (common : s.isCommonClericalObligation duty)
+    (notNature : ¬ s.exceptionEvidentFromNatureOfObligation duty)
+    (notContext : ¬ s.exceptionEvidentFromContextOfObligation duty)
+    (noDuty : ¬ s.memberBearsCommonClericalObligation duty) :
+    ¬ CommonClericalObligationsByCanon739 s :=
+  fun h => noDuty ((h member).2 duty common notNature notContext)
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (item : s.incorporationItem)
+    (constitutional : s.constitutionDefinesIncorporationObligation item)
+    (noDuty : ¬ s.memberBearsIncorporationObligation item) :
+    ¬ CommonClericalObligationsByCanon739 s := fun h => noDuty ((h member).1 item constitutional)
+
+example (s : SocietyMemberAndGovernance)
+    (proper : ∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item)
+    (duty : s.commonClericalObligation) (excepted : s.exceptionEvidentFromNatureOfObligation duty)
+    (others : ∀ other, other ≠ duty → s.memberBearsCommonClericalObligation other) :
+    CommonClericalObligationsByCanon739 s := by
+  refine fun _ => ⟨proper, ?_⟩
+  intro other _ notNature _
+  exact others other (fun eq => notNature (eq.symm ▸ excepted))
+
+example (s : SocietyMemberAndGovernance)
+    (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    CommonClericalObligationsByCanon739 s := fun h => False.elim (notMember h)
+
+-- Canon 740: residence and common life according to proper law,
+-- with properly authorized absence preserving the distinct requirement.
+example (s : SocietyMemberAndGovernance)
+    (house : s.societyCase.memberResidesInHouse)
+    (common : s.societyCase.memberObservesCommonLifeAccordingToProperLaw)
+    (proper : s.societyCase.properLawGovernsAbsencesFromHouseOrCommunity)
+    (notAbsent : ¬ s.societyCase.memberAbsentFromHouseOrCommunity) :
+    SocietyResidenceByCanon740 s :=
+  fun _ => ⟨Or.inl house, common, proper, fun h => False.elim (notAbsent h)⟩
+
+example (s : SocietyMemberAndGovernance)
+    (community : s.societyCase.memberResidesInLegitimatelyEstablishedCommunity)
+    (common : s.societyCase.memberObservesCommonLifeAccordingToProperLaw)
+    (proper : s.societyCase.properLawGovernsAbsencesFromHouseOrCommunity)
+    (notAbsent : ¬ s.societyCase.memberAbsentFromHouseOrCommunity) :
+    SocietyResidenceByCanon740 s :=
+  fun _ => ⟨Or.inr (Or.inl community), common, proper, fun h => False.elim (notAbsent h)⟩
+
+example (s : SocietyMemberAndGovernance)
+    (absent : s.societyCase.memberAbsentFromHouseOrCommunity)
+    (permission : s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw)
+    (common : s.societyCase.memberObservesCommonLifeAccordingToProperLaw)
+    (proper : s.societyCase.properLawGovernsAbsencesFromHouseOrCommunity) :
+    SocietyResidenceByCanon740 s :=
+  fun _ => ⟨Or.inr (Or.inr ⟨absent, permission⟩), common, proper, fun _ => permission⟩
+
+example (s : SocietyMemberAndGovernance)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (absent : s.societyCase.memberAbsentFromHouseOrCommunity)
+    (unauthorized : ¬ s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw) :
+    ¬ SocietyResidenceByCanon740 s := fun h => unauthorized ((h member).2.2.2 absent)
+
+example (s : SocietyMemberAndGovernance)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (noCommon : ¬ s.societyCase.memberObservesCommonLifeAccordingToProperLaw) :
+    ¬ SocietyResidenceByCanon740 s := fun h => noCommon (h member).2.1
+
+example (s : SocietyMemberAndGovernance) (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    SocietyResidenceByCanon740 s := fun h => False.elim (notMember h)
+
+-- Canon 741 paragraph 1: the society itself is a person; each part
+-- and house has its own constitutional exception. Juridic persons'
+-- four temporal goods capacities remain subject to named legal provisions.
+example (s : SocietyMemberAndGovernance) (h : SocietyJuridicPersonGoodsByCanon741p1 s) :
+    SocietyGoodsCapacityByCanon741p1 s.societyCase s.societyCase.thisSocietyEntity :=
+  h.2.2 _ (Or.inl rfl) h.1
+
+example (s : SocietyMemberAndGovernance)
+    (notSocietyPerson : ¬ s.societyCase.entityIsJuridicPerson s.societyCase.thisSocietyEntity)
+    (_exception : s.societyCase.constitutionsProvidePersonalityExceptionForEntity s.societyCase.thisSocietyEntity) :
+    ¬ SocietyJuridicPersonGoodsByCanon741p1 s := fun h => notSocietyPerson h.1
+
+example (s : SocietyMemberAndGovernance) (house : s.societyCase.propertyEntity)
+    (isHouse : s.societyCase.entityIsHouseOfThisSociety house)
+    (noException : ¬ s.societyCase.constitutionsProvidePersonalityExceptionForEntity house)
+    (notPerson : ¬ s.societyCase.entityIsJuridicPerson house) :
+    ¬ SocietyJuridicPersonGoodsByCanon741p1 s := fun h => notPerson (h.2.1 house (Or.inr isHouse) noException)
+
+example (s : SocietyMemberAndGovernance) (part : s.societyCase.propertyEntity)
+    (isPart : s.societyCase.entityIsPartOfThisSociety part)
+    (_exception : s.societyCase.constitutionsProvidePersonalityExceptionForEntity part)
+    (person : s.societyCase.entityIsJuridicPerson part)
+    (notBookV : ¬ s.societyCase.entityGoodsCapacitySubjectToBookV part) :
+    ¬ SocietyJuridicPersonGoodsByCanon741p1 s :=
+  fun h => notBookV (h.2.2 part (Or.inr (Or.inl isPart)) person).2.2.2.2.1
+
+example (s : SocietyMemberAndGovernance)
+    (noAlienation : ¬ s.societyCase.entityCanAlienateTemporalGoods s.societyCase.thisSocietyEntity) :
+    ¬ SocietyJuridicPersonGoodsByCanon741p1 s :=
+  fun h => noAlienation (h.2.2 _ (Or.inl rfl) h.1).2.2.2.1
+
+example (s : SocietyMemberAndGovernance)
+    (noCanon639 : ¬ s.societyCase.entityGoodsCapacitySubjectToCanon639 s.societyCase.thisSocietyEntity) :
+    ¬ SocietyJuridicPersonGoodsByCanon741p1 s :=
+  fun h => noCanon639 (h.2.2 _ (Or.inl rfl) h.1).2.2.2.2.2.2.2.1
+
+-- Canon 741 paragraph 2: member's four property capacities according to proper law,
+-- and every actual good received on account of the society accrues to it.
+example (s : SocietyMemberAndGovernance)
+    (acquire : s.societyCase.memberCanAcquireTemporalGoods)
+    (possess : s.societyCase.memberCanPossessTemporalGoods)
+    (admin : s.societyCase.memberCanAdministerTemporalGoods)
+    (dispose : s.societyCase.memberCanDisposeOfTemporalGoods)
+    (proper : s.societyCase.memberGoodsCapacitySubjectToProperLaw)
+    (accrue : ∀ good, s.societyCase.goodComesToMemberOnAccountOfSociety good → s.societyCase.goodAcquiredBySociety good) :
+    SocietyMemberGoodsByCanon741p2 s :=
+  fun _ => ⟨acquire, possess, admin, dispose, proper, accrue⟩
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (good : s.societyCase.temporalGood)
+    (onBehalf : s.societyCase.goodComesToMemberOnAccountOfSociety good)
+    (notSociety : ¬ s.societyCase.goodAcquiredBySociety good) :
+    ¬ SocietyMemberGoodsByCanon741p2 s :=
+  fun h => notSociety ((h member).2.2.2.2.2 good onBehalf)
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (noDispose : ¬ s.societyCase.memberCanDisposeOfTemporalGoods) :
+    ¬ SocietyMemberGoodsByCanon741p2 s := fun h => noDispose (h member).2.2.2.1
+
+example (s : SocietyMemberAndGovernance) (unrelated : s.societyCase.temporalGood)
+    (notOnBehalf : ¬ s.societyCase.goodComesToMemberOnAccountOfSociety unrelated)
+    (_notSociety : ¬ s.societyCase.goodAcquiredBySociety unrelated)
+    (othersAccrue : ∀ good, good ≠ unrelated → s.societyCase.goodAcquiredBySociety good)
+    (acquire : s.societyCase.memberCanAcquireTemporalGoods)
+    (possess : s.societyCase.memberCanPossessTemporalGoods)
+    (admin : s.societyCase.memberCanAdministerTemporalGoods)
+    (dispose : s.societyCase.memberCanDisposeOfTemporalGoods)
+    (proper : s.societyCase.memberGoodsCapacitySubjectToProperLaw) :
+    SocietyMemberGoodsByCanon741p2 s := by
+  refine fun _ => ⟨acquire, possess, admin, dispose, proper, ?_⟩
+  intro good received
+  exact othersAccrue good (fun eq => notOnBehalf (eq ▸ received))
+
+example (s : SocietyMemberAndGovernance) (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    SocietyMemberGoodsByCanon741p2 s := fun h => False.elim (notMember h)
+
+-- Canon 742 governs both departure and dismissal of a member
+-- not yet definitively incorporated, without inferring either event.
+example (s : SocietyMemberAndGovernance)
+    (departure : s.departureOfNondefinitiveMemberGovernedBySocietyConstitutions)
+    (dismissal : s.dismissalOfNondefinitiveMemberGovernedBySocietyConstitutions) :
+    SocietyDepartureByCanon742 s := fun _ => ⟨departure, dismissal⟩
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (notDefinitive : ¬ s.definitivelyIncorporated)
+    (missing : ¬ s.dismissalOfNondefinitiveMemberGovernedBySocietyConstitutions) :
+    ¬ SocietyDepartureByCanon742 s := fun h => missing (h ⟨member, notDefinitive⟩).2
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (notDefinitive : ¬ s.definitivelyIncorporated)
+    (missing : ¬ s.departureOfNondefinitiveMemberGovernedBySocietyConstitutions) :
+    ¬ SocietyDepartureByCanon742 s := fun h => missing (h ⟨member, notDefinitive⟩).1
+
+example (s : SocietyMemberAndGovernance) (definitive : s.definitivelyIncorporated) :
+    SocietyDepartureByCanon742 s := fun h => False.elim (h.2 definitive)
+
+example (s : SocietyMemberAndGovernance) (notMember : ¬ s.societyCase.memberBelongsToThisSociety) :
+    SocietyDepartureByCanon742 s := fun h => False.elim (notMember h.1)
+
+-- Canon 743: the departure grant can be made under the default moderator
+-- route or a constitution-reserved Holy See route, maintaining canon 693.
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (definitive : s.definitivelyIncorporated)
+    (grantor : s.departureGrantorUnderCanon743 = .supremeModerator)
+    (notReserved : ¬ s.constitutionsReserveDepartureIndultToHolySee)
+    (consent : s.supremeModeratorsOwnCouncilConsentsToDepartureIndult)
+    (_notGranted : ¬ s.departureIndultGrantedUnderCanon743) :
+    SocietyDepartureAuthorityByCanon743 s :=
+  ⟨member, definitive, Or.inl ⟨grantor, notReserved, consent⟩⟩
+
+example (s : SocietyMemberAndGovernance) (member : s.societyCase.memberBelongsToThisSociety)
+    (definitive : s.definitivelyIncorporated)
+    (grantor : s.departureGrantorUnderCanon743 = .holySee)
+    (reserved : s.constitutionsReserveDepartureIndultToHolySee) :
+    SocietyDepartureAuthorityByCanon743 s := ⟨member, definitive, Or.inr ⟨grantor, reserved⟩⟩
+
+example (s : SocietyMemberAndGovernance)
+    (grant : s.departureIndultGrantedUnderCanon743)
+    (grantor : s.departureGrantorUnderCanon743 = .supremeModerator)
+    (reserved : s.constitutionsReserveDepartureIndultToHolySee) :
+    ¬ SocietyDefinitiveDepartureByCanon743 s := by
+  intro h
+  rcases (h.2 grant).1.2.2 with moderator | see
+  · exact moderator.2.1 reserved
+  · exact SocietyDepartureGrantor.noConfusion (grantor.symm.trans see.1)
+
+example (s : SocietyMemberAndGovernance)
+    (grant : s.departureIndultGrantedUnderCanon743)
+    (grantor : s.departureGrantorUnderCanon743 = .supremeModerator)
+    (noConsent : ¬ s.supremeModeratorsOwnCouncilConsentsToDepartureIndult) :
+    ¬ SocietyDefinitiveDepartureByCanon743 s := by
+  intro h
+  rcases (h.2 grant).1.2.2 with moderator | see
+  · exact noConsent moderator.2.2
+  · exact SocietyDepartureGrantor.noConfusion (grantor.symm.trans see.1)
+
+example (s : SocietyMemberAndGovernance) (grant : s.departureIndultGrantedUnderCanon743)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (cleric : s.societyCase.memberIsClericOfThisSociety)
+    (noIncard : ¬ s.departureCanon693Case.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese)
+    (noTrial : ¬ s.departureCanon693Case.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum) :
+    ¬ SocietyDefinitiveDepartureByCanon743 s := by
+  intro h
+  have caseRule := h.1 ⟨member, cleric⟩
+  rcases caseRule.2.2.1 ⟨caseRule.1, caseRule.2.1.mpr grant⟩ with incard | trial
+  · exact noIncard incard
+  · exact noTrial trial
+
+example (s : SocietyMemberAndGovernance)
+    (grant : s.departureIndultGrantedUnderCanon743) (item : s.incorporationItem)
+    (right : s.constitutionDefinesIncorporationRight item)
+    (notCease : ¬ s.incorporationRightCeasesOnIndult item) :
+    ¬ SocietyDefinitiveDepartureByCanon743 s := fun h => notCease ((h.2 grant).2.1 item right)
+
+example (s : SocietyMemberAndGovernance)
+    (grant : s.departureIndultGrantedUnderCanon743) (item : s.incorporationItem)
+    (duty : s.constitutionDefinesIncorporationObligation item)
+    (notCease : ¬ s.incorporationObligationCeasesOnIndult item) :
+    ¬ SocietyDefinitiveDepartureByCanon743 s := fun h => notCease ((h.2 grant).2.2 item duty)
+
+example (s : SocietyMemberAndGovernance)
+    (preserved : SocietyDepartureCanon693PreservedByCanon743 s)
+    (notGrant : ¬ s.departureIndultGrantedUnderCanon743) :
+    SocietyDefinitiveDepartureByCanon743 s := ⟨preserved, fun h => False.elim (notGrant h)⟩
+
+-- Canon 744 paragraph 1: transfer permission is reserved to the
+-- competent moderator; suspension and return right belong to the interim.
+example (s : SocietyMemberAndGovernance)
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (definitive : s.definitivelyIncorporated)
+    (destination : s.proposedTransferIsToAnotherSocietyOfApostolicLife)
+    (moderator : s.transferPermissionGrantorIsSupremeModerator)
+    (consent : s.supremeModeratorsOwnCouncilConsentsToTransferPermission)
+    (_notGranted : ¬ s.transferPermissionGrantedUnderCanon744p1) :
+    SocietyTransferPermissionAuthorityByCanon744p1 s := ⟨member, definitive, destination, moderator, consent⟩
+
+example (s : SocietyMemberAndGovernance) (transfer : s.transferToAnotherSocietyHasBegun)
+    (noPermission : ¬ s.transferPermissionGrantedUnderCanon744p1) :
+    ¬ SocietyTransferByCanon744p1 s := fun h => noPermission (h.2.1 transfer)
+
+example (s : SocietyMemberAndGovernance) (permission : s.transferPermissionGrantedUnderCanon744p1)
+    (noConsent : ¬ s.supremeModeratorsOwnCouncilConsentsToTransferPermission) :
+    ¬ SocietyTransferByCanon744p1 s := fun h => noConsent (h.1 permission).2.2.2.2
+
+example (s : SocietyMemberAndGovernance) (interim : SocietyTransferInterimByCanon744p1 s)
+    (item : s.incorporationItem) (right : s.constitutionDefinesIncorporationRight item)
+    (missing : ¬ s.originSocietyRightSuspendedDuringTransfer item) :
+    ¬ SocietyTransferByCanon744p1 s := fun h => missing ((h.2.2 interim).1 item right)
+
+example (s : SocietyMemberAndGovernance) (interim : SocietyTransferInterimByCanon744p1 s)
+    (noReturn : ¬ s.rightToReturnToOriginSocietyBeforeNewDefinitiveIncorporation) :
+    ¬ SocietyTransferByCanon744p1 s := fun h => noReturn (h.2.2 interim).2.2
+
+example (s : SocietyMemberAndGovernance)
+    (authority : SocietyTransferPermissionAuthorityByCanon744p1 s)
+    (permission : s.transferPermissionGrantedUnderCanon744p1)
+    (incorporated : s.memberDefinitivelyIncorporatedInNewSociety)
+    (_noReturn : ¬ s.rightToReturnToOriginSocietyBeforeNewDefinitiveIncorporation) :
+    SocietyTransferByCanon744p1 s := ⟨fun _ => authority, fun _ => permission,
+      fun h => False.elim (h.2.1 incorporated)⟩
+
+example (s : SocietyMemberAndGovernance) (notPermission : ¬ s.transferPermissionGrantedUnderCanon744p1)
+    (notTransfer : ¬ s.transferToAnotherSocietyHasBegun) :
+    SocietyTransferByCanon744p1 s :=
+  ⟨fun h => False.elim (notPermission h), fun h => False.elim (notTransfer h),
+    fun h => False.elim (notTransfer h.1)⟩
+
+-- Canon 744 paragraph 2: actual cross-form transfer involving a society
+-- requires obtained See permission and observation of its same-transfer mandates.
+example (s : SocietyMemberAndGovernance)
+    (permission : s.apostolicSeePermissionObtainedForThisTransfer)
+    (mandates : s.apostolicSeeTransferMandatesForThisTransferObserved) :
+    SocietyTransferByCanon744p2 s := fun _ => ⟨permission, mandates⟩
+
+example (s : SocietyMemberAndGovernance)
+    (transfer : s.societyCrossFormTransferOccurs)
+    (origin : s.societyTransferOriginForm = .societyOfApostolicLife)
+    (destination : s.societyTransferDestinationForm = .secularInstitute)
+    (noPermission : ¬ s.apostolicSeePermissionObtainedForThisTransfer) :
+    ¬ SocietyTransferByCanon744p2 s :=
+  fun h => noPermission (h ⟨transfer, Or.inl ⟨origin, Or.inr destination⟩⟩).1
+
+example (s : SocietyMemberAndGovernance)
+    (transfer : s.societyCrossFormTransferOccurs)
+    (origin : s.societyTransferOriginForm = .religiousInstitute)
+    (destination : s.societyTransferDestinationForm = .societyOfApostolicLife)
+    (noMandates : ¬ s.apostolicSeeTransferMandatesForThisTransferObserved) :
+    ¬ SocietyTransferByCanon744p2 s :=
+  fun h => noMandates (h ⟨transfer, Or.inr ⟨Or.inl origin, destination⟩⟩).2
+
+example (s : SocietyMemberAndGovernance)
+    (origin : s.societyTransferOriginForm = .societyOfApostolicLife)
+    (destination : s.societyTransferDestinationForm = .societyOfApostolicLife) :
+    ¬ SocietyCrossFormTransferScopeByCanon744p2 s := by
+  intro h
+  rcases h with outbound | inbound
+  · rw [destination] at outbound
+    rcases outbound.2 with religious | secular
+    · exact CanonicalInstituteForm.noConfusion religious
+    · exact CanonicalInstituteForm.noConfusion secular
+  · rw [origin] at inbound
+    rcases inbound.1 with religious | secular
+    · exact CanonicalInstituteForm.noConfusion religious
+    · exact CanonicalInstituteForm.noConfusion secular
+
+example (s : SocietyMemberAndGovernance) (noTransfer : ¬ s.societyCrossFormTransferOccurs) :
+    SocietyTransferByCanon744p2 s := fun h => False.elim (noTransfer h.1)
+
+-- Canon 745: grant authority, exactly three years (no residual time at limit),
+-- actual same-case consent, and effects only during operative indult status.
+example (s : SocietyMemberAndGovernance) (exactlyThree : s.outOfSocietyIndultCompletedYears = 3)
+    (noResidual : ¬ s.outOfSocietyIndultHasResidualTimeBeyondCompletedYears) :
+    SocietyOutOfSocietyIndultDurationByCanon745 s := ⟨by omega, fun _ => noResidual⟩
+
+example (s : SocietyMemberAndGovernance) (exactlyThree : s.outOfSocietyIndultCompletedYears = 3)
+    (residual : s.outOfSocietyIndultHasResidualTimeBeyondCompletedYears) :
+    ¬ SocietyOutOfSocietyIndultDurationByCanon745 s := fun h => h.2 exactlyThree residual
+
+example (s : SocietyMemberAndGovernance) (grant : s.outOfSocietyIndultGrantedUnderCanon745)
+    (over : 3 < s.outOfSocietyIndultCompletedYears) :
+    ¬ SocietyExclaustrationByCanon745 s := fun h => (Nat.not_le_of_gt over) (h.1 grant).2.2.2.2.1.1
+
+example (s : SocietyMemberAndGovernance) (grant : s.outOfSocietyIndultGrantedUnderCanon745)
+    (noCouncil : ¬ s.supremeModeratorsOwnCouncilConsentsToOutOfSocietyIndult) :
+    ¬ SocietyExclaustrationByCanon745 s := fun h => noCouncil (h.1 grant).2.2.2.1
+
+example (s : SocietyMemberAndGovernance) (grant : s.outOfSocietyIndultGrantedUnderCanon745)
+    (cleric : s.societyCase.memberIsClericOfThisSociety)
+    (noConsent : ¬ s.ordinaryOfPlaceOfIntendedResidenceConsentsToIndult) :
+    ¬ SocietyExclaustrationByCanon745 s := fun h => noConsent ((h.1 grant).2.2.2.2.2 cleric)
+
+example (s : SocietyMemberAndGovernance) (operative : s.outOfSocietyIndultOperativeForMember)
+    (item : s.incorporationItem) (right : s.constitutionDefinesIncorporationRight item)
+    (incompatible : s.incorporationRightIncompatibleWithNewCondition item)
+    (notSuspended : ¬ s.incorporationRightSuspendedUnderOutOfSocietyIndult item) :
+    ¬ SocietyExclaustrationByCanon745 s :=
+  fun h => notSuspended ((h.2 operative).2.1 item right incompatible)
+
+example (s : SocietyMemberAndGovernance) (operative : s.outOfSocietyIndultOperativeForMember)
+    (cleric : s.societyCase.memberIsClericOfThisSociety)
+    (noDependence : ¬ s.memberRemainsDependentOnOrdinaryOfPlaceOfResidence) :
+    ¬ SocietyExclaustrationByCanon745 s := fun h => noDependence ((h.2 operative).2.2.2.2 cleric).2
+
+example (s : SocietyMemberAndGovernance)
+    (member : s.societyCase.memberBelongsToThisSociety) (definitive : s.definitivelyIncorporated)
+    (moderator : s.outOfSocietyIndultGrantorIsSupremeModerator)
+    (council : s.supremeModeratorsOwnCouncilConsentsToOutOfSocietyIndult)
+    (duration : SocietyOutOfSocietyIndultDurationByCanon745 s)
+    (lay : ¬ s.societyCase.memberIsClericOfThisSociety)
+    (_noOrdinaryConsent : ¬ s.ordinaryOfPlaceOfIntendedResidenceConsentsToIndult)
+    (_notGranted : ¬ s.outOfSocietyIndultGrantedUnderCanon745) :
+    SocietyOutOfSocietyIndultAuthorizedByCanon745 s :=
+  ⟨member, definitive, moderator, council, duration, fun h => False.elim (lay h)⟩
+
+example (s : SocietyMemberAndGovernance)
+    (notGranted : ¬ s.outOfSocietyIndultGrantedUnderCanon745)
+    (notOperative : ¬ s.outOfSocietyIndultOperativeForMember) :
+    SocietyExclaustrationByCanon745 s :=
+  ⟨fun h => False.elim (notGranted h), fun h => False.elim (notOperative h)⟩
+
+
+example (s : SocietyMemberAndGovernance) (item : s.incorporationItem)
+    (compatible : ¬ s.incorporationRightIncompatibleWithNewCondition item)
+    (_notSuspended : ¬ s.incorporationRightSuspendedUnderOutOfSocietyIndult item)
+    (otherRights : ∀ other, other ≠ item → s.incorporationRightSuspendedUnderOutOfSocietyIndult other)
+    (allObligations : ∀ other, s.incorporationObligationSuspendedUnderOutOfSocietyIndult other)
+    (care : s.memberRemainsUnderOwnModeratorsCare)
+    (localCare : s.memberRemainsUnderOrdinaryOfPlaceOfResidenceCare)
+    (dependence : s.memberRemainsDependentOnOrdinaryOfPlaceOfResidence) :
+    SocietyOutOfSocietyIndultEffectsByCanon745 s := by
+  refine ⟨?_, fun other _ _ => allObligations other, care, fun _ => ⟨localCare, dependence⟩⟩
+  intro other _ incompatible
+  exact otherRights other (fun eq => compatible (eq ▸ incompatible))
+
+-- Canon 746 requires appropriate treatment and observance of every cited
+-- norm in the definitive society member dismissal case.
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (member : s.societyCase.memberBelongsToThisSociety) (definitive : s.definitivelyIncorporated)
+    (requirements : ∀ norm, Canon746RequirementAt a norm)
+    (automaticRules : Canon746AdaptedCanon694Rules s a) :
+    SocietyDismissalByCanon746 s a := ⟨fun _ => ⟨member, definitive, requirements⟩, automaticRules⟩
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (case : s.dismissalCaseUnderCanon746ConcernsMember)
+    (_observed : a.adaptedNormObserved .c698Defense)
+    (notAppropriate : ¬ a.treatmentEstablishedAsAppropriateForNormAndSociety .c698Defense) :
+    ¬ SocietyDismissalByCanon746 s a := fun h => notAppropriate ((h.1 case).2.2 .c698Defense).1
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (case : s.dismissalCaseUnderCanon746ConcernsMember)
+    (notDefinitive : ¬ s.definitivelyIncorporated) :
+    ¬ SocietyDismissalByCanon746 s a := fun h => notDefinitive (h.1 case).2.1
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (notCase : ¬ s.dismissalCaseUnderCanon746ConcernsMember)
+    (automaticRules : Canon746AdaptedCanon694Rules s a) :
+    SocietyDismissalByCanon746 s a := ⟨fun h => False.elim (notCase h), automaticRules⟩
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (absent : s.societyCase.memberAbsentFromHouseOrCommunity)
+    (notAuthorized : ¬ s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw)
+    (house : a.absenceFromCurrentlyAssignedSocietyHouse) :
+    Canon746AdaptedCanon694AbsenceScope s a := ⟨absent, notAuthorized, Or.inl house⟩
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (permission : s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw) :
+    ¬ Canon746AdaptedCanon694AbsenceScope s a := fun h => h.2.1 permission
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (absent : s.societyCase.memberAbsentFromHouseOrCommunity)
+    (notAuthorized : ¬ s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw)
+    (community : a.absenceFromCurrentlyAssignedLegitimateSocietyCommunityOtherThanHouse) :
+    Canon746AdaptedCanon694AbsenceScope s a := ⟨absent, notAuthorized, Or.inr community⟩
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (notHouse : ¬ a.absenceFromCurrentlyAssignedSocietyHouse)
+    (notCommunity : ¬ a.absenceFromCurrentlyAssignedLegitimateSocietyCommunityOtherThanHouse) :
+    ¬ Canon746AdaptedCanon694AbsenceScope s a := by
+  intro h
+  rcases h.2.2 with house | community
+  · exact notHouse house
+  · exact notCommunity community
+
+
+-- Official 8 September 2019 circular on canon 694 ?1 n.3:
+-- illegal absence and unlocatability must coincide, the legal 12 months
+-- are reckoned from the established day a quo, and no retroactivity.
+example (c : C694Case) (noUnlocatable : ¬ c.sameMemberUnlocatableThroughoutRequiredContinuousPeriod) :
+    ¬ C694AbsenceGround c := fun h => noUnlocatable h.2.2.1
+
+example (c : C694Case) (noDeclaration : ¬ c.competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo) :
+    ¬ C694AbsenceGround c := fun h => noDeclaration h.2.2.2.2.1
+
+example (c : C694Case) (tooShort : c.completedMonthsSinceEstablishedUnlocatabilityDayAQuo < 12) :
+    ¬ C694AbsenceGround c := fun h => Nat.not_lt_of_ge h.2.2.2.2.2 tooShort
+
+example (c : C694Case) (prior : ¬ c.absenceCaseWithinNonretroactiveScopeFrom10April2019) :
+    ¬ C694AbsenceGround c := fun h => prior h.2.2.2.1
+
+example (c : C694Case) (member : c.memberOfInstitute)
+    (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
+    (unlocatable : c.sameMemberCurrentlyUnlocatable)
+    (nonretroactive : c.absenceCaseWithinNonretroactiveScopeFrom10April2019)
+    (notDocumented : ¬ c.competentSuperiorDocumentsSearchesAndContactAttemptsVerifiably) :
+    ¬ C694SearchAndUnlocatabilityDeclarationBy2019Circular c :=
+  fun h => notDocumented (h ⟨member, absence, unlocatable, nonretroactive⟩).2.1
+
+example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
+    (issued : c.declarationIssuedUnderAbsenceGround)
+    (_notYetEstablished : ¬ c.declarationJuridicallyEstablishedUnderAbsenceGround)
+    (notConfirmed : ¬ c.declarationActuallyConfirmed) :
+    ¬ C694p3Confirmation c :=
+  fun h => notConfirmed (h ⟨member, absence, Or.inl issued⟩).2.1
+
+example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
+    (noDefection : ¬ c.notoriouslyDefectedFromCatholicFaith) (noMarriage : ¬ C694MarriageGround c)
+    (noAbsenceDeclaration : ¬ c.declarationIssuedUnderAbsenceGround) :
+    ¬ C694Declaration c :=
+  fun h => noAbsenceDeclaration ((h ⟨member, Or.inr (Or.inr absence)⟩).2.2.2.2 ⟨absence, noDefection, noMarriage⟩)
+
+-- Official circular no.2 explicitly includes societies. A member of a
+-- qualifying community must satisfy the adapted c694 absence conditions.
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (member : s.societyCase.memberBelongsToThisSociety) (definitive : s.definitivelyIncorporated)
+    (absence : Canon746AdaptedCanon694AbsenceScope s a)
+    (months : 12 ≤ a.canon694Case.continuousAbsenceCompletedMonths)
+    (unlocatable : a.canon694Case.sameMemberUnlocatableThroughoutRequiredContinuousPeriod)
+    (timing : C694AbsenceTimingBy2019Circular a.canon694Case) :
+    a.canon694Case.memberHeldDismissedIpsoFacto :=
+  canon746_adapted_absence_ground_reuses_canon694_conditions s a rule member definitive absence months unlocatable timing
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (noUnlocatable : ¬ a.canon694Case.sameMemberUnlocatableThroughoutRequiredContinuousPeriod) :
+    ¬ C694AbsenceGround (Canon746AdaptedCanon694Case s a) :=
+  fun h => noUnlocatable h.2.2.1
+
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (noDayAQuo : ¬ a.canon694Case.competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo) :
+    ¬ C694AbsenceGround (Canon746AdaptedCanon694Case s a) :=
+  fun h => noDayAQuo h.2.2.2.2.1
+
+-- The secondary report of a reserved extension above 3 years cannot itself
+-- establish competence. The conditional route requires primary authority.
+example (e : SocietyOutOfSocietyExtensionCase)
+    (original : e.originalIndultWasLegitimatelyGrantedUnderCanon745)
+    (over : 3 < e.totalCompletedYearsAfterProposedExtension)
+    (authority : e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument)
+    (approved : e.dicasteryApprovesThisExtension) :
+    QualifiedSocietyReservedExtensionAuthority e := ⟨original, Or.inl over, authority, approved⟩
+
+example (e : SocietyOutOfSocietyExtensionCase) (grant : e.actualReservedExtensionGranted)
+    (noPrimary : ¬ e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument) :
+    ¬ SocietyReservedExtensionConditionalRule e := fun h => noPrimary (h grant).2.2.1
+
+example (e : SocietyOutOfSocietyExtensionCase)
+    (three : e.totalCompletedYearsAfterProposedExtension = 3)
+    (residual : e.totalHasResidualTimeBeyondCompletedYears) :
+    SocietyReservedExtensionExceedsThreeYearLimit e := Or.inr ⟨three, residual⟩
+
+example (e : SocietyOutOfSocietyExtensionCase)
+    (three : e.totalCompletedYearsAfterProposedExtension = 3)
+    (notResidual : ¬ e.totalHasResidualTimeBeyondCompletedYears) :
+    ¬ SocietyReservedExtensionExceedsThreeYearLimit e := by
+  intro h
+  rcases h with over | residual
+  · omega
+  · exact notResidual residual.2
+
+open CanonLaw.Stage4.TeachingAuthority
+
+-- Canon 747 paragraph 1: all peoples receive the scope of the Church's
+-- innate preaching right and duty, even without actual human authorization.
+example (x : EcclesialTeachingRight)
+    (entrusted : x.depositOfFaithEntrustedByChristLord)
+    (spirit : x.holySpiritAssistsChurchInDepositMission)
+    (safeguard : x.churchMissionToSafeguardRevealedTruthReverently)
+    (examine : x.churchMissionToExamineRevealedTruthMoreClosely)
+    (proclaim : x.churchMissionToProclaimRevealedTruthFaithfully)
+    (expound : x.churchMissionToExpoundRevealedTruthFaithfully)
+    (independent : x.preachingRightIndependentOfAnyHumanPower)
+    (all : ∀ peoples, x.churchHasDutyToPreachGospelTo peoples ∧ x.churchHasInnateRightToPreachGospelTo peoples)
+    (means : x.rightIncludesUsingChurchsOwnSocialCommunicationMeans) :
+    ExerciseTeachingRight x := fun _ => ⟨entrusted, spirit, safeguard, examine, proclaim, expound, independent, all, means⟩
+
+example (x : EcclesialTeachingRight) (church : x.church) (people : x.people)
+    (noDuty : ¬ x.churchHasDutyToPreachGospelTo people) :
+    ¬ ExerciseTeachingRight x := fun h => noDuty ((h church).2.2.2.2.2.2.2.1 people).1
+
+example (x : EcclesialTeachingRight) (church : x.church) (people : x.people)
+    (noRight : ¬ x.churchHasInnateRightToPreachGospelTo people) :
+    ¬ ExerciseTeachingRight x := fun h => noRight ((h church).2.2.2.2.2.2.2.1 people).2
+
+example (x : EcclesialTeachingRight) (church : x.church)
+    (notIndependent : ¬ x.preachingRightIndependentOfAnyHumanPower) :
+    ¬ ExerciseTeachingRight x := fun h => notIndependent (h church).2.2.2.2.2.2.1
+
+example (x : EcclesialTeachingRight) (church : x.church)
+    (noExpound : ¬ x.churchMissionToExpoundRevealedTruthFaithfully) :
+    ¬ ExerciseTeachingRight x := fun h => noExpound (h church).2.2.2.2.2.1
+
+example (x : EcclesialTeachingRight) (notChurch : ¬ x.church) :
+    ExerciseTeachingRight x := fun h => False.elim (notChurch h)
+
+-- Canon 747 paragraph 2: always and everywhere moral competence,
+-- including social order; judgment faculty under either specified condition.
+example (x : EcclesialTeachingRight) (church : x.church)
+    (affair : x.humanAffair) (rights : x.fundamentalHumanPersonRightsRequireJudgment affair)
+    (_noJudgment : ¬ x.actualJudgmentRenderedUnderCanon747p2 affair) :
+    HumanAffairsJudgmentAuthorizedByCanon747p2 x affair := ⟨church, Or.inl rights⟩
+
+example (x : EcclesialTeachingRight) (church : x.church)
+    (affair : x.humanAffair) (salvation : x.salvationOfSoulsRequiresJudgment affair) :
+    HumanAffairsJudgmentAuthorizedByCanon747p2 x affair := ⟨church, Or.inr salvation⟩
+
+example (x : EcclesialTeachingRight) (affair : x.humanAffair)
+    (judgment : x.actualJudgmentRenderedUnderCanon747p2 affair)
+    (notRights : ¬ x.fundamentalHumanPersonRightsRequireJudgment affair)
+    (notSalvation : ¬ x.salvationOfSoulsRequiresJudgment affair) :
+    ¬ HumanAffairsJudgmentWithinCanon747 x := by
+  intro h
+  rcases (h.2 affair judgment).2 with rights | salvation
+  · exact notRights rights
+  · exact notSalvation salvation
+
+example (x : EcclesialTeachingRight) (church : x.church)
+    (time : x.preachingTime) (place : x.preachingPlace)
+    (noSocial : ¬ x.churchCompetentToAnnounceSocialOrderMoralPrinciplesAt time place) :
+    ¬ HumanAffairsJudgmentWithinCanon747 x := fun h => noSocial (h.1 church time place).2
+
+example (x : EcclesialTeachingRight)
+    (competent : ∀ time place, x.churchCompetentToAnnounceMoralPrinciplesAt time place ∧
+      x.churchCompetentToAnnounceSocialOrderMoralPrinciplesAt time place)
+    (none : ∀ affair, ¬ x.actualJudgmentRenderedUnderCanon747p2 affair) :
+    HumanAffairsJudgmentWithinCanon747 x := ⟨fun _ => competent, fun affair h => False.elim (none affair h)⟩
+
+-- Canon 748 paragraph 1 distinguishes universal duty of truth seeking
+-- from the divine-law duty and right of embracing and observing known truth.
+example (x : ConscienceFaithCase) (duty : x.personBoundToSeekTruthAboutGodAndChurch) :
+    TruthSeekingDutyByCanon748p1 x := fun _ => duty
+
+example (x : ConscienceFaithCase) (person : x.person)
+    (noDuty : ¬ x.personBoundToSeekTruthAboutGodAndChurch) :
+    ¬ TruthSeekingDutyByCanon748p1 x := fun h => noDuty (h person)
+
+example (x : ConscienceFaithCase)
+    (embrace : ∀ truth, x.divineLawObligesPersonToEmbraceKnownTruth truth)
+    (observe : ∀ truth, x.divineLawObligesPersonToObserveKnownTruth truth)
+    (embraceRight : ∀ truth, x.personHasRightByDivineLawToEmbraceKnownTruth truth)
+    (observeRight : ∀ truth, x.personHasRightByDivineLawToObserveKnownTruth truth) :
+    KnownTruthObligationAndRightByCanon748p1 x :=
+  fun _ truth _ => ⟨embrace truth, observe truth, embraceRight truth, observeRight truth⟩
+
+example (x : ConscienceFaithCase) (person : x.person) (truth : x.truth)
+    (known : x.personKnowsTruthConcerningGodAndChurch truth)
+    (noRight : ¬ x.personHasRightByDivineLawToObserveKnownTruth truth) :
+    ¬ KnownTruthObligationAndRightByCanon748p1 x := fun h => noRight (h person truth known).2.2.2
+
+example (x : ConscienceFaithCase) (person : x.person) (truth : x.truth)
+    (known : x.personKnowsTruthConcerningGodAndChurch truth)
+    (noDuty : ¬ x.divineLawObligesPersonToEmbraceKnownTruth truth) :
+    ¬ KnownTruthObligationAndRightByCanon748p1 x := fun h => noDuty (h person truth known).1
+
+example (x : ConscienceFaithCase) (noneKnown : ∀ truth, ¬ x.personKnowsTruthConcerningGodAndChurch truth) :
+    KnownTruthObligationAndRightByCanon748p1 x := fun _ truth known => False.elim (noneKnown truth known)
+
+-- Canon 748 paragraph 2 forbids any actor at any time from coercing
+-- a person to embrace Catholic faith contrary to that person's conscience.
+example (x : ConscienceFaithCase)
+    (nonePermitted : ∀ actor time, ¬ x.coerciveActPermitted actor time) :
+    CoercionProhibitedByCanon748 x := fun _ _ actor time _ => nonePermitted actor time
+
+example (x : ConscienceFaithCase)
+    (person : x.person) (against : x.embracingCatholicFaithWouldBeAgainstPersonsConscience)
+    (actor : x.coercingActor) (time : x.coercionTime)
+    (coercive : x.actUsesCoercionToInduceEmbracingCatholicFaith actor time)
+    (permitted : x.coerciveActPermitted actor time) :
+    ¬ CoercionProhibitedByCanon748 x := fun h => h person against actor time coercive permitted
+
+example (x : ConscienceFaithCase)
+    (notAgainst : ¬ x.embracingCatholicFaithWouldBeAgainstPersonsConscience) :
+    CoercionProhibitedByCanon748 x := fun _ against => False.elim (notAgainst against)
+
+example (x : ConscienceFaithCase)
+    (noCoercion : ∀ actor time, ¬ x.actUsesCoercionToInduceEmbracingCatholicFaith actor time) :
+    CoercionProhibitedByCanon748 x := fun _ _ actor time h => False.elim (noCoercion actor time h)
+
+-- Canon 749 p1 is about the specified papal office and definitive act.
+-- Revealed doctrine is not excluded merely by a separate assent classification.
+example (a : TeachingAct) (pontiff : a.actor = .romanPontiff)
+    (pastor : a.pontiffActsAsSupremePastorAndTeacherOfAllFaithful)
+    (definitive : a.definitiveAct) (universal : a.proposedForUniversalChurch)
+    (faithMorals : a.doctrineConcernsFaithOrMorals) (held : a.proclaimsDoctrineAsToBeHeld)
+    (_revealed : a.doctrine = .revealed) :
+    PapalInfallibilityGate a := ⟨pontiff, pastor, definitive, universal, faithMorals, held⟩
+
+example (a : TeachingAct) (notPastor : ¬ a.pontiffActsAsSupremePastorAndTeacherOfAllFaithful) :
+    ¬ PapalInfallibilityGate a := fun h => notPastor h.2.1
+
+example (a : TeachingAct) (notDefinitive : ¬ a.definitiveAct) :
+    ¬ PapalInfallibilityGate a := fun h => notDefinitive h.2.2.1
+
+example (a : TeachingAct) (notFaithMorals : ¬ a.doctrineConcernsFaithOrMorals) :
+    ¬ PapalInfallibilityGate a := fun h => notFaithMorals h.2.2.2.2.1
+
+example (a : TeachingAct) (notHeld : ¬ a.proclaimsDoctrineAsToBeHeld) :
+    ¬ PapalInfallibilityGate a := fun h => notHeld h.2.2.2.2.2
+
+example (a : TeachingAct) (scope : PapalInfallibilityGate a)
+    (notInfallibility : ¬ a.teachingInfallibilityExercisedByVirtueOfPapalOffice) :
+    ¬ PapalTeachingInfallibilityByCanon749p1 a := fun h => notInfallibility (h scope)
+
+example (a : TeachingAct) (notScope : ¬ PapalInfallibilityGate a) :
+    PapalTeachingInfallibilityByCanon749p1 a := fun h => False.elim (notScope h)
+
+-- Canon 749 p2 distinguishes an ecumenical council's definitive declaration
+-- and dispersed bishops' authentic teaching and definitive agreement.
+example (a : TeachingAct) (college : a.actor = .episcopalCollege)
+    (faithMorals : a.doctrineConcernsFaithOrMorals)
+    (council : a.bishopsGatheredInEcumenicalCouncil) (exercise : a.bishopsExerciseMagisteriumInCouncil)
+    (teachers : a.bishopsActAsTeachersAndJudgesOfFaithAndMorals)
+    (universal : a.proposedForUniversalChurch) (held : a.bishopsDeclareDoctrineDefinitivelyToBeHeld)
+    (union : a.collegeCouncilActInUnionWithSuccessorOfPeter) :
+    CollegeInfallibilityGate a := ⟨college, faithMorals, Or.inl ⟨council, exercise, teachers, universal, held, union⟩⟩
+
+example (a : TeachingAct) (college : a.actor = .episcopalCollege)
+    (faithMorals : a.doctrineConcernsFaithOrMorals)
+    (dispersed : a.bishopsDispersedThroughoutWorld)
+    (communion : a.bishopsPreserveCommunionAmongThemselves)
+    (petrine : a.bishopsPreserveCommunionWithSuccessorOfPeter)
+    (authentic : a.bishopsTeachAuthenticallyTogetherWithRomanPontiff)
+    (agree : a.bishopsAgreeOnSamePropositionAsDefinitivelyToBeHeld)
+    (_noSingleDefinitiveAct : ¬ a.definitiveAct) :
+    CollegeInfallibilityGate a := ⟨college, faithMorals, Or.inr ⟨dispersed, communion, petrine, authentic, agree⟩⟩
+
+example (a : TeachingAct) (notExercise : ¬ a.bishopsExerciseMagisteriumInCouncil) :
+    ¬ CouncilInfallibilityGateByCanon749p2 a := fun h => notExercise h.2.1
+
+example (a : TeachingAct) (notPetrine : ¬ a.bishopsPreserveCommunionWithSuccessorOfPeter) :
+    ¬ DispersedCollegeInfallibilityGateByCanon749p2 a := fun h => notPetrine h.2.2.1
+
+example (a : TeachingAct) (notAgreement : ¬ a.bishopsAgreeOnSamePropositionAsDefinitivelyToBeHeld) :
+    ¬ DispersedCollegeInfallibilityGateByCanon749p2 a := fun h => notAgreement h.2.2.2.2
+
+example (a : TeachingAct) (notFaithMorals : ¬ a.doctrineConcernsFaithOrMorals) :
+    ¬ CollegeInfallibilityGate a := fun h => notFaithMorals h.2.1
+
+example (a : TeachingAct) (gate : CollegeInfallibilityGate a) (noInfallibility : ¬ a.teachingInfallibilityExercisedByEpiscopalCollege) :
+    ¬ CollegeTeachingInfallibilityByCanon749p2 a := fun h => noInfallibility (h gate)
+
+example (a : TeachingAct) (notGate : ¬ CollegeInfallibilityGate a) :
+    CollegeTeachingInfallibilityByCanon749p2 a := fun h => False.elim (notGate h)
+
+-- Canon 749 p3 governs recognition with manifest evidence, not denial of
+-- actual papal or collegiate infallibility solely from absence of evidence.
+example (a : TeachingAct) (manifest : a.infallibleDefinitionManifestlyEstablishedForThisDoctrine) :
+    InfallibleDefinitionRecognitionByCanon749p3 a := fun _ => manifest
+
+example (a : TeachingAct) (recognized : a.doctrineUnderstoodAsInfalliblyDefined)
+    (notManifest : ¬ ManifestDefinition a) :
+    ¬ InfallibleDefinitionRecognitionByCanon749p3 a := fun h => notManifest (h recognized)
+
+example (a : TeachingAct) (_scope : PapalInfallibilityGate a)
+    (_actual : a.teachingInfallibilityExercisedByVirtueOfPapalOffice)
+    (_notManifest : ¬ ManifestDefinition a)
+    (notRecognized : ¬ a.doctrineUnderstoodAsInfalliblyDefined) :
+    InfallibleDefinitionRecognitionByCanon749p3 a := fun h => False.elim (notRecognized h)
+
+example (a : TeachingAct) (manifest : ManifestDefinition a)
+    (_notRecognized : ¬ a.doctrineUnderstoodAsInfalliblyDefined) :
+    InfallibleDefinitionRecognitionByCanon749p3 a := fun _ => manifest
+
+-- Registered canon 750 p1: written or handed-down word, single entrusted
+-- deposit, and one of two revealed-proposal routes. Duty of faith assent
+-- is distinct from classification; manifestation is a separate requirement.
+example (d : RevealedDoctrineCase) (written : d.containedInWrittenWordOfGod)
+    (deposit : d.containedInSingleDepositOfFaithEntrustedToChurch)
+    (solemn : d.solemnMagisteriumProposesAsDivinelyRevealed) :
+    RevealedDoctrineByCanon750p1 d := ⟨Or.inl written, deposit, Or.inl solemn⟩
+
+example (d : RevealedDoctrineCase) (tradition : d.containedInHandedDownWordOfGod)
+    (deposit : d.containedInSingleDepositOfFaithEntrustedToChurch)
+    (ordinary : d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed) :
+    RevealedDoctrineByCanon750p1 d := ⟨Or.inr tradition, deposit, Or.inr ordinary⟩
+
+example (d : RevealedDoctrineCase) (ordinary : d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed)
+    (notManifest : ¬ d.commonAdherenceOfFaithfulUnderSacredMagisteriumManifestsOrdinaryUniversalProposal) :
+    ¬ OrdinaryUniversalProposalManifestationByCanon750p1 d := fun h => notManifest (h ordinary)
+
+example (d : RevealedDoctrineCase)
+    (_adherence : d.commonAdherenceOfFaithfulUnderSacredMagisteriumManifestsOrdinaryUniversalProposal)
+    (notSolemn : ¬ d.solemnMagisteriumProposesAsDivinelyRevealed)
+    (notOrdinary : ¬ d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed) :
+    ¬ RevealedDoctrineByCanon750p1 d := fun h => h.2.2.elim notSolemn notOrdinary
+
+example (d : RevealedDoctrineCase) (qualifies : RevealedDoctrineByCanon750p1 d)
+    (person : d.faithObligationSubject) (noDuty : ¬ d.personBoundToBelieveDoctrineByDivineAndCatholicFaith person) :
+    ¬ RevealedDoctrineBeliefObligationByCanon750p1 d := fun h => noDuty (h qualifies person)
+
+example (d : RevealedDoctrineCase) (qualifies : RevealedDoctrineByCanon750p1 d)
+    (person : d.faithObligationSubject) (other : d.otherDoctrine)
+    (contrary : d.otherDoctrineContraryToThisDoctrine other)
+    (noAvoid : ¬ d.personBoundToAvoidOtherDoctrine person other) :
+    ¬ AvoidContraryRevealedDoctrine d := fun h => noAvoid (h qualifies person other contrary)
+
+example (d : RevealedDoctrineCase) (notQualifies : ¬ RevealedDoctrineByCanon750p1 d) :
+    RevealedDoctrineBeliefObligationByCanon750p1 d ∧ AvoidContraryRevealedDoctrine d :=
+  ⟨fun h => False.elim (notQualifies h), fun h => False.elim (notQualifies h)⟩
+
+-- Archive canon 750 p1 has the same controlling Latin, with explicit
+-- English obligation of faith and distinct ordinary manifestation.
+example (d : RevealedDoctrineCase)
+    (noDeposit : ¬ d.containedInSingleDepositOfFaithEntrustedToChurch) :
+    ¬ RevealedDoctrineByCanon750p1 d := fun h => noDeposit h.2.1
+
+example (d : RevealedDoctrineCase) (person : d.faithObligationSubject)
+    (qualifies : RevealedDoctrineByCanon750p1 d)
+    (rule : RevealedDoctrineBeliefObligationByCanon750p1 d) :
+    d.personBoundToBelieveDoctrineByDivineAndCatholicFaith person := rule qualifies person
+
+example (d : RevealedDoctrineCase)
+    (noneContrary : ∀ other, ¬ d.otherDoctrineContraryToThisDoctrine other) :
+    AvoidContraryRevealedDoctrine d := fun _ _ other h => False.elim (noneContrary other h)
+
+-- Registered canon 750 paragraph 2: same qualifying proposition, distinct
+-- duties to accept and hold firmly, and exact rejection classification.
+example (d : DefinitiveTeachingCase) (faithMorals : d.concernsFaithOrMorals)
+    (proposed : d.churchMagisteriumProposesDoctrineAsDefinitivelyToBeHeld)
+    (safeguard : d.requiredToSafeguardDepositReverently) (expound : d.requiredToExpoundDepositFaithfully) :
+    DefinitiveTeachingScopeByCanon750p2 d := ⟨faithMorals, proposed, safeguard, expound⟩
+
+example (d : DefinitiveTeachingCase) (accept : ∀ person, d.personBoundToFirmlyAcceptDoctrine person)
+    (hold : ∀ person, d.personBoundToFirmlyHoldDoctrine person) :
+    DefinitiveTeachingObligationByCanon750p2 d := fun _ person => ⟨accept person, hold person⟩
+
+example (d : DefinitiveTeachingCase) (scope : DefinitiveTeachingScopeByCanon750p2 d)
+    (person : d.assentSubject) (notHold : ¬ d.personBoundToFirmlyHoldDoctrine person) :
+    ¬ DefinitiveTeachingObligationByCanon750p2 d := fun h => notHold (h scope person).2
+
+example (d : DefinitiveTeachingCase) (scope : DefinitiveTeachingScopeByCanon750p2 d)
+    (person : d.assentSubject) (rejected : d.personRejectsThisDefinitivelyHeldProposition person)
+    (notOpposed : ¬ d.personOpposesTeachingOfCatholicChurch person) :
+    ¬ DefinitiveRejectionByCanon750p2 d := fun h => notOpposed (h scope person rejected)
+
+example (d : DefinitiveTeachingCase)
+    (outOfScope : ¬ d.requiredToExpoundDepositFaithfully) :
+    DefinitiveTeachingObligationByCanon750p2 d ∧ DefinitiveRejectionByCanon750p2 d :=
+  ⟨fun h => False.elim (outOfScope h.2.2.2), fun h => False.elim (outOfScope h.2.2.2)⟩
+
+example (d : DefinitiveTeachingCase) (notRejected : ∀ person, ¬ d.personRejectsThisDefinitivelyHeldProposition person) :
+    DefinitiveRejectionByCanon750p2 d := fun _ person h => False.elim (notRejected person h)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : HeresyElementsByCanon751 ⟨True, True, True, False⟩ := ⟨trivial,trivial,Or.inl trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : HeresyElementsByCanon751 ⟨True, True, False, True⟩ := ⟨trivial,trivial,Or.inr trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ HeresyElementsByCanon751 ⟨False, True, True, True⟩ := fun h => h.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ HeresyElementsByCanon751 ⟨True, False, True, True⟩ := fun h => h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ HeresyElementsByCanon751 ⟨True, True, False, False⟩ :=
+  simple_error_alone_does_not_satisfy_modeled_heresy _ id id
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ApostasyElementsByCanon751 ⟨True⟩ := trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ApostasyElementsByCanon751 ⟨False⟩ := id
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : SchismElementsByCanon751 ⟨True, False⟩ := Or.inl trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : SchismElementsByCanon751 ⟨False, True⟩ := Or.inr trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ SchismElementsByCanon751 ⟨False, False⟩ := fun h => h.elim id id
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (pope : r.teacher = .romanPontiff)
+    (authentic : r.authenticMagisteriumExercisedInThisTeaching) (topic : r.doctrineConcernsFaithOrMorals)
+    (nondefinitive : ¬ r.intendsDefinitiveProclamation) : NondefinitiveTeachingScopeByCanon752 r :=
+  ⟨Or.inl pope, authentic, topic, nondefinitive⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (college : r.teacher = .episcopalCollege)
+    (authentic : r.authenticMagisteriumExercisedInThisTeaching) (topic : r.doctrineConcernsFaithOrMorals)
+    (nondefinitive : ¬ r.intendsDefinitiveProclamation) : NondefinitiveTeachingScopeByCanon752 r :=
+  ⟨Or.inr college, authentic, topic, nondefinitive⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (bishop : r.teacher = .diocesanBishop) :
+    ¬ NondefinitiveTeachingScopeByCanon752 r := by
+  intro h
+  rcases h.1 with h | h <;> rw [bishop] at h <;> contradiction
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (outsideTopic : ¬ r.doctrineConcernsFaithOrMorals) :
+    ¬ NondefinitiveTeachingScopeByCanon752 r := fun h => outsideTopic h.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (rule : ResponseByCanon752 r)
+    (scope : NondefinitiveTeachingScopeByCanon752 r) (person : r.faithful) :
+    r.faithfulOwesReligiousSubmissionOfIntellect person ∧ r.faithfulOwesReligiousSubmissionOfWill person :=
+  nondefinitive_teaching_requires_religious_submission r rule scope person
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (r : NondefinitiveTeachingResponse) (rule : AvoidDisagreeingPropositionsByCanon752 r)
+    (scope : NondefinitiveTeachingScopeByCanon752 r) (person : r.faithful) (p : r.proposition)
+    (disagrees : r.propositionDisagreesWithThisDoctrine p) : r.faithfulBoundToTakeCareToAvoid person p :=
+  canon752_faithful_bound_to_take_care_to_avoid_disagreement r rule scope person p disagrees
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : AssentRequired .other = none := rfl
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EpiscopalTeaching) (office : EpiscopalMagisterialOffice x)
+    (teaching : EpiscopalAuthenticTeachingByCanon753 x) (rule : EpiscopalSubmissionByCanon753 x)
+    (person : x.faithful) (entrusted : x.faithfulEntrustedToTheseBishops person) :
+    x.bishopsAreAuthenticTeachersOfFaithFor person ∧
+      x.subjectOwesReligiousSubmissionOfMindToTheirAuthenticTeaching person :=
+  canon753_authentic_magisterium_entails_religious_submission x office teaching rule person entrusted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EpiscopalTeaching) (withoutHead : ¬ x.communionWithCollegeHead) :
+    ¬ EpiscopalMagisterialOffice x := fun h => withoutHead h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EpiscopalTeaching) (withoutMembers : ¬ x.communionWithCollegeMembers) :
+    ¬ EpiscopalMagisterialOffice x := fun h => withoutMembers h.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EpiscopalTeaching) (bishops : x.bishopOrBishops) (head : x.communionWithCollegeHead)
+    (members : x.communionWithCollegeMembers) (teaching : x.exercisesTeachingOfFaith) :
+    EpiscopalMagisterialOffice x := ⟨bishops, head, members, teaching⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨True,True,True,True,False,False,True,True,False,False⟩ :=
+  fun _ => ⟨fun _ => ⟨trivial,Or.inl trivial⟩, fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨True,True,True,False,True,True,True,True,False,False⟩ :=
+  fun _ => ⟨fun _ => ⟨trivial,Or.inr ⟨trivial,trivial⟩⟩, fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨True,True,True,False,True,False,True,True,False,False⟩ :=
+  fun h => ((h trivial).1 ⟨trivial,Or.inl trivial⟩).2.elim id (fun pair => pair.2)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨True,True,False,True,True,True,True,True,False,False⟩ :=
+  fun h => (h trivial).2.1 trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨True,True,True,True,True,True,False,False,True,True⟩ :=
+  fun h => (h trivial).2.2 trivial trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceAuthenticMagisteriumByApostolosSuos
+    ⟨False,True,False,False,False,False,True,True,True,True⟩ := False.elim
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (constitution : x.instrumentIsConstitution)
+    (doctrine : x.instrumentProposesDoctrine) (authority : x.instrumentIssuedByLegitimateChurchAuthority) :
+    DoctrinalInstrumentScopeByCanon754 x := ⟨Or.inl constitution, Or.inl doctrine, authority⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (decree : x.instrumentIsDecree)
+    (proscribes : x.instrumentProscribesErroneousOpinions) (authority : x.instrumentIssuedByLegitimateChurchAuthority) :
+    DoctrinalInstrumentScopeByCanon754 x := ⟨Or.inr decree, Or.inr proscribes, authority⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (authority : ¬ x.instrumentIssuedByLegitimateChurchAuthority) :
+    ¬ DoctrinalInstrumentScopeByCanon754 x := fun h => authority h.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (noDoctrine : ¬ x.instrumentProposesDoctrine)
+    (noProscription : ¬ x.instrumentProscribesErroneousOpinions) :
+    ¬ DoctrinalInstrumentScopeByCanon754 x := fun h => h.2.1.elim noDoctrine noProscription
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (scope : DoctrinalInstrumentScopeByCanon754 x)
+    (rule : ObservesCanon754 x) (person : x.faithful) :
+    x.faithfulBoundToObserveThisInstrument person :=
+  faithful_must_observe_competent_doctrinal_decrees x rule scope person
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (scope : DoctrinalInstrumentScopeByCanon754 x)
+    (rule : SpecialObservationDutyByCanon754 x) (pope : x.issuer = .romanPontiff) (person : x.faithful) :
+    x.faithfulBoundBySpecialReasonToObserveThisInstrument person :=
+  canon754_special_observation_duty_for_pontiff_or_college x rule scope (Or.inl pope) person
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : TeachingObligation) (scope : DoctrinalInstrumentScopeByCanon754 x)
+    (rule : SpecialObservationDutyByCanon754 x) (college : x.issuer = .episcopalCollege) (person : x.faithful) :
+    x.faithfulBoundBySpecialReasonToObserveThisInstrument person :=
+  canon754_special_observation_duty_for_pontiff_or_college x rule scope (Or.inr college) person
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : EcumenicalDirectionByCanon755p1 ⟨True,True,True,True,True,True,True⟩ :=
+  fun _ => ⟨trivial,trivial,trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ EcumenicalDirectionByCanon755p1 ⟨True,True,True,True,True,False,True⟩ :=
+  fun h => (h trivial).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ EcumenicalDirectionByCanon755p1 ⟨True,True,False,True,True,True,True⟩ :=
+  fun h => (h trivial).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ EcumenicalPurposeByCanon755p1 ⟨True,False,True,True,True,True,True⟩ :=
+  fun h => h.1 trivial
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ EcumenicalPurposeByCanon755p1 ⟨False,True,True,True,True,True,False⟩ :=
+  fun h => h.2

@@ -20,233 +20,492 @@ inductive DoctrineClass where
 structure TeachingAct where
   actor : TeachingOffice
   doctrine : DoctrineClass
-  inCommunion : Prop
   definitiveAct : Prop
   proposedForUniversalChurch : Prop
-  collegeGatheredInCouncil : Prop
-  dispersedCollegeAgreementWithPontiff : Prop
+  bishopsGatheredInEcumenicalCouncil : Prop
+  bishopsExerciseMagisteriumInCouncil : Prop
+  bishopsActAsTeachersAndJudgesOfFaithAndMorals : Prop
+  bishopsDeclareDoctrineDefinitivelyToBeHeld : Prop
+  collegeCouncilActInUnionWithSuccessorOfPeter : Prop
+  bishopsDispersedThroughoutWorld : Prop
+  bishopsPreserveCommunionAmongThemselves : Prop
+  bishopsPreserveCommunionWithSuccessorOfPeter : Prop
+  bishopsTeachAuthenticallyTogetherWithRomanPontiff : Prop
+  bishopsAgreeOnSamePropositionAsDefinitivelyToBeHeld : Prop
+  teachingInfallibilityExercisedByEpiscopalCollege : Prop
+  pontiffActsAsSupremePastorAndTeacherOfAllFaithful : Prop
+  doctrineConcernsFaithOrMorals : Prop
+  proclaimsDoctrineAsToBeHeld : Prop
+  teachingInfallibilityExercisedByVirtueOfPapalOffice : Prop
+  infallibleDefinitionManifestlyEstablishedForThisDoctrine : Prop
+  doctrineUnderstoodAsInfalliblyDefined : Prop
 
 def PapalInfallibilityGate (a : TeachingAct) : Prop :=
-  a.actor = .romanPontiff ∧ a.inCommunion ∧ a.definitiveAct ∧
-  a.proposedForUniversalChurch ∧ a.doctrine = .definitiveFaithOrMorals
+  a.actor = .romanPontiff ∧ a.pontiffActsAsSupremePastorAndTeacherOfAllFaithful ∧
+  a.definitiveAct ∧ a.proposedForUniversalChurch ∧
+  a.doctrineConcernsFaithOrMorals ∧ a.proclaimsDoctrineAsToBeHeld
+
+def PapalTeachingInfallibilityByCanon749p1 (a : TeachingAct) : Prop :=
+  PapalInfallibilityGate a → a.teachingInfallibilityExercisedByVirtueOfPapalOffice
+
+/-- Qualified conciliar status includes union with its head (canon 336
+and Lumen gentium 25). The ecumenical council and dispersed magisterium
+are separate factual routes, with distinct definitive teaching acts. -/
+def CouncilInfallibilityGateByCanon749p2 (a : TeachingAct) : Prop :=
+  a.bishopsGatheredInEcumenicalCouncil ∧ a.bishopsExerciseMagisteriumInCouncil ∧
+    a.bishopsActAsTeachersAndJudgesOfFaithAndMorals ∧ a.proposedForUniversalChurch ∧
+    a.bishopsDeclareDoctrineDefinitivelyToBeHeld ∧ a.collegeCouncilActInUnionWithSuccessorOfPeter
+
+def DispersedCollegeInfallibilityGateByCanon749p2 (a : TeachingAct) : Prop :=
+  a.bishopsDispersedThroughoutWorld ∧
+    a.bishopsPreserveCommunionAmongThemselves ∧ a.bishopsPreserveCommunionWithSuccessorOfPeter ∧
+    a.bishopsTeachAuthenticallyTogetherWithRomanPontiff ∧ a.bishopsAgreeOnSamePropositionAsDefinitivelyToBeHeld
 
 def CollegeInfallibilityGate (a : TeachingAct) : Prop :=
-  a.actor = .episcopalCollege ∧ a.inCommunion ∧
-  (a.collegeGatheredInCouncil ∨ a.dispersedCollegeAgreementWithPontiff) ∧
-  a.definitiveAct ∧ a.proposedForUniversalChurch ∧
-  a.doctrine = .definitiveFaithOrMorals
+  a.actor = .episcopalCollege ∧ a.doctrineConcernsFaithOrMorals ∧
+    (CouncilInfallibilityGateByCanon749p2 a ∨ DispersedCollegeInfallibilityGateByCanon749p2 a)
 
+def CollegeTeachingInfallibilityByCanon749p2 (a : TeachingAct) : Prop :=
+  CollegeInfallibilityGate a → a.teachingInfallibilityExercisedByEpiscopalCollege
+
+/-- The evidentiary requirement of canon 749 paragraph 3 is distinct
+from the underlying conditions of infallible teaching in paragraphs 1-2. -/
 def ManifestDefinition (a : TeachingAct) : Prop :=
-  PapalInfallibilityGate a ∨ CollegeInfallibilityGate a
+  a.infallibleDefinitionManifestlyEstablishedForThisDoctrine
+
+def InfallibleDefinitionRecognitionByCanon749p3 (a : TeachingAct) : Prop :=
+  a.doctrineUnderstoodAsInfalliblyDefined → ManifestDefinition a
 
 theorem papal_gate_requires_definitive_universal_faith_or_morals
     (a : TeachingAct) (h : PapalInfallibilityGate a) :
     a.definitiveAct ∧ a.proposedForUniversalChurch ∧
-      a.doctrine = .definitiveFaithOrMorals := ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+      a.doctrineConcernsFaithOrMorals ∧ a.proclaimsDoctrineAsToBeHeld :=
+  h.2.2
 
-theorem college_gate_requires_communion
-    (a : TeachingAct) (h : CollegeInfallibilityGate a) : a.inCommunion := h.2.1
+theorem canon749p1_papal_definitive_act_in_scope_exercises_magisterial_infallibility
+    (a : TeachingAct) (rule : PapalTeachingInfallibilityByCanon749p1 a)
+    (gate : PapalInfallibilityGate a) : a.teachingInfallibilityExercisedByVirtueOfPapalOffice := rule gate
+
+theorem canon749p2_dispersed_college_requires_communion_and_authentic_joint_teaching
+    (a : TeachingAct) (h : DispersedCollegeInfallibilityGateByCanon749p2 a) :
+    a.bishopsPreserveCommunionAmongThemselves ∧ a.bishopsPreserveCommunionWithSuccessorOfPeter ∧
+      a.bishopsTeachAuthenticallyTogetherWithRomanPontiff := ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem canon749p2_college_teaching_in_either_route_exercises_infallibility
+    (a : TeachingAct) (rule : CollegeTeachingInfallibilityByCanon749p2 a)
+    (scope : CollegeInfallibilityGate a) : a.teachingInfallibilityExercisedByEpiscopalCollege :=
+  rule scope
 
 theorem infallibility_not_established_without_manifest_definition
-    (a : TeachingAct) (h : ¬ ManifestDefinition a) :
-    ¬ PapalInfallibilityGate a ∧ ¬ CollegeInfallibilityGate a := by
-  constructor
-  · intro g
-    exact h (Or.inl g)
-  · intro g
-    exact h (Or.inr g)
+    (a : TeachingAct) (rule : InfallibleDefinitionRecognitionByCanon749p3 a)
+    (notManifest : ¬ ManifestDefinition a) : ¬ a.doctrineUnderstoodAsInfalliblyDefined :=
+  fun understood => notManifest (rule understood)
 
 inductive Assent where
   | divineAndCatholicFaith | firmDefinitive | religiousSubmission
   deriving DecidableEq, Repr
 
 structure NondefinitiveTeachingResponse where
-  authenticMagisterium : Prop
-  nondefinitiveTeaching : Prop
-  religiousSubmissionOfIntellectAndWill : Prop
+  teacher : TeachingOffice
+  authenticMagisteriumExercisedInThisTeaching : Prop
+  doctrineConcernsFaithOrMorals : Prop
+  intendsDefinitiveProclamation : Prop
+  faithful : Type
+  faithfulOwesReligiousSubmissionOfIntellect : faithful → Prop
+  faithfulOwesReligiousSubmissionOfWill : faithful → Prop
+  proposition : Type
+  propositionDisagreesWithThisDoctrine : proposition → Prop
+  faithfulBoundToTakeCareToAvoid : faithful → proposition → Prop
+
+/-- The nondefinitive route concerns authentic doctrine on faith or morals
+from either authority specified in canon 752, independently of actual compliance. -/
+def NondefinitiveTeachingScopeByCanon752 (r : NondefinitiveTeachingResponse) : Prop :=
+  (r.teacher = .romanPontiff ∨ r.teacher = .episcopalCollege) ∧
+    r.authenticMagisteriumExercisedInThisTeaching ∧ r.doctrineConcernsFaithOrMorals ∧
+    ¬ r.intendsDefinitiveProclamation
 
 def ResponseByCanon752 (r : NondefinitiveTeachingResponse) : Prop :=
-  r.authenticMagisterium ∧ r.nondefinitiveTeaching →
-    r.religiousSubmissionOfIntellectAndWill
+  NondefinitiveTeachingScopeByCanon752 r → ∀ person,
+    r.faithfulOwesReligiousSubmissionOfIntellect person ∧ r.faithfulOwesReligiousSubmissionOfWill person
+
+def AvoidDisagreeingPropositionsByCanon752 (r : NondefinitiveTeachingResponse) : Prop :=
+  NondefinitiveTeachingScopeByCanon752 r → ∀ person proposition,
+    r.propositionDisagreesWithThisDoctrine proposition → r.faithfulBoundToTakeCareToAvoid person proposition
 
 theorem nondefinitive_teaching_requires_religious_submission
     (r : NondefinitiveTeachingResponse) (rule : ResponseByCanon752 r)
-    (teaching : r.authenticMagisterium ∧ r.nondefinitiveTeaching) :
-    r.religiousSubmissionOfIntellectAndWill := rule teaching
+    (scope : NondefinitiveTeachingScopeByCanon752 r) (person : r.faithful) :
+    r.faithfulOwesReligiousSubmissionOfIntellect person ∧ r.faithfulOwesReligiousSubmissionOfWill person :=
+  rule scope person
 
-def AssentRequired (doctrine : DoctrineClass) : Assent :=
+theorem canon752_faithful_bound_to_take_care_to_avoid_disagreement
+    (r : NondefinitiveTeachingResponse) (rule : AvoidDisagreeingPropositionsByCanon752 r)
+    (scope : NondefinitiveTeachingScopeByCanon752 r) (person : r.faithful)
+    (proposition : r.proposition) (disagrees : r.propositionDisagreesWithThisDoctrine proposition) :
+    r.faithfulBoundToTakeCareToAvoid person proposition := rule scope person proposition disagrees
+
+def AssentRequired (doctrine : DoctrineClass) : Option Assent :=
   match doctrine with
-  | .revealed => .divineAndCatholicFaith
-  | .definitiveFaithOrMorals => .firmDefinitive
-  | .authenticNondefinitive | .other => .religiousSubmission
+  | .revealed => some .divineAndCatholicFaith
+  | .definitiveFaithOrMorals => some .firmDefinitive
+  | .authenticNondefinitive => some .religiousSubmission
+  | .other => none
 
 theorem revealed_teaching_requires_divine_catholic_assent :
-    AssentRequired .revealed = .divineAndCatholicFaith := rfl
+    AssentRequired .revealed = some .divineAndCatholicFaith := rfl
 
 theorem authentic_nondefinitive_teaching_is_distinguished_from_faith_assent :
-    AssentRequired .authenticNondefinitive = .religiousSubmission := rfl
+    AssentRequired .authenticNondefinitive = some .religiousSubmission := rfl
 
 structure RevealedDoctrineCase where
-  containedInWrittenOrHandedDownWord : Prop
-  entrustedDepositOfFaith : Prop
-  proposedAsDivinelyRevealed : Prop
-  solemnMagisteriumProposes : Prop
-  ordinaryUniversalMagisteriumProposes : Prop
-  commonAdherenceUnderMagisterium : Prop
-  doctrineContraryToRevealedTruth : Prop
-  avoidContraryDoctrine : Prop
+  containedInWrittenWordOfGod : Prop
+  containedInHandedDownWordOfGod : Prop
+  containedInSingleDepositOfFaithEntrustedToChurch : Prop
+  solemnMagisteriumProposesAsDivinelyRevealed : Prop
+  ordinaryUniversalMagisteriumProposesAsDivinelyRevealed : Prop
+  commonAdherenceOfFaithfulUnderSacredMagisteriumManifestsOrdinaryUniversalProposal : Prop
+  faithObligationSubject : Type
+  personBoundToBelieveDoctrineByDivineAndCatholicFaith : faithObligationSubject → Prop
+  otherDoctrine : Type
+  otherDoctrineContraryToThisDoctrine : otherDoctrine → Prop
+  personBoundToAvoidOtherDoctrine : faithObligationSubject → otherDoctrine → Prop
 
 def RevealedDoctrineByCanon750p1 (d : RevealedDoctrineCase) : Prop :=
-  d.containedInWrittenOrHandedDownWord ∧ d.entrustedDepositOfFaith ∧
-  d.proposedAsDivinelyRevealed ∧
-  (d.solemnMagisteriumProposes ∨
-    (d.ordinaryUniversalMagisteriumProposes ∧ d.commonAdherenceUnderMagisterium))
+  (d.containedInWrittenWordOfGod ∨ d.containedInHandedDownWordOfGod) ∧
+    d.containedInSingleDepositOfFaithEntrustedToChurch ∧
+    (d.solemnMagisteriumProposesAsDivinelyRevealed ∨ d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed)
+
+def OrdinaryUniversalProposalManifestationByCanon750p1 (d : RevealedDoctrineCase) : Prop :=
+  d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed →
+    d.commonAdherenceOfFaithfulUnderSacredMagisteriumManifestsOrdinaryUniversalProposal
+
+def RevealedDoctrineBeliefObligationByCanon750p1 (d : RevealedDoctrineCase) : Prop :=
+  RevealedDoctrineByCanon750p1 d → ∀ person, d.personBoundToBelieveDoctrineByDivineAndCatholicFaith person
 
 def AvoidContraryRevealedDoctrine (d : RevealedDoctrineCase) : Prop :=
-  d.doctrineContraryToRevealedTruth → d.avoidContraryDoctrine
+  RevealedDoctrineByCanon750p1 d →
+    ∀ person other, d.otherDoctrineContraryToThisDoctrine other → d.personBoundToAvoidOtherDoctrine person other
 
 theorem revealed_doctrine_requires_deposit_and_magisterial_proposal
     (d : RevealedDoctrineCase) (h : RevealedDoctrineByCanon750p1 d) :
-    d.entrustedDepositOfFaith ∧ d.proposedAsDivinelyRevealed := ⟨h.2.1, h.2.2.1⟩
+    d.containedInSingleDepositOfFaithEntrustedToChurch ∧
+      (d.solemnMagisteriumProposesAsDivinelyRevealed ∨ d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed) := h.2
 
 theorem ordinary_universal_proposal_is_tied_to_common_adherence
-    (d : RevealedDoctrineCase) (h : RevealedDoctrineByCanon750p1 d)
-    (notSolemn : ¬ d.solemnMagisteriumProposes) :
-    d.ordinaryUniversalMagisteriumProposes ∧ d.commonAdherenceUnderMagisterium := by
-  rcases h.2.2.2 with solemn | ordinary
-  · exact False.elim (notSolemn solemn)
-  · exact ordinary
+    (d : RevealedDoctrineCase) (rule : OrdinaryUniversalProposalManifestationByCanon750p1 d)
+    (ordinary : d.ordinaryUniversalMagisteriumProposesAsDivinelyRevealed) :
+    d.commonAdherenceOfFaithfulUnderSacredMagisteriumManifestsOrdinaryUniversalProposal := rule ordinary
+
+theorem canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith
+    (d : RevealedDoctrineCase) (rule : RevealedDoctrineBeliefObligationByCanon750p1 d)
+    (revealed : RevealedDoctrineByCanon750p1 d) (person : d.faithObligationSubject) :
+    d.personBoundToBelieveDoctrineByDivineAndCatholicFaith person := rule revealed person
 
 theorem contrary_revealed_doctrine_must_be_avoided
     (d : RevealedDoctrineCase) (rule : AvoidContraryRevealedDoctrine d)
-    (contrary : d.doctrineContraryToRevealedTruth) : d.avoidContraryDoctrine := rule contrary
+    (revealed : RevealedDoctrineByCanon750p1 d) (person : d.faithObligationSubject)
+    (other : d.otherDoctrine) (contrary : d.otherDoctrineContraryToThisDoctrine other) :
+    d.personBoundToAvoidOtherDoctrine person other := rule revealed person other contrary
 
 structure DefinitiveTeachingCase where
   concernsFaithOrMorals : Prop
-  definitivelyProposedByMagisterium : Prop
-  requiredToSafeguardAndExposeDeposit : Prop
-  firmlyAcceptedAndHeld : Prop
-  propositionsRejected : Prop
-  rejectionOpposesCatholicDoctrine : Prop
+  churchMagisteriumProposesDoctrineAsDefinitivelyToBeHeld : Prop
+  requiredToSafeguardDepositReverently : Prop
+  requiredToExpoundDepositFaithfully : Prop
+  assentSubject : Type
+  personBoundToFirmlyAcceptDoctrine : assentSubject → Prop
+  personBoundToFirmlyHoldDoctrine : assentSubject → Prop
+  personRejectsThisDefinitivelyHeldProposition : assentSubject → Prop
+  personOpposesTeachingOfCatholicChurch : assentSubject → Prop
+
+def DefinitiveTeachingScopeByCanon750p2 (d : DefinitiveTeachingCase) : Prop :=
+  d.concernsFaithOrMorals ∧ d.churchMagisteriumProposesDoctrineAsDefinitivelyToBeHeld ∧
+    d.requiredToSafeguardDepositReverently ∧ d.requiredToExpoundDepositFaithfully
 
 def DefinitiveTeachingObligationByCanon750p2 (d : DefinitiveTeachingCase) : Prop :=
-  (d.concernsFaithOrMorals ∧ d.definitivelyProposedByMagisterium ∧
-    d.requiredToSafeguardAndExposeDeposit) →
-    d.firmlyAcceptedAndHeld
+  DefinitiveTeachingScopeByCanon750p2 d → ∀ person,
+    d.personBoundToFirmlyAcceptDoctrine person ∧ d.personBoundToFirmlyHoldDoctrine person
 
 def DefinitiveRejectionByCanon750p2 (d : DefinitiveTeachingCase) : Prop :=
-  (d.definitivelyProposedByMagisterium ∧ d.propositionsRejected) →
-    d.rejectionOpposesCatholicDoctrine
+  DefinitiveTeachingScopeByCanon750p2 d → ∀ person,
+    d.personRejectsThisDefinitivelyHeldProposition person → d.personOpposesTeachingOfCatholicChurch person
 
 theorem definitive_teaching_requires_firm_assent
     (d : DefinitiveTeachingCase) (rule : DefinitiveTeachingObligationByCanon750p2 d)
-    (scope : d.concernsFaithOrMorals ∧ d.definitivelyProposedByMagisterium ∧
-      d.requiredToSafeguardAndExposeDeposit) :
-    d.firmlyAcceptedAndHeld := rule scope
+    (scope : DefinitiveTeachingScopeByCanon750p2 d) (person : d.assentSubject) :
+    d.personBoundToFirmlyAcceptDoctrine person ∧ d.personBoundToFirmlyHoldDoctrine person :=
+  rule scope person
 
 theorem definitive_rejection_is_classified_as_opposed_to_doctrine
     (d : DefinitiveTeachingCase) (rule : DefinitiveRejectionByCanon750p2 d)
-    (definitive : d.definitivelyProposedByMagisterium)
-    (rejects : d.propositionsRejected) : d.rejectionOpposesCatholicDoctrine :=
-  rule ⟨definitive, rejects⟩
+    (scope : DefinitiveTeachingScopeByCanon750p2 d) (person : d.assentSubject)
+    (rejects : d.personRejectsThisDefinitivelyHeldProposition person) :
+    d.personOpposesTeachingOfCatholicChurch person := rule scope person rejects
 
 structure TeachingObligation where
-  faithful : Prop
-  constitutionOrDecree : Prop
-  doctrineOrMorals : Prop
-  competentAuthority : Prop
-  dueReligiousSubmission : Prop
+  faithful : Type
+  instrumentIsConstitution : Prop
+  instrumentIsDecree : Prop
+  instrumentProposesDoctrine : Prop
+  instrumentProscribesErroneousOpinions : Prop
+  instrumentIssuedByLegitimateChurchAuthority : Prop
+  issuer : TeachingOffice
+  faithfulBoundToObserveThisInstrument : faithful → Prop
+  faithfulBoundBySpecialReasonToObserveThisInstrument : faithful → Prop
 
 structure EcclesialTeachingRight where
   church : Prop
-  independentOfCivilPower : Prop
-  revelationDepositEntrusted : Prop
-  protectsAndStudiesDeposit : Prop
-  proclaimsToAllPeoples : Prop
-  socialCommunicationMeans : Prop
-  humanAffairJudgment : Prop
-  fundamentalRightsOrSalvationRequiresJudgment : Prop
-  moralPrinciplesAnnounced : Prop
+  preachingRightIndependentOfAnyHumanPower : Prop
+  depositOfFaithEntrustedByChristLord : Prop
+  holySpiritAssistsChurchInDepositMission : Prop
+  churchMissionToSafeguardRevealedTruthReverently : Prop
+  churchMissionToExamineRevealedTruthMoreClosely : Prop
+  churchMissionToProclaimRevealedTruthFaithfully : Prop
+  churchMissionToExpoundRevealedTruthFaithfully : Prop
+  people : Type
+  churchHasDutyToPreachGospelTo : people → Prop
+  churchHasInnateRightToPreachGospelTo : people → Prop
+  rightIncludesUsingChurchsOwnSocialCommunicationMeans : Prop
+  preachingTime : Type
+  preachingPlace : Type
+  churchCompetentToAnnounceMoralPrinciplesAt : preachingTime → preachingPlace → Prop
+  churchCompetentToAnnounceSocialOrderMoralPrinciplesAt : preachingTime → preachingPlace → Prop
+  humanAffair : Type
+  fundamentalHumanPersonRightsRequireJudgment : humanAffair → Prop
+  salvationOfSoulsRequiresJudgment : humanAffair → Prop
+  actualJudgmentRenderedUnderCanon747p2 : humanAffair → Prop
 
 def ExerciseTeachingRight (x : EcclesialTeachingRight) : Prop :=
-  x.church ∧ x.independentOfCivilPower ∧ x.revelationDepositEntrusted ∧
-  x.protectsAndStudiesDeposit ∧ x.proclaimsToAllPeoples ∧
-  x.socialCommunicationMeans
+  x.church →
+    x.depositOfFaithEntrustedByChristLord ∧ x.holySpiritAssistsChurchInDepositMission ∧
+    x.churchMissionToSafeguardRevealedTruthReverently ∧ x.churchMissionToExamineRevealedTruthMoreClosely ∧
+    x.churchMissionToProclaimRevealedTruthFaithfully ∧ x.churchMissionToExpoundRevealedTruthFaithfully ∧
+    x.preachingRightIndependentOfAnyHumanPower ∧
+    (∀ peoples, x.churchHasDutyToPreachGospelTo peoples ∧ x.churchHasInnateRightToPreachGospelTo peoples) ∧
+    x.rightIncludesUsingChurchsOwnSocialCommunicationMeans
+
+def HumanAffairsJudgmentAuthorizedByCanon747p2 (x : EcclesialTeachingRight)
+    (affair : x.humanAffair) : Prop :=
+  x.church ∧ (x.fundamentalHumanPersonRightsRequireJudgment affair ∨ x.salvationOfSoulsRequiresJudgment affair)
 
 def HumanAffairsJudgmentWithinCanon747 (x : EcclesialTeachingRight) : Prop :=
-  x.humanAffairJudgment → x.fundamentalRightsOrSalvationRequiresJudgment
+  (x.church → ∀ time place, x.churchCompetentToAnnounceMoralPrinciplesAt time place ∧
+    x.churchCompetentToAnnounceSocialOrderMoralPrinciplesAt time place) ∧
+  (∀ affair, x.actualJudgmentRenderedUnderCanon747p2 affair → HumanAffairsJudgmentAuthorizedByCanon747p2 x affair)
 
 theorem human_affairs_judgment_has_stated_limiting_condition
     (x : EcclesialTeachingRight) (rule : HumanAffairsJudgmentWithinCanon747 x)
-    (judgment : x.humanAffairJudgment) : x.fundamentalRightsOrSalvationRequiresJudgment :=
-  rule judgment
+    (affair : x.humanAffair) (judgment : x.actualJudgmentRenderedUnderCanon747p2 affair) :
+    HumanAffairsJudgmentAuthorizedByCanon747p2 x affair := rule.2 affair judgment
+
+theorem canon747p2_moral_teaching_competence_extends_to_every_time_and_place
+    (x : EcclesialTeachingRight) (rule : HumanAffairsJudgmentWithinCanon747 x)
+    (church : x.church) (time : x.preachingTime) (place : x.preachingPlace) :
+    x.churchCompetentToAnnounceMoralPrinciplesAt time place ∧
+    x.churchCompetentToAnnounceSocialOrderMoralPrinciplesAt time place := rule.1 church time place
 
 theorem canon747_right_is_independent_of_civil_authorization
-    (x : EcclesialTeachingRight) (h : ExerciseTeachingRight x) :
-    x.independentOfCivilPower := h.2.1
+    (x : EcclesialTeachingRight) (h : ExerciseTeachingRight x) (church : x.church) :
+    x.preachingRightIndependentOfAnyHumanPower := (h church).2.2.2.2.2.2.1
+
+theorem canon747p1_church_has_duty_and_innate_right_to_preach_to_every_people
+    (x : EcclesialTeachingRight) (h : ExerciseTeachingRight x) (church : x.church)
+    (peoples : x.people) :
+    x.churchHasDutyToPreachGospelTo peoples ∧ x.churchHasInnateRightToPreachGospelTo peoples :=
+  (h church).2.2.2.2.2.2.2.1 peoples
 
 structure ConscienceFaithCase where
   person : Prop
-  seeksTruthAboutGodAndChurch : Prop
-  rightToSeekThatTruth : Prop
-  knownTruth : Prop
-  embracesAndObservesKnownTruth : Prop
-  coercionAgainstConscience : Prop
-  coercionPermitted : Prop
+  personBoundToSeekTruthAboutGodAndChurch : Prop
+  truth : Type
+  personKnowsTruthConcerningGodAndChurch : truth → Prop
+  divineLawObligesPersonToEmbraceKnownTruth : truth → Prop
+  divineLawObligesPersonToObserveKnownTruth : truth → Prop
+  personHasRightByDivineLawToEmbraceKnownTruth : truth → Prop
+  personHasRightByDivineLawToObserveKnownTruth : truth → Prop
+  coercingActor : Type
+  coercionTime : Type
+  actUsesCoercionToInduceEmbracingCatholicFaith : coercingActor → coercionTime → Prop
+  embracingCatholicFaithWouldBeAgainstPersonsConscience : Prop
+  coerciveActPermitted : coercingActor → coercionTime → Prop
 
-def TruthSeekingDutyAndRight (x : ConscienceFaithCase) : Prop :=
-  x.person → (x.seeksTruthAboutGodAndChurch ∧ x.rightToSeekThatTruth)
+def TruthSeekingDutyByCanon748p1 (x : ConscienceFaithCase) : Prop :=
+  x.person → x.personBoundToSeekTruthAboutGodAndChurch
 
-def KnownTruthObligation (x : ConscienceFaithCase) : Prop :=
-  x.knownTruth → x.embracesAndObservesKnownTruth
+def KnownTruthObligationAndRightByCanon748p1 (x : ConscienceFaithCase) : Prop :=
+  x.person → ∀ truth, x.personKnowsTruthConcerningGodAndChurch truth →
+    x.divineLawObligesPersonToEmbraceKnownTruth truth ∧
+    x.divineLawObligesPersonToObserveKnownTruth truth ∧
+    x.personHasRightByDivineLawToEmbraceKnownTruth truth ∧
+    x.personHasRightByDivineLawToObserveKnownTruth truth
 
-theorem person_is_bound_and_has_right_to_seek_truth
-    (x : ConscienceFaithCase) (rule : TruthSeekingDutyAndRight x)
-    (person : x.person) : x.seeksTruthAboutGodAndChurch ∧ x.rightToSeekThatTruth := rule person
+theorem canon748p1_person_is_bound_to_seek_truth_about_god_and_church
+    (x : ConscienceFaithCase) (rule : TruthSeekingDutyByCanon748p1 x)
+    (person : x.person) : x.personBoundToSeekTruthAboutGodAndChurch := rule person
 
-theorem known_truth_is_to_be_embraced_and_observed
-    (x : ConscienceFaithCase) (rule : KnownTruthObligation x)
-    (known : x.knownTruth) : x.embracesAndObservesKnownTruth := rule known
+theorem canon748p1_known_truth_entails_divine_law_obligation_and_right
+    (x : ConscienceFaithCase) (rule : KnownTruthObligationAndRightByCanon748p1 x)
+    (person : x.person) (truth : x.truth) (known : x.personKnowsTruthConcerningGodAndChurch truth) :
+    x.divineLawObligesPersonToEmbraceKnownTruth truth ∧ x.divineLawObligesPersonToObserveKnownTruth truth ∧
+    x.personHasRightByDivineLawToEmbraceKnownTruth truth ∧ x.personHasRightByDivineLawToObserveKnownTruth truth :=
+  rule person truth known
 
 def CoercionProhibitedByCanon748 (x : ConscienceFaithCase) : Prop :=
-  x.coercionAgainstConscience → ¬ x.coercionPermitted
+  x.person → x.embracingCatholicFaithWouldBeAgainstPersonsConscience →
+    ∀ actor time, x.actUsesCoercionToInduceEmbracingCatholicFaith actor time →
+      ¬ x.coerciveActPermitted actor time
 
 theorem no_actor_is_permitted_to_coerce_faith_against_conscience
-    (x : ConscienceFaithCase) (rule : CoercionProhibitedByCanon748 x) :
-    x.coercionAgainstConscience → ¬ x.coercionPermitted := rule
+    (x : ConscienceFaithCase) (rule : CoercionProhibitedByCanon748 x)
+    (person : x.person) (against : x.embracingCatholicFaithWouldBeAgainstPersonsConscience)
+    (actor : x.coercingActor) (time : x.coercionTime)
+    (coercive : x.actUsesCoercionToInduceEmbracingCatholicFaith actor time) :
+    ¬ x.coerciveActPermitted actor time := rule person against actor time coercive
 
 structure HeresyCase where
   baptized : Prop
-  truthDivinelyAndCatholicallyBelieved : Prop
-  pertinaciousDenialOrDoubt : Prop
+  truthToBeBelievedByDivineAndCatholicFaith : Prop
+  obstinatelyDeniesThisTruthAfterBaptism : Prop
+  obstinatelyDoubtsThisTruthAfterBaptism : Prop
 
 def HeresyElementsByCanon751 (x : HeresyCase) : Prop :=
-  x.baptized ∧ x.truthDivinelyAndCatholicallyBelieved ∧ x.pertinaciousDenialOrDoubt
+  x.baptized ∧ x.truthToBeBelievedByDivineAndCatholicFaith ∧
+    (x.obstinatelyDeniesThisTruthAfterBaptism ∨ x.obstinatelyDoubtsThisTruthAfterBaptism)
 
 theorem heresy_model_requires_baptism_and_pertinacity
     (x : HeresyCase) (h : HeresyElementsByCanon751 x) :
-    x.baptized ∧ x.pertinaciousDenialOrDoubt := ⟨h.1, h.2.2⟩
+    x.baptized ∧ (x.obstinatelyDeniesThisTruthAfterBaptism ∨ x.obstinatelyDoubtsThisTruthAfterBaptism) :=
+  ⟨h.1, h.2.2⟩
 
 theorem simple_error_alone_does_not_satisfy_modeled_heresy
-    (x : HeresyCase) (notBaptized : ¬ x.baptized) : ¬ HeresyElementsByCanon751 x := by
-  intro h
-  exact notBaptized h.1
+    (x : HeresyCase) (noDenial : ¬ x.obstinatelyDeniesThisTruthAfterBaptism)
+    (noDoubt : ¬ x.obstinatelyDoubtsThisTruthAfterBaptism) : ¬ HeresyElementsByCanon751 x :=
+  fun h => h.2.2.elim noDenial noDoubt
+
+/-- The definitions take adjudicated acts and objects as inputs. Separate
+penal responsibility, communion status, and canonical effects require their own rules. -/
+structure ApostasyCase where
+  repudiatesChristianFaithInItsEntirety : Prop
+
+def ApostasyElementsByCanon751 (x : ApostasyCase) : Prop :=
+  x.repudiatesChristianFaithInItsEntirety
+
+structure SchismCase where
+  refusesSubmissionToSupremePontiff : Prop
+  refusesCommunionWithChurchMembersSubjectToSupremePontiff : Prop
+
+def SchismElementsByCanon751 (x : SchismCase) : Prop :=
+  x.refusesSubmissionToSupremePontiff ∨ x.refusesCommunionWithChurchMembersSubjectToSupremePontiff
+
+theorem canon751_schism_has_either_refusal_route
+    (x : SchismCase) (h : SchismElementsByCanon751 x) :
+    x.refusesSubmissionToSupremePontiff ∨ x.refusesCommunionWithChurchMembersSubjectToSupremePontiff := h
+
+inductive EpiscopalTeachingMode where
+  | individual | bishopsConference | particularCouncil
+  deriving DecidableEq, Repr
 
 structure EpiscopalTeaching where
-  bishop : Prop
-  communionWithCollegeHeadAndMembers : Prop
-  individuallyOrCollegiallyTeaching : Prop
-  authenticTeacherOfFaithAndMorals : Prop
-  christFaithfulEntrustedToCare : Prop
-  protectsUnity : Prop
+  bishopOrBishops : Prop
+  communionWithCollegeHead : Prop
+  communionWithCollegeMembers : Prop
+  mode : EpiscopalTeachingMode
+  exercisesTeachingOfFaith : Prop
+  faithful : Type
+  faithfulEntrustedToTheseBishops : faithful → Prop
+  bishopsAreAuthenticTeachersOfFaithFor : faithful → Prop
+  subjectOwesReligiousSubmissionOfMindToTheirAuthenticTeaching : faithful → Prop
 
 def EpiscopalMagisterialOffice (x : EpiscopalTeaching) : Prop :=
-  x.bishop ∧ x.communionWithCollegeHeadAndMembers ∧
-  x.individuallyOrCollegiallyTeaching ∧ x.authenticTeacherOfFaithAndMorals
+  x.bishopOrBishops ∧ x.communionWithCollegeHead ∧ x.communionWithCollegeMembers ∧
+    x.exercisesTeachingOfFaith
+
+def EpiscopalAuthenticTeachingByCanon753 (x : EpiscopalTeaching) : Prop :=
+  EpiscopalMagisterialOffice x → ∀ person, x.faithfulEntrustedToTheseBishops person →
+    x.bishopsAreAuthenticTeachersOfFaithFor person
+
+def EpiscopalSubmissionByCanon753 (x : EpiscopalTeaching) : Prop :=
+  EpiscopalMagisterialOffice x → ∀ person, x.faithfulEntrustedToTheseBishops person →
+    x.bishopsAreAuthenticTeachersOfFaithFor person →
+      x.subjectOwesReligiousSubmissionOfMindToTheirAuthenticTeaching person
 
 theorem episcopal_magisterium_model_requires_communion
     (x : EpiscopalTeaching) (h : EpiscopalMagisterialOffice x) :
-    x.communionWithCollegeHeadAndMembers := h.2.1
+    x.communionWithCollegeHead ∧ x.communionWithCollegeMembers := ⟨h.2.1,h.2.2.1⟩
+
+theorem canon753_authentic_magisterium_entails_religious_submission
+    (x : EpiscopalTeaching) (office : EpiscopalMagisterialOffice x)
+    (teaching : EpiscopalAuthenticTeachingByCanon753 x) (rule : EpiscopalSubmissionByCanon753 x)
+    (person : x.faithful) (entrusted : x.faithfulEntrustedToTheseBishops person) :
+    x.bishopsAreAuthenticTeachersOfFaithFor person ∧
+      x.subjectOwesReligiousSubmissionOfMindToTheirAuthenticTeaching person :=
+  ⟨teaching office person entrusted, rule office person entrusted (teaching office person entrusted)⟩
+
+/-- Apostolos suos (21 May 1998), complementary norms arts. 1-2.
+Instrument applicability is separately adjudicated; the historical canon
+753 text does not itself specify this conference publication procedure. -/
+structure ConferenceDoctrinalDeclarationByApostolosSuos where
+  applicableToThisDeclaration : Prop
+  doctrinalDeclarationInScopeOfParagraph22 : Prop
+  adoptedByConferencePlenaryAssembly : Prop
+  approvedUnanimouslyByBishopMembers : Prop
+  approvedByAtLeastTwoThirdsOfDeliberativeMembers : Prop
+  apostolicSeeRecognitioGrantedForThisDeclaration : Prop
+  exercisesAuthenticMagisteriumAsConference : Prop
+  publishedInNameOfConference : Prop
+  conferencePurportsToDelegateAuthenticMagisteriumToCommissionOrOtherBody : Prop
+  suchDelegationPermitted : Prop
+
+def ConferenceAuthenticMagisteriumByApostolosSuos (x : ConferenceDoctrinalDeclarationByApostolosSuos) : Prop :=
+  x.applicableToThisDeclaration →
+    ((x.doctrinalDeclarationInScopeOfParagraph22 ∧
+        (x.exercisesAuthenticMagisteriumAsConference ∨ x.publishedInNameOfConference)) →
+      x.adoptedByConferencePlenaryAssembly ∧
+       (x.approvedUnanimouslyByBishopMembers ∨
+        (x.approvedByAtLeastTwoThirdsOfDeliberativeMembers ∧ x.apostolicSeeRecognitioGrantedForThisDeclaration))) ∧
+    (x.exercisesAuthenticMagisteriumAsConference → x.adoptedByConferencePlenaryAssembly) ∧
+    (x.conferencePurportsToDelegateAuthenticMagisteriumToCommissionOrOtherBody → ¬ x.suchDelegationPermitted)
+
+theorem canon753_conference_authentic_declaration_requires_plenary_and_approval
+    (x : ConferenceDoctrinalDeclarationByApostolosSuos) (rule : ConferenceAuthenticMagisteriumByApostolosSuos x)
+    (applicable : x.applicableToThisDeclaration) (inScope : x.doctrinalDeclarationInScopeOfParagraph22)
+    (authentic : x.exercisesAuthenticMagisteriumAsConference) :
+    x.adoptedByConferencePlenaryAssembly ∧
+       (x.approvedUnanimouslyByBishopMembers ∨
+        (x.approvedByAtLeastTwoThirdsOfDeliberativeMembers ∧ x.apostolicSeeRecognitioGrantedForThisDeclaration)) :=
+  (rule applicable).1 ⟨inScope, Or.inl authentic⟩
+
+structure EcumenicalMovementCase where
+  ecumenicalMovementAmongCatholics : Prop
+  movementAimsToRestoreUnityAmongAllChristians : Prop
+  wholeEpiscopalCollegePrimarilyChargedToFosterMovement : Prop
+  wholeEpiscopalCollegePrimarilyChargedToDirectMovement : Prop
+  apostolicSeePrimarilyChargedToFosterMovement : Prop
+  apostolicSeePrimarilyChargedToDirectMovement : Prop
+  churchBoundByWillOfChristToPromoteUnityAmongAllChristians : Prop
+
+def EcumenicalDirectionByCanon755p1 (x : EcumenicalMovementCase) : Prop :=
+  x.ecumenicalMovementAmongCatholics →
+    x.wholeEpiscopalCollegePrimarilyChargedToFosterMovement ∧
+    x.wholeEpiscopalCollegePrimarilyChargedToDirectMovement ∧
+    x.apostolicSeePrimarilyChargedToFosterMovement ∧
+    x.apostolicSeePrimarilyChargedToDirectMovement
+
+def EcumenicalPurposeByCanon755p1 (x : EcumenicalMovementCase) : Prop :=
+  (x.ecumenicalMovementAmongCatholics → x.movementAimsToRestoreUnityAmongAllChristians) ∧
+    x.churchBoundByWillOfChristToPromoteUnityAmongAllChristians
+
+theorem canon755p1_primary_direction_is_charged_to_college_and_apostolic_see
+    (x : EcumenicalMovementCase) (rule : EcumenicalDirectionByCanon755p1 x)
+    (movement : x.ecumenicalMovementAmongCatholics) :
+    x.wholeEpiscopalCollegePrimarilyChargedToFosterMovement ∧
+    x.wholeEpiscopalCollegePrimarilyChargedToDirectMovement ∧
+    x.apostolicSeePrimarilyChargedToFosterMovement ∧
+    x.apostolicSeePrimarilyChargedToDirectMovement := rule movement
+
+theorem canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity
+    (x : EcumenicalMovementCase) (rule : EcumenicalPurposeByCanon755p1 x) :
+    x.churchBoundByWillOfChristToPromoteUnityAmongAllChristians := rule.2
 
 structure EcumenicalAction where
   churchAuthority : TeachingOffice
@@ -578,21 +837,34 @@ theorem missioner_initiates_sincere_dialogue
     (m : MissionDialogue) (h : MissionDialogueAndInstruction m) :
     m.missionary ∧ m.sincereDialogueWithNonbelievers := ⟨h.1, h.2.1⟩
 
+def DoctrinalInstrumentScopeByCanon754 (x : TeachingObligation) : Prop :=
+  (x.instrumentIsConstitution ∨ x.instrumentIsDecree) ∧
+  (x.instrumentProposesDoctrine ∨ x.instrumentProscribesErroneousOpinions) ∧
+  x.instrumentIssuedByLegitimateChurchAuthority
+
 def ObservesCanon754 (x : TeachingObligation) : Prop :=
-  x.faithful ∧ x.constitutionOrDecree ∧ x.doctrineOrMorals ∧
-  x.competentAuthority → x.dueReligiousSubmission
+  DoctrinalInstrumentScopeByCanon754 x → ∀ person, x.faithfulBoundToObserveThisInstrument person
+
+def SpecialObservationDutyByCanon754 (x : TeachingObligation) : Prop :=
+  DoctrinalInstrumentScopeByCanon754 x →
+  (x.issuer = .romanPontiff ∨ x.issuer = .episcopalCollege) → ∀ person,
+    x.faithfulBoundBySpecialReasonToObserveThisInstrument person
 
 theorem faithful_must_observe_competent_doctrinal_decrees
     (x : TeachingObligation) (rule : ObservesCanon754 x)
-    (scope : x.faithful ∧ x.constitutionOrDecree ∧ x.doctrineOrMorals ∧ x.competentAuthority) :
-    x.dueReligiousSubmission := rule scope
+    (scope : DoctrinalInstrumentScopeByCanon754 x) (person : x.faithful) :
+    x.faithfulBoundToObserveThisInstrument person := rule scope person
 
 theorem canon754_scope_does_not_extend_to_unidentified_acts
-    (x : TeachingObligation) (notDoctrine : ¬ x.doctrineOrMorals) :
-    ¬ (x.faithful ∧ x.constitutionOrDecree ∧ x.doctrineOrMorals ∧
-      x.competentAuthority) := by
-  rintro ⟨_, _, hd, _⟩
-  exact notDoctrine hd
+    (x : TeachingObligation) (notConstitution : ¬ x.instrumentIsConstitution)
+    (notDecree : ¬ x.instrumentIsDecree) : ¬ DoctrinalInstrumentScopeByCanon754 x :=
+  fun h => h.1.elim notConstitution notDecree
+
+theorem canon754_special_observation_duty_for_pontiff_or_college
+    (x : TeachingObligation) (rule : SpecialObservationDutyByCanon754 x)
+    (scope : DoctrinalInstrumentScopeByCanon754 x)
+    (issuer : x.issuer = .romanPontiff ∨ x.issuer = .episcopalCollege) (person : x.faithful) :
+    x.faithfulBoundBySpecialReasonToObserveThisInstrument person := rule scope issuer person
 
 inductive PreacherRole where
   | bishop | presbyter | deacon | religious | layFaithful

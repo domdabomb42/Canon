@@ -29,20 +29,46 @@ ARCHIVE_MODULES = {
 # Declaration links are intentionally explicit at clause granularity.
 # Clauses without a reviewed semantic link stay partial.
 DECLARATIONS = {
-    (747, "p1"): ["ExerciseTeachingRight", "canon747_right_is_independent_of_civil_authorization"],
-    (747, "p2"): ["HumanAffairsJudgmentWithinCanon747", "human_affairs_judgment_has_stated_limiting_condition"],
-    (748, "p1"): ["TruthSeekingDutyAndRight", "KnownTruthObligation", "person_is_bound_and_has_right_to_seek_truth", "known_truth_is_to_be_embraced_and_observed"],
+    (747, "p1"): ["ExerciseTeachingRight", "canon747_right_is_independent_of_civil_authorization",
+      "canon747p1_church_has_duty_and_innate_right_to_preach_to_every_people"],
+    (747, "p2"): ["HumanAffairsJudgmentAuthorizedByCanon747p2", "HumanAffairsJudgmentWithinCanon747",
+      "human_affairs_judgment_has_stated_limiting_condition",
+      "canon747p2_moral_teaching_competence_extends_to_every_time_and_place"],
+    (748, "p1"): ["TruthSeekingDutyByCanon748p1", "KnownTruthObligationAndRightByCanon748p1", "canon748p1_person_is_bound_to_seek_truth_about_god_and_church", "canon748p1_known_truth_entails_divine_law_obligation_and_right"],
     (748, "p2"): ["CoercionProhibitedByCanon748", "no_actor_is_permitted_to_coerce_faith_against_conscience"],
-    (749, "p1"): ["PapalInfallibilityGate", "papal_gate_requires_definitive_universal_faith_or_morals"],
-    (749, "p2"): ["CollegeInfallibilityGate", "college_gate_requires_communion"],
-    (749, "p3"): ["ManifestDefinition", "infallibility_not_established_without_manifest_definition"],
-    (750, "p1"): ["RevealedDoctrineByCanon750p1", "revealed_doctrine_requires_deposit_and_magisterial_proposal", "contrary_revealed_doctrine_must_be_avoided"],
-    (750, "p2"): ["DefinitiveTeachingObligationByCanon750p2", "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2"],
-    (751, "main"): ["HeresyElementsByCanon751", "heresy_model_requires_baptism_and_pertinacity"],
-    (752, "main"): ["ResponseByCanon752", "nondefinitive_teaching_requires_religious_submission"],
-    (753, "main"): ["EpiscopalMagisterialOffice", "episcopal_magisterium_model_requires_communion"],
-    (754, "main"): ["ObservesCanon754", "faithful_must_observe_competent_doctrinal_decrees", "canon754_scope_does_not_extend_to_unidentified_acts"],
-    (755, "p1"): ["EcumenicalActionPermitted", "ecumenical_action_model_preserves_doctrinal_integrity"],
+    (749, "p1"): ["PapalInfallibilityGate", "PapalTeachingInfallibilityByCanon749p1",
+      "papal_gate_requires_definitive_universal_faith_or_morals",
+      "canon749p1_papal_definitive_act_in_scope_exercises_magisterial_infallibility"],
+    (749, "p2"): ["CouncilInfallibilityGateByCanon749p2", "DispersedCollegeInfallibilityGateByCanon749p2",
+      "CollegeInfallibilityGate", "CollegeTeachingInfallibilityByCanon749p2",
+      "canon749p2_dispersed_college_requires_communion_and_authentic_joint_teaching",
+      "canon749p2_college_teaching_in_either_route_exercises_infallibility"],
+    (749, "p3"): ["ManifestDefinition", "InfallibleDefinitionRecognitionByCanon749p3", "infallibility_not_established_without_manifest_definition"],
+    (750, "p1"): ["RevealedDoctrineByCanon750p1", "OrdinaryUniversalProposalManifestationByCanon750p1",
+      "RevealedDoctrineBeliefObligationByCanon750p1", "AvoidContraryRevealedDoctrine",
+      "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+      "ordinary_universal_proposal_is_tied_to_common_adherence",
+      "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
+      "contrary_revealed_doctrine_must_be_avoided"],
+    (750, "p2"): ["DefinitiveTeachingScopeByCanon750p2", "DefinitiveTeachingObligationByCanon750p2",
+      "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2",
+      "definitive_rejection_is_classified_as_opposed_to_doctrine"],
+    (751, "main"): ["HeresyElementsByCanon751", "heresy_model_requires_baptism_and_pertinacity",
+                     "simple_error_alone_does_not_satisfy_modeled_heresy", "ApostasyElementsByCanon751",
+                     "SchismElementsByCanon751", "canon751_schism_has_either_refusal_route"],
+    (752, "main"): ["NondefinitiveTeachingScopeByCanon752", "ResponseByCanon752",
+                     "nondefinitive_teaching_requires_religious_submission", "AvoidDisagreeingPropositionsByCanon752",
+                     "canon752_faithful_bound_to_take_care_to_avoid_disagreement",
+                     "authentic_nondefinitive_teaching_is_distinguished_from_faith_assent"],
+    (753, "main"): ["EpiscopalMagisterialOffice", "EpiscopalAuthenticTeachingByCanon753",
+                     "EpiscopalSubmissionByCanon753", "episcopal_magisterium_model_requires_communion",
+                     "canon753_authentic_magisterium_entails_religious_submission"],
+    (754, "main"): ["DoctrinalInstrumentScopeByCanon754", "ObservesCanon754", "SpecialObservationDutyByCanon754",
+                     "faithful_must_observe_competent_doctrinal_decrees", "canon754_scope_does_not_extend_to_unidentified_acts",
+                     "canon754_special_observation_duty_for_pontiff_or_college"],
+    (755, "p1"): ["EcumenicalDirectionByCanon755p1", "EcumenicalPurposeByCanon755p1",
+                   "canon755p1_primary_direction_is_charged_to_college_and_apostolic_see",
+                   "canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity"],
     (755, "p2"): ["EcumenicalActionPermitted", "ecumenical_action_model_preserves_doctrinal_integrity"],
     (756, "p1"): ["UniversalEvangelizationOffice", "universal_mission_belongs_to_pontiff_or_episcopal_college"],
     (756, "p2"): ["ParticularEvangelizationOffice", "particular_evangelization_requires_entrusted_pastoral_care"],
@@ -190,8 +216,15 @@ DECLARATIONS = {
 UNRESOLVED = {}
 
 VERSIONED_DECLARATIONS = {
-    "p1": ["RevealedDoctrineByCanon750p1", "revealed_doctrine_requires_deposit_and_magisterial_proposal", "contrary_revealed_doctrine_must_be_avoided"],
-    "p2": ["DefinitiveTeachingObligationByCanon750p2", "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2"],
+    "p1": ["RevealedDoctrineByCanon750p1", "OrdinaryUniversalProposalManifestationByCanon750p1",
+      "RevealedDoctrineBeliefObligationByCanon750p1", "AvoidContraryRevealedDoctrine",
+      "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+      "ordinary_universal_proposal_is_tied_to_common_adherence",
+      "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
+      "contrary_revealed_doctrine_must_be_avoided"],
+    "p2": ["DefinitiveTeachingScopeByCanon750p2", "DefinitiveTeachingObligationByCanon750p2",
+      "definitive_teaching_requires_firm_assent", "DefinitiveRejectionByCanon750p2",
+      "definitive_rejection_is_classified_as_opposed_to_doctrine"],
 }
 
 DECLARATION_MODULES = {
@@ -295,12 +328,29 @@ def build() -> dict:
     canon_by_num = {int(c["id"]): c for c in corpus["canons"] if 747 <= int(c["id"]) <= 833}
     latin_source = manifest["https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html"]
     latin_page = verified_page(latin_source)
+    aas_corrections = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["corrections"]
+        if entry.get("language") == "latin"
+        and entry.get("provision") and entry.get("controlling_witness_coordinates")
+        and entry.get("controlling_witness_latin_text")
+        and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
+        and 747 <= int(entry["canon"]) <= 833
+    }
+    official_errata = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["official_errata_witnesses"]
+        if 747 <= int(entry["canon"]) <= 833
+    }
     rows = []
     for n, canon in canon_by_num.items():
         selected = {c["id"]: c for c in rec_by_id[canon["id"]]["clauses"]}
         ids = {c["id"] for c in canon["clauses"]}
         for clause in canon["clauses"]:
-            la = exact_span(canon["latin"]["source_span"], clause["latin_text"], latin_page, latin_source)
+            selected_clause = selected.get(clause["id"])
+            raw_latin = (clause.get("raw_latin_text") or
+                         (selected_clause or {}).get("raw_latin_text") or clause["latin_text"])
+            la = exact_span(canon["latin"]["source_span"], raw_latin, latin_page, latin_source)
             english_span = None
             if clause.get("english_text"):
                 en_source = manifest[canon["english"]["url"]]
@@ -308,12 +358,11 @@ def build() -> dict:
                 english_span = exact_span(canon["english"]["source_span"], clause["english_text"], en_page, en_source)
             decls = DECLARATIONS.get((n, clause["id"]), [])
             stable = f"CIC:{n}:{clause['id']}@archive-{latin_source['sha256'][:12]}"
-            selected_clause = selected.get(clause["id"])
-            rows.append({
+            row = {
                 "stable_id": stable, "canon": n, "clause": clause["id"],
                 "structural_position": structural_role(clause["id"], ids),
                 "version_track": "pinned_archive_page_witness",
-                "latin_text": clause["latin_text"], "english_text": clause.get("english_text"),
+                "latin_text": raw_latin, "english_text": clause.get("english_text"),
                 "alignment_status": clause.get("alignment_status"),
                 "english_language_status": clause.get("english_language_status"),
                 "source_witness": la, "translation_witness": english_span,
@@ -328,7 +377,42 @@ def build() -> dict:
                 "blocker": None if decls and (n, clause["id"]) not in UNRESOLVED else
                     UNRESOLVED.get((n, clause["id"]), "No clause-specific substantive Lean mapping has been reviewed yet."),
                 "reconciliation_status": "retained_as_archive_page_witness" if selected_clause else "not_in_reconciled_candidate_inventory",
-            })
+            }
+            if (n, clause["id"]) in aas_corrections:
+                # The AAS reading controls the model but never replaces the
+                # raw archive witness or changes its stable ID or span hash.
+                import pymupdf
+                from book6_1983_witnesses import normalize_fragment
+                correction = aas_corrections[(n, clause["id"])]
+                coordinates = correction["controlling_witness_coordinates"]
+                corrected = correction["controlling_witness_latin_text"]
+                aas_path = ROOT / "data/editions/book6_1983_aas.pdf"
+                if sha(aas_path.read_bytes()) != coordinates["source_sha256"]:
+                    raise ValueError(f"{correction['id']}: controlling AAS document hash mismatch")
+                if coordinates["coordinate"] == "official_erratum_composite":
+                    from aas_erratum_witness import verify_composite_aas_witness
+                    verified = verify_composite_aas_witness(coordinates, corrected, aas_path)
+                else:
+                    with pymupdf.open(aas_path) as document:
+                        aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+                    verified = (
+                        sha(aas_page) == coordinates["page_text_sha256"]
+                        and aas_page[coordinates["start"]:coordinates["end"]] == corrected
+                        and sha(corrected) == coordinates["clause_text_sha256"]
+                    )
+                if not verified or raw_latin.replace(correction["observed"], correction["editorial_reading"]) != corrected:
+                    raise ValueError(f"{correction['id']}: controlling AAS clause span mismatch")
+                row["source_correction_id"] = correction["id"]
+                row["controlling_latin_text"] = corrected
+                row["controlling_source_witness"] = coordinates
+                row["source_context_note"] = (
+                    "The formal model uses the corrected reading from the verified AAS alternate "
+                    "and its registered official erratum where applicable. The archive remains pinned "
+                    "to its exact raw HTML witness."
+                )
+            if (n, clause["id"]) in official_errata:
+                row["official_erratum_witness"] = official_errata[(n, clause["id"])]
+            rows.append(row)
 
     version = next(v for v in versions if v["id"] == "CIC:750:whole:ad_tuendam_fidem_1998")
     latin = amendment_spans(version, registry, "la")

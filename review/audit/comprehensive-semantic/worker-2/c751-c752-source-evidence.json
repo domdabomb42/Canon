@@ -1,0 +1,25 @@
+{
+  "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "page_zero_based": 168,
+  "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+  "coordinate": "normalized_pdf_page_text",
+  "clauses": [
+    {
+      "canon": 751,
+      "clause": "main",
+      "start": 371,
+      "end": 675,
+      "latin": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis fide divina et catholica credendae denegatio, aut de eadem pertinax dubitatio ; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "sha256": "db0f4bfad5e2f674237aea4906e86a5618875a9d5a572b95a41fd287b8743605"
+    },
+    {
+      "canon": 752,
+      "clause": "main",
+      "start": 687,
+      "end": 1039,
+      "latin": "Non quidem fidei assensus, religiosum tamen intellectus et voluntatis obsequium praestandum est doctrinae, quam sive Summus Pontifex sive Collegium Episcoporum de fide vel de moribus enuntiant, cum magisterium authenticum exercent, etsi definitivo actu eandem proclamare non intendant ; christifideles ergo devitare curent quae cum eadem non congruant.",
+      "sha256": "96205eae8792770a165b8f7394736ab93c0b38e34973ba8cdc976b9072f05a4f"
+    }
+  ]
+}

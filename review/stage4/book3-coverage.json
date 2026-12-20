@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 165,
-    "distinct_theorems_mapped_to_source_witnesses": 138
+    "stage4_module_theorem_declarations": 179,
+    "distinct_theorems_mapped_to_source_witnesses": 155
   },
   "provisions": [
     {
@@ -67,12 +67,14 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "ExerciseTeachingRight",
-        "canon747_right_is_independent_of_civil_authorization"
+        "canon747_right_is_independent_of_civil_authorization",
+        "canon747p1_church_has_duty_and_innate_right_to_preach_to_every_people"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon747_right_is_independent_of_civil_authorization"
+        "canon747_right_is_independent_of_civil_authorization",
+        "canon747p1_church_has_duty_and_innate_right_to_preach_to_every_people"
       ]
     },
     {
@@ -122,13 +124,16 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "HumanAffairsJudgmentAuthorizedByCanon747p2",
         "HumanAffairsJudgmentWithinCanon747",
-        "human_affairs_judgment_has_stated_limiting_condition"
+        "human_affairs_judgment_has_stated_limiting_condition",
+        "canon747p2_moral_teaching_competence_extends_to_every_time_and_place"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "human_affairs_judgment_has_stated_limiting_condition"
+        "human_affairs_judgment_has_stated_limiting_condition",
+        "canon747p2_moral_teaching_competence_extends_to_every_time_and_place"
       ]
     },
     {
@@ -178,16 +183,16 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "TruthSeekingDutyAndRight",
-        "KnownTruthObligation",
-        "person_is_bound_and_has_right_to_seek_truth",
-        "known_truth_is_to_be_embraced_and_observed"
+        "TruthSeekingDutyByCanon748p1",
+        "KnownTruthObligationAndRightByCanon748p1",
+        "canon748p1_person_is_bound_to_seek_truth_about_god_and_church",
+        "canon748p1_known_truth_entails_divine_law_obligation_and_right"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "person_is_bound_and_has_right_to_seek_truth",
-        "known_truth_is_to_be_embraced_and_observed"
+        "canon748p1_person_is_bound_to_seek_truth_about_god_and_church",
+        "canon748p1_known_truth_entails_divine_law_obligation_and_right"
       ]
     },
     {
@@ -294,12 +299,28 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "PapalInfallibilityGate",
-        "papal_gate_requires_definitive_universal_faith_or_morals"
+        "PapalTeachingInfallibilityByCanon749p1",
+        "papal_gate_requires_definitive_universal_faith_or_morals",
+        "canon749p1_papal_definitive_act_in_scope_exercises_magisterial_infallibility"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-749-P1",
+      "controlling_latin_text": "Infallibilitate in magisterio, vi muneris sui gaudet Summus Pontifex quando ut supremus omnium christifidelium Pastor et Doctor, cuius est fratres suos in fide confirmare, doctrinam de fide vel de moribus tenendam definitivo actu proclamat.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 167,
+        "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+        "start": 959,
+        "end": 1199,
+        "clause_text_sha256": "fcc56902077b991e1d33bb14c1b2c150010ab675e8d8eae54ba927ae1f253822"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "papal_gate_requires_definitive_universal_faith_or_morals"
+        "papal_gate_requires_definitive_universal_faith_or_morals",
+        "canon749p1_papal_definitive_act_in_scope_exercises_magisterial_infallibility"
       ]
     },
     {
@@ -349,13 +370,52 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "CouncilInfallibilityGateByCanon749p2",
+        "DispersedCollegeInfallibilityGateByCanon749p2",
         "CollegeInfallibilityGate",
-        "college_gate_requires_communion"
+        "CollegeTeachingInfallibilityByCanon749p2",
+        "canon749p2_dispersed_college_requires_communion_and_authentic_joint_teaching",
+        "canon749p2_college_teaching_in_either_route_exercises_infallibility"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-749-P2",
+      "controlling_latin_text": "Infallibilitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati, qui, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant; aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt.",
+      "controlling_source_witness": {
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "clause_text_sha256": "cf9c8dbf907ddb85ca8c1bba79bf67c7d5cfd2284526ef217064306feeb4cf2b",
+        "replacement_from": "coadunati cum, ut fidei",
+        "replacement_to": "coadunati, qui, ut fidei",
+        "slices": [
+          {
+            "role": "original_clause",
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 167,
+            "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+            "start": 1205,
+            "end": 1694,
+            "clause_text_sha256": "e9f52bc9a00c4b186793c7f6fbdda639ea577512a16f4ce72dab111a9ea2f9f4",
+            "text": "Infallibilitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati cum, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant; aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt."
+          },
+          {
+            "role": "published_erratum",
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 353,
+            "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+            "start": 795,
+            "end": 848,
+            "clause_text_sha256": "6c229b7b6326c552f7b29003f0d4e1aeee66ed93fc3fada473bf9e943332afbb",
+            "text": "  ))    749, § 2       »     coadunati, qui, ut fidei"
+          }
+        ]
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "college_gate_requires_communion"
+        "canon749p2_dispersed_college_requires_communion_and_authentic_joint_teaching",
+        "canon749p2_college_teaching_in_either_route_exercises_infallibility"
       ]
     },
     {
@@ -406,10 +466,44 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "ManifestDefinition",
+        "InfallibleDefinitionRecognitionByCanon749p3",
         "infallibility_not_established_without_manifest_definition"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-749-P3",
+        "canon": 749,
+        "provision": "p3",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 167,
+          "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+          "start": 1700,
+          "end": 1782,
+          "clause_text_sha256": "8fe5a6d451a641a8a339e0374163d20f3e92f89eef3fac41c2ceafe3db79de08",
+          "text": "Infallibiliter definita nulla intellegitur doctrina nisi id manifeste constiterit."
+        },
+        "erratum": {
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 353,
+          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+          "start": 849,
+          "end": 902,
+          "clause_text_sha256": "4c76f861ac676fecfce57974a9fac8c61f0aefde6f2daf4e1caa3fccc72399ff",
+          "text": " »       § 3        »     doctrina, nisi id manifesto"
+        },
+        "original_reading": "doctrina nisi id manifeste",
+        "corrected_reading": "doctrina, nisi id manifesto",
+        "composed_latin_text": "Infallibiliter definita nulla intellegitur doctrina, nisi id manifesto constiterit.",
+        "composed_sha256": "cb37075ccd528900d090ccd0ad8379d7b7c9d826313f3eac7ed6fed7a1769096",
+        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
+      },
       "proved_theorem_declarations": [
         "infallibility_not_established_without_manifest_definition"
       ]
@@ -462,13 +556,20 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "RevealedDoctrineByCanon750p1",
+        "OrdinaryUniversalProposalManifestationByCanon750p1",
+        "RevealedDoctrineBeliefObligationByCanon750p1",
+        "AvoidContraryRevealedDoctrine",
         "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
         "contrary_revealed_doctrine_must_be_avoided"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
         "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
         "contrary_revealed_doctrine_must_be_avoided"
       ]
     },
@@ -519,14 +620,17 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "DefinitiveTeachingScopeByCanon750p2",
         "DefinitiveTeachingObligationByCanon750p2",
         "definitive_teaching_requires_firm_assent",
-        "DefinitiveRejectionByCanon750p2"
+        "DefinitiveRejectionByCanon750p2",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "definitive_teaching_requires_firm_assent"
+        "definitive_teaching_requires_firm_assent",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
       ]
     },
     {
@@ -577,12 +681,31 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "HeresyElementsByCanon751",
-        "heresy_model_requires_baptism_and_pertinacity"
+        "heresy_model_requires_baptism_and_pertinacity",
+        "simple_error_alone_does_not_satisfy_modeled_heresy",
+        "ApostasyElementsByCanon751",
+        "SchismElementsByCanon751",
+        "canon751_schism_has_either_refusal_route"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-751-MAIN",
+      "controlling_latin_text": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis fide divina et catholica credendae denegatio, aut de eadem pertinax dubitatio ; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 168,
+        "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+        "start": 371,
+        "end": 675,
+        "clause_text_sha256": "db0f4bfad5e2f674237aea4906e86a5618875a9d5a572b95a41fd287b8743605"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "heresy_model_requires_baptism_and_pertinacity"
+        "heresy_model_requires_baptism_and_pertinacity",
+        "simple_error_alone_does_not_satisfy_modeled_heresy",
+        "canon751_schism_has_either_refusal_route"
       ]
     },
     {
@@ -632,13 +755,32 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "NondefinitiveTeachingScopeByCanon752",
         "ResponseByCanon752",
-        "nondefinitive_teaching_requires_religious_submission"
+        "nondefinitive_teaching_requires_religious_submission",
+        "AvoidDisagreeingPropositionsByCanon752",
+        "canon752_faithful_bound_to_take_care_to_avoid_disagreement",
+        "authentic_nondefinitive_teaching_is_distinguished_from_faith_assent"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-752-MAIN",
+      "controlling_latin_text": "Non quidem fidei assensus, religiosum tamen intellectus et voluntatis obsequium praestandum est doctrinae, quam sive Summus Pontifex sive Collegium Episcoporum de fide vel de moribus enuntiant, cum magisterium authenticum exercent, etsi definitivo actu eandem proclamare non intendant ; christifideles ergo devitare curent quae cum eadem non congruant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 168,
+        "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+        "start": 687,
+        "end": 1039,
+        "clause_text_sha256": "96205eae8792770a165b8f7394736ab93c0b38e34973ba8cdc976b9072f05a4f"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "nondefinitive_teaching_requires_religious_submission"
+        "nondefinitive_teaching_requires_religious_submission",
+        "canon752_faithful_bound_to_take_care_to_avoid_disagreement",
+        "authentic_nondefinitive_teaching_is_distinguished_from_faith_assent"
       ]
     },
     {
@@ -689,12 +831,16 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "EpiscopalMagisterialOffice",
-        "episcopal_magisterium_model_requires_communion"
+        "EpiscopalAuthenticTeachingByCanon753",
+        "EpiscopalSubmissionByCanon753",
+        "episcopal_magisterium_model_requires_communion",
+        "canon753_authentic_magisterium_entails_religious_submission"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "episcopal_magisterium_model_requires_communion"
+        "episcopal_magisterium_model_requires_communion",
+        "canon753_authentic_magisterium_entails_religious_submission"
       ]
     },
     {
@@ -744,15 +890,19 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "DoctrinalInstrumentScopeByCanon754",
         "ObservesCanon754",
+        "SpecialObservationDutyByCanon754",
         "faithful_must_observe_competent_doctrinal_decrees",
-        "canon754_scope_does_not_extend_to_unidentified_acts"
+        "canon754_scope_does_not_extend_to_unidentified_acts",
+        "canon754_special_observation_duty_for_pontiff_or_college"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
         "faithful_must_observe_competent_doctrinal_decrees",
-        "canon754_scope_does_not_extend_to_unidentified_acts"
+        "canon754_scope_does_not_extend_to_unidentified_acts",
+        "canon754_special_observation_duty_for_pontiff_or_college"
       ]
     },
     {
@@ -802,13 +952,49 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "EcumenicalActionPermitted",
-        "ecumenical_action_model_preserves_doctrinal_integrity"
+        "EcumenicalDirectionByCanon755p1",
+        "EcumenicalPurposeByCanon755p1",
+        "canon755p1_primary_direction_is_charged_to_college_and_apostolic_see",
+        "canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-755-P1",
+        "canon": 755,
+        "provision": "p1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 168,
+          "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+          "start": 1726,
+          "end": 1967,
+          "clause_text_sha256": "1e9ff0e2186da58763c13c058acd789e354309dca14fa5a613eccbfa5f14122e",
+          "text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos ad quam promovendam Ecclesia ex voluntate Christi tenetur."
+        },
+        "erratum": {
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 353,
+          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+          "start": 1019,
+          "end": 1061,
+          "clause_text_sha256": "db2dd6e2a58b443e872bb49e7394605d2e33e649ac17bdb4db25ac3d6d0d8d2f",
+          "text": "755, § 1        »     christianos, ad quam"
+        },
+        "original_reading": "christianos ad quam",
+        "corrected_reading": "christianos, ad quam",
+        "composed_latin_text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos, ad quam promovendam Ecclesia ex voluntate Christi tenetur.",
+        "composed_sha256": "19a3fb5dbfc4ca4c07253420866872b8fb90002cfdd1dc7272c0c1b58c3fdf56",
+        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
+      },
       "proved_theorem_declarations": [
-        "ecumenical_action_model_preserves_doctrinal_integrity"
+        "canon755p1_primary_direction_is_charged_to_college_and_apostolic_see",
+        "canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity"
       ]
     },
     {
@@ -2595,13 +2781,16 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "ParishCatechesisProgram",
-        "parish_program_covers_postcommunion_and_accessible_formation"
+        "ParishCatechesisDutyByCanon776",
+        "ParishCatecheticalFormation",
+        "canon776_pastor_duties_include_all_named_cooperators_and_family_catechesis",
+        "canon776_unimpeded_collaborators_do_not_refuse_cooperation"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "parish_program_covers_postcommunion_and_accessible_formation"
+        "canon776_pastor_duties_include_all_named_cooperators_and_family_catechesis",
+        "canon776_unimpeded_collaborators_do_not_refuse_cooperation"
       ]
     },
     {
@@ -8694,12 +8883,19 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "RevealedDoctrineByCanon750p1",
+        "OrdinaryUniversalProposalManifestationByCanon750p1",
+        "RevealedDoctrineBeliefObligationByCanon750p1",
+        "AvoidContraryRevealedDoctrine",
         "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
         "contrary_revealed_doctrine_must_be_avoided"
       ],
       "blocker": null,
       "proved_theorem_declarations": [
         "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
         "contrary_revealed_doctrine_must_be_avoided"
       ]
     },
@@ -8757,13 +8953,16 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
+        "DefinitiveTeachingScopeByCanon750p2",
         "DefinitiveTeachingObligationByCanon750p2",
         "definitive_teaching_requires_firm_assent",
-        "DefinitiveRejectionByCanon750p2"
+        "DefinitiveRejectionByCanon750p2",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
       ],
       "blocker": null,
       "proved_theorem_declarations": [
-        "definitive_teaching_requires_firm_assent"
+        "definitive_teaching_requires_firm_assent",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
       ]
     },
     {

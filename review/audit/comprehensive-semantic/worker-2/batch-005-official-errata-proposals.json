@@ -1,0 +1,70 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-749-P3",
+      "canon": 749,
+      "provision": "p3",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 167,
+        "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+        "start": 1700,
+        "end": 1782,
+        "clause_text_sha256": "8fe5a6d451a641a8a339e0374163d20f3e92f89eef3fac41c2ceafe3db79de08",
+        "text": "Infallibiliter definita nulla intellegitur doctrina nisi id manifeste constiterit."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 849,
+        "end": 902,
+        "clause_text_sha256": "4c76f861ac676fecfce57974a9fac8c61f0aefde6f2daf4e1caa3fccc72399ff",
+        "text": " »       § 3        »     doctrina, nisi id manifesto"
+      },
+      "original_reading": "doctrina nisi id manifeste",
+      "corrected_reading": "doctrina, nisi id manifesto",
+      "composed_latin_text": "Infallibiliter definita nulla intellegitur doctrina, nisi id manifesto constiterit.",
+      "composed_sha256": "cb37075ccd528900d090ccd0ad8379d7b7c9d826313f3eac7ed6fed7a1769096",
+      "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-755-P1",
+      "canon": 755,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 168,
+        "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+        "start": 1726,
+        "end": 1967,
+        "clause_text_sha256": "1e9ff0e2186da58763c13c058acd789e354309dca14fa5a613eccbfa5f14122e",
+        "text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos ad quam promovendam Ecclesia ex voluntate Christi tenetur."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1019,
+        "end": 1061,
+        "clause_text_sha256": "db2dd6e2a58b443e872bb49e7394605d2e33e649ac17bdb4db25ac3d6d0d8d2f",
+        "text": "755, § 1        »     christianos, ad quam"
+      },
+      "original_reading": "christianos ad quam",
+      "corrected_reading": "christianos, ad quam",
+      "composed_latin_text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos, ad quam promovendam Ecclesia ex voluntate Christi tenetur.",
+      "composed_sha256": "19a3fb5dbfc4ca4c07253420866872b8fb90002cfdd1dc7272c0c1b58c3fdf56",
+      "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
+    }
+  ]
+}

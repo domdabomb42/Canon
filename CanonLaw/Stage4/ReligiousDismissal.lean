@@ -19,24 +19,49 @@ structure C694Case where
   attemptedMarriageOnlyCivilly : Prop
   absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 : Prop
   continuousAbsenceCompletedMonths : Nat
-  sameMemberUnlocatabilityConditionEstablishedAsRequired : Prop
+  sameMemberCurrentlyUnlocatable : Prop
+  sameMemberUnlocatableThroughoutRequiredContinuousPeriod : Prop
+  absenceCaseWithinNonretroactiveScopeFrom10April2019 : Prop
+  competentSuperiorConductsDiligentSearchesForMember : Prop
+  competentSuperiorDocumentsSearchesAndContactAttemptsVerifiably : Prop
+  searchesResultInMemberRemainingUnlocatable : Prop
+  competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo : Prop
+  completedMonthsSinceEstablishedUnlocatabilityDayAQuo : Nat
   memberHeldDismissedIpsoFacto : Prop
   declarationOfFactIssuedByMajorSuperiorWithOwnCouncil : Prop
   proofsCollectedBeforeDeclaration : Prop
   declarationIssuedWithoutDelay : Prop
   declarationForJuridicalEstablishmentOfDismissal : Prop
-  declarationJuridicallyEstablished : Prop
+  declarationIssuedUnderAbsenceGround : Prop
+  declarationJuridicallyEstablishedUnderAbsenceGround : Prop
   declarationActuallyConfirmed : Prop
   instituteOfDiocesanRight : Prop
   declarationConfirmingAuthority : C694ConfirmationAuthority
 
-/-- The three-ground text corresponds to the registered 2019 amendment and
-the later-wording pinned archive. The source-specific unlocatability condition
-requires qualified establishment; this predicate does not decide its legal meaning. -/
+/-- The official Dicastery circular of 8 September 2019, nn.2, 4--7,
+requires actual illegitimate absence AND unlocatability, the established
+day a quo of the latter, the uninterrupted period, and non-retroactivity.
+The factual assessment of unlocatability and date reckoning is supplied. -/
+def C694AbsenceTimingBy2019Circular (c : C694Case) : Prop :=
+  c.absenceCaseWithinNonretroactiveScopeFrom10April2019 ∧
+  c.competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo ∧
+  12 ≤ c.completedMonthsSinceEstablishedUnlocatabilityDayAQuo
+
 def C694AbsenceGround (c : C694Case) : Prop :=
   c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 ∧
     12 ≤ c.continuousAbsenceCompletedMonths ∧
-    c.sameMemberUnlocatabilityConditionEstablishedAsRequired
+    c.sameMemberUnlocatableThroughoutRequiredContinuousPeriod ∧ C694AbsenceTimingBy2019Circular c
+
+/-- Documentary search and the first declaration are independent from
+a completed twelve-month dismissal ground. Failure to perform them
+does not make an unlocatable absentee's case disappear. -/
+def C694SearchAndUnlocatabilityDeclarationBy2019Circular (c : C694Case) : Prop :=
+  c.memberOfInstitute ∧ c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 ∧
+  c.sameMemberCurrentlyUnlocatable ∧ c.absenceCaseWithinNonretroactiveScopeFrom10April2019 →
+    c.competentSuperiorConductsDiligentSearchesForMember ∧
+    c.competentSuperiorDocumentsSearchesAndContactAttemptsVerifiably ∧
+    (c.searchesResultInMemberRemainingUnlocatable →
+      c.competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo)
 
 def C694MarriageGround (c : C694Case) : Prop :=
   c.contractedMarriage ∨ c.attemptedMarriage ∨ c.attemptedMarriageOnlyCivilly
@@ -65,15 +90,18 @@ theorem canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground
 theorem canon694p1i3_absence_ground_has_twelve_continuous_month_threshold
     (c : C694Case) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
     (months : 12 ≤ c.continuousAbsenceCompletedMonths)
-    (unlocatability : c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
+    (unlocatability : c.sameMemberUnlocatableThroughoutRequiredContinuousPeriod)
+    (timing : C694AbsenceTimingBy2019Circular c) :
     C694AutomaticGround c :=
-  Or.inr (Or.inr ⟨absence, months, unlocatability⟩)
+  Or.inr (Or.inr ⟨absence, months, unlocatability, timing⟩)
 
 def C694Declaration (c : C694Case) : Prop :=
   c.memberOfInstitute ∧ C694AutomaticGround c →
     c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
     c.proofsCollectedBeforeDeclaration ∧ c.declarationIssuedWithoutDelay ∧
-    c.declarationForJuridicalEstablishmentOfDismissal
+    c.declarationForJuridicalEstablishmentOfDismissal ∧
+    (C694AbsenceGround c ∧ ¬ c.notoriouslyDefectedFromCatholicFaith ∧ ¬ C694MarriageGround c →
+      c.declarationIssuedUnderAbsenceGround)
 
 theorem canon694p2_declaration_includes_superior_council_and_collected_proofs
     (c : C694Case) (h : C694Declaration c)
@@ -81,21 +109,46 @@ theorem canon694p2_declaration_includes_superior_council_and_collected_proofs
     c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
       c.proofsCollectedBeforeDeclaration ∧ c.declarationIssuedWithoutDelay ∧
       c.declarationForJuridicalEstablishmentOfDismissal :=
-  h ⟨member, ground⟩
+  let result := h ⟨member, ground⟩
+  ⟨result.1, result.2.1, result.2.2.1, result.2.2.2.1⟩
+
+theorem canon694p2_absence_only_fact_declaration_identifies_absence_ground
+    (c : C694Case) (h : C694Declaration c) (member : c.memberOfInstitute)
+    (absence : C694AbsenceGround c) (notDefection : ¬ c.notoriouslyDefectedFromCatholicFaith)
+    (notMarriage : ¬ C694MarriageGround c) : c.declarationIssuedUnderAbsenceGround :=
+  (h ⟨member, Or.inr (Or.inr absence)⟩).2.2.2.2 ⟨absence, notDefection, notMarriage⟩
 
 def C694p3ConfirmationCompetence (c : C694Case) : Prop :=
   (¬ c.instituteOfDiocesanRight ∧ c.declarationConfirmingAuthority = .holySee) ∨
     (c.instituteOfDiocesanRight ∧ c.declarationConfirmingAuthority = .bishopOfPrincipalSee)
 
 def C694p3Confirmation (c : C694Case) : Prop :=
-  c.memberOfInstitute ∧ C694AbsenceGround c ∧ c.declarationJuridicallyEstablished →
-    c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c
+  c.memberOfInstitute ∧ C694AbsenceGround c ∧
+    (c.declarationIssuedUnderAbsenceGround ∨ c.declarationJuridicallyEstablishedUnderAbsenceGround) →
+    c.declarationIssuedUnderAbsenceGround ∧ c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c
 
 theorem canon694p3_confirmation_route_depends_on_institute_right
     (c : C694Case) (h : C694p3Confirmation c) (member : c.memberOfInstitute)
-    (absence : C694AbsenceGround c) (established : c.declarationJuridicallyEstablished) :
+    (absence : C694AbsenceGround c) (issued : c.declarationIssuedUnderAbsenceGround) :
     c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c :=
-  h ⟨member, absence, established⟩
+  (h ⟨member, absence, Or.inl issued⟩).2
+
+theorem canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration
+    (c : C694Case) (h : C694p3Confirmation c) (member : c.memberOfInstitute)
+    (absence : C694AbsenceGround c) (established : c.declarationJuridicallyEstablishedUnderAbsenceGround) :
+    c.declarationIssuedUnderAbsenceGround ∧ c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c :=
+  h ⟨member, absence, Or.inr established⟩
+
+theorem canon694_circular_requires_search_and_first_declaration
+    (c : C694Case) (h : C694SearchAndUnlocatabilityDeclarationBy2019Circular c)
+    (member : c.memberOfInstitute) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
+    (unlocatable : c.sameMemberCurrentlyUnlocatable)
+    (nonretroactive : c.absenceCaseWithinNonretroactiveScopeFrom10April2019)
+    (negative : c.searchesResultInMemberRemainingUnlocatable) :
+    c.competentSuperiorDocumentsSearchesAndContactAttemptsVerifiably ∧
+      c.competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo :=
+  let result := h ⟨member, absence, unlocatable, nonretroactive⟩
+  ⟨result.2.1, result.2.2 negative⟩
 
 inductive C695DelictKind
   | canon1395Paragraph2
@@ -787,18 +840,76 @@ theorem canon703_followup_is_dismissal_process_or_apostolic_referral
     c.majorSuperiorEnsuresDismissalProcessInitiatedAccordingToLaw ∨ c.majorSuperiorRefersMatterToApostolicSee :=
   h ⟨expelled, necessary⟩
 
-/- Canon 729 applies specified c.694 §1 and c.695 routes, while proper
-constitutions specify other causes subject to the referenced procedure. -/
-def C729SocietyDismissalRoute (c694GroundOneOrTwo c695Ground
-    constitutionSpecifiesOtherCause procedure696to700Observed : Prop) : Prop :=
-  c694GroundOneOrTwo ∨ c695Ground ∨
-    (constitutionSpecifiesOtherCause ∧ procedure696to700Observed)
+/-- The 2019 witness for secular institutes refers to the first two
+grounds of canon 694 paragraph 1, not its new prolonged-absence ground.
+Canon 695 and procedural conditions require source-version selection and
+qualified facts for the particular case. -/
+structure C729SecularDismissalCase (Cause Delict Act Response Right Obligation : Type) where
+  memberOfSecularInstitute : Prop
+  automaticDismissalCase : C694Case
+  penalDismissalCase : C695Case Delict
+  penalDefenseCase : C695DefenseProceeding Act Response
+  canon695DismissalProcedureCompleted : Prop
+  constitutionDeterminesOtherDismissalCauses : Prop
+  otherCauseStipulatedInConstitutions : Cause → Prop
+  otherCauseProportionatelyGrave : Cause → Prop
+  otherCauseExternal : Cause → Prop
+  otherCauseImputable : Cause → Prop
+  otherCauseJuridicallyProven : Cause → Prop
+  procedure697to700ObservedForOtherCause : Cause → Prop
+  dismissalEffectCase : C701DismissalEffectCase Right Obligation
+
+def C729FirstTwoAutomaticGrounds (c : C694Case) : Prop :=
+  c.notoriouslyDefectedFromCatholicFaith ∨ C694MarriageGround c
+
+def C729OtherCause {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (cause : Cause) : Prop :=
+  c.constitutionDeterminesOtherDismissalCauses ∧ c.otherCauseStipulatedInConstitutions cause ∧
+    c.otherCauseProportionatelyGrave cause ∧ c.otherCauseExternal cause ∧
+    c.otherCauseImputable cause ∧ c.otherCauseJuridicallyProven cause ∧
+    c.procedure697to700ObservedForOtherCause cause
+
+def C729SecularDismissalRoute {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation) : Prop :=
+  C729FirstTwoAutomaticGrounds c.automaticDismissalCase ∨
+    (C695MandatoryDismissal c.penalDismissalCase ∧ c.canon695DismissalProcedureCompleted) ∨
+    (∃ cause, C729OtherCause c cause)
+
+/-- The common operative conditional requirements. The distinct question
+whether constitutions must additionally specify causes is exposed below. -/
+def C729SecularDismissalRules {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation) : Prop :=
+  c.memberOfSecularInstitute →
+    (C729FirstTwoAutomaticGrounds c.automaticDismissalCase →
+      c.automaticDismissalCase.memberHeldDismissedIpsoFacto ∧
+      c.automaticDismissalCase.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
+      c.automaticDismissalCase.proofsCollectedBeforeDeclaration ∧
+      c.automaticDismissalCase.declarationIssuedWithoutDelay ∧
+      c.automaticDismissalCase.declarationForJuridicalEstablishmentOfDismissal) ∧
+    (C695MandatoryDismissal c.penalDismissalCase →
+      c.penalDismissalCase.memberRequiredToBeDismissedUnderCanon695p1 ∧
+      c.penalDefenseCase.memberCaseUnderCanon695p1ForDismissal ∧ C695DefenseProcess c.penalDefenseCase) ∧
+    (c.dismissalEffectCase.memberLegitimatelyDismissed → C729SecularDismissalRoute c) ∧
+    C701Effects c.dismissalEffectCase
+
+/-- A reading of the additional constitutional determination as an
+affirmative duty, without deciding a concrete constitutional case. -/
+def C729AdditionalConstitutionalDuty {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation) : Prop :=
+  c.memberOfSecularInstitute → c.constitutionDeterminesOtherDismissalCauses
+
 theorem canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions
-    (c694GroundOneOrTwo c695Ground constitutionSpecifiesOtherCause
-      procedure696to700Observed : Prop) :
-    C729SocietyDismissalRoute c694GroundOneOrTwo c695Ground
-      constitutionSpecifiesOtherCause procedure696to700Observed ↔
-      (c694GroundOneOrTwo ∨ c695Ground ∨
-       (constitutionSpecifiesOtherCause ∧ procedure696to700Observed)) := Iff.rfl
+    {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (h : C729SecularDismissalRules c) (member : c.memberOfSecularInstitute)
+    (dismissed : c.dismissalEffectCase.memberLegitimatelyDismissed) : C729SecularDismissalRoute c :=
+  (h member).2.2.1 dismissed
+
+theorem canon729_dismissal_applies_canon701_effects
+    {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (h : C729SecularDismissalRules c) (member : c.memberOfSecularInstitute) :
+    C701Effects c.dismissalEffectCase := (h member).2.2.2
 
 end CanonLaw.Stage4.ReligiousDismissal

@@ -1,0 +1,57 @@
+{
+  "source_witnesses": [
+    {
+      "id": "apostolos_suos_1998_la",
+      "url": "https://www.vatican.va/content/john-paul-ii/la/motu_proprio/documents/hf_jp-ii_motu-proprio_22071998_apostolos-suos.html",
+      "sha256": "69c167f408483227dc00c99edc0569bfb0db70dc313ce41e006bd5f9b4dfd934",
+      "cache_path": "data/raw/instruments/apostolos_suos_1998_la.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 32523,
+          "end": 32955,
+          "sha256": "44adc60c7683691001dddefc476bc54ed4426969337f7841649ccfa8d8a099b6",
+          "text": "Art. 1 - Ut doctrinales Conferentiae Episcopalis declarationes, secundum n. 22 harum Litterarum, magisterium sint authenticum et eae ipsius Conferentiae nomine evulgentur, oportet ut ab omnibus Episcopis Conferentiae membris comprobentur, vel postquam eas in plenario conventu duae saltem partes Praesulum qui ad Conferentiam pertinent ipsique suffragio deliberativo fruuntur comprobaverunt, ab Apostolica Sede illae recognoscantur.",
+          "article": 1
+        },
+        {
+          "paragraph_index": 0,
+          "start": 32956,
+          "end": 33210,
+          "sha256": "eb78e89e719a40364d6adbf6cc001aed722476a5b15eb367c19d4845ca885aa6",
+          "text": "Art. 2 - Nullum Conferentiae Episcoporum institutum, excepto plenario conventu, potestatem habet acta magisterii authentici exercendi. Neque Episcoporum Conferentia hanc potestatem Commissionibus aliisve institutis, intra eandem conditis, praebere valet.",
+          "article": 2
+        }
+      ]
+    },
+    {
+      "id": "apostolos_suos_1998_en",
+      "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_22071998_apostolos-suos.html",
+      "sha256": "36e4c059edccc67da273eb57211e889f35513cc76734ab2eca64f39e6e045a60",
+      "cache_path": "data/raw/instruments/apostolos_suos_1998_en.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 35276,
+          "end": 35734,
+          "sha256": "6ea210a83603e7c4d3a8e4bbe450853f5b9ec79f196a844265adcfbb376553a7",
+          "text": "Art. 1. – In order that the doctrinal declarations of the Conference of Bishops referred to in No. 22 of the present Letter may constitute authentic magisterium and be published in the name of the Conference itself, they must be unanimously approved by the Bishops who are members, or receive the recognitio of the Apostolic See if approved in plenary assembly by at least two thirds of the Bishops belonging to the Conference and having a deliberative vote.",
+          "article": 1
+        },
+        {
+          "paragraph_index": 0,
+          "start": 35735,
+          "end": 35970,
+          "sha256": "4fd96eaa10b67efb11b944ba0586d6c98d562d566c344a1d62865be32a87fbdd",
+          "text": "Art. 2. – No body of the Episcopal Conference, outside of the plenary assembly, has the power to carry out acts of authentic magisterium. The Episcopal Conference cannot grant such power to its Commissions or other bodies set up by it.",
+          "article": 2
+        }
+      ]
+    }
+  ],
+  "note": "Official 21 May 1998 motu proprio, articles 1-2. Separate applicability and effect date review required."
+}

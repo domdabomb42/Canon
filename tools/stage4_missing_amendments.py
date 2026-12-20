@@ -25,7 +25,9 @@ VERSIONED_MODELS = {
             "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
             "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
             "C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs",
-            "C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right"]),
+            "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
+            "C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right",
+            "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"]),
     "CIC:695:p1@CIC:695:p1:recognitum_2022": (
         "ReligiousDismissal", ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
             "C695MandatoryDismissal", "C695DismissalDutyByCanon695p1",
@@ -47,8 +49,10 @@ VERSIONED_MODELS = {
             "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
             "canon700_2023_prior_canon1734p1_petition_not_required", "canon700_2023_timely_actual_recourse_has_suspensive_effect"]),
     "CIC:729:main@CIC:729:whole:communis_vita_2019": (
-        "ReligiousDismissal", ["C729SocietyDismissalRoute",
-            "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"]),
+        "ReligiousDismissal", ["C729FirstTwoAutomaticGrounds", "C729OtherCause", "C729SecularDismissalRoute",
+            "C729SecularDismissalRules", "C729AdditionalConstitutionalDuty",
+            "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+            "canon729_dismissal_applies_canon701_effects"]),
     "CIC:111:main@CIC:111:whole:de_concordia_2016": (
         "BaptismalAscription", ["BaptismalAscriptionCase", "AscribedByCanon111p1",
             "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",

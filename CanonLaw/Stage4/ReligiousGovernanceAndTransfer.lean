@@ -14,8 +14,8 @@ structure ReligiousCommonLife where
   observesCommonLifeInOwnHouse : Prop
   absentFromOwnHouse : Prop
   permissionOfOwnSuperiorForAbsence : Prop
-  lengthyAbsenceOutsideInstituteHouse : Prop
-  lengthyAbsenceProposedOutsideInstituteHouse : Prop
+  lengthyAbsenceFromAssignedOwnHouse : Prop
+  lengthyAbsenceProposedFromAssignedOwnHouse : Prop
   lengthyAbsenceGrantorIsMajorSuperior : Prop
   consentOfMajorSuperiorsOwnCouncil : Prop
   justCauseForLengthyAbsence : Prop
@@ -45,11 +45,11 @@ def LongAbsenceDurationConditionByCanon665p1 (r : ReligiousCommonLife) : Prop :=
   r.lengthyAbsenceForCaringForIllHealth ∨ r.lengthyAbsenceForStudies ∨
   r.lengthyAbsenceForInstituteNamedApostolate
 
-/-- Scope of the expressly conditioned permission for lengthy residence
-outside a house of the institute. The three reasons affect the duration
-cap, not the other conditions of permission. -/
+/-- Permission for lengthy absence from the member's legitimately assigned
+religious house. Another institute house only becomes the member's own house
+through legitimate assignment. The three reasons affect the duration cap. -/
 def LongAbsenceAuthorizationByCanon665p1 (r : ReligiousCommonLife) : Prop :=
-  r.member ∧ r.lengthyAbsenceProposedOutsideInstituteHouse ∧
+  r.member ∧ r.lengthyAbsenceProposedFromAssignedOwnHouse ∧
   r.lengthyAbsenceGrantorIsMajorSuperior ∧ r.consentOfMajorSuperiorsOwnCouncil ∧
   r.justCauseForLengthyAbsence ∧ LongAbsenceDurationConditionByCanon665p1 r
 
@@ -62,7 +62,7 @@ def CommonResidenceByCanon665p1 (r : ReligiousCommonLife) : Prop :=
     (r.livesInOwnHouse ∨ OwnHouseAbsenceAuthorizedByCanon665p1 r) ∧
     (r.livesInOwnHouse → r.observesCommonLifeInOwnHouse) ∧
     (r.absentFromOwnHouse → OwnHouseAbsenceAuthorizedByCanon665p1 r) ∧
-    (r.lengthyAbsenceOutsideInstituteHouse →
+    (r.lengthyAbsenceFromAssignedOwnHouse →
       r.lengthyAbsencePermissionActuallyGranted ∧ LongAbsenceAuthorizationByCanon665p1 r)
 
 def AbandonmentByCanon665p2 (r : ReligiousCommonLife) : Prop :=
@@ -99,7 +99,7 @@ theorem religious_common_residence_requires_house_or_permission
 
 theorem canon665p1_lengthy_absence_requires_grant_and_authorization
     (r : ReligiousCommonLife) (h : CommonResidenceByCanon665p1 r)
-    (member : r.member) (lengthy : r.lengthyAbsenceOutsideInstituteHouse) :
+    (member : r.member) (lengthy : r.lengthyAbsenceFromAssignedOwnHouse) :
     r.lengthyAbsencePermissionActuallyGranted ∧ LongAbsenceAuthorizationByCanon665p1 r :=
   (h member).2.2.2 lengthy
 

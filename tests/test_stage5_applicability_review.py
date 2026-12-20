@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage5_applicability_review import (BOUNDARIES, assess_clause, book_of,
-    registered_version_rows)
+    registered_version_rows, source_ref)
 
 
 class Stage5ApplicabilityReviewTests(unittest.TestCase):
@@ -29,6 +29,14 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             self.assertEqual(row["book"], book_of(row["canon"]))
             self.assertFalse({p["id"] for p in source["clauses"]} -
                              {p["provision"] for p in row["provisions"]})
+
+    def test_source_ref_preserves_registered_translation_hash_fallback(self):
+        coverage = json.loads((ROOT / "review/stage4/book6-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        row = next(row for row in coverage
+                   if row.get("stable_id") == "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021")
+        ref = source_ref(row, {})
+        self.assertEqual(ref["english_text_sha256"], row["translation_witness"]["text_sha256"])
 
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
@@ -354,6 +362,41 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertEqual(reviewed["translation_semantic_discrepancy"], row["translation_semantic_discrepancy"])
         self.assertIn("translation_semantic_discrepancy_requires_review", reviewed["unresolved_applicability"])
         self.assertFalse(reviewed["fully_integrated"])
+
+    def test_canon_1342_revised_p3_translation_discrepancy_is_preserved_and_flagged(self):
+        coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        row = next(row for row in coverage
+                   if row.get("stable_id") == "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021")
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["latin_phrase"], "in lege vel praecepto")
+        self.assertEqual(discrepancy["english_phrase"], "the law or decree")
+        reviewed = assess_clause(row, roster[1341], 6)
+        self.assertEqual(reviewed["translation_semantic_discrepancy"], discrepancy)
+        self.assertIn("translation_semantic_discrepancy_requires_review", reviewed["unresolved_applicability"])
+        self.assertFalse(reviewed["fully_integrated"])
+
+    def test_official_aas_errata_are_bound_to_exact_provision_sources(self):
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        expected = [
+            (730, "main", 2, "AAS-1983-ERRATUM-730-MAIN"),
+            (749, "p3", 3, "AAS-1983-ERRATUM-749-P3"),
+            (755, "p1", 3, "AAS-1983-ERRATUM-755-P1"),
+        ]
+        coverages = {
+            2: json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"],
+            3: json.loads((ROOT / "review/stage4/book3-coverage.json").read_text(encoding="utf-8"))["provisions"],
+        }
+        for canon, clause, book, erratum_id in expected:
+            with self.subTest(canon=canon, clause=clause):
+                row = next(row for row in coverages[book]
+                           if row.get("canon") == canon and row.get("clause") == clause
+                           and row.get("version_track") == "pinned_archive_page_witness")
+                self.assertEqual(row["official_erratum_witness"]["id"], erratum_id)
+                reviewed = assess_clause(row, roster[canon - 1], book)
+                self.assertTrue(reviewed["official_erratum_span_verified"])
+                self.assertIn("official_erratum_applicability_review_pending",
+                              reviewed["unresolved_applicability"])
 
     def test_canon_695_latin_in_english_page_is_not_counted_as_translation(self):
         coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]

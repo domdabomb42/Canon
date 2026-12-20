@@ -914,8 +914,11 @@ DECLARATIONS = {
     (694, "p1i1"): ["canon694p1i1_notorious_defection_is_a_dismissal_ground"],
     (694, "p1i2"): ["C694MarriageGround", "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
     (694, "p1i3"): ["C694AbsenceGround", "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"],
-    (694, "p2"): ["C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs"],
-    (694, "p3"): ["C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right"],
+    (694, "p2"): ["C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+      "canon694p2_absence_only_fact_declaration_identifies_absence_ground"],
+    (694, "p3"): ["C694p3ConfirmationCompetence", "C694p3Confirmation",
+      "canon694p3_confirmation_route_depends_on_institute_right",
+      "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"],
     (695, "p1"): ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
             "C695MandatoryDismissal", "C695DismissalDutyByCanon695p1",
             "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
@@ -962,7 +965,10 @@ DECLARATIONS = {
       "canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
       "canon703_local_superior_faculty_requires_danger_in_delay_and_own_council_consent",
       "canon703_followup_is_dismissal_process_or_apostolic_referral"],
-    (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
+    (729, "main"): ["C729FirstTwoAutomaticGrounds", "C729OtherCause", "C729SecularDismissalRoute",
+      "C729SecularDismissalRules", "C729AdditionalConstitutionalDuty",
+      "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+      "canon729_dismissal_applies_canon701_effects"],
     (687, "main"): ["ExclaustratedMemberStatus", "ExclaustratedObligationsByCanon687",
       "canon687_exclaustration_releases_incompatible_obligation", "canon687_exclaustrated_member_remains_under_superior_care",
       "canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care",
@@ -1042,44 +1048,64 @@ DECLARATIONS = {
     (723, "p4"): ["DefinitiveSecularIncorporationEffects", "DefinitiveIncorporationEffectsByCanon723p4", "canon723p4_definitive_incorporation_equates_specified_constitutional_effects"],
     (724, "p1"): ["ContinuingSecularFormationByCanon724p1", "canon724p1_formation_continues_after_first_sacred_bonds"],
     (724, "p2"): ["IntegralSecularFormationByCanon724p2", "canon724p2_institute_moderators_provide_integral_continuing_formation"],
-    (725, "main"): ["SecularInstituteAssociationByCanon725", "canon725_associated_faithful_share_institute_spirit_and_mission"],
-    (726, "p1"): ["EndTemporaryIncorporationByCanon726p1", "canon726p1_expired_temporary_incorporation_allows_departure_or_cause_based_exclusion"],
-    (726, "p2"): ["TemporaryDepartureIndultByCanon726p2", "canon726p2_departure_indult_requires_free_request_grave_cause_and_council_consent"],
-    (727, "p1"): ["PerpetualSecularDepartureByCanon727p1", "NonPontificalDepartureRouteByCanon727p1", "canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator", "canon727p1_nonpontifical_departure_authority_follows_constitutions"],
+    (725, "main"): ["SecularInstituteAssociationByCanon725", "SecularInstituteAssociationAuthorizedByCanon725", "canon725_associated_faithful_share_institute_spirit_and_mission"],
+    (726, "p1"): ["EndTemporaryIncorporationByCanon726p1", "ExclusionFromBondRenewalAuthorizedByCanon726p1", "canon726p1_member_free_to_leave_at_expiry", "canon726p1_exclusion_from_renewal_requires_expiry_and_licensed_conditions"],
+    (726, "p2"): ["TemporaryDepartureIndultByCanon726p2", "TemporaryDepartureIndultAuthorizedByCanon726p2", "canon726p2_departure_indult_requires_free_request_grave_cause_and_council_consent"],
+    (727, "p1"): ["PerpetualSecularDepartureByCanon727p1", "NonPontificalDepartureRouteByCanon727p1", "canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator", "canon727p1_nonpontifical_departure_authority_follows_constitutions", "canon727p1_departure_request_requires_serious_deliberation"],
     (727, "p2"): ["ClericalDepartureCrossReferenceByCanon727p2", "canon727p2_institute_incardinated_cleric_observes_canon693"],
     (728, "main"): ["LegitimateDepartureEffectsByCanon728", "canon728_legitimate_departure_indult_ends_incorporation_rights_and_obligations"],
-    (730, "main"): ["SecularTransferByCanon730", "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates"],
+    (730, "main"): ["SecularToSecularTransferScopeByCanon730", "SecularCrossFormTransferScopeByCanon730",
+      "SecularToSecularTransferConditionsByCanon730", "SecularTransferByCanon730",
+      "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates",
+      "canon730_secular_to_secular_transfer_observes_specified_prescripts"],
     (731, "p1"): ["SocietyCharacterByCanon731", "society_of_apostolic_life_is_not_defined_by_religious_vows"],
     (731, "p2"): ["SocietyCounselBondByCanon731p2", "canon731p2_society_counsels_are_assumed_by_constitutional_bond"],
-    (732, "main"): ["ConsecratedLifeNormsByCanon732", "canon732_consecrated_life_norms_preserve_society_nature"],
-    (733, "p1"): ["SocietyHouseByCanon733p1", "society_house_requires_written_diocesan_consent"],
+    (732, "main"): ["Canon732OrdinarilyReferencedNorm", "Canon732CounselSocietyReferencedNorm",
+      "ConsecratedLifeNormsByCanon732", "canon732_consecrated_life_norms_preserve_society_nature",
+      "canon732_counsel_bond_societies_observe_additional_referenced_norms"],
+    (733, "p1"): ["SocietyHouseByCanon733p1", "SocietyHouseErectionAuthorizedByCanon733p1",
+      "society_house_requires_written_diocesan_consent",
+      "canon733p1_suppression_consideration_requires_bishop_consultation"],
     (733, "p2"): ["SocietyOratoryRightByCanon733p2", "canon733p2_house_consent_entails_oratory_and_eucharistic_use"],
-    (734, "main"): ["SocietyGovernanceByCanon734", "canon734_society_constitutions_set_governance_under_applicable_norms"],
-    (735, "p1"): ["SocietyFormationByCanon735p1"],
-    (735, "p1"): ["SocietyAdmissionAndFormationByCanon735p1", "canon735p1_proper_law_sets_admission_probation_incorporation_and_formation"],
-    (735, "p2"): ["SocietyAdmissionConditionsByCanon735p2", "canon735p2_society_admission_observes_canon642_to_645_conditions"],
+    (734, "main"): ["Canon734GovernanceReferencedNorm", "SocietyGovernanceByCanon734", "canon734_society_constitutions_set_governance_under_applicable_norms"],
+    (735, "p1"): ["SocietyFormationByCanon735p1", "SocietyAdmissionAndFormationByCanon735p1", "canon735p1_proper_law_sets_admission_probation_incorporation_and_formation"],
+    (735, "p2"): ["SocietyAdmissionCaseByCanon735p2", "SocietyAdmissionConditionsByCanon735p2", "canon735p2_society_admission_observes_canon642_to_645_conditions"],
     (735, "p3"): ["SocietyFormationProgramByCanon735p3", "canon735p3_formation_tracks_society_purpose_and_prepares_for_mission"],
     (736, "p1"): ["ClericalSocietyIncardinationByCanon736p1", "clerical_society_members_are_incardinated_unless_constitutions_provide_otherwise"],
     (736, "p2"): ["SocietyClericStudyByCanon736p2", "canon736p2_secular_cleric_studies_and_orders_norms_apply"],
     (737, "main"): ["SocietyIncorporationByCanon737", "canon737_incorporation_assigns_member_rights_and_society_care"],
-    (738, "p1"): ["SocietyAuthorityByCanon738", "society_member_has_separate_internal_and_external_authority_lines"],
-    (738, "p2"): ["SocietyAuthorityByCanon738", "society_member_has_separate_internal_and_external_authority_lines"],
+    (738, "p1"): ["SocietyInternalAuthorityCaseByCanon738p1", "SocietyInternalAuthorityByCanon738p1",
+      "canon738p1_internal_society_matters_follow_proper_moderator"],
+    (738, "p2"): ["Canon738p2ReferencedNorm", "SocietyExternalAuthorityCaseByCanon738p2",
+      "SocietyExternalAuthorityByCanon738p2", "canon738p2_public_worship_and_apostolic_work_follow_diocesan_bishop"],
     (738, "p3"): ["DiocesanIncardinateRelationByCanon738p3", "canon738p3_diocesan_incardination_relation_is_defined_by_proper_instrument"],
     (739, "main"): ["CommonClericalObligationsByCanon739", "canon739_common_clerical_obligations_apply_unless_contextual_exception"],
-    (740, "main"): ["SocietyResidenceByCanon740", "canon740_members_observe_properly_governed_common_residence"],
-    (741, "p1"): ["SocietyJuridicPersonGoodsByCanon741p1", "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception"],
-    (741, "p2"): ["SocietyMemberGoodsByCanon741p2", "canon741p2_goods_received_on_society_behalf_accrue_to_society"],
+    (740, "main"): ["SocietyCommonLifeByCanon740", "SocietyResidenceByCanon740", "canon740_members_observe_properly_governed_common_residence"],
+    (741, "p1"): ["SocietyGoodsCapacityByCanon741p1", "SocietyPersonalityByCanon741p1",
+      "SocietyJuridicPersonGoodsByCanon741p1", "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception",
+      "canon741p1_juridic_entities_have_conditioned_goods_capacity"],
+    (741, "p2"): ["SocietyGoodsByCanon741p2", "SocietyMemberGoodsByCanon741p2",
+      "canon741p2_goods_received_on_society_behalf_accrue_to_society",
+      "canon741p2_member_goods_capacity_is_subject_to_proper_law"],
     (742, "main"): ["SocietyDepartureByCanon742", "canon742_departure_and_dismissal_of_nondefinitive_member_follow_constitutions"],
-    (743, "main"): ["SocietyDefinitiveDepartureByCanon743", "canon743_departure_indult_ends_incorporation_effects_with_clerical_reservation"],
-    (744, "p1"): ["SocietyTransferByCanon744p1", "canon744p1_transfer_suspends_society_rights_but_preserves_return_route"],
-    (744, "p2"): ["SocietyTransferByCanon744p2", "canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates"],
-    (745, "main"): ["SocietyExclaustrationByCanon745", "canon745_out_of_society_indult_limits_duration_and_preserves_care"],
+    (743, "main"): ["SocietyDepartureAuthorityByCanon743", "SocietyDepartureCanon693PreservedByCanon743",
+      "SocietyDepartureEffectsByCanon743", "SocietyDefinitiveDepartureByCanon743", "canon743_departure_indult_ends_incorporation_effects_with_clerical_reservation"],
+    (744, "p1"): ["SocietyTransferPermissionAuthorityByCanon744p1", "SocietyTransferInterimByCanon744p1",
+      "SocietyTransferEffectsByCanon744p1", "SocietyTransferByCanon744p1",
+      "canon744p1_transfer_suspends_society_rights_but_preserves_return_route",
+      "canon744p1_actual_transfer_requires_supreme_moderator_permission_and_own_council"],
+    (744, "p2"): ["SocietyCrossFormTransferScopeByCanon744p2", "SocietyTransferByCanon744p2", "canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates"],
+    (745, "main"): ["SocietyOutOfSocietyIndultDurationByCanon745", "SocietyOutOfSocietyIndultAuthorizedByCanon745",
+      "SocietyOutOfSocietyIndultEffectsByCanon745", "SocietyExclaustrationByCanon745",
+      "canon745_out_of_society_indult_limits_duration_and_preserves_care",
+      "canon745_actual_grant_requires_supreme_moderator_own_council_and_duration"],
     (746, "main"): ["Canon746ReferencedNorm", "Canon746Treatment", "Canon746Adaptation",
-                    "Canon746RequirementAt", "SocietyDismissalByCanon746",
+                    "Canon746RequirementAt", "Canon746AdaptedCanon694AbsenceScope", "Canon746AdaptedCanon694Case",
+      "Canon746AdaptedCanon694Rules", "SocietyDismissalByCanon746",
                     "canon746_retained_defense_requires_observed_defense",
                     "canon746_adapted_recoursal_route_requires_observance",
                     "canon746_missing_retained_defense_blocks_compliant_dismissal",
-                    "canon746_all_referenced_norms_have_conditional_observance"],
+                    "canon746_all_referenced_norms_have_conditional_observance", "canon746_adapted_absence_ground_reuses_canon694_conditions"],
     (484, "main"): ["NotaryRecordByCanon484", "notarial_instrument_records_content_place_and_date"],
     (486, "p1"): ["DiocesanArchiveCareByCanon486", "diocesan_archives_require_safe_custody_and_inventory"],
     (486, "p2"): ["DiocesanArchiveCareByCanon486", "diocesan_archives_require_safe_custody_and_inventory"],
@@ -1329,7 +1355,7 @@ for _n in range(694, 704):
         "Qualified canonical and penal-law review required: dismissal grounds, imputability, proof, warning, recourse, and legal effects vary by subdivision and facts. "
         "No generic predicate is counted as a formalization. Clause-specific source subdivisions remain partial."
     )
-KNOWN_BLOCKERS[(729, "*")] = "Dismissal proceeds by cross-reference to canons 694-695; the penal-law and procedural blocker remains unresolved here."
+KNOWN_BLOCKERS[(729, "*")] = "Source-specific dismissal rules retain conditional canon 694 section 1 nn.1-2, canon 695 and 697-700 procedures and canon 701 effects; qualified applicability, procedural compliance, and the Latin constitutional-duty versus English optional-faculty reading remain under review."
 
 MODULES = {
     "PeopleOfGod": ROOT / "CanonLaw/Stage4/PeopleOfGod.lean",
@@ -1477,6 +1503,11 @@ def build() -> dict:
         and entry.get("controlling_witness_latin_text")
         and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
         and 204 <= int(entry["canon"]) <= 746
+    }
+    official_errata = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["official_errata_witnesses"]
+        if 204 <= int(entry["canon"]) <= 746
     }
     declaration_kinds = {}
     for module, path in MODULES.items():
@@ -1718,6 +1749,8 @@ def build() -> dict:
                 row["blocker"] = KNOWN_BLOCKERS.get((n, cid), KNOWN_BLOCKERS.get((n, "*")))
             if missing_decl:
                 row["blocker"] = "; ".join(([f"Unresolved Lean declarations: {missing_decl}."] + source_errors))
+            if (n, cid) in official_errata:
+                row["official_erratum_witness"] = official_errata[(n, cid)]
             rows.append(row)
 
     replacement = next(v for v in versions if v["id"] == "CIC:230:p1:spiritus_domini_2021")
@@ -1903,6 +1936,34 @@ def build() -> dict:
                     "english_phrase": "juridically constituted",
                     "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
                 }
+        if row["canon"] == 694 and row["clause"] in ("main", "p1i3"):
+            row["translation_semantic_discrepancy"] = {
+                "status": "clarified_by_supplementary_authority",
+                "latin_phrase": "prae oculis habita eiusdem sodalis irreperibilitate",
+                "english_phrase": "taking into account that the location of the religious himself or herself may be unknown",
+                "note": "The official Dicastery circular Siamo consapevoli of 8 September 2019 n.2 expressly requires both illegitimate absence and unlocatability, excluding those absent legitimately but unlocatable and those absent illegitimately but locatable. Its nn.4-7 govern the first declaration, established day a quo, continuous period and nonretroactivity. Preserve exact English witness; it cannot support an optional unlocatability reading.",
+                "supplementary_source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/COMMUNIS-italiano.pdf",
+                "supplementary_source_sha256": "7732c48be84423b494a75ca751c17b0cee7b88c09e63d0c1f4df8b6e89e83b03",
+            }
+        if row["canon"] == 694 and row["clause"] in ("p2", "p3"):
+            row["translation_semantic_discrepancy"]["note"] = (
+                "Exact English preserved; the Dicastery circular Siamo consapevoli of 8 September 2019 "
+                "nn.5-6 separately discusses the first unlocatability declaration, later fact declaration "
+                "and confirmation. The declaration under absence ground requires confirmation before "
+                "juridical establishment, distinct from ipso facto status. Concurrent independent grounds "
+                "and actual authority applicability require qualified review."
+            )
+        if row["canon"] == 729 and row["clause"] == "main":
+            row["translation_semantic_discrepancy"] = {
+                "status": "interpretation_sensitive",
+                "latin_phrase": "constitutiones praeterea determinent alias causas dimissionis",
+                "english_phrase": "The constitutions may also define other causes for dismissal",
+                "note": "The unchanged Latin jussive can indicate a constitutional obligation. The registered and archive English wording permits an additional faculty. The formal model exposes the common operative conditions and the distinct affirmative constitutional-duty reading for qualified review.",
+            }
+            row["historical_source_scope"] = (
+                "The 2019 text limits the cross-reference to canon 694 paragraph 1 items 1 and 2. "
+                "The original 1983 broader reference to canon 694 is absent as a distinct frozen Stage 4 version."
+            )
     from verify_authentic_interpretation_sources import verify_effect_registry
     authentic_registry = read("data/amendments/authentic_interpretation_effects.json")
     source_verification = verify_effect_registry()

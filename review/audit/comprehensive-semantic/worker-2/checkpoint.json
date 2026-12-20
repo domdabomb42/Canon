@@ -1,7 +1,7 @@
 {
   "worker": 2,
-  "completed": 241,
-  "next_id": "CIC:750:p1@CIC:750:whole:ad_tuendam_fidem_1998",
+  "completed": 250,
+  "next_id": "CIC:755:p2@archive-9184880a33a2",
   "assigned": 1251,
   "verified_batches": [
     {
@@ -45,8 +45,21 @@
       "alternate_source_rows_verified": 3,
       "supplementary_proposal_source_checks": 8,
       "residual_receipts_triaged": 4
+    },
+    {
+      "batch": 5,
+      "count": 50,
+      "start_id": "CIC:725:main@archive-be259afe3e25",
+      "end_id": "CIC:755:p1@archive-9184880a33a2",
+      "report": "batch-005-report.md",
+      "regression_proofs": 948,
+      "source_link_mappings": 208,
+      "proof_declarations_inspected": 745,
+      "alternate_source_rows_verified": 4,
+      "supplementary_proposal_source_checks": 24,
+      "residual_receipts_triaged": 2
     }
   ],
-  "updated_at": "2026-12-20T19:05:57.868975+00:00",
+  "updated_at": "2026-12-20T19:21:49.269386+00:00",
   "pending_compile": 0
 }

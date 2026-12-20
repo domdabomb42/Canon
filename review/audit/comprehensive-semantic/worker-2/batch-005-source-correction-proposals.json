@@ -1,0 +1,130 @@
+{
+  "status": "provisional, independent coordinator registration pending",
+  "proposals": [
+    {
+      "id": "WEB-749-P1",
+      "canon": "749",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "Infallibiitate in magisterio, vi muneris sui gaudet Summus Pontifex quando ut supremus omnium christifidelium Pastor et Doctor, cuius est fratres suos in fide confirmare, doctrinam de fide vel de moribus tenendam definitivo actus proclamat.",
+      "editorial_reading": "Infallibilitate in magisterio, vi muneris sui gaudet Summus Pontifex quando ut supremus omnium christifidelium Pastor et Doctor, cuius est fratres suos in fide confirmare, doctrinam de fide vel de moribus tenendam definitivo actu proclamat.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed p137, page index167",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Local provisional source correction, independently collated rendered PDF; coordinator registration pending. No physical print or legal applicability certification.",
+      "controlling_witness_latin_text": "Infallibilitate in magisterio, vi muneris sui gaudet Summus Pontifex quando ut supremus omnium christifidelium Pastor et Doctor, cuius est fratres suos in fide confirmare, doctrinam de fide vel de moribus tenendam definitivo actu proclamat.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 167,
+        "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+        "start": 959,
+        "end": 1199,
+        "clause_text_sha256": "fcc56902077b991e1d33bb14c1b2c150010ab675e8d8eae54ba927ae1f253822"
+      }
+    },
+    {
+      "id": "WEB-749-P2",
+      "canon": "749",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "Infallibiitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati, qui, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt.",
+      "editorial_reading": "Infallibilitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati, qui, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant; aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed p137 with official Appendix p323",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Provisional worker source correction; coordinator independently verifies registration. Preserve original and exact erratum, no physical AAS print or individual applicability certification.",
+      "controlling_witness_latin_text": "Infallibilitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati, qui, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant; aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt.",
+      "controlling_witness_coordinates": {
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "clause_text_sha256": "cf9c8dbf907ddb85ca8c1bba79bf67c7d5cfd2284526ef217064306feeb4cf2b",
+        "replacement_from": "coadunati cum, ut fidei",
+        "replacement_to": "coadunati, qui, ut fidei",
+        "slices": [
+          {
+            "role": "original_clause",
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 167,
+            "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
+            "start": 1205,
+            "end": 1694,
+            "clause_text_sha256": "e9f52bc9a00c4b186793c7f6fbdda639ea577512a16f4ce72dab111a9ea2f9f4",
+            "text": "Infallibilitate in magisterio pollet quoque Collegium Episcoporum quando magisterium exercent Episcopi in Concilio Oecumenico coadunati cum, ut fidei et morum doctores et iudices, pro universa Ecclesia doctrinam de fide vel de moribus definitive tenendam declarant; aut quando per orbem dispersi, communionis nexum inter se et cum Petri successore servantes, una cum eodem Romano Pontifice authentice res fidei vel morum docentes, in unam sententiam tamquam definitive tenendam conveniunt."
+          },
+          {
+            "role": "published_erratum",
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 353,
+            "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+            "start": 795,
+            "end": 848,
+            "clause_text_sha256": "6c229b7b6326c552f7b29003f0d4e1aeee66ed93fc3fada473bf9e943332afbb",
+            "text": "  ))    749, § 2       »     coadunati, qui, ut fidei"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WEB-751-MAIN",
+      "canon": "751",
+      "provision": "main",
+      "language": "latin",
+      "observed": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis divina et catholica credendae denegatio, aut de eadem pertinax dubitatio; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "editorial_reading": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis fide divina et catholica credendae denegatio, aut de eadem pertinax dubitatio ; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed p138, page index168",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Local provisional source correction, visually collated rendered PDF; coordinator registration pending. No physical print or legal applicability certification.",
+      "controlling_witness_latin_text": "Dicitur haeresis, pertinax, post receptum baptismum, alicuius veritatis fide divina et catholica credendae denegatio, aut de eadem pertinax dubitatio ; apostasia, fidei christianae ex toto repudiatio; schisma, subiectionis Summo Pontifici aut communionis cum Ecclesiae membris eidem subditis detrectatio.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 168,
+        "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+        "start": 371,
+        "end": 675,
+        "clause_text_sha256": "db0f4bfad5e2f674237aea4906e86a5618875a9d5a572b95a41fd287b8743605"
+      }
+    },
+    {
+      "id": "WEB-752-MAIN",
+      "canon": "752",
+      "provision": "main",
+      "language": "latin",
+      "observed": "Non quidem fidei assensus, religiosum tamen intellectus et voluntatis obsequium praestandum est doctrinae, quam sive Summus Pontifex sive Collegium Episcoporum de fide vel de moribus enuntiant, cum magisterium authenticum exercent, etsi definitivo actu eandem proclamare non intendant christifideles ergo devitare curent quae cum eadem non congruant.",
+      "editorial_reading": "Non quidem fidei assensus, religiosum tamen intellectus et voluntatis obsequium praestandum est doctrinae, quam sive Summus Pontifex sive Collegium Episcoporum de fide vel de moribus enuntiant, cum magisterium authenticum exercent, etsi definitivo actu eandem proclamare non intendant ; christifideles ergo devitare curent quae cum eadem non congruant.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed p138, page index168",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann747-755_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Local provisional source correction, visually collated rendered PDF; coordinator registration pending. No physical print or legal applicability certification.",
+      "controlling_witness_latin_text": "Non quidem fidei assensus, religiosum tamen intellectus et voluntatis obsequium praestandum est doctrinae, quam sive Summus Pontifex sive Collegium Episcoporum de fide vel de moribus enuntiant, cum magisterium authenticum exercent, etsi definitivo actu eandem proclamare non intendant ; christifideles ergo devitare curent quae cum eadem non congruant.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 168,
+        "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+        "start": 687,
+        "end": 1039,
+        "clause_text_sha256": "96205eae8792770a165b8f7394736ab93c0b38e34973ba8cdc976b9072f05a4f"
+      }
+    }
+  ]
+}

@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1157,
-    "distinct_mapped_theorems": 1127
+    "stage4_module_theorem_declarations": 1172,
+    "distinct_mapped_theorems": 1141
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -49799,7 +49799,15 @@
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
       "blocker": null,
-      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "clarified_by_supplementary_authority",
+        "latin_phrase": "prae oculis habita eiusdem sodalis irreperibilitate",
+        "english_phrase": "taking into account that the location of the religious himself or herself may be unknown",
+        "note": "The official Dicastery circular Siamo consapevoli of 8 September 2019 n.2 expressly requires both illegitimate absence and unlocatability, excluding those absent legitimately but unlocatable and those absent illegitimately but locatable. Its nn.4-7 govern the first declaration, established day a quo, continuous period and nonretroactivity. Preserve exact English witness; it cannot support an optional unlocatability reading.",
+        "supplementary_source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/COMMUNIS-italiano.pdf",
+        "supplementary_source_sha256": "7732c48be84423b494a75ca751c17b0cee7b88c09e63d0c1f4df8b6e89e83b03"
+      }
     },
     {
       "stable_id": "CIC:694:p2@archive-be259afe3e25",
@@ -49843,10 +49851,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
         "C694Declaration",
-        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "proved_theorem_declarations": [
-        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "blocker": null,
       "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
@@ -49854,7 +49864,7 @@
         "status": "interpretation_sensitive",
         "latin_phrase": "ut iuridice constet",
         "english_phrase": "juridically constituted",
-        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+        "note": "Exact English preserved; the Dicastery circular Siamo consapevoli of 8 September 2019 nn.5-6 separately discusses the first unlocatability declaration, later fact declaration and confirmation. The declaration under absence ground requires confirmation before juridical establishment, distinct from ipso facto status. Concurrent independent grounds and actual authority applicability require qualified review."
       }
     },
     {
@@ -49900,10 +49910,12 @@
       "lean_declarations": [
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "blocker": null,
       "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
@@ -49911,7 +49923,7 @@
         "status": "interpretation_sensitive",
         "latin_phrase": "ut iuridice constet",
         "english_phrase": "juridically constituted",
-        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+        "note": "Exact English preserved; the Dicastery circular Siamo consapevoli of 8 September 2019 nn.5-6 separately discusses the first unlocatability declaration, later fact declaration and confirmation. The declaration under absence ground requires confirmation before juridical establishment, distinct from ipso facto status. Concurrent independent grounds and actual authority applicability require qualified review."
       }
     },
     {
@@ -53122,6 +53134,7 @@
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
         "SecularInstituteAssociationByCanon725",
+        "SecularInstituteAssociationAuthorizedByCanon725",
         "canon725_associated_faithful_share_institute_spirit_and_mission"
       ],
       "proved_theorem_declarations": [
@@ -53171,10 +53184,13 @@
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
         "EndTemporaryIncorporationByCanon726p1",
-        "canon726p1_expired_temporary_incorporation_allows_departure_or_cause_based_exclusion"
+        "ExclusionFromBondRenewalAuthorizedByCanon726p1",
+        "canon726p1_member_free_to_leave_at_expiry",
+        "canon726p1_exclusion_from_renewal_requires_expiry_and_licensed_conditions"
       ],
       "proved_theorem_declarations": [
-        "canon726p1_expired_temporary_incorporation_allows_departure_or_cause_based_exclusion"
+        "canon726p1_member_free_to_leave_at_expiry",
+        "canon726p1_exclusion_from_renewal_requires_expiry_and_licensed_conditions"
       ],
       "blocker": null
     },
@@ -53220,6 +53236,7 @@
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
         "TemporaryDepartureIndultByCanon726p2",
+        "TemporaryDepartureIndultAuthorizedByCanon726p2",
         "canon726p2_departure_indult_requires_free_request_grave_cause_and_council_consent"
       ],
       "proved_theorem_declarations": [
@@ -53271,11 +53288,13 @@
         "PerpetualSecularDepartureByCanon727p1",
         "NonPontificalDepartureRouteByCanon727p1",
         "canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator",
-        "canon727p1_nonpontifical_departure_authority_follows_constitutions"
+        "canon727p1_nonpontifical_departure_authority_follows_constitutions",
+        "canon727p1_departure_request_requires_serious_deliberation"
       ],
       "proved_theorem_declarations": [
         "canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator",
-        "canon727p1_nonpontifical_departure_authority_follows_constitutions"
+        "canon727p1_nonpontifical_departure_authority_follows_constitutions",
+        "canon727p1_departure_request_requires_serious_deliberation"
       ],
       "blocker": null
     },
@@ -53418,12 +53437,26 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+        "C729FirstTwoAutomaticGrounds",
+        "C729OtherCause",
+        "C729SecularDismissalRoute",
+        "C729SecularDismissalRules",
+        "C729AdditionalConstitutionalDuty",
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
       ],
       "proved_theorem_declarations": [
-        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "constitutiones praeterea determinent alias causas dimissionis",
+        "english_phrase": "The constitutions may also define other causes for dismissal",
+        "note": "The unchanged Latin jussive can indicate a constitutional obligation. The registered and archive English wording permits an additional faculty. The formal model exposes the common operative conditions and the distinct affirmative constitutional-duty reading for qualified review."
+      },
+      "historical_source_scope": "The 2019 text limits the cross-reference to canon 694 paragraph 1 items 1 and 2. The original 1983 broader reference to canon 694 is absent as a distinct frozen Stage 4 version."
     },
     {
       "stable_id": "CIC:730:main@archive-be259afe3e25",
@@ -53466,13 +53499,73 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SecularToSecularTransferScopeByCanon730",
+        "SecularCrossFormTransferScopeByCanon730",
+        "SecularToSecularTransferConditionsByCanon730",
         "SecularTransferByCanon730",
-        "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates"
+        "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates",
+        "canon730_secular_to_secular_transfer_observes_specified_prescripts"
       ],
       "proved_theorem_declarations": [
-        "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates"
+        "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates",
+        "canon730_secular_to_secular_transfer_observes_specified_prescripts"
       ],
-      "blocker": null
+      "blocker": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-730-MAIN",
+        "canon": 730,
+        "provision": "main",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 164,
+          "page_text_sha256": "a4b7158caf2e1d819c6acab38247eb61b8e39756c4a502f0e1a57818e8291d96",
+          "start": 1316,
+          "end": 1579,
+          "clause_text_sha256": "7c10af8bb2cd9abcd418bc2ca7ef52d454fb5f32972e36992291697fe9923711",
+          "text": "Ut sodalis instituti saecularis ad aliud institutum saeculare transeat, serventur praescripta cann. 684, §§ 1, 2, 4 et 685; ut vero ad aliud vel ex alio instituto vitae consecratae fiat transitus, licentia requiritur Sedis Apostolicae, cuius mandatis standum est."
+        },
+        "erratum": {
+          "coordinate": "normalized_raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 353,
+          "page_text_sha256": "882846a93c935f9ecac950f4e7d771d1500e64ca2d15b1112280818a66be8799",
+          "start": 326,
+          "end": 456,
+          "clause_text_sha256": "aeac2d530a38734e5f4aaf480f538216a278ca75e6e764fe5606aa0b5d92056c",
+          "text": "730 » ut vero ad institutum religiosum vel ad societatem vitae apostolicae aut ex illis ad institutum saeculare fiat transitus, ))"
+        },
+        "original_reading": "ut vero ad aliud vel ex alio instituto vitae consecratae fiat transitus,",
+        "corrected_reading": "ut vero ad institutum religiosum vel ad societatem vitae apostolicae aut ex illis ad institutum saeculare fiat transitus,",
+        "composed_latin_text": "Ut sodalis instituti saecularis ad aliud institutum saeculare transeat, serventur praescripta cann. 684, §§ 1, 2, 4, et 685; ut vero ad institutum religiosum vel ad societatem vitae apostolicae aut ex illis ad institutum saeculare fiat transitus, licentia requiritur Sedis Apostolicae, cuius mandatis standum est.",
+        "composed_sha256": "2f7ad6b21a445c4f0b1be6228bb98d0224512ba3028c7c10bb16210a8469d9de",
+        "composition_note": "One substantive substitution of the route phrase as printed in official erratum, plus archive-only comma after 4. No word addition beyond official erratum. Pinned archive comparison identical full clause.",
+        "pinned_archive_source": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+          "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+          "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+          "coordinate": "normalized_page_text",
+          "start": 224631,
+          "end": 224944,
+          "clause_text_sha256": "2f7ad6b21a445c4f0b1be6228bb98d0224512ba3028c7c10bb16210a8469d9de",
+          "containing_canon_span": {
+            "start": 224620,
+            "end": 224945
+          }
+        },
+        "pinned_archive_latin": "Ut sodalis instituti saecularis ad aliud institutum saeculare transeat, serventur praescripta cann. 684, §§ 1, 2, 4, et 685; ut vero ad institutum religiosum vel ad societatem vitae apostolicae aut ex illis ad institutum saeculare fiat transitus, licentia requiritur Sedis Apostolicae, cuius mandatis standum est.",
+        "archive_only_punctuation_changes": [
+          {
+            "from": "4 et 685",
+            "to": "4, et 685",
+            "note": "The pinned archive includes this comma; it is not part of the AAS erratum's substantive route substitution."
+          }
+        ],
+        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Original and official appendix materially differ. Pinned archived Latin reflects corrected substantive wording and minor comma after 4. Distinct pre-erratum witness and legal effect/application not certified."
+      }
     },
     {
       "stable_id": "CIC:731:p1@archive-be259afe3e25",
@@ -53613,11 +53706,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "Canon732OrdinarilyReferencedNorm",
+        "Canon732CounselSocietyReferencedNorm",
         "ConsecratedLifeNormsByCanon732",
-        "canon732_consecrated_life_norms_preserve_society_nature"
+        "canon732_consecrated_life_norms_preserve_society_nature",
+        "canon732_counsel_bond_societies_observe_additional_referenced_norms"
       ],
       "proved_theorem_declarations": [
-        "canon732_consecrated_life_norms_preserve_society_nature"
+        "canon732_consecrated_life_norms_preserve_society_nature",
+        "canon732_counsel_bond_societies_observe_additional_referenced_norms"
       ],
       "blocker": null
     },
@@ -53663,10 +53760,13 @@
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
         "SocietyHouseByCanon733p1",
-        "society_house_requires_written_diocesan_consent"
+        "SocietyHouseErectionAuthorizedByCanon733p1",
+        "society_house_requires_written_diocesan_consent",
+        "canon733p1_suppression_consideration_requires_bishop_consultation"
       ],
       "proved_theorem_declarations": [
-        "society_house_requires_written_diocesan_consent"
+        "society_house_requires_written_diocesan_consent",
+        "canon733p1_suppression_consideration_requires_bishop_consultation"
       ],
       "blocker": null
     },
@@ -53760,6 +53860,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "Canon734GovernanceReferencedNorm",
         "SocietyGovernanceByCanon734",
         "canon734_society_constitutions_set_governance_under_applicable_norms"
       ],
@@ -53809,6 +53910,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyFormationByCanon735p1",
         "SocietyAdmissionAndFormationByCanon735p1",
         "canon735p1_proper_law_sets_admission_probation_incorporation_and_formation"
       ],
@@ -53858,6 +53960,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyAdmissionCaseByCanon735p2",
         "SocietyAdmissionConditionsByCanon735p2",
         "canon735p2_society_admission_observes_canon642_to_645_conditions"
       ],
@@ -54103,11 +54206,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
-        "SocietyAuthorityByCanon738",
-        "society_member_has_separate_internal_and_external_authority_lines"
+        "SocietyInternalAuthorityCaseByCanon738p1",
+        "SocietyInternalAuthorityByCanon738p1",
+        "canon738p1_internal_society_matters_follow_proper_moderator"
       ],
       "proved_theorem_declarations": [
-        "society_member_has_separate_internal_and_external_authority_lines"
+        "canon738p1_internal_society_matters_follow_proper_moderator"
       ],
       "blocker": null
     },
@@ -54152,11 +54256,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
-        "SocietyAuthorityByCanon738",
-        "society_member_has_separate_internal_and_external_authority_lines"
+        "Canon738p2ReferencedNorm",
+        "SocietyExternalAuthorityCaseByCanon738p2",
+        "SocietyExternalAuthorityByCanon738p2",
+        "canon738p2_public_worship_and_apostolic_work_follow_diocesan_bishop"
       ],
       "proved_theorem_declarations": [
-        "society_member_has_separate_internal_and_external_authority_lines"
+        "canon738p2_public_worship_and_apostolic_work_follow_diocesan_bishop"
       ],
       "blocker": null
     },
@@ -54299,6 +54405,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyCommonLifeByCanon740",
         "SocietyResidenceByCanon740",
         "canon740_members_observe_properly_governed_common_residence"
       ],
@@ -54348,11 +54455,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyGoodsCapacityByCanon741p1",
+        "SocietyPersonalityByCanon741p1",
         "SocietyJuridicPersonGoodsByCanon741p1",
-        "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception"
+        "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception",
+        "canon741p1_juridic_entities_have_conditioned_goods_capacity"
       ],
       "proved_theorem_declarations": [
-        "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception"
+        "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception",
+        "canon741p1_juridic_entities_have_conditioned_goods_capacity"
       ],
       "blocker": null
     },
@@ -54397,11 +54508,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyGoodsByCanon741p2",
         "SocietyMemberGoodsByCanon741p2",
-        "canon741p2_goods_received_on_society_behalf_accrue_to_society"
+        "canon741p2_goods_received_on_society_behalf_accrue_to_society",
+        "canon741p2_member_goods_capacity_is_subject_to_proper_law"
       ],
       "proved_theorem_declarations": [
-        "canon741p2_goods_received_on_society_behalf_accrue_to_society"
+        "canon741p2_goods_received_on_society_behalf_accrue_to_society",
+        "canon741p2_member_goods_capacity_is_subject_to_proper_law"
       ],
       "blocker": null
     },
@@ -54495,6 +54609,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyDepartureAuthorityByCanon743",
+        "SocietyDepartureCanon693PreservedByCanon743",
+        "SocietyDepartureEffectsByCanon743",
         "SocietyDefinitiveDepartureByCanon743",
         "canon743_departure_indult_ends_incorporation_effects_with_clerical_reservation"
       ],
@@ -54544,11 +54661,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyTransferPermissionAuthorityByCanon744p1",
+        "SocietyTransferInterimByCanon744p1",
+        "SocietyTransferEffectsByCanon744p1",
         "SocietyTransferByCanon744p1",
-        "canon744p1_transfer_suspends_society_rights_but_preserves_return_route"
+        "canon744p1_transfer_suspends_society_rights_but_preserves_return_route",
+        "canon744p1_actual_transfer_requires_supreme_moderator_permission_and_own_council"
       ],
       "proved_theorem_declarations": [
-        "canon744p1_transfer_suspends_society_rights_but_preserves_return_route"
+        "canon744p1_transfer_suspends_society_rights_but_preserves_return_route",
+        "canon744p1_actual_transfer_requires_supreme_moderator_permission_and_own_council"
       ],
       "blocker": null
     },
@@ -54593,6 +54715,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyCrossFormTransferScopeByCanon744p2",
         "SocietyTransferByCanon744p2",
         "canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates"
       ],
@@ -54642,11 +54765,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
       "lean_declarations": [
+        "SocietyOutOfSocietyIndultDurationByCanon745",
+        "SocietyOutOfSocietyIndultAuthorizedByCanon745",
+        "SocietyOutOfSocietyIndultEffectsByCanon745",
         "SocietyExclaustrationByCanon745",
-        "canon745_out_of_society_indult_limits_duration_and_preserves_care"
+        "canon745_out_of_society_indult_limits_duration_and_preserves_care",
+        "canon745_actual_grant_requires_supreme_moderator_own_council_and_duration"
       ],
       "proved_theorem_declarations": [
-        "canon745_out_of_society_indult_limits_duration_and_preserves_care"
+        "canon745_out_of_society_indult_limits_duration_and_preserves_care",
+        "canon745_actual_grant_requires_supreme_moderator_own_council_and_duration"
       ],
       "blocker": null
     },
@@ -54695,17 +54823,22 @@
         "Canon746Treatment",
         "Canon746Adaptation",
         "Canon746RequirementAt",
+        "Canon746AdaptedCanon694AbsenceScope",
+        "Canon746AdaptedCanon694Case",
+        "Canon746AdaptedCanon694Rules",
         "SocietyDismissalByCanon746",
         "canon746_retained_defense_requires_observed_defense",
         "canon746_adapted_recoursal_route_requires_observance",
         "canon746_missing_retained_defense_blocks_compliant_dismissal",
-        "canon746_all_referenced_norms_have_conditional_observance"
+        "canon746_all_referenced_norms_have_conditional_observance",
+        "canon746_adapted_absence_ground_reuses_canon694_conditions"
       ],
       "proved_theorem_declarations": [
         "canon746_retained_defense_requires_observed_defense",
         "canon746_adapted_recoursal_route_requires_observance",
         "canon746_missing_retained_defense_blocks_compliant_dismissal",
-        "canon746_all_referenced_norms_have_conditional_observance"
+        "canon746_all_referenced_norms_have_conditional_observance",
+        "canon746_adapted_absence_ground_reuses_canon694_conditions"
       ],
       "blocker": null,
       "source_editorial_annotation": "Pinned Latin page includes a parenthetical Italian editorial marker after the canon sentence; the mathematical model covers the Latin canon sentence and keeps the raw source span unchanged.",
@@ -55552,9 +55685,11 @@
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
         "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
         "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
@@ -55562,7 +55697,9 @@
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "substantive_theorem_declarations": [
         "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
@@ -55570,15 +55707,19 @@
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "blocker": null,
       "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
       "translation_semantic_discrepancy": {
-        "status": "interpretation_sensitive",
-        "latin_phrase": "ut iuridice constet",
-        "english_phrase": "juridically constituted",
-        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+        "status": "clarified_by_supplementary_authority",
+        "latin_phrase": "prae oculis habita eiusdem sodalis irreperibilitate",
+        "english_phrase": "taking into account that the location of the religious himself or herself may be unknown",
+        "note": "The official Dicastery circular Siamo consapevoli of 8 September 2019 n.2 expressly requires both illegitimate absence and unlocatability, excluding those absent legitimately but unlocatable and those absent illegitimately but locatable. Its nn.4-7 govern the first declaration, established day a quo, continuous period and nonretroactivity. Preserve exact English witness; it cannot support an optional unlocatability reading.",
+        "supplementary_source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/COMMUNIS-italiano.pdf",
+        "supplementary_source_sha256": "7732c48be84423b494a75ca751c17b0cee7b88c09e63d0c1f4df8b6e89e83b03"
       }
     },
     {
@@ -55807,7 +55948,15 @@
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
       "blocker": null,
-      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "clarified_by_supplementary_authority",
+        "latin_phrase": "prae oculis habita eiusdem sodalis irreperibilitate",
+        "english_phrase": "taking into account that the location of the religious himself or herself may be unknown",
+        "note": "The official Dicastery circular Siamo consapevoli of 8 September 2019 n.2 expressly requires both illegitimate absence and unlocatability, excluding those absent legitimately but unlocatable and those absent illegitimately but locatable. Its nn.4-7 govern the first declaration, established day a quo, continuous period and nonretroactivity. Preserve exact English witness; it cannot support an optional unlocatability reading.",
+        "supplementary_source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/COMMUNIS-italiano.pdf",
+        "supplementary_source_sha256": "7732c48be84423b494a75ca751c17b0cee7b88c09e63d0c1f4df8b6e89e83b03"
+      }
     },
     {
       "canon": 694,
@@ -55855,13 +56004,16 @@
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
         "C694Declaration",
-        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "proved_theorem_declarations": [
-        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "substantive_theorem_declarations": [
-        "canon694p2_declaration_includes_superior_council_and_collected_proofs"
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "blocker": null,
       "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
@@ -55869,7 +56021,7 @@
         "status": "interpretation_sensitive",
         "latin_phrase": "ut iuridice constet",
         "english_phrase": "juridically constituted",
-        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+        "note": "Exact English preserved; the Dicastery circular Siamo consapevoli of 8 September 2019 nn.5-6 separately discusses the first unlocatability declaration, later fact declaration and confirmation. The declaration under absence ground requires confirmation before juridical establishment, distinct from ipso facto status. Concurrent independent grounds and actual authority applicability require qualified review."
       }
     },
     {
@@ -55919,13 +56071,16 @@
       "lean_declarations": [
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "substantive_theorem_declarations": [
-        "canon694p3_confirmation_route_depends_on_institute_right"
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "blocker": null,
       "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
@@ -55933,7 +56088,7 @@
         "status": "interpretation_sensitive",
         "latin_phrase": "ut iuridice constet",
         "english_phrase": "juridically constituted",
-        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+        "note": "Exact English preserved; the Dicastery circular Siamo consapevoli of 8 September 2019 nn.5-6 separately discusses the first unlocatability declaration, later fact declaration and confirmation. The declaration under absence ground requires confirmation before juridical establishment, distinct from ipso facto status. Concurrent independent grounds and actual authority applicability require qualified review."
       }
     },
     {
@@ -55984,15 +56139,30 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+        "C729FirstTwoAutomaticGrounds",
+        "C729OtherCause",
+        "C729SecularDismissalRoute",
+        "C729SecularDismissalRules",
+        "C729AdditionalConstitutionalDuty",
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
       ],
       "proved_theorem_declarations": [
-        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
       ],
       "substantive_theorem_declarations": [
-        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "constitutiones praeterea determinent alias causas dimissionis",
+        "english_phrase": "The constitutions may also define other causes for dismissal",
+        "note": "The unchanged Latin jussive can indicate a constitutional obligation. The registered and archive English wording permits an additional faculty. The formal model exposes the common operative conditions and the distinct affirmative constitutional-duty reading for qualified review."
+      },
+      "historical_source_scope": "The 2019 text limits the cross-reference to canon 694 paragraph 1 items 1 and 2. The original 1983 broader reference to canon 694 is absent as a distinct frozen Stage 4 version."
     },
     {
       "canon": 535,

@@ -1,0 +1,19 @@
+{
+  "worker": 2,
+  "batch": 5,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/ReligiousDismissal.lean",
+    "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
+    "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
+    "CanonLaw/Stage4/TeachingAuthority.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [],
+  "declarations_inspected": 745,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

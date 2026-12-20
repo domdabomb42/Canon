@@ -295,7 +295,8 @@ def source_ref(row: dict, roster: dict) -> dict:
         "english_url": None if row.get("english_language_status") == "translation_unavailable"
                        else translation.get("source_url") or roster.get("english_url"),
         "english_sha256": translation.get("source_sha256"),
-        "english_text_sha256": translation.get("clause_text_sha256"),
+        "english_text_sha256": (translation.get("clause_text_sha256")
+                                or translation.get("text_sha256")),
         "version_track": row.get("version_track", "reconciled_archive_witness"),
     }
 
@@ -457,6 +458,7 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
     coordinate = supplied.get("coordinate")
     if coordinate not in {"normalized_pdf_page_text", "normalized_pymupdf_page_text",
                           "normalized_concatenated_page_text", "raw_PyMuPDF_page_text",
+                          "raw_sorted_PyMuPDF_page_text", "normalized_raw_sorted_PyMuPDF_page_text",
                           "normalized_pdf_page_text_slices"}:
         return None, None
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
@@ -480,13 +482,15 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
         if not verify_pdf_slices(supplied, latin, path):
             return None, "pinned_pdf_clause_slices_mismatch"
         extracted = latin
-    elif coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text", "raw_PyMuPDF_page_text"}:
+    elif coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text", "raw_PyMuPDF_page_text",
+                        "raw_sorted_PyMuPDF_page_text", "normalized_raw_sorted_PyMuPDF_page_text"}:
         page_index = supplied.get("page_zero_based")
         if not isinstance(page_index, int) or not 0 <= page_index < len(pdf):
             return None, "pinned_pdf_page_coordinate_invalid"
         from book6_1983_witnesses import normalize_fragment
-        page_text = pdf[page_index].get_text()
-        if coordinate != "raw_PyMuPDF_page_text":
+        sorted_page = coordinate in {"raw_sorted_PyMuPDF_page_text", "normalized_raw_sorted_PyMuPDF_page_text"}
+        page_text = pdf[page_index].get_text(sort=sorted_page)
+        if coordinate not in {"raw_PyMuPDF_page_text", "raw_sorted_PyMuPDF_page_text"}:
             page_text = normalize_fragment(page_text)
         if hashlib.sha256(page_text.encode("utf-8")).hexdigest() != supplied.get("page_text_sha256"):
             return None, "pinned_pdf_page_text_hash_mismatch"
@@ -517,7 +521,8 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
             "exact_clause_span_verified_in_locked_pdf")
 
 
-def verify_official_erratum(record: dict, canon: int, clause: str, latin: str) -> bool:
+def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
+                            source_witness: dict | None = None) -> bool:
     """Verify both original publication and erratum without changing the archive identity."""
     registry = load(ROOT / "data/source_corrections.json").get("official_errata_witnesses", [])
     if record not in registry or record.get("canon") != canon or record.get("provision") != clause:
@@ -530,8 +535,26 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str) -
     # The AAS typesetting can leave a space before punctuation that the
     # pinned web edition collapses. Exact source slices remain checked below.
     punctuation = lambda text: re.sub(r" +(?=[;:,])", "", normalize_source_text(text))
-    if punctuation(original["text"].replace(old, new, 1)) != punctuation(latin):
+    composed = original["text"].replace(old, new, 1)
+    for change in record.get("archive_only_punctuation_changes", []):
+        before, after = change.get("from"), change.get("to")
+        if (not isinstance(before, str) or not isinstance(after, str) or not before
+                or composed.count(before) != 1
+                or re.sub(r"[^\w]", "", before) != re.sub(r"[^\w]", "", after)):
+            return False
+        composed = composed.replace(before, after, 1)
+    expected_composition = record.get("composed_latin_text")
+    if expected_composition is not None and composed != expected_composition:
         return False
+    if punctuation(composed) != punctuation(latin):
+        return False
+    archive = record.get("pinned_archive_source")
+    if archive:
+        if not source_witness:
+            return False
+        for key in ("source_url", "source_sha256", "coordinate", "start", "end", "clause_text_sha256"):
+            if archive.get(key) != source_witness.get(key):
+                return False
     for coordinates in (original, erratum):
         witness = {**coordinates, "source_url": record["source_url"], "source_sha256": record["source_sha256"]}
         checked, _ = exact_other_pdf_witness({"source_witness": witness}, coordinates["text"])
@@ -874,7 +897,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
     erratum = row.get("official_erratum_witness")
-    erratum_verified = bool(erratum and witness and verify_official_erratum(erratum, roster["canon"], clause, latin))
+    erratum_verified = bool(erratum and witness and
+                            verify_official_erratum(erratum, roster["canon"], clause, latin, witness))
     if erratum:
         issues.append("official_erratum_applicability_review_pending" if erratum_verified
                       else "official_erratum_witness_verification_pending")
@@ -949,7 +973,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
             ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule", "replacement_from", "replacement_to")
             if key in witness} if has_exact_source_coordinates(witness) else None),
         "translation_span": ({key: row["translation_witness"][key] for key in
-            ("coordinate", "start", "end", "containing_canon_span")
+            ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
             if key in row["translation_witness"]}
             if row.get("translation_witness") else None),
         "legislative_version": row.get("source_version"),

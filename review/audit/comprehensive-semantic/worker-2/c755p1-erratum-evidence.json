@@ -1,0 +1,19 @@
+{
+  "original_page_index": 168,
+  "original_page_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
+  "original_span": [
+    1726,
+    1967
+  ],
+  "original_text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos ad quam promovendam Ecclesia ex voluntate Christi tenetur.",
+  "original_sha256": "1e9ff0e2186da58763c13c058acd789e354309dca14fa5a613eccbfa5f14122e",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1019,
+    1061
+  ],
+  "erratum_text": "755, § 1        »     christianos, ad quam",
+  "erratum_sha256": "db2dd6e2a58b443e872bb49e7394605d2e33e649ac17bdb4db25ac3d6d0d8d2f",
+  "composed": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos, ad quam promovendam Ecclesia ex voluntate Christi tenetur.",
+  "composed_sha256": "19a3fb5dbfc4ca4c07253420866872b8fb90002cfdd1dc7272c0c1b58c3fdf56"
+}

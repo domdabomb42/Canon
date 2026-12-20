@@ -1,0 +1,757 @@
+{
+  "batch": 5,
+  "coverage_rows": 1283,
+  "assessed_rows": 50,
+  "source_link_mappings": 208,
+  "alternate_source_rows_verified": 4,
+  "primary_checks": [
+    {
+      "stable_id": "CIC:725:main@archive-be259afe3e25",
+      "declarations": [
+        "SecularInstituteAssociationByCanon725",
+        "SecularInstituteAssociationAuthorizedByCanon725",
+        "canon725_associated_faithful_share_institute_spirit_and_mission"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:726:p1@archive-be259afe3e25",
+      "declarations": [
+        "EndTemporaryIncorporationByCanon726p1",
+        "ExclusionFromBondRenewalAuthorizedByCanon726p1",
+        "canon726p1_member_free_to_leave_at_expiry",
+        "canon726p1_exclusion_from_renewal_requires_expiry_and_licensed_conditions"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:726:p2@archive-be259afe3e25",
+      "declarations": [
+        "TemporaryDepartureIndultByCanon726p2",
+        "TemporaryDepartureIndultAuthorizedByCanon726p2",
+        "canon726p2_departure_indult_requires_free_request_grave_cause_and_council_consent"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:727:p1@archive-be259afe3e25",
+      "declarations": [
+        "PerpetualSecularDepartureByCanon727p1",
+        "NonPontificalDepartureRouteByCanon727p1",
+        "canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator",
+        "canon727p1_nonpontifical_departure_authority_follows_constitutions",
+        "canon727p1_departure_request_requires_serious_deliberation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:727:p2@archive-be259afe3e25",
+      "declarations": [
+        "ClericalDepartureCrossReferenceByCanon727p2",
+        "canon727p2_institute_incardinated_cleric_observes_canon693"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:728:main@archive-be259afe3e25",
+      "declarations": [
+        "LegitimateDepartureEffectsByCanon728",
+        "canon728_legitimate_departure_indult_ends_incorporation_rights_and_obligations"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:729:main@CIC:729:whole:communis_vita_2019",
+      "declarations": [
+        "C729FirstTwoAutomaticGrounds",
+        "C729OtherCause",
+        "C729SecularDismissalRoute",
+        "C729SecularDismissalRules",
+        "C729AdditionalConstitutionalDuty",
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified"
+    },
+    {
+      "stable_id": "CIC:729:main@archive-be259afe3e25",
+      "declarations": [
+        "C729FirstTwoAutomaticGrounds",
+        "C729OtherCause",
+        "C729SecularDismissalRoute",
+        "C729SecularDismissalRules",
+        "C729AdditionalConstitutionalDuty",
+        "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions",
+        "canon729_dismissal_applies_canon701_effects"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:730:main@archive-be259afe3e25",
+      "declarations": [
+        "SecularToSecularTransferScopeByCanon730",
+        "SecularCrossFormTransferScopeByCanon730",
+        "SecularToSecularTransferConditionsByCanon730",
+        "SecularTransferByCanon730",
+        "canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates",
+        "canon730_secular_to_secular_transfer_observes_specified_prescripts"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:731:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyCharacterByCanon731",
+        "society_of_apostolic_life_is_not_defined_by_religious_vows"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:731:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyCounselBondByCanon731p2",
+        "canon731p2_society_counsels_are_assumed_by_constitutional_bond"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:732:main@archive-be259afe3e25",
+      "declarations": [
+        "Canon732OrdinarilyReferencedNorm",
+        "Canon732CounselSocietyReferencedNorm",
+        "ConsecratedLifeNormsByCanon732",
+        "canon732_consecrated_life_norms_preserve_society_nature",
+        "canon732_counsel_bond_societies_observe_additional_referenced_norms"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:733:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyHouseByCanon733p1",
+        "SocietyHouseErectionAuthorizedByCanon733p1",
+        "society_house_requires_written_diocesan_consent",
+        "canon733p1_suppression_consideration_requires_bishop_consultation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:733:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyOratoryRightByCanon733p2",
+        "canon733p2_house_consent_entails_oratory_and_eucharistic_use"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:734:main@archive-be259afe3e25",
+      "declarations": [
+        "Canon734GovernanceReferencedNorm",
+        "SocietyGovernanceByCanon734",
+        "canon734_society_constitutions_set_governance_under_applicable_norms"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:735:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyFormationByCanon735p1",
+        "SocietyAdmissionAndFormationByCanon735p1",
+        "canon735p1_proper_law_sets_admission_probation_incorporation_and_formation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:735:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyAdmissionCaseByCanon735p2",
+        "SocietyAdmissionConditionsByCanon735p2",
+        "canon735p2_society_admission_observes_canon642_to_645_conditions"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:735:p3@archive-be259afe3e25",
+      "declarations": [
+        "SocietyFormationProgramByCanon735p3",
+        "canon735p3_formation_tracks_society_purpose_and_prepares_for_mission"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:736:p1@archive-be259afe3e25",
+      "declarations": [
+        "ClericalSocietyIncardinationByCanon736p1",
+        "clerical_society_members_are_incardinated_unless_constitutions_provide_otherwise"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:736:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyClericStudyByCanon736p2",
+        "canon736p2_secular_cleric_studies_and_orders_norms_apply"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:737:main@archive-be259afe3e25",
+      "declarations": [
+        "SocietyIncorporationByCanon737",
+        "canon737_incorporation_assigns_member_rights_and_society_care"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:738:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyInternalAuthorityCaseByCanon738p1",
+        "SocietyInternalAuthorityByCanon738p1",
+        "canon738p1_internal_society_matters_follow_proper_moderator"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:738:p2@archive-be259afe3e25",
+      "declarations": [
+        "Canon738p2ReferencedNorm",
+        "SocietyExternalAuthorityCaseByCanon738p2",
+        "SocietyExternalAuthorityByCanon738p2",
+        "canon738p2_public_worship_and_apostolic_work_follow_diocesan_bishop"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:738:p3@archive-be259afe3e25",
+      "declarations": [
+        "DiocesanIncardinateRelationByCanon738p3",
+        "canon738p3_diocesan_incardination_relation_is_defined_by_proper_instrument"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:739:main@archive-be259afe3e25",
+      "declarations": [
+        "CommonClericalObligationsByCanon739",
+        "canon739_common_clerical_obligations_apply_unless_contextual_exception"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:740:main@archive-be259afe3e25",
+      "declarations": [
+        "SocietyCommonLifeByCanon740",
+        "SocietyResidenceByCanon740",
+        "canon740_members_observe_properly_governed_common_residence"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:741:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyGoodsCapacityByCanon741p1",
+        "SocietyPersonalityByCanon741p1",
+        "SocietyJuridicPersonGoodsByCanon741p1",
+        "canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception",
+        "canon741p1_juridic_entities_have_conditioned_goods_capacity"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:741:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyGoodsByCanon741p2",
+        "SocietyMemberGoodsByCanon741p2",
+        "canon741p2_goods_received_on_society_behalf_accrue_to_society",
+        "canon741p2_member_goods_capacity_is_subject_to_proper_law"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:742:main@archive-be259afe3e25",
+      "declarations": [
+        "SocietyDepartureByCanon742",
+        "canon742_departure_and_dismissal_of_nondefinitive_member_follow_constitutions"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:743:main@archive-be259afe3e25",
+      "declarations": [
+        "SocietyDepartureAuthorityByCanon743",
+        "SocietyDepartureCanon693PreservedByCanon743",
+        "SocietyDepartureEffectsByCanon743",
+        "SocietyDefinitiveDepartureByCanon743",
+        "canon743_departure_indult_ends_incorporation_effects_with_clerical_reservation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:744:p1@archive-be259afe3e25",
+      "declarations": [
+        "SocietyTransferPermissionAuthorityByCanon744p1",
+        "SocietyTransferInterimByCanon744p1",
+        "SocietyTransferEffectsByCanon744p1",
+        "SocietyTransferByCanon744p1",
+        "canon744p1_transfer_suspends_society_rights_but_preserves_return_route",
+        "canon744p1_actual_transfer_requires_supreme_moderator_permission_and_own_council"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:744:p2@archive-be259afe3e25",
+      "declarations": [
+        "SocietyCrossFormTransferScopeByCanon744p2",
+        "SocietyTransferByCanon744p2",
+        "canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:745:main@archive-be259afe3e25",
+      "declarations": [
+        "SocietyOutOfSocietyIndultDurationByCanon745",
+        "SocietyOutOfSocietyIndultAuthorizedByCanon745",
+        "SocietyOutOfSocietyIndultEffectsByCanon745",
+        "SocietyExclaustrationByCanon745",
+        "canon745_out_of_society_indult_limits_duration_and_preserves_care",
+        "canon745_actual_grant_requires_supreme_moderator_own_council_and_duration"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:746:main@archive-be259afe3e25",
+      "declarations": [
+        "Canon746ReferencedNorm",
+        "Canon746Treatment",
+        "Canon746Adaptation",
+        "Canon746RequirementAt",
+        "Canon746AdaptedCanon694AbsenceScope",
+        "Canon746AdaptedCanon694Case",
+        "Canon746AdaptedCanon694Rules",
+        "SocietyDismissalByCanon746",
+        "canon746_retained_defense_requires_observed_defense",
+        "canon746_adapted_recoursal_route_requires_observance",
+        "canon746_missing_retained_defense_blocks_compliant_dismissal",
+        "canon746_all_referenced_norms_have_conditional_observance",
+        "canon746_adapted_absence_ground_reuses_canon694_conditions"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:747:p1@archive-9184880a33a2",
+      "declarations": [
+        "ExerciseTeachingRight",
+        "canon747_right_is_independent_of_civil_authorization",
+        "canon747p1_church_has_duty_and_innate_right_to_preach_to_every_people"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:747:p2@archive-9184880a33a2",
+      "declarations": [
+        "HumanAffairsJudgmentAuthorizedByCanon747p2",
+        "HumanAffairsJudgmentWithinCanon747",
+        "human_affairs_judgment_has_stated_limiting_condition",
+        "canon747p2_moral_teaching_competence_extends_to_every_time_and_place"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:748:p1@archive-9184880a33a2",
+      "declarations": [
+        "TruthSeekingDutyByCanon748p1",
+        "KnownTruthObligationAndRightByCanon748p1",
+        "canon748p1_person_is_bound_to_seek_truth_about_god_and_church",
+        "canon748p1_known_truth_entails_divine_law_obligation_and_right"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:748:p2@archive-9184880a33a2",
+      "declarations": [
+        "CoercionProhibitedByCanon748",
+        "no_actor_is_permitted_to_coerce_faith_against_conscience"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:749:p1@archive-9184880a33a2",
+      "declarations": [
+        "PapalInfallibilityGate",
+        "PapalTeachingInfallibilityByCanon749p1",
+        "papal_gate_requires_definitive_universal_faith_or_morals",
+        "canon749p1_papal_definitive_act_in_scope_exercises_magisterial_infallibility"
+      ],
+      "source_correction_id": "WEB-749-P1",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:749:p2@archive-9184880a33a2",
+      "declarations": [
+        "CouncilInfallibilityGateByCanon749p2",
+        "DispersedCollegeInfallibilityGateByCanon749p2",
+        "CollegeInfallibilityGate",
+        "CollegeTeachingInfallibilityByCanon749p2",
+        "canon749p2_dispersed_college_requires_communion_and_authentic_joint_teaching",
+        "canon749p2_college_teaching_in_either_route_exercises_infallibility"
+      ],
+      "source_correction_id": "WEB-749-P2",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:749:p3@archive-9184880a33a2",
+      "declarations": [
+        "ManifestDefinition",
+        "InfallibleDefinitionRecognitionByCanon749p3",
+        "infallibility_not_established_without_manifest_definition"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:750:p1@CIC:750:whole:ad_tuendam_fidem_1998",
+      "declarations": [
+        "RevealedDoctrineByCanon750p1",
+        "OrdinaryUniversalProposalManifestationByCanon750p1",
+        "RevealedDoctrineBeliefObligationByCanon750p1",
+        "AvoidContraryRevealedDoctrine",
+        "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
+        "contrary_revealed_doctrine_must_be_avoided"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_source_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:750:p1@archive-9184880a33a2",
+      "declarations": [
+        "RevealedDoctrineByCanon750p1",
+        "OrdinaryUniversalProposalManifestationByCanon750p1",
+        "RevealedDoctrineBeliefObligationByCanon750p1",
+        "AvoidContraryRevealedDoctrine",
+        "revealed_doctrine_requires_deposit_and_magisterial_proposal",
+        "ordinary_universal_proposal_is_tied_to_common_adherence",
+        "canon750p1_revealed_doctrine_is_to_be_believed_with_divine_and_catholic_faith",
+        "contrary_revealed_doctrine_must_be_avoided"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:750:p2@CIC:750:whole:ad_tuendam_fidem_1998",
+      "declarations": [
+        "DefinitiveTeachingScopeByCanon750p2",
+        "DefinitiveTeachingObligationByCanon750p2",
+        "definitive_teaching_requires_firm_assent",
+        "DefinitiveRejectionByCanon750p2",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_source_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:750:p2@archive-9184880a33a2",
+      "declarations": [
+        "DefinitiveTeachingScopeByCanon750p2",
+        "DefinitiveTeachingObligationByCanon750p2",
+        "definitive_teaching_requires_firm_assent",
+        "DefinitiveRejectionByCanon750p2",
+        "definitive_rejection_is_classified_as_opposed_to_doctrine"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:751:main@archive-9184880a33a2",
+      "declarations": [
+        "HeresyElementsByCanon751",
+        "heresy_model_requires_baptism_and_pertinacity",
+        "simple_error_alone_does_not_satisfy_modeled_heresy",
+        "ApostasyElementsByCanon751",
+        "SchismElementsByCanon751",
+        "canon751_schism_has_either_refusal_route"
+      ],
+      "source_correction_id": "WEB-751-MAIN",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:752:main@archive-9184880a33a2",
+      "declarations": [
+        "NondefinitiveTeachingScopeByCanon752",
+        "ResponseByCanon752",
+        "nondefinitive_teaching_requires_religious_submission",
+        "AvoidDisagreeingPropositionsByCanon752",
+        "canon752_faithful_bound_to_take_care_to_avoid_disagreement",
+        "authentic_nondefinitive_teaching_is_distinguished_from_faith_assent"
+      ],
+      "source_correction_id": "WEB-752-MAIN",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:753:main@archive-9184880a33a2",
+      "declarations": [
+        "EpiscopalMagisterialOffice",
+        "EpiscopalAuthenticTeachingByCanon753",
+        "EpiscopalSubmissionByCanon753",
+        "episcopal_magisterium_model_requires_communion",
+        "canon753_authentic_magisterium_entails_religious_submission"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:754:main@archive-9184880a33a2",
+      "declarations": [
+        "DoctrinalInstrumentScopeByCanon754",
+        "ObservesCanon754",
+        "SpecialObservationDutyByCanon754",
+        "faithful_must_observe_competent_doctrinal_decrees",
+        "canon754_scope_does_not_extend_to_unidentified_acts",
+        "canon754_special_observation_duty_for_pontiff_or_college"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:755:p1@archive-9184880a33a2",
+      "declarations": [
+        "EcumenicalDirectionByCanon755p1",
+        "EcumenicalPurposeByCanon755p1",
+        "canon755p1_primary_direction_is_charged_to_college_and_apostolic_see",
+        "canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    }
+  ],
+  "retrospective_checks": [
+    {
+      "stable_id": "CIC:665:p1@archive-be259afe3e25",
+      "declarations": [
+        "CommonResidenceByCanon665p1",
+        "religious_common_residence_requires_house_or_permission",
+        "LongAbsenceDurationConditionByCanon665p1",
+        "LongAbsenceAuthorizationByCanon665p1",
+        "OwnHouseAbsenceAuthorizedByCanon665p1",
+        "canon665p1_lengthy_absence_requires_grant_and_authorization"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694Case",
+        "C694MarriageGround",
+        "C694AbsenceGround",
+        "C694AutomaticGround",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+        "C694Declaration",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_whole_witness_slices_and_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694AutomaticGround",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1@archive-be259afe3e25",
+      "declarations": [
+        "C694AutomaticGround",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i1@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
+      "declarations": [
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i2@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694MarriageGround",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
+      "declarations": [
+        "C694MarriageGround",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i3@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694AbsenceGround",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
+      "declarations": [
+        "C694AbsenceGround",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p2@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694Declaration",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p2@archive-be259afe3e25",
+      "declarations": [
+        "C694Declaration",
+        "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p3@CIC:694:whole:communis_vita_2019",
+      "declarations": [
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified"
+    },
+    {
+      "stable_id": "CIC:694:p3@archive-be259afe3e25",
+      "declarations": [
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
+        "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    }
+  ],
+  "supplementary_proposal_source_checks": [
+    {
+      "file": "c694-c746-siamo-consapevoli-source-evidence.json",
+      "slices": 9,
+      "verified": true
+    },
+    {
+      "file": "c745-c746-vincentiana-2025-evidence.json",
+      "slices": 3,
+      "verified": true
+    },
+    {
+      "file": "c665-fedelta-perseveranza-evidence.json",
+      "slices": 2,
+      "verified": true
+    },
+    {
+      "file": "c753-apostolos-suos-evidence.json",
+      "slices": 4,
+      "verified": true
+    },
+    {
+      "file": "c749p3-erratum-evidence.json",
+      "slices": 2,
+      "verified": true
+    },
+    {
+      "file": "c755p1-erratum-evidence.json",
+      "slices": 2,
+      "verified": true
+    },
+    {
+      "file": "c730-erratum-evidence.json",
+      "slices": 2,
+      "verified": true
+    }
+  ],
+  "issues": []
+}

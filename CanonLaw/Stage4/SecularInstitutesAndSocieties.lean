@@ -1,6 +1,8 @@
 import CanonLaw.Stage4.ConsecratedLife
 import CanonLaw.Stage4.ReligiousFormationAndProfession
 import CanonLaw.Stage4.ReligiousSeparation
+import CanonLaw.Stage4.ReligiousDismissal
+import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
 import CanonLaw.Stage4.JuridicPersons
 
 /-! Book II, cc.710-730 and 731-746. Secular institutes preserve members'
@@ -207,75 +209,160 @@ theorem temporary_incorporation_in_secular_institute_has_five_year_minimum
     f.firstIncorporationTermAccordingToConstitutions ∧ f.temporaryIncorporationAtLeastFiveYears := h first
 
 structure SocietyOfApostolicLife where
-  pursuesApostolicPurpose : Prop
-  commonLife : Prop
+  societyResemblesInstitutesOfConsecratedLife : Prop
+  pursuesApostolicPurposeProperToSociety : Prop
+  fraternalLifeInCommonAccordingToSocietysProperWay : Prop
+  strivesForPerfectionOfCharityThroughObservanceOfConstitutions : Prop
   withoutReligiousVows : Prop
   constitutionsMaySpecifyOtherBond : Prop
   competentSocietyAuthority : Prop
-  diocesanBishopWrittenConsent : Prop
+  diocesanBishopPriorWrittenConsent : Prop
   houseErected : Prop
   localCommunityEstablished : Prop
-  properLawGovernsAdmissionAndFormation : Prop
+  suppressionOfHouseOrLocalCommunityUnderConsideration : Prop
+  diocesanBishopConsultedAboutSuppression : Prop
+  societysProperLawDeterminesAdmission : Prop
+  societysProperLawDeterminesProbation : Prop
+  societysProperLawDeterminesIncorporation : Prop
+  societysProperLawDeterminesFormation : Prop
   clericalSociety : Prop
+  memberIsClericOfThisSociety : Prop
   clericIncardinatedInSociety : Prop
-  constitutionsProvideOtherwise : Prop
-  memberSubjectToModeratorInInternalMatters : Prop
-  memberSubjectToBishopInPublicWorshipAndPastoralCare : Prop
-  constitutionsOrAgreementDefineDiocesanRelation : Prop
-  memberLivesInHouseOrLegitimateCommunity : Prop
-  commonLifeObserved : Prop
-  societyAndPartsJuridicPersons : Prop
-  memberMayAdministerGoodsByProperLaw : Prop
-  definiteIncorporation : Prop
-  departureIndultGranted : Prop
-  bondsAndProfessionRightsObligationsCease : Prop
-  exclaustrationPermittedByCouncil : Prop
+  constitutionsProvideOtherwiseForThisClericsIncardination : Prop
+  memberBelongsToThisSociety : Prop
+  matterConcernsInternalLife : Prop
+  matterConcernsSocietyDiscipline : Prop
+  memberSubjectToProperModeratorAccordingToConstitutions : Prop
+  matterConcernsPublicWorship : Prop
+  matterConcernsCareOfSouls : Prop
+  matterConcernsOtherApostolicWorks : Prop
+  memberSubjectToDiocesanBishopInThisMatter : Prop
+  authorityReferenceCanonConsidered : Nat → Prop
+  memberIncardinatedInDiocese : Prop
+  constitutionsDefineMemberRelationWithOwnBishop : Prop
+  particularAgreementDefinesMemberRelationWithOwnBishop : Prop
+  memberResidesInHouse : Prop
+  memberResidesInLegitimatelyEstablishedCommunity : Prop
+  memberObservesCommonLifeAccordingToProperLaw : Prop
+  properLawGovernsAbsencesFromHouseOrCommunity : Prop
+  memberAbsentFromHouseOrCommunity : Prop
+  memberAbsenceAuthorizedAccordingToProperLaw : Prop
+  propertyEntity : Type
+  thisSocietyEntity : propertyEntity
+  entityIsPartOfThisSociety : propertyEntity → Prop
+  entityIsHouseOfThisSociety : propertyEntity → Prop
+  constitutionsProvidePersonalityExceptionForEntity : propertyEntity → Prop
+  entityIsJuridicPerson : propertyEntity → Prop
+  entityCanAcquireTemporalGoods : propertyEntity → Prop
+  entityCanPossessTemporalGoods : propertyEntity → Prop
+  entityCanAdministerTemporalGoods : propertyEntity → Prop
+  entityCanAlienateTemporalGoods : propertyEntity → Prop
+  entityGoodsCapacitySubjectToBookV : propertyEntity → Prop
+  entityGoodsCapacitySubjectToCanon636 : propertyEntity → Prop
+  entityGoodsCapacitySubjectToCanon638 : propertyEntity → Prop
+  entityGoodsCapacitySubjectToCanon639 : propertyEntity → Prop
+  entityGoodsCapacitySubjectToProperLaw : propertyEntity → Prop
+  memberCanAcquireTemporalGoods : Prop
+  memberCanPossessTemporalGoods : Prop
+  memberCanAdministerTemporalGoods : Prop
+  memberCanDisposeOfTemporalGoods : Prop
+  memberGoodsCapacitySubjectToProperLaw : Prop
+  temporalGood : Type
+  goodComesToMemberOnAccountOfSociety : temporalGood → Prop
+  goodAcquiredBySociety : temporalGood → Prop
 
 def SocietyCharacterByCanon731 (s : SocietyOfApostolicLife) : Prop :=
-  s.pursuesApostolicPurpose ∧ s.commonLife ∧ s.withoutReligiousVows
+  s.societyResemblesInstitutesOfConsecratedLife ∧ s.withoutReligiousVows ∧
+    s.pursuesApostolicPurposeProperToSociety ∧ s.fraternalLifeInCommonAccordingToSocietysProperWay ∧
+    s.strivesForPerfectionOfCharityThroughObservanceOfConstitutions
+
+def SocietyHouseErectionAuthorizedByCanon733p1 (s : SocietyOfApostolicLife) : Prop :=
+  s.competentSocietyAuthority ∧ s.diocesanBishopPriorWrittenConsent
 
 def SocietyHouseByCanon733p1 (s : SocietyOfApostolicLife) : Prop :=
-  (s.competentSocietyAuthority ∧ s.diocesanBishopWrittenConsent) →
-    (s.houseErected ∧ s.localCommunityEstablished)
+  (s.houseErected ∨ s.localCommunityEstablished → SocietyHouseErectionAuthorizedByCanon733p1 s) ∧
+  (s.suppressionOfHouseOrLocalCommunityUnderConsideration → s.diocesanBishopConsultedAboutSuppression)
 
 def SocietyFormationByCanon735p1 (s : SocietyOfApostolicLife) : Prop :=
-  s.properLawGovernsAdmissionAndFormation
+  s.societysProperLawDeterminesAdmission ∧ s.societysProperLawDeterminesProbation ∧
+    s.societysProperLawDeterminesIncorporation ∧ s.societysProperLawDeterminesFormation
 
 def ClericalSocietyIncardinationByCanon736p1 (s : SocietyOfApostolicLife) : Prop :=
-  (s.clericalSociety ∧ ¬ s.constitutionsProvideOtherwise) → s.clericIncardinatedInSociety
+  (s.clericalSociety ∧ s.memberIsClericOfThisSociety ∧
+    ¬ s.constitutionsProvideOtherwiseForThisClericsIncardination) → s.clericIncardinatedInSociety
+
+def SocietyInternalAuthorityCaseByCanon738p1 (s : SocietyOfApostolicLife) : Prop :=
+  s.memberBelongsToThisSociety ∧
+    (s.matterConcernsInternalLife ∨ s.matterConcernsSocietyDiscipline) →
+    s.memberSubjectToProperModeratorAccordingToConstitutions
+
+def Canon738p2ReferencedNorm (canon : Nat) : Prop :=
+  679 ≤ canon ∧ canon ≤ 683
+
+def SocietyExternalAuthorityCaseByCanon738p2 (s : SocietyOfApostolicLife) : Prop :=
+  s.memberBelongsToThisSociety ∧
+    (s.matterConcernsPublicWorship ∨ s.matterConcernsCareOfSouls ∨ s.matterConcernsOtherApostolicWorks) →
+    s.memberSubjectToDiocesanBishopInThisMatter ∧
+      (∀ canon, Canon738p2ReferencedNorm canon → s.authorityReferenceCanonConsidered canon)
 
 def SocietyAuthorityByCanon738 (s : SocietyOfApostolicLife) : Prop :=
-  s.memberSubjectToModeratorInInternalMatters ∧ s.memberSubjectToBishopInPublicWorshipAndPastoralCare
+  SocietyInternalAuthorityCaseByCanon738p1 s ∧ SocietyExternalAuthorityCaseByCanon738p2 s
 
 def SocietyCommonLifeByCanon740 (s : SocietyOfApostolicLife) : Prop :=
-  s.memberLivesInHouseOrLegitimateCommunity ∧ s.commonLifeObserved
+  s.memberBelongsToThisSociety →
+    (s.memberResidesInHouse ∨ s.memberResidesInLegitimatelyEstablishedCommunity ∨
+      (s.memberAbsentFromHouseOrCommunity ∧ s.memberAbsenceAuthorizedAccordingToProperLaw)) ∧
+    s.memberObservesCommonLifeAccordingToProperLaw ∧
+    s.properLawGovernsAbsencesFromHouseOrCommunity ∧
+    (s.memberAbsentFromHouseOrCommunity → s.memberAbsenceAuthorizedAccordingToProperLaw)
+
+def SocietyGoodsCapacityByCanon741p1 (s : SocietyOfApostolicLife) (entity : s.propertyEntity) : Prop :=
+  s.entityCanAcquireTemporalGoods entity ∧ s.entityCanPossessTemporalGoods entity ∧
+  s.entityCanAdministerTemporalGoods entity ∧ s.entityCanAlienateTemporalGoods entity ∧
+  s.entityGoodsCapacitySubjectToBookV entity ∧ s.entityGoodsCapacitySubjectToCanon636 entity ∧
+  s.entityGoodsCapacitySubjectToCanon638 entity ∧ s.entityGoodsCapacitySubjectToCanon639 entity ∧
+  s.entityGoodsCapacitySubjectToProperLaw entity
 
 def SocietyPersonalityByCanon741p1 (s : SocietyOfApostolicLife) : Prop :=
-  s.societyAndPartsJuridicPersons
+  s.entityIsJuridicPerson s.thisSocietyEntity ∧
+  (∀ entity, (s.entityIsPartOfThisSociety entity ∨ s.entityIsHouseOfThisSociety entity) →
+    ¬ s.constitutionsProvidePersonalityExceptionForEntity entity → s.entityIsJuridicPerson entity) ∧
+  (∀ entity, (entity = s.thisSocietyEntity ∨ s.entityIsPartOfThisSociety entity ∨
+    s.entityIsHouseOfThisSociety entity) → s.entityIsJuridicPerson entity →
+    SocietyGoodsCapacityByCanon741p1 s entity)
 
 def SocietyGoodsByCanon741p2 (s : SocietyOfApostolicLife) : Prop :=
-  s.memberMayAdministerGoodsByProperLaw
-
-def SocietyExclaustrationByCanon745Legacy (s : SocietyOfApostolicLife) : Prop :=
-  s.exclaustrationPermittedByCouncil
+  s.memberBelongsToThisSociety →
+    s.memberCanAcquireTemporalGoods ∧ s.memberCanPossessTemporalGoods ∧
+    s.memberCanAdministerTemporalGoods ∧ s.memberCanDisposeOfTemporalGoods ∧
+    s.memberGoodsCapacitySubjectToProperLaw ∧
+    (∀ good, s.goodComesToMemberOnAccountOfSociety good → s.goodAcquiredBySociety good)
 
 theorem society_of_apostolic_life_is_not_defined_by_religious_vows
     (s : SocietyOfApostolicLife) (h : SocietyCharacterByCanon731 s) :
-    s.pursuesApostolicPurpose ∧ s.commonLife ∧ s.withoutReligiousVows := h
+    s.societyResemblesInstitutesOfConsecratedLife ∧ s.withoutReligiousVows ∧
+      s.pursuesApostolicPurposeProperToSociety ∧ s.fraternalLifeInCommonAccordingToSocietysProperWay ∧
+      s.strivesForPerfectionOfCharityThroughObservanceOfConstitutions := h
 
 theorem society_house_requires_written_diocesan_consent
     (s : SocietyOfApostolicLife) (h : SocietyHouseByCanon733p1 s)
-    (competent : s.competentSocietyAuthority) (consent : s.diocesanBishopWrittenConsent) :
-    s.houseErected ∧ s.localCommunityEstablished := h ⟨competent, consent⟩
+    (erectedOrEstablished : s.houseErected ∨ s.localCommunityEstablished) :
+    SocietyHouseErectionAuthorizedByCanon733p1 s := h.1 erectedOrEstablished
+
+theorem canon733p1_suppression_consideration_requires_bishop_consultation
+    (s : SocietyOfApostolicLife) (h : SocietyHouseByCanon733p1 s)
+    (suppression : s.suppressionOfHouseOrLocalCommunityUnderConsideration) :
+    s.diocesanBishopConsultedAboutSuppression := h.2 suppression
 
 theorem clerical_society_members_are_incardinated_unless_constitutions_provide_otherwise
     (s : SocietyOfApostolicLife) (h : ClericalSocietyIncardinationByCanon736p1 s)
-    (clerical : s.clericalSociety) (noException : ¬ s.constitutionsProvideOtherwise) :
-    s.clericIncardinatedInSociety := h ⟨clerical, noException⟩
+    (clerical : s.clericalSociety) (memberCleric : s.memberIsClericOfThisSociety)
+    (noException : ¬ s.constitutionsProvideOtherwiseForThisClericsIncardination) :
+    s.clericIncardinatedInSociety := h ⟨clerical, memberCleric, noException⟩
 
 theorem society_member_has_separate_internal_and_external_authority_lines
     (s : SocietyOfApostolicLife) (h : SocietyAuthorityByCanon738 s) :
-    s.memberSubjectToModeratorInInternalMatters ∧ s.memberSubjectToBishopInPublicWorshipAndPastoralCare := h
+    SocietyInternalAuthorityCaseByCanon738p1 s ∧ SocietyExternalAuthorityCaseByCanon738p2 s := h
 
 theorem secular_institute_departure_indult_ends_sacred_bond_effects
     (m : SecularInstituteMember) (h : SecularDepartureEffectsByCanon728 m)
@@ -576,30 +663,54 @@ structure SecularProbationAndDeparture where
   memberFormedInHumanThings : Prop
   divineAndHumanFormationProceedConcurrently : Prop
   instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation : Prop
+  proposedAssociateIsOtherChristianFaithful : Prop
+  proposedAssociationBondDeterminedInConstitutions : Prop
+  actualAssociationUnderCanon725Occurs : Prop
   associateFaithfulBoundAsConstitutionsProvide : Prop
   associatesSeekPerfectionInInstituteSpirit : Prop
   associatesParticipateInInstituteMission : Prop
   temporaryIncorporationPeriodExpired : Prop
-  memberFreelyLeavesAtExpiry : Prop
-  majorModeratorExcludesFromRenewal : Prop
-  councilHeardBeforeExclusion : Prop
+  memberFreeToLeaveAtExpiry : Prop
+  exclusionFromSacredBondRenewalUnderCanon726p1Occurs : Prop
+  exclusionActorIsMajorModerator : Prop
+  majorModeratorsOwnCouncilHeardBeforeExclusion : Prop
   justCauseForExclusion : Prop
-  temporaryMemberFreelyPetitionsDeparture : Prop
+  memberTemporarilyIncorporated : Prop
+  memberFreelyPetitionsDepartureIndult : Prop
   graveCauseForDeparture : Prop
-  supremeModeratorGrantsDepartureIndult : Prop
-  councilConsentsToDepartureIndult : Prop
+  temporaryDepartureIndultGrantedUnderCanon726p2 : Prop
+  departureIndultGrantorIsSupremeModerator : Prop
+  supremeModeratorsOwnCouncilConsentsToDepartureIndult : Prop
   perpetuallyIncorporatedMemberWishesToDepart : Prop
   instituteOfPontificalRight : Prop
   apostolicSeeDepartureIndultSoughtThroughSupremeModerator : Prop
-  nonPontificalInstitute : Prop
+  departureSeriouslyConsideredBeforeLord : Prop
+  departureIndultSoughtFromDiocesanBishop : Prop
   diocesanBishopAuthorityDefinedByConstitutions : Prop
   instituteIncardinatedCleric : Prop
-  canon693ProcedureObserved : Prop
+  canon693DepartureCase : CanonLaw.Stage4.ReligiousSeparation.DepartureCase
   legitimateDepartureIndultGranted : Prop
-  bondsAndIncorporationRightsObligationsCease : Prop
-  transferBetweenSecularInstitutes : Prop
-  canons684and685TransferConditionsObserved : Prop
-  transferBetweenDifferentFormsOfLife : Prop
+  departureItem : Type
+  bondOfIncorporation : departureItem → Prop
+  rightArisesFromIncorporation : departureItem → Prop
+  obligationArisesFromIncorporation : departureItem → Prop
+  departureItemCeases : departureItem → Prop
+  secularTransferOccurs : Prop
+  transferOriginForm : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.CanonicalInstituteForm
+  transferDestinationForm : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.CanonicalInstituteForm
+  transferIsToAnotherInstitute : Prop
+  transferMemberPerpetuallyIncorporatedAtOrigin : Prop
+  transferMemberDefinitiveIncorporationEquivalentForThisEffectByCanon723p4 : Prop
+  adaptedTransferCase : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.InstituteTransfer
+  receivingProperLawDefinesProbationTime : Prop
+  receivingProperLawDefinesProbationManner : Prop
+  probationPrecedesNewIncorporation : Prop
+  admittedToPerpetualIncorporationInReceiving : Prop
+  memberRefusesNewPerpetualIncorporation : Prop
+  competentSuperiorsDoNotAdmitToNewPerpetualIncorporation : Prop
+  newIncorporationOccurs : Prop
+  originSacredBondsRemainBeforeNewIncorporation : Prop
+  oldSacredBondsCeaseOnNewIncorporation : Prop
   apostolicSeeTransferPermission : Prop
   apostolicSeeMandatesObserved : Prop
 
@@ -666,37 +777,99 @@ def IntegralSecularFormationByCanon724p2 (d : SecularProbationAndDeparture) : Pr
     d.divineAndHumanFormationProceedConcurrently ∧
     d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation
 
+/-- The institute's faculty to associate other faithful by a bond
+determined in its constitutions does not itself imply actual association. -/
+def SecularInstituteAssociationAuthorizedByCanon725 (d : SecularProbationAndDeparture) : Prop :=
+  d.proposedAssociateIsOtherChristianFaithful ∧ d.proposedAssociationBondDeterminedInConstitutions
+
 def SecularInstituteAssociationByCanon725 (d : SecularProbationAndDeparture) : Prop :=
-  d.associateFaithfulBoundAsConstitutionsProvide ∧ d.associatesSeekPerfectionInInstituteSpirit ∧
+  d.actualAssociationUnderCanon725Occurs →
+    SecularInstituteAssociationAuthorizedByCanon725 d ∧
+    d.associateFaithfulBoundAsConstitutionsProvide ∧ d.associatesSeekPerfectionInInstituteSpirit ∧
     d.associatesParticipateInInstituteMission
 
+def ExclusionFromBondRenewalAuthorizedByCanon726p1 (d : SecularProbationAndDeparture) : Prop :=
+  d.temporaryIncorporationPeriodExpired ∧ d.exclusionActorIsMajorModerator ∧
+    d.majorModeratorsOwnCouncilHeardBeforeExclusion ∧ d.justCauseForExclusion
+
 def EndTemporaryIncorporationByCanon726p1 (d : SecularProbationAndDeparture) : Prop :=
-  d.temporaryIncorporationPeriodExpired →
-    (d.memberFreelyLeavesAtExpiry ∨
-      (d.majorModeratorExcludesFromRenewal ∧ d.councilHeardBeforeExclusion ∧ d.justCauseForExclusion))
+  (d.temporaryIncorporationPeriodExpired → d.memberFreeToLeaveAtExpiry) ∧
+  (d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs →
+    ExclusionFromBondRenewalAuthorizedByCanon726p1 d)
+
+def TemporaryDepartureIndultAuthorizedByCanon726p2 (d : SecularProbationAndDeparture) : Prop :=
+  d.memberTemporarilyIncorporated ∧ d.memberFreelyPetitionsDepartureIndult ∧
+    d.graveCauseForDeparture ∧ d.departureIndultGrantorIsSupremeModerator ∧
+    d.supremeModeratorsOwnCouncilConsentsToDepartureIndult
 
 def TemporaryDepartureIndultByCanon726p2 (d : SecularProbationAndDeparture) : Prop :=
-  (d.temporaryMemberFreelyPetitionsDeparture ∧ d.graveCauseForDeparture) →
-    (d.supremeModeratorGrantsDepartureIndult ∧ d.councilConsentsToDepartureIndult)
+  d.temporaryDepartureIndultGrantedUnderCanon726p2 → TemporaryDepartureIndultAuthorizedByCanon726p2 d
+
+/-- An episcopal route is additional, for a non-pontifical institute
+and according to its constitutions. -/
+def NonPontificalDepartureRouteByCanon727p1 (d : SecularProbationAndDeparture) : Prop :=
+  d.perpetuallyIncorporatedMemberWishesToDepart ∧
+    ¬ d.instituteOfPontificalRight ∧ d.diocesanBishopAuthorityDefinedByConstitutions
 
 def PerpetualSecularDepartureByCanon727p1 (d : SecularProbationAndDeparture) : Prop :=
-  (d.perpetuallyIncorporatedMemberWishesToDepart ∧ d.instituteOfPontificalRight) →
-    d.apostolicSeeDepartureIndultSoughtThroughSupremeModerator
-
-def NonPontificalDepartureRouteByCanon727p1 (d : SecularProbationAndDeparture) : Prop :=
-  (d.perpetuallyIncorporatedMemberWishesToDepart ∧ d.nonPontificalInstitute) →
-    d.diocesanBishopAuthorityDefinedByConstitutions
+  (d.perpetuallyIncorporatedMemberWishesToDepart →
+    d.departureSeriouslyConsideredBeforeLord ∧
+      (d.apostolicSeeDepartureIndultSoughtThroughSupremeModerator ∨
+        (d.departureIndultSoughtFromDiocesanBishop ∧ NonPontificalDepartureRouteByCanon727p1 d))) ∧
+  ((d.perpetuallyIncorporatedMemberWishesToDepart ∧ d.departureIndultSoughtFromDiocesanBishop) →
+    NonPontificalDepartureRouteByCanon727p1 d)
 
 def ClericalDepartureCrossReferenceByCanon727p2 (d : SecularProbationAndDeparture) : Prop :=
-  d.instituteIncardinatedCleric → d.canon693ProcedureObserved
+  d.instituteIncardinatedCleric →
+    d.canon693DepartureCase.memberIsCleric ∧
+      CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 d.canon693DepartureCase ∧
+      CanonLaw.Stage4.ReligiousSeparation.AdExperimentumIncardinationByCanon693 d.canon693DepartureCase ∧
+      (d.legitimateDepartureIndultGranted → d.canon693DepartureCase.indultGranted)
 
 def LegitimateDepartureEffectsByCanon728 (d : SecularProbationAndDeparture) : Prop :=
-  d.legitimateDepartureIndultGranted → d.bondsAndIncorporationRightsObligationsCease
+  d.legitimateDepartureIndultGranted →
+    (∀ item, d.bondOfIncorporation item → d.departureItemCeases item) ∧
+    (∀ item, d.rightArisesFromIncorporation item → d.departureItemCeases item) ∧
+    (∀ item, d.obligationArisesFromIncorporation item → d.departureItemCeases item)
+
+def SecularToSecularTransferScopeByCanon730 (d : SecularProbationAndDeparture) : Prop :=
+  d.transferOriginForm = .secularInstitute ∧ d.transferDestinationForm = .secularInstitute ∧
+    d.transferIsToAnotherInstitute
+
+def SecularCrossFormTransferScopeByCanon730 (d : SecularProbationAndDeparture) : Prop :=
+  (d.transferOriginForm = .secularInstitute ∧
+    (d.transferDestinationForm = .religiousInstitute ∨ d.transferDestinationForm = .societyOfApostolicLife)) ∨
+  ((d.transferOriginForm = .religiousInstitute ∨ d.transferOriginForm = .societyOfApostolicLife) ∧
+    d.transferDestinationForm = .secularInstitute)
+
+/-- The cited prescripts of canons 684 paragraphs 1, 2, 4 and 685 are
+applied in the secular-institute setting with the appropriate sacred
+bonds and incorporation. The common grant and probation facts are shared
+with the cross-referenced model. -/
+def SecularToSecularTransferConditionsByCanon730 (d : SecularProbationAndDeparture) : Prop :=
+  ((d.transferMemberPerpetuallyIncorporatedAtOrigin ∨
+      d.transferMemberDefinitiveIncorporationEquivalentForThisEffectByCanon723p4) →
+    CanonLaw.Stage4.ReligiousGovernanceAndTransfer.TransferGrantAndConsentRequirementsByCanon684p1
+      d.adaptedTransferCase) ∧
+  (d.admittedToPerpetualIncorporationInReceiving →
+    CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ProbationRequirementForAdmissionByCanon684p2
+      d.adaptedTransferCase) ∧
+  ((d.memberRefusesNewPerpetualIncorporation ∨ d.competentSuperiorsDoNotAdmitToNewPerpetualIncorporation) ∧
+      ¬ d.adaptedTransferCase.memberObtainedIndultOfSecularization →
+    d.adaptedTransferCase.memberReturnsToOriginInstitute) ∧
+  d.receivingProperLawDefinesProbationTime ∧ d.receivingProperLawDefinesProbationManner ∧
+  (d.newIncorporationOccurs → d.probationPrecedesNewIncorporation) ∧
+  (¬ d.newIncorporationOccurs → d.originSacredBondsRemainBeforeNewIncorporation ∧
+    d.adaptedTransferCase.originRightsSuspended ∧ d.adaptedTransferCase.originObligationsSuspended) ∧
+  (d.adaptedTransferCase.probationStarted → d.adaptedTransferCase.memberObservesProperLawOfReceivingInstitute) ∧
+  (d.newIncorporationOccurs → d.oldSacredBondsCeaseOnNewIncorporation ∧
+    d.adaptedTransferCase.oldRightsCeaseOnNewProfession ∧ d.adaptedTransferCase.oldObligationsCeaseOnNewProfession)
 
 def SecularTransferByCanon730 (d : SecularProbationAndDeparture) : Prop :=
-  (d.transferBetweenSecularInstitutes → d.canons684and685TransferConditionsObserved) ∧
-    (d.transferBetweenDifferentFormsOfLife →
-      (d.apostolicSeeTransferPermission ∧ d.apostolicSeeMandatesObserved))
+  (d.secularTransferOccurs ∧ SecularToSecularTransferScopeByCanon730 d →
+    SecularToSecularTransferConditionsByCanon730 d) ∧
+  (d.secularTransferOccurs ∧ SecularCrossFormTransferScopeByCanon730 d →
+    d.apostolicSeeTransferPermission ∧ d.apostolicSeeMandatesObserved)
 
 theorem canon721p2_constitutional_validity_impediment_precludes_initial_probation
     (d : SecularProbationAndDeparture) (h : AdditionalAdmissionImpedimentByCanon721p2 d)
@@ -747,190 +920,377 @@ theorem canon724p2_institute_moderators_provide_integral_continuing_formation
     d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation := h member
 
 theorem canon725_associated_faithful_share_institute_spirit_and_mission
-    (d : SecularProbationAndDeparture) (h : SecularInstituteAssociationByCanon725 d) :
+    (d : SecularProbationAndDeparture) (h : SecularInstituteAssociationByCanon725 d)
+    (associated : d.actualAssociationUnderCanon725Occurs) :
+    SecularInstituteAssociationAuthorizedByCanon725 d ∧
     d.associateFaithfulBoundAsConstitutionsProvide ∧ d.associatesSeekPerfectionInInstituteSpirit ∧
-      d.associatesParticipateInInstituteMission := h
+    d.associatesParticipateInInstituteMission := h associated
 
-theorem canon726p1_expired_temporary_incorporation_allows_departure_or_cause_based_exclusion
+theorem canon726p1_member_free_to_leave_at_expiry
     (d : SecularProbationAndDeparture) (h : EndTemporaryIncorporationByCanon726p1 d)
-    (expired : d.temporaryIncorporationPeriodExpired) :
-    d.memberFreelyLeavesAtExpiry ∨
-      (d.majorModeratorExcludesFromRenewal ∧ d.councilHeardBeforeExclusion ∧ d.justCauseForExclusion) := h expired
+    (expired : d.temporaryIncorporationPeriodExpired) : d.memberFreeToLeaveAtExpiry := h.1 expired
+
+theorem canon726p1_exclusion_from_renewal_requires_expiry_and_licensed_conditions
+    (d : SecularProbationAndDeparture) (h : EndTemporaryIncorporationByCanon726p1 d)
+    (excluded : d.exclusionFromSacredBondRenewalUnderCanon726p1Occurs) :
+    ExclusionFromBondRenewalAuthorizedByCanon726p1 d := h.2 excluded
 
 theorem canon726p2_departure_indult_requires_free_request_grave_cause_and_council_consent
     (d : SecularProbationAndDeparture) (h : TemporaryDepartureIndultByCanon726p2 d)
-    (petition : d.temporaryMemberFreelyPetitionsDeparture) (cause : d.graveCauseForDeparture) :
-    d.supremeModeratorGrantsDepartureIndult ∧ d.councilConsentsToDepartureIndult := h ⟨petition, cause⟩
+    (grant : d.temporaryDepartureIndultGrantedUnderCanon726p2) :
+    TemporaryDepartureIndultAuthorizedByCanon726p2 d := h grant
 
 theorem canon727p1_pontifical_institute_departure_route_is_reserved_through_moderator
     (d : SecularProbationAndDeparture) (h : PerpetualSecularDepartureByCanon727p1 d)
     (wishesToDepart : d.perpetuallyIncorporatedMemberWishesToDepart)
     (pontifical : d.instituteOfPontificalRight) :
-    d.apostolicSeeDepartureIndultSoughtThroughSupremeModerator := h ⟨wishesToDepart, pontifical⟩
+    d.apostolicSeeDepartureIndultSoughtThroughSupremeModerator := by
+  rcases (h.1 wishesToDepart).2 with apostolic | episcopal
+  · exact apostolic
+  · exact False.elim (episcopal.2.2.1 pontifical)
 
 theorem canon727p1_nonpontifical_departure_authority_follows_constitutions
-    (d : SecularProbationAndDeparture) (h : NonPontificalDepartureRouteByCanon727p1 d)
+    (d : SecularProbationAndDeparture) (h : PerpetualSecularDepartureByCanon727p1 d)
     (wishesToDepart : d.perpetuallyIncorporatedMemberWishesToDepart)
-    (nonPontifical : d.nonPontificalInstitute) :
-    d.diocesanBishopAuthorityDefinedByConstitutions := h ⟨wishesToDepart, nonPontifical⟩
+    (bishopRoute : d.departureIndultSoughtFromDiocesanBishop) :
+    NonPontificalDepartureRouteByCanon727p1 d := h.2 ⟨wishesToDepart, bishopRoute⟩
+
+theorem canon727p1_departure_request_requires_serious_deliberation
+    (d : SecularProbationAndDeparture) (h : PerpetualSecularDepartureByCanon727p1 d)
+    (wishes : d.perpetuallyIncorporatedMemberWishesToDepart) :
+    d.departureSeriouslyConsideredBeforeLord := (h.1 wishes).1
 
 theorem canon727p2_institute_incardinated_cleric_observes_canon693
     (d : SecularProbationAndDeparture) (h : ClericalDepartureCrossReferenceByCanon727p2 d)
-    (cleric : d.instituteIncardinatedCleric) : d.canon693ProcedureObserved := h cleric
+    (cleric : d.instituteIncardinatedCleric) :
+    d.canon693DepartureCase.memberIsCleric ∧
+      CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 d.canon693DepartureCase ∧
+      CanonLaw.Stage4.ReligiousSeparation.AdExperimentumIncardinationByCanon693 d.canon693DepartureCase ∧
+      (d.legitimateDepartureIndultGranted → d.canon693DepartureCase.indultGranted) :=
+  h cleric
 
 theorem canon728_legitimate_departure_indult_ends_incorporation_rights_and_obligations
     (d : SecularProbationAndDeparture) (h : LegitimateDepartureEffectsByCanon728 d)
     (indult : d.legitimateDepartureIndultGranted) :
-    d.bondsAndIncorporationRightsObligationsCease := h indult
+    (∀ item, d.bondOfIncorporation item → d.departureItemCeases item) ∧
+    (∀ item, d.rightArisesFromIncorporation item → d.departureItemCeases item) ∧
+    (∀ item, d.obligationArisesFromIncorporation item → d.departureItemCeases item) := h indult
 
 theorem canon730_transfer_between_forms_requires_see_permission_and_obedience_to_mandates
     (d : SecularProbationAndDeparture) (h : SecularTransferByCanon730 d)
-    (betweenForms : d.transferBetweenDifferentFormsOfLife) :
-    d.apostolicSeeTransferPermission ∧ d.apostolicSeeMandatesObserved :=
-  h.2 betweenForms
+    (transfer : d.secularTransferOccurs) (betweenForms : SecularCrossFormTransferScopeByCanon730 d) :
+    d.apostolicSeeTransferPermission ∧ d.apostolicSeeMandatesObserved := h.2 ⟨transfer, betweenForms⟩
+
+theorem canon730_secular_to_secular_transfer_observes_specified_prescripts
+    (d : SecularProbationAndDeparture) (h : SecularTransferByCanon730 d)
+    (transfer : d.secularTransferOccurs) (scope : SecularToSecularTransferScopeByCanon730 d) :
+    SecularToSecularTransferConditionsByCanon730 d := h.1 ⟨transfer, scope⟩
 
 /-! Society clauses 731-745 preserve the society's own proper law while
 separating common-life status, clerical obligations, internal governance,
 ecclesiastical oversight, goods, departure, transfer, and exclaustration. -/
+inductive SocietyDepartureGrantor
+  | supremeModerator
+  | holySee
+  | other
+  deriving DecidableEq
+
 structure SocietyMemberAndGovernance where
-  societyWithCounselBond : Prop
+  societyConstitutionsDefineEvangelicalCounselBond : Prop
   memberAssumesEvangelicalCounselsByConstitutionalBond : Prop
-  norms578to597and606Apply : Prop
-  societyNaturePreserved : Prop
-  norms598to602Apply : Prop
-  societyBelongsToCanon731p2Class : Prop
-  houseErectionConsent : Prop
-  oratoryRight : Prop
-  eucharistCelebratedAndReservedThere : Prop
+  consecratedLifeCanonAppliesToSociety : Nat → Prop
+  societyNaturePreservedInApplication : Nat → Prop
+  societyCase : SocietyOfApostolicLife
+  rightToHaveAtLeastOratoryInThatHouse : Prop
+  rightIncludesOratoryForEucharisticCelebration : Prop
+  rightIncludesOratoryForEucharisticReservation : Prop
+  oratoryActuallyEstablishedInThatHouse : Prop
+  eucharisticCelebrationPrescribedForThatOratory : Prop
+  eucharisticReservationPrescribedForThatOratory : Prop
   governanceByConstitutions : Prop
-  governanceRespectsCanons617to633 : Prop
-  properLawDeterminesAdmissionProbationIncorporationFormation : Prop
-  admissionConditions642to645Observed : Prop
-  properLawDefinesProbationAndFormation : Prop
-  doctrinalSpiritualApostolicFormation : Prop
-  formationAdaptedToSocietyNatureAndMission : Prop
-  memberRecognizesVocationAndPreparesForMission : Prop
-  clericInSociety : Prop
-  secularClericStudyAndOrdersNormsObserved : Prop
-  incorporationDefinesMemberRightsAndObligations : Prop
-  societyCaresForMemberVocation : Prop
-  societyMemberCleric : Prop
-  commonClericalObligationsApply : Prop
-  exceptionEvidentFromNatureOrContext : Prop
-  internalMatter : Prop
-  memberSubjectToProperModerator : Prop
-  publicWorshipOrPastoralOrApostolicMatter : Prop
-  memberSubjectToDiocesanBishop : Prop
-  memberIncardinatedInDiocese : Prop
-  constitutionsOrAgreementDefineBishopRelation : Prop
-  memberLivesInHouseOrLegitimateCommunity : Prop
-  observesCommonLife : Prop
-  absenceGovernedByProperLaw : Prop
-  societyJuridicPerson : Prop
-  partsAndHousesJuridicPersonsUnlessException : Prop
-  constitutionsProvidePersonalityException : Prop
-  memberAdministersOwnGoodsUnderProperLaw : Prop
-  societyAcquiresMemberGoodsGivenOnItsBehalf : Prop
-  memberNotDefinitivelyIncorporated : Prop
-  departureOrDismissalGovernedByConstitutions : Prop
+  governanceCanonObservedAccordingToSocietyNature : Nat → Prop
+  societyAdmissionOccurs : Prop
+  adaptedAdmissionCandidate : CanonLaw.Stage4.ReligiousFormationAndProfession.NovitiateAdmission
+  properLawDeterminesMannerOfProbationAndFormation : Prop
+  programProvidesDoctrinalFormation : Prop
+  programProvidesSpiritualFormation : Prop
+  programProvidesApostolicFormation : Prop
+  programMannerAdaptedToSocietyPurpose : Prop
+  programMannerAdaptedToSocietyCharacter : Prop
+  programAimsAtMembersRecognitionOfDivineVocation : Prop
+  programSuitablyPreparesMembersForSocietyMission : Prop
+  programSuitablyPreparesMembersForSocietyLife : Prop
+  societyStudyProgramMatterConcernsClericOrCandidate : Prop
+  societyReceptionOfOrdersMatterConcernsCandidate : Prop
+  secularClericStudyNormsObserved : Prop
+  secularClericReceptionOfOrdersNormsObserved : Prop
+  memberIncorporatedInSociety : Prop
+  incorporationItem : Type
+  constitutionDefinesIncorporationRight : incorporationItem → Prop
+  constitutionDefinesIncorporationObligation : incorporationItem → Prop
+  memberBearsIncorporationRight : incorporationItem → Prop
+  memberBearsIncorporationObligation : incorporationItem → Prop
+  societyCaresToLeadMemberToPurposeOfProperVocationAccordingToConstitutions : Prop
+  commonClericalObligation : Type
+  isCommonClericalObligation : commonClericalObligation → Prop
+  exceptionEvidentFromNatureOfObligation : commonClericalObligation → Prop
+  exceptionEvidentFromContextOfObligation : commonClericalObligation → Prop
+  memberBearsCommonClericalObligation : commonClericalObligation → Prop
+  departureOfNondefinitiveMemberGovernedBySocietyConstitutions : Prop
+  dismissalOfNondefinitiveMemberGovernedBySocietyConstitutions : Prop
   definitivelyIncorporated : Prop
-  departureIndultGranted : Prop
-  supremeModeratorGrantsIndultWithCouncilConsent : Prop
-  departureReservedToHolySee : Prop
-  apostolicSeeDepartureIndultGranted : Prop
-  canon693PreservedForIncardinatedCleric : Prop
-  incorporationRightsAndObligationsCease : Prop
-  transferToAnotherSociety : Prop
-  supremeModeratorWithCouncilGrantsTransferPermission : Prop
-  societyRightsAndObligationsSuspendedDuringTransfer : Prop
-  rightToReturnBeforeDefinitiveIncorporation : Prop
-  transferBetweenSocietyAndInstitute : Prop
-  apostolicSeeTransferPermissionRequired : Prop
-  apostolicSeeTransferMandatesObserved : Prop
-  outOfSocietyIndultGranted : Prop
-  moderatorCouncilConsent : Prop
-  outOfSocietyDurationAtMostThreeYears : Prop
-  irreconcilableRightsAndObligationsSuspended : Prop
-  memberRemainsUnderModeratorCare : Prop
-  clericMember : Prop
-  placeOrdinaryConsentsToResidence : Prop
-  clericRemainsUnderPlaceOrdinaryCare : Prop
+  departureIndultGrantedUnderCanon743 : Prop
+  departureGrantorUnderCanon743 : SocietyDepartureGrantor
+  supremeModeratorsOwnCouncilConsentsToDepartureIndult : Prop
+  constitutionsReserveDepartureIndultToHolySee : Prop
+  departureCanon693Case : CanonLaw.Stage4.ReligiousSeparation.DepartureCase
+  incorporationRightCeasesOnIndult : incorporationItem → Prop
+  incorporationObligationCeasesOnIndult : incorporationItem → Prop
+  proposedTransferIsToAnotherSocietyOfApostolicLife : Prop
+  transferPermissionGrantedUnderCanon744p1 : Prop
+  transferPermissionGrantorIsSupremeModerator : Prop
+  supremeModeratorsOwnCouncilConsentsToTransferPermission : Prop
+  transferToAnotherSocietyHasBegun : Prop
+  memberDefinitivelyIncorporatedInNewSociety : Prop
+  memberHasReturnedToOriginSociety : Prop
+  originSocietyRightSuspendedDuringTransfer : incorporationItem → Prop
+  originSocietyObligationSuspendedDuringTransfer : incorporationItem → Prop
+  rightToReturnToOriginSocietyBeforeNewDefinitiveIncorporation : Prop
+  societyCrossFormTransferOccurs : Prop
+  societyTransferOriginForm : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.CanonicalInstituteForm
+  societyTransferDestinationForm : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.CanonicalInstituteForm
+  apostolicSeePermissionObtainedForThisTransfer : Prop
+  apostolicSeeTransferMandatesForThisTransferObserved : Prop
+  outOfSocietyIndultGrantedUnderCanon745 : Prop
+  outOfSocietyIndultOperativeForMember : Prop
+  outOfSocietyIndultGrantorIsSupremeModerator : Prop
+  supremeModeratorsOwnCouncilConsentsToOutOfSocietyIndult : Prop
+  outOfSocietyIndultCompletedYears : Nat
+  outOfSocietyIndultHasResidualTimeBeyondCompletedYears : Prop
+  incorporationRightIncompatibleWithNewCondition : incorporationItem → Prop
+  incorporationObligationIncompatibleWithNewCondition : incorporationItem → Prop
+  incorporationRightSuspendedUnderOutOfSocietyIndult : incorporationItem → Prop
+  incorporationObligationSuspendedUnderOutOfSocietyIndult : incorporationItem → Prop
+  memberRemainsUnderOwnModeratorsCare : Prop
+  ordinaryOfPlaceOfIntendedResidenceConsentsToIndult : Prop
+  memberRemainsUnderOrdinaryOfPlaceOfResidenceCare : Prop
+  memberRemainsDependentOnOrdinaryOfPlaceOfResidence : Prop
+  dismissalCaseUnderCanon746ConcernsMember : Prop
 
 def SocietyCounselBondByCanon731p2 (s : SocietyMemberAndGovernance) : Prop :=
-  (s.societyWithCounselBond ∧ s.societyBelongsToCanon731p2Class) →
+  (s.societyConstitutionsDefineEvangelicalCounselBond ∧ s.societyCase.memberBelongsToThisSociety) →
     s.memberAssumesEvangelicalCounselsByConstitutionalBond
 
+def Canon732OrdinarilyReferencedNorm (canon : Nat) : Prop :=
+  (578 ≤ canon ∧ canon ≤ 597) ∨ canon = 606
+
+def Canon732CounselSocietyReferencedNorm (canon : Nat) : Prop :=
+  598 ≤ canon ∧ canon ≤ 602
+
 def ConsecratedLifeNormsByCanon732 (s : SocietyMemberAndGovernance) : Prop :=
-  s.norms578to597and606Apply ∧ s.societyNaturePreserved ∧
-    (s.societyBelongsToCanon731p2Class → s.norms598to602Apply)
+  (∀ canon, Canon732OrdinarilyReferencedNorm canon →
+    s.consecratedLifeCanonAppliesToSociety canon ∧ s.societyNaturePreservedInApplication canon) ∧
+  (s.societyConstitutionsDefineEvangelicalCounselBond →
+    ∀ canon, Canon732CounselSocietyReferencedNorm canon → s.consecratedLifeCanonAppliesToSociety canon)
 
 def SocietyOratoryRightByCanon733p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.houseErectionConsent → (s.oratoryRight ∧ s.eucharistCelebratedAndReservedThere)
+  s.societyCase.diocesanBishopPriorWrittenConsent →
+    s.rightToHaveAtLeastOratoryInThatHouse ∧
+    s.rightIncludesOratoryForEucharisticCelebration ∧ s.rightIncludesOratoryForEucharisticReservation ∧
+    (s.oratoryActuallyEstablishedInThatHouse →
+      s.eucharisticCelebrationPrescribedForThatOratory ∧ s.eucharisticReservationPrescribedForThatOratory)
+
+def Canon734GovernanceReferencedNorm (canon : Nat) : Prop :=
+  617 ≤ canon ∧ canon ≤ 633
 
 def SocietyGovernanceByCanon734 (s : SocietyMemberAndGovernance) : Prop :=
-  s.governanceByConstitutions ∧ s.governanceRespectsCanons617to633
+  s.governanceByConstitutions ∧
+    (∀ canon, Canon734GovernanceReferencedNorm canon →
+      s.governanceCanonObservedAccordingToSocietyNature canon)
 
 def SocietyAdmissionAndFormationByCanon735p1 (s : SocietyMemberAndGovernance) : Prop :=
-  s.properLawDeterminesAdmissionProbationIncorporationFormation
+  SocietyFormationByCanon735p1 s.societyCase
+
+/-- Apply the conditions of cc.642-645 to a society admission. The
+trigger in the religious admission record is adapted to the actual society
+admission event; this imports no canon 641 rule about naming its actor. -/
+def SocietyAdmissionCaseByCanon735p2 (s : SocietyMemberAndGovernance) :
+    CanonLaw.Stage4.ReligiousFormationAndProfession.NovitiateAdmission :=
+  { s.adaptedAdmissionCandidate with majorSuperiorAdmits := s.societyAdmissionOccurs }
 
 def SocietyAdmissionConditionsByCanon735p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.admissionConditions642to645Observed
+  let c := SocietyAdmissionCaseByCanon735p2 s
+  CanonLaw.Stage4.ReligiousFormationAndProfession.AdmissionQualityByCanon642 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.InvalidAdmissionByCanon643p1 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.InvalidAdmissionFromProperLawByCanon643p2 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.ClericConsultationByCanon644 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.DebtAdmissionProhibitionByCanon644 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.AdmissionDocumentsByCanon645p1 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.PriorAdmissionTestimonialByCanon645p2 c ∧
+  CanonLaw.Stage4.ReligiousFormationAndProfession.AdditionalSuitabilityEvidenceByCanon645p3 c ∧
+  (c.superiorRequestsAdditionalInformation →
+    CanonLaw.Stage4.ReligiousFormationAndProfession.ConfidentialAdmissionInformationByCanon645p4 c .ordinary) ∧
+  (s.societyAdmissionOccurs → c.properLawAdmissionNormObserved)
 
 def SocietyFormationProgramByCanon735p3 (s : SocietyMemberAndGovernance) : Prop :=
-  s.properLawDefinesProbationAndFormation ∧ s.doctrinalSpiritualApostolicFormation ∧
-    s.formationAdaptedToSocietyNatureAndMission ∧ s.memberRecognizesVocationAndPreparesForMission
+  s.societyCase.societysProperLawDeterminesProbation ∧ s.societyCase.societysProperLawDeterminesFormation ∧
+    s.properLawDeterminesMannerOfProbationAndFormation ∧
+    s.programProvidesDoctrinalFormation ∧ s.programProvidesSpiritualFormation ∧
+    s.programProvidesApostolicFormation ∧
+    s.programMannerAdaptedToSocietyPurpose ∧ s.programMannerAdaptedToSocietyCharacter ∧
+    s.programAimsAtMembersRecognitionOfDivineVocation ∧
+    s.programSuitablyPreparesMembersForSocietyMission ∧ s.programSuitablyPreparesMembersForSocietyLife
 
 def SocietyClericStudyByCanon736p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.clericInSociety → s.secularClericStudyAndOrdersNormsObserved
+  (s.societyStudyProgramMatterConcernsClericOrCandidate → s.secularClericStudyNormsObserved) ∧
+  (s.societyReceptionOfOrdersMatterConcernsCandidate → s.secularClericReceptionOfOrdersNormsObserved) ∧
+  ClericalSocietyIncardinationByCanon736p1 s.societyCase
 
 def SocietyIncorporationByCanon737 (s : SocietyMemberAndGovernance) : Prop :=
-  s.incorporationDefinesMemberRightsAndObligations ∧ s.societyCaresForMemberVocation
+  (s.definitivelyIncorporated → s.memberIncorporatedInSociety) ∧
+  (s.memberIncorporatedInSociety →
+    (∀ item, s.constitutionDefinesIncorporationRight item → s.memberBearsIncorporationRight item) ∧
+    (∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item) ∧
+    s.societyCaresToLeadMemberToPurposeOfProperVocationAccordingToConstitutions)
 
 def CommonClericalObligationsByCanon739 (s : SocietyMemberAndGovernance) : Prop :=
-  (s.societyMemberCleric ∧ ¬ s.exceptionEvidentFromNatureOrContext) → s.commonClericalObligationsApply
+  s.societyCase.memberBelongsToThisSociety →
+    (∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item) ∧
+    (∀ obligation, s.isCommonClericalObligation obligation →
+      ¬ s.exceptionEvidentFromNatureOfObligation obligation →
+      ¬ s.exceptionEvidentFromContextOfObligation obligation →
+      s.memberBearsCommonClericalObligation obligation)
 
 def SocietyInternalAuthorityByCanon738p1 (s : SocietyMemberAndGovernance) : Prop :=
-  s.internalMatter → s.memberSubjectToProperModerator
+  SocietyInternalAuthorityCaseByCanon738p1 s.societyCase
 
 def SocietyExternalAuthorityByCanon738p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.publicWorshipOrPastoralOrApostolicMatter → s.memberSubjectToDiocesanBishop
+  SocietyExternalAuthorityCaseByCanon738p2 s.societyCase
 
 def DiocesanIncardinateRelationByCanon738p3 (s : SocietyMemberAndGovernance) : Prop :=
-  s.memberIncardinatedInDiocese → s.constitutionsOrAgreementDefineBishopRelation
+  s.societyCase.memberBelongsToThisSociety ∧ s.societyCase.memberIncardinatedInDiocese →
+    s.societyCase.constitutionsDefineMemberRelationWithOwnBishop ∨
+      s.societyCase.particularAgreementDefinesMemberRelationWithOwnBishop
 
 def SocietyResidenceByCanon740 (s : SocietyMemberAndGovernance) : Prop :=
-  s.memberLivesInHouseOrLegitimateCommunity ∧ s.observesCommonLife ∧ s.absenceGovernedByProperLaw
+  SocietyCommonLifeByCanon740 s.societyCase
 
 def SocietyJuridicPersonGoodsByCanon741p1 (s : SocietyMemberAndGovernance) : Prop :=
-  s.societyJuridicPerson ∧
-    (¬ s.constitutionsProvidePersonalityException → s.partsAndHousesJuridicPersonsUnlessException)
+  SocietyPersonalityByCanon741p1 s.societyCase
 
 def SocietyMemberGoodsByCanon741p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.memberAdministersOwnGoodsUnderProperLaw ∧ s.societyAcquiresMemberGoodsGivenOnItsBehalf
+  SocietyGoodsByCanon741p2 s.societyCase
 
 def SocietyDepartureByCanon742 (s : SocietyMemberAndGovernance) : Prop :=
-  s.memberNotDefinitivelyIncorporated → s.departureOrDismissalGovernedByConstitutions
+  s.societyCase.memberBelongsToThisSociety ∧ ¬ s.definitivelyIncorporated →
+    s.departureOfNondefinitiveMemberGovernedBySocietyConstitutions ∧
+    s.dismissalOfNondefinitiveMemberGovernedBySocietyConstitutions
+
+def SocietyDepartureAuthorityByCanon743 (s : SocietyMemberAndGovernance) : Prop :=
+  s.societyCase.memberBelongsToThisSociety ∧ s.definitivelyIncorporated ∧
+    ((s.departureGrantorUnderCanon743 = .supremeModerator ∧
+      ¬ s.constitutionsReserveDepartureIndultToHolySee ∧
+      s.supremeModeratorsOwnCouncilConsentsToDepartureIndult) ∨
+      (s.departureGrantorUnderCanon743 = .holySee ∧ s.constitutionsReserveDepartureIndultToHolySee))
+
+def SocietyDepartureCanon693PreservedByCanon743 (s : SocietyMemberAndGovernance) : Prop :=
+  s.societyCase.memberBelongsToThisSociety ∧ s.societyCase.memberIsClericOfThisSociety →
+    s.departureCanon693Case.memberIsCleric ∧
+    (s.departureCanon693Case.indultGranted ↔ s.departureIndultGrantedUnderCanon743) ∧
+    CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 s.departureCanon693Case ∧
+    CanonLaw.Stage4.ReligiousSeparation.AdExperimentumIncardinationByCanon693 s.departureCanon693Case
+
+def SocietyDepartureEffectsByCanon743 (s : SocietyMemberAndGovernance) : Prop :=
+  (∀ item, s.constitutionDefinesIncorporationRight item → s.incorporationRightCeasesOnIndult item) ∧
+  (∀ item, s.constitutionDefinesIncorporationObligation item → s.incorporationObligationCeasesOnIndult item)
 
 def SocietyDefinitiveDepartureByCanon743 (s : SocietyMemberAndGovernance) : Prop :=
-  (s.definitivelyIncorporated ∧ s.departureIndultGranted) →
-    ((s.departureReservedToHolySee → s.apostolicSeeDepartureIndultGranted) ∧
-      (¬ s.departureReservedToHolySee → s.supremeModeratorGrantsIndultWithCouncilConsent) ∧
-      s.canon693PreservedForIncardinatedCleric ∧ s.incorporationRightsAndObligationsCease)
+  SocietyDepartureCanon693PreservedByCanon743 s ∧
+  (s.departureIndultGrantedUnderCanon743 →
+    SocietyDepartureAuthorityByCanon743 s ∧ SocietyDepartureEffectsByCanon743 s)
+
+def SocietyTransferPermissionAuthorityByCanon744p1 (s : SocietyMemberAndGovernance) : Prop :=
+  s.societyCase.memberBelongsToThisSociety ∧ s.definitivelyIncorporated ∧
+    s.proposedTransferIsToAnotherSocietyOfApostolicLife ∧
+    s.transferPermissionGrantorIsSupremeModerator ∧ s.supremeModeratorsOwnCouncilConsentsToTransferPermission
+
+def SocietyTransferInterimByCanon744p1 (s : SocietyMemberAndGovernance) : Prop :=
+  s.transferToAnotherSocietyHasBegun ∧ ¬ s.memberDefinitivelyIncorporatedInNewSociety ∧
+    ¬ s.memberHasReturnedToOriginSociety
+
+def SocietyTransferEffectsByCanon744p1 (s : SocietyMemberAndGovernance) : Prop :=
+  (∀ item, s.constitutionDefinesIncorporationRight item → s.originSocietyRightSuspendedDuringTransfer item) ∧
+  (∀ item, s.constitutionDefinesIncorporationObligation item → s.originSocietyObligationSuspendedDuringTransfer item) ∧
+  s.rightToReturnToOriginSocietyBeforeNewDefinitiveIncorporation
 
 def SocietyTransferByCanon744p1 (s : SocietyMemberAndGovernance) : Prop :=
-  (s.definitivelyIncorporated ∧ s.transferToAnotherSociety) →
-    (s.supremeModeratorWithCouncilGrantsTransferPermission ∧
-      s.societyRightsAndObligationsSuspendedDuringTransfer ∧ s.rightToReturnBeforeDefinitiveIncorporation)
+  (s.transferPermissionGrantedUnderCanon744p1 → SocietyTransferPermissionAuthorityByCanon744p1 s) ∧
+  (s.transferToAnotherSocietyHasBegun → s.transferPermissionGrantedUnderCanon744p1) ∧
+  (SocietyTransferInterimByCanon744p1 s → SocietyTransferEffectsByCanon744p1 s)
+
+def SocietyCrossFormTransferScopeByCanon744p2 (s : SocietyMemberAndGovernance) : Prop :=
+  (s.societyTransferOriginForm = .societyOfApostolicLife ∧
+    (s.societyTransferDestinationForm = .religiousInstitute ∨ s.societyTransferDestinationForm = .secularInstitute)) ∨
+  ((s.societyTransferOriginForm = .religiousInstitute ∨ s.societyTransferOriginForm = .secularInstitute) ∧
+    s.societyTransferDestinationForm = .societyOfApostolicLife)
 
 def SocietyTransferByCanon744p2 (s : SocietyMemberAndGovernance) : Prop :=
-  s.transferBetweenSocietyAndInstitute →
-    (s.apostolicSeeTransferPermissionRequired ∧ s.apostolicSeeTransferMandatesObserved)
+  s.societyCrossFormTransferOccurs ∧ SocietyCrossFormTransferScopeByCanon744p2 s →
+    s.apostolicSeePermissionObtainedForThisTransfer ∧ s.apostolicSeeTransferMandatesForThisTransferObserved
+
+def SocietyOutOfSocietyIndultDurationByCanon745 (s : SocietyMemberAndGovernance) : Prop :=
+  s.outOfSocietyIndultCompletedYears ≤ 3 ∧
+  (s.outOfSocietyIndultCompletedYears = 3 → ¬ s.outOfSocietyIndultHasResidualTimeBeyondCompletedYears)
+
+def SocietyOutOfSocietyIndultAuthorizedByCanon745 (s : SocietyMemberAndGovernance) : Prop :=
+  s.societyCase.memberBelongsToThisSociety ∧ s.definitivelyIncorporated ∧
+  s.outOfSocietyIndultGrantorIsSupremeModerator ∧ s.supremeModeratorsOwnCouncilConsentsToOutOfSocietyIndult ∧
+  SocietyOutOfSocietyIndultDurationByCanon745 s ∧
+  (s.societyCase.memberIsClericOfThisSociety → s.ordinaryOfPlaceOfIntendedResidenceConsentsToIndult)
+
+def SocietyOutOfSocietyIndultEffectsByCanon745 (s : SocietyMemberAndGovernance) : Prop :=
+  (∀ item, s.constitutionDefinesIncorporationRight item → s.incorporationRightIncompatibleWithNewCondition item →
+    s.incorporationRightSuspendedUnderOutOfSocietyIndult item) ∧
+  (∀ item, s.constitutionDefinesIncorporationObligation item →
+    s.incorporationObligationIncompatibleWithNewCondition item → s.incorporationObligationSuspendedUnderOutOfSocietyIndult item) ∧
+  s.memberRemainsUnderOwnModeratorsCare ∧
+  (s.societyCase.memberIsClericOfThisSociety →
+    s.memberRemainsUnderOrdinaryOfPlaceOfResidenceCare ∧ s.memberRemainsDependentOnOrdinaryOfPlaceOfResidence)
 
 def SocietyExclaustrationByCanon745 (s : SocietyMemberAndGovernance) : Prop :=
-  (s.definitivelyIncorporated ∧ s.outOfSocietyIndultGranted ∧ s.moderatorCouncilConsent) →
-    (s.outOfSocietyDurationAtMostThreeYears ∧ s.irreconcilableRightsAndObligationsSuspended ∧
-      s.memberRemainsUnderModeratorCare ∧
-      (s.clericMember → s.placeOrdinaryConsentsToResidence ∧ s.clericRemainsUnderPlaceOrdinaryCare))
+  (s.outOfSocietyIndultGrantedUnderCanon745 → SocietyOutOfSocietyIndultAuthorizedByCanon745 s) ∧
+  (s.outOfSocietyIndultOperativeForMember → s.outOfSocietyIndultGrantedUnderCanon745 ∧
+    SocietyOutOfSocietyIndultEffectsByCanon745 s)
+
+/-- Conditional representation of the reported reserved extension above
+three years. This is a separate potential authority path, not an assertion
+that the secondary-source reported 2025 Dicastery response is verified.
+The original grant under canon 745 and the extension are distinct. -/
+structure SocietyOutOfSocietyExtensionCase where
+  originalIndultWasLegitimatelyGrantedUnderCanon745 : Prop
+  totalCompletedYearsAfterProposedExtension : Nat
+  totalHasResidualTimeBeyondCompletedYears : Prop
+  applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument : Prop
+  dicasteryApprovesThisExtension : Prop
+  actualReservedExtensionGranted : Prop
+
+def SocietyReservedExtensionExceedsThreeYearLimit (e : SocietyOutOfSocietyExtensionCase) : Prop :=
+  3 < e.totalCompletedYearsAfterProposedExtension ∨
+  (e.totalCompletedYearsAfterProposedExtension = 3 ∧ e.totalHasResidualTimeBeyondCompletedYears)
+
+def QualifiedSocietyReservedExtensionAuthority (e : SocietyOutOfSocietyExtensionCase) : Prop :=
+  e.originalIndultWasLegitimatelyGrantedUnderCanon745 ∧
+  SocietyReservedExtensionExceedsThreeYearLimit e ∧
+  e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument ∧ e.dicasteryApprovesThisExtension
+
+def SocietyReservedExtensionConditionalRule (e : SocietyOutOfSocietyExtensionCase) : Prop :=
+  e.actualReservedExtensionGranted → QualifiedSocietyReservedExtensionAuthority e
+
+theorem society_reserved_extension_requires_qualified_primary_authority
+    (e : SocietyOutOfSocietyExtensionCase) (rule : SocietyReservedExtensionConditionalRule e)
+    (grant : e.actualReservedExtensionGranted) :
+    e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument ∧ e.dicasteryApprovesThisExtension :=
+  (rule grant).2.2
 
 /- Canon 746 refers to each of cc.694–704 for a definitively incorporated
 society member. The choice of an appropriate adaptation is a separate
@@ -948,154 +1308,273 @@ inductive Canon746Treatment where
 
 structure Canon746Adaptation where
   treatment : Canon746ReferencedNorm → Canon746Treatment
+  treatmentEstablishedAsAppropriateForNormAndSociety : Canon746ReferencedNorm → Prop
   originalNormObserved : Canon746ReferencedNorm → Prop
   adaptedNormObserved : Canon746ReferencedNorm → Prop
+  canon694Case : CanonLaw.Stage4.ReligiousDismissal.C694Case
+  absenceFromCurrentlyAssignedSocietyHouse : Prop
+  absenceFromCurrentlyAssignedLegitimateSocietyCommunityOtherThanHouse : Prop
 
 def Canon746RequirementAt (a : Canon746Adaptation)
     (norm : Canon746ReferencedNorm) : Prop :=
-  match a.treatment norm with
-  | .retain => a.originalNormObserved norm
-  | .adapt => a.adaptedNormObserved norm
+  a.treatmentEstablishedAsAppropriateForNormAndSociety norm ∧
+    (match a.treatment norm with
+    | .retain => a.originalNormObserved norm
+    | .adapt => a.adaptedNormObserved norm)
+
+/-- The official 8 September 2019 circular, n.2, expressly includes
+illegitimately absent and unlocatable members of societies of apostolic
+life. Canon 740 governs their absences from house or community. -/
+def Canon746AdaptedCanon694AbsenceScope (s : SocietyMemberAndGovernance)
+    (a : Canon746Adaptation) : Prop :=
+  s.societyCase.memberAbsentFromHouseOrCommunity ∧
+    ¬ s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw ∧
+    (a.absenceFromCurrentlyAssignedSocietyHouse ∨
+      a.absenceFromCurrentlyAssignedLegitimateSocietyCommunityOtherThanHouse)
+
+def Canon746AdaptedCanon694Case (s : SocietyMemberAndGovernance) (a : Canon746Adaptation) :
+    CanonLaw.Stage4.ReligiousDismissal.C694Case :=
+  { a.canon694Case with
+    memberOfInstitute := s.societyCase.memberBelongsToThisSociety ∧ s.definitivelyIncorporated
+    absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 := Canon746AdaptedCanon694AbsenceScope s a }
+
+def Canon746AdaptedCanon694Rules (s : SocietyMemberAndGovernance) (a : Canon746Adaptation) : Prop :=
+  let c := Canon746AdaptedCanon694Case s a
+  CanonLaw.Stage4.ReligiousDismissal.C694AutomaticDismissalBy2019Witness c ∧
+    CanonLaw.Stage4.ReligiousDismissal.C694Declaration c ∧
+    CanonLaw.Stage4.ReligiousDismissal.C694p3Confirmation c ∧
+    CanonLaw.Stage4.ReligiousDismissal.C694SearchAndUnlocatabilityDeclarationBy2019Circular c
 
 def SocietyDismissalByCanon746 (s : SocietyMemberAndGovernance)
     (a : Canon746Adaptation) : Prop :=
-  s.definitivelyIncorporated → ∀ norm : Canon746ReferencedNorm,
-    Canon746RequirementAt a norm
+  (s.dismissalCaseUnderCanon746ConcernsMember →
+     s.societyCase.memberBelongsToThisSociety ∧ s.definitivelyIncorporated ∧
+     (∀ norm : Canon746ReferencedNorm, Canon746RequirementAt a norm)) ∧
+  Canon746AdaptedCanon694Rules s a
 
 theorem canon746_retained_defense_requires_observed_defense
     (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
     (rule : SocietyDismissalByCanon746 s a)
-    (definitive : s.definitivelyIncorporated)
+    (dismissalCase : s.dismissalCaseUnderCanon746ConcernsMember)
     (retained : a.treatment .c698Defense = .retain) :
     a.originalNormObserved .c698Defense := by
-  simpa [Canon746RequirementAt, retained] using rule definitive .c698Defense
+  have required := ((rule.1 dismissalCase).2.2 .c698Defense).2
+  simpa [Canon746RequirementAt, retained] using required
 
 theorem canon746_adapted_recoursal_route_requires_observance
     (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
     (rule : SocietyDismissalByCanon746 s a)
-    (definitive : s.definitivelyIncorporated)
+    (dismissalCase : s.dismissalCaseUnderCanon746ConcernsMember)
     (adapted : a.treatment .c700NoticeAndRecourse = .adapt) :
     a.adaptedNormObserved .c700NoticeAndRecourse := by
-  simpa [Canon746RequirementAt, adapted] using rule definitive .c700NoticeAndRecourse
+  have required := ((rule.1 dismissalCase).2.2 .c700NoticeAndRecourse).2
+  simpa [Canon746RequirementAt, adapted] using required
 
 theorem canon746_missing_retained_defense_blocks_compliant_dismissal
     (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
-    (definitive : s.definitivelyIncorporated)
+    (dismissalCase : s.dismissalCaseUnderCanon746ConcernsMember)
     (retained : a.treatment .c698Defense = .retain)
     (noDefense : ¬ a.originalNormObserved .c698Defense) :
     ¬ SocietyDismissalByCanon746 s a := by
   intro rule
   exact noDefense (canon746_retained_defense_requires_observed_defense
-    s a rule definitive retained)
+    s a rule dismissalCase retained)
 
 theorem canon746_all_referenced_norms_have_conditional_observance
     (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
     (rule : SocietyDismissalByCanon746 s a)
-    (definitive : s.definitivelyIncorporated)
-    (norm : Canon746ReferencedNorm) :
-    Canon746RequirementAt a norm := rule definitive norm
+    (dismissalCase : s.dismissalCaseUnderCanon746ConcernsMember)
+    (norm : Canon746ReferencedNorm) : Canon746RequirementAt a norm :=
+  (rule.1 dismissalCase).2.2 norm
+
+theorem canon746_adapted_absence_ground_reuses_canon694_conditions
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (member : s.societyCase.memberBelongsToThisSociety) (definitive : s.definitivelyIncorporated)
+    (absence : Canon746AdaptedCanon694AbsenceScope s a)
+    (months : 12 ≤ a.canon694Case.continuousAbsenceCompletedMonths)
+    (unlocatability : a.canon694Case.sameMemberUnlocatableThroughoutRequiredContinuousPeriod)
+    (timing : CanonLaw.Stage4.ReligiousDismissal.C694AbsenceTimingBy2019Circular a.canon694Case) :
+    a.canon694Case.memberHeldDismissedIpsoFacto :=
+  rule.2.1 ⟨⟨member, definitive⟩, Or.inr (Or.inr ⟨absence, months, unlocatability, timing⟩)⟩
 
 theorem canon731p2_society_counsels_are_assumed_by_constitutional_bond
     (s : SocietyMemberAndGovernance) (h : SocietyCounselBondByCanon731p2 s)
-    (counselSociety : s.societyWithCounselBond) (societyClass : s.societyBelongsToCanon731p2Class) :
-    s.memberAssumesEvangelicalCounselsByConstitutionalBond := h ⟨counselSociety, societyClass⟩
+    (counselSociety : s.societyConstitutionsDefineEvangelicalCounselBond) (member : s.societyCase.memberBelongsToThisSociety) :
+    s.memberAssumesEvangelicalCounselsByConstitutionalBond := h ⟨counselSociety, member⟩
 
 theorem canon732_consecrated_life_norms_preserve_society_nature
-    (s : SocietyMemberAndGovernance) (h : ConsecratedLifeNormsByCanon732 s) :
-    s.norms578to597and606Apply ∧ s.societyNaturePreserved ∧
-      (s.societyBelongsToCanon731p2Class → s.norms598to602Apply) := h
+    (s : SocietyMemberAndGovernance) (h : ConsecratedLifeNormsByCanon732 s)
+    (canon : Nat) (norm : Canon732OrdinarilyReferencedNorm canon) :
+    s.consecratedLifeCanonAppliesToSociety canon ∧ s.societyNaturePreservedInApplication canon :=
+  h.1 canon norm
+
+theorem canon732_counsel_bond_societies_observe_additional_referenced_norms
+    (s : SocietyMemberAndGovernance) (h : ConsecratedLifeNormsByCanon732 s)
+    (counselBond : s.societyConstitutionsDefineEvangelicalCounselBond)
+    (canon : Nat) (norm : Canon732CounselSocietyReferencedNorm canon) :
+    s.consecratedLifeCanonAppliesToSociety canon := h.2 counselBond canon norm
 
 theorem canon733p2_house_consent_entails_oratory_and_eucharistic_use
     (s : SocietyMemberAndGovernance) (h : SocietyOratoryRightByCanon733p2 s)
-    (consent : s.houseErectionConsent) : s.oratoryRight ∧ s.eucharistCelebratedAndReservedThere := h consent
+    (consent : s.societyCase.diocesanBishopPriorWrittenConsent) :
+    s.rightToHaveAtLeastOratoryInThatHouse ∧
+    s.rightIncludesOratoryForEucharisticCelebration ∧ s.rightIncludesOratoryForEucharisticReservation ∧
+    (s.oratoryActuallyEstablishedInThatHouse →
+      s.eucharisticCelebrationPrescribedForThatOratory ∧ s.eucharisticReservationPrescribedForThatOratory) :=
+  h consent
 
 theorem canon734_society_constitutions_set_governance_under_applicable_norms
     (s : SocietyMemberAndGovernance) (h : SocietyGovernanceByCanon734 s) :
-    s.governanceByConstitutions ∧ s.governanceRespectsCanons617to633 := h
+    s.governanceByConstitutions ∧
+    (∀ canon, Canon734GovernanceReferencedNorm canon →
+      s.governanceCanonObservedAccordingToSocietyNature canon) := h
 
 theorem canon735p1_proper_law_sets_admission_probation_incorporation_and_formation
     (s : SocietyMemberAndGovernance) (h : SocietyAdmissionAndFormationByCanon735p1 s) :
-    s.properLawDeterminesAdmissionProbationIncorporationFormation := h
+    SocietyFormationByCanon735p1 s.societyCase := h
 
 theorem canon735p2_society_admission_observes_canon642_to_645_conditions
     (s : SocietyMemberAndGovernance) (h : SocietyAdmissionConditionsByCanon735p2 s) :
-    s.admissionConditions642to645Observed := h
+    CanonLaw.Stage4.ReligiousFormationAndProfession.InvalidAdmissionByCanon643p1
+      (SocietyAdmissionCaseByCanon735p2 s) ∧
+    CanonLaw.Stage4.ReligiousFormationAndProfession.AdmissionDocumentsByCanon645p1
+      (SocietyAdmissionCaseByCanon735p2 s) := ⟨h.2.1, h.2.2.2.2.2.1⟩
 
 theorem canon735p3_formation_tracks_society_purpose_and_prepares_for_mission
     (s : SocietyMemberAndGovernance) (h : SocietyFormationProgramByCanon735p3 s) :
-    s.properLawDefinesProbationAndFormation ∧ s.doctrinalSpiritualApostolicFormation ∧
-      s.formationAdaptedToSocietyNatureAndMission ∧ s.memberRecognizesVocationAndPreparesForMission := h
+    s.societyCase.societysProperLawDeterminesProbation ∧ s.societyCase.societysProperLawDeterminesFormation ∧
+    s.properLawDeterminesMannerOfProbationAndFormation ∧
+    s.programProvidesDoctrinalFormation ∧ s.programProvidesSpiritualFormation ∧
+    s.programProvidesApostolicFormation ∧
+    s.programMannerAdaptedToSocietyPurpose ∧ s.programMannerAdaptedToSocietyCharacter ∧
+    s.programAimsAtMembersRecognitionOfDivineVocation ∧
+    s.programSuitablyPreparesMembersForSocietyMission ∧ s.programSuitablyPreparesMembersForSocietyLife := h
 
 theorem canon736p2_secular_cleric_studies_and_orders_norms_apply
     (s : SocietyMemberAndGovernance) (h : SocietyClericStudyByCanon736p2 s)
-    (cleric : s.clericInSociety) : s.secularClericStudyAndOrdersNormsObserved := h cleric
+    (study : s.societyStudyProgramMatterConcernsClericOrCandidate)
+    (orders : s.societyReceptionOfOrdersMatterConcernsCandidate) :
+    s.secularClericStudyNormsObserved ∧ s.secularClericReceptionOfOrdersNormsObserved ∧
+      ClericalSocietyIncardinationByCanon736p1 s.societyCase :=
+  ⟨h.1 study, h.2.1 orders, h.2.2⟩
 
 theorem canon737_incorporation_assigns_member_rights_and_society_care
-    (s : SocietyMemberAndGovernance) (h : SocietyIncorporationByCanon737 s) :
-    s.incorporationDefinesMemberRightsAndObligations ∧ s.societyCaresForMemberVocation := h
+    (s : SocietyMemberAndGovernance) (h : SocietyIncorporationByCanon737 s)
+    (incorporated : s.memberIncorporatedInSociety) :
+    (∀ item, s.constitutionDefinesIncorporationRight item → s.memberBearsIncorporationRight item) ∧
+    (∀ item, s.constitutionDefinesIncorporationObligation item → s.memberBearsIncorporationObligation item) ∧
+    s.societyCaresToLeadMemberToPurposeOfProperVocationAccordingToConstitutions := h.2 incorporated
 
 theorem canon739_common_clerical_obligations_apply_unless_contextual_exception
     (s : SocietyMemberAndGovernance) (h : CommonClericalObligationsByCanon739 s)
-    (cleric : s.societyMemberCleric) (noException : ¬ s.exceptionEvidentFromNatureOrContext) :
-    s.commonClericalObligationsApply := h ⟨cleric, noException⟩
+    (member : s.societyCase.memberBelongsToThisSociety) (obligation : s.commonClericalObligation)
+    (common : s.isCommonClericalObligation obligation)
+    (noNatureException : ¬ s.exceptionEvidentFromNatureOfObligation obligation)
+    (noContextException : ¬ s.exceptionEvidentFromContextOfObligation obligation) :
+    s.memberBearsCommonClericalObligation obligation := (h member).2 obligation common noNatureException noContextException
 
 theorem canon738p1_internal_society_matters_follow_proper_moderator
     (s : SocietyMemberAndGovernance) (h : SocietyInternalAuthorityByCanon738p1 s)
-    (internal : s.internalMatter) : s.memberSubjectToProperModerator := h internal
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (internal : s.societyCase.matterConcernsInternalLife ∨ s.societyCase.matterConcernsSocietyDiscipline) :
+    s.societyCase.memberSubjectToProperModeratorAccordingToConstitutions := h ⟨member, internal⟩
 
 theorem canon738p2_public_worship_and_apostolic_work_follow_diocesan_bishop
     (s : SocietyMemberAndGovernance) (h : SocietyExternalAuthorityByCanon738p2 s)
-    (external : s.publicWorshipOrPastoralOrApostolicMatter) : s.memberSubjectToDiocesanBishop := h external
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (external : s.societyCase.matterConcernsPublicWorship ∨ s.societyCase.matterConcernsCareOfSouls ∨
+      s.societyCase.matterConcernsOtherApostolicWorks) :
+    s.societyCase.memberSubjectToDiocesanBishopInThisMatter ∧
+      (∀ canon, Canon738p2ReferencedNorm canon → s.societyCase.authorityReferenceCanonConsidered canon) :=
+  h ⟨member, external⟩
 
 theorem canon738p3_diocesan_incardination_relation_is_defined_by_proper_instrument
     (s : SocietyMemberAndGovernance) (h : DiocesanIncardinateRelationByCanon738p3 s)
-    (incardinated : s.memberIncardinatedInDiocese) : s.constitutionsOrAgreementDefineBishopRelation := h incardinated
+    (member : s.societyCase.memberBelongsToThisSociety)
+    (incardinated : s.societyCase.memberIncardinatedInDiocese) :
+    s.societyCase.constitutionsDefineMemberRelationWithOwnBishop ∨
+      s.societyCase.particularAgreementDefinesMemberRelationWithOwnBishop :=
+  h ⟨member, incardinated⟩
 
 theorem canon740_members_observe_properly_governed_common_residence
-    (s : SocietyMemberAndGovernance) (h : SocietyResidenceByCanon740 s) :
-    s.memberLivesInHouseOrLegitimateCommunity ∧ s.observesCommonLife ∧ s.absenceGovernedByProperLaw := h
+    (s : SocietyMemberAndGovernance) (h : SocietyResidenceByCanon740 s)
+    (member : s.societyCase.memberBelongsToThisSociety) :
+    (s.societyCase.memberResidesInHouse ∨ s.societyCase.memberResidesInLegitimatelyEstablishedCommunity ∨
+      (s.societyCase.memberAbsentFromHouseOrCommunity ∧ s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw)) ∧
+    s.societyCase.memberObservesCommonLifeAccordingToProperLaw ∧
+    s.societyCase.properLawGovernsAbsencesFromHouseOrCommunity ∧
+    (s.societyCase.memberAbsentFromHouseOrCommunity → s.societyCase.memberAbsenceAuthorizedAccordingToProperLaw) :=
+  h member
 
 theorem canon741p1_society_is_juridic_person_and_parts_follow_constitutional_exception
     (s : SocietyMemberAndGovernance) (h : SocietyJuridicPersonGoodsByCanon741p1 s) :
-    s.societyJuridicPerson ∧
-      (¬ s.constitutionsProvidePersonalityException → s.partsAndHousesJuridicPersonsUnlessException) := h
+    s.societyCase.entityIsJuridicPerson s.societyCase.thisSocietyEntity ∧
+    (∀ entity, (s.societyCase.entityIsPartOfThisSociety entity ∨
+      s.societyCase.entityIsHouseOfThisSociety entity) →
+      ¬ s.societyCase.constitutionsProvidePersonalityExceptionForEntity entity →
+      s.societyCase.entityIsJuridicPerson entity) := ⟨h.1, h.2.1⟩
+
+theorem canon741p1_juridic_entities_have_conditioned_goods_capacity
+    (s : SocietyMemberAndGovernance) (h : SocietyJuridicPersonGoodsByCanon741p1 s)
+    (entity : s.societyCase.propertyEntity)
+    (scope : entity = s.societyCase.thisSocietyEntity ∨
+      s.societyCase.entityIsPartOfThisSociety entity ∨ s.societyCase.entityIsHouseOfThisSociety entity)
+    (person : s.societyCase.entityIsJuridicPerson entity) :
+    SocietyGoodsCapacityByCanon741p1 s.societyCase entity := h.2.2 entity scope person
 
 theorem canon741p2_goods_received_on_society_behalf_accrue_to_society
-    (s : SocietyMemberAndGovernance) (h : SocietyMemberGoodsByCanon741p2 s) :
-    s.memberAdministersOwnGoodsUnderProperLaw ∧ s.societyAcquiresMemberGoodsGivenOnItsBehalf := h
+    (s : SocietyMemberAndGovernance) (h : SocietyMemberGoodsByCanon741p2 s)
+    (member : s.societyCase.memberBelongsToThisSociety) (good : s.societyCase.temporalGood)
+    (received : s.societyCase.goodComesToMemberOnAccountOfSociety good) :
+    s.societyCase.goodAcquiredBySociety good := (h member).2.2.2.2.2 good received
+
+theorem canon741p2_member_goods_capacity_is_subject_to_proper_law
+    (s : SocietyMemberAndGovernance) (h : SocietyMemberGoodsByCanon741p2 s)
+    (member : s.societyCase.memberBelongsToThisSociety) :
+    s.societyCase.memberCanAcquireTemporalGoods ∧ s.societyCase.memberCanPossessTemporalGoods ∧
+    s.societyCase.memberCanAdministerTemporalGoods ∧ s.societyCase.memberCanDisposeOfTemporalGoods ∧
+    s.societyCase.memberGoodsCapacitySubjectToProperLaw :=
+  ⟨(h member).1, (h member).2.1, (h member).2.2.1, (h member).2.2.2.1, (h member).2.2.2.2.1⟩
 
 theorem canon742_departure_and_dismissal_of_nondefinitive_member_follow_constitutions
     (s : SocietyMemberAndGovernance) (h : SocietyDepartureByCanon742 s)
-    (member : s.memberNotDefinitivelyIncorporated) : s.departureOrDismissalGovernedByConstitutions := h member
+    (member : s.societyCase.memberBelongsToThisSociety) (notDefinitive : ¬ s.definitivelyIncorporated) :
+    s.departureOfNondefinitiveMemberGovernedBySocietyConstitutions ∧
+    s.dismissalOfNondefinitiveMemberGovernedBySocietyConstitutions := h ⟨member, notDefinitive⟩
 
 theorem canon743_departure_indult_ends_incorporation_effects_with_clerical_reservation
     (s : SocietyMemberAndGovernance) (h : SocietyDefinitiveDepartureByCanon743 s)
-    (definitive : s.definitivelyIncorporated) (indult : s.departureIndultGranted) :
-    (s.departureReservedToHolySee → s.apostolicSeeDepartureIndultGranted) ∧
-      (¬ s.departureReservedToHolySee → s.supremeModeratorGrantsIndultWithCouncilConsent) ∧
-      s.canon693PreservedForIncardinatedCleric ∧ s.incorporationRightsAndObligationsCease :=
-  let result := h ⟨definitive, indult⟩
-  ⟨result.1, result.2.1, result.2.2.1, result.2.2.2⟩
+    (indult : s.departureIndultGrantedUnderCanon743) :
+    SocietyDepartureAuthorityByCanon743 s ∧ SocietyDepartureEffectsByCanon743 s ∧
+    SocietyDepartureCanon693PreservedByCanon743 s :=
+  ⟨(h.2 indult).1, (h.2 indult).2, h.1⟩
 
 theorem canon744p1_transfer_suspends_society_rights_but_preserves_return_route
     (s : SocietyMemberAndGovernance) (h : SocietyTransferByCanon744p1 s)
-    (definitive : s.definitivelyIncorporated) (transfer : s.transferToAnotherSociety) :
-    s.supremeModeratorWithCouncilGrantsTransferPermission ∧
-      s.societyRightsAndObligationsSuspendedDuringTransfer ∧ s.rightToReturnBeforeDefinitiveIncorporation :=
-  h ⟨definitive, transfer⟩
+    (interim : SocietyTransferInterimByCanon744p1 s) : SocietyTransferEffectsByCanon744p1 s :=
+  h.2.2 interim
+
+theorem canon744p1_actual_transfer_requires_supreme_moderator_permission_and_own_council
+    (s : SocietyMemberAndGovernance) (h : SocietyTransferByCanon744p1 s)
+    (transfer : s.transferToAnotherSocietyHasBegun) : SocietyTransferPermissionAuthorityByCanon744p1 s :=
+  h.1 (h.2.1 transfer)
 
 theorem canon744p2_cross_form_society_transfer_requires_see_permission_and_mandates
     (s : SocietyMemberAndGovernance) (h : SocietyTransferByCanon744p2 s)
-    (transfer : s.transferBetweenSocietyAndInstitute) :
-    s.apostolicSeeTransferPermissionRequired ∧ s.apostolicSeeTransferMandatesObserved := h transfer
+    (transfer : s.societyCrossFormTransferOccurs) (scope : SocietyCrossFormTransferScopeByCanon744p2 s) :
+    s.apostolicSeePermissionObtainedForThisTransfer ∧ s.apostolicSeeTransferMandatesForThisTransferObserved :=
+  h ⟨transfer, scope⟩
 
 theorem canon745_out_of_society_indult_limits_duration_and_preserves_care
     (s : SocietyMemberAndGovernance) (h : SocietyExclaustrationByCanon745 s)
-    (definitive : s.definitivelyIncorporated) (indult : s.outOfSocietyIndultGranted)
-    (consent : s.moderatorCouncilConsent) :
-    s.outOfSocietyDurationAtMostThreeYears ∧ s.irreconcilableRightsAndObligationsSuspended ∧
-      s.memberRemainsUnderModeratorCare ∧
-      (s.clericMember → s.placeOrdinaryConsentsToResidence ∧ s.clericRemainsUnderPlaceOrdinaryCare) :=
-  h ⟨definitive, indult, consent⟩
+    (operative : s.outOfSocietyIndultOperativeForMember) :
+    SocietyOutOfSocietyIndultAuthorizedByCanon745 s ∧ SocietyOutOfSocietyIndultEffectsByCanon745 s :=
+  ⟨h.1 (h.2 operative).1, (h.2 operative).2⟩
+
+theorem canon745_actual_grant_requires_supreme_moderator_own_council_and_duration
+    (s : SocietyMemberAndGovernance) (h : SocietyExclaustrationByCanon745 s)
+    (grant : s.outOfSocietyIndultGrantedUnderCanon745) :
+    SocietyOutOfSocietyIndultAuthorizedByCanon745 s := h.1 grant
 
 end CanonLaw.Stage4.SecularInstitutesAndSocieties

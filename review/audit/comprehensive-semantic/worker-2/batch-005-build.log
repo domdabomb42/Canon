@@ -1,0 +1,4 @@
+Command: lake build CanonLaw.Stage4.ReligiousDismissal CanonLaw.Stage4.ReligiousGovernanceAndTransfer CanonLaw.Stage4.SecularInstitutesAndSocieties CanonLaw.Stage4.TeachingAuthority
+Session 7327 exit 0: Build completed successfully (116 jobs).
+Command: python tools/audit.py (private full lake build and proof dependency inspection)
+Session 99241 exit 0: {"declarations": 19733, "theorems": 9359, "violations": 0, "lean_exit_code": 0}
