@@ -19,16 +19,16 @@ example : ¬ ChurchMayCoerceByPenalSanctionByCanon1311p1 ⟨false, true⟩ := by
 example : ¬ ChurchMayCoerceByPenalSanctionByCanon1311p1 ⟨true, false⟩ := by
   simp [ChurchMayCoerceByPenalSanctionByCanon1311p1]
 
--- c.1311 §2: no necessity does not impose a penalty requirement.
-example (c : Canon1311p2Charge) (h : ¬ c.penaltyNecessary) :
-    ¬ RequiredByCanon1311p2 c .applyNecessaryPenalty := by
-  intro req
-  cases req with
-  | applyNecessaryPenalty _ necessary => exact h necessary
-example (c : Canon1311p2Charge) (h : c.leadsChurch) (n : c.penaltyNecessary) :
-    RequiredByCanon1311p2 c .applyNecessaryPenalty :=
-  .applyNecessaryPenalty h n
-example (r : Canon1311p2Response) (h : ¬ r.canonicalEquity) :
+-- c.1311 §2: no necessity for an incident gives no penalty requirement.
+example (c : Canon1311p2Charge) (incident : Nat) (h : ¬ c.penaltyNecessaryForIncident incident) :
+    ¬ RequiredByCanon1311p2 c (.applyNecessaryPenalty incident) :=
+  canon1311p2_no_necessity_gives_no_penalty_requirement c incident h
+example (c : Canon1311p2Charge) (incident : Nat)
+    (h : c.leadsChurch) (within : c.penalIncidentWithinCharge incident)
+    (n : c.penaltyNecessaryForIncident incident) :
+    RequiredByCanon1311p2 c (.applyNecessaryPenalty incident) :=
+  .applyNecessaryPenalty incident h within n
+example (r : Canon1311p2PenaltyResponse) (h : ¬ r.canonicalEquity) :
     ¬ Canon1311p2PenaltyObserved r := by
   intro observed
   exact h observed.2.2.1
@@ -250,26 +250,28 @@ example (c : LowerPenalLegislatorByCanon1315p2)
 
 -- c.1315 §2 item 1 (2021): reinforce higher-issued law, not only penalized law.
 example : LowerLegislatorActAllowedByCanon1315p2
-    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, true, false, false, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, true, false, false, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : ¬ LowerLegislatorActAllowedByCanon1315p2
-    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, false, false, false, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, false, false, false, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : ¬ LowerLegislatorActAllowedByCanon1315p2
-    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, false, true, false, false, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, false, true, false, false, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : ¬ LowerLegislatorActAllowedByCanon1315p2
-    ⟨.penalizeSuperiorLawWithinCompetence, true, true, false, true, true, false, false, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.penalizeSuperiorLawWithinCompetence, true, true, false, true, true, false, false, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 
 -- c.1315 §2 item 2 (2021): existing universal-law penalty for the offense.
 example (c : LowerPenalLegislatorByCanon1315p2)
     (act : c.act = .addPenaltyToUniversalLaw)
     (actor : c.isLowerLegislator = true)
     (considered : c.canon1317TakenIntoAccount = true)
+    (necessary : c.proposedPenaltyNecessaryForDiscipline = true)
+    (notDismissal : c.proposedPenaltyEstablishesClericalDismissal = false)
     (existing : c.universalLawHasPenaltyForOffense = true) :
     LowerLegislatorActAllowedByCanon1315p2 c := by
-  simp [LowerLegislatorActAllowedByCanon1315p2, act, actor, considered, existing]
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317, act, actor, considered, necessary, notDismissal, existing]
 example (c : LowerPenalLegislatorByCanon1315p2)
     (act : c.act = .addPenaltyToUniversalLaw)
     (absent : c.universalLawHasPenaltyForOffense = false) :
@@ -278,30 +280,30 @@ example (c : LowerPenalLegislatorByCanon1315p2)
 
 -- c.1315 §2 item 3 (2021): both distinct modification routes.
 example : LowerLegislatorActAllowedByCanon1315p2
-    ⟨.determineUniversalIndeterminatePenalty, true, true, true, false, false, true, true, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.determineUniversalPenalty, true, true, true, false, false, true, true, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : LowerLegislatorActAllowedByCanon1315p2
-    ⟨.makeUniversalFacultativePenaltyObligatory, true, true, true, false, false, true, false, true⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.makeUniversalPenaltyObligatory, true, true, true, false, false, true, false, true, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : ¬ LowerLegislatorActAllowedByCanon1315p2
-    ⟨.makeUniversalFacultativePenaltyObligatory, true, true, true, false, false, false, false, true⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.makeUniversalPenaltyObligatory, true, true, true, false, false, false, false, true, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 example : ¬ LowerLegislatorActAllowedByCanon1315p2
-    ⟨.determineUniversalIndeterminatePenalty, true, true, true, false, false, true, false, false⟩ := by
-  simp [LowerLegislatorActAllowedByCanon1315p2]
+    ⟨.determineUniversalPenalty, true, true, true, false, false, true, false, false, false, true, false⟩ := by
+  simp [LowerLegislatorActAllowedByCanon1315p2, PenalLegislationPermittedByCanon1317]
 
 -- c.1315 §3 (1983): gravest necessity distinguishes addition from replacement.
 example : ¬ MayAddPenaltyByOriginalCanon1315p3
-    ⟨true, true, true, true, false, false, true, false, true⟩ := by
+    ⟨true, true, true, true, false, false, true, false, true, false⟩ := by
   simp [MayAddPenaltyByOriginalCanon1315p3]
 example : MayAddPenaltyByOriginalCanon1315p3
-    ⟨true, true, true, true, true, false, false, false, false⟩ := by
+    ⟨true, true, true, true, true, false, false, false, false, false⟩ := by
   simp [MayAddPenaltyByOriginalCanon1315p3]
 example : MayReplacePenaltyByOriginalCanon1315p3
-    ⟨true, true, true, false, false, false, true, false, true⟩ := by
+    ⟨true, true, true, false, false, false, true, false, true, false⟩ := by
   simp [MayReplacePenaltyByOriginalCanon1315p3]
 example : ¬ MayReplacePenaltyByOriginalCanon1315p3
-    ⟨true, true, true, false, true, false, false, true, true⟩ := by
+    ⟨true, true, true, false, true, false, false, true, true, false⟩ := by
   simp [MayReplacePenaltyByOriginalCanon1315p3]
 
 -- c.1315 §3 (2021): both routes, prudence separate from actual determination.
@@ -318,18 +320,22 @@ example : PenaltyDeterminedByCanon1315
 example : PenaltyDeterminedByCanon1315
     ⟨.revised2021, .fixedByLaw, True, False, False, False, False⟩ := True.intro
 
--- c.1316 (1983): feasible planned local laws versus missing plan.
-example : UniformityCareRequiredByCanon1316 ⟨.original1983, True, True, True, True⟩ :=
+-- c.1316 (1983): feasible planned local laws versus missing plan for the matter.
+example : UniformityCareRequiredByCanon1316
+    ⟨.original1983, True, True, fun _ => True, fun _ => True⟩ 1 :=
   .original rfl True.intro True.intro True.intro True.intro
-example : ¬ UniformityCareRequiredByCanon1316 ⟨.original1983, True, True, True, False⟩ := by
+example : ¬ UniformityCareRequiredByCanon1316
+    ⟨.original1983, True, True, fun _ => True, fun _ => False⟩ 1 := by
   intro req
-  exact canon1316_original_requires_planned_penal_legislation _ rfl req
+  exact canon1316_original_requires_planned_penal_legislation _ 1 rfl req
 
 -- c.1316 (2021): no original planned-legislation prerequisite.
-example : UniformityCareRequiredByCanon1316 ⟨.revised2021, True, True, True, False⟩ :=
+example : UniformityCareRequiredByCanon1316
+    ⟨.revised2021, True, True, fun _ => True, fun _ => False⟩ 1 :=
   .revised rfl True.intro True.intro True.intro
-example : ¬ UniformityCareRequiredByCanon1316 ⟨.revised2021, True, True, False, True⟩ :=
-  canon1316_impossibility_blocks_this_uniformity_duty _ id
+example : ¬ UniformityCareRequiredByCanon1316
+    ⟨.revised2021, True, True, fun _ => False, fun _ => True⟩ 1 :=
+  canon1316_impossibility_blocks_this_uniformity_duty _ 1 id
 
 -- c.1317 (1983): particular-law bar cannot be displaced by necessity.
 example : OriginalPenaltyLegislationPermittedByCanon1317 ⟨true, true, false⟩ :=
@@ -399,26 +405,27 @@ example (c : Canon1319OriginalPreceptCase) (notConsidered : c.matureConsideratio
     ¬ OriginalPreceptIssueConditionsByCanon1319p2 c := by
   simp [OriginalPreceptIssueConditionsByCanon1319p2, notConsidered]
 example (c : Canon1319OriginalPreceptCase) (h : OriginalPreceptIssueConditionsByCanon1319p2 c) :
-    PassesOriginalCanon1318Filters c.proposedPenalty := h.2.2.2.2
+    PassesOriginalCanon1318Filters c.proposedPenalty := h.2.2.2.2.1
 
 -- c.1319 §2 (2021): mature consideration required, referenced local filters conditional.
 example : PenalPreceptAllowedByCanon1319p2
     ⟨true, true, true, false, true, ⟨true, true, false⟩,
-      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
+      ⟨false, false, false, false, false, false, false, false⟩, ⟨⟨1, 2, 3⟩, ⟨1, 2, 3⟩, ⟨1, 2, 3⟩⟩⟩ := by
   simp [PenalPreceptAllowedByCanon1319p2, PenalPreceptAllowedByCanon1319p1,
     PenalLegislationPermittedByCanon1317, PassesRevisedCanon1318Filters,
-    PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
+    PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter,
+    PreceptReferenceReviewMatchesByCanon1319]
 example : ¬ PenalPreceptAllowedByCanon1319p2
     ⟨true, true, true, false, false, ⟨true, true, false⟩,
-      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
+      ⟨false, false, false, false, false, false, false, false⟩, ⟨⟨1, 2, 3⟩, ⟨1, 2, 3⟩, ⟨1, 2, 3⟩⟩⟩ := by
   simp [PenalPreceptAllowedByCanon1319p2]
 example : ¬ PenalPreceptAllowedByCanon1319p2
     ⟨true, true, true, false, true, ⟨true, true, true⟩,
-      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
+      ⟨false, false, false, false, false, false, false, false⟩, ⟨⟨1, 2, 3⟩, ⟨1, 2, 3⟩, ⟨1, 2, 3⟩⟩⟩ := by
   simp [PenalPreceptAllowedByCanon1319p2, PenalLegislationPermittedByCanon1317]
 example : ¬ PenalPreceptAllowedByCanon1319p2
     ⟨true, true, true, false, true, ⟨true, true, false⟩,
-      ⟨false, false, false, false, false, true, false, true⟩⟩ := by
+      ⟨false, false, false, false, false, true, false, true⟩, ⟨⟨1, 2, 3⟩, ⟨1, 2, 3⟩, ⟨1, 2, 3⟩⟩⟩ := by
   simp [PenalPreceptAllowedByCanon1319p2, PassesRevisedCanon1318Filters,
     PassesRevisedCanon1318CensureFilter]
 

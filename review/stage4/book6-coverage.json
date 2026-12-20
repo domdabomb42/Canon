@@ -41,15 +41,15 @@
     "historical_clause_exact_text_proof_reuse_witnesses": 6,
     "historical_direct_version_specific_witnesses": 190,
     "historical_agent_visually_collated_witnesses": 191,
-    "revised_agent_visually_collated_witnesses": 3,
+    "revised_agent_visually_collated_witnesses": 4,
     "historical_editorially_normalized_unverified_original_witnesses": 3,
     "source_linked_clause_models": 462,
-    "substantive_mapped_theorems": 660,
+    "substantive_mapped_theorems": 744,
     "assumed_rule_mapped_theorems": 0,
     "assumed_consequence_mapped_theorems": 0,
     "external_judgment_premise_theorems": 4,
     "coverage_rate": 1.0,
-    "penal_law_theorem_declarations": 833
+    "penal_law_theorem_declarations": 913
   },
   "source_certification": {
     "pinned_hashes_and_available_spans_verified": true,
@@ -1292,25 +1292,31 @@
       "lean_declarations": [
         "Canon1319OriginalPreceptCase",
         "OriginalPreceptIssueConditionsByCanon1319p2",
+        "PreceptPenaltyProposalIdentityByCanon1319",
+        "PreceptReferenceReviewByCanon1319",
+        "PreceptReferenceReviewMatchesByCanon1319",
         "canon1319p2_1983_maturely_considered_precept_retains_related_limits",
         "canon1319p2_1983_unconsidered_precept_fails_required_conditions",
         "canon1319p2_1983_canon1317_limits_remain_required",
         "canon1319p2_1983_canon1318_limits_remain_required",
-        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept"
+        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept",
+        "canon1319p2_1983_mismatched_reference_proposal_blocks_precept"
       ],
       "proved_theorem_declarations": [
         "canon1319p2_1983_maturely_considered_precept_retains_related_limits",
         "canon1319p2_1983_unconsidered_precept_fails_required_conditions",
         "canon1319p2_1983_canon1317_limits_remain_required",
         "canon1319p2_1983_canon1318_limits_remain_required",
-        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept"
+        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept",
+        "canon1319p2_1983_mismatched_reference_proposal_blocks_precept"
       ],
       "substantive_theorem_declarations": [
         "canon1319p2_1983_maturely_considered_precept_retains_related_limits",
         "canon1319p2_1983_unconsidered_precept_fails_required_conditions",
         "canon1319p2_1983_canon1317_limits_remain_required",
         "canon1319p2_1983_canon1318_limits_remain_required",
-        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept"
+        "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept",
+        "canon1319p2_1983_mismatched_reference_proposal_blocks_precept"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -1324,7 +1330,8 @@
           "canon1319p2_1983_unconsidered_precept_fails_required_conditions",
           "canon1319p2_1983_canon1317_limits_remain_required",
           "canon1319p2_1983_canon1318_limits_remain_required",
-          "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept"
+          "canon1319p2_1983_particular_dismissal_exclusion_applies_to_precept",
+          "canon1319p2_1983_mismatched_reference_proposal_blocks_precept"
         ]
       }
     },
@@ -1918,6 +1925,46 @@
           "correction_method": "corroborated_editorial_normalization",
           "raw_observed_reading": "maius",
           "normalized_reading": "malus",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 229,
+              "leaf_number": 260,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n260.jpg",
+              "image_sha256": "58b42698822f5fe2399c24d8bf2ec9a97bc59dc6f425c2216c78e2273f972f11",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                140,
+                605,
+                1375,
+                724
+              ]
+            },
+            "observed_corrected_reading": "malus"
+          },
           "rendered_pdf_page_zero_based": 259,
           "original_print_verified": false,
           "independent_review_pending": true,
@@ -1927,17 +1974,17 @@
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
           ],
-          "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending."
+          "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda lists the discrepancy. A distinct 1983 Libreria Editrice Vaticana printed edition p. 229 visibly reads malus; exact physical AAS print remains unverified."
         },
         "normalized_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
         "clause_text_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
       "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "translation_unavailable",
       "version_track": "pinned_1983_archive_witness",
-      "alignment_status": "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation",
+      "alignment_status": "original_1983_Latin_editorially_normalized_distinct_printed_edition_collated_original_AAS_print_pending;_no_English_translation",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
       "mathematical_formalization": "complete",
@@ -1964,7 +2011,7 @@
         "original_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
         "agent_visual_collation_complete": false,
         "editorially_normalized_witness": true,
-        "source_qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending.",
+        "source_qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda lists the discrepancy. A distinct 1983 Libreria Editrice Vaticana printed edition p. 229 visibly reads malus; exact physical AAS print remains unverified.",
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
@@ -3350,6 +3397,46 @@
           "correction_method": "editorial_punctuation_normalization",
           "raw_observed_reading": "sit,' eventum",
           "normalized_reading": "sit, eventum",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 230,
+              "leaf_number": 261,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n261.jpg",
+              "image_sha256": "3742f43c640651bb1bde0df5cd9e05a09a681fb85b883f8922229c490ed12109",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                140,
+                838,
+                1380,
+                980
+              ]
+            },
+            "observed_corrected_reading": "sit, eventum"
+          },
           "rendered_pdf_page_zero_based": 260,
           "original_print_verified": false,
           "independent_review_pending": true,
@@ -3357,17 +3444,17 @@
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
           ],
-          "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending."
+          "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads sit, eventum. The mark removal has no identified semantic effect; exact physical AAS print remains unverified."
         },
         "normalized_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
         "clause_text_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
       "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "translation_unavailable",
       "version_track": "pinned_1983_archive_witness",
-      "alignment_status": "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation",
+      "alignment_status": "original_1983_Latin_editorially_normalized_distinct_printed_edition_collated_original_AAS_print_pending;_no_English_translation",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
       "mathematical_formalization": "complete",
@@ -3391,7 +3478,7 @@
         "original_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
         "agent_visual_collation_complete": false,
         "editorially_normalized_witness": true,
-        "source_qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending.",
+        "source_qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads sit, eventum. The mark removal has no identified semantic effect; exact physical AAS print remains unverified.",
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
@@ -3490,6 +3577,46 @@
           "correction_method": "editorial_diacritic_normalization",
           "raw_observed_reading": "atténuent",
           "normalized_reading": "attenuent",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 230,
+              "leaf_number": 261,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n261.jpg",
+              "image_sha256": "3742f43c640651bb1bde0df5cd9e05a09a681fb85b883f8922229c490ed12109",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                140,
+                1100,
+                1380,
+                1330
+              ]
+            },
+            "observed_corrected_reading": "attenuent"
+          },
           "rendered_pdf_page_zero_based": 260,
           "original_print_verified": false,
           "independent_review_pending": true,
@@ -3497,17 +3624,17 @@
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
           ],
-          "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Editorial removal of this accent has no identified semantic effect; original print verification remains pending."
+          "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads attenuent. The accent removal has no identified semantic effect; exact physical AAS print remains unverified."
         },
         "normalized_clause_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
         "clause_text_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
       "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "translation_unavailable",
       "version_track": "pinned_1983_archive_witness",
-      "alignment_status": "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation",
+      "alignment_status": "original_1983_Latin_editorially_normalized_distinct_printed_edition_collated_original_AAS_print_pending;_no_English_translation",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
       "mathematical_formalization": "complete",
@@ -3543,7 +3670,7 @@
         "original_clause_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
         "agent_visual_collation_complete": false,
         "editorially_normalized_witness": true,
-        "source_qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Editorial removal of this accent has no identified semantic effect; original print verification remains pending.",
+        "source_qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads attenuent. The accent removal has no identified semantic effect; exact physical AAS print remains unverified.",
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
@@ -4394,16 +4521,23 @@
         "OriginalPublicEffectTriggeredByCanon1331p2",
         "OriginalOfficeOrGovernanceActByCanon1331p1i3",
         "OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3",
+        "CensureRestrictionIdentityByCanon1335",
+        "IdentifiedCensureExceptionByCanon1335",
+        "RestrictionSurvivesCanon1335Review",
+        "OriginalGovernanceInvalidityReviewedByCanon1331p2i2And1335",
         "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
-        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground"
+        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground",
+        "canon1331p2i2_1983_suspended_prohibition_blocks_reviewed_invalidity_ground"
       ],
       "proved_theorem_declarations": [
         "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
-        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground"
+        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground",
+        "canon1331p2i2_1983_suspended_prohibition_blocks_reviewed_invalidity_ground"
       ],
       "substantive_theorem_declarations": [
         "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
-        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground"
+        "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground",
+        "canon1331p2i2_1983_suspended_prohibition_blocks_reviewed_invalidity_ground"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -4414,7 +4548,8 @@
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
           "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
-          "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground"
+          "canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground",
+          "canon1331p2i2_1983_suspended_prohibition_blocks_reviewed_invalidity_ground"
         ]
       }
     },
@@ -4675,22 +4810,33 @@
         "OriginalSacramentalActWithinSourceScopeByCanon1331p1i2",
         "OriginalInterdictProhibitsByCanon1332",
         "OriginalInterdictRestraintByCanon1332",
+        "CensureRestrictionIdentityByCanon1335",
+        "IdentifiedCensureExceptionByCanon1335",
+        "RestrictionSurvivesCanon1335Review",
+        "OriginalInterdictProhibitionReviewedByCanon1332And1335",
+        "OriginalInterdictRestraintReviewedByCanon1332And1335",
         "LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1",
         "canon1332_1983_interdict_carries_two_original_excommunication_groups",
         "canon1332_1983_public_interdict_adds_liturgical_restraint",
         "canon1332_1983_no_current_interdict_no_liturgical_restraint_duty",
+        "canon1332_1983_exception_blocks_reviewed_interdict_prohibition",
+        "canon1332_1983_exception_blocks_reviewed_interdict_restraint",
         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
       ],
       "proved_theorem_declarations": [
         "canon1332_1983_interdict_carries_two_original_excommunication_groups",
         "canon1332_1983_public_interdict_adds_liturgical_restraint",
         "canon1332_1983_no_current_interdict_no_liturgical_restraint_duty",
+        "canon1332_1983_exception_blocks_reviewed_interdict_prohibition",
+        "canon1332_1983_exception_blocks_reviewed_interdict_restraint",
         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
       ],
       "substantive_theorem_declarations": [
         "canon1332_1983_interdict_carries_two_original_excommunication_groups",
         "canon1332_1983_public_interdict_adds_liturgical_restraint",
         "canon1332_1983_no_current_interdict_no_liturgical_restraint_duty",
+        "canon1332_1983_exception_blocks_reviewed_interdict_prohibition",
+        "canon1332_1983_exception_blocks_reviewed_interdict_restraint",
         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
       ],
       "blocker": null,
@@ -4704,6 +4850,8 @@
           "canon1332_1983_interdict_carries_two_original_excommunication_groups",
           "canon1332_1983_public_interdict_adds_liturgical_restraint",
           "canon1332_1983_no_current_interdict_no_liturgical_restraint_duty",
+          "canon1332_1983_exception_blocks_reviewed_interdict_prohibition",
+          "canon1332_1983_exception_blocks_reviewed_interdict_restraint",
           "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
         ]
       }
@@ -4968,13 +5116,19 @@
         "SuspensionEffectByCanon1333p1",
         "SuspensionEffectSpecifiedByCanon1333p1",
         "OriginalSuspensionProhibitsByCanon1333p1",
-        "canon1333p1i3_1983_specified_office_rights_or_duties_prohibited"
+        "SuspensionActScopeByCanon1333p1",
+        "SuspensionActIncludedByCanon1333p1",
+        "OfficeAttachedRightOrFunctionExerciseByCanon1333p1i3",
+        "canon1333p1i3_1983_specified_office_right_or_duty_prohibited",
+        "canon1333p1i3_1983_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "proved_theorem_declarations": [
-        "canon1333p1i3_1983_specified_office_rights_or_duties_prohibited"
+        "canon1333p1i3_1983_specified_office_right_or_duty_prohibited",
+        "canon1333p1i3_1983_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p1i3_1983_specified_office_rights_or_duties_prohibited"
+        "canon1333p1i3_1983_specified_office_right_or_duty_prohibited",
+        "canon1333p1i3_1983_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -4984,7 +5138,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p1i3_1983_specified_office_rights_or_duties_prohibited"
+          "canon1333p1i3_1983_specified_office_right_or_duty_prohibited",
+          "canon1333p1i3_1983_unselected_office_attached_exercise_no_scope_prohibition"
         ]
       }
     },
@@ -5027,15 +5182,26 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "SuspensionDispositionByCanon1333",
-        "GovernanceActInvalidByCanon1333p2",
-        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence"
+        "SuspensionValidityRuleSourceByCanon1333p2",
+        "SuspensionValidityRestrictionMayBeSpecifiedByCanon1333p2",
+        "SuspensionDecisionKindByCanon1333p2",
+        "SuspensionGovernanceValidityCaseByCanon1333p2",
+        "SuspensionValidityRestrictionCaseByCanon1333p2",
+        "OriginalSuspensionGovernanceValidityCaseByCanon1333p2",
+        "OriginalCannotValidlyPlaceGovernanceActByCanon1333p2",
+        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence",
+        "canon1333p2_1983_decree_alone_outside_sentence_condition",
+        "canon1333p2_1983_before_or_at_sentence_no_incapacity_under_this_rule"
       ],
       "proved_theorem_declarations": [
-        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence"
+        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence",
+        "canon1333p2_1983_decree_alone_outside_sentence_condition",
+        "canon1333p2_1983_before_or_at_sentence_no_incapacity_under_this_rule"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence"
+        "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence",
+        "canon1333p2_1983_decree_alone_outside_sentence_condition",
+        "canon1333p2_1983_before_or_at_sentence_no_incapacity_under_this_rule"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5045,7 +5211,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence"
+          "canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence",
+          "canon1333p2_1983_decree_alone_outside_sentence_condition",
+          "canon1333p2_1983_before_or_at_sentence_no_incapacity_under_this_rule"
         ]
       }
     },
@@ -5088,15 +5256,23 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionExclusionKindByCanon1333p3",
         "OriginalSuspensionExclusionByCanon1333p3",
         "OriginalSuspensionExclusionAppliesByCanon1333p3",
-        "canon1333p3_1983_all_three_exclusions_are_typed"
+        "SuspensionExclusionByCanon1333p3",
+        "OriginalSuspensionRestrictionReviewByCanon1333p3",
+        "AnyOriginalSuspensionExclusionByCanon1333p3",
+        "OriginalSuspensionScopeSurvivesExclusionsByCanon1333p3",
+        "canon1333p3_1983_all_three_exclusions_are_typed",
+        "canon1333p3_1983_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3_1983_all_three_exclusions_are_typed"
+        "canon1333p3_1983_all_three_exclusions_are_typed",
+        "canon1333p3_1983_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3_1983_all_three_exclusions_are_typed"
+        "canon1333p3_1983_all_three_exclusions_are_typed",
+        "canon1333p3_1983_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5106,7 +5282,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p3_1983_all_three_exclusions_are_typed"
+          "canon1333p3_1983_all_three_exclusions_are_typed",
+          "canon1333p3_1983_any_established_exclusion_blocks_the_reviewed_scope_ground"
         ]
       }
     },
@@ -5149,15 +5326,22 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionExclusionKindByCanon1333p3",
         "OriginalSuspensionExclusionByCanon1333p3",
         "OriginalSuspensionExclusionAppliesByCanon1333p3",
-        "canon1333p3i1_1983_outside_power_is_unaffected"
+        "SuspensionExclusionByCanon1333p3",
+        "SuspensionRestrictionObjectByCanon1333p3i1",
+        "OfficeOrGovernanceOutsideConstitutingSuperiorByCanon1333p3i1",
+        "canon1333p3i1_1983_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_1983_unrelated_object_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i1_1983_outside_power_is_unaffected"
+        "canon1333p3i1_1983_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_1983_unrelated_object_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i1_1983_outside_power_is_unaffected"
+        "canon1333p3i1_1983_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_1983_unrelated_object_no_this_exclusion"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5167,7 +5351,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p3i1_1983_outside_power_is_unaffected"
+          "canon1333p3i1_1983_office_or_governance_outside_constituting_superior_unaffected",
+          "canon1333p3i1_1983_unrelated_object_no_this_exclusion"
         ]
       }
     },
@@ -5210,15 +5395,21 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionExclusionKindByCanon1333p3",
         "OriginalSuspensionExclusionByCanon1333p3",
         "OriginalSuspensionExclusionAppliesByCanon1333p3",
-        "canon1333p3i2_1983_office_attached_residence_is_unaffected"
+        "SuspensionExclusionByCanon1333p3",
+        "OfficeBasedResidenceRightExcludedByCanon1333p3i2",
+        "canon1333p3i2_1983_office_attached_residence_is_unaffected",
+        "canon1333p3i2_1983_no_held_residence_right_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i2_1983_office_attached_residence_is_unaffected"
+        "canon1333p3i2_1983_office_attached_residence_is_unaffected",
+        "canon1333p3i2_1983_no_held_residence_right_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i2_1983_office_attached_residence_is_unaffected"
+        "canon1333p3i2_1983_office_attached_residence_is_unaffected",
+        "canon1333p3i2_1983_no_held_residence_right_no_this_exclusion"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5228,7 +5419,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p3i2_1983_office_attached_residence_is_unaffected"
+          "canon1333p3i2_1983_office_attached_residence_is_unaffected",
+          "canon1333p3i2_1983_no_held_residence_right_no_this_exclusion"
         ]
       }
     },
@@ -5271,15 +5463,21 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionExclusionKindByCanon1333p3",
         "OriginalSuspensionExclusionByCanon1333p3",
         "OriginalSuspensionExclusionAppliesByCanon1333p3",
-        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration"
+        "SuspensionExclusionByCanon1333p3",
+        "ExcludedFromSuspensionByCanon1333p3i3",
+        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration",
+        "canon1333p3i3_1983_missing_right_or_office_goods_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration"
+        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration",
+        "canon1333p3i3_1983_missing_right_or_office_goods_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration"
+        "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration",
+        "canon1333p3i3_1983_missing_right_or_office_goods_no_this_exclusion"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5289,7 +5487,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration"
+          "canon1333p3i3_1983_automatic_penalty_excludes_office_goods_administration",
+          "canon1333p3i3_1983_missing_right_or_office_goods_no_this_exclusion"
         ]
       }
     },
@@ -5332,15 +5531,20 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionReceiptKindByCanon1333p4",
         "SuspensionDispositionByCanon1333",
+        "ListedReceiptByCanon1333p4",
         "DutyToRestoreByCanon1333p4",
-        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith"
+        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
+        "canon1333p4_1983_no_suspension_prohibition_of_receipt_no_this_duty"
       ],
       "proved_theorem_declarations": [
-        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith"
+        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
+        "canon1333p4_1983_no_suspension_prohibition_of_receipt_no_this_duty"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith"
+        "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
+        "canon1333p4_1983_no_suspension_prohibition_of_receipt_no_this_duty"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5350,7 +5554,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith"
+          "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
+          "canon1333p4_1983_no_suspension_prohibition_of_receipt_no_this_duty"
         ]
       }
     },
@@ -5458,22 +5663,30 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "AutomaticSuspensionInstrumentByCanon1334p2",
         "AutomaticSuspensionRuleByCanon1334p2",
+        "MayConstituteUndeterminedAutomaticSuspensionByCanon1334p2",
         "UndeterminedAutomaticSuspensionByCanon1334p2",
+        "UndeterminedAutomaticSuspensionFullScopeByCanon1334p2",
+        "SuspensionEffectByCanon1333p1",
+        "SuspensionEffectSpecifiedByCanon1333p1",
         "OriginalUndeterminedSuspensionEffectByCanon1334p2",
         "canon1334p2_1983_law_may_establish_unrestricted_automatic_suspension",
         "canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effect",
-        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
+        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension",
+        "canon1334p2_1983_proposal_alone_has_no_constituted_penalty_effects"
       ],
       "proved_theorem_declarations": [
         "canon1334p2_1983_law_may_establish_unrestricted_automatic_suspension",
         "canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effect",
-        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
+        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension",
+        "canon1334p2_1983_proposal_alone_has_no_constituted_penalty_effects"
       ],
       "substantive_theorem_declarations": [
         "canon1334p2_1983_law_may_establish_unrestricted_automatic_suspension",
         "canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effect",
-        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
+        "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension",
+        "canon1334p2_1983_proposal_alone_has_no_constituted_penalty_effects"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5485,7 +5698,8 @@
         "selected_substantive_theorems": [
           "canon1334p2_1983_law_may_establish_unrestricted_automatic_suspension",
           "canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effect",
-          "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
+          "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension",
+          "canon1334p2_1983_proposal_alone_has_no_constituted_penalty_effects"
         ]
       }
     },
@@ -5528,18 +5742,28 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "CensureExceptionActByCanon1335",
         "CensureEmergencyByCanon1335p2",
+        "CensureExceptionActWithinSourceByCanon1335",
+        "FaithfulRequestPermittedByCanon1335",
+        "ReviewedRequestConditionByCanon1335",
         "ProhibitionSuspendedByCanon1335p2",
         "canon1335_1983_danger_of_death_suspends_prohibition",
-        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request"
+        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request",
+        "canon1335_1983_faithful_may_request_for_any_just_cause",
+        "canon1335_1983_unlisted_act_no_this_suspension"
       ],
       "proved_theorem_declarations": [
         "canon1335_1983_danger_of_death_suspends_prohibition",
-        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request"
+        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request",
+        "canon1335_1983_faithful_may_request_for_any_just_cause",
+        "canon1335_1983_unlisted_act_no_this_suspension"
       ],
       "substantive_theorem_declarations": [
         "canon1335_1983_danger_of_death_suspends_prohibition",
-        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request"
+        "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request",
+        "canon1335_1983_faithful_may_request_for_any_just_cause",
+        "canon1335_1983_unlisted_act_no_this_suspension"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5550,7 +5774,9 @@
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
           "canon1335_1983_danger_of_death_suspends_prohibition",
-          "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request"
+          "canon1335_1983_undeclared_automatic_censure_suspends_on_just_request",
+          "canon1335_1983_faithful_may_request_for_any_just_cause",
+          "canon1335_1983_unlisted_act_no_this_suspension"
         ]
       }
     },
@@ -5597,13 +5823,21 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p1_1983_five_listed_kinds_with_three_durations"
+        "ExpiatoryPenaltyDurationByCanon1336p1",
+        "OriginalExpiatoryPenaltyMayAffectOffenderByCanon1336p1",
+        "canon1336p1_1983_five_listed_kinds_with_three_durations",
+        "canon1336p1_1983_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_1983_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1_1983_five_listed_kinds_with_three_durations"
+        "canon1336p1_1983_five_listed_kinds_with_three_durations",
+        "canon1336p1_1983_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_1983_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1_1983_five_listed_kinds_with_three_durations"
+        "canon1336p1_1983_five_listed_kinds_with_three_durations",
+        "canon1336p1_1983_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_1983_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5613,7 +5847,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p1_1983_five_listed_kinds_with_three_durations"
+          "canon1336p1_1983_five_listed_kinds_with_three_durations",
+          "canon1336p1_1983_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+          "canon1336p1_1983_no_listed_or_law_constituted_kind_no_catalogue_ground"
         ]
       }
     },
@@ -5660,13 +5896,23 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p1i1_1983_residence_penalty_is_listed"
+        "ResidencePenaltyKindByCanon1337p1",
+        "ResidencePenaltyLocationByCanon1336",
+        "ResidencePenaltyScopeByCanon1336",
+        "OriginalResidencePenaltyCatalogueEntryByCanon1336p1i1",
+        "canon1336p1i1_1983_residence_penalty_is_listed",
+        "canon1336p1i1_1983_either_residence_mode_requires_a_specified_location",
+        "canon1336p1i1_1983_no_specified_location_no_this_catalogue_entry"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1i1_1983_residence_penalty_is_listed"
+        "canon1336p1i1_1983_residence_penalty_is_listed",
+        "canon1336p1i1_1983_either_residence_mode_requires_a_specified_location",
+        "canon1336p1i1_1983_no_specified_location_no_this_catalogue_entry"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1i1_1983_residence_penalty_is_listed"
+        "canon1336p1i1_1983_residence_penalty_is_listed",
+        "canon1336p1i1_1983_either_residence_mode_requires_a_specified_location",
+        "canon1336p1i1_1983_no_specified_location_no_this_catalogue_entry"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5676,7 +5922,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p1i1_1983_residence_penalty_is_listed"
+          "canon1336p1i1_1983_residence_penalty_is_listed",
+          "canon1336p1i1_1983_either_residence_mode_requires_a_specified_location",
+          "canon1336p1i1_1983_no_specified_location_no_this_catalogue_entry"
         ]
       }
     },
@@ -5723,13 +5971,22 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p1i2_1983_deprivation_is_listed"
+        "OriginalExpiatoryRestrictedObjectByCanon1336p1i2",
+        "OriginalExpiatoryObjectAtIssueByCanon1336p1i2",
+        "OriginalDeprivationCatalogueEntryByCanon1336p1i2",
+        "canon1336p1i2_1983_deprivation_is_listed",
+        "canon1336p1i2_1983_each_listed_object_is_a_deprivation_catalogue_entry",
+        "canon1336p1i2_1983_unrelated_object_no_deprivation_catalogue_entry"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1i2_1983_deprivation_is_listed"
+        "canon1336p1i2_1983_deprivation_is_listed",
+        "canon1336p1i2_1983_each_listed_object_is_a_deprivation_catalogue_entry",
+        "canon1336p1i2_1983_unrelated_object_no_deprivation_catalogue_entry"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1i2_1983_deprivation_is_listed"
+        "canon1336p1i2_1983_deprivation_is_listed",
+        "canon1336p1i2_1983_each_listed_object_is_a_deprivation_catalogue_entry",
+        "canon1336p1i2_1983_unrelated_object_no_deprivation_catalogue_entry"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5739,7 +5996,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p1i2_1983_deprivation_is_listed"
+          "canon1336p1i2_1983_deprivation_is_listed",
+          "canon1336p1i2_1983_each_listed_object_is_a_deprivation_catalogue_entry",
+          "canon1336p1i2_1983_unrelated_object_no_deprivation_catalogue_entry"
         ]
       }
     },
@@ -5786,13 +6045,30 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity"
+        "OriginalExpiatoryRestrictedObjectByCanon1336p1i2",
+        "OriginalExpiatoryObjectAtIssueByCanon1336p1i2",
+        "OriginalDeprivationCatalogueEntryByCanon1336p1i2",
+        "OriginalExerciseProhibitionLocationByCanon1336p1i3",
+        "OriginalExerciseProhibitionByCanon1336p1i3",
+        "OriginalExerciseProhibitionCatalogueEntryByCanon1336p1i3",
+        "OriginalExerciseProhibitionCoversByCanon1336p1i3",
+        "OriginalExerciseProhibitionUnderNullityByCanon1336p1i3",
+        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity",
+        "canon1336p1i3_1983_referenced_object_exercise_in_source_scope",
+        "canon1336p1i3_1983_different_object_no_this_exercise_prohibition",
+        "canon1336p1i3_1983_covered_exercise_has_no_nullity_from_this_prohibition"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity"
+        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity",
+        "canon1336p1i3_1983_referenced_object_exercise_in_source_scope",
+        "canon1336p1i3_1983_different_object_no_this_exercise_prohibition",
+        "canon1336p1i3_1983_covered_exercise_has_no_nullity_from_this_prohibition"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity"
+        "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity",
+        "canon1336p1i3_1983_referenced_object_exercise_in_source_scope",
+        "canon1336p1i3_1983_different_object_no_this_exercise_prohibition",
+        "canon1336p1i3_1983_covered_exercise_has_no_nullity_from_this_prohibition"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5802,7 +6078,10 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity"
+          "canon1336p1i3_1983_exercise_prohibition_is_listed_without_nullity",
+          "canon1336p1i3_1983_referenced_object_exercise_in_source_scope",
+          "canon1336p1i3_1983_different_object_no_this_exercise_prohibition",
+          "canon1336p1i3_1983_covered_exercise_has_no_nullity_from_this_prohibition"
         ]
       }
     },
@@ -5849,13 +6128,21 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p1i4_1983_penal_office_transfer_is_listed"
+        "OriginalPenalOfficeTransferByCanon1336p1i4",
+        "OriginalPenalOfficeTransferCatalogueEntryByCanon1336p1i4",
+        "canon1336p1i4_1983_penal_office_transfer_is_listed",
+        "canon1336p1i4_1983_penal_transfer_to_distinct_office_is_catalogue_entry",
+        "canon1336p1i4_1983_same_office_no_this_penal_transfer"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1i4_1983_penal_office_transfer_is_listed"
+        "canon1336p1i4_1983_penal_office_transfer_is_listed",
+        "canon1336p1i4_1983_penal_transfer_to_distinct_office_is_catalogue_entry",
+        "canon1336p1i4_1983_same_office_no_this_penal_transfer"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1i4_1983_penal_office_transfer_is_listed"
+        "canon1336p1i4_1983_penal_office_transfer_is_listed",
+        "canon1336p1i4_1983_penal_transfer_to_distinct_office_is_catalogue_entry",
+        "canon1336p1i4_1983_same_office_no_this_penal_transfer"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5865,7 +6152,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p1i4_1983_penal_office_transfer_is_listed"
+          "canon1336p1i4_1983_penal_office_transfer_is_listed",
+          "canon1336p1i4_1983_penal_transfer_to_distinct_office_is_catalogue_entry",
+          "canon1336p1i4_1983_same_office_no_this_penal_transfer"
         ]
       }
     },
@@ -5975,13 +6264,25 @@
         "OriginalExpiatoryPenaltyByCanon1336",
         "OriginalExpiatorySourcePermittedByCanon1336p1",
         "OriginalAutomaticExpiatoryKindByCanon1336p2",
-        "canon1336p2_1983_deprivation_cannot_use_automatic_route"
+        "OriginalAutomaticExpiatoryCandidateByCanon1336p2",
+        "OriginalAutomaticExpiatoryCatalogueGateByCanon1336p2",
+        "OriginalExerciseProhibitionCatalogueEntryByCanon1336p1i3",
+        "canon1336p2_1983_deprivation_cannot_use_automatic_route",
+        "canon1336p2_1983_automatic_candidate_requires_item3_classification",
+        "canon1336p2_1983_no_item3_prohibition_no_automatic_catalogue_ground",
+        "canon1336p2_1983_only_exercise_prohibition_can_be_automatic"
       ],
       "proved_theorem_declarations": [
-        "canon1336p2_1983_deprivation_cannot_use_automatic_route"
+        "canon1336p2_1983_deprivation_cannot_use_automatic_route",
+        "canon1336p2_1983_automatic_candidate_requires_item3_classification",
+        "canon1336p2_1983_no_item3_prohibition_no_automatic_catalogue_ground",
+        "canon1336p2_1983_only_exercise_prohibition_can_be_automatic"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p2_1983_deprivation_cannot_use_automatic_route"
+        "canon1336p2_1983_deprivation_cannot_use_automatic_route",
+        "canon1336p2_1983_automatic_candidate_requires_item3_classification",
+        "canon1336p2_1983_no_item3_prohibition_no_automatic_catalogue_ground",
+        "canon1336p2_1983_only_exercise_prohibition_can_be_automatic"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -5991,7 +6292,10 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1336p2_1983_deprivation_cannot_use_automatic_route"
+          "canon1336p2_1983_deprivation_cannot_use_automatic_route",
+          "canon1336p2_1983_automatic_candidate_requires_item3_classification",
+          "canon1336p2_1983_no_item3_prohibition_no_automatic_catalogue_ground",
+          "canon1336p2_1983_only_exercise_prohibition_can_be_automatic"
         ]
       }
     },
@@ -6038,13 +6342,23 @@
         "TargetCoveredByResidencePenaltyByCanon1337p1",
         "ResidencePrescriptionByCanon1337p2",
         "ResidencePrescriptionPermittedByCanon1337p2",
-        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope"
+        "ResidencePenaltyClericalStatusByCanon1337p1",
+        "ResidencePenaltyTargetByCanon1337p1",
+        "ResidencePenaltyScopeByCanon1336",
+        "OriginalResidencePenaltyPersonalAndLocationScopeByCanon1337p1",
+        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope",
+        "canon1337p1_1983_residence_prohibition_covers_cleric_and_religious",
+        "canon1337p1_1983_specified_residence_and_personal_scope_qualify"
       ],
       "proved_theorem_declarations": [
-        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope"
+        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope",
+        "canon1337p1_1983_residence_prohibition_covers_cleric_and_religious",
+        "canon1337p1_1983_specified_residence_and_personal_scope_qualify"
       ],
       "substantive_theorem_declarations": [
-        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope"
+        "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope",
+        "canon1337p1_1983_residence_prohibition_covers_cleric_and_religious",
+        "canon1337p1_1983_specified_residence_and_personal_scope_qualify"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -6054,7 +6368,9 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope"
+          "canon1337p1_1983_residence_prescription_for_religious_needs_constitutional_scope",
+          "canon1337p1_1983_residence_prohibition_covers_cleric_and_religious",
+          "canon1337p1_1983_specified_residence_and_personal_scope_qualify"
         ]
       }
     },
@@ -6101,13 +6417,19 @@
         "TargetCoveredByResidencePenaltyByCanon1337p1",
         "ResidencePrescriptionByCanon1337p2",
         "ResidencePrescriptionPermittedByCanon1337p2",
-        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription"
+        "ResidencePenaltyLocationByCanon1336",
+        "LocalOrdinaryConsentByCanon1337p2",
+        "DesignatedHouseExceptionByCanon1337p2",
+        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription",
+        "canon1337p2_1983_local_consent_or_designated_house_permits_prescription"
       ],
       "proved_theorem_declarations": [
-        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription"
+        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription",
+        "canon1337p2_1983_local_consent_or_designated_house_permits_prescription"
       ],
       "substantive_theorem_declarations": [
-        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription"
+        "canon1337p2_1983_absent_consent_and_exception_blocks_prescription",
+        "canon1337p2_1983_local_consent_or_designated_house_permits_prescription"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -6117,7 +6439,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1337p2_1983_absent_consent_and_exception_blocks_prescription"
+          "canon1337p2_1983_absent_consent_and_exception_blocks_prescription",
+          "canon1337p2_1983_local_consent_or_designated_house_permits_prescription"
         ]
       }
     },
@@ -13322,6 +13645,7 @@
         "Canon1311p2Requirement",
         "Canon1311p2Charge",
         "RequiredByCanon1311p2",
+        "Canon1311p2PenaltyResponse",
         "Canon1311p2Response",
         "Canon1311p2PenaltyObserved",
         "Canon1311p2RequirementFulfilled",
@@ -13330,20 +13654,26 @@
         "canon1311p2_necessity_adds_penalty_requirement",
         "canon1311p2_no_necessity_gives_no_penalty_requirement",
         "canon1311p2_necessary_penalty_response_requires_law_equity_and_ends",
-        "canon1311p2_unlawful_penalty_response_cannot_conform"
+        "canon1311p2_unlawful_penalty_response_cannot_conform",
+        "canon1311p2_outside_charge_incident_no_this_penalty_requirement",
+        "canon1311p2_nonleader_has_no_local_requirements"
       ],
       "proved_theorem_declarations": [
         "canon1311p2_leader_has_community_individual_and_pastoral_duties",
         "canon1311p2_necessity_adds_penalty_requirement",
         "canon1311p2_no_necessity_gives_no_penalty_requirement",
         "canon1311p2_necessary_penalty_response_requires_law_equity_and_ends",
-        "canon1311p2_unlawful_penalty_response_cannot_conform"
+        "canon1311p2_unlawful_penalty_response_cannot_conform",
+        "canon1311p2_outside_charge_incident_no_this_penalty_requirement",
+        "canon1311p2_nonleader_has_no_local_requirements"
       ],
       "substantive_theorem_declarations": [
         "canon1311p2_leader_has_community_individual_and_pastoral_duties",
         "canon1311p2_necessity_adds_penalty_requirement",
         "canon1311p2_no_necessity_gives_no_penalty_requirement",
-        "canon1311p2_unlawful_penalty_response_cannot_conform"
+        "canon1311p2_unlawful_penalty_response_cannot_conform",
+        "canon1311p2_outside_charge_incident_no_this_penalty_requirement",
+        "canon1311p2_nonleader_has_no_local_requirements"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -14058,30 +14388,34 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "PenalLegislationByCanon1317",
+        "PenalLegislationPermittedByCanon1317",
         "LowerPenalLegislativeActByCanon1315p2",
         "LowerPenalLegislatorByCanon1315p2",
         "LowerLegislatorActAllowedByCanon1315p2",
         "canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration",
+        "canon1315p2_same_proposed_penalty_passes_canon1317",
         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
         "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
         "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
-        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
-        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration",
+        "canon1315p2i3_make_obligatory_uses_source_disjunction",
+        "canon1315p2i3_determination_uses_source_disjunction"
       ],
       "proved_theorem_declarations": [
         "canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration",
+        "canon1315p2_same_proposed_penalty_passes_canon1317",
         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
         "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
         "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
-        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
-        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration",
+        "canon1315p2i3_make_obligatory_uses_source_disjunction",
+        "canon1315p2i3_determination_uses_source_disjunction"
       ],
       "substantive_theorem_declarations": [
         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
         "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -14139,6 +14473,8 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "PenalLegislationByCanon1317",
+        "PenalLegislationPermittedByCanon1317",
         "LowerPenalLegislativeActByCanon1315p2",
         "LowerPenalLegislatorByCanon1315p2",
         "LowerLegislatorActAllowedByCanon1315p2",
@@ -14208,6 +14544,8 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "PenalLegislationByCanon1317",
+        "PenalLegislationPermittedByCanon1317",
         "LowerPenalLegislatorByCanon1315p2",
         "LowerLegislatorActAllowedByCanon1315p2",
         "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
@@ -14276,19 +14614,21 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "PenalLegislationByCanon1317",
+        "PenalLegislationPermittedByCanon1317",
         "LowerPenalLegislatorByCanon1315p2",
         "LowerLegislatorActAllowedByCanon1315p2",
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
-        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
-        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration",
+        "canon1315p2i3_make_obligatory_uses_source_disjunction",
+        "canon1315p2i3_determination_uses_source_disjunction"
       ],
       "proved_theorem_declarations": [
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
-        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
-        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration",
+        "canon1315p2i3_make_obligatory_uses_source_disjunction",
+        "canon1315p2i3_determination_uses_source_disjunction"
       ],
       "substantive_theorem_declarations": [
-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
+        "canon1315p2i3_no_universal_penalty_blocks_either_alteration"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -14746,18 +15086,24 @@
       "lean_declarations": [
         "PenalPreceptByCanon1319",
         "PenalPreceptAllowedByCanon1319p2",
+        "PreceptPenaltyProposalIdentityByCanon1319",
+        "PreceptReferenceReviewByCanon1319",
+        "PreceptReferenceReviewMatchesByCanon1319",
+        "canon1319p2_2021_mismatched_reference_proposal_blocks_precept",
         "canon1319p2_precept_requires_canon1317_and_canon1318_filters",
         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
         "canon1319p2_failed_canon1318_filter_blocks_penal_precept",
         "canon1319p2_unconsidered_matter_fails_precept_conditions"
       ],
       "proved_theorem_declarations": [
+        "canon1319p2_2021_mismatched_reference_proposal_blocks_precept",
         "canon1319p2_precept_requires_canon1317_and_canon1318_filters",
         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
         "canon1319p2_failed_canon1318_filter_blocks_penal_precept",
         "canon1319p2_unconsidered_matter_fails_precept_conditions"
       ],
       "substantive_theorem_declarations": [
+        "canon1319p2_2021_mismatched_reference_proposal_blocks_precept",
         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
         "canon1319p2_failed_canon1318_filter_blocks_penal_precept"
       ],
@@ -18469,6 +18815,11 @@
       "lean_declarations": [
         "GovernanceActCaseByCanon1331p2i2",
         "GovernanceActInvalidByCanon1331p2i2",
+        "CensureRestrictionIdentityByCanon1335",
+        "IdentifiedCensureExceptionByCanon1335",
+        "RestrictionSurvivesCanon1335Review",
+        "RevisedGovernanceInvalidityReviewedByCanon1331p2i2And1335",
+        "canon1331p2i2_2021_suspended_prohibition_blocks_reviewed_invalidity_ground",
         "ExcommunicationForbiddenActByCanon1331p1",
         "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act",
         "canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage",
@@ -18476,12 +18827,14 @@
         "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
       ],
       "proved_theorem_declarations": [
+        "canon1331p2i2_2021_suspended_prohibition_blocks_reviewed_invalidity_ground",
         "canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act",
         "canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage",
         "canon1331p2i2_2021_missing_actual_illicit_act_blocks_this_invalidity_ground",
         "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
       ],
       "substantive_theorem_declarations": [
+        "canon1331p2i2_2021_suspended_prohibition_blocks_reviewed_invalidity_ground",
         "canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage",
         "canon1331p2i2_2021_missing_actual_illicit_act_blocks_this_invalidity_ground",
         "canon1331p2i2_undeclared_latae_does_not_trigger_invalidity"
@@ -18755,14 +19108,22 @@
         "InterdictCaseByCanon1332",
         "ExcommunicationActUnderFirstFourItemsByCanon1331",
         "ProhibitedByInterdictByCanon1332p1",
+        "CensureRestrictionIdentityByCanon1335",
+        "IdentifiedCensureExceptionByCanon1335",
+        "RestrictionSurvivesCanon1335Review",
+        "RevisedInterdictActMatchesCanon1335Classification",
+        "RevisedInterdictDefaultProhibitionReviewedByCanon1332p1And1335",
+        "canon1332p1_2021_exception_blocks_reviewed_interdict_prohibition",
         "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions",
         "canon1332p1_nondefault_scope_no_default_prohibition"
       ],
       "proved_theorem_declarations": [
+        "canon1332p1_2021_exception_blocks_reviewed_interdict_prohibition",
         "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions",
         "canon1332p1_nondefault_scope_no_default_prohibition"
       ],
       "substantive_theorem_declarations": [
+        "canon1332p1_2021_exception_blocks_reviewed_interdict_prohibition",
         "canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions",
         "canon1332p1_nondefault_scope_no_default_prohibition"
       ],
@@ -18905,6 +19266,12 @@
       "lean_declarations": [
         "InterdictLiturgicalActionByCanon1332p3",
         "InterdictActuallyProhibitsReferencedActionByCanon1332p3",
+        "RevisedInterdictActMatchesCanon1335Classification",
+        "CensureRestrictionIdentityByCanon1335",
+        "IdentifiedCensureExceptionByCanon1335",
+        "RestrictionSurvivesCanon1335Review",
+        "RevisedInterdictRestraintReviewedByCanon1332p3And1335",
+        "canon1332p3_2021_exception_blocks_reviewed_interdict_restraint",
         "InterdictRestraintRequiredByCanon1332p3",
         "LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1",
         "canon1332p3_referenced_action_and_reviewed_context_requires_response",
@@ -18913,12 +19280,14 @@
         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
       ],
       "proved_theorem_declarations": [
+        "canon1332p3_2021_exception_blocks_reviewed_interdict_restraint",
         "canon1332p3_referenced_action_and_reviewed_context_requires_response",
         "canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint",
         "canon1332p3_unreviewed_reference_context_no_response_duty",
         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"
       ],
       "substantive_theorem_declarations": [
+        "canon1332p3_2021_exception_blocks_reviewed_interdict_restraint",
         "canon1332p3_referenced_action_and_reviewed_context_requires_response",
         "canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint",
         "canon1332p3_unreviewed_reference_context_no_response_duty",
@@ -19206,14 +19575,22 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SuspensionScopeByCanon1333p1",
+        "SuspensionCaseByCanon1333p1",
+        "SuspensionActScopeByCanon1333p1",
+        "SuspensionActIncludedByCanon1333p1",
+        "OfficeAttachedRightOrFunctionExerciseByCanon1333p1i3",
+        "SuspensionEffectSpecifiedByCanon1333p1",
         "SuspensionProhibitsByCanon1333p1",
-        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties",
+        "canon1333p1i3_2021_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "proved_theorem_declarations": [
-        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties",
+        "canon1333p1i3_2021_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties"
+        "canon1333p1_suspension_prohibits_specified_office_rights_or_duties",
+        "canon1333p1i3_2021_unselected_office_attached_exercise_no_scope_prohibition"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19271,15 +19648,30 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "SuspensionDispositionByCanon1333",
-        "GovernanceActInvalidByCanon1333p2",
-        "canon1333p2_suspension_alone_does_not_make_governance_act_invalid"
+        "SuspensionValidityRuleSourceByCanon1333p2",
+        "SuspensionValidityRestrictionMayBeSpecifiedByCanon1333p2",
+        "SuspensionDecisionKindByCanon1333p2",
+        "SuspensionGovernanceValidityCaseByCanon1333p2",
+        "SuspensionValidityRestrictionCaseByCanon1333p2",
+        "RevisedSuspensionGovernanceValidityCaseByCanon1333p2",
+        "RevisedDecisionKindListedByCanon1333p2",
+        "RevisedCannotValidlyPlaceGovernanceActByCanon1333p2",
+        "canon1333p2_2021_special_rule_after_penalty_sentence_or_decree",
+        "canon1333p2_2021_no_special_rule_no_incapacity_under_this_rule",
+        "canon1333p2_2021_before_or_at_decision_no_incapacity_under_this_rule",
+        "canon1333p2_2021_unrelated_decision_no_incapacity_under_this_rule"
       ],
       "proved_theorem_declarations": [
-        "canon1333p2_suspension_alone_does_not_make_governance_act_invalid"
+        "canon1333p2_2021_special_rule_after_penalty_sentence_or_decree",
+        "canon1333p2_2021_no_special_rule_no_incapacity_under_this_rule",
+        "canon1333p2_2021_before_or_at_decision_no_incapacity_under_this_rule",
+        "canon1333p2_2021_unrelated_decision_no_incapacity_under_this_rule"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p2_suspension_alone_does_not_make_governance_act_invalid"
+        "canon1333p2_2021_special_rule_after_penalty_sentence_or_decree",
+        "canon1333p2_2021_no_special_rule_no_incapacity_under_this_rule",
+        "canon1333p2_2021_before_or_at_decision_no_incapacity_under_this_rule",
+        "canon1333p2_2021_unrelated_decision_no_incapacity_under_this_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19338,18 +19730,18 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SuspensionExclusionByCanon1333p3",
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority",
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right",
-        "canon1333p3i3_latae_suspension_excludes_administration_of_office_goods"
+        "SuspensionExclusionKindByCanon1333p3",
+        "RevisedSuspensionExclusionAppliesByCanon1333p3",
+        "RevisedSuspensionRestrictionReviewByCanon1333p3",
+        "AnyRevisedSuspensionExclusionByCanon1333p3",
+        "RevisedSuspensionScopeSurvivesExclusionsByCanon1333p3",
+        "canon1333p3_2021_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority",
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right",
-        "canon1333p3i3_latae_suspension_excludes_administration_of_office_goods"
+        "canon1333p3_2021_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority",
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right"
+        "canon1333p3_2021_any_established_exclusion_blocks_the_reviewed_scope_ground"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19408,14 +19800,19 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SuspensionExclusionByCanon1333p3",
-        "SuspensionMayAffectOfficeOrPowerByCanon1333p3i1",
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority"
+        "SuspensionRestrictionObjectByCanon1333p3i1",
+        "OfficeOrGovernanceOutsideConstitutingSuperiorByCanon1333p3i1",
+        "RevisedSuspensionExclusionAppliesByCanon1333p3",
+        "canon1333p3i1_2021_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_2021_unrelated_object_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority"
+        "canon1333p3i1_2021_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_2021_unrelated_object_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority"
+        "canon1333p3i1_2021_office_or_governance_outside_constituting_superior_unaffected",
+        "canon1333p3i1_2021_unrelated_object_no_this_exclusion"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19474,14 +19871,18 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "SuspensionExclusionByCanon1333p3",
-        "SuspensionMayAffectResidenceRightByCanon1333p3i2",
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right"
+        "OfficeBasedResidenceRightExcludedByCanon1333p3i2",
+        "RevisedSuspensionExclusionAppliesByCanon1333p3",
+        "canon1333p3i2_2021_office_based_held_residence_right_unaffected",
+        "canon1333p3i2_2021_missing_held_residence_right_or_office_basis_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right"
+        "canon1333p3i2_2021_office_based_held_residence_right_unaffected",
+        "canon1333p3i2_2021_missing_held_residence_right_or_office_basis_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i2_suspension_does_not_affect_office_attached_residence_right"
+        "canon1333p3i2_2021_office_based_held_residence_right_unaffected",
+        "canon1333p3i2_2021_missing_held_residence_right_or_office_basis_no_this_exclusion"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19541,15 +19942,17 @@
       "lean_declarations": [
         "SuspensionExclusionByCanon1333p3",
         "ExcludedFromSuspensionByCanon1333p3i3",
-        "canon1333p3i3_latae_suspension_excludes_administration_of_office_goods",
-        "canon1333p3i3_ferendae_suspension_has_no_this_automatic_goods_exclusion"
+        "RevisedSuspensionExclusionAppliesByCanon1333p3",
+        "canon1333p3i3_2021_automatic_penalty_excludes_office_goods_administration_right",
+        "canon1333p3i3_2021_missing_automatic_mode_right_or_office_goods_no_this_exclusion"
       ],
       "proved_theorem_declarations": [
-        "canon1333p3i3_latae_suspension_excludes_administration_of_office_goods",
-        "canon1333p3i3_ferendae_suspension_has_no_this_automatic_goods_exclusion"
+        "canon1333p3i3_2021_automatic_penalty_excludes_office_goods_administration_right",
+        "canon1333p3i3_2021_missing_automatic_mode_right_or_office_goods_no_this_exclusion"
       ],
       "substantive_theorem_declarations": [
-        "canon1333p3i3_ferendae_suspension_has_no_this_automatic_goods_exclusion"
+        "canon1333p3i3_2021_automatic_penalty_excludes_office_goods_administration_right",
+        "canon1333p3i3_2021_missing_automatic_mode_right_or_office_goods_no_this_exclusion"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19607,7 +20010,9 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "SuspensionReceiptKindByCanon1333p4",
         "SuspensionDispositionByCanon1333",
+        "ListedReceiptByCanon1333p4",
         "DutyToRestoreByCanon1333p4",
         "canon1333p4_illicit_receipt_triggers_restoration_duty",
         "canon1333p4_bona_fides_does_not_cancel_restoration_duty"
@@ -19678,15 +20083,18 @@
         "SuspensionScopeDeterminationByCanon1334p1",
         "SuspensionScopeDeterminedByCanon1334p1",
         "canon1334p1_scope_must_be_determined_within_canon1333_limits",
-        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree"
+        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree",
+        "canon1334p1_2021_scope_may_be_fixed_by_law_or_precept"
       ],
       "proved_theorem_declarations": [
         "canon1334p1_scope_must_be_determined_within_canon1333_limits",
-        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree"
+        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree",
+        "canon1334p1_2021_scope_may_be_fixed_by_law_or_precept"
       ],
       "substantive_theorem_declarations": [
         "canon1334p1_scope_must_be_determined_within_canon1333_limits",
-        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree"
+        "canon1334p1_scope_may_be_fixed_by_sentence_or_decree",
+        "canon1334p1_2021_scope_may_be_fixed_by_law_or_precept"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19744,14 +20152,26 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "AutomaticSuspensionInstrumentByCanon1334p2",
         "AutomaticSuspensionRuleByCanon1334p2",
+        "MayConstituteUndeterminedAutomaticSuspensionByCanon1334p2",
         "UndeterminedAutomaticSuspensionByCanon1334p2",
+        "UndeterminedAutomaticSuspensionFullScopeByCanon1334p2",
+        "SuspensionEffectByCanon1333p1",
+        "SuspensionEffectSpecifiedByCanon1333p1",
+        "RevisedUndeterminedSuspensionEffectByCanon1334p2",
+        "canon1334p2_2021_law_may_establish_unrestricted_automatic_suspension",
+        "canon1334p2_2021_unrestricted_automatic_suspension_has_each_c1333p1_effect",
         "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
       ],
       "proved_theorem_declarations": [
+        "canon1334p2_2021_law_may_establish_unrestricted_automatic_suspension",
+        "canon1334p2_2021_unrestricted_automatic_suspension_has_each_c1333p1_effect",
         "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
       ],
       "substantive_theorem_declarations": [
+        "canon1334p2_2021_law_may_establish_unrestricted_automatic_suspension",
+        "canon1334p2_2021_unrestricted_automatic_suspension_has_each_c1333p1_effect",
         "canon1334p2_precept_cannot_establish_undetermined_automatic_suspension"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -19810,18 +20230,24 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "CensureDecisionByCanon1335p1",
+        "CensureDecisionRouteByCanon1335p1",
         "CensureAndExpiatoryPenaltyByCanon1335p1",
+        "MayAddExpiatoryPenaltyByCanon1335p1",
         "ExpiatoryAdditionPermittedByCanon1335p1",
         "canon1335p1_2021_competent_judgment_permits_expiatory_addition",
-        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission"
+        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission",
+        "canon1335p1_2021_other_route_no_this_permission"
       ],
       "proved_theorem_declarations": [
         "canon1335p1_2021_competent_judgment_permits_expiatory_addition",
-        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission"
+        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission",
+        "canon1335p1_2021_other_route_no_this_permission"
       ],
       "substantive_theorem_declarations": [
         "canon1335p1_2021_competent_judgment_permits_expiatory_addition",
-        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission"
+        "canon1335p1_2021_no_necessity_judgment_blocks_this_permission",
+        "canon1335p1_2021_other_route_no_this_permission"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19837,34 +20263,56 @@
       "canon": 1335,
       "clause": "p2",
       "version_track": "registered_2021_replacement_witness",
-      "latin_text": "Si censura prohibeat celebrare sacramenta vel sacramentalia vel ponere actum potestatis regiminis, prohibitio suspenditur, quoties i d necessarium sit ad consulendum fidelibus in mortis periculo constitutis; quod si censura latae sententiae non sit declarata, prohibitio praeterea suspenditur, quoties fidelis petit sacramentum vel sacramentale vel actum potestatis regiminis; id autem petere ex qualibet iusta causa licet.",
-      "english_text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reas on it is lawful to make such a request.",
+      "latin_text": "Si censura prohibeat celebrare sacramenta vel sacramentalia vel ponere actum potestatis regiminis, prohibitio suspenditur, quoties id necessarium sit ad consulendum fidelibus in mortis periculo constitutis; quod si censura latae sententiae non sit declarata, prohibitio praeterea suspenditur, quoties fidelis petit sacramentum vel sacramentale vel actum potestatis regiminis; id autem petere ex qualibet iusta causa licet.",
+      "english_text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reason it is lawful to make such a request.",
       "source_witness": {
         "source_id": "pascite_2021_la",
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
         "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
-        "coordinate": "normalized_registered_block_text_slices",
-        "clause_text_sha256": "bf78df27092e5402c1af14070c50ea958e600826c6af8fd5b870b8dedf140c7f",
-        "slices": [
-          {
-            "paragraph_index": 4,
-            "start": 1264,
-            "end": 1687,
-            "text_sha256": "bf78df27092e5402c1af14070c50ea958e600826c6af8fd5b870b8dedf140c7f",
-            "registered_slice_sha256": "80ff7f83675e00adfd2a0ba29607b5d2cea519f0cff51cc1a35f200184fa0832"
-          }
-        ]
+        "coordinate": "normalized_pymupdf_page_text",
+        "page_zero_based": 4,
+        "page_text_sha256": "2dda0914723187389fd4c956de5625ca9c7daa2c27864c40072bf35fa9a3d68e",
+        "start": 1270,
+        "end": 1692,
+        "clause_text_sha256": "d84dccf437d6f238d52a766f9257937d07a9b1cb9c589b9afad158ceda461b3a"
       },
       "translation_witness": {
-        "text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reas on it is lawful to make such a request.",
+        "text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reason it is lawful to make such a request.",
         "source_id": "pascite_2021_en",
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
         "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-        "text_sha256": "6c3c5f973818a6afe1364766af25ef663aee748d695ef1a2c2e24e08eff64f69",
-        "language_status": "language_unverified"
+        "text_sha256": "c3a8bb616297ef428bb29c0f82ba7b6d1511a02a20b174b80caa729845cd0ad5",
+        "language_status": "language_unverified",
+        "coordinate": "normalized_pymupdf_page_text",
+        "page_zero_based": 6,
+        "page_text_sha256": "e9370562ff10c0b04356a2af092b5373b99fe3dd999370e1a6cea0a53854f91c",
+        "start": 841,
+        "end": 1326,
+        "source_anomaly": {
+          "classification": "pypdf_text_extractor_inserted_internal_space",
+          "previous_extraction_text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reas on it is lawful to make such a request.",
+          "previous_extraction_witness": {
+            "text": "If a censure prohibits the celebration of the sacraments or sacramentals or the performing of acts of the power of governance, the prohibition is suspended whenever this is necessary to provide for the faithful who are in danger of death. If a latae sententiae censure has not been declared, the prohibition is also suspended whenever one of the faithful requests a sacrament or sacramental or an act of the power of governance; for any just reas on it is lawful to make such a request.",
+            "source_id": "pascite_2021_en",
+            "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+            "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+            "text_sha256": "6c3c5f973818a6afe1364766af25ef663aee748d695ef1a2c2e24e08eff64f69",
+            "language_status": "language_unverified"
+          },
+          "raw_observed_extraction": "reas on",
+          "alternate_visual_reading": "reason",
+          "semantic_effect_identified": false,
+          "resolution_extractor": "PyMuPDF page text, checked against rendered registered English PDF",
+          "agent_visual_collation": {
+            "pdf_page_zero_based": 6,
+            "date": "2026-12-20",
+            "normalized_clause_sha256": "c3a8bb616297ef428bb29c0f82ba7b6d1511a02a20b174b80caa729845cd0ad5",
+            "limit": "Agent visual comparison; independent transcription and translation review remain pending."
+          }
+        }
       },
       "alignment_status": "registered_bilingual_unreviewed",
-      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "source_transcription_status": "registered_PyMuPDF_pdf_page_span_hash_verified_agent_visually_collated_independent_review_pending",
       "source_version": {
         "id": "CIC:1335:whole:pascite_gregem_dei_2021",
         "instrument_id": "pascite_gregem_dei_2021",
@@ -19879,18 +20327,28 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "CensureExceptionActByCanon1335",
         "CensureEmergencyByCanon1335p2",
+        "CensureExceptionActWithinSourceByCanon1335",
+        "FaithfulRequestPermittedByCanon1335",
+        "ReviewedRequestConditionByCanon1335",
         "ProhibitionSuspendedByCanon1335p2",
         "canon1335p2_danger_of_death_suspends_censure_prohibition_when_act_is_necessary",
-        "canon1335p2_undeclared_latae_censure_suspends_on_just_request"
+        "canon1335p2_undeclared_latae_censure_suspends_on_just_request",
+        "canon1335p2_2021_faithful_may_request_for_any_just_cause",
+        "canon1335p2_2021_unlisted_act_no_this_suspension"
       ],
       "proved_theorem_declarations": [
         "canon1335p2_danger_of_death_suspends_censure_prohibition_when_act_is_necessary",
-        "canon1335p2_undeclared_latae_censure_suspends_on_just_request"
+        "canon1335p2_undeclared_latae_censure_suspends_on_just_request",
+        "canon1335p2_2021_faithful_may_request_for_any_just_cause",
+        "canon1335p2_2021_unlisted_act_no_this_suspension"
       ],
       "substantive_theorem_declarations": [
         "canon1335p2_danger_of_death_suspends_censure_prohibition_when_act_is_necessary",
-        "canon1335p2_undeclared_latae_censure_suspends_on_just_request"
+        "canon1335p2_undeclared_latae_censure_suspends_on_just_request",
+        "canon1335p2_2021_faithful_may_request_for_any_just_cause",
+        "canon1335p2_2021_unlisted_act_no_this_suspension"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -19898,8 +20356,44 @@
       "interpretive_review_note": null,
       "case_facts_required": false,
       "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
-      "source_anomaly": null,
-      "agent_visual_collation": null
+      "source_anomaly": {
+        "classification": "pypdf_text_extractor_inserted_internal_space",
+        "previous_extraction_text": "Si censura prohibeat celebrare sacramenta vel sacramentalia vel ponere actum potestatis regiminis, prohibitio suspenditur, quoties i d necessarium sit ad consulendum fidelibus in mortis periculo constitutis; quod si censura latae sententiae non sit declarata, prohibitio praeterea suspenditur, quoties fidelis petit sacramentum vel sacramentale vel actum potestatis regiminis; id autem petere ex qualibet iusta causa licet.",
+        "previous_extraction_witness": {
+          "source_id": "pascite_2021_la",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "coordinate": "normalized_registered_block_text_slices",
+          "clause_text_sha256": "bf78df27092e5402c1af14070c50ea958e600826c6af8fd5b870b8dedf140c7f",
+          "slices": [
+            {
+              "paragraph_index": 4,
+              "start": 1264,
+              "end": 1687,
+              "text_sha256": "bf78df27092e5402c1af14070c50ea958e600826c6af8fd5b870b8dedf140c7f",
+              "registered_slice_sha256": "80ff7f83675e00adfd2a0ba29607b5d2cea519f0cff51cc1a35f200184fa0832"
+            }
+          ]
+        },
+        "raw_observed_extraction": "i d",
+        "alternate_visual_reading": "id",
+        "semantic_effect_identified": false,
+        "resolution_extractor": "PyMuPDF page text, checked against the rendered official PDF page",
+        "agent_visual_collation": {
+          "pdf_page_zero_based": 4,
+          "printed_page": 5,
+          "date": "2026-12-20",
+          "normalized_clause_sha256": "d84dccf437d6f238d52a766f9257937d07a9b1cb9c589b9afad158ceda461b3a",
+          "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending."
+        }
+      },
+      "agent_visual_collation": {
+        "pdf_page_zero_based": 4,
+        "printed_page": 5,
+        "date": "2026-12-20",
+        "normalized_clause_sha256": "d84dccf437d6f238d52a766f9257937d07a9b1cb9c589b9afad158ceda461b3a",
+        "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending."
+      }
     },
     {
       "stable_id": "CIC:1336:p1@CIC:1336:whole:pascite_gregem_dei_2021",
@@ -19951,13 +20445,21 @@
         "ExpiatoryPenaltyDescriptorByCanon1336",
         "ExpiatoryPenaltyDurationByCanon1336p1",
         "Canon1336ParagraphOfPenaltyKind",
-        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
+        "RevisedExpiatoryPenaltyCatalogueCaseByCanon1336p1",
+        "RevisedExpiatoryPenaltyMayAffectOffenderByCanon1336p1",
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph",
+        "canon1336p1_2021_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_2021_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "proved_theorem_declarations": [
-        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph",
+        "canon1336p1_2021_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_2021_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "substantive_theorem_declarations": [
-        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph"
+        "canon1336p1_every_penalty_descriptor_has_duration_and_one_listed_paragraph",
+        "canon1336p1_2021_listed_or_other_law_constituted_penalty_qualifies_catalogue",
+        "canon1336p1_2021_no_listed_or_law_constituted_kind_no_catalogue_ground"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -20083,14 +20585,24 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "ResidencePenaltyKindByCanon1337p1",
+        "ResidencePenaltyLocationByCanon1336",
+        "ResidencePenaltyScopeByCanon1336",
+        "RevisedResidencePrescriptionCatalogueEntryByCanon1336p2i1",
+        "canon1336p2i1_2021_prescription_to_specified_location_is_catalogue_entry",
+        "canon1336p2i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p2i1_residence_is_a_prescription_penalty",
         "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
       ],
       "proved_theorem_declarations": [
+        "canon1336p2i1_2021_prescription_to_specified_location_is_catalogue_entry",
+        "canon1336p2i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p2i1_residence_is_a_prescription_penalty",
         "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p2i1_2021_prescription_to_specified_location_is_catalogue_entry",
+        "canon1336p2i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p2i1_residence_is_a_prescription_penalty",
         "canon1336p2i1_residence_prescription_still_requires_local_consent_or_designated_house"
       ],
@@ -20152,12 +20664,21 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "MonetaryOrderKindByCanon1336p2i2",
+        "EcclesiasticalMonetaryOrderByCanon1336p2i2",
+        "MonetaryOrderCatalogueEntryByCanon1336p2i2",
+        "canon1336p2i2_2021_monetary_order_for_church_purposes_follows_conference_guidelines",
+        "canon1336p2i2_2021_missing_purposes_or_guidelines_no_this_order",
         "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
       ],
       "proved_theorem_declarations": [
+        "canon1336p2i2_2021_monetary_order_for_church_purposes_follows_conference_guidelines",
+        "canon1336p2i2_2021_missing_purposes_or_guidelines_no_this_order",
         "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p2i2_2021_monetary_order_for_church_purposes_follows_conference_guidelines",
+        "canon1336p2i2_2021_missing_purposes_or_guidelines_no_this_order",
         "canon1336p2i2_ecclesiastical_fine_is_a_prescription_penalty"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20287,12 +20808,22 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "ResidencePenaltyKindByCanon1337p1",
+        "ResidencePenaltyLocationByCanon1336",
+        "ResidencePenaltyScopeByCanon1336",
+        "RevisedResidenceProhibitionCatalogueEntryByCanon1336p3i1",
+        "canon1336p3i1_2021_prohibition_in_specified_location_is_catalogue_entry",
+        "canon1336p3i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p3i1_residence_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i1_2021_prohibition_in_specified_location_is_catalogue_entry",
+        "canon1336p3i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p3i1_residence_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i1_2021_prohibition_in_specified_location_is_catalogue_entry",
+        "canon1336p3i1_2021_unspecified_residence_no_this_catalogue_entry",
         "canon1336p3i1_residence_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20353,12 +20884,28 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RevisedExpiatoryExerciseLocationByCanon1336p3i2",
+        "RevisedOfficeExerciseTargetByCanon1336p3i2",
+        "RevisedOfficeExerciseObjectScopeByCanon1336p3i2",
+        "RevisedNamedOfficeExerciseTargetByCanon1336p3i2",
+        "RevisedAttachedTaskTargetByCanon1336p3i2",
+        "RevisedOfficeExerciseParentByCanon1336p3i2",
+        "RevisedOfficeExerciseObjectIncludedByCanon1336p3i2",
+        "RevisedOfficeExerciseLocationIncludedByCanon1336p3i2",
+        "RevisedOfficeExerciseProhibitionByCanon1336p3i2",
+        "RevisedOfficeExerciseProhibitionCoversByCanon1336p3i2",
+        "canon1336p3i2_2021_covered_object_and_location_establish_scope",
+        "canon1336p3i2_2021_missing_object_or_location_no_this_covered_scope",
         "canon1336p3i2_office_or_function_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i2_2021_covered_object_and_location_establish_scope",
+        "canon1336p3i2_2021_missing_object_or_location_no_this_covered_scope",
         "canon1336p3i2_office_or_function_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i2_2021_covered_object_and_location_establish_scope",
+        "canon1336p3i2_2021_missing_object_or_location_no_this_covered_scope",
         "canon1336p3i2_office_or_function_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20419,12 +20966,23 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RevisedExpiatoryPowerActKindByCanon1336",
+        "RevisedExpiatoryPowerActScopeByCanon1336",
+        "SuspensionActScopeByCanon1333p1",
+        "SuspensionActIncludedByCanon1333p1",
+        "RevisedOrderActProhibitionCoversByCanon1336p3i3",
+        "canon1336p3i3_2021_selected_order_act_within_prohibition_scope",
+        "canon1336p3i3_2021_unselected_or_nonorder_act_no_this_scope",
         "canon1336p3i3_order_act_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i3_2021_selected_order_act_within_prohibition_scope",
+        "canon1336p3i3_2021_unselected_or_nonorder_act_no_this_scope",
         "canon1336p3i3_order_act_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i3_2021_selected_order_act_within_prohibition_scope",
+        "canon1336p3i3_2021_unselected_or_nonorder_act_no_this_scope",
         "canon1336p3i3_order_act_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20485,12 +21043,23 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RevisedExpiatoryPowerActKindByCanon1336",
+        "RevisedExpiatoryPowerActScopeByCanon1336",
+        "SuspensionActScopeByCanon1333p1",
+        "SuspensionActIncludedByCanon1333p1",
+        "RevisedGovernanceActProhibitionCoversByCanon1336p3i4",
+        "canon1336p3i4_2021_selected_governance_act_within_prohibition_scope",
+        "canon1336p3i4_2021_unselected_or_nongovernance_act_no_this_scope",
         "canon1336p3i4_governance_act_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i4_2021_selected_governance_act_within_prohibition_scope",
+        "canon1336p3i4_2021_unselected_or_nongovernance_act_no_this_scope",
         "canon1336p3i4_governance_act_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i4_2021_selected_governance_act_within_prohibition_scope",
+        "canon1336p3i4_2021_unselected_or_nongovernance_act_no_this_scope",
         "canon1336p3i4_governance_act_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20551,12 +21120,22 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RevisedRightOrInsigniaExerciseByCanon1336p3i5",
+        "RevisedRightOrInsigniaActionListedByCanon1336p3i5",
+        "RevisedRightOrInsigniaProhibitionByCanon1336p3i5",
+        "RevisedRightOrInsigniaProhibitionCoversByCanon1336p3i5",
+        "canon1336p3i5_2021_exact_listed_exercise_or_use_within_prohibition",
+        "canon1336p3i5_2021_unlisted_or_unspecified_action_no_covered_scope",
         "canon1336p3i5_right_privilege_or_title_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i5_2021_exact_listed_exercise_or_use_within_prohibition",
+        "canon1336p3i5_2021_unlisted_or_unspecified_action_no_covered_scope",
         "canon1336p3i5_right_privilege_or_title_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i5_2021_exact_listed_exercise_or_use_within_prohibition",
+        "canon1336p3i5_2021_unlisted_or_unspecified_action_no_covered_scope",
         "canon1336p3i5_right_privilege_or_title_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20612,12 +21191,22 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "ElectoralOrCollegialTargetByCanon1336p3i6",
+        "ElectoralOrCollegialProhibitionByCanon1336p3i6",
+        "ElectoralOrCollegialTargetListedByCanon1336p3i6",
+        "ElectoralOrCollegialProhibitionCoversByCanon1336p3i6",
+        "canon1336p3i6_2021_listed_voice_or_voting_participation_in_selected_scope",
+        "canon1336p3i6_2021_unlisted_or_unselected_participation_no_scope",
         "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i6_2021_listed_voice_or_voting_participation_in_selected_scope",
+        "canon1336p3i6_2021_unlisted_or_unselected_participation_no_scope",
         "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i6_2021_listed_voice_or_voting_participation_in_selected_scope",
+        "canon1336p3i6_2021_unlisted_or_unselected_participation_no_scope",
         "canon1336p3i6_electoral_or_collegial_participation_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20711,12 +21300,21 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "DressKindByCanon1336p3i7",
+        "DressWearingProhibitionByCanon1336p3i7",
+        "DressWearingProhibitionCoversByCanon1336p3i7",
+        "canon1336p3i7_2021_specified_ecclesiastical_or_religious_wearing_is_covered",
+        "canon1336p3i7_2021_nonwearing_no_this_prohibition_scope",
         "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p3i7_2021_specified_ecclesiastical_or_religious_wearing_is_covered",
+        "canon1336p3i7_2021_nonwearing_no_this_prohibition_scope",
         "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p3i7_2021_specified_ecclesiastical_or_religious_wearing_is_covered",
+        "canon1336p3i7_2021_nonwearing_no_this_prohibition_scope",
         "canon1336p3i7_ecclesiastical_or_religious_dress_prohibition_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20846,12 +21444,23 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RevisedOfficeExerciseTargetByCanon1336p3i2",
+        "RevisedOfficeExerciseObjectScopeByCanon1336p3i2",
+        "RevisedOfficeExerciseObjectIncludedByCanon1336p3i2",
+        "RevisedOfficeObjectDeprivationByCanon1336p4i1",
+        "RevisedOfficeObjectDeprivationCoversByCanon1336p4i1",
+        "canon1336p4i1_2021_selected_held_object_within_deprivation_scope",
+        "canon1336p4i1_2021_unheld_or_unselected_object_no_this_scope",
         "canon1336p4i1_office_or_function_deprivation_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p4i1_2021_selected_held_object_within_deprivation_scope",
+        "canon1336p4i1_2021_unheld_or_unselected_object_no_this_scope",
         "canon1336p4i1_office_or_function_deprivation_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p4i1_2021_selected_held_object_within_deprivation_scope",
+        "canon1336p4i1_2021_unheld_or_unselected_object_no_this_scope",
         "canon1336p4i1_office_or_function_deprivation_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20912,12 +21521,22 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "FacultyTargetByCanon1336p4i2",
+        "FacultyDeprivationByCanon1336p4i2",
+        "FacultyListedByCanon1336p4i2",
+        "FacultyDeprivationCoversByCanon1336p4i2",
+        "canon1336p4i2_2021_held_specified_confession_or_preaching_faculty_covered",
+        "canon1336p4i2_2021_unheld_or_unspecified_faculty_no_this_scope",
         "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p4i2_2021_held_specified_confession_or_preaching_faculty_covered",
+        "canon1336p4i2_2021_unheld_or_unspecified_faculty_no_this_scope",
         "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p4i2_2021_held_specified_confession_or_preaching_faculty_covered",
+        "canon1336p4i2_2021_unheld_or_unspecified_faculty_no_this_scope",
         "canon1336p4i2_confession_or_preaching_faculty_deprivation_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -20978,12 +21597,22 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "PowerDeprivationTargetByCanon1336p4i3",
+        "DelegatedGovernancePowerDeprivationByCanon1336p4i3",
+        "DelegatedGovernancePowerListedByCanon1336p4i3",
+        "DelegatedGovernancePowerDeprivationCoversByCanon1336p4i3",
+        "canon1336p4i3_2021_held_specified_delegated_power_covered",
+        "canon1336p4i3_2021_nondelegated_power_no_this_deprivation_scope",
         "canon1336p4i3_delegated_governance_power_deprivation_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p4i3_2021_held_specified_delegated_power_covered",
+        "canon1336p4i3_2021_nondelegated_power_no_this_deprivation_scope",
         "canon1336p4i3_delegated_governance_power_deprivation_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p4i3_2021_held_specified_delegated_power_covered",
+        "canon1336p4i3_2021_nondelegated_power_no_this_deprivation_scope",
         "canon1336p4i3_delegated_governance_power_deprivation_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -21044,12 +21673,23 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "OriginalExpiatoryRestrictedObjectByCanon1336p1i2",
+        "OriginalExpiatoryObjectAtIssueByCanon1336p1i2",
+        "RevisedRightOrInsigniaDeprivationByCanon1336p4i4",
+        "RevisedRightOrInsigniaDeprivationObjectListedByCanon1336p4i4",
+        "RevisedRightOrInsigniaDeprivationCoversByCanon1336p4i4",
+        "canon1336p4i4_2021_held_specified_listed_object_deprivation",
+        "canon1336p4i4_2021_unlisted_unheld_or_unspecified_no_scope",
         "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p4i4_2021_held_specified_listed_object_deprivation",
+        "canon1336p4i4_2021_unlisted_unheld_or_unspecified_no_scope",
         "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p4i4_2021_held_specified_listed_object_deprivation",
+        "canon1336p4i4_2021_unlisted_unheld_or_unspecified_no_scope",
         "canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -21110,12 +21750,21 @@
       "lean_declarations": [
         "ExpiatoryPenaltyKindByCanon1336",
         "Canon1336ParagraphOfPenaltyKind",
+        "RemunerationDeprivationExtentByCanon1336p4i5",
+        "RemunerationDeprivationByCanon1336p4i5",
+        "RemunerationDeprivationCatalogueGateByCanon1336p4i5",
+        "canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support",
+        "canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate",
         "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
       ],
       "proved_theorem_declarations": [
+        "canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support",
+        "canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate",
         "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
       ],
       "substantive_theorem_declarations": [
+        "canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support",
+        "canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate",
         "canon1336p4i5_ecclesiastical_remuneration_deprivation_classification"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -21240,16 +21889,25 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
+        "ResidencePenaltyClericalStatusByCanon1337p1",
         "ResidencePenaltyTargetByCanon1337p1",
         "ResidencePenaltyKindByCanon1337p1",
         "TargetCoveredByResidencePenaltyByCanon1337p1",
-        "canon1337p1_residence_penalty_does_not_apply_to_lay_faithful"
+        "ResidencePenaltyScopeByCanon1336",
+        "RevisedResidencePenaltyPersonalAndLocationScopeByCanon1337p1",
+        "canon1337p1_2021_specified_residence_and_personal_scope_qualify",
+        "canon1337p1_2021_nonsecular_target_prescription_needs_religious_constitution_scope",
+        "canon1337p1_residence_penalty_excludes_noncleric_nonreligious"
       ],
       "proved_theorem_declarations": [
-        "canon1337p1_residence_penalty_does_not_apply_to_lay_faithful"
+        "canon1337p1_2021_specified_residence_and_personal_scope_qualify",
+        "canon1337p1_2021_nonsecular_target_prescription_needs_religious_constitution_scope",
+        "canon1337p1_residence_penalty_excludes_noncleric_nonreligious"
       ],
       "substantive_theorem_declarations": [
-        "canon1337p1_residence_penalty_does_not_apply_to_lay_faithful"
+        "canon1337p1_2021_specified_residence_and_personal_scope_qualify",
+        "canon1337p1_2021_nonsecular_target_prescription_needs_religious_constitution_scope",
+        "canon1337p1_residence_penalty_excludes_noncleric_nonreligious"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],

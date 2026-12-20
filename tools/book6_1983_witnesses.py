@@ -51,11 +51,62 @@ EDITORIALLY_NORMALIZED_HASHES = {
     (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
     (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
 }
+# Independent scan of the 1983 Libreria Editrice Vaticana edition. This
+# witnesses the corrected readings, not the physical AAS printing. The image
+# SHA-256 values identify the exact JPEGs retrieved from public archive pages.
+LEV_PRINTED_EDITION = {
+    "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+    "publisher": "Libreria Editrice Vaticana",
+    "publication_year": 1983,
+    "isbn": ["88-209-1418-2", "88-209-1419-0"],
+    "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+    "title_page": {
+        "leaf_number": 4,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+        "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3",
+    },
+    "colophon_page": {
+        "leaf_number": 5,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+        "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c",
+    },
+    "agent_visual_collation_complete": True,
+    "independent_review_pending": True,
+    "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+}
+
+LEV_CLAUSE_PAGE_IMAGES = {
+    229: {
+        "printed_page": 229,
+        "leaf_number": 260,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n260.jpg",
+        "image_sha256": "58b42698822f5fe2399c24d8bf2ec9a97bc59dc6f425c2216c78e2273f972f11",
+    },
+    230: {
+        "printed_page": 230,
+        "leaf_number": 261,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n261.jpg",
+        "image_sha256": "3742f43c640651bb1bde0df5cd9e05a09a681fb85b883f8922229c490ed12109",
+    },
+}
+
+def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> dict:
+    return {
+        **LEV_PRINTED_EDITION,
+        "clause_page": {
+            **LEV_CLAUSE_PAGE_IMAGES[page],
+            "image_dimensions_px": [1500, 2300],
+            "clause_crop_xyxy_px": crop,
+        },
+        "observed_corrected_reading": reading,
+    }
+
 EDITORIAL_CORROBORATION = {
     (1327, "main"): {
         "correction_method": "editorial_diacritic_normalization",
         "raw_observed_reading": "atténuent",
         "normalized_reading": "attenuent",
+        "printed_edition_corroboration": printed_edition_corroboration(230, [140, 1100, 1380, 1330], "attenuent"),
         "rendered_pdf_page_zero_based": 260,
         "original_print_verified": False,
         "independent_review_pending": True,
@@ -63,12 +114,13 @@ EDITORIAL_CORROBORATION = {
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
         ],
-        "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Editorial removal of this accent has no identified semantic effect; original print verification remains pending.",
+        "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads attenuent. The accent removal has no identified semantic effect; exact physical AAS print remains unverified.",
     },
     (1326, "p1i3"): {
         "correction_method": "editorial_punctuation_normalization",
         "raw_observed_reading": "sit,' eventum",
         "normalized_reading": "sit, eventum",
+        "printed_edition_corroboration": printed_edition_corroboration(230, [140, 838, 1380, 980], "sit, eventum"),
         "rendered_pdf_page_zero_based": 260,
         "original_print_verified": False,
         "independent_review_pending": True,
@@ -76,12 +128,13 @@ EDITORIAL_CORROBORATION = {
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
         ],
-        "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending.",
+        "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 230 visibly reads sit, eventum. The mark removal has no identified semantic effect; exact physical AAS print remains unverified.",
     },
     (1323, "maini4"): {
         "correction_method": "corroborated_editorial_normalization",
         "raw_observed_reading": "maius",
         "normalized_reading": "malus",
+        "printed_edition_corroboration": printed_edition_corroboration(229, [140, 605, 1375, 724], "malus"),
         "rendered_pdf_page_zero_based": 259,
         "original_print_verified": False,
         "independent_review_pending": True,
@@ -91,7 +144,7 @@ EDITORIAL_CORROBORATION = {
             "https://www.canonlaw.info/1983vatorig.htm",
             "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
         ],
-        "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending.",
+        "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda lists the discrepancy. A distinct 1983 Libreria Editrice Vaticana printed edition p. 229 visibly reads malus; exact physical AAS print remains unverified.",
     },
 }
 AGENT_VISUALLY_COLLATED = {
@@ -453,7 +506,7 @@ def build() -> dict:
                 "source_transcription_status": (
                     "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending"
                     if collated_hash else (
-                        "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending"
+                        "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending"
                         if editorial else "OCR_clause_from_pinned_1983_AAS;_visual_collation_pending"
                     )
                 ),

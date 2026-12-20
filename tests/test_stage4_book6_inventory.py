@@ -2,13 +2,15 @@ import hashlib
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from stage4_book6_coverage import registered_clauses  # noqa: E402
+from stage4_book6_coverage import (registered_clauses, registered_translation,
+    REVISED_SPACING_RECOVERY, REVISED_ENGLISH_SPACING_RECOVERY)  # noqa: E402
 from book6_1983_witnesses import (SOURCE, SOURCE_SHA256, PAGE_RANGE, digest,
     normalize_fragment, AGENT_VISUALLY_COLLATED, EDITORIALLY_NORMALIZED_TEXT)  # noqa: E402
 
@@ -96,7 +98,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(len(original), 201)
         self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 191)
         self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], 191)
-        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 3)
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 4)
         self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), 3)
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
@@ -142,12 +144,13 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest(),
                                      clause["source_witness"]["clause_text_sha256"])
 
-    def test_revised_c1317_and_c1325_internal_spaces_use_exact_alternate_pdf_span(self):
-        for canon, page_index, old, new in (
-            (1317, 1, "constitu antur", "constituantur"),
-            (1325, 2, "a ffectata", "affectata"),
+    def test_revised_internal_spaces_use_exact_alternate_pdf_span(self):
+        for canon, clause, page_index, old, new in (
+            (1317, "main", 1, "constitu antur", "constituantur"),
+            (1325, "main", 2, "a ffectata", "affectata"),
+            (1335, "p2", 4, "i d", "id"),
         ):
-            row = self.by_id[f"CIC:{canon}:main@CIC:{canon}:whole:pascite_gregem_dei_2021"]
+            row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             with self.subTest(stable_id=row["stable_id"]):
                 anomaly = row["source_anomaly"]
                 self.assertEqual(row["source_witness"]["coordinate"], "normalized_pymupdf_page_text")
@@ -160,6 +163,41 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 self.assertFalse(anomaly["semantic_effect_identified"])
                 self.assertEqual(anomaly["agent_visual_collation"]["normalized_clause_sha256"],
                                  row["source_witness"]["clause_text_sha256"])
+
+    def test_revised_c1335p2_english_spacing_uses_exact_registered_pdf_page(self):
+        row = self.by_id["CIC:1335:p2@CIC:1335:whole:pascite_gregem_dei_2021"]
+        witness = row["translation_witness"]
+        anomaly = witness["source_anomaly"]
+        self.assertEqual(anomaly["previous_extraction_text"].replace("reas on", "reason"),
+                         row["english_text"])
+        self.assertEqual(digest(anomaly["previous_extraction_text"]),
+                         anomaly["previous_extraction_witness"]["text_sha256"])
+        self.assertEqual(witness["coordinate"], "normalized_pymupdf_page_text")
+        self.assertEqual(witness["page_zero_based"], 6)
+        source = ROOT / "data/raw/instruments/pascite_2021_en.pdf"
+        self.assertEqual(digest(source.read_bytes()), witness["source_sha256"])
+        with pymupdf.open(source) as pdf:
+            page = normalize_fragment(pdf[6].get_text())
+        self.assertEqual(digest(page), witness["page_text_sha256"])
+        self.assertEqual(page[witness["start"]:witness["end"]], row["english_text"])
+        self.assertEqual(digest(row["english_text"]), witness["text_sha256"])
+
+    def test_revised_c1335p2_spacing_recovery_rejects_tampered_hashes(self):
+        version_id = "CIC:1335:whole:pascite_gregem_dei_2021"
+        version = next(v for v in self.versions if v["id"] == version_id)
+        key = (version_id, "p2")
+        for table, build in (
+            (REVISED_SPACING_RECOVERY, lambda: registered_clauses(version, self.registry)),
+            (REVISED_ENGLISH_SPACING_RECOVERY, lambda: registered_translation(
+                version, self.registry, {"clause": "p2"})),
+        ):
+            original = table[key]
+            for hash_index in (3, 4):
+                tampered = list(original)
+                tampered[hash_index] = "0" * 64
+                with patch.dict(table, {key: tuple(tampered)}):
+                    with self.assertRaisesRegex(ValueError, "spacing-recovery source anchor changed|Exact alternate"):
+                        build()
 
     def test_canon1336_p3i6_uses_correct_word_from_visual_pdf_source(self):
         row = self.by_id["CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021"]
@@ -352,6 +390,28 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             self.assertEqual(correction["correction_method"], method)
             self.assertEqual(correction["raw_observed_reading"], observed)
             self.assertEqual(correction["normalized_reading"], normalized)
+            printed = correction["printed_edition_corroboration"]
+            self.assertEqual(printed["publisher"], "Libreria Editrice Vaticana")
+            self.assertEqual(printed["publication_year"], 1983)
+            self.assertTrue(printed["agent_visual_collation_complete"])
+            self.assertEqual(printed["observed_corrected_reading"], normalized)
+            self.assertIn("distinct_authoritative_printed_edition_collated",
+                          original["source_transcription_status"])
+            expected_page = 229 if canon == 1323 else 230
+            page = printed["clause_page"]
+            self.assertEqual(page["printed_page"], expected_page)
+            self.assertEqual(page["leaf_number"], expected_page + 31)
+            for evidence in (printed["title_page"], printed["colophon_page"], page):
+                raw = ROOT / "data/raw/historical_1983_lev" / (
+                    f"leaf{evidence['leaf_number']}.jpg")
+                self.assertEqual(hashlib.sha256(raw.read_bytes()).hexdigest(),
+                                 evidence["image_sha256"])
+            raw_pix = pymupdf.Pixmap(str(ROOT / "data/raw/historical_1983_lev" /
+                                         f"leaf{page['leaf_number']}.jpg"))
+            self.assertEqual([raw_pix.width, raw_pix.height], page["image_dimensions_px"])
+            x0, y0, x1, y1 = page["clause_crop_xyxy_px"]
+            self.assertTrue(0 <= x0 < x1 <= page["image_dimensions_px"][0])
+            self.assertTrue(0 <= y0 < y1 <= page["image_dimensions_px"][1])
 
     def test_original_censure_catalogue_and_public_stage_mapping(self):
         originals = [r for r in self.rows if 1331 <= r["canon"] <= 1335
