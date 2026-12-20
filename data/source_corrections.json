@@ -199,6 +199,84 @@
         "end": 98,
         "clause_text_sha256": "1a7ce39531354a0229d70537e29dcc185f2cb073ae94c388b9fc80a70992978e"
       }
+    },
+    {
+      "id": "WEB-63-P1",
+      "canon": "63",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "ad validitatem sunt experimenda",
+      "editorial_reading": "ad validitatem sunt exprimenda",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 9, PDF page index 39",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered AAS OCR page and English corroborate the requirement to express the matters relevant to validity; the HTML misspelling is material to lexical analysis. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Validitati rescripti obstat subreptio seu reticentia veri, si in precibus expressa non fuerint quae secundum legem, stilum et praxim canonicam ad validitatem sunt exprimenda, nisi agatur de rescripto gratiae, quod Motu proprio datum sit.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 39,
+        "page_text_sha256": "e91eacaa52851a8cebc228f28f99c66aaa2a3d02dece780d62d2ef673a49cbf1",
+        "start": 618,
+        "end": 855,
+        "clause_text_sha256": "5cfb149885202d480bd6463ef879077628719803963764d95891963bd9c06ebb"
+      }
+    },
+    {
+      "id": "WEB-63-P2",
+      "canon": "63",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "obreptio seu exposito falsi, sine una quidem causa",
+      "editorial_reading": "obreptio seu expositio falsi, si ne una quidem causa",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 9, PDF page index 39",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered AAS OCR page and English witness corroborate false disclosure and the condition that not even one proposed motivating cause is true. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Item validitati rescripti obstat obreptio seu expositio falsi, si ne una quidem causa motiva proposita sit vera.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 39,
+        "page_text_sha256": "e91eacaa52851a8cebc228f28f99c66aaa2a3d02dece780d62d2ef673a49cbf1",
+        "start": 861,
+        "end": 973,
+        "clause_text_sha256": "2ed094ce72a84b565b4d7c793f2008c359c8d4b6357a77c6856528ce074a65a8"
+      }
+    },
+    {
+      "id": "WEB-667-P3",
+      "canon": "667",
+      "provision": "p3",
+      "language": "latin",
+      "observed": "Monasteria monialium, quae integre ad vitam contemplativam ordinantur, clausuram papalem , iuxta normas scilicet ab Apostolica Sede datas, observare debent. Cetera monialium monasteria clausuram propriae indoli accomodatam et in constitutionibus definitam servent.",
+      "editorial_reading": "Monasteria monialium, quae integre ad vitam contemplativam ordinantur, clausuram papalem, iuxta normas scilicet ab Apostolica Sede datas, observare debent. Cetera monialium monasteria clausuram propriae indoli accommodatam et in constitutionibus definitam servent.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 123, PDF page index 153",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered AAS OCR page and English corroborate the spelling and punctuation of the clause. Existing substantive meaning is unaffected. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Monasteria monialium, quae integre ad vitam contemplativam ordinantur, clausuram papalem, iuxta normas scilicet ab Apostolica Sede datas, observare debent. Cetera monialium monasteria clausuram propriae indoli accommodatam et in constitutionibus definitam servent.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 104,
+        "end": 368,
+        "clause_text_sha256": "a68e1d941a062825d4cd4d57a8b1368c49eb0e86d41f7c54e6aee4d0207d9668"
+      }
     }
   ]
 }
