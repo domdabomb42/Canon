@@ -817,7 +817,7 @@
       "audience_date": "2026-03-25",
       "publication_date": "2026-05-28",
       "effective_date": null,
-      "effective_date_question": "The rescript says it enters into force immediately but orders publication in L'Osservatore Romano; the newspaper publication date is not independently checked.",
+      "effective_date_question": "The official newspaper publishes the Latin instrument on 28 May 2026 and the instrument directs immediate effect upon promulgation. May 28 is the documentary candidate date; AAS publication, determination of effective scope and individual application remain for qualified review.",
       "source_url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/05/28/260528f.html",
       "source_sha256": "19a886730fe860da23de2cef6db969c7a30ad537391537f425af0e6c661ca807",
       "cache_path": "data/raw/instruments/rescript_699_2026.html",
@@ -832,7 +832,112 @@
       "supersedes": [],
       "unresolved": [
         "Restricted scope and relation to the 2022 general canon 699 amendment require qualified review."
-      ]
+      ],
+      "audit_evidence_path": "audit/sources/rescript_699_2026.html",
+      "source_witnesses": [
+        {
+          "id": "rescript_699_2026_la",
+          "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/05/28/0450/00884.html",
+          "sha256": "c355fe1bf0f48b86ca550b5353607ffedf5e770811d15338157badd4bf185a90",
+          "cache_path": "data/raw/instruments/rescript_699_2026_la.html",
+          "audit_evidence_path": "audit/sources/rescript_699_2026_la.html",
+          "encoding": "utf-8",
+          "block_selector": "p",
+          "role": "Latin original",
+          "slices": [
+            {
+              "role": "faculty",
+              "paragraph_index": 5,
+              "start": 0,
+              "end": 490,
+              "sha256": "c85dc166023c09ee893b134c83048266562437b848bba7bed712409c7849d80c"
+            },
+            {
+              "role": "immediate_effect_and_promulgation",
+              "paragraph_index": 6,
+              "start": 0,
+              "end": 215,
+              "sha256": "c06169220ba0fe545d86b0fc88d1c0a59f1ebef2e79d8ae1ce70371787529fac"
+            },
+            {
+              "role": "audience_date",
+              "paragraph_index": 7,
+              "start": 0,
+              "end": 60,
+              "sha256": "0e646095158d34fa27442b0109cdd860cb4ba6c561a3b6ee07357470d6e2bd2f"
+            }
+          ]
+        },
+        {
+          "id": "rescript_699_2026",
+          "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/05/28/260528f.html",
+          "sha256": "19a886730fe860da23de2cef6db969c7a30ad537391537f425af0e6c661ca807",
+          "cache_path": "data/raw/instruments/rescript_699_2026.html",
+          "audit_evidence_path": "audit/sources/rescript_699_2026.html",
+          "encoding": "utf-8",
+          "block_selector": "p",
+          "role": "English translation",
+          "slices": [
+            {
+              "role": "faculty",
+              "paragraph_index": 2,
+              "start": 0,
+              "end": 535,
+              "sha256": "329bb44014420e578ea633b1060efb27f2a04154ecc2ca22738b841eb55683cc"
+            },
+            {
+              "role": "immediate_effect_and_promulgation",
+              "paragraph_index": 3,
+              "start": 0,
+              "end": 197,
+              "sha256": "3fec18152373f3ab5ffb78fa0fba09269ec0130d2f33ed1d08780a2ff360d4dc"
+            },
+            {
+              "role": "audience_date",
+              "paragraph_index": 4,
+              "start": 0,
+              "end": 41,
+              "sha256": "0067115cb0bc283cb12492f4cb46203662e46914a1fe26e95126f69e18c41094"
+            }
+          ]
+        },
+        {
+          "id": "rescript_699_2026_publication",
+          "url": "https://www.osservatoreromano.va/it/news/2026-05/quo-120/rescriptum-ex-audientia-sanctissimi.html",
+          "sha256": "8195e07a0a7d506aaa82c014214a8d7c6bf7aec0ef975ed2cce5151e856a6469",
+          "cache_path": "data/raw/instruments/rescript_699_2026_publication.html",
+          "audit_evidence_path": "audit/sources/rescript_699_2026_publication.html",
+          "encoding": "utf-8",
+          "block_selector": "p, div.date",
+          "role": "official newspaper publication",
+          "slices": [
+            {
+              "role": "publication_date",
+              "paragraph_index": 1,
+              "start": 0,
+              "end": 14,
+              "sha256": "8d5a08473ef76fc042ec6ea219f96df58df2289dcaec0d8648ce719eb899b140"
+            },
+            {
+              "role": "faculty",
+              "paragraph_index": 2,
+              "start": 0,
+              "end": 490,
+              "sha256": "c85dc166023c09ee893b134c83048266562437b848bba7bed712409c7849d80c"
+            },
+            {
+              "role": "immediate_effect_and_promulgation",
+              "paragraph_index": 3,
+              "start": 0,
+              "end": 215,
+              "sha256": "c06169220ba0fe545d86b0fc88d1c0a59f1ebef2e79d8ae1ce70371787529fac"
+            }
+          ]
+        }
+      ],
+      "publication_date_verified_against": "rescript_699_2026_publication",
+      "candidate_effective_date": "2026-05-28",
+      "law_in_force_certified": false
     }
   ],
   "unreviewed_index_links": [],

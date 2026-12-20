@@ -324,6 +324,25 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertIn("english_translation_unavailable", reviewed["unresolved_applicability"])
         self.assertFalse(reviewed["fully_integrated"])
 
+    def test_canon_699_rescript_is_supplementary_authority_not_replacement(self):
+        coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        row = next(row for row in coverage if row["canon"] == 699 and row["clause"] == "p2"
+                   and row["version_track"] == "pinned_archive_page_witness")
+        enriched = {**row, "supplementary_authority_effect_id": "rescript_699_2026"}
+        reviewed = assess_clause(enriched, roster[698], 2)
+        self.assertEqual(reviewed["stable_id"], row["stable_id"])
+        context = reviewed["supplementary_authority"]
+        self.assertTrue(context["source_slices_verified"])
+        self.assertFalse(context["legal_applicability_certified"])
+        self.assertEqual(context["source_record"]["candidate_effective_date"], "2026-05-28")
+        self.assertIsNone(context["source_record"]["effective_date"])
+        self.assertIn("supplementary_authority_effective_scope_review_pending", reviewed["unresolved_applicability"])
+        self.assertFalse(reviewed["fully_integrated"])
+        rejected = assess_clause({**enriched, "supplementary_authority_effect_id": "rescript_588_2022"}, roster[698], 2)
+        self.assertFalse(rejected["supplementary_authority"]["source_slices_verified"])
+        self.assertIn("supplementary_authority_source_verification_pending", rejected["unresolved_applicability"])
+
     def test_historical_editorial_normalization_preserves_raw_ocr_distinction(self):
         coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))

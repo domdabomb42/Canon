@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import requests
+from bs4 import BeautifulSoup
+from edition_registry import normalize
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'data/amendments/ledger.json'
@@ -70,6 +72,29 @@ def verify_source(identifier:str,url:str,source:dict,offline:bool):
     if hashlib.sha256(path.read_bytes()).hexdigest()!=source['sha256']:
         raise ValueError(f'Cached instrument differs from lock: {identifier}')
 
+def verify_nontextual_source_witnesses(effect: dict, offline: bool = True) -> bool:
+    """Reconstruct exact source slices for supplementary authority instruments."""
+    witnesses = effect.get('source_witnesses', [])
+    if not witnesses:
+        return False
+    for witness in witnesses:
+        if not witness.get('slices'):
+            raise ValueError(f"Missing supplementary source slices: {witness['id']}")
+        verify_source(witness['id'], witness['url'], witness, offline)
+        path = ROOT / 'data/raw/instruments' / f"{witness['id']}.html"
+        if path.relative_to(ROOT).as_posix() != witness['cache_path']:
+            raise ValueError(f"Supplementary source cache path differs: {witness['id']}")
+        soup = BeautifulSoup(path.read_bytes().decode(witness['encoding']), 'html.parser')
+        blocks = [normalize(block.get_text(' ', strip=True)) for block in soup.select(witness['block_selector'])]
+        for span in witness['slices']:
+            index, start, end = span['paragraph_index'], span['start'], span['end']
+            if not 0 <= index < len(blocks) or not 0 <= start < end <= len(blocks[index]):
+                raise ValueError(f"Invalid supplementary source coordinates: {witness['id']}")
+            if hashlib.sha256(blocks[index][start:end].encode('utf-8')).hexdigest() != span['sha256']:
+                raise ValueError(f"Supplementary source slice hash mismatch: {witness['id']}")
+    return True
+
+
 def build(offline:bool=False):
     manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))['sources']
     discovery=json.loads(INDEX.read_text(encoding='utf-8'))
@@ -94,7 +119,11 @@ def build(offline:bool=False):
                         'law_in_force_certified':False})
     nontextual=json.loads((ROOT/'data/amendments/nontextual_effects.json').read_text(encoding='utf-8'))['effects']
     for effect in nontextual:
-        verify_source(effect['id'], effect['source_url'], {'sha256':effect['source_sha256']}, offline)
+        source = {'sha256': effect['source_sha256']}
+        if effect.get('audit_evidence_path'):
+            source['audit_evidence_path'] = effect['audit_evidence_path']
+        verify_source(effect['id'], effect['source_url'], source, offline)
+        verify_nontextual_source_witnesses(effect, offline)
     # The index is discovery, not proof that each link changes a CIC canon.
     aliases={'recognitum':'recognitum_2022','competentias':'competentias_2022',
              'spiritus domini':'spiritus_domini_2021','authenticum charismatis':'authenticum_charismatis_2020',

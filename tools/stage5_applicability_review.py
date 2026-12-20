@@ -868,6 +868,26 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("source_transcription_review_pending")
         if not prior_extraction_verified:
             issues.append("registered_prior_extraction_witness_verification_pending")
+    supplementary_effect_id = row.get("supplementary_authority_effect_id")
+    supplementary_authority = None
+    if supplementary_effect_id:
+        from build_ledger import verify_nontextual_source_witnesses
+        effects = load(ROOT / "data/amendments/nontextual_effects.json")["effects"]
+        effect = next((entry for entry in effects if entry["id"] == supplementary_effect_id), None)
+        verified = False
+        if effect and f"{roster['canon']}:{clause}" in effect["affected_subdivisions"]:
+            try:
+                verified = verify_nontextual_source_witnesses(effect)
+            except (ValueError, FileNotFoundError):
+                pass
+        supplementary_authority = {
+            "effect_id": supplementary_effect_id, "source_record": effect,
+            "source_slices_verified": verified,
+            "model_declarations": row.get("supplementary_authority_declarations", []),
+            "legal_applicability_certified": False,
+        }
+        issues.append("supplementary_authority_effective_scope_review_pending" if verified
+                      else "supplementary_authority_source_verification_pending")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
         issues.append("earlier_version_history_incomplete")
     witness_present = witness is not None
@@ -898,6 +918,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
            if erratum else {}),
         **({"registered_alternate_extraction": source_anomaly,
             "registered_prior_extraction_span_verified": prior_extraction_verified} if has_prior_extraction else {}),
+        **({"supplementary_authority": supplementary_authority} if supplementary_authority else {}),
         **({"historical_editorial_source_correction": witness["editorial_correction"]}
            if witness and witness.get("editorial_correction") else {}),
         **({"editorial_source_correction": {

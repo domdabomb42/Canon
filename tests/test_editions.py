@@ -108,6 +108,22 @@ class EditionTests(unittest.TestCase):
             self.assertIsNone(effect['effective_date'])
             self.assertFalse(any(v['instrument_id'] == effect['id'] for v in self.records))
 
+    def test_rescript_699_supplementary_witnesses_and_candidate_date(self):
+        from build_ledger import verify_nontextual_source_witnesses
+        effects = json.loads((ROOT/'data/amendments/nontextual_effects.json').read_text(encoding='utf-8'))['effects']
+        effect = next(effect for effect in effects if effect['id'] == 'rescript_699_2026')
+        self.assertTrue(verify_nontextual_source_witnesses(effect))
+        self.assertEqual(effect['publication_date'], '2026-05-28')
+        self.assertEqual(effect['candidate_effective_date'], '2026-05-28')
+        self.assertIsNone(effect['effective_date'])
+        self.assertFalse(effect['law_in_force_certified'])
+        self.assertEqual({w['role'] for w in effect['source_witnesses']},
+                         {'Latin original', 'English translation', 'official newspaper publication'})
+        altered = json.loads(json.dumps(effect))
+        altered['source_witnesses'][0]['slices'][0]['start'] += 1
+        with self.assertRaises(ValueError):
+            verify_nontextual_source_witnesses(altered)
+
     def test_marriage_discrepancy_categories_are_stable(self):
         data = json.loads((ROOT/'review/legislative-source-discrepancies.json').read_text(encoding='utf-8'))
         english = {(x['canon'], x['provision']): x['classification']
