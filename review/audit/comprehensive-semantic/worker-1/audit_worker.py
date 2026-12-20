@@ -61,7 +61,6 @@ def save_record(a):
     imports=set(re.findall(r'^import (\S+)',src,flags=re.M))
     imports.add(modulepath(r['lean_module']))
     src=re.sub(r'^import .*\n','',src,flags=re.M).lstrip('\n')
-    test.write_text(''.join(f'import {m}\n' for m in sorted(imports))+'\n'+src+f'\n-- {r["stable_id"]}\n'+a['regression']+'\n',encoding='utf-8')
     a['regression_file']=test.relative_to(WORK).as_posix()
     env = dict(os.environ, LEAN_PATH=str(WORK/'.lake/build/lib/lean'))
     current=WORK/'tmp/worker1-current.lean'
@@ -70,21 +69,21 @@ def save_record(a):
     try:
         proc=subprocess.run(['lean','-j','1',str(current.relative_to(WORK))],cwd=WORK,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
     except subprocess.TimeoutExpired:
-        test.write_text(''.join(f'import {m}\n' for m in sorted(imports))+'\n'+src,encoding='utf-8')
         (HERE/'pending_assessment.json').write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         raise
     output=proc.stdout+proc.stderr
-    print(output)
+    print(output.encode(sys.stdout.encoding or 'utf-8',errors='backslashreplace').decode(sys.stdout.encoding or 'utf-8'))
     if proc.returncode or 'sorryAx' in output:
         (HERE/'pending_assessment.json').write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        test.write_text(''.join(f'import {m}\n' for m in sorted(imports))+'\n'+src,encoding='utf-8')
         raise SystemExit('Regression did not pass; checkpoint unchanged')
+    test.write_text(''.join(f'import {m}\n' for m in sorted(imports))+'\n'+src+f'\n-- {r["stable_id"]}\n'+a['regression']+'\n',encoding='utf-8')
     a['verification_status']='passed'
     a['verification_command']='lean -j 1 tmp/worker1-current.lean (per-clause regression from '+a['regression_file']+'; private worktree LEAN_PATH)'
     a['verification_output']=output
     records.append(a)
     with (HERE/'assessments.jsonl').open('a',encoding='utf-8') as fh:fh.write(json.dumps(a,ensure_ascii=False)+'\n')
     update(records)
+    (HERE/'pending_assessment.json').unlink(missing_ok=True)
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     if sys.argv[1]=='record': save_record(json.load(sys.stdin))

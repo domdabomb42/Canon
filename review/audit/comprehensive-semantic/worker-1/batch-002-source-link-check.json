@@ -1,0 +1,18 @@
+{
+  "batch": 2,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 303,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 403,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:65:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.RescriptDenialHistory.LocalDenialCase.petitionCase"
+    }
+  ],
+  "regression_proofs": 85,
+  "prior_batch_regression_proofs": 70
+}

@@ -15,7 +15,9 @@ inductive DecreeContent where
 
 structure DecreeCase where
   act : SingularAct
-  isDecree : act.kind = .decree
+  isDecree : IsSingularDecreeKind act
+  executiveAuthorityAt : SubjectId → Instant → Prop
+  naturallyPresupposesPetition : ActId → Prop
   caseId : String
   particularCase : String → Prop
   particular : particularCase caseId
@@ -26,14 +28,20 @@ structure DecreeCase where
   lawfullyIssued : accordingToLaw act.identity
 
 def Canon48SingularDecree (c : DecreeCase) : Prop :=
-  c.act.issuerCompetent ∧ c.act.kind = .decree ∧
+  c.act.issuerCompetent ∧ IsSingularDecreeKind c.act ∧
   c.particularCase c.caseId ∧
   c.contentOf c.act.identity c.caseId c.content ∧
-  c.accordingToLaw c.act.identity
+  c.accordingToLaw c.act.identity ∧
+  c.executiveAuthorityAt c.act.issuer c.act.issuedAt ∧
+  ¬ c.naturallyPresupposesPetition c.act.identity
 
 theorem competent_particular_decision_is_canon48_decree (c : DecreeCase)
-    (competent : c.act.issuerCompetent) : Canon48SingularDecree c :=
-  ⟨competent, c.isDecree, c.particular, c.actualContent, c.lawfullyIssued⟩
+    (competent : c.act.issuerCompetent)
+    (executive : c.executiveAuthorityAt c.act.issuer c.act.issuedAt)
+    (notPresupposed : ¬ c.naturallyPresupposesPetition c.act.identity) :
+    Canon48SingularDecree c :=
+  ⟨competent, c.isDecree, c.particular, c.actualContent, c.lawfullyIssued,
+    executive, notPresupposed⟩
 
 theorem incompetent_issuer_does_not_meet_canon48 (c : DecreeCase)
     (incompetent : ¬ c.act.issuerCompetent) :
@@ -65,23 +73,25 @@ structure PreceptCase where
 
 def Canon49SingularPrecept (c : PreceptCase) : Prop :=
   Canon48SingularDecree c.decree ∧
-  ∀ p ∈ c.addressees,
-    c.directlyEnjoined c.decree.act.identity p c.conduct c.object ∧
-    c.objectSpecific c.object ∧ c.legitimate c.decree.act.identity
+  (∀ p, p ∈ c.addressees ↔
+    c.directlyEnjoined c.decree.act.identity p c.conduct c.object) ∧
+  c.objectSpecific c.object ∧ c.legitimate c.decree.act.identity
 
 theorem lawful_precept_is_particular_decree (c : PreceptCase)
-    (competent : c.decree.act.issuerCompetent) :
+    (competent : c.decree.act.issuerCompetent)
+    (executive : c.decree.executiveAuthorityAt c.decree.act.issuer c.decree.act.issuedAt)
+    (notPresupposed : ¬ c.decree.naturallyPresupposesPetition c.decree.act.identity)
+    (onlyListed : ∀ p, c.directlyEnjoined c.decree.act.identity p c.conduct c.object →
+      p ∈ c.addressees) :
     Canon49SingularPrecept c ∧ Canon48SingularDecree c.decree := by
-  have decree := competent_particular_decision_is_canon48_decree c.decree competent
-  refine ⟨⟨decree, ?_⟩, decree⟩
-  intro p member
-  exact ⟨c.enjoinsEach p member, c.specific, c.legitimation⟩
+  have decree := competent_particular_decision_is_canon48_decree c.decree competent executive notPresupposed
+  exact ⟨⟨decree, fun p => ⟨c.enjoinsEach p, onlyListed p⟩,
+    c.specific, c.legitimation⟩, decree⟩
 
 theorem precept_applies_only_to_recorded_addressees (c : PreceptCase)
+    (qualified : Canon49SingularPrecept c)
     (p : SubjectId) (notListed : p ∉ c.addressees) :
-    ¬ (p ∈ c.addressees ∧
-      c.directlyEnjoined c.decree.act.identity p c.conduct c.object) := by
-  intro h
-  exact notListed h.1
+    ¬ c.directlyEnjoined c.decree.act.identity p c.conduct c.object :=
+  fun enjoined => notListed ((qualified.2.1 p).2 enjoined)
 
 end CanonLaw.Stage4.DecreesAndPrecepts

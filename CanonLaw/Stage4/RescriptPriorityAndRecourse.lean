@@ -17,24 +17,29 @@ structure ContraryRescripts where
   later : SingularAct
   earlierRescript : earlier.kind = .rescript
   laterRescript : later.kind = .rescript
-  timeOrder : earlier.issuedAt.tick < later.issuedAt.tick
+  distinctAct : earlier.identity ≠ later.identity
+  timeOrder : earlier.issuedAt.tick ≤ later.issuedAt.tick
   matter : String
   concerns : ActId → String → Prop
   earlierConcerns : concerns earlier.identity matter
   laterConcerns : concerns later.identity matter
   breadth : ActId → ScopeBreadth
   particularlyExpresses : ActId → String → Prop
+  equalSpecificityOn : ActId → ActId → String → Prop
   contraryOn : ActId → ActId → String → Prop
   expresslyMentions : ActId → ActId → Prop
-  usedAt : ActId → Instant → Prop
+  earlierObtainer : SubjectId
+  obtainedBy : ActId → SubjectId → Prop
+  earlierObtained : obtainedBy earlier.identity earlierObtainer
+  usedAt : ActId → SubjectId → Instant → Prop
   maliceInNonuse : SubjectId → ActId → Prop
   notableNegligenceInNonuse : SubjectId → ActId → Prop
 
 def CulpableEarlierNonuse (c : ContraryRescripts) : Prop :=
   ¬ (∃ t, c.earlier.issuedAt.tick ≤ t.tick ∧
-    t.tick ≤ c.later.issuedAt.tick ∧ c.usedAt c.earlier.identity t) ∧
-  (c.maliceInNonuse c.earlier.beneficiary c.earlier.identity ∨
-   c.notableNegligenceInNonuse c.earlier.beneficiary c.earlier.identity)
+    t.tick ≤ c.later.issuedAt.tick ∧ c.usedAt c.earlier.identity c.earlierObtainer t) ∧
+  (c.maliceInNonuse c.earlierObtainer c.earlier.identity ∨
+   c.notableNegligenceInNonuse c.earlierObtainer c.earlier.identity)
 
 inductive PriorityByCanon67 (c : ContraryRescripts) :
     PreferredRescript → Prop where
@@ -51,7 +56,9 @@ inductive PriorityByCanon67 (c : ContraryRescripts) :
       c.contraryOn c.later.identity c.earlier.identity c.matter →
       PriorityByCanon67 c .later
   | equalBreadthEarlier :
+      c.earlier.issuedAt.tick < c.later.issuedAt.tick →
       c.breadth c.earlier.identity = c.breadth c.later.identity →
+      c.equalSpecificityOn c.earlier.identity c.later.identity c.matter →
       c.contraryOn c.earlier.identity c.later.identity c.matter →
       ¬ c.expresslyMentions c.later.identity c.earlier.identity →
       ¬ CulpableEarlierNonuse c →
@@ -68,12 +75,14 @@ theorem particularly_expressed_later_rescript_precedes_general_earlier
 
 theorem equal_breadth_earlier_rescript_preferred_absent_exceptions
     (c : ContraryRescripts)
+    (earlierInTime : c.earlier.issuedAt.tick < c.later.issuedAt.tick)
     (equalBreadth : c.breadth c.earlier.identity = c.breadth c.later.identity)
+    (equalSpecificity : c.equalSpecificityOn c.earlier.identity c.later.identity c.matter)
     (contrary : c.contraryOn c.earlier.identity c.later.identity c.matter)
     (notMentioned : ¬ c.expresslyMentions c.later.identity c.earlier.identity)
     (notCulpable : ¬ CulpableEarlierNonuse c) :
     PriorityByCanon67 c .earlier :=
-  .equalBreadthEarlier equalBreadth contrary notMentioned notCulpable
+  .equalBreadthEarlier earlierInTime equalBreadth equalSpecificity contrary notMentioned notCulpable
 
 theorem later_express_mention_blocks_equal_breadth_default
     (c : ContraryRescripts)
@@ -85,7 +94,7 @@ theorem later_express_mention_blocks_equal_breadth_default
   | earlierParticular particular general _ _ =>
       rw [particular, general] at equalBreadth
       cases equalBreadth
-  | equalBreadthEarlier _ _ notMentioned _ => exact notMentioned mention
+  | equalBreadthEarlier _ _ _ _ notMentioned _ => exact notMentioned mention
 
 theorem culpable_nonuse_blocks_equal_breadth_default
     (c : ContraryRescripts)
@@ -97,7 +106,7 @@ theorem culpable_nonuse_blocks_equal_breadth_default
   | earlierParticular particular general _ _ =>
       rw [particular, general] at equalBreadth
       cases equalBreadth
-  | equalBreadthEarlier _ _ _ notCulpable => exact notCulpable culpable
+  | equalBreadthEarlier _ _ _ _ _ notCulpable => exact notCulpable culpable
 
 structure RescriptValidityDoubt where
   rescript : SingularAct

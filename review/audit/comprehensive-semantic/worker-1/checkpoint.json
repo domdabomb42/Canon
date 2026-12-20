@@ -1,8 +1,8 @@
 {
   "worker": 1,
-  "completed": 50,
-  "assessed": 50,
-  "next_id": "CIC:33:p1@reconciled",
+  "completed": 100,
+  "assessed": 100,
+  "next_id": "CIC:68:main@reconciled",
   "assigned": 1271,
   "verified_batches": [
     {
@@ -13,6 +13,15 @@
       "report": "batch-001-report.md",
       "regression_proofs": 70,
       "source_link_mappings": 248
+    },
+    {
+      "batch": 2,
+      "count": 50,
+      "start_id": "CIC:33:p1@reconciled",
+      "end_id": "CIC:67:p3@reconciled",
+      "report": "batch-002-report.md",
+      "regression_proofs": 85,
+      "source_link_mappings": 303
     }
   ],
   "pending_compile": 0

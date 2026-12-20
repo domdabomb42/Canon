@@ -26,7 +26,7 @@ structure RescriptTruthCase where
   proposedReasons : List String
   reasonProposedInRequest : ActId → String → Prop
   proposalCoherent : ∀ reason,
-    reason ∈ proposedReasons → reasonProposedInRequest request reason
+    reason ∈ proposedReasons ↔ reasonProposedInRequest request reason
   motivatingReasonTrueAt : String → Instant → Prop
 
 def RequiredDisclosure (c : RescriptTruthCase) (item : String) : Prop :=
@@ -66,6 +66,7 @@ inductive MotivatingReasonTimeByCanon63p3
   | executor (person : SubjectId) (t : Instant) :
       c.timing.executor = some person →
       c.timing.rescript.executedAt = some t →
+      c.timing.executionOfRescriptBy c.timing.rescript.identity person t →
       MotivatingReasonTimeByCanon63p3 c t
 
 def SomeMotivatingReasonTrue (c : RescriptTruthCase) (t : Instant) : Prop :=
@@ -100,11 +101,11 @@ theorem motivating_reason_time_unique (c : RescriptTruthCase)
   | noExecutor none =>
       cases second with
       | noExecutor _ => rfl
-      | executor _ _ some _ => rw [none] at some; cases some
-  | executor _ _ some executed =>
+      | executor _ _ some _ _ => rw [none] at some; cases some
+  | executor _ _ some executed _ =>
       cases second with
       | noExecutor none => rw [none] at some; cases some
-      | executor _ _ _ executed2 =>
+      | executor _ _ _ executed2 _ =>
           exact Option.some.inj (executed.symm.trans executed2)
 
 theorem one_true_motivating_reason_blocks_obreption_route
@@ -129,8 +130,9 @@ theorem no_executor_tests_reasons_at_delivery
 theorem executor_tests_reasons_at_execution
     (c : RescriptTruthCase) (person : SubjectId) (t : Instant)
     (executor : c.timing.executor = some person)
-    (executed : c.timing.rescript.executedAt = some t) :
+    (executed : c.timing.rescript.executedAt = some t)
+    (byExecutor : c.timing.executionOfRescriptBy c.timing.rescript.identity person t) :
     MotivatingReasonTimeByCanon63p3 c t :=
-  .executor person t executor executed
+  .executor person t executor executed byExecutor
 
 end CanonLaw.Stage4.RescriptRequestTruth

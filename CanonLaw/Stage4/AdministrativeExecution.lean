@@ -34,11 +34,11 @@ def ReceivedAndVerifiedBeforeExecution (c : LetterCase) : Prop :=
     c.receivedAt c.executionCase.executor c.letter receipt ∧
     c.authenticityVerifiedAt c.executionCase.executor c.letter authenticity ∧
     c.integrityVerifiedAt c.executionCase.executor c.letter integrity ∧
-    receipt.tick ≤ c.executionCase.executedAt.tick ∧
+    receipt.tick < c.executionCase.executedAt.tick ∧
     receipt.tick ≤ authenticity.tick ∧
     receipt.tick ≤ integrity.tick ∧
-    authenticity.tick ≤ c.executionCase.executedAt.tick ∧
-    integrity.tick ≤ c.executionCase.executedAt.tick
+    authenticity.tick < c.executionCase.executedAt.tick ∧
+    integrity.tick < c.executionCase.executedAt.tick
 
 def PriorIssuerNoticeBeforeExecution (c : LetterCase) : Prop :=
   ∃ notice, c.issuerAuthorizedPriorNoticeAt
@@ -63,6 +63,20 @@ theorem unverified_letter_without_prior_notice_invalidates_execution
   · rcases normal with ⟨_, authenticity, _, _, verified, _, _, _, _, _, _⟩
     exact noAuthenticity authenticity verified
   · exact noPriorNotice notice
+
+/-- Verification at the same instant as execution does not establish
+    the strict prior ordering required by c.40. -/
+theorem no_prior_authenticity_or_notice_invalidates_execution
+    (c : LetterCase)
+    (allAuthLate : ∀ t, c.authenticityVerifiedAt c.executionCase.executor c.letter t →
+      c.executionCase.executedAt.tick ≤ t.tick)
+    (noNotice : ¬ PriorIssuerNoticeBeforeExecution c) :
+    InvalidExecutionByCanon40 c := by
+  intro preconditions
+  rcases preconditions with normal | notice
+  · rcases normal with ⟨_, auth, _, _, verified, _, _, _, _, before, _⟩
+    exact (Nat.not_lt_of_ge (allAuthLate auth verified)) before
+  · exact noNotice notice
 
 theorem authorized_prior_notice_satisfies_canon40_exception
     (c : LetterCase) (noticeTime : Instant)
@@ -91,7 +105,9 @@ structure MereExecutorCase where
   mereTaskOfExecution : Prop
   manifestlyNull : ActId → Prop
   manifestGraveCauseAgainstSustaining : ActId → Prop
-  attachedConditionsUnfulfilled : ActId → Prop
+  /-- Manifest appearance that the conditions attached to this act were
+      not fulfilled; distinct from hidden objective nonfulfillment. -/
+  manifestlyAppearsConditionsUnfulfilled : ActId → Prop
   inopportuneForPerson : ActId → SubjectId → Prop
   inopportuneForPlace : ActId → TerritoryId → Prop
   relevantPerson : SubjectId
@@ -106,7 +122,7 @@ def MayRefuseByCanon41 (c : MereExecutorCase) : Prop :=
     (c.manifestlyNull c.executionCase.administrativeAct.identity ∨
       c.manifestGraveCauseAgainstSustaining
         c.executionCase.administrativeAct.identity ∨
-      c.attachedConditionsUnfulfilled
+      c.manifestlyAppearsConditionsUnfulfilled
         c.executionCase.administrativeAct.identity)
 
 def MustSuspendByCanon41 (c : MereExecutorCase) : Prop :=
@@ -115,6 +131,14 @@ def MustSuspendByCanon41 (c : MereExecutorCase) : Prop :=
       c.relevantPerson ∨
     c.inopportuneForPlace c.executionCase.administrativeAct.identity
       c.relevantPlace)
+
+/-- A refusal is an independently proposed decision; the permission to
+    refuse does not establish that the executor actually refused. -/
+def RefusalCompliesByCanon41 (c : MereExecutorCase) (refused : Prop) : Prop :=
+  c.mereTaskOfExecution → refused → MayRefuseByCanon41 c
+
+def SuspensionCompliesByCanon41 (c : MereExecutorCase) (suspended : Prop) : Prop :=
+  MustSuspendByCanon41 c → suspended
 
 def Canon41ImmediateIssuerNoticeDuty (c : MereExecutorCase) : Prop :=
   MayRefuseByCanon41 c ∨ MustSuspendByCanon41 c
@@ -129,7 +153,7 @@ theorem no_manifest_exception_prevents_refusal
     (notNull : ¬ c.manifestlyNull c.executionCase.administrativeAct.identity)
     (noGraveCause : ¬ c.manifestGraveCauseAgainstSustaining
       c.executionCase.administrativeAct.identity)
-    (conditionsMet : ¬ c.attachedConditionsUnfulfilled
+    (conditionsMet : ¬ c.manifestlyAppearsConditionsUnfulfilled
       c.executionCase.administrativeAct.identity) :
     ¬ MayRefuseByCanon41 c := by
   intro refusal
@@ -225,16 +249,26 @@ def MaySubstituteExecutorByCanon43 (c : SubstitutionCase) : Prop :=
   ¬ c.substitutionProhibited c.executionCase.administrativeAct.identity ∧
   ¬ c.chosenForPersonalQualifications
     c.executionCase.administrativeAct.identity c.executionCase.executor ∧
-  ¬ c.substitutePredetermined c.executionCase.administrativeAct.identity
+  ¬ c.substitutePredetermined c.executionCase.administrativeAct.identity ∧
+  c.substitute ≠ c.executionCase.executor
 
 /-- Actual entrustment is separate from the permission to entrust. -/
 def PreparatoryAssignmentOccurred (c : SubstitutionCase) : Prop :=
   c.assignsPreparatoryActs c.executionCase.executor c.substitute
     c.executionCase.administrativeAct.identity
 
+def SubstitutionBarByCanon43 (c : SubstitutionCase) : Prop :=
+  c.substitutionProhibited c.executionCase.administrativeAct.identity ∨
+    c.chosenForPersonalQualifications
+      c.executionCase.administrativeAct.identity c.executionCase.executor ∨
+    c.substitutePredetermined c.executionCase.administrativeAct.identity
+
+/-- The special permission to entrust preparatory acts when substitution
+    is barred. This route does not decide permission under other norms. -/
 def MayAssignPreparatoryActsByCanon43 (c : SubstitutionCase) : Prop :=
   c.executionCase.authorizedExecutor
-    c.executionCase.administrativeAct.identity c.executionCase.executor
+    c.executionCase.administrativeAct.identity c.executionCase.executor ∧
+  c.substitute ≠ c.executionCase.executor ∧ SubstitutionBarByCanon43 c
 
 theorem personal_selection_blocks_substitution
     (c : SubstitutionCase)
@@ -248,14 +282,15 @@ theorem preparatory_assignment_survives_substitution_bar
     (c : SubstitutionCase)
     (assignment : c.assignsPreparatoryActs c.executionCase.executor
       c.substitute c.executionCase.administrativeAct.identity)
-    (bar : c.substitutionProhibited c.executionCase.administrativeAct.identity) :
+    (bar : c.substitutionProhibited c.executionCase.administrativeAct.identity)
+    (other : c.substitute ≠ c.executionCase.executor) :
     PreparatoryAssignmentOccurred c ∧
       MayAssignPreparatoryActsByCanon43 c ∧
       ¬ MaySubstituteExecutorByCanon43 c := by
   constructor
   · exact assignment
   constructor
-  · exact c.executionCase.executorAuthorized
+  · exact ⟨c.executionCase.executorAuthorized, other, Or.inl bar⟩
   · intro substitution
     exact substitution.2.1 bar
 
