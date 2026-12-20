@@ -811,10 +811,15 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     cues = {name: hits for name, hits in cues.items() if hits}
     issues = ["legislative_history_and_effective_scope_unverified"]
     issues.extend(f"{name}_requires_case_review" for name in cues)
-    if row.get("english_language_status") not in (None, "reviewed_current"):
+    english_language_status = row.get("english_language_status")
+    if english_language_status not in (None, "reviewed_current"):
         issues.append("english_witness_status_requires_review")
-    if row.get("english_language_status") == "translation_unavailable":
+    english_translation_present = bool(english) and english_language_status not in {
+        "translation_unavailable", "unavailable", "latin_in_english_page", "latin_text_in_english_witness_unusable"}
+    if not english_translation_present:
         issues.append("english_translation_unavailable")
+    if english_language_status in {"latin_in_english_page", "latin_text_in_english_witness_unusable"}:
+        issues.append("english_page_contains_latin_not_english_translation")
     translation_discrepancy = row.get("translation_semantic_discrepancy")
     if translation_discrepancy:
         issues.append("translation_semantic_discrepancy_requires_review")
@@ -881,7 +886,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "legislative_version": row.get("source_version"),
         "latin_excerpt_sha256": hashlib.sha256(latin.encode()).hexdigest() if latin else None,
         "latin_text_present": bool(latin),
-        "english_text_present": bool(english),
+        "english_witness_text_present": bool(english),
+        "english_text_present": english_translation_present,
         "source_span_present": has_exact_source_coordinates(witness),
         "alignment_status": row.get("alignment_status", "unreviewed"),
         "english_language_status": row.get("english_language_status", "unreviewed"),

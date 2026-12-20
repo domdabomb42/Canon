@@ -309,6 +309,21 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertIn("translation_semantic_discrepancy_requires_review", reviewed["unresolved_applicability"])
         self.assertFalse(reviewed["fully_integrated"])
 
+    def test_canon_695_latin_in_english_page_is_not_counted_as_translation(self):
+        coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        row = next(row for row in coverage if row["canon"] == 695 and row["clause"] == "p1"
+                   and row["version_track"] == "pinned_archive_page_witness")
+        self.assertEqual(row["latin_text"], row["english_text"])
+        with_language_status = {**row, "english_language_status": "latin_text_in_english_witness_unusable"}
+        reviewed = assess_clause(with_language_status, roster[694], 2)
+        self.assertTrue(reviewed["english_witness_text_present"])
+        self.assertFalse(reviewed["english_text_present"])
+        self.assertEqual(reviewed["source"]["english_text_sha256"], row["translation_witness"]["clause_text_sha256"])
+        self.assertIn("english_page_contains_latin_not_english_translation", reviewed["unresolved_applicability"])
+        self.assertIn("english_translation_unavailable", reviewed["unresolved_applicability"])
+        self.assertFalse(reviewed["fully_integrated"])
+
     def test_historical_editorial_normalization_preserves_raw_ocr_distinction(self):
         coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
