@@ -676,6 +676,32 @@
         "end": 2159,
         "clause_text_sha256": "d1c390e0d5fadc23d2da993c6d6a2fadecab83002bd8159e3db3b6337bea8294"
       }
+    },
+    {
+      "id": "WEB-713-P2",
+      "canon": "713",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "secundum Deus",
+      "editorial_reading": "secundum Deum",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 131, PDF page index 161",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports the corrected Latin wording and the pinned English says according to God. The PDF does not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation.",
+      "controlling_witness_latin_text": "Sodales laici, munus Ecclesiae evangelizandi, in saeculo et ex saeculo, participant sive per testimonium vitae christianae et fidelitatis erga suam consecrationem, sive per adiutricem quam praebent operam ad ordinandas secundum Deum res temporales atque ad mundum virtute Evangelii informandum. Suam etiam cooperationem, iuxta propriam vitae rationem saecularem, in communitatis ecclesialis servitium offerunt.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 161,
+        "page_text_sha256": "d43c0e34deb31891bc843bb4bf0d4922af24880cbf3bcb8279ffa0696804a754",
+        "start": 1529,
+        "end": 1939,
+        "clause_text_sha256": "cb81990758c77a8844c0b2db792deb49cb0bf3b25cdbd2dbcea1474530dcc728"
+      }
     }
   ],
   "official_errata_witnesses": [

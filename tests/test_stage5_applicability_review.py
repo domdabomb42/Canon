@@ -284,6 +284,26 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                     self.assertFalse(rejected["mechanically_assessed"])
                     self.assertEqual(rejected["source_witness_status"], "official_erratum_composite_witness_mismatch")
 
+    def test_canon_713_paragraph_2_source_correction_is_exact_and_bounded(self):
+        corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        rule = next(row for row in corrections if row["id"] == "WEB-713-P2")
+        coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        row = next(row for row in coverage if row["canon"] == 713 and row["clause"] == "p2"
+                   and row["version_track"] == "pinned_archive_page_witness")
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        self.assertIn("secundum Deus", row["latin_text"])
+        self.assertIn("secundum Deum", row["controlling_latin_text"])
+        verified = assess_clause(row, roster[712], 2)
+        self.assertEqual(verified["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+        self.assertEqual(verified["source"]["source_text_sha256"],
+                         rule["controlling_witness_coordinates"]["clause_text_sha256"])
+        self.assertFalse(verified["fully_integrated"])
+        changed = {**row, "controlling_source_witness": {
+            **row["controlling_source_witness"], "end": row["controlling_source_witness"]["end"] + 1}}
+        rejected = assess_clause(changed, roster[712], 2)
+        self.assertFalse(rejected["mechanically_assessed"])
+        self.assertEqual(rejected["source_witness_status"], "pinned_pdf_clause_coordinates_invalid")
+
     def test_official_erratum_preserves_corrected_archive_witness_and_original_print(self):
         registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
