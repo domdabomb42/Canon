@@ -1,4 +1,5 @@
 import CanonLaw.Stage4.TemporalLawNorms
+import CanonLaw.Stage4.TimeComputation
 
 /-! C.8 §§1–2, local witness in
 `data/processed/reconciled-candidate-inventory.json`. Publication and force
@@ -13,6 +14,11 @@ inductive LawReach where | universal | particular deriving DecidableEq
 inductive PromulgationMode where
   | actaApostolicaeSedis
   | other (description : String)
+  deriving DecidableEq
+
+inductive ImmediateSpecialConflictResolution where
+  | naturePriority
+  | expressTermPriority
   deriving DecidableEq
 
 structure Canon8Case where
@@ -36,9 +42,24 @@ structure Canon8Case where
     | .other method => alternativeVacatioBase version method universalBaseDate
   promulgationDate : CalendarDate
   dateOf : Instant → CalendarDate
+  calendar : TimeComputation.CalendarCorrespondence
+  dateOrder : ∀ a b, a.tick ≤ b.tick →
+    calendar.ordinalDay (dateOf a) ≤ calendar.ordinalDay (dateOf b)
   eventDate : dateOf promulgatedAt = promulgationDate
   oneMonthAfter : CalendarDate → Instant
   threeMonthsAfter : CalendarDate → Instant
+  oneMonthDate : calendar.ordinalDay (dateOf (oneMonthAfter promulgationDate)) =
+    calendar.ordinalDay
+      (TimeComputation.defaultFinalEndpoint calendar.model promulgationDate (.months 1)).date + 1
+  threeMonthsDate : calendar.ordinalDay (dateOf (threeMonthsAfter universalBaseDate)) =
+    calendar.ordinalDay
+      (TimeComputation.defaultFinalEndpoint calendar.model universalBaseDate (.months 3)).date + 1
+  oneMonthFirstInstant : ∀ t, t.tick < (oneMonthAfter promulgationDate).tick →
+    calendar.ordinalDay (dateOf t) <
+      calendar.ordinalDay (dateOf (oneMonthAfter promulgationDate))
+  threeMonthsFirstInstant : ∀ t, t.tick < (threeMonthsAfter universalBaseDate).tick →
+    calendar.ordinalDay (dateOf t) <
+      calendar.ordinalDay (dateOf (threeMonthsAfter universalBaseDate))
   oneMonthLater : promulgatedAt.tick ≤
     (oneMonthAfter promulgationDate).tick
   threeMonthsLater : promulgatedAt.tick ≤
@@ -46,6 +67,8 @@ structure Canon8Case where
   natureImmediatelyBinds : VersionId → Prop
   specialTerm : Option Instant
   expresslySetsSpecialTerm : VersionId → Instant → Prop
+  specialTermCoherent : ∀ t, specialTerm = some t ↔ expresslySetsSpecialTerm version t
+  immediateSpecialConflictResolution : Option ImmediateSpecialConflictResolution
   specialTermSurveyComplete : Prop
 
 inductive PromulgatedByCanon8 (c : Canon8Case) : Prop where
@@ -64,11 +87,15 @@ inductive PromulgatedByCanon8 (c : Canon8Case) : Prop where
 inductive ForceBeginsByCanon8 (c : Canon8Case) : Instant → Prop where
   | universalImmediate : PromulgatedByCanon8 c →
       c.reach = .universal → c.natureImmediatelyBinds c.version →
+      c.specialTermSurveyComplete →
+      (c.specialTerm = none ∨ c.immediateSpecialConflictResolution = some .naturePriority) →
       ForceBeginsByCanon8 c c.promulgatedAt
   | universalSpecial (t : Instant) : PromulgatedByCanon8 c →
       c.reach = .universal → c.specialTerm = some t →
       c.expresslySetsSpecialTerm c.version t →
       c.promulgatedAt.tick ≤ t.tick →
+      (¬ c.natureImmediatelyBinds c.version ∨
+        c.immediateSpecialConflictResolution = some .expressTermPriority) →
       ForceBeginsByCanon8 c t
   | universalDefault : PromulgatedByCanon8 c →
       c.reach = .universal →
@@ -85,6 +112,9 @@ inductive ForceBeginsByCanon8 (c : Canon8Case) : Instant → Prop where
       c.specialTermSurveyComplete → c.specialTerm = none →
       ForceBeginsByCanon8 c (c.oneMonthAfter c.promulgationDate)
 
+/-- This historically named predicate records commencement no later than
+the query instant under c.8. Continued operative force requires a separate
+applicability assessment of later changes or cessation. -/
 def InForceByCanon8 (c : Canon8Case) (t : Instant) : Prop :=
   ∃ start, ForceBeginsByCanon8 c start ∧ start.tick ≤ t.tick
 
@@ -105,8 +135,8 @@ theorem universal_force_cannot_precede_promulgation
     (force : ForceBeginsByCanon8 c t) :
     c.promulgatedAt.tick ≤ t.tick := by
   cases force with
-  | universalImmediate _ _ _ => exact Nat.le_refl _
-  | universalSpecial _ _ _ _ _ order => exact order
+  | universalImmediate _ _ _ _ _ => exact Nat.le_refl _
+  | universalSpecial _ _ _ _ _ order _ => exact order
   | universalDefault _ _ _ _ _ => exact c.threeMonthsLater
   | particularSpecial _ _ particular _ _ _ => rw [reach] at particular; cases particular
   | particularDefault _ particular _ _ => rw [reach] at particular; cases particular
@@ -125,8 +155,8 @@ theorem particular_force_cannot_precede_promulgation
     (force : ForceBeginsByCanon8 c t) :
     c.promulgatedAt.tick ≤ t.tick := by
   cases force with
-  | universalImmediate _ universal _ => rw [reach] at universal; cases universal
-  | universalSpecial _ _ universal _ _ _ => rw [reach] at universal; cases universal
+  | universalImmediate _ universal _ _ _ => rw [reach] at universal; cases universal
+  | universalSpecial _ _ universal _ _ _ _ => rw [reach] at universal; cases universal
   | universalDefault _ universal _ _ _ => rw [reach] at universal; cases universal
   | particularSpecial _ _ _ _ _ order => exact order
   | particularDefault _ _ _ _ => exact c.oneMonthLater
@@ -136,13 +166,13 @@ theorem unpublished_version_has_no_canon8_force_route
     (t : Instant) : ¬ InForceByCanon8 c t := by
   intro ⟨_, began, _⟩
   cases began with
-  | universalImmediate p _ _ => exact notPromulgated p
-  | universalSpecial _ p _ _ _ _ => exact notPromulgated p
+  | universalImmediate p _ _ _ _ => exact notPromulgated p
+  | universalSpecial _ p _ _ _ _ _ => exact notPromulgated p
   | universalDefault p _ _ _ _ => exact notPromulgated p
   | particularSpecial _ p _ _ _ _ => exact notPromulgated p
   | particularDefault p _ _ _ => exact notPromulgated p
 
-theorem force_persists_after_start (c : Canon8Case)
+theorem commencement_at_later_instant (c : Canon8Case)
     (earlier later : Instant) (active : InForceByCanon8 c earlier)
     (ordered : earlier.tick ≤ later.tick) : InForceByCanon8 c later := by
   rcases active with ⟨start, begins, byEarlier⟩

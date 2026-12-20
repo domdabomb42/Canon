@@ -1,0 +1,41 @@
+{
+  "source_id": "CIC-REVISION-GENERAL-NORMS-SESSION14",
+  "classification": "supplemental_legislative_history_evidence",
+  "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/denormisgeneralibus/deNormisdequeDePersonis-Sessio-14.pdf",
+  "retrieval_date": "2026-12-20",
+  "cache_path": "data/raw/supplemental/commission-general-norms-session14.pdf",
+  "source_sha256": "55e613201fe7534c76e83c2686227e4ae241e3f9a440cdf4e4fdef8078c85204",
+  "source_byte_count": 3063880,
+  "page_count": 24,
+  "coordinate": "normalized_pymupdf_sorted_page_text",
+  "slices": [
+    {
+      "page_index": 10,
+      "start": 1507,
+      "end": 2302,
+      "page_text_sha256": "489d22516f7a0945a412efd67b1745a07a92939b4c766b012c8ae820b36ba1cc",
+      "slice_sha256": "7735628abd7d8a0fc011f0d96583659797e3cdc9543c9fc6bd239cc968695e10",
+      "text": "Canon 4 CIC Iura aliis quaesita, itemque privilegia atque indulta quae, ab Apostolica Sede ad haec usque tempora personis sive physicis sive moralibus concessa, in usu adhuc sunt nec revocata, integra manent, nisi huius Codicis canoni- bus expresse revocentur. Exc.mus Secretarius retinet in canonibus praeliminaribus mentionem de iuribus quaesitis itemque de indultis et privilegiis superfluam esse, ideo- que canon 4 ex integro omitti potest. Ad iura quaesita quod attinet applicare sufficit can. 10. Consideran- dum denique est non omnem legem quae retro agit esse contra iura quae- sita. Iuxta Rev.mi Secretarii Ad. sententiam, sufficit ut Codex dicat se vim in praeterito non habere ut omnia iura quaesita salva remaneant. Rev.mus primus Consultor animadvertit legislatorem pactum praeteri-",
+      "scope": "c4 deliberations opening and acquired rights discussion"
+    },
+    {
+      "page_index": 11,
+      "start": 20,
+      "end": 1245,
+      "page_text_sha256": "5dd5d7f7a277db1dc289b74b38b7b00778eda9def21906a75e216f0286b78a66",
+      "slice_sha256": "e98033e8b119f70b737d05a235094ff3425bf0474fe6b7f955d0b0f918b90dfd",
+      "text": "tum aliter posse ordinare, sed ius quaesitum abrogari nequire per legem posteriorem ñeque clausula adhibita « mentione specialissima ». El.mus sextus Consultor vellet ut verba « in usu adhuc sunt nec revoca- ta » supprimantur. Sunt tamen contrarii Rev.mi primus Consultor et Secre- tarius Ad. Exurgit inde quaestio, disputata inter Rev.mum Secretarium Ad. et alios, circa limites iuris quaesiti et ea quae ad facultatem vel statutum legale, a lege dependentia, pertinent. Ius quaesitum intrat per actum particularem in personae patrimonio, et a lege submoveri nequit, dum lex potest facilita- tes et statuta legalia mutare. Ad canonem quod attinet, post disceptatio- nem, omnes concordant ut textus servetur, dempto « indulta » et supposito loco « moralibus » verbo « iuridicis ». Rev.mus primus Consultor rationem quaerit curnam tantum de privile- giis ab Apostolica Sede concessis sermo instituatur. Respondet Rev.mus Secretarius Ad. tantum ea ius universale respicere. Canonis textus itaque est: « Iura quaesita, itemque privilegia quae, ab Apostolica Sede ad haec usque tempora personis sive physicis sive iuridicis concessa, in usu sunt nec revocata, integra manent, nisi huius Codicis cano- nibus expresse revocentur ».",
+      "scope": "c4 grant/use clause and limits of acquired rights"
+    },
+    {
+      "page_index": 12,
+      "start": 1824,
+      "end": 2416,
+      "page_text_sha256": "21cfef1f0c12c0998a1c7fd313f8f30bc91f2d68f8401e90ef7f9249940d9146",
+      "slice_sha256": "02e12f25a218c81aacdf9f0a819d26d2c7beebca003f3a71539d25a4d539eaa8",
+      "text": "Rev.mus tertius Consultor proponit ut iudicium de consuetudinis ratio- nalitate Episcoporum Conferentiis relinquatur. Alii Consultores sunt tamen contrarii ne Episcoporum competentia nimis limitetur et quia melius est Episcopum iudicare de re in con- creto. Rev.mus secundus Consultor proponit ut dicatur « de iudicio aut Epi- scoporum Conferentiae aut Ordinarii ». Respondet Exc.mus Secretarius rem non convenire, quia Ordinario ius certum subtraheretur et Conferentiae Episcoporum nimis graverentur. Quod potest, Ordinarius faciat ipse per se et res melius se habebunt. Rev.mus secundus Con",
+      "scope": "c5 discussion of the Ordinary and competent assessment"
+    }
+  ],
+  "limits": "Published legislative drafting deliberations, informative historical context but not the enacted law or an authoritative promulgated interpretive decision."
+}

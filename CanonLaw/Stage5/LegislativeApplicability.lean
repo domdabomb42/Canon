@@ -233,7 +233,7 @@ theorem canon20_protection_blocks_displacement
     (c : LawSuccessionAndReception.LawSuccessionCase)
     (isProtected : LawSuccessionAndReception.ProtectedEarlierLawByCanon20 c) :
     ¬ LawSuccessionAndReception.DisplacedByCanon20 c :=
-  fun displaced => displaced.2 isProtected
+  fun displaced => displaced.2.1 isProtected
 
 theorem canon21_doubt_does_not_supply_revocation
     (c : LawSuccessionAndReception.RevocationDoubtCase) :
@@ -258,10 +258,12 @@ theorem confirmed_decree_requires_authority
 that act; rank by itself does not produce a precedence decision. -/
 theorem higher_law_conflict_blocks_legislative_route
     (c : GovernancePowerKinds.LegislativeExerciseCase)
+    (higher : VersionId)
     (lower : c.rank = .lower)
-    (conflict : c.issuedContraryToHigherLaw c.law) :
+    (applies : c.higherLawApplies higher c.law c.event.occurredAt)
+    (conflict : c.contraryToHigherLaw c.law higher) :
     GovernancePowerKinds.InvalidLegislativeExerciseByCanon135p2 c :=
   GovernancePowerKinds.higher_law_conflict_invalidates_lower_legislative_act
-    c lower conflict
+    c higher lower applies conflict
 
 end CanonLaw.Stage5.LegislativeApplicability

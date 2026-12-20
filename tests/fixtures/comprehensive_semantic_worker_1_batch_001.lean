@@ -139,8 +139,8 @@ theorem worker1_canon10_express_boundary (c : InvalidityClassification) : Iff (C
 
 -- CIC:11:main@reconciled
 open CanonLaw.Stage4.SubjectAndRepresentation in
-theorem worker1_canon11_default_age_boundary (c : EcclesiasticalLawCase) (default : c.expressAgeCondition = none) : And (Not (Canon11AgeCondition c 6)) (Canon11AgeCondition c 7) := by
-  simp [Canon11AgeCondition, default]
+theorem worker1_canon11_default_age_boundary (c : EcclesiasticalLawCase) (default : c.expressAgeCondition = none) (complete : c.ageConditionSurveyComplete) : And (Not (Canon11AgeCondition c 6)) (Canon11AgeCondition c 7) := by
+  simp [Canon11AgeCondition, default, complete]
 #print axioms worker1_canon11_default_age_boundary
 open CanonLaw.Stage4.SubjectAndRepresentation in
 theorem worker1_canon11_reason_even_with_exception (c : EcclesiasticalLawCase) (noReason : Not (c.effectiveUseOfReason c.person c.ageCase.instant)) : Not (Canon11PersonalScope c) := fun h => noReason h.2.2.1
@@ -232,7 +232,7 @@ theorem worker1_canon16p2_duty_before_performance (c : AuthenticInterpretationCa
 open CanonLaw.Stage4.AuthenticInterpretation CanonLaw.Ontology in
 theorem worker1_canon16p2_extension_not_retroactive (c : LawFormInterpretation) (extension : c.kind = .extends) (t : Instant) (earlier : t.tick < c.promulgatedAt.tick) : Not (InterpretationAppliesByCanon16p2 c t) := by
   intro h
-  cases h.2.2 with | inl certain => rw [extension] at certain; cases certain | inr after => exact (Nat.not_le_of_gt earlier) after
+  cases h.2.2 with | inl certain => rw [extension] at certain; cases certain | inr after => exact (Nat.not_le_of_gt earlier) after.1
 #print axioms worker1_canon16p2_extension_not_retroactive
 
 -- CIC:16:p3@reconciled
@@ -245,7 +245,7 @@ theorem worker1_canon16p3_unrelated_matter (c : ParticularInterpretation) (p : S
 
 -- CIC:17:main@reconciled
 open CanonLaw.Stage4.LawInterpretiveMethods in
-theorem worker1_canon17_no_parallel_still_purpose (c : Canon17Case) (_none : c.parallelPlaces = []) (doubt : c.doubtfulOrObscure c.law c.reading) (noPurpose : Not (c.consideredPurpose c.reading c.law)) : Not (InterpretedByCanon17 c) := fun h => noPurpose (h.2 doubt).2.1
+theorem worker1_canon17_no_parallel_still_purpose (c : Canon17Case) (_none : c.parallelPlaces = []) (doubt : c.doubtfulAndObscure c.law c.reading) (noPurpose : Not (c.consideredPurpose c.reading c.law)) : Not (InterpretedByCanon17 c) := fun h => noPurpose (h.2 doubt).2.1
 #print axioms worker1_canon17_no_parallel_still_purpose
 
 -- CIC:18:main@reconciled
@@ -263,7 +263,7 @@ theorem worker1_canon19_empty_similar_list (c : LacunaCase) (_empty : c.similarL
 
 -- CIC:20:main@reconciled
 open CanonLaw.Stage4.LawSuccessionAndReception in
-theorem worker1_canon20_express_even_summary_absent (c : LawSuccessionCase) (_universal : c.laterReach = .universal) (_particular : c.earlierParticular c.earlier) (_unmentioned : Not (c.expresslyTouchesProtectedLaw c.later c.earlier)) (express : c.expresslyDisplaces c.later c.earlier c.affectedExtent) : DisplacedByCanon20 c := express_displacement_defeats_protection c express
+theorem worker1_canon20_express_even_summary_absent (c : LawSuccessionCase) (_universal : c.laterReach = .universal) (_particular : c.earlierParticular c.earlier) (_unmentioned : Not (c.expresslyTouchesProtectedLaw c.later c.earlier)) (express : c.expresslyDisplaces c.later c.earlier c.affectedExtent) (effective : c.currentlyEffective c.later c.operativeAt) (ordered : c.laterPromulgated.tick ≤ c.operativeAt.tick) : DisplacedByCanon20 c := express_displacement_defeats_protection c express effective ordered
 #print axioms worker1_canon20_express_even_summary_absent
 
 -- CIC:21:main@reconciled
@@ -308,7 +308,7 @@ theorem worker1_canon25_intent_wrong_period (c : FormationCase) (other : Interva
 
 -- CIC:26:main@reconciled
 open CanonLaw.Stage4.CustomFormation in
-theorem worker1_canon26_duration_without_legitimacy (c : FormationCase) (_elapsed : ThirtyContinuousCompleteYears c) (noApproval : Not (c.specificallyApproves c.legislator c.custom)) (notLegitimate : Not (c.legitimatelyObserved c.custom c.community c.observation)) : Not (DurationOrApprovalByCanon26 c) := unlawful_observation_without_approval_lacks_canon26_route c noApproval notLegitimate
+theorem worker1_canon26_duration_without_legitimacy (c : FormationCase) (_elapsed : ThirtyContinuousCompleteYears c) (noApproval : Not (SpecificApprovalByCanon26 c)) (notLegitimate : Not (c.legitimatelyObserved c.custom c.community c.observation)) : Not (DurationOrApprovalByCanon26 c) := unlawful_observation_without_approval_lacks_canon26_route c noApproval notLegitimate
 #print axioms worker1_canon26_duration_without_legitimacy
 open CanonLaw.Stage4.CustomFormation in
 theorem worker1_canon26_beyond_not_ancient (c : FormationCase) (beyond : c.relation = .beyondLaw) (_prohibited : c.prohibitsFutureCustoms c.law) (_notCentenary : Not (c.centenary c.custom)) (_notImmemorial : Not (c.immemorial c.custom)) : FutureCustomAllowedByCanon26 c := beyond_law_custom_does_not_need_ancient_prohibition_exception c beyond
@@ -319,10 +319,10 @@ theorem worker1_canon26_contrary_prohibition (c : FormationCase) (contrary : c.r
 
 -- supplemental c23 shared c26 legitimacy fix
 open CanonLaw.Stage4.CustomFormation in
-theorem worker1_canon23_unlawful_observation_no_approval (c : FormationCase) (noSpecific : Not (c.specificallyApproves c.legislator c.custom)) (notLegitimate : Not (c.legitimatelyObserved c.custom c.community c.observation)) : Not (ApprovedByCanon23 c) := by
+theorem worker1_canon23_unlawful_observation_no_approval (c : FormationCase) (noSpecific : Not (LegislatorApprovalByCanon23 c)) (notLegitimate : Not (c.legitimatelyObserved c.custom c.community c.observation)) : Not (ApprovedByCanon23 c) := by
   intro approval
   cases approval with
-  | inl specific => exact noSpecific specific.2
+  | inl specific => exact noSpecific specific
   | inr elapsed => exact notLegitimate elapsed.2.2
 #print axioms worker1_canon23_unlawful_observation_no_approval
 

@@ -41,6 +41,11 @@ structure DispensationCompetenceCase where
   graveHarmInDelay : ActId → Instant → Prop
   holySeeCustomarilyGrantsInCircumstances : VersionId → ActId → Instant → Prop
   canon291LimitSatisfied : ActId → Prop
+  authentic1985InterpretationApplicable : VersionId → Instant → Prop
+  authentic1985ScopeReviewed : Prop
+  dispensesCanonicalMarriageForm : ActId → VersionId → String → PhysicalPersonId → PhysicalPersonId → Prop
+  catholicAt : PhysicalPersonId → Instant → Prop
+  urgentDangerOfDeathForMarriage : String → PhysicalPersonId → PhysicalPersonId → Instant → Prop
 
 def ScopeOfCanon87p1 (c : DispensationCompetenceCase) : Prop :=
   let actor := c.authority.matter.proposedAct.issuer
@@ -56,6 +61,18 @@ def SubjectMatterOfCanon87 (c : DispensationCompetenceCase) : Prop :=
   ¬ c.procedural c.authority.matter.law ∧
   ¬ c.penal c.authority.matter.law
 
+/-- AAS 77 (1985) 771, answer III, excludes c.87 §1 dispensation
+by the diocesan bishop from canonical form in marriage of two Catholics
+outside urgent danger of death. This local bar does not supply an
+affirmative dispensation route in emergencies or other circumstances. -/
+def BarredByAuthenticInterpretationOfCanon87p1 (c : DispensationCompetenceCase) : Prop :=
+  let act := c.authority.matter.proposedAct
+  c.authentic1985InterpretationApplicable c.authority.matter.law act.issuedAt ∧
+  ∃ first second, first ≠ second ∧
+    c.dispensesCanonicalMarriageForm act.identity c.authority.matter.law c.authority.matter.particularCase first second ∧
+    c.catholicAt first act.issuedAt ∧ c.catholicAt second act.issuedAt ∧
+    ¬ c.urgentDangerOfDeathForMarriage c.authority.matter.particularCase first second act.issuedAt
+
 def BishopRouteByCanon87p1 (c : DispensationCompetenceCase) : Prop :=
   c.authority.matter.merelyEcclesiastical c.authority.matter.law ∧
   c.faithfulAt c.faithful c.authority.matter.proposedAct.issuedAt ∧
@@ -65,7 +82,14 @@ def BishopRouteByCanon87p1 (c : DispensationCompetenceCase) : Prop :=
   ¬ c.reservedToApostolicSee c.authority.matter.law ∧
   ¬ c.reservedToOtherAuthority c.authority.matter.law ∧
   c.judgesContributesToSpiritualGood c.authority.matter.proposedAct.issuer
-    c.faithful c.authority.matter.proposedAct.identity
+    c.faithful c.authority.matter.proposedAct.identity ∧
+  c.authentic1985ScopeReviewed ∧ ¬ BarredByAuthenticInterpretationOfCanon87p1 c
+
+theorem authentic_interpretation_bars_nonurgent_two_catholic_marriage_form_dispensation
+    (c : DispensationCompetenceCase)
+    (barred : BarredByAuthenticInterpretationOfCanon87p1 c) :
+    ¬ BishopRouteByCanon87p1 c :=
+  fun route => route.2.2.2.2.2.2.2.2.2 barred
 
 def EmergencyOrdinaryRouteByCanon87p2
     (c : DispensationCompetenceCase) : Prop :=

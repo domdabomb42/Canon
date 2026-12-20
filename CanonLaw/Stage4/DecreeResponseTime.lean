@@ -184,6 +184,7 @@ theorem unlawful_damaging_omission_keeps_canon128_reparation_duty
     (presumed : PresumedNegativeForFurtherRecourseByCanon57p2
       c.response r t)
     (juridic : c.damage.kind = .juridic)
+    (reading : c.damage.reading = .unlawfulActSufficient)
     (unlawful : c.damage.illegitimate)
     (damage : c.damage.damageInflictedBy c.damage.act.id c.damage.victim) :
     DutyToProvideByCanon57p1 c.response ∧
@@ -191,7 +192,7 @@ theorem unlawful_damaging_omission_keeps_canon128_reparation_duty
   exact ⟨presumed_negative_response_does_not_end_issue_duty
     c.response r t presumed,
     CollegialAndJuridicActs.juridic_damage_requires_reparation_without_fault_premise
-      c.damage juridic unlawful damage⟩
+      c.damage juridic unlawful reading damage⟩
 
 theorem negligent_damaging_omission_keeps_canon128_reparation_duty
     (c : ResponseDamageCase) (r : ReceivedRequest) (t : Instant)

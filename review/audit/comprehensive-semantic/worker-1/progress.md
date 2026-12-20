@@ -1,9 +1,9 @@
 # Worker 1
 
-200/1271 provision comparisons recorded.
+250/1271 provision comparisons recorded.
 
-Initial severity counts: {'MINOR': 9, 'PASS': 18, 'MAJOR': 149, 'UNRESOLVED': 24}.
+Initial severity counts: {'MINOR': 10, 'PASS': 18, 'MAJOR': 198, 'UNRESOLVED': 24}.
 
-Corrections: 158. Pending compilation: 0.
+Corrections: 208. Pending compilation: 0.
 
-Next: CIC:119:maini3@reconciled.
+Next: CIC:143:p1@reconciled.

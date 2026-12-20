@@ -1,0 +1,307 @@
+{
+  "source_id": "CLSGI-EN-UPDATED-EDITION",
+  "classification": "separate_professional_english_translation_witness",
+  "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+  "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+  "retrieval_date": "2026-12-20",
+  "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+  "source_byte_count": 2292368,
+  "page_count": 360,
+  "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+  "coordinate": "normalized_pymupdf_sorted_page_text",
+  "title_page_hash": "aa47e2f561de358c56e5d2f7fe5fa9e31e4da0465d32baf9131ff2b98bd0f9fb",
+  "amendment_roster_page_hash": "64ea948ad0aea35b226e5a1173bca5ede78e7588641c06afba7b7b7745eb3e4c",
+  "amendment_coverage": [
+    "Title page amendment roster explicitly lists cc111-112 de concordia inter Codices 31 May 2016.",
+    "Page index 17 marks c111 revised wording, three paragraphs including sole Catholic parent and age fourteen; c112 p1 and p2 use revised sui iuris language.",
+    "Page index 18 marks revised c112 wording and §3 records declaration in presence of ordinary/pastor/delegated priest and two witnesses, rescript exception and baptism register.",
+    "The c112 §1 item 1 bracketed 1992 rescript annotation is editorial evidence, excluded from clause slice. Clause §1 item 1–3 are separately identified; whole witness slices assembled from actual clause text.",
+    "c112 §3 English edition uses valid at moment of declaration; Latin vim habet supports effect timing and needs qualified review if validity is intended. Model follows local legal effect, not global validity certification."
+  ],
+  "slices_by_stable_id": {
+    "CIC:4:main@reconciled": [
+      {
+        "page_index": 2,
+        "start": 633,
+        "end": 879,
+        "page_text_sha256": "5afaab5a12fbd10e4f1c7b6cd26c194384bba1b287f0c06aaa6b9d2a50df6909",
+        "slice_sha256": "39cca7320cd410d75933a1508390fe424fc7b20b552b962c877352b35706a6f0"
+      }
+    ],
+    "CIC:10:main@reconciled": [
+      {
+        "page_index": 3,
+        "start": 905,
+        "end": 1049,
+        "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+        "slice_sha256": "f3fe044552a295024e754a8d96781d55ed38c12650304a735de3f06ebeb35d31"
+      }
+    ],
+    "CIC:12:p3@reconciled": [
+      {
+        "page_index": 3,
+        "start": 1521,
+        "end": 1739,
+        "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+        "slice_sha256": "11f5e23ef6f5da07c659b207bde23f97aa03069013cce8b6997737828edc1786"
+      }
+    ],
+    "CIC:17:main@reconciled": [
+      {
+        "page_index": 4,
+        "start": 1746,
+        "end": 2053,
+        "page_text_sha256": "4556296994f24d136fe41ea2401299cee6c0cf48de519bded9e46491a04606ed",
+        "slice_sha256": "a17f436cdb325f8fe73746475bb47e29901750810d0b1223b98c2f8bc748eba6"
+      }
+    ],
+    "CIC:111:p1@CIC:111:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 560,
+        "end": 904,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "deade4db38675c2675817243ac54e88100892dfcb728cac3b24d63bb20e7e606"
+      }
+    ],
+    "CIC:111:p1@reconciled": [
+      {
+        "page_index": 17,
+        "start": 560,
+        "end": 904,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "deade4db38675c2675817243ac54e88100892dfcb728cac3b24d63bb20e7e606"
+      }
+    ],
+    "CIC:111:p2@CIC:111:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 908,
+        "end": 1022,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "90748ba9a3333fbdb2d0086bbb24372835650d9cb92f79773e58045464b2688f"
+      }
+    ],
+    "CIC:111:p2@reconciled": [
+      {
+        "page_index": 17,
+        "start": 908,
+        "end": 1022,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "90748ba9a3333fbdb2d0086bbb24372835650d9cb92f79773e58045464b2688f"
+      }
+    ],
+    "CIC:111:p3@CIC:111:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 1026,
+        "end": 1269,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "7cc097c916929a56139d0888000001e1f24c31ba51b4c6fea7085a6b3061c760"
+      }
+    ],
+    "CIC:111:p3@reconciled": [
+      {
+        "page_index": 17,
+        "start": 1026,
+        "end": 1269,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "7cc097c916929a56139d0888000001e1f24c31ba51b4c6fea7085a6b3061c760"
+      }
+    ],
+    "CIC:112:p1@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 1356,
+        "end": 1443,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "651c543dd5e5314127a61d6f7507883183244d067bce9e76b0552fa0d3435000"
+      }
+    ],
+    "CIC:112:p1@reconciled": [
+      {
+        "page_index": 17,
+        "start": 1356,
+        "end": 1443,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "651c543dd5e5314127a61d6f7507883183244d067bce9e76b0552fa0d3435000"
+      }
+    ],
+    "CIC:112:p1i1@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 1447,
+        "end": 1502,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "207d132c66c99737f024b290459cea9d7f04cf061dc2978f45585e0c38151df6"
+      }
+    ],
+    "CIC:112:p1i1@reconciled": [
+      {
+        "page_index": 17,
+        "start": 1447,
+        "end": 1502,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "207d132c66c99737f024b290459cea9d7f04cf061dc2978f45585e0c38151df6"
+      }
+    ],
+    "CIC:112:p1i2@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 1803,
+        "end": 2046,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "6e84d29537af38ae1cfcaaa0734b97435ed2e24ba19f654e19f5b6ce6bd1b4b3"
+      }
+    ],
+    "CIC:112:p1i2@reconciled": [
+      {
+        "page_index": 17,
+        "start": 1803,
+        "end": 2046,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "6e84d29537af38ae1cfcaaa0734b97435ed2e24ba19f654e19f5b6ce6bd1b4b3"
+      }
+    ],
+    "CIC:112:p1i3@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 2050,
+        "end": 2354,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "e0420636cc792f7cc902aa686a4398c8bfb56af18d4963d5a6573d07ef820445"
+      }
+    ],
+    "CIC:112:p1i3@reconciled": [
+      {
+        "page_index": 17,
+        "start": 2050,
+        "end": 2354,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "e0420636cc792f7cc902aa686a4398c8bfb56af18d4963d5a6573d07ef820445"
+      }
+    ],
+    "CIC:112:p2@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 2358,
+        "end": 2525,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "eb6a803089d9bdd5b8ebdb5827e9945bacd1c10b78b97904038837686b048905"
+      }
+    ],
+    "CIC:112:p2@reconciled": [
+      {
+        "page_index": 17,
+        "start": 2358,
+        "end": 2525,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "eb6a803089d9bdd5b8ebdb5827e9945bacd1c10b78b97904038837686b048905"
+      }
+    ],
+    "CIC:112:p3@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 18,
+        "start": 25,
+        "end": 354,
+        "page_text_sha256": "57db1608b6a8bd4bbf95ec973a0fb0389cde096bfaed8529a9f0a317fd4877be",
+        "slice_sha256": "e1c18b12fbc6c9e2af015ea543992163e3477a06756bc3e6d7fbd4e1ae155d3c"
+      }
+    ],
+    "CIC:112:p3@reconciled": [
+      {
+        "page_index": 18,
+        "start": 25,
+        "end": 354,
+        "page_text_sha256": "57db1608b6a8bd4bbf95ec973a0fb0389cde096bfaed8529a9f0a317fd4877be",
+        "slice_sha256": "e1c18b12fbc6c9e2af015ea543992163e3477a06756bc3e6d7fbd4e1ae155d3c"
+      }
+    ],
+    "CIC:111:main@CIC:111:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 560,
+        "end": 904,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "deade4db38675c2675817243ac54e88100892dfcb728cac3b24d63bb20e7e606"
+      },
+      {
+        "page_index": 17,
+        "start": 908,
+        "end": 1022,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "90748ba9a3333fbdb2d0086bbb24372835650d9cb92f79773e58045464b2688f"
+      },
+      {
+        "page_index": 17,
+        "start": 1026,
+        "end": 1269,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "7cc097c916929a56139d0888000001e1f24c31ba51b4c6fea7085a6b3061c760"
+      }
+    ],
+    "CIC:112:main@CIC:112:whole:de_concordia_2016": [
+      {
+        "page_index": 17,
+        "start": 1356,
+        "end": 1443,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "651c543dd5e5314127a61d6f7507883183244d067bce9e76b0552fa0d3435000"
+      },
+      {
+        "page_index": 17,
+        "start": 1447,
+        "end": 1502,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "207d132c66c99737f024b290459cea9d7f04cf061dc2978f45585e0c38151df6"
+      },
+      {
+        "page_index": 17,
+        "start": 1803,
+        "end": 2046,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "6e84d29537af38ae1cfcaaa0734b97435ed2e24ba19f654e19f5b6ce6bd1b4b3"
+      },
+      {
+        "page_index": 17,
+        "start": 2050,
+        "end": 2354,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "e0420636cc792f7cc902aa686a4398c8bfb56af18d4963d5a6573d07ef820445"
+      },
+      {
+        "page_index": 17,
+        "start": 2358,
+        "end": 2525,
+        "page_text_sha256": "2354c456f9af2261f5141fb044e1add3724e4a5599bf38c94819e5d24a45abf3",
+        "slice_sha256": "eb6a803089d9bdd5b8ebdb5827e9945bacd1c10b78b97904038837686b048905"
+      },
+      {
+        "page_index": 18,
+        "start": 25,
+        "end": 354,
+        "page_text_sha256": "57db1608b6a8bd4bbf95ec973a0fb0389cde096bfaed8529a9f0a317fd4877be",
+        "slice_sha256": "e1c18b12fbc6c9e2af015ea543992163e3477a06756bc3e6d7fbd4e1ae155d3c"
+      }
+    ],
+    "CIC:125:p2@reconciled": [
+      {
+        "page_index": 21,
+        "start": 599,
+        "end": 890,
+        "page_text_sha256": "fc38e77fe0cb7a1c6774910299059f448ec1d66853036a099b1ae5d501bc8bd7",
+        "slice_sha256": "17dfe3da00cde416911e7ca224df17db5f629843740f71c21a052864a4c73564"
+      }
+    ],
+    "CIC:128:main@reconciled": [
+      {
+        "page_index": 22,
+        "start": 715,
+        "end": 873,
+        "page_text_sha256": "5c55dffa813ec12064bab6e2e08fa90385cbe4f0a0f74444fdeeb248ab8a27f1",
+        "slice_sha256": "6fb59b3a4a6e9433723fae19a36f959f05c7ffb398a7408e2a0626b213a4cb33"
+      }
+    ]
+  },
+  "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+}

@@ -8,22 +8,46 @@ namespace CanonLaw.Stage4.ExecutivePowerInterpretation
 
 open CanonLaw.Ontology
 open CanonLaw.Stage4.ExecutiveSubdelegation
+open CanonLaw.Stage4.Governance
 
 inductive ReadingWidth where | broad | strict deriving DecidableEq
 
+inductive ExecutiveInterpretationTitle where
+  | ordinary (holder : PhysicalPersonId) (power : OrdinaryOfficePower)
+  | delegated (grant : ExecutiveGrantCase)
+
 structure ExecutiveInterpretationCase where
-  grant : ExecutiveGrantCase
-  ordinaryExecutive : Prop
-  delegatedForAllCases : Prop
-  ordinaryMatchesGrant : ordinaryExecutive ↔
-    grant.grantOrigin = .ordinary
-  allCasesMatchesGrant : delegatedForAllCases ↔
-    grant.originalScope = .allCases ∧
-      grant.grantOrigin ≠ .ordinary
+  facts : CoherentFacts
+  actor : SubjectId
+  jurisdiction : JurisdictionId
+  time : Instant
+  title : ExecutiveInterpretationTitle
+  actualTitle : match title with
+    | .ordinary holder power => actor = .physical holder ∧ power.jurisdiction = jurisdiction ∧
+        power.powerKind = .executive ∧ ordinaryGround facts holder power time
+    | .delegated grant => actor = grant.original.delegate ∧
+        grant.original.jurisdiction = jurisdiction ∧ grant.original.start.tick ≤ time.tick ∧
+        time.tick ≤ grant.original.finish.tick ∧ ¬ grant.original.revokedAt time
   strictReading : ActId → Prop
   broadReading : ActId → Prop
   strictWithinBroad : ∀ act, strictReading act → broadReading act
-  necessaryForExercise : ActId → ActId → Prop
+  withinJurisdiction : JurisdictionId → ActId → Prop
+  necessaryForExercise : SubjectId → JurisdictionId → ActId → ActId → Instant → Prop
+
+def ExecutiveInterpretationCase.ordinaryExecutive (c : ExecutiveInterpretationCase) : Prop :=
+  match c.title with
+  | .ordinary _ _ => True
+  | .delegated _ => False
+
+def ExecutiveInterpretationCase.delegatedExecutive (c : ExecutiveInterpretationCase) : Prop :=
+  match c.title with
+  | .ordinary _ _ => False
+  | .delegated _ => True
+
+def ExecutiveInterpretationCase.delegatedForAllCases (c : ExecutiveInterpretationCase) : Prop :=
+  match c.title with
+  | .ordinary _ _ => False
+  | .delegated grant => grant.originalScope = .allCases
 
 inductive WidthByCanon138 (c : ExecutiveInterpretationCase) :
     ReadingWidth → Prop where
@@ -34,23 +58,23 @@ inductive WidthByCanon138 (c : ExecutiveInterpretationCase) :
 
 inductive InterpretedPowerByCanon138 (c : ExecutiveInterpretationCase)
     (act : ActId) : Prop where
-  | broad : WidthByCanon138 c .broad → c.broadReading act →
+  | broad : WidthByCanon138 c .broad → c.broadReading act → c.withinJurisdiction c.jurisdiction act →
       InterpretedPowerByCanon138 c act
-  | strict : WidthByCanon138 c .strict → c.strictReading act →
+  | strict : WidthByCanon138 c .strict → c.strictReading act → c.withinJurisdiction c.jurisdiction act →
       InterpretedPowerByCanon138 c act
 
 def AncillaryPowerByCanon138 (c : ExecutiveInterpretationCase)
     (principal ancillary : ActId) : Prop :=
-  InterpretedPowerByCanon138 c principal ∧
-    c.necessaryForExercise principal ancillary
+  c.delegatedExecutive ∧ InterpretedPowerByCanon138 c principal ∧
+    c.withinJurisdiction c.jurisdiction ancillary ∧
+    c.necessaryForExercise c.actor c.jurisdiction principal ancillary c.time
 
 inductive GrantedPowerByCanon138 (c : ExecutiveInterpretationCase)
     (act : ActId) : Prop where
   | directly : InterpretedPowerByCanon138 c act →
       GrantedPowerByCanon138 c act
   | ancillary (principal : ActId) :
-      InterpretedPowerByCanon138 c principal →
-      c.necessaryForExercise principal act →
+      AncillaryPowerByCanon138 c principal act →
       GrantedPowerByCanon138 c act
 
 theorem ordinary_executive_power_uses_broad_reading
@@ -74,17 +98,19 @@ theorem strict_interpretation_never_adds_an_act_outside_broad_reading
 theorem necessary_ancillary_act_follows_from_authorized_principal
     (c : ExecutiveInterpretationCase)
     (principal ancillary : ActId)
+    (delegated : c.delegatedExecutive)
     (authorized : InterpretedPowerByCanon138 c principal)
-    (necessary : c.necessaryForExercise principal ancillary) :
+    (within : c.withinJurisdiction c.jurisdiction ancillary)
+    (necessary : c.necessaryForExercise c.actor c.jurisdiction principal ancillary c.time) :
     GrantedPowerByCanon138 c ancillary :=
-  .ancillary principal authorized necessary
+  .ancillary principal ⟨delegated,authorized,within,necessary⟩
 
 theorem unrelated_act_does_not_follow_as_ancillary
     (c : ExecutiveInterpretationCase)
     (principal ancillary : ActId)
-    (notNecessary : ¬ c.necessaryForExercise principal ancillary) :
+    (notNecessary : ¬ c.necessaryForExercise c.actor c.jurisdiction principal ancillary c.time) :
     ¬ AncillaryPowerByCanon138 c principal ancillary := by
   intro included
-  exact notNecessary included.2
+  exact notNecessary included.2.2.2
 
 end CanonLaw.Stage4.ExecutivePowerInterpretation

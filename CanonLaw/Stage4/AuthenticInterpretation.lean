@@ -1,4 +1,4 @@
-import CanonLaw.Stage4.TemporalLawNorms
+import CanonLaw.Stage4.LawPromulgationAndForce
 
 /-! C.16 §§1–3, local witness in
 `data/processed/reconciled-candidate-inventory.json`. Authentic issuer,
@@ -79,27 +79,36 @@ structure LawFormInterpretation where
   lawForm : issuedAsLaw base.interpretation version
   promulgatedAt : Instant
   actualPromulgation : PromulgatedAt promulgation version promulgatedAt
+  effectiveCase : LawPromulgationAndForce.Canon8Case
+  sameEffectiveVersion : effectiveCase.version = version
+  sameEffectivePromulgation : effectiveCase.promulgatedAt = promulgatedAt
+  decisionAt : Instant
+  operativeAtDecision : VersionId → Instant → Prop
   originalAppliesAt : VersionId → Instant → Prop
   kind : InterpretationKind
 
 def LawForceByCanon16p2 (c : LawFormInterpretation) : Prop :=
   AuthenticByCanon16p1 c.base ∧
-  PromulgatedAt c.promulgation c.version c.promulgatedAt
+  PromulgatedAt c.promulgation c.version c.promulgatedAt ∧
+  LawPromulgationAndForce.InForceByCanon8 c.effectiveCase c.decisionAt ∧
+  c.operativeAtDecision c.version c.decisionAt
 
 def InterpretationAppliesByCanon16p2
     (c : LawFormInterpretation) (time : Instant) : Prop :=
   LawForceByCanon16p2 c ∧
   c.originalAppliesAt c.base.law time ∧
-  (c.kind = .declaresCertain ∨ c.promulgatedAt.tick ≤ time.tick)
+  (c.kind = .declaresCertain ∨
+    (c.promulgatedAt.tick ≤ time.tick ∧
+      LawPromulgationAndForce.InForceByCanon8 c.effectiveCase time))
 
 theorem declaration_of_certain_words_applies_to_earlier_law_time
     (c : LawFormInterpretation)
-    (authentic : AuthenticByCanon16p1 c.base)
+    (force : LawForceByCanon16p2 c)
     (certain : c.kind = .declaresCertain)
     (time : Instant)
     (original : c.originalAppliesAt c.base.law time) :
     InterpretationAppliesByCanon16p2 c time :=
-  ⟨⟨authentic, c.actualPromulgation⟩, original, Or.inl certain⟩
+  ⟨force, original, Or.inl certain⟩
 
 theorem restrictive_reading_does_not_apply_before_promulgation
     (c : LawFormInterpretation)
@@ -110,7 +119,7 @@ theorem restrictive_reading_does_not_apply_before_promulgation
   rcases applies.2.2 with certain | later
   · rw [restrictive] at certain
     cases certain
-  · exact (Nat.not_le_of_gt earlier) later
+  · exact (Nat.not_le_of_gt earlier) later.1
 
 inductive ParticularForm where | judicialSentence | administrativeAct
   deriving DecidableEq

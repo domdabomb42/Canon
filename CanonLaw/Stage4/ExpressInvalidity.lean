@@ -13,9 +13,9 @@ open CanonLaw.Ontology
 structure InvalidityClassification where
   law : VersionId
   targetAct : ActId
-  targetPerson : PhysicalPersonId
+  targetPerson : SubjectId
   expresslyMakesActNull : VersionId → ActId → Prop
-  expresslyDisqualifiesPerson : VersionId → PhysicalPersonId → Prop
+  expresslyDisqualifiesPerson : VersionId → SubjectId → Prop
 
 inductive ClassifiableByCanon10 (c : InvalidityClassification) : Prop where
   | invalidating : c.expresslyMakesActNull c.law c.targetAct →
