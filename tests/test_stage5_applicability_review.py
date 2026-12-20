@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage5_applicability_review import (BOUNDARIES, assess_clause, book_of,
-    registered_version_rows, source_ref, sync_translation_metadata)
+    registered_version_rows, source_ref, sync_translation_metadata, verify_official_erratum)
 
 
 class Stage5ApplicabilityReviewTests(unittest.TestCase):
@@ -330,6 +330,19 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             rejected = assess_clause({**row, "official_erratum_witness": altered}, roster[canon - 1], book_of(canon))
             self.assertFalse(rejected["official_erratum_span_verified"])
             self.assertIn("official_erratum_witness_verification_pending", rejected["unresolved_applicability"])
+
+    def test_linewrapped_erratum_composition_requires_exact_reviewed_normalization(self):
+        registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
+        erratum = next(row for row in registry["official_errata_witnesses"]
+                       if row["id"] == "AAS-1983-ERRATUM-761-MAIN")
+        archive = erratum["pinned_archive_source"]
+        self.assertTrue(verify_official_erratum(
+            erratum, 761, "main", erratum["pinned_archive_latin"], archive))
+        normalization = erratum["composition_normalizations"][0]
+        altered = {**erratum, "composition_normalizations": [{
+            **normalization, "from": "invented split", "to": "propositio"}]}
+        self.assertFalse(verify_official_erratum(
+            altered, 761, "main", erratum["pinned_archive_latin"], archive))
 
     def test_canon_127_erratum_changes_only_the_published_comma(self):
         registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))

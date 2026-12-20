@@ -5039,7 +5039,7 @@ example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGrou
     (noDefection : ¬ c.notoriouslyDefectedFromCatholicFaith) (noMarriage : ¬ C694MarriageGround c)
     (noAbsenceDeclaration : ¬ c.declarationIssuedUnderAbsenceGround) :
     ¬ C694Declaration c :=
-  fun h => noAbsenceDeclaration ((h ⟨member, Or.inr (Or.inr absence)⟩).2.2.2.2 ⟨absence, noDefection, noMarriage⟩)
+  fun h => noAbsenceDeclaration (canon694p2_absence_only_fact_declaration_identifies_absence_ground c h member absence noDefection noMarriage)
 
 -- Official circular no.2 explicitly includes societies. A member of a
 -- qualifying community must satisfy the adapted c694 absence conditions.
@@ -5547,3 +5547,1516 @@ example : ¬ EcumenicalPurposeByCanon755p1 ⟨True,False,True,True,True,True,Tru
 open CanonLaw.Stage4.TeachingAuthority in
 example : ¬ EcumenicalPurposeByCanon755p1 ⟨False,True,True,True,True,True,False⟩ :=
   fun h => h.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (bishop : x.authority = .bishop) :
+    EcumenicalLocalAuthorityByCanon755p2 x := Or.inl bishop
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (conference : x.authority = .episcopalConference)
+    (accordingToLaw : x.conferenceActsAccordingToNormOfLaw) :
+    EcumenicalLocalAuthorityByCanon755p2 x := Or.inr ⟨conference, accordingToLaw⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (conference : x.authority = .episcopalConference)
+    (withoutLaw : ¬ x.conferenceActsAccordingToNormOfLaw) :
+    ¬ EcumenicalLocalAuthorityByCanon755p2 x := by
+  intro h
+  rcases h with bishop | h
+  · rw [conference] at bishop; contradiction
+  · exact withoutLaw h.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) (circumstance : x.circumstance)
+    (need : x.practicalNormNeededInCircumstance circumstance) :
+    x.authorityChargedToImpartPracticalNormSuitedToCircumstance circumstance :=
+  canon755p2_practical_norms_address_need_or_opportunity x rule authority circumstance (Or.inl need)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) (circumstance : x.circumstance)
+    (opportunity : x.practicalNormOpportuneInCircumstance circumstance) :
+    x.authorityChargedToImpartPracticalNormSuitedToCircumstance circumstance :=
+  canon755p2_practical_norms_address_need_or_opportunity x rule authority circumstance (Or.inr opportunity)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) (circumstance : x.circumstance)
+    (issued : x.actuallyIssuesPracticalNormInCircumstance circumstance) :
+    x.issuedNormTakesAccountOfApplicableSupremeChurchAuthorityPrescripts circumstance :=
+  canon755p2_actual_norm_takes_account_of_supreme_authority_prescripts x rule authority circumstance issued
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : UniversalEvangelizationOffice ⟨True,True⟩ := ⟨trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ UniversalEvangelizationOffice ⟨True,False⟩ := fun h => h.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ UniversalEvangelizationOffice ⟨False,True⟩ := fun h => h.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (rule : ParticularEvangelizationOffice x)
+    (bishop : x.bishop) (church : x.particularChurch) (entrusted : x.churchEntrustedToBishop bishop church) :
+    x.bishopChargedWithGospelOfficeForChurch bishop church ∧
+    x.bishopModeratorOfEntireWordMinistryForChurch bishop church :=
+  canon756p2_entrusted_bishop_exercises_office_and_moderates_word_ministry x rule bishop church entrusted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (b : x.bishop) (churches : List x.particularChurch) :
+    ¬ JointEvangelizationScopeByCanon756p2 x [b] churches := by
+  intro h
+  have bad := h.1
+  simp at bad
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (bishops : List x.bishop) (c : x.particularChurch) :
+    ¬ JointEvangelizationScopeByCanon756p2 x bishops [c] := by
+  intro h
+  have bad := h.2.2.1
+  simp at bad
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (bishops : List x.bishop) (c : x.particularChurch) :
+    ¬ JointEvangelizationScopeByCanon756p2 x bishops [c,c] := by
+  intro h
+  have bad := h.2.2.2.1
+  simp at bad
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (bishops : List x.bishop) (churches : List x.particularChurch)
+    (notLawful : ¬ x.jointExerciseAccordingToNormOfLaw bishops churches) :
+    ¬ JointEvangelizationScopeByCanon756p2 x bishops churches := fun h => notLawful h.2.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParticularEvangelizationCase) (b1 b2 : x.bishop) (c1 c2 : x.particularChurch)
+    (differentBishops : b1 ≠ b2) (differentChurches : c1 ≠ c2)
+    (lawful : x.jointExerciseAccordingToNormOfLaw [b1,b2] [c1,c2]) :
+    JointEvangelizationScopeByCanon756p2 x [b1,b2] [c1,c2] := by
+  exact ⟨by simp, by simp [differentBishops], by simp, by simp [differentChurches], lawful⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : PresbyterEvangelizationOffice x) (h : x.role = .presbyter) :
+    x.presbyterCoworkerOfBishops ∧ x.presbyterChargedToAnnounceGospelOfGod :=
+  presbyter_announces_gospel_in_cooperation_with_bishop x rule h
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : SpecialPresbyterEvangelizationDutyByCanon757 x)
+    (presbyter : x.role = .presbyter) (pastor : x.parishPastor)
+    (people : x.people) (entrusted : x.peopleEntrustedToThisPresbyter people) :
+    x.presbyterEspeciallyBoundToAnnounceGospelTo people :=
+  canon757_pastor_or_other_care_of_souls_has_special_gospel_duty x rule presbyter (Or.inl pastor) people entrusted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : SpecialPresbyterEvangelizationDutyByCanon757 x)
+    (presbyter : x.role = .presbyter) (other : x.otherPersonEntrustedWithCareOfSouls)
+    (people : x.people) (entrusted : x.peopleEntrustedToThisPresbyter people) :
+    x.presbyterEspeciallyBoundToAnnounceGospelTo people :=
+  canon757_pastor_or_other_care_of_souls_has_special_gospel_duty x rule presbyter (Or.inr other) people entrusted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : DeaconWordMinistryByCanon757 x) (h : x.role = .deacon) :
+    x.deaconChargedToServePeopleOfGodInMinistryOfWord := (rule h).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : DeaconWordMinistryByCanon757 x)
+    (h : x.role = .deacon) (serve : x.deaconActuallyServesUnderThisMinistry)
+    (noPresbyterium : ¬ x.deaconServingInCommunionWithBishopsPresbyterium) : False :=
+  noPresbyterium (canon757_deacon_word_ministry_in_communion_with_bishop_and_presbyterium x rule h serve).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : OrdainedWordMinistryCase) (rule : DeaconWordMinistryByCanon757 x)
+    (h : x.role = .deacon) (serve : x.deaconActuallyServesUnderThisMinistry)
+    (noBishop : ¬ x.deaconServingInCommunionWithBishop) : False :=
+  noBishop (canon757_deacon_word_ministry_in_communion_with_bishop_and_presbyterium x rule h serve).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedEvangelizationCase) (rule : ConsecratedEvangelicalWitness x)
+    (member : x.memberOfInstituteOfConsecratedLife) (consecrated : x.personallyConsecratedToGod) :
+    x.specialGospelWitnessByVirtueOfOwnConsecration :=
+  consecrated_state_is_a_distinct_evangelical_witness_basis x rule member consecrated
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedEvangelizationCase) (rule : ConsecratedAssistanceByCanon758 x) (bishop : x.bishop) :
+    x.bishopChargedToCallOnMembersOfInstitutesAsAppropriate bishop := rule.1 bishop
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedEvangelizationCase) (rule : ConsecratedAssistanceByCanon758 x)
+    (bishop : x.bishop) (actual : x.actuallyEnlistsThisMemberToHelpProclaimGospel bishop)
+    (notAppropriate : ¬ x.thisEnlistmentAppropriateToMemberAndMinistry bishop) : False :=
+  notAppropriate (canon758_bishop_enlistment_of_consecrated_member_is_appropriate x rule bishop actual).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedEvangelizationCase) (rule : ConsecratedAssistanceByCanon758 x)
+    (bishop : x.bishop) (actual : x.actuallyEnlistsThisMemberToHelpProclaimGospel bishop) :
+    x.memberOfInstituteOfConsecratedLife := (rule.2 bishop actual).1
+
+
+open CanonLaw.Stage4.ReligiousDismissal in
+example (c : C694Case) (declaration : C694Declaration c)
+    (noAbsenceGroundDeclared : ¬ c.declaredGround .absence)
+    (noJuridicalClaim : ¬ c.declarationJuridicallyEstablishedUnderAbsenceGround) :
+    C694ConcurrentDeclarationByReading c .atLeastOneEstablishedGround := by
+  refine ⟨declaration, ?_, trivial⟩
+  intro h
+  rcases h.2.2 with issued | established
+  · exact False.elim (noAbsenceGroundDeclared issued.2)
+  · exact False.elim (noJuridicalClaim established)
+
+open CanonLaw.Stage4.ReligiousDismissal in
+example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
+    (noAbsenceGroundDeclared : ¬ c.declaredGround .absence) :
+    ¬ C694ConcurrentDeclarationByReading c .allEstablishedGrounds :=
+  fun h => noAbsenceGroundDeclared (canon694p2_all_ground_reading_includes_established_absence c h member absence).2
+
+open CanonLaw.Stage4.ReligiousDismissal in
+example (c : C694Case) (reading : C694DeclarationReading) (member : c.memberOfInstitute)
+    (absence : C694AbsenceGround c) (issued : c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil)
+    (_independentDeclared : c.declaredGround .notoriousDefection) (absenceDeclared : c.declaredGround .absence)
+    (wrongDocument : ¬ c.confirmationGrantedForDeclaration c.declarationIdentifier) :
+    ¬ C694ConcurrentDeclarationByReading c reading :=
+  fun h => wrongDocument (canon694p3_same_declaration_confirmation_under_either_reading c reading h member absence ⟨issued, absenceDeclared⟩).1
+
+open CanonLaw.Stage4.ReligiousDismissal in
+example (c : C694Case) (reading : C694DeclarationReading) (member : c.memberOfInstitute)
+    (absence : C694AbsenceGround c) (issued : c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil)
+    (absenceDeclared : c.declaredGround .absence) (rule : C694ConcurrentDeclarationByReading c reading) :
+    c.confirmationGrantedForDeclaration c.declarationIdentifier ∧ C694p3ConfirmationCompetence c :=
+  canon694p3_same_declaration_confirmation_under_either_reading c reading rule member absence ⟨issued, absenceDeclared⟩
+
+open CanonLaw.Stage4.ReligiousDismissal in
+example (c : C694Case)
+    (defection : c.declaredGround .notoriousDefection) (notEstablished : ¬ c.notoriouslyDefectedFromCatholicFaith)
+    (member : c.memberOfInstitute) (marriage : C694MarriageGround c) : ¬ C694Declaration c :=
+  fun h => notEstablished ((h ⟨member, Or.inr (Or.inl marriage)⟩).2.2.2.2.2 .notoriousDefection defection)
+
+
+-- A concrete concurrent-ground case has real notorious defection and
+-- matured absence, no marriage, and one identified declaration of fact.
+def concurrentC694Declaration (includeAbsence : Prop) (confirmationId : Nat) : C694Case where
+  memberOfInstitute := True
+  notoriouslyDefectedFromCatholicFaith := True
+  contractedMarriage := False
+  attemptedMarriage := False
+  attemptedMarriageOnlyCivilly := False
+  absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 := True
+  continuousAbsenceCompletedMonths := 12
+  sameMemberCurrentlyUnlocatable := True
+  sameMemberUnlocatableThroughoutRequiredContinuousPeriod := True
+  absenceCaseWithinNonretroactiveScopeFrom10April2019 := True
+  competentSuperiorConductsDiligentSearchesForMember := True
+  competentSuperiorDocumentsSearchesAndContactAttemptsVerifiably := True
+  searchesResultInMemberRemainingUnlocatable := True
+  competentSuperiorWithOwnCouncilIssuesUnlocatabilityDeclarationEstablishingDayAQuo := True
+  completedMonthsSinceEstablishedUnlocatabilityDayAQuo := 12
+  memberHeldDismissedIpsoFacto := True
+  declarationOfFactIssuedByMajorSuperiorWithOwnCouncil := True
+  proofsCollectedBeforeDeclaration := True
+  declarationIssuedWithoutDelay := True
+  declarationForJuridicalEstablishmentOfDismissal := True
+  declarationIdentifier := 101
+  declaredGround ground := ground = .notoriousDefection ∨ (includeAbsence ∧ ground = .absence)
+  juridicallyEstablishedGroundForDeclaration _ _ := False
+  confirmationGrantedForDeclaration identifier := identifier = confirmationId
+  instituteOfDiocesanRight := False
+  confirmingAuthorityForDeclaration _ := .holySee
+
+theorem concurrentC694DeclarationActualAbsence (includeAbsence : Prop) (confirmationId : Nat) :
+    C694AbsenceGround (concurrentC694Declaration includeAbsence confirmationId) :=
+  ⟨trivial, by simp [concurrentC694Declaration], trivial, trivial, trivial, by simp [concurrentC694Declaration]⟩
+
+theorem concurrentC694DeclarationCommonRule (includeAbsence : Prop) (confirmationId : Nat) :
+    C694Declaration (concurrentC694Declaration includeAbsence confirmationId) := by
+  intro _
+  refine ⟨trivial, trivial, trivial, trivial, ⟨.notoriousDefection, Or.inl rfl⟩, ?_⟩
+  intro ground declared
+  rcases declared with independent | ⟨_, absence⟩
+  · subst ground; exact trivial
+  · subst ground; exact concurrentC694DeclarationActualAbsence includeAbsence confirmationId
+
+-- Defection-only declaration, even though both grounds factually apply.
+example : C694ConcurrentDeclarationByReading (concurrentC694Declaration False 999) .atLeastOneEstablishedGround := by
+  refine ⟨concurrentC694DeclarationCommonRule False 999, ?_, trivial⟩
+  intro h
+  have noIssued : ¬ (concurrentC694Declaration False 999).declarationIssuedUnderAbsenceGround := by
+    intro issued
+    rcases issued.2 with independent | absent
+    · contradiction
+    · exact absent.1
+  exact False.elim (h.2.2.elim noIssued id)
+
+-- The alternative requiring every established ground rejects that very case.
+example : ¬ C694ConcurrentDeclarationByReading (concurrentC694Declaration False 999) .allEstablishedGrounds := by
+  intro h
+  have declared := canon694p2_all_ground_reading_includes_established_absence _ h trivial
+    (concurrentC694DeclarationActualAbsence False 999)
+  rcases declared.2 with independent | absent
+  · contradiction
+  · exact absent.1
+
+-- A mixed-ground declaration confirmed on its own identity is compliant under both readings.
+example : C694ConcurrentDeclarationByReading (concurrentC694Declaration True 101) .allEstablishedGrounds := by
+  refine ⟨concurrentC694DeclarationCommonRule True 101, ?_, ?_⟩
+  · intro _
+    exact ⟨⟨trivial, Or.inr ⟨trivial,rfl⟩⟩, rfl, Or.inl ⟨id,rfl⟩⟩
+  · intro _ ground applies
+    cases ground with
+    | notoriousDefection => exact Or.inl rfl
+    | marriage => exact False.elim (applies.elim id (fun h => h.elim id id))
+    | absence => exact Or.inr ⟨trivial,rfl⟩
+
+-- Confirmation attached to a different identifier cannot satisfy the mixed declaration.
+example (reading : C694DeclarationReading) :
+    ¬ C694ConcurrentDeclarationByReading (concurrentC694Declaration True 999) reading := by
+  intro rule
+  have correctId := (canon694p3_same_declaration_confirmation_under_either_reading _ reading rule trivial
+    (concurrentC694DeclarationActualAbsence True 999) ⟨trivial, Or.inr ⟨trivial,rfl⟩⟩).1
+  change 101 = 999 at correctId
+  omega
+
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties in
+example (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (reading : C694DeclarationReading)
+    (qualified : a.canon694DeclarationReadingEstablishedAsApplicable reading) :
+    C694ConcurrentDeclarationByReading (Canon746AdaptedCanon694Case s a) reading :=
+  canon746_qualified_concurrent_ground_reading_applies_to_adapted_declaration s a rule reading qualified
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : LayEvangelicalWitness ⟨True,True,True,True,True,True,False,False,False⟩ :=
+  fun _ => ⟨trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ LayEvangelicalWitness ⟨True,True,True,True,False,True,False,False,False⟩ :=
+  fun h => (h ⟨trivial,trivial,trivial⟩).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : LayWordMinistryCallByCanon759 ⟨True,True,True,True,True,True,False,False,False⟩ :=
+  ⟨fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ LayWordMinistryCallByCanon759 ⟨True,True,True,True,True,True,True,False,True⟩ :=
+  fun h => (h.2 trivial).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ LayWordMinistryCallByCanon759 ⟨True,True,True,True,True,True,True,True,False⟩ :=
+  fun h => (h.2 trivial).2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : LayWordMinistryCallByCanon759 ⟨True,True,False,True,True,True,False,False,False⟩ :=
+  ⟨fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : WordMinistryWithinCanon760 ⟨True,True,True,True,True,True,True,True⟩ :=
+  fun _ => ⟨trivial,trivial,trivial,trivial,trivial,trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ WordMinistryWithinCanon760 ⟨True,True,True,False,True,True,True,True⟩ :=
+  fun h => (h trivial).2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ WordMinistryWithinCanon760 ⟨True,True,True,True,True,True,False,True⟩ :=
+  fun h => (h trivial).2.2.2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ WordMinistryWithinCanon760 ⟨True,True,True,True,True,True,True,False⟩ :=
+  fun h => (h trivial).2.2.2.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : WordMinistryWithinCanon760 ⟨False,False,False,False,False,False,False,False⟩ := False.elim
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (rule : WordMinistryUsesAvailableMeans x)
+    (available : x.mediumAvailableForChristianDoctrineProclamation .academy) :
+    x.mediumToBeUsedForChristianDoctrineProclamation .academy :=
+  canon761_available_doctrine_medium_is_to_be_used x rule .academy available
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (noCatechesis : ¬ x.catecheticalInstructionAlwaysHoldsPrincipalPlace) :
+    ¬ WordMinistryUsesAvailableMeans x := fun h => noCatechesis h.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (noPreaching : ¬ x.preachingAlwaysHoldsPrincipalPlace) :
+    ¬ WordMinistryUsesAvailableMeans x := fun h => noPreaching h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (rule : WordMinistryPublicDeclarationsByCanon761 x)
+    (d : x.publicDeclaration) (press : x.declarationDiffusesChristianDoctrineThroughPress d) :
+    x.declarationMadeByLegitimateAuthority d ∧ x.declarationMadeOnOccasionOfSpecificEvent d :=
+  canon761_public_doctrine_declaration_requires_legitimate_authority_and_event x rule d (Or.inl press)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (rule : WordMinistryPublicDeclarationsByCanon761 x)
+    (d : x.publicDeclaration) (other : x.declarationDiffusesChristianDoctrineThroughOtherSocialCommunication d)
+    (noEvent : ¬ x.declarationMadeOnOccasionOfSpecificEvent d) : False :=
+  noEvent (rule d (Or.inr other)).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : WordMinistryMediaCase) (rule : WordMinistryPublicDeclarationsByCanon761 x)
+    (d : x.publicDeclaration) (other : x.declarationDiffusesChristianDoctrineThroughOtherSocialCommunication d)
+    (noAuthority : ¬ x.declarationMadeByLegitimateAuthority d) : False :=
+  noAuthority (rule d (Or.inr other)).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SacredMinisterPreachingCase) (rule : WordAssembleDuty x)
+    (minister : x.sacredMinister) (audience : x.audience) :
+    x.sacredMinisterBoundToEsteemPreachingOfficeHighly minister ∧
+      x.sacredMinisterHasPrincipalDutyOfProclaimingGospelOfGodTo minister audience :=
+  word_assembly_obligation_is_explicit x rule minister audience
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SacredMinisterPreachingCase) (rule : WordAssembleDuty x)
+    (person : x.person) (priest : x.priest) (faithful : x.personBelongsToPeopleOfGod person) :
+    x.permittedToRequestWordOfLivingGodFromPriest person priest :=
+  canon762_people_of_god_may_request_word_of_living_god_from_priests x rule person priest faithful
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SacredMinisterPreachingCase) (minister : x.sacredMinister)
+    (noEsteem : ¬ x.sacredMinisterBoundToEsteemPreachingOfficeHighly minister) : ¬ WordAssembleDuty x :=
+  fun h => noEsteem (h.2.2.1 minister)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SacredMinisterPreachingCase) (minister : x.sacredMinister) (audience : x.audience)
+    (excluded : ¬ x.sacredMinisterHasPrincipalDutyOfProclaimingGospelOfGodTo minister audience) : ¬ WordAssembleDuty x :=
+  fun h => excluded (h.2.2.2 minister audience)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SacredMinisterPreachingCase) (person : x.person) (priest : x.priest)
+    (personOfGod : x.personBelongsToPeopleOfGod person) (notPermitted : ¬ x.permittedToRequestWordOfLivingGodFromPriest person priest) :
+    ¬ WordAssembleDuty x := fun h => notPermitted (h.2.1 person priest personOfGod)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (role : x.role = .bishop) (bishop : x.bishop)
+    (noRefusal : ¬ BishopPreachingRefusalByCanon763 x)
+    (_religious : x.religiousChurchOrOratory) (_noReligiousPermission : ¬ x.religiousSuperiorLicense) :
+    MayPreachInChurch x := Or.inl ⟨role,bishop,noRefusal⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (role : x.role = .bishop) (refusal : BishopPreachingRefusalByCanon763 x)
+    (_rectorConsent : x.rectorConsent) (_mission : x.authorizedMission) :
+    ¬ MayPreachInChurch x := canon763_express_local_bishop_refusal_blocks_bishops_preaching_route x role refusal
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (role : x.role = .bishop) (bishop : x.bishop)
+    (notExpress : ¬ x.refusalExpress) : BishopPreachingRight x :=
+  ⟨role, bishop, fun h => notExpress h.2.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (role : x.role = .bishop) (bishop : x.bishop)
+    (notThisCase : ¬ x.refusalConcernsThisParticularPreachingCase) : BishopPreachingRight x :=
+  ⟨role, bishop, fun h => notThisCase h.2.2⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (role : x.role = .bishop) (bishop : x.bishop)
+    (notLocalBishop : ¬ x.refusalIssuedByLocalBishopForThisPlace) : BishopPreachingRight x :=
+  ⟨role, bishop, fun h => notLocalBishop h.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (deacon : x.role = .deacon)
+    (notWithdrawn : ¬ x.competentOrdinaryWithdrewGeneralPreachingFaculty) :
+    GeneralPreachingFaculty x := ⟨Or.inr deacon, notWithdrawn⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (presbyter : x.role = .presbyter)
+    (notWithdrawn : ¬ x.competentOrdinaryWithdrewGeneralPreachingFaculty) :
+    GeneralPreachingFaculty x := ⟨Or.inl presbyter, notWithdrawn⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (withdrawn : x.competentOrdinaryWithdrewGeneralPreachingFaculty) :
+    ¬ GeneralPreachingFaculty x := fun h => h.2 withdrawn
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (restricted : x.competentOrdinaryRestrictedFacultyForThisCase) :
+    ¬ ExerciseGeneralPreachingFacultyByCanon764 x := fun h => h.2.1 restricted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (faculty : GeneralPreachingFaculty x)
+    (notRestricted : ¬ x.competentOrdinaryRestrictedFacultyForThisCase)
+    (presumedConsent : x.presumedConsent)
+    (particularLaw : x.particularLawRequiresExpressPreachingPermissionInThisCase → x.expressPreachingPermissionUnderParticularLaw)
+    (religiousLicense : ReligiousPreachingLicenseScopeByCanon765 x → EffectiveReligiousPreachingLicenseByCanon765 x) :
+    ExerciseGeneralPreachingFacultyByCanon764 x :=
+  ⟨faculty, notRestricted, fun _ => Or.inr presumedConsent, particularLaw, religiousLicense⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (requiresExpress : x.particularLawRequiresExpressPreachingPermissionInThisCase)
+    (noExpress : ¬ x.expressPreachingPermissionUnderParticularLaw) :
+    ¬ ExerciseGeneralPreachingFacultyByCanon764 x := fun h => noExpress (h.2.2.2.1 requiresExpress)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (scope : ReligiousPreachingLicenseScopeByCanon765 x)
+    (notLicensed : ¬ x.religiousSuperiorLicense)
+    (noChaplainException : ¬ ChaplainOfficePreachingExceptionByCanon765 x) : ¬ ExerciseGeneralPreachingFacultyByCanon764 x :=
+  fun h => (canon764_preserves_canon765_religious_superior_license x h scope).elim
+    (fun valid => notLicensed valid.1) noChaplainException
+
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (church : x.venue = .church)
+    (_applicabilityDenied : ¬ x.churchRectorConsentApplicableToThisExercise)
+    (noExpress : ¬ x.rectorConsent) (noPresumed : ¬ x.presumedConsent) :
+    ¬ ExerciseGeneralPreachingFacultyByCanon764 x :=
+  fun h => (h.2.2.1 (Or.inl church)).elim noExpress noPresumed
+
+
+-- Positive affirmative-duty interpretation of c729: the common scheme
+-- and the additional constitutional determination are jointly satisfied.
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (common : C729SecularDismissalRules c)
+    (determination : c.constitutionDeterminesOtherDismissalCauses) :
+    C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c :=
+  ⟨common, fun _ => determination⟩
+
+example {Cause Delict Act Response Right Obligation : Type}
+    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
+    (affirmative : C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c)
+    (member : c.memberOfSecularInstitute) : c.constitutionDeterminesOtherDismissalCauses :=
+  affirmative.2 member
+
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (scope : ReligiousPreachingLicenseScopeByCanon765 x)
+    (license : x.religiousSuperiorLicense) (competent : x.licensingSuperiorCompetentUnderInstituteConstitutions) :
+    MayPreachInReligiousChurch x := ⟨scope, Or.inl ⟨license, competent⟩⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (notCompetent : ¬ x.licensingSuperiorCompetentUnderInstituteConstitutions)
+    (noChaplainException : ¬ ChaplainOfficePreachingExceptionByCanon765 x) : ¬ MayPreachInReligiousChurch x :=
+  fun h => h.2.elim (fun license => notCompetent license.2) noChaplainException
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (bishop : x.role = .bishop) : ¬ ReligiousPreachingLicenseScopeByCanon765 x :=
+  fun h => h.1 bishop
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (publicAudience : ¬ x.preachingToReligiousWhoBelongToInstituteOfThisVenue) :
+    ¬ ReligiousPreachingLicenseScopeByCanon765 x := fun h => publicAudience h.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (scope : ReligiousPreachingLicenseScopeByCanon765 x)
+    (presbyter : x.role = .presbyter) (chaplain : x.preacherIsChaplainOfThisReligiousHouse)
+    (entrusted : x.religiousAudienceEntrustedToChaplainPastoralCare)
+    (qualified : x.chaplainOfficeSufficesForThisPreachingByQualifiedInterpretation)
+    (_noLicense : ¬ x.religiousSuperiorLicense) : MayPreachInReligiousChurch x :=
+  ⟨scope, Or.inr ⟨presbyter,chaplain,entrusted,qualified⟩⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (scope : ReligiousPreachingLicenseScopeByCanon765 x)
+    (noLicense : ¬ x.religiousSuperiorLicense)
+    (_chaplain : x.preacherIsChaplainOfThisReligiousHouse) :
+    ¬ ReligiousPreachingStrictLicenseReadingByCanon765 x := fun h => noLicense (h scope).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (license : ValidReligiousPreachingLicenseByCanon765 x) :
+    ReligiousPreachingStrictLicenseReadingByCanon765 x ∧ ReligiousPreachingChaplainReadingByCanon765 x :=
+  ⟨fun _ => license, fun _ => Or.inl license⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (lay : x.role = .layFaithful) (church : x.venue = .church)
+    (necessity : x.necessityRequiresLayPreachingInTheseCircumstances)
+    (norms : x.applicableConferencePreachingPrescriptsObserved)
+    (notHomily : ¬ x.proposedPreachingIsHomily) :
+    LayPreachingException x := ⟨lay, Or.inl church, Or.inl necessity, norms, notHomily⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (lay : x.role = .layFaithful) (oratory : x.venue = .oratory)
+    (usefulness : x.usefulnessRecommendsLayPreachingInThisParticularCase)
+    (norms : x.applicableConferencePreachingPrescriptsObserved)
+    (notHomily : ¬ x.proposedPreachingIsHomily) :
+    LayPreachingException x := ⟨lay, Or.inr oratory, Or.inr usefulness, norms, notHomily⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (admitted : LayPreachingAdmissionByCanon766 x) :
+    MayPreachInChurch x := Or.inr (Or.inr admitted)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (homily : x.proposedPreachingIsHomily) :
+    ¬ LayPreachingAdmissionByCanon766 x := fun h => canon766_lay_admission_does_not_include_reserved_homily x h homily
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (notAdmitted : ¬ x.actualLayPreachingAdmissionGrantedByCompetentAuthority) :
+    ¬ LayPreachingAdmissionByCanon766 x := fun h => notAdmitted h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (notNorms : ¬ x.applicableConferencePreachingPrescriptsObserved) :
+    ¬ LayPreachingException x := fun h => notNorms h.2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (applicable : x.ecclesiaeDeMysterioAppliesToThisLayAdmission)
+    (noRecognitio : ¬ x.relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio) :
+    ¬ LayAdmissionConditionsByEcclesiaeDeMysterio x := fun h => noRecognitio (h applicable).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (applicable : x.ecclesiaeDeMysterioAppliesToThisLayAdmission)
+    (ordinary : x.admissionTreatedAsOrdinaryPractice) :
+    ¬ LayAdmissionConditionsByEcclesiaeDeMysterio x := fun h => (h applicable).2.2 ordinary
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (recognitio : x.relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio)
+    (supply : x.admissionSuppliesForSacredMinisters) (notOrdinary : ¬ x.admissionTreatedAsOrdinaryPractice) :
+    LayAdmissionConditionsByEcclesiaeDeMysterio x := fun _ => ⟨recognitio, Or.inl supply, notOrdinary⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (recognitio : x.relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio)
+    (particular : x.admissionForParticularReasonForeseenByUniversalOrConferenceLaw)
+    (notOrdinary : ¬ x.admissionTreatedAsOrdinaryPractice) :
+    LayAdmissionConditionsByEcclesiaeDeMysterio x := fun _ => ⟨recognitio, Or.inr particular, notOrdinary⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (applicable : x.redemptionisSacramentumAppliesToThisLayAdmission)
+    (withinMass : x.proposedLayPreachingWithinMass) : ¬ LayAdmissionConditionsByRedemptionisSacramentum x :=
+  fun h => (h applicable).1 withinMass
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (applicable : x.redemptionisSacramentumAppliesToThisLayAdmission)
+    (notOrdinaryGrant : ¬ x.localOrdinaryGrantsLayAdmissionForThisAct) :
+    ¬ LayAdmissionConditionsByRedemptionisSacramentum x := fun h => notOrdinaryGrant (h applicable).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (applicable : x.redemptionisSacramentumAppliesToThisLayAdmission)
+    (noShortage : ¬ x.shortageOfSacredMinistersInThisPlaceRequiresSupply) :
+    ¬ LayAdmissionConditionsByRedemptionisSacramentum x := fun h => noShortage (h applicable).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingCase) (outsideMass : ¬ x.proposedLayPreachingWithinMass)
+    (shortage : x.shortageOfSacredMinistersInThisPlaceRequiresSupply)
+    (notOrdinary : ¬ x.admissionTreatedAsOrdinaryPractice)
+    (localGrant : x.localOrdinaryGrantsLayAdmissionForThisAct) :
+    LayAdmissionConditionsByRedemptionisSacramentum x := fun _ => ⟨outsideMass, shortage, notOrdinary, localGrant⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (bishop : h.ministerOrder = .bishop)
+    (notDismissed : ¬ h.ministerDismissedFromClericalStateOrLeftSacredMinistry) :
+    HomilyMinisterQualified h := ⟨Or.inl bishop, fun _ => notDismissed⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (presbyter : h.ministerOrder = .presbyter)
+    (notDismissed : ¬ h.ministerDismissedFromClericalStateOrLeftSacredMinistry) :
+    HomilyMinisterQualified h := ⟨Or.inr (Or.inl presbyter), fun _ => notDismissed⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (deacon : h.ministerOrder = .deacon)
+    (notDismissed : ¬ h.ministerDismissedFromClericalStateOrLeftSacredMinistry) :
+    HomilyMinisterQualified h := ⟨Or.inr (Or.inr deacon), fun _ => notDismissed⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (lay : h.ministerOrder = .nonOrdained)
+    (actual : h.liturgicalHomily) (mass : h.withinEucharisticCelebration)
+    (_priorCustom : h.priorNormOrCustomAllowsLayMassHomily) : ¬ HomilyReservationByCanon767p1 h := by
+  intro rule
+  have ordained := (canon767p1_eucharistic_homily_requires_qualified_ordained_minister h rule actual mass).1
+  rcases ordained with bishop | priest | deacon <;> rw [lay] at * <;> contradiction
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (applicable : h.ecclesiaeDeMysterioAppliesToThisHomily)
+    (outsideMass : ¬ h.withinEucharisticCelebration) (lay : h.ministerOrder = .nonOrdained)
+    (law : h.applicableLawOrLiturgicalNormPermitsNonOrdainedHomilyOutsideEucharist)
+    (conditions : h.conditionsOfSuchNonEucharisticLawOrNormObserved) :
+    NonEucharisticNonOrdainedHomilyByEcclesiaeDeMysterio h := ⟨applicable,outsideMass,lay,law,conditions⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (noLaw : ¬ h.applicableLawOrLiturgicalNormPermitsNonOrdainedHomilyOutsideEucharist) :
+    ¬ NonEucharisticNonOrdainedHomilyByEcclesiaeDeMysterio h := fun qualified => noLaw qualified.2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (applies : h.authentic1987InterpretationAppliesToThisDispensation)
+    (dispensation : h.diocesanBishopCompetentToDispenseFromHomilyReservation) :
+    ¬ HomilyDispensationBy1987Interpretation h := fun rule => rule applies dispensation
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (applies : h.ecclesiaeDeMysterioAppliesToThisHomily)
+    (dismissed : h.ministerDismissedFromClericalStateOrLeftSacredMinistry) : ¬ HomilyMinisterQualified h :=
+  fun hq => hq.2 applies dismissed
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (route : h.massDeliveryRoute = .celebrant)
+    (presbyter : h.ministerOrder = .presbyter) (celebrant : h.ministerIsPriestCelebratingMass) :
+    MassHomilyMinisterRouteByRedemptionisSacramentum h := by
+  rw [MassHomilyMinisterRouteByRedemptionisSacramentum, route]
+  exact ⟨Or.inr presbyter, celebrant⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (route : h.massDeliveryRoute = .entrustedConcelebrant)
+    (presbyter : h.ministerOrder = .presbyter) (concelebrant : h.ministerIsConcelebratingPriestEntrustedByCelebrant) :
+    MassHomilyMinisterRouteByRedemptionisSacramentum h := by
+  rw [MassHomilyMinisterRouteByRedemptionisSacramentum, route]
+  exact ⟨Or.inr presbyter, concelebrant⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (route : h.massDeliveryRoute = .entrustedDeacon)
+    (deacon : h.ministerOrder = .deacon) (entrusted : h.deaconEntrustedByCelebrantOnOccasionAccordingToCircumstances) :
+    MassHomilyMinisterRouteByRedemptionisSacramentum h := by
+  rw [MassHomilyMinisterRouteByRedemptionisSacramentum, route]
+  exact ⟨deacon, entrusted⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (route : h.massDeliveryRoute = .attendingBishopOrPresbyter)
+    (bishop : h.ministerOrder = .bishop) (cause : h.particularCaseAndJustCauseForAttendingMinisterToGiveHomily)
+    (unable : h.attendingMinisterCannotConcelebrate) :
+    MassHomilyMinisterRouteByRedemptionisSacramentum h := by
+  rw [MassHomilyMinisterRouteByRedemptionisSacramentum, route]
+  exact ⟨Or.inl bishop, cause, unable⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (route : h.massDeliveryRoute = .attendingBishopOrPresbyter)
+    (noCause : ¬ h.particularCaseAndJustCauseForAttendingMinisterToGiveHomily) :
+    ¬ MassHomilyMinisterRouteByRedemptionisSacramentum h := by
+  rw [MassHomilyMinisterRouteByRedemptionisSacramentum, route]
+  exact fun h => noCause h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (noChristianLife : ¬ h.normsOfChristianLifeExplainedThroughLiturgicalYearInHomilies) :
+    ¬ HomilyContentByCanon767p1 h := fun rule => noChristianLife rule.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (mass : h.withinEucharisticCelebration)
+    (sunday : h.celebratedOnSunday) (people : h.massCelebratedWithCongregation) :
+    HomilyRequiredDayScopeByCanon767p2 h := ⟨mass, Or.inl sunday, people⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (mass : h.withinEucharisticCelebration)
+    (holyDay : h.celebratedOnHolyDayOfObligation) (people : h.massCelebratedWithCongregation) :
+    HomilyRequiredDayScopeByCanon767p2 h := ⟨mass, Or.inr holyDay, people⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (notCongregation : ¬ h.massCelebratedWithCongregation) :
+    ¬ HomilyRequiredDayScopeByCanon767p2 h := fun h => notCongregation h.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (scope : HomilyRequiredDayScopeByCanon767p2 h)
+    (rule : RequiredHomily h) (noGrave : ¬ h.graveCauseForOmittingHomily) :
+    h.homilyRequiredToBeGiven := canon767p2_sunday_or_obligation_day_mass_requires_homily h rule scope noGrave
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (scope : HomilyRequiredDayScopeByCanon767p2 h)
+    (omitted : ¬ h.liturgicalHomily) (noGrave : ¬ h.graveCauseForOmittingHomily) : ¬ RequiredHomily h :=
+  fun rule => noGrave (canon767p2_omission_of_required_day_homily_requires_grave_cause h rule scope omitted)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (grave : h.graveCauseForOmittingHomily) : RequiredHomily h :=
+  fun _ => ⟨fun noGrave => False.elim (noGrave grave), fun _ => grave⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example {Mass : Type} (homilies : Mass → HomilyPerformance)
+    (rule : AllRequiredDaysHomilyByCanon767p2 Mass homilies) (mass : Mass)
+    (scope : HomilyRequiredDayScopeByCanon767p2 (homilies mass))
+    (omitted : ¬ (homilies mass).liturgicalHomily) :
+    (homilies mass).graveCauseForOmittingHomily :=
+  canon767p2_omission_of_required_day_homily_requires_grave_cause (homilies mass) (rule mass) scope omitted
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h)
+    (_notGiven : ¬ h.liturgicalHomily) : h.homilyStronglyRecommended :=
+  recommended_other_day_homily_depends_on_sufficient_assembly h rule scope
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (insufficient : ¬ h.sufficientCongregation) :
+    ¬ WeekdayHomilyRecommendationScopeByCanon767p3 h := fun scope => insufficient scope.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h) (advent : h.duringAdvent) :
+    h.homilyEspeciallyRecommendedForOccasion :=
+  canon767p3_advent_lent_feast_or_sorrow_particularly_recommend_homily h rule scope (Or.inl advent)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h) (lent : h.duringLent) :
+    h.homilyEspeciallyRecommendedForOccasion :=
+  canon767p3_advent_lent_feast_or_sorrow_particularly_recommend_homily h rule scope (Or.inr (Or.inl lent))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h) (feast : h.occasionOfFeastDay) :
+    h.homilyEspeciallyRecommendedForOccasion :=
+  canon767p3_advent_lent_feast_or_sorrow_particularly_recommend_homily h rule scope (Or.inr (Or.inr (Or.inl feast)))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h) (sorrow : h.occasionOfSorrowfulEvent) :
+    h.homilyEspeciallyRecommendedForOccasion :=
+  canon767p3_advent_lent_feast_or_sorrow_particularly_recommend_homily h rule scope (Or.inr (Or.inr (Or.inr sorrow)))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyOversightCase) (rule : PastorEnsuresHomilyCompliance h)
+    (officer : h.officeholder) (church : h.church) (pastor : h.parishPastorOfChurch officer church) :
+    h.chargedToEnsureConscientiousObservance officer church .liturgicalNatureAndMinisterReservation :=
+  pastor_homily_compliance_duty_is_explicit h rule officer church (Or.inl pastor) _
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyOversightCase) (rule : PastorEnsuresHomilyCompliance h)
+    (officer : h.officeholder) (church : h.church) (rector : h.rectorOfChurch officer church) :
+    h.chargedToEnsureConscientiousObservance officer church .sacredTextAndDoctrineThroughLiturgicalYear ∧
+    h.chargedToEnsureConscientiousObservance officer church .requiredDaysAndGraveCauseException ∧
+    h.chargedToEnsureConscientiousObservance officer church .weekdayRecommendationAndSpecialOccasions :=
+  ⟨rule officer church (Or.inr rector) _, rule officer church (Or.inr rector) _, rule officer church (Or.inr rector) _⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (h : HomilyOversightCase) (officer : h.officeholder) (church : h.church)
+    (rector : h.rectorOfChurch officer church)
+    (omittedDuty : ¬ h.chargedToEnsureConscientiousObservance officer church .weekdayRecommendationAndSpecialOccasions) :
+    ¬ PastorEnsuresHomilyCompliance h := fun rule => omittedDuty (rule officer church (Or.inr rector) _)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingPrioritiesCase) (rule : PreachingContentByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person) (faithful : x.personAmongChristianFaithful person)
+    (p : x.proposition) (belief : x.propositionRequiredToBeBelievedForGodsGloryAndHumanSalvation p) :
+    x.preacherBoundToProposeBeliefPrincipallyTo person p := (rule preacher person faithful).1 p belief
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingPrioritiesCase) (rule : PreachingContentByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person) (faithful : x.personAmongChristianFaithful person)
+    (a : x.action) (conduct : x.actionRequiredToBeDoneForGodsGloryAndHumanSalvation a) :
+    x.preacherBoundToProposeActionPrincipallyTo person a := (rule preacher person faithful).2 a conduct
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingPrioritiesCase) (preacher : x.preacherOfDivineWord)
+    (person : x.person) (faithful : x.personAmongChristianFaithful person) (a : x.action)
+    (conduct : x.actionRequiredToBeDoneForGodsGloryAndHumanSalvation a)
+    (ignored : ¬ x.preacherBoundToProposeActionPrincipallyTo person a) :
+    ¬ PreachingContentByCanon768 x := fun h => ignored ((h preacher person faithful).2 a conduct)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MagisterialSocialDoctrineCase) (rule : HumanDignitySocialDoctrineByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person) (faithful : x.personAmongFaithful person)
+    (doctrine : x.doctrine) (magisterium : x.churchMagisteriumProposesDoctrineOn doctrine .humanFreedom) :
+    x.preacherBoundToImpartDoctrineToFaithful person doctrine :=
+  preaching_proposes_magisterial_human_dignity_and_social_teaching x rule preacher person faithful doctrine _ magisterium
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MagisterialSocialDoctrineCase) (preacher : x.preacherOfDivineWord)
+    (person : x.person) (faithful : x.personAmongFaithful person) (doctrine : x.doctrine)
+    (magisterium : x.churchMagisteriumProposesDoctrineOn doctrine .familyStability)
+    (omitted : ¬ x.preacherBoundToImpartDoctrineToFaithful person doctrine) :
+    ¬ HumanDignitySocialDoctrineByCanon768 x :=
+  fun h => omitted (h preacher person faithful doctrine _ magisterium)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MagisterialSocialDoctrineCase) (rule : HumanDignitySocialDoctrineByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person) (faithful : x.personAmongFaithful person)
+    (doctrine : x.doctrine)
+    (magisterium : x.churchMagisteriumProposesDoctrineOn doctrine .orderingTemporalAffairsAccordingToDivineOrder) :
+    x.preacherBoundToImpartDoctrineToFaithful person doctrine :=
+  rule preacher person faithful doctrine _ magisterium
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : HumanDignitySocialDoctrineByCanon768
+    { preacherOfDivineWord := True, person := Unit, personAmongFaithful := fun _ => True
+      doctrine := Unit, churchMagisteriumProposesDoctrineOn := fun _ _ => False
+      preacherBoundToImpartDoctrineToFaithful := fun _ _ => False } :=
+  fun _ _ _ _ _ h => False.elim h
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : PreachingAdaptsToAudienceAndTime ⟨True,True,True⟩ := fun _ => ⟨trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ PreachingAdaptsToAudienceAndTime ⟨True,False,True⟩ := fun h => (h trivial).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ PreachingAdaptsToAudienceAndTime ⟨True,True,False⟩ := fun h => (h trivial).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : PreachingAdaptsToAudienceAndTime ⟨False,False,False⟩ := False.elim
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishSpecialPreachingCase) (rule : ParishSpecialPreachingDutyByCanon770 x)
+    (pastor : x.parishPastor) (time : x.time) (due : x.timeForPeriodicSpecialPreaching time) :
+    x.pastorChargedToArrangeSpecialPreaching time := rule pastor time due
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishSpecialPreachingCase)
+    (exercises : ∀ t, x.spiritualExercisesArranged t) (missions : ∀ t, x.sacredMissionsArranged t)
+    (norms : ∀ t, x.arrangementConformsToDiocesanBishopPrescripts t) :
+    ParishSpecialPreachingSchedule x := fun _ t _ => ⟨Or.inl ⟨exercises t,missions t⟩,norms t⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishSpecialPreachingCase) (other : ∀ t, x.otherFormsOfPreachingAdaptedToNeedsArranged t)
+    (norms : ∀ t, x.arrangementConformsToDiocesanBishopPrescripts t) :
+    ParishSpecialPreachingSchedule x := fun _ t _ => ⟨Or.inr (other t),norms t⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishSpecialPreachingCase) (pastor : x.parishPastor) (t : x.time)
+    (due : x.timeForPeriodicSpecialPreaching t) (notMissions : ¬ x.sacredMissionsArranged t)
+    (noOther : ¬ x.otherFormsOfPreachingAdaptedToNeedsArranged t) :
+    ¬ ParishSpecialPreachingSchedule x :=
+  fun h => (h pastor t due).1.elim (fun both => notMissions both.2) noOther
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishSpecialPreachingCase) (pastor : x.parishPastor) (t : x.time)
+    (due : x.timeForPeriodicSpecialPreaching t) (notNorms : ¬ x.arrangementConformsToDiocesanBishopPrescripts t) :
+    ¬ ParishSpecialPreachingSchedule x := fun h => notNorms (h pastor t due).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (pastor : x.pastorRole = .bishop)
+    (faithful : x.christianFaithfulRecipient) (life : x.faithfulDueToLifeCondition)
+    (insufficient : x.ordinaryPastoralCareInsufficient) : PastoralCareDeficitScopeByCanon771p1 x :=
+  ⟨Or.inl pastor, faithful, life, Or.inl insufficient⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (pastor : x.pastorRole = .otherPastorOfSouls)
+    (faithful : x.christianFaithfulRecipient) (life : x.faithfulDueToLifeCondition)
+    (absent : x.ordinaryPastoralCareAbsent) : PastoralCareDeficitScopeByCanon771p1 x :=
+  ⟨Or.inr (Or.inr pastor), faithful, life, Or.inr absent⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (notFaithful : ¬ x.christianFaithfulRecipient) :
+    ¬ PastoralCareDeficitScopeByCanon771p1 x := fun h => notFaithful h.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (rule : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 x)
+    (scope : PastoralCareDeficitScopeByCanon771p1 x) (_notReached : ¬ x.gospelReached) :
+    x.pastorBoundToTakeCareThatWordIsProclaimedToRecipient :=
+  canon771p1_gospel_mission_includes_faithful_lacking_ordinary_care x rule scope
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (rule : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 x)
+    (scope : PastoralCareDeficitScopeByCanon771p1 x) (pastor : x.pastorRole = .parishPastor) :
+    x.bishopOrParishPastorEspeciallyChargedToReachRecipient :=
+  canon771p1_bishop_and_parish_pastor_have_particular_solicitude x rule scope (Or.inr pastor)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (pastor : x.pastorRole = .otherPastorOfSouls)
+    (nonbelief : x.recipientIsNonbeliever) (territory : x.recipientLivesInPastorsTerritory) :
+    NonbelieverPastoralMissionScopeByCanon771p2 x := ⟨Or.inr (Or.inr pastor),nonbelief,territory⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (outsider : ¬ x.recipientLivesInPastorsTerritory) :
+    ¬ NonbelieverPastoralMissionScopeByCanon771p2 x := fun h => outsider h.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (rule : MissionToNonbelieversSatisfied x)
+    (scope : NonbelieverPastoralMissionScopeByCanon771p2 x) (_notReached : ¬ x.gospelReached) :
+    x.pastorBoundToProvideThatGospelMessageReachesNonbeliever ∧
+    x.careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful :=
+  nonbeliever_in_territory_is_within_gospel_reach_duty x rule scope
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PreachingAudience) (scope : NonbelieverPastoralMissionScopeByCanon771p2 x)
+    (excludedCare : ¬ x.careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful) :
+    ¬ MissionToNonbelieversSatisfied x := fun h => excludedCare (h scope).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanPreachingNormCase) (rule : AllPreachersObserveDiocesanNormsByCanon772p1 x)
+    (preacher : x.preacher) (norm : x.norm) (exercise : x.preacherExercisesPreaching preacher)
+    (applicable : x.normIssuedByDiocesanBishopAndApplicableToExercise norm preacher) :
+    x.preacherBoundToObserveNorm preacher norm :=
+  canon772p1_all_exercising_preaching_bound_to_observe_diocesan_prescripts x rule preacher norm exercise applicable
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanPreachingNormCase) (preacher : x.preacher) (norm : x.norm)
+    (exercise : x.preacherExercisesPreaching preacher)
+    (applicable : x.normIssuedByDiocesanBishopAndApplicableToExercise norm preacher)
+    (notBound : ¬ x.preacherBoundToObserveNorm preacher norm) :
+    ¬ AllPreachersObserveDiocesanNormsByCanon772p1 x := fun h => notBound (h preacher norm exercise applicable)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : AllPreachersObserveDiocesanNormsByCanon772p1
+    {preacher := Unit, norm := Unit, preacherExercisesPreaching := fun _ => True
+     normIssuedByDiocesanBishopAndApplicableToExercise := fun _ _ => False
+     preacherBoundToObserveNorm := fun _ _ => False} :=
+  fun _ _ _ h => False.elim h
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastPreachingCase) (rule : BroadcastPreachingByCanon772 b)
+    (talk : b.talkActuallyGivenOnChristianDoctrine) (radio : b.medium = .radio)
+    (prescript : b.prescript) (applicable : b.prescriptEstablishedByBishopsConferenceApplicableToTalk prescript) :
+    b.speakerBoundToObservePrescript prescript :=
+  broadcast_doctrine_preaching_is_subject_to_conference_norms b rule ⟨talk, Or.inl radio⟩ prescript applicable
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastPreachingCase) (rule : BroadcastPreachingByCanon772 b)
+    (talk : b.talkActuallyGivenOnChristianDoctrine) (television : b.medium = .television)
+    (prescript : b.prescript) (applicable : b.prescriptEstablishedByBishopsConferenceApplicableToTalk prescript) :
+    b.speakerBoundToObservePrescript prescript :=
+  broadcast_doctrine_preaching_is_subject_to_conference_norms b rule ⟨talk, Or.inr television⟩ prescript applicable
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastPreachingCase) (other : b.medium = .other) : ¬ BroadcastDoctrineScopeByCanon772p2 b := by
+  intro h
+  rcases h.2 with radio | television <;> rw [other] at * <;> contradiction
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastPreachingCase) (notDoctrine : ¬ b.talkActuallyGivenOnChristianDoctrine) :
+    ¬ BroadcastDoctrineScopeByCanon772p2 b := fun h => notDoctrine h.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PastoralCatechesisCase) (rule : PastoralCatechesisDuty x) (pastor : x.isPastorOfSouls) :
+    x.hasProperAndGraveDutyToCareForCatechesisOfChristianPeople ∧ x.especiallyChargedAsPastorOfSouls :=
+  ⟨(rule (Or.inr pastor)).1, (rule (Or.inr pastor)).2 pastor⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PastoralCatechesisCase) (rule : PastoralCatechesisDuty x) (pastor : x.isPastorOfChurch) :
+    x.hasProperAndGraveDutyToCareForCatechesisOfChristianPeople :=
+  canon773_catechesis_is_proper_grave_duty_of_pastors x rule (Or.inl pastor)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PastoralCatechesisCase) (rule : CatechesisMethodsAndGoalByCanon773 x)
+    (scope : x.catechesisOfChristianPeopleInScope) :
+    x.catechesisUsesDoctrinalInstruction ∧ x.catechesisUsesExperienceOfChristianLife :=
+  ⟨(rule scope).1, (rule scope).2.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PastoralCatechesisCase) (scope : x.catechesisOfChristianPeopleInScope)
+    (noPractice : ¬ x.catechesisUsesExperienceOfChristianLife) :
+    ¬ CatechesisMethodsAndGoalByCanon773 x := fun h => noPractice (h scope).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : PastoralCatechesisCase) (scope : x.catechesisOfChristianPeopleInScope)
+    (noActiveFaithAim : ¬ x.catechesisAimsForFaithOfFaithfulToBecomeActive) :
+    ¬ CatechesisMethodsAndGoalByCanon773 x := fun h => noActiveFaithAim (h scope).2.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SharedCatechesisCase) (rule : SharedCatechesisResponsibility x)
+    (person : x.person) (member : x.memberOfChurch person) :
+    x.solicitudeForCatechesisBelongsToMemberAccordingToOwnShare person ∧
+      x.membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority person :=
+  catechesis_is_shared_but_remains_under_legitimate_authority x rule person member
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SharedCatechesisCase) (person : x.person) (member : x.memberOfChurch person)
+    (omitted : ¬ x.solicitudeForCatechesisBelongsToMemberAccordingToOwnShare person) :
+    ¬ SharedCatechesisResponsibility x := fun h => omitted (h person member).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SharedCatechesisCase) (person : x.person) (member : x.memberOfChurch person)
+    (noAuthority : ¬ x.membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority person) :
+    ¬ SharedCatechesisResponsibility x := fun h => noAuthority (h person member).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : SharedCatechesisResponsibility
+    {person := Unit, memberOfChurch := fun _ => False,
+     solicitudeForCatechesisBelongsToMemberAccordingToOwnShare := fun _ => False,
+     membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority := fun _ => False} :=
+  fun _ h => False.elim h
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : FamilyCatechesisCase) (rule : ParentCatechesisResponsibility x)
+    (person : x.person) (child : x.child) (parent : x.parentOfChild person child) :
+    x.parentHasPrimaryFormationResponsibility person child ∧ FamilyCatechesisObligationsByCanon774p2 x person child :=
+  parents_are_primary_catechesis_agents_for_children_in_care x rule person child parent
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : FamilyCatechesisCase) (rule : ParentCatechesisResponsibility x)
+    (person : x.person) (child : x.child) (substitute : x.takesPlaceOfParentsForChild person child) :
+    FamilyCatechesisObligationsByCanon774p2 x person child :=
+  canon774p2_substitutes_and_sponsors_have_equal_formation_duties x rule person child (Or.inl substitute)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : FamilyCatechesisCase) (rule : ParentCatechesisResponsibility x)
+    (person : x.person) (child : x.child) (sponsor : x.sponsorOfChild person child) :
+    FamilyCatechesisObligationsByCanon774p2 x person child :=
+  canon774p2_substitutes_and_sponsors_have_equal_formation_duties x rule person child (Or.inr sponsor)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : FamilyCatechesisCase) (person : x.person) (child : x.child)
+    (sponsor : x.sponsorOfChild person child)
+    (ignoredExample : ¬ x.boundToFormInChristianLifePracticeByExample person child) :
+    ¬ ParentCatechesisResponsibility x :=
+  fun rule => ignoredExample (canon774p2_substitutes_and_sponsors_have_equal_formation_duties x rule person child (Or.inr sponsor)).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanCatechesisCase) (rule : DiocesanCatecheticalNorms x) (bishop : x.diocesanBishop) :
+    x.bishopChargedToIssueCatecheticalNorms ∧ x.bishopChargedToProvideSuitableCatechesisInstruments ∧
+      x.bishopChargedToFosterCatecheticalUndertakings ∧ x.bishopChargedToCoordinateCatecheticalUndertakings :=
+  diocesan_bishop_issues_catechesis_norms x rule bishop
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanCatechesisCase) (rule : DiocesanCatecheticalNorms x) (bishop : x.diocesanBishop)
+    (prescript : x.apostolicPrescript) (applicable : x.prescriptIssuedByApostolicSeeAndAppliesToCatechesis prescript) :
+    x.bishopBoundToObservePrescript prescript :=
+  canon775p1_diocesan_bishop_observes_applicable_apostolic_prescripts x rule bishop prescript applicable
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanCatechesisCase) (rule : DiocesanCatechismPreparationByCanon775p1 x)
+    (bishop : x.diocesanBishop) (opportune : x.bishopJudgesPreparationOfCatechismOpportune)
+    (_notPrepared : ¬ x.bishopActuallyPreparesCatechismUnderCanon775p1) :
+    x.bishopMayPrepareCatechismAsMeansOfProvidingInstruments :=
+  canon775p1_catechism_preparation_is_opportune_option x rule bishop opportune
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanCatechesisCase) (actual : x.bishopActuallyPreparesCatechismUnderCanon775p1)
+    (notOpportune : ¬ x.bishopJudgesPreparationOfCatechismOpportune) :
+    ¬ DiocesanCatechismPreparationByCanon775p1 x := fun h => notOpportune (h.2 actual).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : DiocesanCatechesisCase) (bishop : x.diocesanBishop)
+    (noCoordinate : ¬ x.bishopChargedToCoordinateCatecheticalUndertakings) : ¬ DiocesanCatecheticalNorms x :=
+  fun h => noCoordinate (h bishop).2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionRevised2022 ⟨True,True,True,True,False,False⟩ :=
+  ⟨fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionRevised2022 ⟨True,True,True,True,True,True⟩ :=
+  ⟨fun _ => trivial, fun _ => ⟨trivial,trivial,trivial,trivial⟩⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionRevised2022 ⟨True,True,True,True,True,False⟩ :=
+  fun h => (h.2 trivial).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionRevised2022 ⟨True,True,False,True,True,True⟩ :=
+  fun h => (h.2 trivial).2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionRevised2022 ⟨True,True,True,False,False,False⟩ :=
+  fun h => h.1 ⟨trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionRevised2022 ⟨True,False,False,False,False,False⟩ :=
+  ⟨fun h => False.elim h.2, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionArchive ⟨True,True,True,True,False,False⟩ :=
+  ⟨fun _ => trivial, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionArchive ⟨True,True,True,True,True,True⟩ :=
+  ⟨fun _ => trivial, fun _ => ⟨trivial,trivial,trivial,trivial⟩⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionArchive ⟨True,True,True,True,True,False⟩ :=
+  fun h => (h.2 trivial).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionArchive ⟨True,True,False,True,True,True⟩ :=
+  fun h => (h.2 trivial).2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ¬ ConferenceCatechismProvisionArchive ⟨True,True,True,False,False,False⟩ :=
+  fun h => h.1 ⟨trivial,trivial⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example : ConferenceCatechismProvisionArchive ⟨True,False,False,False,False,False⟩ :=
+  ⟨fun h => False.elim h.2, False.elim⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConferenceCatecheticalOfficeCase) (rule : ConferenceCatecheticalOfficeProvision x)
+    (conference : x.conferenceOfBishops) (_notEstablished : ¬ x.catecheticalOfficeActuallyEstablishedAtConference) :
+    x.conferenceMayEstablishCatecheticalOffice :=
+  conference_catechetical_office_is_a_distinct_provision x rule conference
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConferenceCatecheticalOfficeCase) (rule : ConferenceCatecheticalOfficeProvision x)
+    (established : x.catecheticalOfficeActuallyEstablishedAtConference)
+    (diocese : x.diocese) (territory : x.dioceseWithinConferenceTerritory diocese) :
+    x.establishedOfficeHasPrimaryFunctionToAssistDioceseInCatechesis diocese :=
+  canon775p3_established_office_primarily_assists_individual_dioceses x rule established diocese territory
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConferenceCatecheticalOfficeCase) (established : x.catecheticalOfficeActuallyEstablishedAtConference)
+    (diocese : x.diocese) (territory : x.dioceseWithinConferenceTerritory diocese)
+    (noFunction : ¬ x.establishedOfficeHasPrimaryFunctionToAssistDioceseInCatechesis diocese) :
+    ¬ ConferenceCatecheticalOfficeProvision x :=
+  fun h => noFunction (canon775p3_established_office_primarily_assists_individual_dioceses x h established diocese territory)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ParishCatecheticalFormation) (rule : ParishCatechesisDutyByCanon776 c) (pastor : c.parishPastor) :
+    c.pastorBoundByOfficeToCareForAdultCatechesis ∧ c.pastorBoundByOfficeToCareForYouthCatechesis ∧
+    c.pastorBoundByOfficeToCareForChildCatechesis := ⟨(rule.1 pastor).1,(rule.1 pastor).2.1,(rule.1 pastor).2.2.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ParishCatecheticalFormation) (rule : ParishCatechesisDutyByCanon776 c)
+    (person : c.collaborator) (society : c.collaboratorIsMemberOfSocietyOfApostolicLife person)
+    (asked : c.collaboratorAskedForParishCatechesisHelp person)
+    (unimpeded : ¬ c.collaboratorLegitimatelyImpededFromHelping person) :
+    c.collaboratorBoundNotToRefuseOfferingHelpWillingly person :=
+  canon776_unimpeded_collaborators_do_not_refuse_cooperation c rule person (Or.inr (Or.inr (Or.inl society))) asked unimpeded
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ParishCatecheticalFormation) (rule : ParishCatechesisDutyByCanon776 c)
+    (person : c.collaborator) (catechist : c.collaboratorIsCatechist person)
+    (asked : c.collaboratorAskedForParishCatechesisHelp person)
+    (unimpeded : ¬ c.collaboratorLegitimatelyImpededFromHelping person)
+    (omitted : ¬ c.collaboratorBoundNotToRefuseOfferingHelpWillingly person) : False :=
+  omitted (canon776_unimpeded_collaborators_do_not_refuse_cooperation c rule person
+    (Or.inr (Or.inr (Or.inr (Or.inr catechist)))) asked unimpeded)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ParishCatecheticalFormation)
+    (pastorDuties : c.parishPastor →
+      c.pastorBoundByOfficeToCareForAdultCatechesis ∧ c.pastorBoundByOfficeToCareForYouthCatechesis ∧
+      c.pastorBoundByOfficeToCareForChildCatechesis ∧ c.pastorChargedToUseCooperationOfParishAttachedClergy ∧
+      c.pastorChargedToUseCooperationOfConsecratedInstituteMembers ∧ c.pastorChargedToUseCooperationOfApostolicSocietyMembers ∧
+      c.pastorChargedToRespectNatureOfEachInstituteInCooperation ∧ c.pastorChargedToUseCooperationOfLayFaithful ∧
+      c.pastorChargedEspeciallyToUseCatechistCooperation ∧ c.pastorChargedToPromoteParentalRoleInFamilyCatechesisByCanon774p2 ∧
+      c.pastorChargedToFosterParentalRoleInFamilyCatechesisByCanon774p2)
+    (allImpeded : ∀ person, c.collaboratorLegitimatelyImpededFromHelping person) :
+    ParishCatechesisDutyByCanon776 c := ⟨pastorDuties, fun person _ _ uh => False.elim (uh (allImpeded person))⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ParishCatecheticalFormation) (pastor : c.parishPastor)
+    (ignoredNature : ¬ c.pastorChargedToRespectNatureOfEachInstituteInCooperation) :
+    ¬ ParishCatechesisDutyByCanon776 c := fun h => ignoredNature (h.1 pastor).2.2.2.2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishCatecheticalPriorityCase) (rule : ParishCatechesisPriorityDutyByCanon777 x)
+    (pastor : x.parishPastor) (priority : ParishCatecheticalPriority) :
+    x.pastorChargedToTakeParticularCareOf priority := (rule pastor priority).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishCatecheticalPriorityCase) (rule : ParishCatechesisPriorityDutyByCanon777 x)
+    (pastor : x.parishPastor) (priority : ParishCatecheticalPriority) (prescript : x.diocesanPrescript)
+    (applicable : x.prescriptEstablishedByDiocesanBishopAndApplicable prescript) :
+    x.pastorChargedToTakeAccountOfPrescriptFor prescript priority := (rule pastor priority).2 prescript applicable
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishCatecheticalPriorityCase) (pastor : x.parishPastor)
+    (omitted : ¬ x.pastorChargedToTakeParticularCareOf .formationAfterFirstCommunion) :
+    ¬ ParishCatechesisPriorityDutyByCanon777 x := fun h => omitted (h pastor _).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ParishCatecheticalPriorityCase) (pastor : x.parishPastor)
+    (prescript : x.diocesanPrescript) (applicable : x.prescriptEstablishedByDiocesanBishopAndApplicable prescript)
+    (ignored : ¬ x.pastorChargedToTakeAccountOfPrescriptFor prescript .catechesisForPersonsWithDisabilities) :
+    ¬ ParishCatechesisPriorityDutyByCanon777 x := fun h => ignored ((h pastor _).2 prescript applicable)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : SacramentalCatechesisPreparationCase) (rule : SacramentalCatechesisPreparation c)
+    (pastor : c.pastorContext.parishPastor) (celebration : c.celebration)
+    (underCare : c.sacramentCelebrationUnderPastorsCatecheticalCare celebration) :
+    c.pastorChargedToEnsureSuitableCatechesisForCelebration celebration :=
+  canon777i1_suitable_catechesis_for_each_sacramental_celebration c rule pastor celebration underCare
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : SacramentalCatechesisPreparationCase) (pastor : c.pastorContext.parishPastor)
+    (celebration : c.celebration) (underCare : c.sacramentCelebrationUnderPastorsCatecheticalCare celebration)
+    (omitted : ¬ c.pastorChargedToEnsureSuitableCatechesisForCelebration celebration) :
+    ¬ SacramentalCatechesisPreparation c := fun rule => omitted (rule pastor celebration underCare)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : SacramentalCatechesisPreparationCase)
+    (outside : ∀ celebration, ¬ c.sacramentCelebrationUnderPastorsCatecheticalCare celebration) :
+    SacramentalCatechesisPreparation c := fun _ celebration underCare => False.elim (outside celebration underCare)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ChildrenFirstSacramentsCatechesisCase) (rule : FirstCommunionCatechesisPreparation c)
+    (pastor : c.pastorContext.parishPastor) (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child) :
+    c.pastorChargedToProvideCatecheticalInstructionForAppropriatePeriod child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstPenance child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstEucharist child ∧
+    c.pastorChargedToEnsureProperPreparationForConfirmation child :=
+  canon777i2_child_preparation_covers_penance_eucharist_and_confirmation_for_proper_time c rule pastor child underCare
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ChildrenFirstSacramentsCatechesisCase) (pastor : c.pastorContext.parishPastor)
+    (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (noPenance : ¬ c.pastorChargedToEnsureProperPreparationForFirstPenance child) :
+    ¬ FirstCommunionCatechesisPreparation c := fun h => noPenance (h pastor child underCare).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ChildrenFirstSacramentsCatechesisCase) (pastor : c.pastorContext.parishPastor)
+    (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (noConfirmation : ¬ c.pastorChargedToEnsureProperPreparationForConfirmation child) :
+    ¬ FirstCommunionCatechesisPreparation c := fun h => noConfirmation (h pastor child underCare).2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : ChildrenFirstSacramentsCatechesisCase) (pastor : c.pastorContext.parishPastor)
+    (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (noProperPeriod : ¬ c.pastorChargedToProvideCatecheticalInstructionForAppropriatePeriod child) :
+    ¬ FirstCommunionCatechesisPreparation c := fun h => noProperPeriod (h pastor child underCare).1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : PostCommunionCatechesisCase) (rule : PostCommunionCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (received : c.childHasReceivedFirstCommunion child) :
+    c.pastorChargedToEnrichChildMoreFullyThroughCatechesis child ∧
+    c.pastorChargedToEnrichChildMoreDeeplyThroughCatechesis child :=
+  canon777i3_postcommunion_formation_enriches_child_more_fully_and_deeply c rule pastor child underCare received
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : PostCommunionCatechesisCase) (pastor : c.pastorContext.parishPastor)
+    (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (received : c.childHasReceivedFirstCommunion child)
+    (notDeep : ¬ c.pastorChargedToEnrichChildMoreDeeplyThroughCatechesis child) :
+    ¬ PostCommunionCatechesis c := fun h => notDeep (h pastor child underCare received).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : PostCommunionCatechesisCase) (noneReceived : ∀ child, ¬ c.childHasReceivedFirstCommunion child) :
+    PostCommunionCatechesis c := fun _ child _ received => False.elim (noneReceived child received)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : AccessibleCatechesisCase) (rule : AccessibleCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient)
+    (physical : c.recipientHasPhysicalImpediment recipient) (portion : c.portionOfCatecheticalInstruction)
+    (permits : c.recipientsConditionPermitsInstructionPortion recipient portion) :
+    c.pastorChargedToEnsureInstructionPortion recipient portion :=
+  canon777i4_catechesis_to_extent_permitted_by_individual_condition c rule pastor recipient underCare (Or.inl physical) portion permits
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : AccessibleCatechesisCase) (rule : AccessibleCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient)
+    (mental : c.recipientHasMentalImpediment recipient) (portion other : c.portionOfCatecheticalInstruction)
+    (permits : c.recipientsConditionPermitsInstructionPortion recipient portion)
+    (_cannotOther : ¬ c.recipientsConditionPermitsInstructionPortion recipient other) :
+    c.pastorChargedToEnsureInstructionPortion recipient portion :=
+  canon777i4_catechesis_to_extent_permitted_by_individual_condition c rule pastor recipient underCare (Or.inr mental) portion permits
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : AccessibleCatechesisCase) (pastor : c.pastorContext.parishPastor)
+    (recipient : c.recipient) (underCare : c.recipientUnderPastoralCatecheticalCare recipient)
+    (mental : c.recipientHasMentalImpediment recipient) (portion : c.portionOfCatecheticalInstruction)
+    (permits : c.recipientsConditionPermitsInstructionPortion recipient portion)
+    (omitted : ¬ c.pastorChargedToEnsureInstructionPortion recipient portion) : ¬ AccessibleCatechesis c :=
+  fun h => omitted (h pastor recipient underCare (Or.inr mental) portion permits)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : AccessibleCatechesisCase) (nonePermitted : ∀ recipient portion, ¬ c.recipientsConditionPermitsInstructionPortion recipient portion) :
+    AccessibleCatechesis c := fun _ recipient _ _ portion permitted => False.elim (nonePermitted recipient portion permitted)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : YouthAdultCatechesisCase) (rule : YouthAndAdultCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient) (youth : c.recipientIsYouth recipient) :
+    c.pastorChargedToStrengthenFaithThroughCatechesis recipient ∧
+    c.pastorChargedToEnlightenFaithThroughCatechesis recipient ∧ c.pastorChargedToDevelopFaithThroughCatechesis recipient :=
+  (rule pastor recipient underCare (Or.inl youth)).2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : YouthAdultCatechesisCase) (rule : YouthAndAdultCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient) (adult : c.recipientIsAdult recipient) :
+    c.pastorChargedToUseVariousCatecheticalForms recipient ∧ c.pastorChargedToUseVariousCatecheticalUndertakings recipient :=
+  ⟨(rule pastor recipient underCare (Or.inr adult)).1, (rule pastor recipient underCare (Or.inr adult)).2.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : YouthAdultCatechesisCase) (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient) (adult : c.recipientIsAdult recipient)
+    (noDevelopment : ¬ c.pastorChargedToDevelopFaithThroughCatechesis recipient) :
+    ¬ YouthAndAdultCatechesis c := fun h => noDevelopment (h pastor recipient underCare (Or.inr adult)).2.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (c : YouthAdultCatechesisCase) (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient) (youth : c.recipientIsYouth recipient)
+    (noVariousInitiatives : ¬ c.pastorChargedToUseVariousCatecheticalUndertakings recipient) :
+    ¬ YouthAndAdultCatechesis c := fun h => noVariousInitiatives (h pastor recipient underCare (Or.inl youth)).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ReligiousPreachingCase) (rule : ReligiousCatechesisWithinPastoralCare x)
+    (superior : x.religiousSuperior) (work : x.work) (church : x.ownChurchOfInstituteOrSociety work) :
+    x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work :=
+  canon778_superiors_ensure_diligent_catechesis_in_each_entrusted_work x rule (Or.inl superior) work (Or.inl church)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ReligiousPreachingCase) (rule : ReligiousCatechesisWithinPastoralCare x)
+    (superior : x.superiorOfSocietyOfApostolicLife) (work : x.work) (school : x.ownSchoolOfInstituteOrSociety work) :
+    x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work :=
+  canon778_superiors_ensure_diligent_catechesis_in_each_entrusted_work x rule (Or.inr superior) work (Or.inr (Or.inl school))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ReligiousPreachingCase) (superior : x.superiorOfSocietyOfApostolicLife)
+    (work : x.work) (entrusted : x.otherWorkEntrustedToSuperiorInAnyManner work)
+    (ignored : ¬ x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work) :
+    ¬ ReligiousCatechesisWithinPastoralCare x :=
+  fun rule => ignored (rule (Or.inr superior) work (Or.inr (Or.inr entrusted)))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ReligiousPreachingCase) (noWork : ∀ work, ¬ (x.ownChurchOfInstituteOrSociety work ∨
+    x.ownSchoolOfInstituteOrSociety work ∨ x.otherWorkEntrustedToSuperiorInAnyManner work)) :
+    ReligiousCatechesisWithinPastoralCare x := fun _ work scope => False.elim (noWork work scope)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatecheticalMethodCase) (rule : CatecheticalInstructionMethodsByCanon779 x)
+    (scope : x.catecheticalInstructionInScope) (aid : x.aid)
+    (social : x.socialCommunicationInstrument aid) (effective : x.seemsMoreEffectiveForInstruction aid) :
+    x.boundToUseAid aid :=
+  canon779_each_apparently_more_effective_aid_is_to_be_used x rule scope aid (Or.inr (Or.inr social)) effective
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatecheticalMethodCase) (scope : x.catecheticalInstructionInScope) (aid : x.aid)
+    (help : x.helpForCatechesis aid) (effective : x.seemsMoreEffectiveForInstruction aid)
+    (ignored : ¬ x.boundToUseAid aid) : ¬ CatecheticalInstructionMethodsByCanon779 x :=
+  fun rule => ignored ((rule scope).1 aid (Or.inl help) effective)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatecheticalMethodCase)
+    (noEffectiveAid : ∀ aid, ¬ x.seemsMoreEffectiveForInstruction aid)
+    (noRecipient : ∀ recipient, ¬ x.receivesInstruction recipient) :
+    CatecheticalInstructionMethodsByCanon779 x :=
+  fun _ => ⟨fun aid _ effective => False.elim (noEffectiveAid aid effective),
+    fun recipient receives => False.elim (noRecipient recipient receives)⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatecheticalMethodCase) (scope : x.catecheticalInstructionInScope)
+    (recipient : x.faithful) (receives : x.receivesInstruction recipient)
+    (noAdaptation : ¬ x.boundToAdaptToLifeConditions recipient) : ¬ CatecheticalInstructionMethodsByCanon779 x :=
+  fun rule => noAdaptation ((rule scope).2 recipient receives).2.2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatechistPreparationCase) (rule : CatechistPreparationByCanon780 x)
+    (ordinary : x.localOrdinary) (catechist : x.catechist) (scope : x.catechistUnderOrdinaryCare catechist) :
+    x.ordinaryChargedToEnsureContinuingFormationProvided catechist ∧
+    x.ordinaryChargedToEnsurePracticalLearningOfPedagogicalMethods catechist :=
+  ⟨(rule ordinary catechist scope).2.1, (rule ordinary catechist scope).2.2.2.2⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatechistPreparationCase) (ordinary : x.localOrdinary) (catechist : x.catechist)
+    (scope : x.catechistUnderOrdinaryCare catechist)
+    (noPractice : ¬ x.ordinaryChargedToEnsurePracticalLearningOfPedagogicalMethods catechist) :
+    ¬ CatechistPreparationByCanon780 x :=
+  fun rule => noPractice (rule ordinary catechist scope).2.2.2.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : CatechistPreparationCase) (noOrdinary : ¬ x.localOrdinary) :
+    CatechistPreparationByCanon780 x := fun ordinary => False.elim (noOrdinary ordinary)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionResponsibilityCase) (rule : UniversalMissionResponsibilityByCanon781 x)
+    (person : x.person) (faithful : x.christianFaithful person) :
+    x.obligatedToAssumeOwnPartInMissionaryWork person :=
+  (canon781_each_faithful_assumes_own_part_in_mission x rule person faithful).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionResponsibilityCase) (person : x.person) (faithful : x.christianFaithful person)
+    (noDuty : ¬ x.obligatedToAssumeOwnPartInMissionaryWork person) :
+    ¬ UniversalMissionResponsibilityByCanon781 x :=
+  fun rule => noDuty (rule.2.2 person faithful).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionResponsibilityCase) (nature : x.wholeChurchMissionaryByNature)
+    (duty : x.evangelizationToBeHeldAsFundamentalDutyOfPeopleOfGod)
+    (none : ∀ person, ¬ x.christianFaithful person) : UniversalMissionResponsibilityByCanon781 x :=
+  ⟨nature, duty, fun person faithful => False.elim (none person faithful)⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SupremeMissionDirectionCase) (rule : UniversalMissionDirection x) (u : x.undertaking)
+    (cooperation : x.missionaryCooperationAction u) :
+    x.romanPontiffHasSupremeDirection u ∧ x.collegeOfBishopsHasSupremeCoordination u :=
+  ⟨ (rule u (Or.inr (Or.inr (Or.inr cooperation)))).1,
+    (rule u (Or.inr (Or.inr (Or.inr cooperation)))).2.2.2 ⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SupremeMissionDirectionCase) (u : x.undertaking) (initiative : x.missionaryWorkInitiative u)
+    (noCollegeDirection : ¬ x.collegeOfBishopsHasSupremeDirection u) : ¬ UniversalMissionDirection x :=
+  fun rule => noCollegeDirection (rule u (Or.inl initiative)).2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : SupremeMissionDirectionCase)
+    (none : ∀ u, ¬ (x.missionaryWorkInitiative u ∨ x.missionaryWorkAction u ∨
+      x.missionaryCooperationInitiative u ∨ x.missionaryCooperationAction u)) :
+    UniversalMissionDirection x := fun u scope => False.elim (none u scope)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : BishopMissionSolicitudeCase) (rule : BishopsSponsorMissionaryWork x)
+    (bishop : x.individualBishop) (church : x.particularChurch) (own : x.ownParticularChurch church) :
+    x.boundToInitiateMissionaryEndeavorsIn church ∧ x.boundToSustainMissionaryEndeavorsIn church :=
+  ⟨((rule bishop).2.2.2 church own).1, ((rule bishop).2.2.2 church own).2.2⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : BishopMissionSolicitudeCase) (bishop : x.individualBishop)
+    (church : x.particularChurch) (own : x.ownParticularChurch church)
+    (noFostering : ¬ x.boundToFosterMissionaryEndeavorsIn church) : ¬ BishopsSponsorMissionaryWork x :=
+  fun rule => noFostering ((rule bishop).2.2.2 church own).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : BishopMissionSolicitudeCase) (sponsor : x.sponsorOfUniversalChurch)
+    (all : ∀ church, x.sponsorOfChurch church) (solicitude : x.boundToHaveSpecialMissionSolicitude)
+    (noOwn : ∀ church, ¬ x.ownParticularChurch church) : BishopsSponsorMissionaryWork x :=
+  fun _ => ⟨sponsor, all, solicitude, fun church own => False.elim (noOwn church own)⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedMissionCase) (rule : ConsecratedMissionService x)
+    (member : x.memberOfInstituteOfConsecratedLife) :
+    x.obligatedToPerformMissionaryActionInSpecialManner ∧
+    x.obligatedToPerformMissionaryActionInMannerProperToInstitute := (rule member).2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedMissionCase) (member : x.memberOfInstituteOfConsecratedLife)
+    (noSpecialDuty : ¬ x.obligatedToPerformMissionaryActionInSpecialManner) :
+    ¬ ConsecratedMissionService x := fun rule => noSpecialDuty (rule member).2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : ConsecratedMissionCase) (notMember : ¬ x.memberOfInstituteOfConsecratedLife) :
+    ConsecratedMissionService x := fun member => False.elim (notMember member)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionarySendingCase) (lay : x.otherLayChristianFaithful) :
+    MissionaryCandidateClassByCanon784 {x with nativeToMissionTerritory := false} :=
+  (canon784_candidate_class_independent_of_native_origin x false).2 (Or.inr (Or.inr (Or.inr lay)))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionarySendingCase) (society : x.memberOfSocietyOfApostolicLife) :
+    MissionaryCandidateClassByCanon784 {x with nativeToMissionTerritory := true} :=
+  (canon784_candidate_class_independent_of_native_origin x true).2 (Or.inr (Or.inr (Or.inl society)))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionarySendingCase) (secular : x.secularCleric)
+    (noSending : ¬ x.sentByCompetentEcclesiasticalAuthority) :
+    MissionaryCandidateClassByCanon784 x ∧ ¬ ProperlySentMissionary x :=
+  ⟨Or.inl secular, fun sent => noSending sent.1⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionarySendingCase) (sent : x.sentByCompetentEcclesiasticalAuthority)
+    (purpose : x.sentToCarryOutMissionaryWork) : ProperlySentMissionary x := ⟨sent, purpose⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionarySendingCase) (notMission : ¬ x.sentToCarryOutMissionaryWork) :
+    ¬ ProperlySentMissionary x := fun sent => notMission sent.2
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistWorkCase) (rule : MissionCatechistServiceByCanon785p1 x)
+    (scope : x.missionaryWorkInScope) (c : x.catechist) (employed : x.actuallyEmployedAsMissionCatechist c) :
+    x.subjectToDirectionOfMissionary c ∧ x.devotedToOrganizingWorksOfCharity c :=
+  ⟨((rule scope).2 c employed).2.2.2.1, ((rule scope).2 c employed).2.2.2.2.2.2⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistWorkCase) (scope : x.missionaryWorkInScope)
+    (c : x.catechist) (employed : x.actuallyEmployedAsMissionCatechist c)
+    (noChristianLife : ¬ x.outstandingInChristianLife c) : ¬ MissionCatechistServiceByCanon785p1 x :=
+  fun rule => noChristianLife ((rule scope).2 c employed).2.2.1
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistWorkCase) (duty : x.boundToEmployCatechistsInMissionaryWork)
+    (none : ∀ c, ¬ x.actuallyEmployedAsMissionCatechist c) : MissionCatechistServiceByCanon785p1 x :=
+  fun _ => ⟨duty, fun c employed => False.elim (none c employed)⟩
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistFormationCase) (rule : MissionCatechistFormation x)
+    (catechist : x.missionCatechistInScope) (school : x.schoolsDesignatedForCatechistFormationExistInScope) :
+    x.catechistToBeFormedInDesignatedSchool := (rule catechist).1 school
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistFormationCase) (rule : MissionCatechistFormation x)
+    (catechist : x.missionCatechistInScope) (noSchool : ¬ x.schoolsDesignatedForCatechistFormationExistInScope) :
+    x.catechistToBeFormedUnderMissionaryDirection := (rule catechist).2 noSchool
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistFormationCase) (catechist : x.missionCatechistInScope)
+    (school : x.schoolsDesignatedForCatechistFormationExistInScope)
+    (_missionary : x.catechistToBeFormedUnderMissionaryDirection) (noSchoolFormation : ¬ x.catechistToBeFormedInDesignatedSchool) :
+    ¬ MissionCatechistFormation x := fun rule => noSchoolFormation ((rule catechist).1 school)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionCatechistFormationCase) (notCatechist : ¬ x.missionCatechistInScope) :
+    MissionCatechistFormation x := fun catechist => False.elim (notCatechist catechist)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionImplantationCase) (rule : MissionaryActionImplantsChurch x)
+    (g : x.peopleOrGroup) (unrooted : x.churchNotInitiallyRootedAmong g)
+    (cannotEvangelize : ¬ x.youngChurchAbleToEvangelizeByItself g) :
+    x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished g :=
+  canon786_gospel_heralds_principal_until_young_church_self_evangelizes x rule g unrooted
+    (fun h => cannotEvangelize h.2.2)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionImplantationCase) (g : x.peopleOrGroup) (unrooted : x.churchNotInitiallyRootedAmong g)
+    (insufficient : ¬ x.youngChurchEquippedWithSufficientMeans g)
+    (noHeralds : ¬ x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished g) :
+    ¬ MissionaryActionImplantsChurch x :=
+  fun rule => noHeralds ((rule g unrooted).2 (fun endpoint => insufficient endpoint.2.1))
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (x : MissionImplantationCase)
+    (aim : ∀ g, x.churchNotInitiallyRootedAmong g → x.implantationByChurchIsMissionaryAim g)
+    (resources : ∀ g, x.youngChurchEquippedWithOwnResources g)
+    (means : ∀ g, x.youngChurchEquippedWithSufficientMeans g)
+    (ability : ∀ g, x.youngChurchAbleToEvangelizeByItself g) :
+    MissionaryActionImplantsChurch x :=
+  fun g unrooted => ⟨aim g unrooted, fun incomplete => False.elim (incomplete ⟨resources g, means g, ability g⟩)⟩

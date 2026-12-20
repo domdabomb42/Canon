@@ -8,6 +8,7 @@ import random
 import subprocess
 from collections import Counter
 from pathlib import Path
+from assignment_support import workers as assigned_workers
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -108,7 +109,8 @@ def main():
                "per_book_complete": dict(Counter(str(row["book"]) for row in complete))}
     selected = {row["audit_id"] for row in s4r + s4h}
     corrected = set()
-    for worker in range(1, 4):
+    for assignment in assigned_workers(HERE):
+        worker = assignment["worker"]
         for line in (HERE / f"worker-{worker}/assessments.jsonl").read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             if row["corrected"]:

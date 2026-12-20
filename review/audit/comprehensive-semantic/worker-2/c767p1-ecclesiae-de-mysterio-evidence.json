@@ -1,0 +1,47 @@
+{
+  "source_witnesses": [
+    {
+      "id": "ecclesiae_de_mysterio_1997_aas89",
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_aas89.pdf",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": [
+        {
+          "page_zero_based": 863,
+          "page_text_sha256": "a166e622e04208c61ad603cfe94659d760cf99e710cba3e16e2af7fec282c9f4",
+          "start": 1683,
+          "end": 2045,
+          "text": "Articulus 3 De homilia § 1. Homilia, eminens praedicationis forma « qua per anni liturgici cur­ sum ex textu sacro fidei mysteria et normae vitae christianae exponun­ tur », 68 ipsius liturgiae partem constituit. Quapropter homilia intra Eucharisticam celebrationem sacro reservatur ministro, vel presbytero vel diacono. 69 Excluduntur fideles non ordinati, etsi",
+          "sha256": "117771a2ec5f8640a9c469b0557f5dfe161fb685071aaf667b01bf56b160c15e"
+        },
+        {
+          "page_zero_based": 864,
+          "page_text_sha256": "6f2ca5c9257c071096b135744ad4e225fb6bb456c22f95584306bd3972a68d6b",
+          "start": 34,
+          "end": 2113,
+          "text": "illud impleant munus quod esse dicitur « assistentium pastoralium » vel ca­ techistarum apud quodlibet genus communitatis vel associationis. Etenim non agitur de maiore speciali ingenio ad rem exponendam vel praeparatio­ ne theologica, sed de munere reservato illi qui sacramento Ordinis est insi­ gnitus, circa quod ne Episcopus quidem facultate gaudet dispensationis ad normam iuris, 70 ex eo quod non agitur de lege tantum disciplinan, sed de lege quae munera respicit docendi et sanctificandi stricte inter se conexa. Admitti nequit ipsius ille agendi modus, certis in casibus iam usurpatus, cuius vi homiletica praedicatio committitur disciplinae theologicae auditoribus, nondum ordinatis. 71 Homilia enim minime haberi potest uti exercitatio quaedam ad futurum ministerium. Abrogata censeatur ad praescriptum canonis 767, § 1 quaelibet praece­ dens norma quae fideles non ordinatos admiserit ad homiliam habendam in Eucharistica celebratione. § 2. Licet quidem quandam brevem instructionem praemittere, cuius sit maiorem comprehensionem liturgiae celebrandae fovere, pariterque testimo­ nium quoddam « per occasionem » ad modum exceptionis, dummodo normis liturgicis aptum sit atque exhibitum intra liturgias eucharisticas quae pecu­ liaribus diebus celebrantur (uti diebus sive Seminario sive aegroto dicatis, etc.), si censetur vere congruens, instar explanationis homiliae quam regu­ lariter presbyter celebrans pronuntiat. Hae instructiones et testimonia mini­ me talem habeant sensum ut cum homilia confundi possint. § 3. Facultas « dialogum » instituendi in homilia, 73 aliquando a ministro celebrante adhiberi potest, prudenti cum iudicio, uti instrumentum exposi­ tionis, quo tamen praedicationis munus aliis non delegatur. § 4. Homilia extra Eucharisticam celebrationem a Christifideli non ordi­ nato haberi potest ad normam iuris vel ad normas liturgicas, dummodo ser­ ventur condiciones quae in iisdem continentur. § 5. Homilia nullo pacto concredi potest presbyteris vel diaconis qui di­ missi sunt a statu clericali vel sacri ministerii exercitium reliquerunt.",
+          "sha256": "a48d10f1c54124ef4eec3ce73b49adf63889866bc6b616c54b670d934493444f"
+        }
+      ]
+    },
+    {
+      "id": "ecclesiae_de_mysterio_1997_en",
+      "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_interdic_doc_15081997_en.html",
+      "sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_en.html",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 29925,
+          "end": 32357,
+          "text": "The homily, being an eminent form of preaching, qua per anni liturgici cursum ex textu sacro fidei mysteria et normae vitae christianae exponuntia ,(68) also forms part of the liturgy. The homily, therefore, during the celebration of the Holy Eucharist, must be reserved to the sacred minister, Priest or Deacon(69) to the exclusion of the non-ordained faithful, even if these should have responsibilities as \"pastoral assistants\" or catechists in whatever type of community or group. This exclusion is not based on the preaching ability of sacred ministers nor their theological preparation, but on that function which is reserved to them in virtue of having received the Sacrament of Holy Orders. For the same reason the diocesan Bishop cannot validly dispense from the canonical norm(70) since this is not merely a disciplinary law but one which touches upon the closely connected functions of teaching and sanctifying. For the same reason, the practice, on some occasions, of entrusting the preaching of the homily to seminarians or theology students who are not clerics(71) is not permitted. Indeed, the homily should not be regarded as a training for some future ministry. All previous norms which may have admitted the non-ordained faithful to preaching the homily during the Holy Eucharist are to be considered abrogated by canon 767, § 1.(72) § 2. A form of instruction designed to promote a greater understanding of the liturgy, including personal testimonies, or the celebration of eucharistic liturgies on special occasions (e.g. day of the Seminary, day of the sick etc.) is lawful, of in harmony with liturgical norms, should such be considered objectively opportune as a means of explicating the regular homily preached by the celebrant priest. Nonetheless, these testimonies or explanations may not be such so as to assume a character which could be confused with the homily. § 3. As an expositional aide and providing it does not delegate the duty of preaching to others, the celebrant minister may make prudent use of \"dialogue\" in the homily, in accord with the liturgical norms.(73) § 4. Homilies in non-eucharistic liturgies may be preached by the non-ordained faithful only when expressly permitted by law and when its prescriptions for doing so are observed. § 5. In no instance may the homily be entrusted to priests or deacons who have lost the clerical state or who have abandoned the sacred ministry.(74) ",
+          "sha256": "0e6ef4d54defbd1aec67ebd59123e408a91387f711f05155b791b9a1ae175d66"
+        }
+      ]
+    }
+  ],
+  "source_note": "Supplementary norms; no current effect-date or individual applicability certification."
+}

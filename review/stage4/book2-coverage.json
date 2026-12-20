@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1172,
-    "distinct_mapped_theorems": 1141
+    "stage4_module_theorem_declarations": 1175,
+    "distinct_mapped_theorems": 1144
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -49850,11 +49850,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694GroundApplies",
+        "C694ActualDeclaredGroundsCoherent",
+        "C694ConcurrentDeclarationByReading",
+        "canon694p2_all_ground_reading_includes_established_absence",
         "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "proved_theorem_declarations": [
+        "canon694p2_all_ground_reading_includes_established_absence",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
@@ -49910,10 +49915,12 @@
       "lean_declarations": [
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_confirmation_route_depends_on_institute_right",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_confirmation_route_depends_on_institute_right",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
@@ -53564,7 +53571,9 @@
         ],
         "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
         "current_law_certified": false,
-        "review_limit": "Original and official appendix materially differ. Pinned archived Latin reflects corrected substantive wording and minor comma after 4. Distinct pre-erratum witness and legal effect/application not certified."
+        "review_limit": "Original and official appendix materially differ. Pinned archived Latin reflects corrected substantive wording and minor comma after 4. Distinct pre-erratum witness and legal effect/application not certified.",
+        "printed_composed_latin_text": "Ut sodalis instituti saecularis ad aliud institutum saeculare transeat, serventur praescripta cann. 684, §§ 1, 2, 4 et 685; ut vero ad institutum religiosum vel ad societatem vitae apostolicae aut ex illis ad institutum saeculare fiat transitus, licentia requiritur Sedis Apostolicae, cuius mandatis standum est.",
+        "printed_composed_sha256": "2e45700ba5ddd6c1ef67bee18575bc9a44d33c87bac1e287b2d32d0c7ddb1046"
       }
     },
     {
@@ -54827,6 +54836,7 @@
         "Canon746AdaptedCanon694Case",
         "Canon746AdaptedCanon694Rules",
         "SocietyDismissalByCanon746",
+        "canon746_qualified_concurrent_ground_reading_applies_to_adapted_declaration",
         "canon746_retained_defense_requires_observed_defense",
         "canon746_adapted_recoursal_route_requires_observance",
         "canon746_missing_retained_defense_blocks_compliant_dismissal",
@@ -54834,6 +54844,7 @@
         "canon746_adapted_absence_ground_reuses_canon694_conditions"
       ],
       "proved_theorem_declarations": [
+        "canon746_qualified_concurrent_ground_reading_applies_to_adapted_declaration",
         "canon746_retained_defense_requires_observed_defense",
         "canon746_adapted_recoursal_route_requires_observance",
         "canon746_missing_retained_defense_blocks_compliant_dismissal",
@@ -55683,12 +55694,17 @@
         "canon694p1i1_notorious_defection_is_a_dismissal_ground",
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+        "C694GroundApplies",
+        "C694ActualDeclaredGroundsCoherent",
+        "C694ConcurrentDeclarationByReading",
+        "canon694p2_all_ground_reading_includes_established_absence",
         "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
         "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
@@ -55696,9 +55712,11 @@
         "canon694p1i1_notorious_defection_is_a_dismissal_ground",
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+        "canon694p2_all_ground_reading_includes_established_absence",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
         "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "substantive_theorem_declarations": [
@@ -55706,9 +55724,11 @@
         "canon694p1i1_notorious_defection_is_a_dismissal_ground",
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
         "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+        "canon694p2_all_ground_reading_includes_established_absence",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
         "canon694p3_confirmation_route_depends_on_institute_right",
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "blocker": null,
@@ -56003,15 +56023,21 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694GroundApplies",
+        "C694ActualDeclaredGroundsCoherent",
+        "C694ConcurrentDeclarationByReading",
+        "canon694p2_all_ground_reading_includes_established_absence",
         "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "proved_theorem_declarations": [
+        "canon694p2_all_ground_reading_includes_established_absence",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
       "substantive_theorem_declarations": [
+        "canon694p2_all_ground_reading_includes_established_absence",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p2_absence_only_fact_declaration_identifies_absence_ground"
       ],
@@ -56071,14 +56097,17 @@
       "lean_declarations": [
         "C694p3ConfirmationCompetence",
         "C694p3Confirmation",
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_confirmation_route_depends_on_institute_right",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "proved_theorem_declarations": [
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_confirmation_route_depends_on_institute_right",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],
       "substantive_theorem_declarations": [
+        "canon694p3_same_declaration_confirmation_under_either_reading",
         "canon694p3_confirmation_route_depends_on_institute_right",
         "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"
       ],

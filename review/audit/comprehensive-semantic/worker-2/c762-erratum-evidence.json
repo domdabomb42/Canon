@@ -1,0 +1,22 @@
+{
+  "canon": 762,
+  "original_page_index": 169,
+  "original_page_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
+  "original_span": [
+    1845,
+    2069
+  ],
+  "original_text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, cum inter praecipua ipsorum officia sit Evangelium Dei omnibus annuntiare.",
+  "original_sha256": "ad3e640c9bc351b0e949abbbd626e1c73f1ee867f75c848f01e9666ae773bfc9",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1108,
+    1229
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": " »   762            »     sacri  ministri,  inter quorum praecipua\n                                          officia  sit",
+  "erratum_sha256": "b27c244b1750b541d5e71e85eecd33748e30174c9b5c268bb0a6ac8a8a98d357",
+  "composed": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
+  "composed_sha256": "6baa4f8215a14e23c449694c6e2749f2e6d941ca5f46a0629367c8813c88ceeb",
+  "translation_discrepancy": "Correction of earlier analysis: original AAS requirere, official erratum only changes sacri ministri relative clause, retained requirere. English require matches controlling corrected Latin. Pinned Latin recipere is substantive source discrepancy, not controlling."
+}

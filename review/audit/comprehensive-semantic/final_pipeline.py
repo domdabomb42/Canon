@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from assignment_support import load_manifest, workers as assigned_workers
 
 from unresolved_fields import validate_new
 from unresolved_policy import evaluate, load_reviews, load_triage
@@ -23,7 +24,7 @@ def load(path):
 def require_integrated_inventory():
     inventory = load(HERE / "inventory.json")
     ledger = load(HERE / "integration-ledger.json")
-    assignments = load(HERE / "assignments.json")
+    assignments = load_manifest(HERE)
     universe = {row["stable_id"] for row in inventory["provisions"]}
     confirmed = []
     classified_receipts = []
@@ -103,7 +104,8 @@ def commands():
         ("stage8-engine-tests", python + ["-m", "unittest", "research.stage8.test_engine", "-v"]),
     ])
     fixtures = sorted((ROOT / "tests/fixtures").glob("comprehensive_semantic_worker_*.lean"))
-    for worker in range(1, 4):
+    for assignment in assigned_workers(HERE):
+        worker = assignment["worker"]
         folder = HERE / f"worker-{worker}"
         fixtures.extend(sorted(folder.glob("Batch*.lean")))
         if (folder / "Regression.lean").exists():

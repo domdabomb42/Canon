@@ -85,43 +85,44 @@ example : Not (SacredOilUseByCanon847p1 c847NonOldOilThatIsNotRecent) := by
   simp [SacredOilUseByCanon847p1, c847NonOldOilThatIsNotRecent, c847RegularRecentOil]
 
 def c771AdequateOrdinaryCare : PreachingAudience :=
-  { entrustedFaithful := True
-    savingTruthProposed := True
-    humanDignityAndSocialTeachingProposed := True
+  { pastorRole := .parishPastor
+    christianFaithfulRecipient := True
     faithfulDueToLifeCondition := False
     ordinaryPastoralCareInsufficient := False
     ordinaryPastoralCareAbsent := False
-    nonBelieverInTerritory := False
-    gospelReached := False
-    adaptedToAudience := True
-    adaptedToTime := True
-    humanDignityAndSocialDoctrineTaught := True
-    parishPreachingOrderedByBishopNorms := True
-    diocesanNormsObserved := True }
+    pastorBoundToTakeCareThatWordIsProclaimedToRecipient := False
+    bishopOrParishPastorEspeciallyChargedToReachRecipient := False
+    recipientIsNonbeliever := False
+    recipientLivesInPastorsTerritory := False
+    pastorBoundToProvideThatGospelMessageReachesNonbeliever := False
+    careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful := False
+    gospelReached := False }
 
 example : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
     c771AdequateOrdinaryCare := by
   simp [GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1,
-    c771AdequateOrdinaryCare]
+    PastoralCareDeficitScopeByCanon771p1, c771AdequateOrdinaryCare]
 
-def c771UnservedPastoralCareDeficit : PreachingAudience :=
+def c771UnfulfilledPastoralCareDeficitDuty : PreachingAudience :=
   { c771AdequateOrdinaryCare with
     faithfulDueToLifeCondition := True
     ordinaryPastoralCareInsufficient := True }
 
 example : Not (GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
-    c771UnservedPastoralCareDeficit) := by
+    c771UnfulfilledPastoralCareDeficitDuty) := by
   simp [GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1,
-    c771UnservedPastoralCareDeficit, c771AdequateOrdinaryCare]
+    PastoralCareDeficitScopeByCanon771p1, c771UnfulfilledPastoralCareDeficitDuty, c771AdequateOrdinaryCare]
 
-def c771ServedPastoralCareDeficit : PreachingAudience :=
-  { c771UnservedPastoralCareDeficit with gospelReached := True }
+def c771PastoralCareDeficitDutyRecognized : PreachingAudience :=
+  { c771UnfulfilledPastoralCareDeficitDuty with
+    pastorBoundToTakeCareThatWordIsProclaimedToRecipient := True
+    bishopOrParishPastorEspeciallyChargedToReachRecipient := True }
 
 example : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
-    c771ServedPastoralCareDeficit := by
+    c771PastoralCareDeficitDutyRecognized := by
   simp [GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1,
-    c771ServedPastoralCareDeficit, c771UnservedPastoralCareDeficit,
-    c771AdequateOrdinaryCare]
+    PastoralCareDeficitScopeByCanon771p1, c771PastoralCareDeficitDutyRecognized,
+    c771UnfulfilledPastoralCareDeficitDuty, c771AdequateOrdinaryCare]
 
 def c819QualifiedCandidate : HigherStudyCandidateByCanon819 :=
   { goodOfDioceseRequiresStudy := True

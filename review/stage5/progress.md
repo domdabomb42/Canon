@@ -19,12 +19,12 @@ Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: *
 
 ## Registered source text reconciliation
 
-Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 3 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
+Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 7 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
 
 ## Unresolved applicability issues
 
 - legislative_history_and_effective_scope_unverified: 3770 provision witnesses
-- english_witness_status_requires_review: 3034 provision witnesses
+- english_witness_status_requires_review: 3030 provision witnesses
 - authority_requires_case_review: 722 provision witnesses
 - exception_or_dispensation_requires_case_review: 637 provision witnesses
 - jurisdiction_requires_case_review: 502 provision witnesses
@@ -32,13 +32,13 @@ Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amend
 - earlier_version_history_incomplete: 381 provision witnesses
 - english_translation_unavailable: 245 provision witnesses
 - precedence_or_conflict_requires_case_review: 142 provision witnesses
-- source_transcription_review_pending: 39 provision witnesses
-- source_witness_conflict_review_pending: 36 provision witnesses
-- translation_semantic_discrepancy_requires_review: 23 provision witnesses
-- official_erratum_applicability_review_pending: 7 provision witnesses
+- source_transcription_review_pending: 48 provision witnesses
+- source_witness_conflict_review_pending: 41 provision witnesses
+- translation_semantic_discrepancy_requires_review: 24 provision witnesses
+- official_erratum_applicability_review_pending: 13 provision witnesses
 - supplementary_authority_effective_scope_review_pending: 2 provision witnesses
+- official_erratum_witness_verification_pending: 2 provision witnesses
 - english_page_contains_latin_not_english_translation: 1 provision witnesses
-- exact_latin_clause_witness_missing: 1 provision witnesses
 
 ## Book IV and VII Step 5 revisit
 

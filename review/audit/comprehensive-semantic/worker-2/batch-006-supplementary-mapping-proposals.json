@@ -1,0 +1,62 @@
+[
+  {
+    "proposed_effect_id": "ecclesiae_de_mysterio_1997",
+    "anchor_stable_id": "CIC:766:main@archive-9184880a33a2",
+    "evidence_file": "c766-ecclesiae-de-mysterio-evidence.json",
+    "evidence_sha256": "e546eb756184f99d43372e7c30e7e22dde3cbc7415e013aaaa78f870cf3fbbd0",
+    "proposed_stage4_declarations": [
+      "LayAdmissionConditionsByEcclesiaeDeMysterio",
+      "canon766_ecclesiae_de_mysterio_admission_requirements"
+    ],
+    "primary_credit": false,
+    "individual_applicability_certified": false
+  },
+  {
+    "proposed_effect_id": "ecclesiae_de_mysterio_1997",
+    "anchor_stable_id": "CIC:767:p1@archive-9184880a33a2",
+    "evidence_file": "c767p1-ecclesiae-de-mysterio-evidence.json",
+    "evidence_sha256": "3462aaf32791041c1b9276d3e40b4e2db5b93fb3ecc44ff45305698a7cbae5f1",
+    "proposed_stage4_declarations": [
+      "NonEucharisticNonOrdainedHomilyByEcclesiaeDeMysterio"
+    ],
+    "primary_credit": false,
+    "individual_applicability_certified": false
+  },
+  {
+    "proposed_effect_id": "redemptionis_sacramentum_2004",
+    "anchor_stable_id": "CIC:766:main@archive-9184880a33a2",
+    "evidence_file": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "evidence_sha256": "25cfb46528d0b4c35c10775aa5c23a973afe29d8cf4d3f7d80e5d025d6aeb58d",
+    "proposed_stage4_declarations": [
+      "LayAdmissionConditionsByRedemptionisSacramentum",
+      "canon766_redemptionis_sacramentum_admission_requirements"
+    ],
+    "primary_credit": false,
+    "individual_applicability_certified": false
+  },
+  {
+    "proposed_effect_id": "redemptionis_sacramentum_2004",
+    "anchor_stable_id": "CIC:767:p1@archive-9184880a33a2",
+    "evidence_file": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "evidence_sha256": "25cfb46528d0b4c35c10775aa5c23a973afe29d8cf4d3f7d80e5d025d6aeb58d",
+    "proposed_stage4_declarations": [
+      "MassHomilyMinisterRouteByRedemptionisSacramentum",
+      "MassHomilyByRedemptionisSacramentum",
+      "canon767p1_redemptionis_sacramentum_mass_homily_excludes_lay_custom"
+    ],
+    "primary_credit": false,
+    "individual_applicability_certified": false
+  },
+  {
+    "proposed_effect_id": "authentic_interpretation_767p1_1987",
+    "anchor_stable_id": "CIC:767:p1@archive-9184880a33a2",
+    "evidence_file": "c767p1-authentic-interpretation-proposal.json",
+    "evidence_sha256": "f56f68529b3d3ce2fe2bcfb556fe04174e4caeb0f4c72987a9b0c4eca6797fba",
+    "proposed_stage4_declarations": [
+      "HomilyDispensationBy1987Interpretation",
+      "canon767p1_diocesan_bishop_cannot_dispense_homily_reservation"
+    ],
+    "primary_credit": false,
+    "individual_applicability_certified": false
+  }
+]

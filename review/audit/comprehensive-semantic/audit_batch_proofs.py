@@ -8,6 +8,7 @@ import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from assignment_support import worker as assigned_worker, workers as assigned_workers
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -23,10 +24,10 @@ def module_path(name):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("worker", type=int, choices=(1, 2, 3))
+    parser.add_argument("worker", type=int, choices=[row["worker"] for row in assigned_workers(HERE)])
     parser.add_argument("batch", type=int)
     args = parser.parse_args()
-    assignment = load(HERE / "assignments.json")["workers"][args.worker - 1]
+    assignment = assigned_worker(HERE, args.worker)
     worktree = Path(assignment["worktree"])
     folder = worktree / f"review/audit/comprehensive-semantic/worker-{args.worker}"
     records = [json.loads(line) for line in (folder / "assessments.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]

@@ -1,0 +1,26 @@
+{
+  "id": "WEB-767-P1",
+  "canon": "767",
+  "provision": "p1",
+  "language": "latin",
+  "observed": "Inter praedicationis formas eminet homilia, quae est pars ipsius liturgiae et sacerdoti aut diacono reservatur; in eadem per anni liturgici cursum ex textus sacro fidei mysteria et normae vitae christianae exponantur.",
+  "editorial_reading": "Inter praedicationis formas eminet homilia, quae est pars ipsius liturgiae et sacerdoti aut diacono reservatur ; in eadem per anni liturgici cursum ex textu sacro fidei mysteria et normae vitae christianae exponantur.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "printed p140, page index170",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+  "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+  "review_limit": "Independent coordinator registration pending. No physical print or legal applicability certification.",
+  "controlling_witness_latin_text": "Inter praedicationis formas eminet homilia, quae est pars ipsius liturgiae et sacerdoti aut diacono reservatur ; in eadem per anni liturgici cursum ex textu sacro fidei mysteria et normae vitae christianae exponantur.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 170,
+    "page_text_sha256": "121b29cfe40dd093b93c54fd73f8deb77f86bae7bf57f3666cc7b5d1438f82b7",
+    "start": 930,
+    "end": 1147,
+    "clause_text_sha256": "e21e8fefb554307fec7e9b36ce3db67dd990b93ee628c3bbf8bdf16710d287fd"
+  }
+}

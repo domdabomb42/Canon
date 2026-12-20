@@ -1,0 +1,22 @@
+{
+  "canon": 761,
+  "original_page_index": 169,
+  "original_page_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
+  "original_span": [
+    1392,
+    1833
+  ],
+  "original_text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et pro positio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas, prelo aliisque instrumentis communicationis socialis.",
+  "original_sha256": "00326610c903c1a45e7449cf556bfabc4b8f3b7ec66693865c10a93802419bf1",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1067,
+    1107
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": "761                  ))     factas prelo",
+  "erratum_sha256": "26279ae9ec8fb174f3cf0a06b1000f10cc46f1236c7afdc2097b5b773bfa9cd4",
+  "composed": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
+  "composed_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a",
+  "composition_note": "Official erratum removes comma in factas, prelo; normalize visual line-break pro- / positio as propositio."
+}

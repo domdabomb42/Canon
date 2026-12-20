@@ -1,0 +1,47 @@
+{
+  "source_witnesses": [
+    {
+      "id": "ecclesiae_de_mysterio_1997_aas89",
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_aas89.pdf",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": [
+        {
+          "page_zero_based": 862,
+          "page_text_sha256": "d6a689de6e83b9d8e98f1b5701dbb3e6ffdf95d2033d64dc8ca60228270b32e0",
+          "start": 1354,
+          "end": 1727,
+          "text": "§ 3. Ut subsidium, de quo superius dictum est in § 2, validum sit, quae­ dam memorentur oportet condiciones quae eiusdem agendi rationes respiciunt. Can. 766 C.I.C. condiciones definit quibus positis competens Auctoritas fideles non ordinatos admittere potest ad praedicandum in ecclesia vel orato­ rio. Ipsa usitata locutio admitti possunt in luce ponit quod minime agitur",
+          "sha256": "8ab1a37688f6b6820b1cffad0b65872e92a962662078c46ec84bd8d57d0b9f05"
+        },
+        {
+          "page_zero_based": 863,
+          "page_text_sha256": "a166e622e04208c61ad603cfe94659d760cf99e710cba3e16e2af7fec282c9f4",
+          "start": 54,
+          "end": 1461,
+          "text": "de iure proprio, quod est specificum ius episcoporum, 66 nec de facultate qua presbyteri et diaconi fruuntur. Condiciones quibus talis subest admissio — « si certis in adiunctis neces­ sitas id requirat », « si in casibus particularibus utilitas id suadeat » — aper­ te ostendunt hic agi de casibus exceptionis. Praeterea canon 766 affirmat semper agendum esse iuxta Episcoporum conferentiae praescripta. Hac in no­ vissima clausula memoratus canon statuit fontem primarium unde rite iudi­ cetur « de necessitate » vel « de utilitate », in casibus finitis, quia ipsis in praescriptis Conferentiae Episcopalis, quae Apostolicae Sedis « recognitione » indigent, illustrari debent opportuna criteria quae Episcopo dioecesano sub­ sidio sint ad congrua consilia pastoralia ferenda, quae illius sunt pro ipsa episcopalis muneris natura. § 4. Certis in adiunctis ob exiguum sacrorum ministrorum numerum quibusdam in locis, constantes veraeque condiciones necessitatis vel utilita­ tis dari possunt, quae suadeant admissionem fidelium non ordinatorum ad praedicandum. Praedicatio in ecclesiis et oratoriis fidelibus non ordinatis concedi potest ad sacros ministros supplendos vel ob peculiares utilitatis rationes in casi­ bus particularibus a communi Ecclesiae iure vel a Conferentiis Episcoporum praevisis: quod quidem se con vertere nequit in rem ordinariam nec intellegi debet uti authentica laicatus promotio.",
+          "sha256": "3b0f391ed899d73c3e4d7925b098b1d0558aa642f5358d8cff03901346844fe9"
+        }
+      ]
+    },
+    {
+      "id": "ecclesiae_de_mysterio_1997_en",
+      "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_interdic_doc_15081997_en.html",
+      "sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+      "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_en.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 27989,
+          "end": 29682,
+          "text": "Canon 766 of the Codex Iuris Canonici establishes the conditions under which competent authority may admit the non-ordained faithful to preach in ecclesia vel oratorio. The use of the expression admitti possunt makes clear that in no instance is this a right such as that which is specific and proper to the Bishop (66) or a faculty such as enjoyed by priests and deacons.(67) The terms in which these conditions are expressed — \"If in certain circumstances it is necessary... , ...if in particular cases it would be useful... \" in canon 766, make clear the exceptional nature of such cases as well as the fact that such must always be done iuxta Episcoporum conferentiae praescripta . In this final clause, this Canon establishes the primary source for correct discernment with regard to necessity or useful in specific cases. The prescriptions of the Conference of Bishops in this matter, which must receive the \"recognitio\" of the Apostolic See, are obliged to lay down those opportune criteria which may assist the diocesan Bishop in making appropriate pastoral decisions, proper to the nature of the same episcopal office. § 4. In some areas, circumstances can arise in which a shortage of sacred ministers and permanent, objectively verifiable, situations of need or advantage exist that would recommend the admission of the non-ordained faithful to preaching. Preaching in churches or oratories by the non-ordained faithful can be permitted only as a supply for sacred ministers or for those particular reasons foreseen by the universal law of the Church or by Conferences of Bishops. It cannot, however, be regarded as an ordinary occurrence nor as an authentic promotion of the laity.",
+          "sha256": "4af5fa684551d2340c49c1f31c99209cea5ed6772837a4eb434555a74b1760c7"
+        }
+      ]
+    }
+  ],
+  "source_note": "Interdicasterial instruction 15 August 1997, art.2 nn.3-4: exceptional admission by competent authority in supply or particular utility reasons under universal law or conference norms; conference prescriptions require Apostolic See recognitio; no ordinary practice. Applicability and effect-date qualification remain independent."
+}

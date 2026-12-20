@@ -1,0 +1,134 @@
+{
+  "worker": 2,
+  "batch": 6,
+  "worker_commit": "7c8b6a417263e2e4f2bd71f26d82eae98614d697",
+  "parent": "477fc57306a77b69ada424e51fc470f9c54f24c4",
+  "receipt_range": {
+    "start_inclusive": 250,
+    "end_exclusive": 300,
+    "count": 50
+  },
+  "batch_receipt_ids_sha256": "1809b3f8dc3daecbc53fed77932acb5beaaf84609921cc430df66e2aa88f811e",
+  "patch_sha256": "44528a650dc5f2a23853d17b9d062896128fcd8507fcb6d59647ad218f7ebe62",
+  "decision": "accepted_for_central_integration",
+  "reviewer": "primary_coordinator",
+  "reviewed_at_utc": "2026-12-20T21:40:49.640081+00:00",
+  "verification": {
+    "passed": true,
+    "steps": [
+      {
+        "name": "lake-build",
+        "exit_code": 0,
+        "log_sha256": "041a25291ae77e760703b96c6c806d144cdd71b5d6e607b07b6d7f0849bbd633"
+      },
+      {
+        "name": "proof-audit",
+        "exit_code": 0,
+        "log_sha256": "ac4cd9d22ddf6980a9225de94c9e6bcfb03ebed88a03372160e76f2c61d8c36a"
+      },
+      {
+        "name": "regression-01",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "regression-02",
+        "exit_code": 0,
+        "log_sha256": "ed8202322018a740e5734588f017c4b090ae36d147a26a557c43cad824bc60db"
+      },
+      {
+        "name": "regression-03",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "book-3-coverage",
+        "exit_code": 0,
+        "log_sha256": "456075fdf81451f355d1068c1dd0e11e1c6fae3aa131728e8b88c01b8a2681e0"
+      },
+      {
+        "name": "reconciliation",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "seven-book-assessment",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "python-tests",
+        "exit_code": 0,
+        "log_sha256": "4f81ca06268b89fb6de8b9fe3d3d58c01cd38335e1702126d8f058aa809b5932"
+      }
+    ],
+    "focused_python_tests": 54,
+    "lake_build_exit": 0,
+    "proof_audit": {
+      "declarations": 20745,
+      "theorems": 9746,
+      "violations": 0
+    }
+  },
+  "independent_reviews": [
+    {
+      "stable_id": "CIC:765:main@archive-9184880a33a2",
+      "issue_id": "W2-c765-chaplain-office-vs-superior-license",
+      "category": "CATEGORY_1",
+      "decision": "accepted_narrow_conditional_uncertainty",
+      "rationale": "Official Latin cc. 764?765 and 566?567 plus scholarly commentary support competing readings; both conditional readings and boundaries are modeled; no binding specific resolution was found; qualified interpretation remains required."
+    },
+    {
+      "stable_id": "CIC:759:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-759-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Exact AAS p. 139 locked source and rendered page independently checked; separate source identities preserved."
+    },
+    {
+      "stable_id": "CIC:762:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-762-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Exact AAS p. 139 original and p. 323 erratum slices independently checked; replacement normalization is scoped to the erratum fragment."
+    },
+    {
+      "stable_id": "CIC:767:p1@archive-9184880a33a2",
+      "issue_id": "W2-WEB-767-P1",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Exact AAS p. 140 source hash, coordinates and rendered page independently checked."
+    },
+    {
+      "stable_id": "CIC:775:p2@archive-9184880a33a2",
+      "issue_id": "W2-c775p2-archive-english-later-wording",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Archive Latin/English wording divergence is explicitly marked; no translation is invented."
+    },
+    {
+      "stable_id": "CIC:779:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-779-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Exact AAS p. 142 original and p. 323 erratum slices independently checked and composed."
+    },
+    {
+      "stable_id": "CIC:786:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-786-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Exact AAS p. 143 original and p. 323 erratum slices independently checked and composed."
+    }
+  ],
+  "progress_counts": {
+    "primary_assessments_completed": 929,
+    "centrally_integrated_before_batch": 750,
+    "centrally_integrated_after_batch": 800,
+    "fully_semantically_verified_before_batch": 447,
+    "corrected_and_reverified_before_batch": 394,
+    "remaining_primary": 2841
+  },
+  "completion_gates_satisfied": false,
+  "global_blockers": "Other existing unresolved findings remain; this batch decision is not a claim of global audit completion."
+}

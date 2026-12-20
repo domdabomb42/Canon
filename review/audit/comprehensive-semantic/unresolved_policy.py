@@ -9,6 +9,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
+from assignment_support import workers as assigned_workers
 
 CATEGORIES = {"CATEGORY_1", "CATEGORY_2", "CATEGORY_3"}
 STATUSES = {"open", "resolved", "blocked_source", "blocked_external"}
@@ -28,7 +29,8 @@ def present(value):
 def load_triage(here: Path):
     """Return latest immutable-history entry per worker/provision and errors."""
     latest, errors = {}, []
-    for worker in (1, 2, 3):
+    for assignment in assigned_workers(here):
+        worker = assignment["worker"]
         path = here / f"worker-{worker}" / "unresolved_triage.jsonl"
         if not path.exists():
             continue

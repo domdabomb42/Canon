@@ -1,0 +1,23 @@
+{
+  "canon": 779,
+  "clause": "main",
+  "original_page_index": 172,
+  "original_page_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
+  "original_span": [
+    1468,
+    1780
+  ],
+  "original_text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
+  "original_sha256": "370efa7e14593e41207e81640e41e9cfdd323e635900127fecbc5d36c7f3d055",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1273,
+    1335
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": " »   779            »    communicationis socialis instrumentis",
+  "erratum_sha256": "2ed0c1a6ba3468366f9d7e42f724df66555d643387e70754cba8b22554343a90",
+  "composed": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
+  "composed_sha256": "562ee4adb7ac7cc6f08f901c0ed1e9581278160d68a98702467e59900875f2ed",
+  "archive_difference": "Archive includes erratum socialis, but omits original comma after indoli; English lists character, capabilities, age and conditions separately."
+}

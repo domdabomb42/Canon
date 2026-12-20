@@ -158,10 +158,11 @@ example (d : MarriageDissolutionDiscipline) (h : PaulineInterrogationExceptionBy
       (d.interrogationBeforeBaptism /\ d.graveCauseForPreBaptismException /\
         d.ordinaryPermitsPreBaptismInterrogation) := h.1 done
 
-example (x : MissionGovernance) (h : ConsecratedMissionService x)
-    (members : x.consecratedMembers) :
-    x.dedicatedToChurchServiceByConsecration /\
-      x.missionaryActionUndertakenInInstituteSpecificManner := h members
+example (x : ConsecratedMissionCase) (h : ConsecratedMissionService x)
+    (member : x.memberOfInstituteOfConsecratedLife) :
+    x.dedicatedToServiceOfChurchByConsecration /\
+      x.obligatedToPerformMissionaryActionInSpecialManner /\
+      x.obligatedToPerformMissionaryActionInMannerProperToInstitute := h member
 
 example (f : CanonLaw.BookIII.Canon783.MissionaryDutyFacts)
     (h : CanonLaw.BookIII.Canon783.specialMissionaryDuty f = true)

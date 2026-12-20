@@ -1,0 +1,22 @@
+{
+  "canon": 780,
+  "clause": "main",
+  "original_page_index": 172,
+  "original_page_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
+  "original_span": [
+    1792,
+    2050
+  ],
+  "original_text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio eisdem praebeatur, utque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
+  "original_sha256": "cc6a7a025d7829c944b17510c1936deaf60bb5c4447d085eb8da3c7bdf7b59ea",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1336,
+    1446
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": "  ))   780            »    formatio ipsis praebeatur, iidemque Ec-\n                                    clesiae",
+  "erratum_sha256": "2177d08433a8afd371568cc8b11600fd35a94bb11cccc1885cd6980a81995ed0",
+  "composed": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
+  "composed_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f"
+}

@@ -1,0 +1,249 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-761-MAIN",
+      "canon": 761,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 169,
+        "page_text_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
+        "start": 1392,
+        "end": 1833,
+        "clause_text_sha256": "00326610c903c1a45e7449cf556bfabc4b8f3b7ec66693865c10a93802419bf1",
+        "text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et pro positio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas, prelo aliisque instrumentis communicationis socialis."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1067,
+        "end": 1107,
+        "clause_text_sha256": "26279ae9ec8fb174f3cf0a06b1000f10cc46f1236c7afdc2097b5b773bfa9cd4",
+        "text": "761                  ))     factas prelo"
+      },
+      "original_reading": "factas, prelo",
+      "corrected_reading": "factas prelo",
+      "composed_latin_text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
+      "composed_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 5941,
+        "end": 6380,
+        "clause_text_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a",
+        "containing_canon_span": {
+          "start": 5930,
+          "end": 6381
+        }
+      },
+      "pinned_archive_latin": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
+      "direct_composite_verified": false,
+      "composition_note": "Official erratum removes comma after factas; original OCR pro positio joined as propositio based on printed linebreak. Exact two source slices retained; independent normalization review pending.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Official erratum removes comma after factas; original OCR pro positio joined as propositio based on printed linebreak. Exact two source slices retained; independent normalization review pending. Individual historical applicability remains unapproved."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-768-P1",
+      "canon": 768,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 170,
+        "page_text_sha256": "121b29cfe40dd093b93c54fd73f8deb77f86bae7bf57f3666cc7b5d1438f82b7",
+        "start": 1639,
+        "end": 1763,
+        "clause_text_sha256": "dc1863c6002e923fb848671e3f97ad0735086fcfaec8f6097667ae38cd39efb9",
+        "text": "Divini verbi praecones christifidelibus imprimis proponant quae ad Dei gloriam hominumque salutem credere et facere oportet."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1236,
+        "end": 1272,
+        "clause_text_sha256": "5601417b4b1c9a33a6f4a521fb6834d64cfea77bdc325d7dce433753310483cf",
+        "text": "768, § 1       »     proponant, quae"
+      },
+      "original_reading": "proponant quae",
+      "corrected_reading": "proponant, quae",
+      "composed_latin_text": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
+      "composed_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 8242,
+        "end": 8367,
+        "clause_text_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe",
+        "containing_canon_span": {
+          "start": 8226,
+          "end": 8682
+        }
+      },
+      "pinned_archive_latin": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
+      "direct_composite_verified": true,
+      "composition_note": "Archive agrees with official correction; no substantive discrepancy.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Archive agrees with official correction; no substantive discrepancy. Individual historical applicability remains unapproved."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-779-MAIN",
+      "canon": 779,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 172,
+        "page_text_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
+        "start": 1468,
+        "end": 1780,
+        "clause_text_sha256": "370efa7e14593e41207e81640e41e9cfdd323e635900127fecbc5d36c7f3d055",
+        "text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1273,
+        "end": 1335,
+        "clause_text_sha256": "2ed0c1a6ba3468366f9d7e42f724df66555d643387e70754cba8b22554343a90",
+        "text": " »   779            »    communicationis socialis instrumentis"
+      },
+      "original_reading": "communicationis instrumentis",
+      "corrected_reading": "communicationis socialis instrumentis",
+      "composed_latin_text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
+      "composed_sha256": "562ee4adb7ac7cc6f08f901c0ed1e9581278160d68a98702467e59900875f2ed",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 12301,
+        "end": 12621,
+        "clause_text_sha256": "c76c5084154f69c7f665e1407ae5cc4b3f2147c0081074aaef8d16894d85d59d",
+        "containing_canon_span": {
+          "start": 12290,
+          "end": 12622
+        }
+      },
+      "pinned_archive_latin": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
+      "direct_composite_verified": true,
+      "composition_note": "Archive includes socialis (official correction) but omits comma after indoli present in AAS original.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Archive includes socialis (official correction) but omits comma after indoli present in AAS original. Individual historical applicability remains unapproved."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-780-MAIN",
+      "canon": 780,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 172,
+        "page_text_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
+        "start": 1792,
+        "end": 2050,
+        "clause_text_sha256": "cc6a7a025d7829c944b17510c1936deaf60bb5c4447d085eb8da3c7bdf7b59ea",
+        "text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio eisdem praebeatur, utque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1336,
+        "end": 1446,
+        "clause_text_sha256": "2177d08433a8afd371568cc8b11600fd35a94bb11cccc1885cd6980a81995ed0",
+        "text": "  ))   780            »    formatio ipsis praebeatur, iidemque Ec-\n                                    clesiae"
+      },
+      "original_reading": "formatio eisdem praebeatur, utque",
+      "corrected_reading": "formatio ipsis praebeatur, iidemque",
+      "composed_latin_text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
+      "composed_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 12633,
+        "end": 12893,
+        "clause_text_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f",
+        "containing_canon_span": {
+          "start": 12622,
+          "end": 12894
+        }
+      },
+      "pinned_archive_latin": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
+      "direct_composite_verified": true,
+      "composition_note": "Archive agrees with official correction; no substantive discrepancy.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Archive agrees with official correction; no substantive discrepancy. Individual historical applicability remains unapproved."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-786-MAIN",
+      "canon": 786,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 173,
+        "page_text_sha256": "95d7e2f09e955cf5fdcdfbc65fbced784d37003b54d75e4377538bc97212be60",
+        "start": 1389,
+        "end": 1719,
+        "clause_text_sha256": "c1e24cbc08e8d20e4a9df33329c430871b44fad379e243dc3070b273628cf70f",
+        "text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, instructae scilicet propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1447,
+        "end": 1558,
+        "clause_text_sha256": "efbf9d5e2bad3b08f5ce47d42f916df9b9afe9ec35df025110666e19d8954b15",
+        "text": " »   786            »     constituantur, cum scilicet instructae sint\n                                 propriis"
+      },
+      "original_reading": "constituantur, instructae scilicet propriis",
+      "corrected_reading": "constituantur, cum scilicet instructae sint propriis",
+      "composed_latin_text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant.",
+      "composed_sha256": "8d816352fa1b3d0c3dfd7ead4d9946045275b63e08879de8b7341741bef9d759",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 14507,
+        "end": 14845,
+        "clause_text_sha256": "40768f2a487d5292888fe9561f512c1382200eb808840aa3451cb39c45bfeaf3",
+        "containing_canon_span": {
+          "start": 14496,
+          "end": 14846
+        }
+      },
+      "pinned_archive_latin": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus opus evangelizandi per se ipsae peragere valeant.",
+      "direct_composite_verified": true,
+      "composition_note": "Archive includes cum scilicet instructae sint (official correction), but omits comma after quibus printed in original AAS.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Archive includes cum scilicet instructae sint (official correction), but omits comma after quibus printed in original AAS. Individual historical applicability remains unapproved."
+    }
+  ]
+}

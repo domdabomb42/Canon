@@ -1312,6 +1312,7 @@ structure Canon746Adaptation where
   originalNormObserved : Canon746ReferencedNorm → Prop
   adaptedNormObserved : Canon746ReferencedNorm → Prop
   canon694Case : CanonLaw.Stage4.ReligiousDismissal.C694Case
+  canon694DeclarationReadingEstablishedAsApplicable : CanonLaw.Stage4.ReligiousDismissal.C694DeclarationReading → Prop
   absenceFromCurrentlyAssignedSocietyHouse : Prop
   absenceFromCurrentlyAssignedLegitimateSocietyCommunityOtherThanHouse : Prop
 
@@ -1343,7 +1344,9 @@ def Canon746AdaptedCanon694Rules (s : SocietyMemberAndGovernance) (a : Canon746A
   CanonLaw.Stage4.ReligiousDismissal.C694AutomaticDismissalBy2019Witness c ∧
     CanonLaw.Stage4.ReligiousDismissal.C694Declaration c ∧
     CanonLaw.Stage4.ReligiousDismissal.C694p3Confirmation c ∧
-    CanonLaw.Stage4.ReligiousDismissal.C694SearchAndUnlocatabilityDeclarationBy2019Circular c
+    CanonLaw.Stage4.ReligiousDismissal.C694SearchAndUnlocatabilityDeclarationBy2019Circular c ∧
+    (∀ reading, a.canon694DeclarationReadingEstablishedAsApplicable reading →
+      CanonLaw.Stage4.ReligiousDismissal.C694ConcurrentDeclarationByReading c reading)
 
 def SocietyDismissalByCanon746 (s : SocietyMemberAndGovernance)
     (a : Canon746Adaptation) : Prop :=
@@ -1386,6 +1389,15 @@ theorem canon746_all_referenced_norms_have_conditional_observance
     (dismissalCase : s.dismissalCaseUnderCanon746ConcernsMember)
     (norm : Canon746ReferencedNorm) : Canon746RequirementAt a norm :=
   (rule.1 dismissalCase).2.2 norm
+
+theorem canon746_qualified_concurrent_ground_reading_applies_to_adapted_declaration
+    (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)
+    (rule : SocietyDismissalByCanon746 s a)
+    (reading : CanonLaw.Stage4.ReligiousDismissal.C694DeclarationReading)
+    (qualified : a.canon694DeclarationReadingEstablishedAsApplicable reading) :
+    CanonLaw.Stage4.ReligiousDismissal.C694ConcurrentDeclarationByReading
+      (Canon746AdaptedCanon694Case s a) reading :=
+  rule.2.2.2.2.2 reading qualified
 
 theorem canon746_adapted_absence_ground_reuses_canon694_conditions
     (s : SocietyMemberAndGovernance) (a : Canon746Adaptation)

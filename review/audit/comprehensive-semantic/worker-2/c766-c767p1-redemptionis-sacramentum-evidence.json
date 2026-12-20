@@ -1,0 +1,54 @@
+{
+  "source_witnesses": [
+    {
+      "id": "redemptionis_sacramentum_2004_aas96",
+      "url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2004/settembre%202004.pdf",
+      "sha256": "1cd32c687cc099f8ae9f4d7f0eb7e1eed8a429e8f84b62a335f7b28db21260f6",
+      "cache_path": "data/raw/instruments/redemptionis_sacramentum_2004_aas96.pdf",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": [
+        {
+          "page_zero_based": 49,
+          "page_text_sha256": "4b8c913262f0bd6d2d2292cecc815ecc5bbf0c7de151c2bb09ef183563b4468f",
+          "start": 48,
+          "end": 1061,
+          "text": "64. Homilia, quae decursu celebrationis sanctae Missae tenetur et pars est ipsius liturgiae,142 « de more ab ipso Sacerdote celebrante habeatur vel ab eo committatur Sacerdoti concelebranti, vel quandoque, pro opportunitate, etiam Diacono, numquam vero laico.143 In casibus peculiaribus iustaque de causa homilia haberi potest etiam ab Episcopo vel Presbytero qui celebrationi interest quin concelebrare possit ».144 65. Memorandum est quod abrogata censetur ad praescriptum canonis 767, § 1, quaelibet praecedens norma quae fideles non ordinatos admiserit ad homiliam habendam in eucharistica celebratione.145 Quae admissio reprobatur, ita ut vi nullius consuetudinis permitti possit. 66. Prohibitio admissionis laicorum ad praedicationem intra Missae celebrationem valet etiam de seminariorum alumnis, de disciplinae theologicae auditoribus et de illis, qui officium « assistentium pastoralium », ut aiunt, acceperint, neque ullum aliud laicorum genus vel coetus vel communitas vel associatio excipiatur.146 67.",
+          "sha256": "f594a896527a23b3c851bc13852c5e2c951654d960e2fa35fe131c1caabad3bb"
+        },
+        {
+          "page_zero_based": 72,
+          "page_text_sha256": "c5e1e9b31c7e360574b3657b88dd1ad40ba9798cb64ebc2e91546148cc5c0156",
+          "start": 1068,
+          "end": 1834,
+          "text": "161. Sicut iam dictum est, homilia ob suum momentum atque naturam Sacerdoti aut Diacono intra Missam reservatur.260 Ad ceteras formas praedicationis quod attinet, si peculiaribus in adiunctis necessitas id requirat aut in casibus particularibus utilitas id suadeat, ad praedicandum in ecclesia vel in oratorio extra Missam admitti possunt, ad normam iuris, christifideles laici.261 Quod fieri potest solummodo ob exiguum sacrorum ministrorum numerum quibusdam in locis ad eosdem supplendos, nec converti licet a casu omnino exceptionis in rem ordinariam, nec intellegi debet uti authentica laicatus promotio.262 Praeterea meminerint omnes facultatem ita permittendi ad Ordinarios loci et quidem ad actum, non autem ad alios, etiam Presbyteros vel Diaconos, spectare.",
+          "sha256": "e919277e601a8f5a7243292fcb3c65c8eb2a3ef84784bf786b95b9797b40f868"
+        }
+      ]
+    },
+    {
+      "id": "redemptionis_sacramentum_2004_en",
+      "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
+      "sha256": "cddb0cf0d28f91ef617cb651e967c0b11faad917fb683d9e637236e2db6fc101",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "cache_path": "data/raw/instruments/redemptionis_sacramentum_2004_en.html",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 43090,
+          "end": 44218,
+          "text": "[64.] The homily, which is given in the course of the celebration of Holy Mass and is a part of the Liturgy itself, [142] “should ordinarily be given by the Priest celebrant himself. He may entrust it to a concelebrating Priest or occasionally, according to circumstances, to a Deacon, but never to a layperson. [143] In particular cases and for a just cause, the homily may even be given by a Bishop or a Priest who is present at the celebration but cannot concelebrate”. [144] [65.] It should be borne in mind that any previous norm that may have admitted non-ordained faithful to give the homily during the eucharistic celebration is to be considered abrogated by the norm of canon 767 §1. [145] This practice is reprobated, so that it cannot be permitted to attain the force of custom. [66.] The prohibition of the admission of laypersons to preach within the Mass applies also to seminarians, students of theological disciplines, and those who have assumed the function of those known as “pastoral assistants”; nor is there to be any exception for any other kind of layperson, or group, or community, or association. [146] ",
+          "sha256": "30ec79ea17f7bee97ac3596b819c84393bb531ab888753a9a7f2520ee3b6eccf"
+        },
+        {
+          "paragraph_index": 0,
+          "start": 92148,
+          "end": 93155,
+          "text": "[161.] As was already noted above, the homily on account of its importance and its nature is reserved to the Priest or Deacon during Mass. [260] As regards other forms of preaching, if necessity demands it in particular circumstances, or if usefulness suggests it in special cases, lay members of Christ’s faithful may be allowed to preach in a church or in an oratory outside Mass in accordance with the norm of law. [261] This may be done only on account of a scarcity of sacred ministers in certain places, in order to meet the need, and it may not be transformed from an exceptional measure into an ordinary practice, nor may it be understood as an authentic form of the advancement of the laity. [262] All must remember besides that the faculty for giving such permission belongs to the local Ordinary, and this as regards individual instances; this permission is not the competence of anyone else, even if they are Priests or Deacons. 3. Particular Celebrations carried out in the Absence of a Priest ",
+          "sha256": "d819731f137fcebc9ae100227aa6b2821edd31536a12baa4320049ba2883aea6"
+        }
+      ]
+    }
+  ],
+  "source_note": "Supplementary norms; no current effect-date or individual applicability certification."
+}

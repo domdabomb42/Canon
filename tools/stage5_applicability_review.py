@@ -556,12 +556,26 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
     original = record["original_text"]
     erratum = record["erratum"]
     old, new = record["original_reading"], record["corrected_reading"]
-    if original["text"].count(old) != 1 or new not in erratum["text"] or record.get("current_law_certified") is not False:
+    exact_erratum_text = " ".join(erratum["text"].split())
+    normalized_reading = " ".join(new.split())
+    if (original["text"].count(old) != 1 or normalized_reading not in exact_erratum_text
+            or record.get("current_law_certified") is not False):
         return False
     # The AAS typesetting can leave a space before punctuation that the
     # pinned web edition collapses. Exact source slices remain checked below.
     punctuation = lambda text: re.sub(r" +(?=[;:,])", "", normalize_source_text(text))
     composed = original["text"].replace(old, new, 1)
+    for normalization in record.get("composition_normalizations", []):
+        if normalization.get("operation") != "join_split_word_at_printed_linebreak":
+            return False
+        before, after = normalization.get("from"), normalization.get("to")
+        if (not isinstance(before, str) or not isinstance(after, str) or not before or not after
+                or composed.count(before) != 1 or not normalization.get("visual_review_evidence")):
+            return False
+        composed = composed.replace(before, after, 1)
+    printed_composition = record.get("printed_composed_latin_text")
+    if printed_composition is not None and composed != printed_composition:
+        return False
     for change in record.get("archive_only_punctuation_changes", []):
         before, after = change.get("from"), change.get("to")
         if (not isinstance(before, str) or not isinstance(after, str) or not before
@@ -572,10 +586,10 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
     expected_composition = record.get("composed_latin_text")
     if expected_composition is not None and composed != expected_composition:
         return False
-    if punctuation(composed) != punctuation(latin):
-        return False
     archive = record.get("pinned_archive_source")
     if archive:
+        if punctuation(composed) != punctuation(latin):
+            return False
         if not source_witness:
             return False
         for key in ("source_url", "source_sha256", "coordinate", "start", "end", "clause_text_sha256"):

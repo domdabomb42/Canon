@@ -1,0 +1,77 @@
+[
+  {
+    "id": "AAS-1983-ERRATUM-761-MAIN",
+    "role": "original_text",
+    "hash": "00326610c903c1a45e7449cf556bfabc4b8f3b7ec66693865c10a93802419bf1"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-761-MAIN",
+    "role": "erratum",
+    "hash": "26279ae9ec8fb174f3cf0a06b1000f10cc46f1236c7afdc2097b5b773bfa9cd4"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-768-P1",
+    "role": "original_text",
+    "hash": "dc1863c6002e923fb848671e3f97ad0735086fcfaec8f6097667ae38cd39efb9"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-768-P1",
+    "role": "erratum",
+    "hash": "5601417b4b1c9a33a6f4a521fb6834d64cfea77bdc325d7dce433753310483cf"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-779-MAIN",
+    "role": "original_text",
+    "hash": "370efa7e14593e41207e81640e41e9cfdd323e635900127fecbc5d36c7f3d055"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-779-MAIN",
+    "role": "erratum",
+    "hash": "2ed0c1a6ba3468366f9d7e42f724df66555d643387e70754cba8b22554343a90"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-780-MAIN",
+    "role": "original_text",
+    "hash": "cc6a7a025d7829c944b17510c1936deaf60bb5c4447d085eb8da3c7bdf7b59ea"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-780-MAIN",
+    "role": "erratum",
+    "hash": "2177d08433a8afd371568cc8b11600fd35a94bb11cccc1885cd6980a81995ed0"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-786-MAIN",
+    "role": "original_text",
+    "hash": "c1e24cbc08e8d20e4a9df33329c430871b44fad379e243dc3070b273628cf70f"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-786-MAIN",
+    "role": "erratum",
+    "hash": "efbf9d5e2bad3b08f5ce47d42f916df9b9afe9ec35df025110666e19d8954b15"
+  },
+  {
+    "id": "WEB-779-MAIN",
+    "role": "controlling_witness",
+    "hash": "562ee4adb7ac7cc6f08f901c0ed1e9581278160d68a98702467e59900875f2ed"
+  },
+  {
+    "id": "WEB-786-MAIN",
+    "role": "controlling_witness",
+    "hash": "8d816352fa1b3d0c3dfd7ead4d9946045275b63e08879de8b7341741bef9d759"
+  },
+  {
+    "id": "WEB-759-MAIN",
+    "role": "controlling_witness",
+    "hash": "ccc1b0649e35c2e2d4965317ed8bcc5e1582f8fa00819bce45b547c86fa4c97b"
+  },
+  {
+    "id": "WEB-762-MAIN",
+    "role": "controlling_witness",
+    "hash": "6baa4f8215a14e23c449694c6e2749f2e6d941ca5f46a0629367c8813c88ceeb"
+  },
+  {
+    "id": "WEB-767-P1",
+    "role": "controlling_witness",
+    "hash": "e21e8fefb554307fec7e9b36ce3db67dd990b93ee628c3bbf8bdf16710d287fd"
+  }
+]

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from unresolved_fields import validate_new
 from unresolved_policy import evaluate, load_reviews, load_triage
+from assignment_support import load_manifest, validate_receipt_sequence
 
 HERE = Path(__file__).resolve().parent
 GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
@@ -27,7 +28,7 @@ def save(path: Path, value):
 def main():
     now = datetime.now(timezone.utc)
     inventory = load(HERE / "inventory.json")
-    assignments = load(HERE / "assignments.json")
+    assignments = load_manifest(HERE)
     ids = [row["stable_id"] for row in inventory["provisions"]]
     assigned = [sid for worker in assignments["workers"] for sid in worker["provision_ids"]]
     if len(ids) != len(set(ids)) or len(assigned) != len(set(assigned)) or set(ids) != set(assigned):
@@ -45,6 +46,8 @@ def main():
                 continue
             try:
                 row = json.loads(line)
+                if len(rows) >= len(assignment["provision_ids"]):
+                    raise ValueError("receipt sequence exceeds the assigned queue")
                 if row["stable_id"] != assignment["provision_ids"][len(rows)]:
                     raise ValueError("receipt is not the next assigned provision")
                 if row["initial_severity"] not in GRADES or row["final_severity"] not in GRADES:
@@ -57,6 +60,7 @@ def main():
                 errors.append(f"worker {number}, line {line_number}: {exc}")
                 break
         recorded = len(rows)
+        validate_receipt_sequence(assignment["provision_ids"], [row["stable_id"] for row in rows])
         verified = []
         for row in rows:
             status = row.get("verification_status", row.get("compile_status", "missing"))

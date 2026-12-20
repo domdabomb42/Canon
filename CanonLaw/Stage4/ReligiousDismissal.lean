@@ -11,6 +11,14 @@ inductive C694ConfirmationAuthority
   | other
   deriving DecidableEq
 
+inductive C694Ground where
+  | notoriousDefection | marriage | absence
+  deriving DecidableEq
+
+inductive C694DeclarationReading where
+  | atLeastOneEstablishedGround | allEstablishedGrounds
+  deriving DecidableEq
+
 structure C694Case where
   memberOfInstitute : Prop
   notoriouslyDefectedFromCatholicFaith : Prop
@@ -32,11 +40,12 @@ structure C694Case where
   proofsCollectedBeforeDeclaration : Prop
   declarationIssuedWithoutDelay : Prop
   declarationForJuridicalEstablishmentOfDismissal : Prop
-  declarationIssuedUnderAbsenceGround : Prop
-  declarationJuridicallyEstablishedUnderAbsenceGround : Prop
-  declarationActuallyConfirmed : Prop
+  declarationIdentifier : Nat
+  declaredGround : C694Ground → Prop
+  juridicallyEstablishedGroundForDeclaration : Nat → C694Ground → Prop
+  confirmationGrantedForDeclaration : Nat → Prop
   instituteOfDiocesanRight : Prop
-  declarationConfirmingAuthority : C694ConfirmationAuthority
+  confirmingAuthorityForDeclaration : Nat → C694ConfirmationAuthority
 
 /-- The official Dicastery circular of 8 September 2019, nn.2, 4--7,
 requires actual illegitimate absence AND unlocatability, the established
@@ -95,13 +104,36 @@ theorem canon694p1i3_absence_ground_has_twelve_continuous_month_threshold
     C694AutomaticGround c :=
   Or.inr (Or.inr ⟨absence, months, unlocatability, timing⟩)
 
+def C694GroundApplies (c : C694Case) (ground : C694Ground) : Prop :=
+  match ground with
+  | .notoriousDefection => c.notoriouslyDefectedFromCatholicFaith
+  | .marriage => C694MarriageGround c
+  | .absence => C694AbsenceGround c
+
+/-- Each case refers to one identified dismissal declaration. Ground
+coverage concerns this same document, and juridical establishment and
+confirmation are matched by its identity, not a separate proceeding. -/
+def C694Case.declarationIssuedUnderAbsenceGround (c : C694Case) : Prop :=
+  c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧ c.declaredGround .absence
+
+def C694Case.declarationJuridicallyEstablishedUnderAbsenceGround (c : C694Case) : Prop :=
+  c.juridicallyEstablishedGroundForDeclaration c.declarationIdentifier .absence
+
+def C694Case.declarationActuallyConfirmed (c : C694Case) : Prop :=
+  c.confirmationGrantedForDeclaration c.declarationIdentifier
+
+def C694Case.declarationConfirmingAuthority (c : C694Case) : C694ConfirmationAuthority :=
+  c.confirmingAuthorityForDeclaration c.declarationIdentifier
+
+def C694ActualDeclaredGroundsCoherent (c : C694Case) : Prop :=
+  (∃ ground, c.declaredGround ground) ∧
+    (∀ ground, c.declaredGround ground → C694GroundApplies c ground)
+
 def C694Declaration (c : C694Case) : Prop :=
   c.memberOfInstitute ∧ C694AutomaticGround c →
     c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
     c.proofsCollectedBeforeDeclaration ∧ c.declarationIssuedWithoutDelay ∧
-    c.declarationForJuridicalEstablishmentOfDismissal ∧
-    (C694AbsenceGround c ∧ ¬ c.notoriouslyDefectedFromCatholicFaith ∧ ¬ C694MarriageGround c →
-      c.declarationIssuedUnderAbsenceGround)
+    c.declarationForJuridicalEstablishmentOfDismissal ∧ C694ActualDeclaredGroundsCoherent c
 
 theorem canon694p2_declaration_includes_superior_council_and_collected_proofs
     (c : C694Case) (h : C694Declaration c)
@@ -115,8 +147,15 @@ theorem canon694p2_declaration_includes_superior_council_and_collected_proofs
 theorem canon694p2_absence_only_fact_declaration_identifies_absence_ground
     (c : C694Case) (h : C694Declaration c) (member : c.memberOfInstitute)
     (absence : C694AbsenceGround c) (notDefection : ¬ c.notoriouslyDefectedFromCatholicFaith)
-    (notMarriage : ¬ C694MarriageGround c) : c.declarationIssuedUnderAbsenceGround :=
-  (h ⟨member, Or.inr (Or.inr absence)⟩).2.2.2.2 ⟨absence, notDefection, notMarriage⟩
+    (notMarriage : ¬ C694MarriageGround c) : c.declarationIssuedUnderAbsenceGround := by
+  have result := h ⟨member, Or.inr (Or.inr absence)⟩
+  obtain ⟨ground, declared⟩ := result.2.2.2.2.1
+  have applies := result.2.2.2.2.2 ground declared
+  refine ⟨result.1, ?_⟩
+  cases ground with
+  | notoriousDefection => exact False.elim (notDefection applies)
+  | marriage => exact False.elim (notMarriage applies)
+  | absence => exact declared
 
 def C694p3ConfirmationCompetence (c : C694Case) : Prop :=
   (¬ c.instituteOfDiocesanRight ∧ c.declarationConfirmingAuthority = .holySee) ∨
@@ -138,6 +177,31 @@ theorem canon694p3_juridical_establishment_under_absence_ground_requires_issued_
     (absence : C694AbsenceGround c) (established : c.declarationJuridicallyEstablishedUnderAbsenceGround) :
     c.declarationIssuedUnderAbsenceGround ∧ c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c :=
   h ⟨member, absence, Or.inr established⟩
+
+/-- Conditional readings of concurrent grounds. Both use confirmation
+only for a declaration that actually includes item 3 or asserts juridical
+establishment on that same ground. The disputed point is whether an
+otherwise qualifying independently sufficient declared ground can discharge
+the declaration duty while item 3 also factually applies. -/
+def C694ConcurrentDeclarationByReading (c : C694Case) (reading : C694DeclarationReading) : Prop :=
+  C694Declaration c ∧ C694p3Confirmation c ∧
+    match reading with
+    | .atLeastOneEstablishedGround => True
+    | .allEstablishedGrounds =>
+      c.memberOfInstitute → ∀ ground, C694GroundApplies c ground → c.declaredGround ground
+
+theorem canon694p2_all_ground_reading_includes_established_absence
+    (c : C694Case) (h : C694ConcurrentDeclarationByReading c .allEstablishedGrounds)
+    (member : c.memberOfInstitute) (absence : C694AbsenceGround c) :
+    c.declarationIssuedUnderAbsenceGround :=
+  ⟨(h.1 ⟨member, Or.inr (Or.inr absence)⟩).1, h.2.2 member .absence absence⟩
+
+theorem canon694p3_same_declaration_confirmation_under_either_reading
+    (c : C694Case) (reading : C694DeclarationReading) (h : C694ConcurrentDeclarationByReading c reading)
+    (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
+    (issued : c.declarationIssuedUnderAbsenceGround) :
+    c.confirmationGrantedForDeclaration c.declarationIdentifier ∧ C694p3ConfirmationCompetence c :=
+  (h.2.1 ⟨member, absence, Or.inl issued⟩).2
 
 theorem canon694_circular_requires_search_and_first_declaration
     (c : C694Case) (h : C694SearchAndUnlocatabilityDeclarationBy2019Circular c)

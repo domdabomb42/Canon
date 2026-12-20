@@ -9,6 +9,8 @@ from pathlib import Path
 
 from unresolved_fields import validate_new
 from unresolved_policy import issue_state, present
+from assignment_support import (validate_receipt_sequence, worker as assigned_worker,
+                                workers as assigned_workers)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -60,17 +62,17 @@ def validate_batch_triage(rows, worker, sidecar_text):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("worker", type=int, choices=(1, 2, 3))
+    parser.add_argument("worker", type=int, choices=[row["worker"] for row in assigned_workers(HERE)])
     parser.add_argument("commit")
     args = parser.parse_args()
     assignment_file = json.loads((HERE / "assignments.json").read_text(encoding="utf-8"))
-    worker = assignment_file["workers"][args.worker - 1]
+    worker = assigned_worker(HERE, args.worker)
     commit = git("rev-parse", args.commit).decode().strip()
     subprocess.run(["git", "merge-base", "--is-ancestor", commit, worker["branch"]], cwd=ROOT, check=True)
     ledger_path = HERE / "integration-ledger.json"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else []
     previous = [entry for entry in ledger if entry["worker"] == args.worker]
-    parent = previous[-1]["worker_commit"] if previous else assignment_file["baseline_commit"]
+    parent = previous[-1]["worker_commit"] if previous else worker.get("starting_commit", assignment_file["baseline_commit"])
     start = previous[-1]["end_exclusive"] if previous else 0
     end = min(start + assignment_file["batch_size"], worker["count"])
     actual_parent = git("rev-parse", commit + "^").decode().strip()
@@ -78,8 +80,9 @@ def main():
         raise ValueError(f"Expected the next batch commit directly after {parent}; found {actual_parent}")
     folder = f"review/audit/comprehensive-semantic/worker-{args.worker}"
     records = [json.loads(line) for line in git("show", f"{commit}:{folder}/assessments.jsonl").decode("utf-8-sig").splitlines() if line.strip()]
-    if [row["stable_id"] for row in records] != worker["provision_ids"][:end]:
-        raise ValueError("The committed receipt sequence is not the expected exact worker prefix")
+    validate_receipt_sequence(worker["provision_ids"], [row["stable_id"] for row in records], complete=(end == worker["count"]))
+    if len(records) != end:
+        raise ValueError("The committed receipt sequence has the wrong batch length")
     for ordinal, row in enumerate(records[start:end], start + 1):
         validate_new(row, args.worker, ordinal)
         if row["initial_severity"] not in GRADES or row["final_severity"] not in GRADES:

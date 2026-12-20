@@ -1,0 +1,22 @@
+{
+  "canon": 768,
+  "clause": "p1",
+  "original_page_index": 170,
+  "original_page_sha256": "121b29cfe40dd093b93c54fd73f8deb77f86bae7bf57f3666cc7b5d1438f82b7",
+  "original_span": [
+    1639,
+    1763
+  ],
+  "original_text": "Divini verbi praecones christifidelibus imprimis proponant quae ad Dei gloriam hominumque salutem credere et facere oportet.",
+  "original_sha256": "dc1863c6002e923fb848671e3f97ad0735086fcfaec8f6097667ae38cd39efb9",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1236,
+    1272
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": "768, § 1       »     proponant, quae",
+  "erratum_sha256": "5601417b4b1c9a33a6f4a521fb6834d64cfea77bdc325d7dce433753310483cf",
+  "composed": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
+  "composed_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe"
+}

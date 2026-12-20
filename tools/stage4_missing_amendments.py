@@ -24,9 +24,12 @@ VERSIONED_MODELS = {
             "canon694p1i1_notorious_defection_is_a_dismissal_ground",
             "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
             "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+            "C694GroundApplies", "C694ActualDeclaredGroundsCoherent", "C694ConcurrentDeclarationByReading",
+            "canon694p2_all_ground_reading_includes_established_absence",
             "C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs",
             "canon694p2_absence_only_fact_declaration_identifies_absence_ground",
             "C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right",
+            "canon694p3_same_declaration_confirmation_under_either_reading",
             "canon694p3_juridical_establishment_under_absence_ground_requires_issued_confirmed_declaration"]),
     "CIC:695:p1@CIC:695:p1:recognitum_2022": (
         "ReligiousDismissal", ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
@@ -173,7 +176,8 @@ VERSIONED_MODELS = {
             "revised_association_with_apostolic_faculty_is_permitted_channel"]),
     "CIC:775:p2@CIC:775:p2:competentias_2022": (
         "TeachingAuthority", ["ConferenceCatechismProvisionRevised2022",
-            "revised_conference_catechism_requires_prior_confirmation"]),
+            "revised_conference_catechism_requires_prior_confirmation",
+            "canon775p2_2022_conference_cares_for_territorial_catechism_when_useful"]),
 }
 
 SOURCE_IDENTICAL_MODEL_REUSE = {

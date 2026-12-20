@@ -1,0 +1,47 @@
+{
+  "id": "WEB-762-MAIN",
+  "canon": "762",
+  "provision": "main",
+  "language": "latin",
+  "observed": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est recipere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
+  "editorial_reading": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "p139 original; p323 Appendix 22 Sept 1983",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann756-780_en.html",
+  "controlling_witness_latin_text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
+  "status": "official_erratum_composite_source_proposal",
+  "review_limit": "Raw sorted appendix multiple spacing/newline in replacement reading requires explicitly verified whitespace normalization. No law-in-force certification.",
+  "controlling_witness_coordinates": {
+    "coordinate": "official_erratum_composite",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "clause_text_sha256": "6baa4f8215a14e23c449694c6e2749f2e6d941ca5f46a0629367c8813c88ceeb",
+    "slices": [
+      {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 169,
+        "page_text_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
+        "start": 1845,
+        "end": 2069,
+        "clause_text_sha256": "ad3e640c9bc351b0e949abbbd626e1c73f1ee867f75c848f01e9666ae773bfc9",
+        "text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, cum inter praecipua ipsorum officia sit Evangelium Dei omnibus annuntiare."
+      },
+      {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1108,
+        "end": 1229,
+        "clause_text_sha256": "b27c244b1750b541d5e71e85eecd33748e30174c9b5c268bb0a6ac8a8a98d357",
+        "text": " »   762            »     sacri  ministri,  inter quorum praecipua\n                                          officia  sit"
+      }
+    ],
+    "replacement_from": "sacri ministri, cum inter praecipua ipsorum officia sit",
+    "replacement_to": "sacri ministri, inter quorum praecipua officia sit",
+    "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing"
+  }
+}

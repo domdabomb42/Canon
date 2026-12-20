@@ -10,13 +10,19 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from assignment_support import workers as assigned_workers
 
 HERE = Path(__file__).resolve().parent
 REQUIRED = ("stable_id", "specific_reason", "supporting_evidence",
             "attempted_repairs", "recommended_resolution")
 # Last saved primary receipt in each worktree when the three-category policy
 # began. Earlier receipts are preserved and must be triaged in a sidecar.
-CUTOVER = {1: 207, 2: 157, 3: 164}
+LEGACY_CUTOVER = {1: 207, 2: 157, 3: 164}
+
+
+def cutovers():
+    return {row["worker"]: row.get("legacy_cutover_ordinal", LEGACY_CUTOVER.get(row["worker"], 0))
+            for row in assigned_workers(HERE)}
 
 
 def present(value):
@@ -35,7 +41,7 @@ def missing_fields(row):
 
 
 def validate_new(row, worker, ordinal):
-    if row.get("final_severity") != "UNRESOLVED" or ordinal <= CUTOVER[worker]:
+    if row.get("final_severity") != "UNRESOLVED" or ordinal <= cutovers().get(worker, 0):
         return
     missing = missing_fields(row)
     if missing:
@@ -44,7 +50,8 @@ def validate_new(row, worker, ordinal):
 
 
 def receipt_rows():
-    for worker in (1, 2, 3):
+    for assignment in assigned_workers(HERE):
+        worker = assignment["worker"]
         path = HERE / f"worker-{worker}" / "assessments.jsonl"
         for ordinal, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
             if line.strip():
@@ -80,7 +87,7 @@ def audit():
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "Live primary JSONL receipts with final_severity UNRESOLVED; excludes MINOR residuals",
-        "cutover_receipt_ordinals": CUTOVER,
+        "cutover_receipt_ordinals": cutovers(),
         "total_unresolved": len(rows),
         "lacking_any_required_field": len(incomplete),
         "missing_by_field": {field: fields[field] for field in REQUIRED},

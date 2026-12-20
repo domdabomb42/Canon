@@ -19982,6 +19982,525 @@
     "verification_output": "'worker1_c174p1_actual_unanimous_single_outsider_authorization_without_exercise' does not depend on any axioms\n'worker1_c174p1_one_missing_actual_written_consent_blocks_transfer' does not depend on any axioms\n'worker1_c174p1_applicable_contrary_statute_blocks_authorization' does not depend on any axioms\n'worker1_c174p1_suitable_outsider_exact_faculty_not_membership' does not depend on any axioms\n'worker1_c174p1_actual_result_requires_exercise_for_same_original_electors' does not depend on any axioms\n'worker1_c174p1_authorized_transfer_without_result_is_not_actual_exercise' does not depend on any axioms\n"
   },
   {
+    "worker": 1,
+    "stable_id": "CIC:174:p2@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c174p2-actual-all-clerical-body-and-commissioner-ordination",
+    "semantic_comparison": "Latin if college/group consists exclusively of clerics, commissioned persons must be in sacred orders, else election invalid. Pinned English ordained aligns. Prior ClericalCompromiseCase forced all clerics as constructor field at original meeting opening and used ordination at opening; no mixed-body context, actual same commission/result and complete commissioner identity, group optional check could evade actual exercise-time status. Revised actual identified compromise result and original body/occasion with current body membership all clerics at result time (nonempty actual body), exact distinct actually commissioned persons. Positive ordination obligation under all-clerical condition, actual unordained commissioner at election result gives source-local invalidity; actual mixed body excludes this route, all ordained excludes route independently. Mandatory group review tied to original election/team and actual commissioner result/time, no selected None. Source in sacris depends on actual sacred ordination fact, not merely cleric role label, not general legal authority or sacramental validity. Appointment conditions and other eligibility independently reviewed under §1/§3.",
+    "boundary_case": "All actual members of origination college are clerics and one actual commissioner unordained at actual result, even outsider otherwise suitable, imposes local invalidity. If one actual member of original body not cleric, this source condition alone does not invalidate unordained commissioner. Actual all ordained no such invalidity. Ordination status at unrelated meeting opening does not replace actual result-time qualification, and omitted actually commissioned person cannot evade check.",
+    "regression": "open CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c174p2_all_clerical_body_one_unordained_commissioner_invalid\n    (c : ClericalCompromiseCase) p (all : AllClericalBodyByCanon174p2 c)\n    (commissioned : p ∈ c.commissioners) (unordained : ¬ c.election.facts.facts.ordainedAt p c.resultAt) :\n    CommissionerOrdinationDutyByCanon174p2 c p ∧ InvalidByCanon174p2 c :=\n  ⟨⟨all,commissioned⟩,unordained_compromise_elector_invalidates c p all commissioned unordained⟩\n#print axioms worker1_c174p2_all_clerical_body_one_unordained_commissioner_invalid\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c174p2_mixed_origination_body_no_this_invalidity\n    (c : ClericalCompromiseCase) p (member : c.election.memberAt p c.election.college c.resultAt)\n    (notCleric : ¬ c.election.facts.facts.hasStatus p .cleric c.resultAt) : ¬ InvalidByCanon174p2 c :=\n  mixed_body_excludes_canon174p2_invalidity c p member notCleric\n#print axioms worker1_c174p2_mixed_origination_body_no_this_invalidity\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c174p2_all_commissioners_actually_ordained_no_local_nullity\n    (c : ClericalCompromiseCase) (ordained : ∀ p ∈ c.commissioners, c.election.facts.facts.ordainedAt p c.resultAt) :\n    ¬ InvalidByCanon174p2 c := all_commissioners_ordained_excludes_canon174p2_invalidity c ordained\n#print axioms worker1_c174p2_all_commissioners_actually_ordained_no_local_nullity\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c174p2_actual_commissioner_not_excluded_from_review_roster\n    (c : ClericalCompromiseCase) p (commissioned : c.actuallyCommissioned p c.election.event.id) : p ∈ c.commissioners :=\n  (c.commissionersExactly p).mpr commissioned\n#print axioms worker1_c174p2_actual_commissioner_not_excluded_from_review_roster",
+    "canon": 174,
+    "clause": "p2",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionBasics",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionBasics.ClericalCompromiseCase",
+      "CanonLaw.Stage4.ElectionBasics.InvalidByCanon174p2",
+      "CanonLaw.Stage4.ElectionBasics.unordained_compromise_elector_invalidates",
+      "CanonLaw.Stage4.ElectionBasics.all_commissioners_ordained_excludes_canon174p2_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 54705,
+        "end": 55376
+      },
+      "exact_span": "Can. 174 — § 1. Electio, nisi aliud iure aut statutis caveatur, fieri etiam potest per compromissum, dummodo nempe electores, unanimi et scripto consensu, in unum vel plures idoneos sive de gremio sive extraneos ius eligendi pro ea vice transferant, qui nomine omnium ex recepta facultate eligant. § 2. Si agatur de collegio aut coetu ex solis clericis constanti, compromissarii in sacris debent esse constituti; secus electio est invalida. § 3. Compromissarii debent iuris praescripta de electione servare atque, ad validitatem electionis, condiciones compromisso appositas, iuri non contrarias, observare; condiciones autem iuri contrariae pro non appositis habeantur. ",
+      "text": "Si agatur de collegio aut coetu ex solis clericis constanti, compromissarii in sacris debent esse constituti; secus electio est invalida."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 10070,
+        "end": 10874
+      },
+      "exact_span": "Can. 174 §1. Unless the law or the statutes provide otherwise, an election can also be done by compromise, provided that the electors, by unanimous and written consent, transfer the right to elect on that occasion to one or more suitable persons, whether from among the membership or outside it, who are to elect in the name of all by virtue of the faculty received. §2. If it concerns a college or group composed of clerics alone, those commissioned must be ordained; otherwise the election is invalid. §3. Those commissioned must observe the prescripts of the law concerning elections and, for the validity of the election, the conditions attached to the compromise agreement which are not contrary to the law; conditions contrary to the law, however, are to be considered as not having been attached. ",
+      "text": "If it concerns a college or group composed of clerics alone, those commissioned must be ordained; otherwise the election is invalid."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T20:54:48.080450+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c174p2_all_clerical_body_one_unordained_commissioner_invalid' does not depend on any axioms\n'worker1_c174p2_mixed_origination_body_no_this_invalidity' does not depend on any axioms\n'worker1_c174p2_all_commissioners_actually_ordained_no_local_nullity' does not depend on any axioms\n'worker1_c174p2_actual_commissioner_not_excluded_from_review_roster' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:174:p3@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "combined",
+    "repair_id": "worker1-c174p3-actual-conditions-and-distinct-law-observance-duty",
+    "semantic_comparison": "Latin commissioners must observe election law and, for validity, conditions attached to compromise not contrary to law; contrary clauses considered unattached. Pinned English aligns. Prior ValidAgainstConditions conjunction treated all election-law obligations as this source-specific automatic validity prerequisite, and conditions used arbitrary list and Boolean contrary-to-law without actual attachment to exact transfer agreement, evidence completeness or legal effect review. Revised actual attachment event, condition identity exact original transfer act and occasion, roster complete, positive contrary and noncontrary legal classifications mutually exclusive at assessment. Separate actual applicable election-law norm observance duty and compliance, by exact commissioner/version/election occasion/exercise/assessment; explicit validity qualifier restricted to effective lawful conditions, complete legal classification, unknown cannot establish local validity; actual invalidity from nonfulfilled effective condition at actual election result. Contrary condition excluded and cannot by itself trigger failure; group compromise requires both legal procedure compliance and condition-specific validity. Official AAS 22 Sep 1983 erratum corrects original pro non appositae to pro non appositis, already in pinned Vatican HTML; proposed exact witness registration separate. C175 cessation routes still independently reviewed next.",
+    "boundary_case": "Actual legally attached noncontrary condition not observed at actual election result invalidates under this condition route, while actual contrary condition treated unattached irrespective of its factual fulfillment. Incomplete legal review or unclassified actual condition cannot certify positive local validity. Breach of ordinary election-law directive is source duty breach, not automatically c174p3 condition invalidity; independent invalidating provision if applicable.",
+    "supporting_evidence": [
+      "AAS OCR rendered original page57 [886,1110), page SHA 78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192, clause SHA 7eb59383d7a3778dd4da496ddd49f8885bb287e61fbb9e41b826fce0e5000a4a; original pro non appositae. Erratum raw p351 [647,664), SHA 29e0ac56f4ef3a893338e75af8447752ce7ed5948681d16055a9503dbbf4c0d0, pro non appositis. Vatican HTML already corrected; rendered original/appendix visually checked."
+    ],
+    "regression": "open CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c174p3_contrary_condition_is_not_effective\n    (c : CompromiseCase) condition (_attached : condition ∈ c.conditionList)\n    (contrary : c.contraryToLaw condition) : ¬ EffectiveConditionsByCanon174p3 c condition :=\n  condition_contrary_to_law_is_treated_as_unattached c condition contrary\n#print axioms worker1_c174p3_contrary_condition_is_not_effective\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c174p3_actual_result_unfulfilled_effective_condition_invalidity\n    (c : CompromiseCase) condition (result : c.election.facts.facts.eventOccurred c.exerciseEvent c.assessmentAt)\n    (effective : EffectiveConditionsByCanon174p3 c condition) (unfulfilled : ¬ c.conditionFulfilled condition) :\n    InvalidByCanon174p3 c ∧ ¬ ValidAgainstConditionsByCanon174p3 c :=\n  ⟨⟨result,condition,effective,unfulfilled⟩,unfulfilled_lawful_condition_blocks_compromise_validity_route c condition effective unfulfilled⟩\n#print axioms worker1_c174p3_actual_result_unfulfilled_effective_condition_invalidity\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c174p3_uncertain_condition_lawful_classification_blocks_positive_validity\n    (c : CompromiseCase) condition (attached : condition ∈ c.conditionList)\n    (notContrary : ¬ c.contraryToLaw condition) (notEffective : ¬ EffectiveConditionsByCanon174p3 c condition) :\n    ¬ ValidAgainstConditionsByCanon174p3 c := by\n  intro valid\n  exact (valid.2.1 condition attached).elim notContrary notEffective\n#print axioms worker1_c174p3_uncertain_condition_lawful_classification_blocks_positive_validity\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c174p3_effective_condition_compliance_distinct_from_election_law_observance\n    (c : CompromiseCase) p version (survey : c.conditionLawSurveyComplete)\n    (classified : ∀ condition ∈ c.conditionList, c.contraryToLaw condition ∨ EffectiveConditionsByCanon174p3 c condition)\n    (fulfilled : ∀ condition, EffectiveConditionsByCanon174p3 c condition → c.conditionFulfilled condition)\n    (duty : ElectionLawObservanceDutyByCanon174p3 c p version)\n    (breach : ¬ c.observedElectionNorm version p c.transfer.occasion c.exerciseEvent c.assessmentAt) :\n    ValidAgainstConditionsByCanon174p3 c ∧ ¬ ElectionLawObservedByCanon174p3 c :=\n  ⟨⟨survey,classified,fulfilled⟩,fun observed => breach (observed.2 p version duty)⟩\n#print axioms worker1_c174p3_effective_condition_compliance_distinct_from_election_law_observance\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c174p3_no_effective_condition_failure_without_actual_attachment\n    (c : CompromiseCase) condition (unattached : condition ∉ c.conditionList) :\n    ¬ EffectiveConditionsByCanon174p3 c condition := fun h => unattached h.1\n#print axioms worker1_c174p3_no_effective_condition_failure_without_actual_attachment",
+    "canon": 174,
+    "clause": "p3",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionCompromise",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionCompromise.ConditionId",
+      "CanonLaw.Stage4.ElectionCompromise.EffectiveConditionsByCanon174p3",
+      "CanonLaw.Stage4.ElectionCompromise.ValidAgainstConditionsByCanon174p3",
+      "CanonLaw.Stage4.ElectionCompromise.condition_contrary_to_law_is_treated_as_unattached",
+      "CanonLaw.Stage4.ElectionCompromise.unfulfilled_lawful_condition_blocks_compromise_validity_route"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 54705,
+        "end": 55376
+      },
+      "exact_span": "Can. 174 — § 1. Electio, nisi aliud iure aut statutis caveatur, fieri etiam potest per compromissum, dummodo nempe electores, unanimi et scripto consensu, in unum vel plures idoneos sive de gremio sive extraneos ius eligendi pro ea vice transferant, qui nomine omnium ex recepta facultate eligant. § 2. Si agatur de collegio aut coetu ex solis clericis constanti, compromissarii in sacris debent esse constituti; secus electio est invalida. § 3. Compromissarii debent iuris praescripta de electione servare atque, ad validitatem electionis, condiciones compromisso appositas, iuri non contrarias, observare; condiciones autem iuri contrariae pro non appositis habeantur. ",
+      "text": "Compromissarii debent iuris praescripta de electione servare atque, ad validitatem electionis, condiciones compromisso appositas, iuri non contrarias, observare; condiciones autem iuri contrariae pro non appositis habeantur."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 10070,
+        "end": 10874
+      },
+      "exact_span": "Can. 174 §1. Unless the law or the statutes provide otherwise, an election can also be done by compromise, provided that the electors, by unanimous and written consent, transfer the right to elect on that occasion to one or more suitable persons, whether from among the membership or outside it, who are to elect in the name of all by virtue of the faculty received. §2. If it concerns a college or group composed of clerics alone, those commissioned must be ordained; otherwise the election is invalid. §3. Those commissioned must observe the prescripts of the law concerning elections and, for the validity of the election, the conditions attached to the compromise agreement which are not contrary to the law; conditions contrary to the law, however, are to be considered as not having been attached. ",
+      "text": "Those commissioned must observe the prescripts of the law concerning elections and, for the validity of the election, the conditions attached to the compromise agreement which are not contrary to the law; conditions contrary to the law, however, are to be considered as not having been attached."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T20:57:03.798193+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c174p3_contrary_condition_is_not_effective' does not depend on any axioms\n'worker1_c174p3_actual_result_unfulfilled_effective_condition_invalidity' does not depend on any axioms\n'worker1_c174p3_uncertain_condition_lawful_classification_blocks_positive_validity' does not depend on any axioms\n'worker1_c174p3_effective_condition_compliance_distinct_from_election_law_observance' does not depend on any axioms\n'worker1_c174p3_no_effective_condition_failure_without_actual_attachment' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:175:main@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c175-main-actual-transfer-cessation-and-person-specific-right-return",
+    "semantic_comparison": "Latin heading compromise ceases and right to cast vote returns to compromittentes (those making actual compromise), three subsequent grounds. English aligns. Former cessation inductive three alternative grounds but no actual original valid transfer, VoteRightReturns simply synonym of cessation without exact elector/right/office/occasion. Revised distinct CessationGroundByCanon175 and cessation of source-specific authorized actual transfer (c174 §1) due one of three listed conditions; return predicate indexed actual original transferor in exact transfer electorate for identified occasion/office, independent of later actual vote. Nontransferors do not gain voting rights, no right return inferred where no legal transfer existed. Specific revocation, unmet lawful condition and completed null election evidence evaluated in immediately following numbered provisions, including their time and actual-event repairs. This heading does not itself certify any of those grounds in concrete case.",
+    "boundary_case": "Authorized actual transfer and established one listed ground causes cessation, restores right to each exact original compromising elector even if no next ballot occurs. Same cessation does not confer voting right to unrelated newcomer, commissioner merely by office, or other election occasion. No valid original transfer means no return from such transfer (independent original right remains separate legal classification).",
+    "regression": "open CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c175_main_any_established_ground_returns_exact_transferor_right\n    (c : CompromiseCase) voter (authorized : AuthorizedCompromiseByCanon174p1 c.transfer)\n    (ground : CessationGroundByCanon175 c) (member : voter ∈ c.transfer.electors) :\n    CompromiseCeasedByCanon175 c ∧ VoteRightReturnsByCanon175 c voter :=\n  ⟨⟨authorized,ground⟩,ceased_compromise_returns_right_to_actual_transferor c voter ⟨authorized,ground⟩ member⟩\n#print axioms worker1_c175_main_any_established_ground_returns_exact_transferor_right\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c175_main_outsider_not_original_transferor_no_return\n    (c : CompromiseCase) p (_ceased : CompromiseCeasedByCanon175 c)\n    (outsider : p ∉ c.transfer.electors) : ¬ VoteRightReturnsByCanon175 c p := fun returned => outsider returned.2\n#print axioms worker1_c175_main_outsider_not_original_transferor_no_return\n\nopen CanonLaw.Stage4.ElectionCompromise in\n theorem worker1_c175_main_no_actual_authorized_transfer_no_transfer_cessation\n    (c : CompromiseCase) (_ground : CessationGroundByCanon175 c)\n    (notAuthorized : ¬ AuthorizedCompromiseByCanon174p1 c.transfer) : ¬ CompromiseCeasedByCanon175 c :=\n  fun ceased => notAuthorized ceased.1\n#print axioms worker1_c175_main_no_actual_authorized_transfer_no_transfer_cessation",
+    "canon": 175,
+    "clause": "main",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionCompromise",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175",
+      "CanonLaw.Stage4.ElectionCompromise.VoteRightReturnsByCanon175",
+      "CanonLaw.Stage4.ElectionCompromise.prior_group_revocation_returns_electoral_right",
+      "CanonLaw.Stage4.ElectionCompromise.unmet_lawful_condition_returns_electoral_right",
+      "CanonLaw.Stage4.ElectionCompromise.completed_null_election_returns_electoral_right"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 55376,
+        "end": 55609
+      },
+      "exact_span": "Can. 175 — Cessat compromissum et ius suffragium ferendi redit ad compromittentes: 1° revocatione a collegio aut coetu facta, re integra; 2° non impleta aliqua condicione compromisso apposita; 3° electione absoluta, si fuerit nulla. ",
+      "text": "Cessat compromissum et ius suffragium ferendi redit ad compromittentes:"
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 10874,
+        "end": 11171
+      },
+      "exact_span": "Can. 175 The compromise ceases and the right to vote returns to those authorizing the compromise: 1/ by revocation by the college or group before any action was taken; 2/ if some condition attached to the compromise agreement was not fulfilled; 3/ if the election had been completed but was null. ",
+      "text": "The compromise ceases and the right to vote returns to those authorizing the compromise:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T20:58:50.909222+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c175_main_any_established_ground_returns_exact_transferor_right' does not depend on any axioms\n'worker1_c175_main_outsider_not_original_transferor_no_return' does not depend on any axioms\n'worker1_c175_main_no_actual_authorized_transfer_no_transfer_cessation' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:176:main@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c176-default-result-and-actual-presider-proclamation-separation",
+    "semantic_comparison": "Latin unless law or statutes otherwise, deemed elected and proclaimed by president of college/group he who received required votes according to c119 n1. English aligns. Prior ElectedByCanon176 directly reused c119 correct arithmetic, including relative-majority third scrutiny historical authentic reply, but source-specific contrary rule survey absent, ProclamationCase mandatory purported actual act (only act→event mapping), no actual result event, announcement relation lacked same election and actual occurrence/time/presider role. Revised identified actual election result event and group, separate complete legal/legitimate statute scope survey for default c176 rule, actual result c119 proof establishes local election result independently of proclamation. Role-specific duty by actual presider, actual announcement event by competent presider of same group, exact same election and candidate after result, separate actual fulfillment. Alternate group rule uses its own authorized selection and actual proclamation, not default arithmetic automatically; c178 title/acceptance and c179 confirmation still separately reviewed. Group c158p2 actual result and proclaimed act linked, older tally/archive signature verification updated. No positive full validity or acquisition of office asserted from vote or announcement alone.",
+    "boundary_case": "Actual qualifying c119 result under applicable default can be considered elected and trigger president duty with no actual announcement. Applicable contrary law/statute or incomplete survey blocks default result route, no automatic other winner. Wrong chair, no actual occurrence, same chair announces other candidate/election, or announcement before actual result cannot fulfill. No quorum blocks local default result; third relative majority treated according c119 not universal absolute threshold.",
+    "regression": "open CanonLaw.Stage4.ElectionProclamation CanonLaw.Stage4.CollegialVoting in\n theorem worker1_c176_actual_elected_result_without_proclamation_has_duty\n    (c : ProclamationCase) winner presider (default : DefaultProclamationRuleByCanon176 c)\n    (winnerResult : ElectedByCanon119n1 c.election winner)\n    (role : c.presidesOver presider c.election.meeting.college c.resultAt)\n    (noAnnouncement : ¬ ActualProclamationByCanon176 c winner) :\n    ElectedByCanon176 c winner ∧ ProclamationDutyByCanon176 c winner presider ∧ ¬ ProclamationDutySatisfiedByCanon176 c winner :=\n  ⟨⟨default,winnerResult⟩,⟨⟨default,winnerResult⟩,role⟩,announcement_of_other_candidate_does_not_satisfy_winner_duty c winner noAnnouncement⟩\n#print axioms worker1_c176_actual_elected_result_without_proclamation_has_duty\n\nopen CanonLaw.Stage4.ElectionProclamation in\n theorem worker1_c176_actual_competent_presider_same_result_announcement_fulfills\n    (c : ProclamationCase) winner (elected : ElectedByCanon176 c winner) act event time presider\n    (linked : c.facts.actEvent act = some event) (occurred : c.facts.facts.eventOccurred event time)\n    (actor : c.facts.facts.participant act (.physical presider) .actor)\n    (role : c.presidesOver presider c.election.meeting.college time)\n    (announces : c.announces act c.election.eventId winner c.election.meeting.college)\n    (after : c.resultAt.tick ≤ time.tick) : ProclamationDutySatisfiedByCanon176 c winner :=\n  ⟨elected,act,event,time,presider,linked,occurred,actor,role,announces,after⟩\n#print axioms worker1_c176_actual_competent_presider_same_result_announcement_fulfills\n\nopen CanonLaw.Stage4.ElectionProclamation in\n theorem worker1_c176_applicable_contrary_rule_blocks_default_status\n    (c : ProclamationCase) winner rule (other : c.applicableContraryLawOrStatute rule c.election.meeting.college c.election.eventId c.resultAt) :\n    ¬ ElectedByCanon176 c winner := fun elected => elected.1.2 ⟨rule,other⟩\n#print axioms worker1_c176_applicable_contrary_rule_blocks_default_status\n\nopen CanonLaw.Stage4.ElectionProclamation in\n theorem worker1_c176_actual_announcement_wrong_election_or_candidate_not_fulfilled\n    (c : ProclamationCase) winner\n    (wrong : ∀ act, ¬ c.announces act c.election.eventId winner c.election.meeting.college) :\n    ¬ ActualProclamationByCanon176 c winner := by\n  rintro ⟨act,event,time,presider,_,_,_,_,announces,_⟩\n  exact wrong act announces\n#print axioms worker1_c176_actual_announcement_wrong_election_or_candidate_not_fulfilled\n\nopen CanonLaw.Stage4.ElectionProclamation CanonLaw.Stage4.CollegialVoting in\n theorem worker1_c176_no_quorum_blocks_default_even_with_proclamation\n    (c : ProclamationCase) winner (_proclamation : ActualProclamationByCanon176 c winner)\n    (noQuorum : ¬ QuorumByCanon119 c.election.meeting) : ¬ ElectedByCanon176 c winner :=\n  no_quorum_blocks_canon176_default_result c winner noQuorum\n#print axioms worker1_c176_no_quorum_blocks_default_even_with_proclamation",
+    "canon": 176,
+    "clause": "main",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionProclamation",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionProclamation.ProclamationCase",
+      "CanonLaw.Stage4.ElectionProclamation.ElectedByCanon176",
+      "CanonLaw.Stage4.ElectionProclamation.ProclamationDutySatisfiedByCanon176",
+      "CanonLaw.Stage4.ElectionProclamation.first_ballot_winner_is_canon176_winner",
+      "CanonLaw.Stage4.ElectionProclamation.no_quorum_blocks_canon176_default_result"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 55609,
+        "end": 55800
+      },
+      "exact_span": "Can. 176 — Nisi aliud iure aut statutis caveatur, is electus habeatur et a collegii aut coetus praeside proclametur, qui requisitum suffragiorum numerum rettulerit, ad normam can. 119, n. 1. ",
+      "text": "Nisi aliud iure aut statutis caveatur, is electus habeatur et a collegii aut coetus praeside proclametur, qui requisitum suffragiorum numerum rettulerit, ad normam can. 119, n. 1."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 11171,
+        "end": 11428
+      },
+      "exact_span": "Can. 176 Unless the law or the statutes provide otherwise, the person who has received the required number of votes according to the norm of can. 119, n. 1 is considered elected and is to be announced as such by the one presiding over the college or group. ",
+      "text": "Unless the law or the statutes provide otherwise, the person who has received the required number of votes according to the norm of can. 119, n. 1 is considered elected and is to be announced as such by the one presiding over the college or group."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:04:40.503316+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c176_actual_elected_result_without_proclamation_has_duty' does not depend on any axioms\n'worker1_c176_actual_competent_presider_same_result_announcement_fulfills' does not depend on any axioms\n'worker1_c176_applicable_contrary_rule_blocks_default_status' does not depend on any axioms\n'worker1_c176_actual_announcement_wrong_election_or_candidate_not_fulfilled' does not depend on any axioms\n'worker1_c176_no_quorum_blocks_default_even_with_proclamation' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:177:p1@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c177-first-notice-actual-response-and-expired-clock",
+    "semantic_comparison": "Latin requires immediate intimation to electee and a response accepting or refusing to the president of the college/group within eight useful days from received intimation; otherwise election without effect. English aligns. Previous First notification was a mandatory selected event, unscoped response tuple, asserted usefulDays integer and absence of timely response implied immediate ineffective election even before receipt/expiry. Revised actual result event linked to same election and office and legal elected status, separate notice duty from actual earliest feasible received communication, complete first-notice survey, and actual recipient/role/action/result/time. UsefulTimeClock calibrated with exact awareness and ability per result, first actual receipt (not opening or subsequent notice) starts interval. Complete response review and elapsed eight useful days are needed to conclude local no effect. Timely negative response meets duty independently of acceptance. For compromise the responsible original college/group is explicitly distinguished from delegated commissioner election. Group route ties exact response to actual acceptance and clock, ordinary c176 outcome and compromise actual election selection. No global legal office validity or a c177p2 right-loss decision made here.",
+    "boundary_case": "A newly elected person with no notice yet has notification duty but election cannot already be judged ineffective under §1. One tick below eight useful days still within period, at full eight not. Late notice starts its actual response clock; a later duplicate cannot reset the first-notice chronology. An actual refusal within the deadline fulfills the response duty; wrong recipient or unrelated electoral result does not. An unverified survey cannot prove silence.",
+    "regression": "open CanonLaw.Stage4.ElectionResponse CanonLaw.Ontology in\n theorem worker1_c177p1_actual_result_without_notice_still_has_notification_duty\n    (c : ElectionResponseCase) (none : ¬ ResponseDutyByCanon177p1 c) :\n    NotificationDutyByCanon177p1 c ∧ ¬ ElectionWithoutEffectByCanon177p1 c := by\n  refine ⟨c.actualElection,?_⟩\n  intro noEffect\n  obtain ⟨notice,time,first,_,_⟩ := noEffect.1\n  exact none ⟨notice,time,first⟩\n#print axioms worker1_c177p1_actual_result_without_notice_still_has_notification_duty\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_prompt_received_notice_fulfills_notification\n    (c : ElectionResponseCase) notice\n    (first : FirstReceivedNoticeByCanon177p1 c notice c.earliestFeasibleNotice) :\n    ImmediateNotificationByCanon177p1 c ∧ ResponseDutyByCanon177p1 c :=\n  ⟨⟨c.actualElection,notice,c.earliestFeasibleNotice,first,rfl⟩,notice,c.earliestFeasibleNotice,first⟩\n#print axioms worker1_c177p1_prompt_received_notice_fulfills_notification\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_timely_refusal_is_response_not_silence\n    (c : ElectionResponseCase) act time\n    (refused : TimelyResponseActByCanon177p1 c act .rejects time) :\n    TimelyResponseByCanon177p1 c ∧ ¬ ElectionWithoutEffectByCanon177p1 c :=\n  ⟨⟨act,.rejects,time,refused⟩,fun noEffect => noEffect.2.2 ⟨act,.rejects,time,refused⟩⟩\n#print axioms worker1_c177p1_timely_refusal_is_response_not_silence\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_period_still_open_blocks_no_effect\n    (c : ElectionResponseCase)\n    (within : c.responseClock.withinDays c.assessmentAt 8) :\n    ¬ ElectionWithoutEffectByCanon177p1 c := by\n  rintro ⟨⟨notice,time,first,start,elapsed⟩,_,_⟩\n  exact (Nat.not_lt_of_ge elapsed.2.2.2) within.2.2.2\n#print axioms worker1_c177p1_period_still_open_blocks_no_effect\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_elapsed_complete_silence_ends_effect\n    (c : ElectionResponseCase) notice time (first : FirstReceivedNoticeByCanon177p1 c notice time)\n    (start : c.responseClock.start = time)\n    (elapsed : c.responseClock.elapsedDays c.assessmentAt 8)\n    (complete : c.responseSurveyComplete) (silent : ¬ TimelyResponseByCanon177p1 c) :\n    ElectionWithoutEffectByCanon177p1 c :=\n  silence_through_eight_useful_days_leaves_election_without_effect c ⟨notice,time,first,start,elapsed⟩ complete silent\n#print axioms worker1_c177p1_elapsed_complete_silence_ends_effect\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_second_notice_cannot_reset_first_received_date\n    (c : ElectionResponseCase) earlier later firstTime laterTime\n    (occurred : c.election.facts.facts.eventOccurred earlier firstTime)\n    (received : c.noticeReceivedFor earlier c.elected c.resultEvent c.office)\n    (laterDate : firstTime.tick < laterTime.tick) :\n    ¬ FirstReceivedNoticeByCanon177p1 c later laterTime := by\n  intro first\n  exact (Nat.not_le_of_gt laterDate) (first.2.2.2.2.2 earlier firstTime occurred received)\n#print axioms worker1_c177p1_second_notice_cannot_reset_first_received_date\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p1_wrong_presider_cannot_establish_actual_response\n    (c : ElectionResponseCase) act kind time\n    (wrong : ∀ presider, c.communicatesResponse act c.elected presider c.resultEvent c.office kind →\n      ¬ c.presiderAt presider c.responseBody time) :\n    ¬ ActualResponseByCanon177p1 c act kind time := by\n  rintro ⟨event,presider,_,_,_,role,communicated,_,_⟩\n  exact wrong presider communicated role\n#print axioms worker1_c177p1_wrong_presider_cannot_establish_actual_response",
+    "canon": 177,
+    "clause": "p1",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionResponse",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionResponse.ElectionResponseCase",
+      "CanonLaw.Stage4.ElectionResponse.ImmediateNotificationByCanon177p1",
+      "CanonLaw.Stage4.ElectionResponse.TimelyResponseByCanon177p1",
+      "CanonLaw.Stage4.ElectionResponse.TimelyAcceptanceByCanon177p1",
+      "CanonLaw.Stage4.ElectionResponse.ElectionWithoutEffectByCanon177p1",
+      "CanonLaw.Stage4.ElectionResponse.silence_through_eight_useful_days_leaves_election_without_effect",
+      "CanonLaw.Stage4.ElectionResponse.late_response_does_not_restore_timely_acceptance"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 55800,
+        "end": 56249
+      },
+      "exact_span": "Can. 177 — § 1. Electio illico intimanda est electo, qui debet intra octiduum utile a recepta intimatione significare collegii aut coetus praesidi utrum electionem acceptet necne; secus electio effectum non habet. § 2. Si electus non acceptaverit, omne ius ex electione amittit nec subsequenti acceptatione convalescit, sed rursus eligi potest; collegium autem aut coetus intra mensem a cognita non­acceptatione ad novam electionem procedere debet. ",
+      "text": "Electio illico intimanda est electo, qui debet intra octiduum utile a recepta intimatione significare collegii aut coetus praesidi utrum electionem acceptet necne; secus electio effectum non habet."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 11428,
+        "end": 12001
+      },
+      "exact_span": "Can. 177 §1. An election must be communicated immediately to the person elected who must inform the one presiding over the college or group whether or not he or she accepts the election within eight useful days after receiving the notification; otherwise, the election has no effect. §2. If the one elected has not accepted, the person loses every right deriving from the election and does not regain any right by subsequent acceptance but can be elected again. A college or group, however, must proceed to a new election within a month from notifcation of non-acceptance. ",
+      "text": "An election must be communicated immediately to the person elected who must inform the one presiding over the college or group whether or not he or she accepts the election within eight useful days after receiving the notification; otherwise, the election has no effect."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:09:36.120390+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c177p1_actual_result_without_notice_still_has_notification_duty' does not depend on any axioms\n'worker1_c177p1_prompt_received_notice_fulfills_notification' does not depend on any axioms\n'worker1_c177p1_timely_refusal_is_response_not_silence' does not depend on any axioms\n'worker1_c177p1_period_still_open_blocks_no_effect' does not depend on any axioms\n'worker1_c177p1_elapsed_complete_silence_ends_effect' does not depend on any axioms\n'worker1_c177p1_second_notice_cannot_reset_first_received_date' does not depend on any axioms\n'worker1_c177p1_wrong_presider_cannot_establish_actual_response' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:177:p2@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c177p2-actual-nonacceptance-right-loss-and-calendar-month",
+    "semantic_comparison": "Latin nonacceptance loses every right from election, no revival through subsequent acceptance, does not bar reelection, original college/group must proceed to new election within month from cognita nonacceptatione. Vatican English and professional edition (p31) express notification; Latin cognita requires actual knowledge, including knowledge without a separate formal notice. Prior NotAccepted was mere absence of timely acceptance even before the first notice or expiry; any rejection selected, laterAcceptance.isSome, and optional rejection notice or election tuple sufficed, monthAfter arbitrary. Positive RightFromElection had no independent title evidence. Revised actual timely rejection with complete review and no previous acceptance, or expired calibrated eight useful days and reviewed no timely acceptance. Every independently identified right of same result/person/office is barred after established loss, no positive title inferred from mere acceptance; actual later response unable to reverse original loss. Reelection permissibility qualified by independently established eligibility. Actual first knowledge of this disposition by same responsible college/group, separate duty and evidence of actual distinct completed new election for same office after knowledge. Uses validated continuous calendar month correspondence/last day (cc202–203), inclusive final calendar day, actual election event within assessment and after knowledge. No duty to carry out a legally impossible election inferred from a source unrelated to the body or office. Specific qualifications of c178 and c179 remain next primary provisions.",
+    "boundary_case": "Before first notice, or eight useful days still running with no effective explicit rejection, silence is not completed nonacceptance. Effective rejection before acceptance establishes loss even if acceptance later; prior timely acceptance followed by changed mind cannot automatically use this rejection route. Actual knowledge by a different body or of a different result does not trigger new election duty. Knowledge with no actual completed new election establishes duty without fulfillment; within same corresponding final day qualifies, immediately following calendar day fails; missing next-month corresponding day uses last day. Permission for reelection cannot establish actual new election.",
+    "translation_semantic_discrepancy": {
+      "status": "literal_latin_knowledge_scope_preserved",
+      "source_based_reading": "a cognita nonacceptatione, from when nonacceptance has become known to the same responsible college or group",
+      "english_reading": "from notifcation of non-acceptance (Vatican archive); professional edition reads notified of non-acceptance",
+      "qualification": "Notification is one possible means of becoming aware, but no extra formal notification event is imposed by Latin. Both English witnesses preserved as translations; independent qualified application pending."
+    },
+    "regression": "open CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_no_notice_and_no_rejection_prevents_loss\n    (c : ElectionResponseCase) (noNotice : ¬ ResponseDutyByCanon177p1 c)\n    (noRejection : ¬ RejectedByCanon177p2 c) :\n    ¬ NotAcceptedByCanon177p2 c := by\n  rintro ⟨when,loss⟩\n  cases loss with\n  | inl rejection => exact noRejection ⟨when,rejection⟩\n  | inr expiry =>\n    obtain ⟨notice,time,first,_,_⟩ := expiry.2.1\n    exact noNotice ⟨notice,time,first⟩\n#print axioms worker1_c177p2_no_notice_and_no_rejection_prevents_loss\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_actual_rejection_bars_every_identified_right_even_later_acceptance\n    (c : ElectionResponseCase) atTime\n    (rejection : RejectedAtByCanon177p2 c atTime)\n    (later : ∃ act time, ActualResponseByCanon177p1 c act .accepts time ∧ atTime.tick < time.tick) :\n    ∀ right, ¬ RightFromElectionByCanon177p2 c right :=\n  later_acceptance_cannot_reverse_rejection_of_same_election c atTime rejection later\n#print axioms worker1_c177p2_actual_rejection_bars_every_identified_right_even_later_acceptance\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_prior_timely_acceptance_blocks_refusal_loss\n    (c : ElectionResponseCase) refusalTime act time\n    (accepted : TimelyResponseActByCanon177p1 c act .accepts time) (prior : time.tick ≤ refusalTime.tick) :\n    ¬ RejectedAtByCanon177p2 c refusalTime :=\n  fun refusal => refusal.2.2 ⟨act,time,accepted,prior⟩\n#print axioms worker1_c177p2_prior_timely_acceptance_blocks_refusal_loss\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_expired_unaccepted_old_election_does_not_bar_reelection\n    (c : ElectionResponseCase) when\n    (expired : ExpiredUnacceptedAtByCanon177p2 c when)\n    (eligible : c.otherwiseEligibleForReelection c.elected c.office) :\n    (∀ right, ¬ RightFromElectionByCanon177p2 c right) ∧ MayBeReelectedByCanon177p2 c :=\n  ⟨nonacceptance_excludes_right_from_that_election c ⟨when,Or.inr expired⟩,⟨⟨when,Or.inr expired⟩,eligible⟩⟩\n#print axioms worker1_c177p2_expired_unaccepted_old_election_does_not_bar_reelection\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_first_knowledge_duty_without_actual_new_election\n    (c : ElectionResponseCase) notice knownAt\n    (knowledge : FirstKnowledgeOfNonacceptanceByCanon177p2 c notice knownAt)\n    (none : ∀ event time, ¬ ActualTimelyNewElectionByCanon177p2 c knownAt event time) :\n    NewElectionDutyByCanon177p2 c ∧ ¬ MeetsNewElectionDutyByCanon177p2 c := by\n  refine ⟨⟨notice,knownAt,knowledge⟩,?_⟩\n  intro met\n  obtain ⟨event,time,actual⟩ := met notice knownAt knowledge\n  exact none event time actual\n#print axioms worker1_c177p2_first_knowledge_duty_without_actual_new_election\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_actual_election_on_final_calendar_day_qualifies\n    (c : ElectionResponseCase) knownAt event time\n    (occurred : c.election.facts.facts.eventOccurred event time)\n    (distinct : event ≠ c.resultEvent)\n    (newElection : c.newElectionOfCollege event c.responseBody c.office c.resultEvent)\n    (after : knownAt.tick ≤ time.tick) (byAssessment : time.tick ≤ c.assessmentAt.tick)\n    (verified : c.calendarVerified) (lastDay : c.dateAt time = NewElectionDeadlineByCanon177p2 c knownAt) :\n    ActualTimelyNewElectionByCanon177p2 c knownAt event time :=\n  ⟨occurred,distinct,newElection,after,byAssessment,verified,by rw [lastDay]; exact Nat.le_refl _⟩\n#print axioms worker1_c177p2_actual_election_on_final_calendar_day_qualifies\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_after_last_calendar_day_is_late\n    (c : ElectionResponseCase) knownAt event time\n    (late : c.calendar.ordinalDay (NewElectionDeadlineByCanon177p2 c knownAt) <\n      c.calendar.ordinalDay (c.dateAt time)) :\n    ¬ ActualTimelyNewElectionByCanon177p2 c knownAt event time :=\n  fun actual => (Nat.not_lt_of_ge actual.2.2.2.2.2.2) late\n#print axioms worker1_c177p2_after_last_calendar_day_is_late\n\nopen CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c177p2_knowledge_wrong_body_or_result_no_duty\n    (c : ElectionResponseCase)\n    (wrong : ∀ event time, ¬ c.nonacceptanceKnownAt event c.responseBody c.resultEvent c.office time) :\n    ¬ NewElectionDutyByCanon177p2 c := by\n  rintro ⟨event,time,knowledge⟩\n  exact wrong event time knowledge.2.1\n#print axioms worker1_c177p2_knowledge_wrong_body_or_result_no_duty",
+    "canon": 177,
+    "clause": "p2",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionResponse",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionResponse.RejectedByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.NotAcceptedByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.RightFromElectionByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.NewElectionDutyByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.MeetsNewElectionDutyByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.MayBeReelectedByCanon177p2",
+      "CanonLaw.Stage4.ElectionResponse.nonacceptance_excludes_right_from_that_election",
+      "CanonLaw.Stage4.ElectionResponse.late_new_election_does_not_meet_canon177_deadline"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 55800,
+        "end": 56249
+      },
+      "exact_span": "Can. 177 — § 1. Electio illico intimanda est electo, qui debet intra octiduum utile a recepta intimatione significare collegii aut coetus praesidi utrum electionem acceptet necne; secus electio effectum non habet. § 2. Si electus non acceptaverit, omne ius ex electione amittit nec subsequenti acceptatione convalescit, sed rursus eligi potest; collegium autem aut coetus intra mensem a cognita non­acceptatione ad novam electionem procedere debet. ",
+      "text": "Si electus non acceptaverit, omne ius ex electione amittit nec subsequenti acceptatione convalescit, sed rursus eligi potest; collegium autem aut coetus intra mensem a cognita non­acceptatione ad novam electionem procedere debet."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 11428,
+        "end": 12001
+      },
+      "exact_span": "Can. 177 §1. An election must be communicated immediately to the person elected who must inform the one presiding over the college or group whether or not he or she accepts the election within eight useful days after receiving the notification; otherwise, the election has no effect. §2. If the one elected has not accepted, the person loses every right deriving from the election and does not regain any right by subsequent acceptance but can be elected again. A college or group, however, must proceed to a new election within a month from notifcation of non-acceptance. ",
+      "text": "If the one elected has not accepted, the person loses every right deriving from the election and does not regain any right by subsequent acceptance but can be elected again. A college or group, however, must proceed to a new election within a month from notifcation of non-acceptance."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:12:56.047831+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c177p2_no_notice_and_no_rejection_prevents_loss' does not depend on any axioms\n'worker1_c177p2_actual_rejection_bars_every_identified_right_even_later_acceptance' does not depend on any axioms\n'worker1_c177p2_prior_timely_acceptance_blocks_refusal_loss' does not depend on any axioms\n'worker1_c177p2_expired_unaccepted_old_election_does_not_bar_reelection' does not depend on any axioms\n'worker1_c177p2_first_knowledge_duty_without_actual_new_election' does not depend on any axioms\n'worker1_c177p2_actual_election_on_final_calendar_day_qualifies' does not depend on any axioms\n'worker1_c177p2_after_last_calendar_day_is_late' does not depend on any axioms\n'worker1_c177p2_knowledge_wrong_body_or_result_no_duty' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:178:main@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c178-lawful-office-election-timely-acceptance-confirmation-title",
+    "semantic_comparison": "Latin election accepted without need of confirmation immediately obtains office in full right; otherwise only ius ad rem. English aligns. Raw archived Latin aquirit spelling versus acquirit in AAS to collate separately before source registry; effect unchanged. Previous structure used ElectionCase.event.id (opening), generic acceptsElection, and no timely response or c177 loss exclusion, mere absence of confirmationRequired asserted full office. Revised actual same result event with c177 response, actual acceptance act/events linked to same candidate and office, exact timely acceptance as a field. Independently identified lawful canonical office election and complete response survey with no prior established nonacceptance are required before c178 effects. Generic group election to choose candidate for presentation cannot establish office election by mere identity; c158 actual institution remains separate. Applicable confirmation requirement explicitly indexed by identified legal source, result and office at acceptance; absence counts only on complete source survey. Positive classified requirement gives ius ad rem at acceptance with no full office. Source-specific effects do not automatically prove subsequent continuing title, actual administration, lawful provision or general legal validity; c179 separately reviewed.",
+    "boundary_case": "Candidate designation followed by timely acceptance and no confirmation requirement is insufficient if it is not independently a lawful canonical office election. If same precise title and timely acceptance exist, no confirmation required and reviewed means full office at acceptance; positive applicable requirement instead gives only right to office. Unknown source completeness prevents full office; earlier nonacceptance blocks subsequent attempted revival. Neither route before or after the exact effect instant infers a fresh acquisition. Actual later confirmation and notification can have further effects under c179, which is still pending sequential review.",
+    "regression": "open CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c178_actual_title_without_confirmation_gives_full_right_at_acceptance\n    (c : AcceptedElectionCase) (title : AcceptedElectionTitleByCanon178 c)\n    (complete : c.confirmationSurveyComplete) (notRequired : ¬ c.confirmationRequired) :\n    ObtainsOfficeInFullRightByCanon178 c c.acceptanceEvent.occurredAt :=\n  accepted_election_without_confirmation_gives_office_immediately c title complete notRequired\n#print axioms worker1_c178_actual_title_without_confirmation_gives_full_right_at_acceptance\n\nopen CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c178_positive_confirmation_rule_only_right\n    (c : AcceptedElectionCase) (title : AcceptedElectionTitleByCanon178 c) source\n    (required : c.applicableConfirmationRequirement source c.resultEvent c.office c.acceptanceEvent.occurredAt) :\n    ObtainsOnlyRightToOfficeByCanon178 c c.acceptanceEvent.occurredAt ∧\n    ¬ ObtainsOfficeInFullRightByCanon178 c c.acceptanceEvent.occurredAt := by\n  have right := accepted_election_needing_confirmation_gives_only_right c title ⟨source,required⟩\n  exact ⟨right,fun full => full_office_and_right_only_routes_are_disjoint c _ ⟨full,right⟩⟩\n#print axioms worker1_c178_positive_confirmation_rule_only_right\n\nopen CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c178_designation_without_canonical_office_election_has_no_effect\n    (c : AcceptedElectionCase) (noTitle : ¬ c.canonicalOfficeElection c.resultEvent c.office c.person)\n    (time : CanonLaw.Ontology.Instant) : ¬ ∃ outcome, Canon178Effect c time outcome := by\n  rintro ⟨outcome,effect⟩\n  cases effect with\n  | officeInFullRight title _ _ _ => exact noTitle title.1\n  | rightToOfficeOnly title _ _ => exact noTitle title.1\n#print axioms worker1_c178_designation_without_canonical_office_election_has_no_effect\n\nopen CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c178_incomplete_confirmation_survey_cannot_grant_full_office\n    (c : AcceptedElectionCase) (incomplete : ¬ c.confirmationSurveyComplete)\n    (time : CanonLaw.Ontology.Instant) : ¬ ObtainsOfficeInFullRightByCanon178 c time := by\n  intro full\n  cases full with\n  | officeInFullRight _ review _ _ => exact incomplete review\n#print axioms worker1_c178_incomplete_confirmation_survey_cannot_grant_full_office\n\nopen CanonLaw.Stage4.ElectionAcceptance CanonLaw.Stage4.ElectionResponse in\n theorem worker1_c178_earlier_nonacceptance_blocks_revival\n    (c : AcceptedElectionCase) lossTime\n    (loss : NonacceptanceAtByCanon177p2 c.response lossTime)\n    (earlier : lossTime.tick ≤ c.acceptanceEvent.occurredAt.tick) :\n    ¬ AcceptedElectionTitleByCanon178 c :=\n  fun title => title.2.2 ⟨lossTime,loss,earlier⟩\n#print axioms worker1_c178_earlier_nonacceptance_blocks_revival\n\nopen CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c178_no_effect_before_actual_acceptance\n    (c : AcceptedElectionCase) time (earlier : time.tick < c.acceptanceEvent.occurredAt.tick) :\n    ¬ ∃ outcome, Canon178Effect c time outcome :=\n  no_canon178_effect_precedes_acceptance c time earlier\n#print axioms worker1_c178_no_effect_before_actual_acceptance",
+    "canon": 178,
+    "clause": "main",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionAcceptance",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionCase",
+      "CanonLaw.Stage4.ElectionAcceptance.Canon178Outcome",
+      "CanonLaw.Stage4.ElectionAcceptance.Canon178Effect",
+      "CanonLaw.Stage4.ElectionAcceptance.ObtainsOfficeInFullRightByCanon178",
+      "CanonLaw.Stage4.ElectionAcceptance.ObtainsOnlyRightToOfficeByCanon178",
+      "CanonLaw.Stage4.ElectionAcceptance.accepted_election_without_confirmation_gives_office_immediately",
+      "CanonLaw.Stage4.ElectionAcceptance.accepted_election_needing_confirmation_gives_only_right",
+      "CanonLaw.Stage4.ElectionAcceptance.full_office_and_right_only_routes_are_disjoint",
+      "CanonLaw.Stage4.ElectionAcceptance.no_canon178_effect_precedes_acceptance"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 56249,
+        "end": 56391
+      },
+      "exact_span": "Can. 178 — Electus, acceptata electione, quae confirmatione non egeat, officium pleno iure statim obtinet; secus non aquirit nisi ius ad rem. ",
+      "text": "Electus, acceptata electione, quae confirmatione non egeat, officium pleno iure statim obtinet; secus non aquirit nisi ius ad rem."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 12001,
+        "end": 12198
+      },
+      "exact_span": "Can. 178 The person elected who has accepted an election which does not need confirmation obtains the office in full right immediately; otherwise, the person acquires only the right to the office. ",
+      "text": "The person elected who has accepted an election which does not need confirmation obtains the office in full right immediately; otherwise, the person acquires only the right to the office."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:15:14.109895+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c178_actual_title_without_confirmation_gives_full_right_at_acceptance' does not depend on any axioms\n'worker1_c178_positive_confirmation_rule_only_right' does not depend on any axioms\n'worker1_c178_designation_without_canonical_office_election_has_no_effect' does not depend on any axioms\n'worker1_c178_incomplete_confirmation_survey_cannot_grant_full_office' does not depend on any axioms\n'worker1_c178_earlier_nonacceptance_blocks_revival' does not depend on any axioms\n'worker1_c178_no_effect_before_actual_acceptance' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:179:p1@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "combined",
+    "repair_id": "worker1-c179p1-actual-confirmation-request-expiry-and-proved-impediment",
+    "semantic_comparison": "Latin elected person with election needing confirmation must request from competent authority personally or through another within eight useful days from day of acceptance; otherwise deprived of every right unless just impediment preventing request proved. English agrees. Vatican archive utilea die missing space; visually collated AAS pp57–58 utile a die, separately scoped exact source correction with page-break dehyphenation evidence. Prior TimelyConfirmationRequest arbitrary usefulDaysFromAcceptance <=8 and selected request tuple without actual event, competence relation static, general agent, no precise office; lack of request immediately deprived rights regardless of full eight elapsed. Just impediment generic Boolean lacked proof event and case identity. Revised actual request actor, same result/office, actual competence at request and same delegated actual authority, acceptance anchor, calibrated UsefulTimeClock exact awareness and ability, elapsed deadline including complete request and impediment review. Positive norm-duty independent of request actual performance; prior nonacceptance excludes this same-election route, actual proof event of just impediment causally preventing timely request with same person/result/office and interval excludes deprivation. Group c158 uses same actual timely request or proved impediment and separate actual confirmation notice rather than duplicating request summary. This is local right-deprivation trigger; no positive confirmation or full office inferred.",
+    "boundary_case": "Before eight complete useful days with no request and no proved obstacle, rights cannot already be deemed deprived. Actual request by authorized another to actual competent authority same result/office qualifies if within calibrated useful time. Wrong authority, unlinked office or wrong candidate, missing occurrence, or request before acceptance cannot qualify. At eight elapsed and complete surveys, no timely request and no proved just impediment trigger deprivation; proof of causally preventing timely request excuses, not mere generic impediment fact. At time with incomplete evidence no affirmative deprivation. Source spelling correction is independent of substantive model.",
+    "regression": "open CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_duty_before_deadline_without_request_no_deprivation\n    (c : ConfirmationCase) (duty : ConfirmationRequestDutyByCanon179p1 c)\n    (openPeriod : c.requestClock.withinDays c.assessmentAt 8) :\n    ConfirmationRequestDutyByCanon179p1 c ∧ ¬ DeprivedOfElectionRightsByCanon179p1 c :=\n  ⟨duty,fun loss => (Nat.not_lt_of_ge loss.2.1.2.2.2) openPeriod.2.2.2⟩\n#print axioms worker1_c179p1_duty_before_deadline_without_request_no_deprivation\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_actual_authorized_agent_same_election_request_in_time\n    (c : ConfirmationCase) act event actor time\n    (linked : c.accepted.election.facts.actEvent act = some event)\n    (occurred : c.accepted.election.facts.facts.eventOccurred event time)\n    (actualActor : c.accepted.election.facts.facts.participant act actor .actor)\n    (agent : c.authorizedAgentAt actor c.accepted.person c.accepted.resultEvent time)\n    (seeks : c.seeksConfirmation act c.accepted.resultEvent c.accepted.office c.competentAuthority)\n    (competent : c.competentForResultAt c.competentAuthority c.accepted.resultEvent c.accepted.office time)\n    (after : c.accepted.acceptanceEvent.occurredAt.tick ≤ time.tick) (byAssessment : time.tick ≤ c.assessmentAt.tick)\n    (within : c.requestClock.withinDays time 8) :\n    TimelyConfirmationRequestByCanon179p1 c :=\n  ⟨act,time,⟨actor,event,linked,occurred,actualActor,Or.inr agent,seeks,competent,after,byAssessment⟩,within⟩\n#print axioms worker1_c179p1_actual_authorized_agent_same_election_request_in_time\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_wrong_competence_blocks_request\n    (c : ConfirmationCase)\n    (incompetent : ∀ time, ¬ c.competentForResultAt c.competentAuthority c.accepted.resultEvent c.accepted.office time) :\n    ¬ TimelyConfirmationRequestByCanon179p1 c := by\n  rintro ⟨act,time,actual,within⟩\n  obtain ⟨actor,event,_,_,_,_,_,competent,_,_⟩ := actual\n  exact incompetent time competent\n#print axioms worker1_c179p1_wrong_competence_blocks_request\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_elapsed_complete_reviews_no_request_or_proof_deprives\n    (c : ConfirmationCase) (duty : ConfirmationRequestDutyByCanon179p1 c)\n    (elapsed : c.requestClock.elapsedDays c.assessmentAt 8)\n    (completeReq : c.requestSurveyComplete) (none : ¬ TimelyConfirmationRequestByCanon179p1 c)\n    (completeImp : c.impedimentSurveyComplete) (noProof : ¬ JustImpedimentProvedByCanon179p1 c) :\n    DeprivedOfElectionRightsByCanon179p1 c :=\n  no_request_without_proved_impediment_forfeits_rights c duty elapsed completeReq none completeImp noProof\n#print axioms worker1_c179p1_elapsed_complete_reviews_no_request_or_proof_deprives\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_proved_prevention_of_timely_request_excludes_deprivation\n    (c : ConfirmationCase) evidence provedAt started ended\n    (occurred : c.accepted.election.facts.facts.eventOccurred evidence provedAt)\n    (byAssessment : provedAt.tick ≤ c.assessmentAt.tick)\n    (afterAcceptance : c.accepted.acceptanceEvent.occurredAt.tick ≤ started.tick)\n    (during : started.tick ≤ ended.tick) (priorProof : ended.tick ≤ provedAt.tick)\n    (within : c.requestClock.withinDays started 8)\n    (proved : c.provedPreventedTimelyRequestByJustImpediment evidence c.accepted.person c.accepted.resultEvent c.accepted.office started ended) :\n    ¬ DeprivedOfElectionRightsByCanon179p1 c :=\n  just_impediment_blocks_canon179_deprivation c ⟨evidence,provedAt,started,ended,occurred,byAssessment,afterAcceptance,during,priorProof,within,proved⟩\n#print axioms worker1_c179p1_proved_prevention_of_timely_request_excludes_deprivation\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p1_incomplete_just_impediment_survey_prevents_loss_finding\n    (c : ConfirmationCase) (incomplete : ¬ c.impedimentSurveyComplete) :\n    ¬ DeprivedOfElectionRightsByCanon179p1 c := fun loss => incomplete loss.2.2.2.2.1\n#print axioms worker1_c179p1_incomplete_just_impediment_survey_prevents_loss_finding",
+    "canon": 179,
+    "clause": "p1",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionConfirmation",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionConfirmation.ConfirmationCase",
+      "CanonLaw.Stage4.ElectionConfirmation.TimelyConfirmationRequestByCanon179p1",
+      "CanonLaw.Stage4.ElectionConfirmation.DeprivedOfElectionRightsByCanon179p1",
+      "CanonLaw.Stage4.ElectionConfirmation.just_impediment_blocks_canon179_deprivation",
+      "CanonLaw.Stage4.ElectionConfirmation.no_request_without_proved_impediment_forfeits_rights"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 56391,
+        "end": 57142
+      },
+      "exact_span": "Can. 179 — § 1. Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse. § 2. Competens auctoritas, si electum repperit idoneum ad normam can. 149, § 1, et electio ad normam iuris fuerit peracta, confirmationem denegare nequit. § 3. Confirmatio in scriptis dari debet. § 4. Ante intimatam confirmationem, electo non licet sese immiscere administrationi officii sive in spiritualibus sive in temporalibus et actus ab eo forte positi nulli sunt. § 5. Intimata confirmatione, electus pleno iure officium obtinet, nisi aliud iure caveatur. ",
+      "text": "Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 12198,
+        "end": 13160
+      },
+      "exact_span": "Can. 179 §1. If the election requires confirmation, the person elected must personally or through another seek confirmation from the competent authority within eight useful days from the day of acceptance of election; otherwise, the person is deprived of every right unless it has been proved that the person was prevented from seeking confirmation by a just impediment. §2. The competent authority cannot deny confirmation if the person elected has been found suitable according to the norm of can. 149, §1, and the election was conducted according to the norm of law. §3. Confirmation must be given in writing. §4. Before being notified of confirmation, the person elected is not permitted to become involved in the administration of the office, whether in matters spiritual or temporal, and acts possibly placed by the person are null. §5. Once notified of the confirmation, the one elected obtains the office in full right unless the law provides otherwise. ",
+      "text": "If the election requires confirmation, the person elected must personally or through another seek confirmation from the competent authority within eight useful days from the day of acceptance of election; otherwise, the person is deprived of every right unless it has been proved that the person was prevented from seeking confirmation by a just impediment."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:19:33.737219+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c179p1_duty_before_deadline_without_request_no_deprivation' does not depend on any axioms\n'worker1_c179p1_actual_authorized_agent_same_election_request_in_time' does not depend on any axioms\n'worker1_c179p1_wrong_competence_blocks_request' does not depend on any axioms\n'worker1_c179p1_elapsed_complete_reviews_no_request_or_proof_deprives' does not depend on any axioms\n'worker1_c179p1_proved_prevention_of_timely_request_excludes_deprivation' does not depend on any axioms\n'worker1_c179p1_incomplete_just_impediment_survey_prevents_loss_finding' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:179:p2@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c179p2-actual-competent-suitability-finding-and-denial",
+    "semantic_comparison": "Latin competent authority cannot deny confirmation if it found elected person suitable according to c149 §1 and election was performed according to law. English aligns. Prior MustNotDeny used abstract promotability and electionAccordingToLaw by event only, without actual finding by confirming authority or observed decision/time, and observed denial used optional selected decision summary without actual event. Revised actual identified suitability finding by competent authority of same candidate/result/office, actual act-event and factual actor, same factual context and c149 §1 assessment time, actual church communion and all applicable required qualities through independently established suitability review, exact lawful completed election candidate/office. Legal duty not to deny at queried time is distinct from actual denial: competence at query/denial, existence of prior finding and time within case assessment. Actual denial act has occurrence, actor, same result/office/person and competence, independent of selected tuple. Suitability finding after alleged denial cannot retroactively establish c179p2 violation; no permission to deny inferred from missing evidence and no actual confirmation or automatic validity asserted. C179 §§3–5 remain pending individually.",
+    "boundary_case": "Actual c149 suitability alone does not establish the repperit finding. When same competent authority actually found suitability and actual lawful election is established, prohibition applies even absent actual denial. Actual denial after finding violates. Other person/office/result, wrong authority or no act occurrence cannot supply this source-specific violation. Finding only later or legal election not established cannot make prior denial violate this particular rule; no affirmative permission follows.",
+    "regression": "open CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p2_eligible_found_suitable_actual_lawful_election_prohibits_denial\n    (c : ConfirmationCase) act time\n    (finding : ActualSuitabilityFindingByCanon179p2 c act time) (before : time.tick ≤ c.assessmentAt.tick)\n    (competent : c.competentForResultAt c.competentAuthority c.accepted.resultEvent c.accepted.office c.assessmentAt)\n    (lawful : c.electionAccordingToLaw c.accepted.resultEvent c.accepted.person c.accepted.office)\n    (noDenial : ∀ denial when, ¬ ActualDenialByCanon179p2 c denial when) :\n    MustNotDenyByCanon179p2 c ∧ ¬ DenialViolatesCanon179p2 c := by\n  refine ⟨suitability_and_lawful_election_bar_denial c act time finding before competent lawful,?_⟩\n  rintro ⟨denial,when,_,actual⟩\n  exact noDenial denial when actual\n#print axioms worker1_c179p2_eligible_found_suitable_actual_lawful_election_prohibits_denial\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p2_actual_same_candidate_denial_while_prohibited_violates\n    (c : ConfirmationCase) act event time\n    (prohibited : MustNotDenyAtByCanon179p2 c time)\n    (linked : c.accepted.election.facts.actEvent act = some event)\n    (occurred : c.accepted.election.facts.facts.eventOccurred event time)\n    (actor : c.accepted.election.facts.facts.participant act c.competentAuthority .actor)\n    (denied : c.deniesConfirmationFor act c.accepted.resultEvent c.accepted.office c.accepted.person)\n    (afterAcceptance : c.accepted.acceptanceEvent.occurredAt.tick ≤ time.tick) :\n    DenialViolatesCanon179p2 c :=\n  denying_suitable_lawful_election_violates_canon179 c act time prohibited\n    ⟨⟨event,linked,occurred⟩,actor,prohibited.2.1,denied,afterAcceptance,prohibited.2.2.2.2⟩\n#print axioms worker1_c179p2_actual_same_candidate_denial_while_prohibited_violates\n\nopen CanonLaw.Stage4.ElectionConfirmation CanonLaw.Stage4.OfficeSuitability in\n theorem worker1_c179p2_abstract_suitability_without_actual_finding_insufficient\n    (c : ConfirmationCase) (_suitable : PromotableByCanon149p1 c.suitability)\n    (none : ∀ act time, ¬ ActualSuitabilityFindingByCanon179p2 c act time) :\n    ¬ MustNotDenyByCanon179p2 c := by\n  intro prohibited\n  obtain ⟨act,time,finding,_⟩ := prohibited.2.2.1\n  exact none act time finding\n#print axioms worker1_c179p2_abstract_suitability_without_actual_finding_insufficient\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p2_later_finding_cannot_make_prior_denial_violate\n    (c : ConfirmationCase) when\n    (later : ∀ act time, ActualSuitabilityFindingByCanon179p2 c act time → when.tick < time.tick) :\n    ¬ MustNotDenyAtByCanon179p2 c when := by\n  intro prohibited\n  obtain ⟨act,time,finding,before⟩ := prohibited.2.2.1\n  exact (Nat.not_le_of_gt (later act time finding)) before\n#print axioms worker1_c179p2_later_finding_cannot_make_prior_denial_violate\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p2_other_result_or_office_denial_not_same_case\n    (c : ConfirmationCase)\n    (wrong : ∀ act, ¬ c.deniesConfirmationFor act c.accepted.resultEvent c.accepted.office c.accepted.person) :\n    ¬ DenialViolatesCanon179p2 c := by\n  rintro ⟨act,time,_,actual⟩\n  exact wrong act actual.2.2.2.1\n#print axioms worker1_c179p2_other_result_or_office_denial_not_same_case",
+    "canon": 179,
+    "clause": "p2",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionConfirmation",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionConfirmation.MustNotDenyByCanon179p2",
+      "CanonLaw.Stage4.ElectionConfirmation.DenialViolatesCanon179p2",
+      "CanonLaw.Stage4.ElectionConfirmation.denying_suitable_lawful_election_violates_canon179"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 56391,
+        "end": 57142
+      },
+      "exact_span": "Can. 179 — § 1. Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse. § 2. Competens auctoritas, si electum repperit idoneum ad normam can. 149, § 1, et electio ad normam iuris fuerit peracta, confirmationem denegare nequit. § 3. Confirmatio in scriptis dari debet. § 4. Ante intimatam confirmationem, electo non licet sese immiscere administrationi officii sive in spiritualibus sive in temporalibus et actus ab eo forte positi nulli sunt. § 5. Intimata confirmatione, electus pleno iure officium obtinet, nisi aliud iure caveatur. ",
+      "text": "Competens auctoritas, si electum repperit idoneum ad normam can. 149, § 1, et electio ad normam iuris fuerit peracta, confirmationem denegare nequit."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 12198,
+        "end": 13160
+      },
+      "exact_span": "Can. 179 §1. If the election requires confirmation, the person elected must personally or through another seek confirmation from the competent authority within eight useful days from the day of acceptance of election; otherwise, the person is deprived of every right unless it has been proved that the person was prevented from seeking confirmation by a just impediment. §2. The competent authority cannot deny confirmation if the person elected has been found suitable according to the norm of can. 149, §1, and the election was conducted according to the norm of law. §3. Confirmation must be given in writing. §4. Before being notified of confirmation, the person elected is not permitted to become involved in the administration of the office, whether in matters spiritual or temporal, and acts possibly placed by the person are null. §5. Once notified of the confirmation, the one elected obtains the office in full right unless the law provides otherwise. ",
+      "text": "The competent authority cannot deny confirmation if the person elected has been found suitable according to the norm of can. 149, §1, and the election was conducted according to the norm of law."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T21:22:56.738668+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c179p2_eligible_found_suitable_actual_lawful_election_prohibits_denial' does not depend on any axioms\n'worker1_c179p2_actual_same_candidate_denial_while_prohibited_violates' does not depend on any axioms\n'worker1_c179p2_abstract_suitability_without_actual_finding_insufficient' does not depend on any axioms\n'worker1_c179p2_later_finding_cannot_make_prior_denial_violate' does not depend on any axioms\n'worker1_c179p2_other_result_or_office_denial_not_same_case' does not depend on any axioms\n"
+  },
+  {
     "worker": 2,
     "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
     "meaning": "Admission is invalid for someone currently bound by a sacred bond to an institute of consecrated life or already incorporated in a society of apostolic life, subject to preservation of canon 684. Both branches independently trigger the rule, with the transfer context affecting its application.",

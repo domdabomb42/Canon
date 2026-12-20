@@ -1,0 +1,23 @@
+{
+  "canon": 786,
+  "clause": "main",
+  "original_page_index": 173,
+  "original_page_sha256": "95d7e2f09e955cf5fdcdfbc65fbced784d37003b54d75e4377538bc97212be60",
+  "original_span": [
+    1389,
+    1719
+  ],
+  "original_text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, instructae scilicet propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant.",
+  "original_sha256": "c1e24cbc08e8d20e4a9df33329c430871b44fad379e243dc3070b273628cf70f",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1447,
+    1558
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": " »   786            »     constituantur, cum scilicet instructae sint\n                                 propriis",
+  "erratum_sha256": "efbf9d5e2bad3b08f5ce47d42f916df9b9afe9ec35df025110666e19d8954b15",
+  "composed": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant.",
+  "composed_sha256": "8d816352fa1b3d0c3dfd7ead4d9946045275b63e08879de8b7341741bef9d759",
+  "archive_difference": "Original OCR includes comma after quibus, unlike archive. Needs image collation."
+}

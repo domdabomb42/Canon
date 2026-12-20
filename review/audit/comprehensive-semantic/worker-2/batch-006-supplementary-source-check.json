@@ -1,0 +1,82 @@
+[
+  {
+    "evidence": "c766-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_aas89",
+    "slice_sha256": "8ab1a37688f6b6820b1cffad0b65872e92a962662078c46ec84bd8d57d0b9f05",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c766-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_aas89",
+    "slice_sha256": "3b0f391ed899d73c3e4d7925b098b1d0558aa642f5358d8cff03901346844fe9",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c766-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_en",
+    "slice_sha256": "4af5fa684551d2340c49c1f31c99209cea5ed6772837a4eb434555a74b1760c7",
+    "normalization": "whitespace"
+  },
+  {
+    "evidence": "c767p1-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_aas89",
+    "slice_sha256": "117771a2ec5f8640a9c469b0557f5dfe161fb685071aaf667b01bf56b160c15e",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c767p1-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_aas89",
+    "slice_sha256": "a48d10f1c54124ef4eec3ce73b49adf63889866bc6b616c54b670d934493444f",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c767p1-ecclesiae-de-mysterio-evidence.json",
+    "source": "ecclesiae_de_mysterio_1997_en",
+    "slice_sha256": "0e6ef4d54defbd1aec67ebd59123e408a91387f711f05155b791b9a1ae175d66",
+    "normalization": "whitespace"
+  },
+  {
+    "evidence": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "source": "redemptionis_sacramentum_2004_aas96",
+    "slice_sha256": "f594a896527a23b3c851bc13852c5e2c951654d960e2fa35fe131c1caabad3bb",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "source": "redemptionis_sacramentum_2004_aas96",
+    "slice_sha256": "e919277e601a8f5a7243292fcb3c65c8eb2a3ef84784bf786b95b9797b40f868",
+    "normalization": "normalize_fragment"
+  },
+  {
+    "evidence": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "source": "redemptionis_sacramentum_2004_en",
+    "slice_sha256": "30ec79ea17f7bee97ac3596b819c84393bb531ab888753a9a7f2520ee3b6eccf",
+    "normalization": "whitespace"
+  },
+  {
+    "evidence": "c766-c767p1-redemptionis-sacramentum-evidence.json",
+    "source": "redemptionis_sacramentum_2004_en",
+    "slice_sha256": "d819731f137fcebc9ae100227aa6b2821edd31536a12baa4320049ba2883aea6",
+    "normalization": "whitespace"
+  },
+  {
+    "evidence": "c765-chaplain-commentary-evidence.json",
+    "slice_sha256": "93bb4df3071be6d905643f0d848aa348775eebfdbf8a6518b560b0697f8c7c66",
+    "authority": "secondary"
+  },
+  {
+    "evidence": "c765-chaplain-commentary-evidence.json",
+    "slice_sha256": "e7ee6d920fa9e6227a708dcc9a5cd399fda85b153c5a90f86b0885ca7444ac84",
+    "authority": "secondary"
+  },
+  {
+    "evidence": "c767p1-authentic-interpretation-proposal.json",
+    "slice_sha256": "504091a77e814589c93289519f62e78de098c3bcd9054cbb69af8a90b1388f69",
+    "source": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can767-par1.html"
+  },
+  {
+    "evidence": "c767p1-authentic-interpretation-proposal.json",
+    "slice_sha256": "bed7a7218d21cf204463238e21597ae6377ee99807bf904272c71a0e3a523224",
+    "source": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf"
+  }
+]

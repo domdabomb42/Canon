@@ -49,7 +49,7 @@ def verify_composite_aas_witness(witness: dict, latin: str, pdf_path: Path) -> b
     old, new = witness.get("replacement_from"), witness.get("replacement_to")
     if not isinstance(old, str) or not old or not isinstance(new, str) or not new:
         return False
-    if original["text"].count(old) != 1 or new not in erratum["text"]:
+    if original["text"].count(old) != 1 or " ".join(new.split()) not in " ".join(erratum["text"].split()):
         return False
     composed = re.sub(r" +(?=[;:,])", "", original["text"].replace(old, new, 1))
     return composed == latin

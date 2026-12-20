@@ -8,6 +8,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from assignment_support import workers as assigned_workers
 
 
 HERE = Path(__file__).resolve().parent
@@ -27,7 +28,7 @@ def book(canon):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("worker", type=int, choices=(1, 2, 3))
+    parser.add_argument("worker", type=int, choices=[row["worker"] for row in assigned_workers(HERE)])
     parser.add_argument("batch", type=int)
     parser.add_argument("--extra-test", action="append", default=[])
     parser.add_argument("--extra-fixture", action="append", default=[])

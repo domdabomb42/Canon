@@ -1,0 +1,53 @@
+{
+  "proposed_effect_id": "authentic_interpretation_767p1_1987",
+  "anchor_stable_id": "CIC:767:p1@archive-9184880a33a2",
+  "effect_kind": "authentic_interpretation",
+  "textual_replacement": false,
+  "source_witnesses": [
+    {
+      "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can767-par1.html",
+      "cache_path": "data/raw/instruments/authentic_interpretation_767p1_1987_la.html",
+      "source_sha256": "1c8e951a40425381f51dceb2b98e4b994a6889ffeffb13004fe97ae7edfc149c",
+      "coordinates": {
+        "coordinate": "normalized_page_text",
+        "page_text_sha256": "8076d72ac4867c13b0a2e8f52869e9f2c1d66a7f7eef1ac0524e379ea63c727d",
+        "start": 314,
+        "end": 860,
+        "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando proposito in plenario coetu die 26 maii 1987 dubio, quod sequitur, respondendum esse censuerunt ut infra: D. Utrum Episcopus dioecesanus dispensare valeat a praescripto can. 767, § 1, quo sacerdoti aut diacono homilia reservatur. R. Negative. Summus Pontifex Ioannes Paulus II in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam publicari iussit. Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+        "slice_sha256": "504091a77e814589c93289519f62e78de098c3bcd9054cbb69af8a90b1388f69"
+      }
+    },
+    {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "cache_path": "data/raw/instruments/aas_79_1987.pdf",
+      "source_sha256": "d5339d1b303917be678ad65bf44d738cb625d9a03bfaa5973b44e25dd9c3dc4d",
+      "coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_index": 1248,
+        "printed_page": 1249,
+        "normalization": "PyMuPDF get_text() then whitespace collapse",
+        "page_text_sha256": "cc347ac910a5afe9bd103a6327c543b3395bbb1162781f167ef283dfbb4043e7",
+        "slices": [
+          {
+            "start": 696,
+            "end": 1187,
+            "slice_text": "Item proposito in plenario coetu die 26 maii 1987 dubio, quod sequitur, respondendum esse censuerunt ut infra: D. «Utrum Episcopus dioecesanus dispensare valeat a praescripto can. 767 § 1, quo sacerdoti aut diacono homilia reservatur ». R. Negative. Summus Pontifex Ioannes Paulus II in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam pubblicari iussit. ROSALIUS IOSEPHUS Card. CASTILLO LARA, Praeses 81 - A. A. S. Iulianus Herranz, a Secretis",
+            "slice_sha256": "bed7a7218d21cf204463238e21597ae6377ee99807bf904272c71a0e3a523224"
+          }
+        ]
+      },
+      "publication_context": {
+        "issue_pdf_index": 1136,
+        "date_as_issue_header": "1987-09-03",
+        "issue_page_sha256": "62561ae54c8b4973251f3cc7afb79c6ed08b8d86f38b5afeed60c77c305614df"
+      },
+      "rendered_visual": "aas-79-interpretation-page.png"
+    }
+  ],
+  "summary": "Negative answer to diocesan bishop dispensing from c767p1 homily reservation; distinct from later law/norm permitting non-Eucharistic contextual homily. No automatic effective-date or individual applicability claim.",
+  "proposed_stage4_declarations": [
+    "HomilyDispensationBy1987Interpretation",
+    "canon767p1_diocesan_bishop_cannot_dispense_homily_reservation"
+  ],
+  "review_limits": "AAS publication issue 3 September 1987 and audience 20 June; applicability and relation to later non-Eucharistic legal routes remain qualified."
+}

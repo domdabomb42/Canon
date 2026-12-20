@@ -507,132 +507,326 @@ theorem canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity
     (x : EcumenicalMovementCase) (rule : EcumenicalPurposeByCanon755p1 x) :
     x.churchBoundByWillOfChristToPromoteUnityAmongAllChristians := rule.2
 
-structure EcumenicalAction where
-  churchAuthority : TeachingOffice
-  promotesUnity : Prop
-  dialogueAndCooperation : Prop
-  doctrinalIntegrityPreserved : Prop
-  legitimateDifferenceRespected : Prop
-  normsObserved : Prop
+inductive EcumenicalLocalAuthority where
+  | bishop | episcopalConference
+  deriving DecidableEq, Repr
 
-def EcumenicalActionPermitted (x : EcumenicalAction) : Prop :=
-  (x.churchAuthority = .romanPontiff ∨ x.churchAuthority = .episcopalCollege ∨
-    x.churchAuthority = .diocesanBishop) ∧ x.promotesUnity ∧
-  x.dialogueAndCooperation ∧ x.doctrinalIntegrityPreserved ∧
-  x.legitimateDifferenceRespected ∧ x.normsObserved
+structure EcumenicalLocalCase where
+  authority : EcumenicalLocalAuthority
+  conferenceActsAccordingToNormOfLaw : Prop
+  authorityChargedToPromoteUnityAmongAllChristians : Prop
+  circumstance : Type
+  practicalNormNeededInCircumstance : circumstance → Prop
+  practicalNormOpportuneInCircumstance : circumstance → Prop
+  authorityChargedToImpartPracticalNormSuitedToCircumstance : circumstance → Prop
+  actuallyIssuesPracticalNormInCircumstance : circumstance → Prop
+  issuedNormTakesAccountOfApplicableSupremeChurchAuthorityPrescripts : circumstance → Prop
 
-theorem ecumenical_action_model_preserves_doctrinal_integrity
-    (x : EcumenicalAction) (h : EcumenicalActionPermitted x) :
-    x.doctrinalIntegrityPreserved := h.2.2.2.1
+def EcumenicalLocalAuthorityByCanon755p2 (x : EcumenicalLocalCase) : Prop :=
+  x.authority = .bishop ∨
+    (x.authority = .episcopalConference ∧ x.conferenceActsAccordingToNormOfLaw)
 
-structure MinisterOfWord where
-  role : TeachingOffice
-  sentByCompetentAuthority : Prop
-  scriptureAndTraditionFoundation : Prop
-  liturgyAndMagisteriumFoundation : Prop
-  lifeOfChurchFoundation : Prop
-  variedMediaUsedAsAvailable : Prop
-  preachingFirst : Prop
-  specialObligationToAssemblePeopleByWord : Prop
+def EcumenicalPromotionAndPracticalNormsByCanon755p2 (x : EcumenicalLocalCase) : Prop :=
+  EcumenicalLocalAuthorityByCanon755p2 x →
+    x.authorityChargedToPromoteUnityAmongAllChristians ∧
+    (∀ circumstance,
+      (x.practicalNormNeededInCircumstance circumstance ∨ x.practicalNormOpportuneInCircumstance circumstance) →
+        x.authorityChargedToImpartPracticalNormSuitedToCircumstance circumstance) ∧
+    (∀ circumstance, x.actuallyIssuesPracticalNormInCircumstance circumstance →
+      x.issuedNormTakesAccountOfApplicableSupremeChurchAuthorityPrescripts circumstance)
 
-def WordMinistryWithinCanon760 (x : MinisterOfWord) : Prop :=
-  x.sentByCompetentAuthority ∧ x.scriptureAndTraditionFoundation ∧
-  x.liturgyAndMagisteriumFoundation ∧ x.lifeOfChurchFoundation
+theorem canon755p2_authority_charged_to_promote_christian_unity
+    (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) :
+    x.authorityChargedToPromoteUnityAmongAllChristians := (rule authority).1
 
-def WordMinistryUsesAvailableMeans (x : MinisterOfWord) : Prop :=
-  x.variedMediaUsedAsAvailable ∧ x.preachingFirst
+theorem canon755p2_practical_norms_address_need_or_opportunity
+    (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) (circumstance : x.circumstance)
+    (occasion : x.practicalNormNeededInCircumstance circumstance ∨ x.practicalNormOpportuneInCircumstance circumstance) :
+    x.authorityChargedToImpartPracticalNormSuitedToCircumstance circumstance :=
+  (rule authority).2.1 circumstance occasion
 
-def WordAssembleDuty (x : MinisterOfWord) : Prop :=
-  x.role = .presbyter ∧ x.specialObligationToAssemblePeopleByWord
+theorem canon755p2_actual_norm_takes_account_of_supreme_authority_prescripts
+    (x : EcumenicalLocalCase) (rule : EcumenicalPromotionAndPracticalNormsByCanon755p2 x)
+    (authority : EcumenicalLocalAuthorityByCanon755p2 x) (circumstance : x.circumstance)
+    (issued : x.actuallyIssuesPracticalNormInCircumstance circumstance) :
+    x.issuedNormTakesAccountOfApplicableSupremeChurchAuthorityPrescripts circumstance :=
+  (rule authority).2.2 circumstance issued
+
+structure WordMinistryContentCase where
+  ministryOfWordExercised : Prop
+  ministryGroundedInSacredScripture : Prop
+  ministryGroundedInTradition : Prop
+  ministryGroundedInLiturgy : Prop
+  ministryGroundedInMagisterium : Prop
+  ministryGroundedInLifeOfChurch : Prop
+  mysteryOfChristProposedIntegrally : Prop
+  mysteryOfChristProposedFaithfully : Prop
+
+def WordMinistryWithinCanon760 (x : WordMinistryContentCase) : Prop :=
+  x.ministryOfWordExercised →
+    x.ministryGroundedInSacredScripture ∧ x.ministryGroundedInTradition ∧
+    x.ministryGroundedInLiturgy ∧ x.ministryGroundedInMagisterium ∧
+    x.ministryGroundedInLifeOfChurch ∧
+    x.mysteryOfChristProposedIntegrally ∧ x.mysteryOfChristProposedFaithfully
+
+inductive ChristianDoctrineMedium where
+  | preaching | catecheticalInstruction | school | academy | conference | otherMeeting
+  | publicDeclarationInPress | publicDeclarationInOtherSocialMedia
+  deriving DecidableEq
+
+structure WordMinistryMediaCase where
+  mediumAvailableForChristianDoctrineProclamation : ChristianDoctrineMedium → Prop
+  mediumToBeUsedForChristianDoctrineProclamation : ChristianDoctrineMedium → Prop
+  preachingAlwaysHoldsPrincipalPlace : Prop
+  catecheticalInstructionAlwaysHoldsPrincipalPlace : Prop
+  publicDeclaration : Type
+  declarationDiffusesChristianDoctrineThroughPress : publicDeclaration → Prop
+  declarationDiffusesChristianDoctrineThroughOtherSocialCommunication : publicDeclaration → Prop
+  declarationMadeByLegitimateAuthority : publicDeclaration → Prop
+  declarationMadeOnOccasionOfSpecificEvent : publicDeclaration → Prop
+
+def WordMinistryUsesAvailableMeans (x : WordMinistryMediaCase) : Prop :=
+  (∀ medium, x.mediumAvailableForChristianDoctrineProclamation medium →
+    x.mediumToBeUsedForChristianDoctrineProclamation medium) ∧
+  x.preachingAlwaysHoldsPrincipalPlace ∧ x.catecheticalInstructionAlwaysHoldsPrincipalPlace
+
+def WordMinistryPublicDeclarationsByCanon761 (x : WordMinistryMediaCase) : Prop :=
+  ∀ declaration,
+    (x.declarationDiffusesChristianDoctrineThroughPress declaration ∨
+      x.declarationDiffusesChristianDoctrineThroughOtherSocialCommunication declaration) →
+    x.declarationMadeByLegitimateAuthority declaration ∧ x.declarationMadeOnOccasionOfSpecificEvent declaration
+
+structure SacredMinisterPreachingCase where
+  peopleOfGodFirstGatheredByWordOfLivingGod : Prop
+  person : Type
+  personBelongsToPeopleOfGod : person → Prop
+  priest : Type
+  permittedToRequestWordOfLivingGodFromPriest : person → priest → Prop
+  sacredMinister : Type
+  sacredMinisterBoundToEsteemPreachingOfficeHighly : sacredMinister → Prop
+  audience : Type
+  sacredMinisterHasPrincipalDutyOfProclaimingGospelOfGodTo : sacredMinister → audience → Prop
+
+def WordAssembleDuty (x : SacredMinisterPreachingCase) : Prop :=
+  x.peopleOfGodFirstGatheredByWordOfLivingGod ∧
+    (∀ person priest, x.personBelongsToPeopleOfGod person →
+      x.permittedToRequestWordOfLivingGodFromPriest person priest) ∧
+    (∀ minister, x.sacredMinisterBoundToEsteemPreachingOfficeHighly minister) ∧
+    (∀ minister audience, x.sacredMinisterHasPrincipalDutyOfProclaimingGospelOfGodTo minister audience)
 
 theorem word_ministry_uses_available_means_and_prioritizes_preaching
-    (x : MinisterOfWord) (h : WordMinistryUsesAvailableMeans x) :
-    x.variedMediaUsedAsAvailable ∧ x.preachingFirst := h
+    (x : WordMinistryMediaCase) (rule : WordMinistryUsesAvailableMeans x) :
+    x.preachingAlwaysHoldsPrincipalPlace ∧ x.catecheticalInstructionAlwaysHoldsPrincipalPlace := rule.2
+
+theorem canon761_available_doctrine_medium_is_to_be_used
+    (x : WordMinistryMediaCase) (rule : WordMinistryUsesAvailableMeans x)
+    (medium : ChristianDoctrineMedium) (available : x.mediumAvailableForChristianDoctrineProclamation medium) :
+    x.mediumToBeUsedForChristianDoctrineProclamation medium := rule.1 medium available
+
+theorem canon761_public_doctrine_declaration_requires_legitimate_authority_and_event
+    (x : WordMinistryMediaCase) (rule : WordMinistryPublicDeclarationsByCanon761 x)
+    (declaration : x.publicDeclaration)
+    (publicDiffusion : x.declarationDiffusesChristianDoctrineThroughPress declaration ∨
+      x.declarationDiffusesChristianDoctrineThroughOtherSocialCommunication declaration) :
+    x.declarationMadeByLegitimateAuthority declaration ∧ x.declarationMadeOnOccasionOfSpecificEvent declaration :=
+  rule declaration publicDiffusion
 
 theorem word_assembly_obligation_is_explicit
-    (x : MinisterOfWord) (h : WordAssembleDuty x) :
-    x.role = .presbyter ∧ x.specialObligationToAssemblePeopleByWord := h
+    (x : SacredMinisterPreachingCase) (rule : WordAssembleDuty x) (minister : x.sacredMinister)
+    (audience : x.audience) :
+    x.sacredMinisterBoundToEsteemPreachingOfficeHighly minister ∧
+      x.sacredMinisterHasPrincipalDutyOfProclaimingGospelOfGodTo minister audience :=
+  ⟨rule.2.2.1 minister, rule.2.2.2 minister audience⟩
+
+theorem canon762_people_of_god_may_request_word_of_living_god_from_priests
+    (x : SacredMinisterPreachingCase) (rule : WordAssembleDuty x)
+    (person : x.person) (priest : x.priest) (faithful : x.personBelongsToPeopleOfGod person) :
+    x.permittedToRequestWordOfLivingGodFromPriest person priest := rule.2.1 person priest faithful
 
 theorem word_ministry_model_requires_scripture_tradition_and_church_life
-    (x : MinisterOfWord) (h : WordMinistryWithinCanon760 x) :
-    x.scriptureAndTraditionFoundation ∧ x.liturgyAndMagisteriumFoundation ∧
-      x.lifeOfChurchFoundation := ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+    (x : WordMinistryContentCase) (rule : WordMinistryWithinCanon760 x)
+    (exercise : x.ministryOfWordExercised) :
+    x.ministryGroundedInSacredScripture ∧ x.ministryGroundedInTradition ∧
+    x.ministryGroundedInLiturgy ∧ x.ministryGroundedInMagisterium ∧ x.ministryGroundedInLifeOfChurch :=
+  let h := rule exercise
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+
+theorem canon760_word_ministry_proposes_christs_mystery_integrally_and_faithfully
+    (x : WordMinistryContentCase) (rule : WordMinistryWithinCanon760 x)
+    (exercise : x.ministryOfWordExercised) :
+    x.mysteryOfChristProposedIntegrally ∧ x.mysteryOfChristProposedFaithfully :=
+  (rule exercise).2.2.2.2.2
+
+inductive PastorOfSoulsRole where
+  | bishop | parishPastor | otherPastorOfSouls | other
+  deriving DecidableEq
 
 structure PreachingAudience where
-  entrustedFaithful : Prop
-  savingTruthProposed : Prop
-  humanDignityAndSocialTeachingProposed : Prop
+  pastorRole : PastorOfSoulsRole
+  christianFaithfulRecipient : Prop
   faithfulDueToLifeCondition : Prop
   ordinaryPastoralCareInsufficient : Prop
   ordinaryPastoralCareAbsent : Prop
-  nonBelieverInTerritory : Prop
+  pastorBoundToTakeCareThatWordIsProclaimedToRecipient : Prop
+  bishopOrParishPastorEspeciallyChargedToReachRecipient : Prop
+  recipientIsNonbeliever : Prop
+  recipientLivesInPastorsTerritory : Prop
+  pastorBoundToProvideThatGospelMessageReachesNonbeliever : Prop
+  careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful : Prop
   gospelReached : Prop
-  adaptedToAudience : Prop
-  adaptedToTime : Prop
-  humanDignityAndSocialDoctrineTaught : Prop
-  parishPreachingOrderedByBishopNorms : Prop
-  diocesanNormsObserved : Prop
 
-def PreachingAdaptsToAudienceAndTime (x : PreachingAudience) : Prop :=
-  x.adaptedToAudience ∧ x.adaptedToTime
+structure ChristianDoctrinePresentationCase where
+  christianDoctrineIsPresented : Prop
+  mannerAccommodatedToConditionOfListeners : Prop
+  methodAdaptedToNeedsOfTheTimes : Prop
 
-def PreachingContentByCanon768 (x : PreachingAudience) : Prop :=
-  x.savingTruthProposed ∧ x.humanDignityAndSocialTeachingProposed
+def PreachingAdaptsToAudienceAndTime (x : ChristianDoctrinePresentationCase) : Prop :=
+  x.christianDoctrineIsPresented →
+    x.mannerAccommodatedToConditionOfListeners ∧ x.methodAdaptedToNeedsOfTheTimes
 
-def HumanDignitySocialDoctrineByCanon768 (x : PreachingAudience) : Prop :=
-  x.humanDignityAndSocialDoctrineTaught
+structure PreachingPrioritiesCase where
+  preacherOfDivineWord : Prop
+  person : Type
+  personAmongChristianFaithful : person → Prop
+  proposition : Type
+  propositionRequiredToBeBelievedForGodsGloryAndHumanSalvation : proposition → Prop
+  action : Type
+  actionRequiredToBeDoneForGodsGloryAndHumanSalvation : action → Prop
+  preacherBoundToProposeBeliefPrincipallyTo : person → proposition → Prop
+  preacherBoundToProposeActionPrincipallyTo : person → action → Prop
 
-def GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
-    (x : PreachingAudience) : Prop :=
-  (x.faithfulDueToLifeCondition /\
-    (x.ordinaryPastoralCareInsufficient \/ x.ordinaryPastoralCareAbsent)) -> x.gospelReached
+def PreachingContentByCanon768 (x : PreachingPrioritiesCase) : Prop :=
+  x.preacherOfDivineWord → ∀ person, x.personAmongChristianFaithful person →
+    (∀ proposition, x.propositionRequiredToBeBelievedForGodsGloryAndHumanSalvation proposition →
+      x.preacherBoundToProposeBeliefPrincipallyTo person proposition) ∧
+    (∀ action, x.actionRequiredToBeDoneForGodsGloryAndHumanSalvation action →
+      x.preacherBoundToProposeActionPrincipallyTo person action)
+
+inductive MagisterialSocialDoctrineTopic where
+  | humanDignity | humanFreedom | familyUnity | familyStability | familyDuties
+  | dutiesOfPersonsJoinedInSociety | orderingTemporalAffairsAccordingToDivineOrder
+  deriving DecidableEq
+
+structure MagisterialSocialDoctrineCase where
+  preacherOfDivineWord : Prop
+  person : Type
+  personAmongFaithful : person → Prop
+  doctrine : Type
+  churchMagisteriumProposesDoctrineOn : doctrine → MagisterialSocialDoctrineTopic → Prop
+  preacherBoundToImpartDoctrineToFaithful : person → doctrine → Prop
+
+def HumanDignitySocialDoctrineByCanon768 (x : MagisterialSocialDoctrineCase) : Prop :=
+  x.preacherOfDivineWord → ∀ person, x.personAmongFaithful person →
+    ∀ doctrine topic, x.churchMagisteriumProposesDoctrineOn doctrine topic →
+      x.preacherBoundToImpartDoctrineToFaithful person doctrine
+
+def PastoralCareDeficitScopeByCanon771p1 (x : PreachingAudience) : Prop :=
+  (x.pastorRole = .bishop ∨ x.pastorRole = .parishPastor ∨ x.pastorRole = .otherPastorOfSouls) ∧
+  x.christianFaithfulRecipient ∧ x.faithfulDueToLifeCondition ∧
+  (x.ordinaryPastoralCareInsufficient ∨ x.ordinaryPastoralCareAbsent)
+
+def GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 (x : PreachingAudience) : Prop :=
+  PastoralCareDeficitScopeByCanon771p1 x →
+    x.pastorBoundToTakeCareThatWordIsProclaimedToRecipient ∧
+    ((x.pastorRole = .bishop ∨ x.pastorRole = .parishPastor) →
+      x.bishopOrParishPastorEspeciallyChargedToReachRecipient)
+
+def NonbelieverPastoralMissionScopeByCanon771p2 (x : PreachingAudience) : Prop :=
+  (x.pastorRole = .bishop ∨ x.pastorRole = .parishPastor ∨ x.pastorRole = .otherPastorOfSouls) ∧
+    x.recipientIsNonbeliever ∧ x.recipientLivesInPastorsTerritory
 
 def MissionToNonbelieversSatisfied (x : PreachingAudience) : Prop :=
-  x.nonBelieverInTerritory → x.gospelReached
+  NonbelieverPastoralMissionScopeByCanon771p2 x →
+    x.pastorBoundToProvideThatGospelMessageReachesNonbeliever ∧
+    x.careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful
 
-theorem preaching_addresses_salvation_and_human_dignity
-    (x : PreachingAudience) (h : PreachingContentByCanon768 x) :
-    x.savingTruthProposed ∧ x.humanDignityAndSocialTeachingProposed := h
+theorem canon768p1_preaching_principally_proposes_required_belief_and_action
+    (x : PreachingPrioritiesCase) (rule : PreachingContentByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person)
+    (faithful : x.personAmongChristianFaithful person)
+    (proposition : x.proposition) (belief : x.propositionRequiredToBeBelievedForGodsGloryAndHumanSalvation proposition)
+    (action : x.action) (conduct : x.actionRequiredToBeDoneForGodsGloryAndHumanSalvation action) :
+    x.preacherBoundToProposeBeliefPrincipallyTo person proposition ∧
+      x.preacherBoundToProposeActionPrincipallyTo person action :=
+  ⟨(rule preacher person faithful).1 proposition belief, (rule preacher person faithful).2 action conduct⟩
 
 theorem preaching_proposes_magisterial_human_dignity_and_social_teaching
-    (x : PreachingAudience) (h : HumanDignitySocialDoctrineByCanon768 x) :
-    x.humanDignityAndSocialDoctrineTaught := h
+    (x : MagisterialSocialDoctrineCase) (rule : HumanDignitySocialDoctrineByCanon768 x)
+    (preacher : x.preacherOfDivineWord) (person : x.person) (faithful : x.personAmongFaithful person)
+    (doctrine : x.doctrine) (topic : MagisterialSocialDoctrineTopic)
+    (magisterium : x.churchMagisteriumProposesDoctrineOn doctrine topic) :
+    x.preacherBoundToImpartDoctrineToFaithful person doctrine := rule preacher person faithful doctrine topic magisterium
 
 theorem canon771p1_gospel_mission_includes_faithful_lacking_ordinary_care
     (x : PreachingAudience)
     (rule : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 x)
-    (careDeficit : x.faithfulDueToLifeCondition /\
-      (x.ordinaryPastoralCareInsufficient \/ x.ordinaryPastoralCareAbsent)) :
-    x.gospelReached := rule careDeficit
+    (careDeficit : PastoralCareDeficitScopeByCanon771p1 x) :
+    x.pastorBoundToTakeCareThatWordIsProclaimedToRecipient := (rule careDeficit).1
+
+theorem canon771p1_bishop_and_parish_pastor_have_particular_solicitude
+    (x : PreachingAudience) (rule : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1 x)
+    (scope : PastoralCareDeficitScopeByCanon771p1 x) (primary : x.pastorRole = .bishop ∨ x.pastorRole = .parishPastor) :
+    x.bishopOrParishPastorEspeciallyChargedToReachRecipient := (rule scope).2 primary
 
 theorem nonbeliever_in_territory_is_within_gospel_reach_duty
-    (x : PreachingAudience) (h : MissionToNonbelieversSatisfied x)
-    (present : x.nonBelieverInTerritory) : x.gospelReached := h present
+    (x : PreachingAudience) (rule : MissionToNonbelieversSatisfied x)
+    (present : NonbelieverPastoralMissionScopeByCanon771p2 x) :
+    x.pastorBoundToProvideThatGospelMessageReachesNonbeliever ∧
+    x.careOfSoulsBoundToExtendToNonbelieverNoLessThanFaithful := rule present
 
 theorem unavailable_audience_adaptation_blocks_adaptation_model
-    (x : PreachingAudience) (notAdapted : ¬ x.adaptedToAudience) :
-    ¬ PreachingAdaptsToAudienceAndTime x := by
-  intro h
-  exact notAdapted h.1
+    (x : ChristianDoctrinePresentationCase) (presented : x.christianDoctrineIsPresented)
+    (notAdapted : ¬ x.mannerAccommodatedToConditionOfListeners) :
+    ¬ PreachingAdaptsToAudienceAndTime x := fun rule => notAdapted (rule presented).1
+
+theorem canon769_doctrine_presentation_adapts_to_listener_condition_and_time_needs
+    (x : ChristianDoctrinePresentationCase) (rule : PreachingAdaptsToAudienceAndTime x)
+    (presented : x.christianDoctrineIsPresented) :
+    x.mannerAccommodatedToConditionOfListeners ∧ x.methodAdaptedToNeedsOfTheTimes := rule presented
+
+inductive ChristianDoctrineTalkMedium where
+  | radio | television | other
+  deriving DecidableEq
 
 structure BroadcastPreachingCase where
-  medium : Prop
-  diocesanPreachingNorms : Prop
-  conferenceBroadcastNorms : Prop
-  radioOrTelevisionDoctrineOrMorals : Prop
+  talkActuallyGivenOnChristianDoctrine : Prop
+  medium : ChristianDoctrineTalkMedium
+  prescript : Type
+  prescriptEstablishedByBishopsConferenceApplicableToTalk : prescript → Prop
+  speakerBoundToObservePrescript : prescript → Prop
+
+def BroadcastDoctrineScopeByCanon772p2 (b : BroadcastPreachingCase) : Prop :=
+  b.talkActuallyGivenOnChristianDoctrine ∧ (b.medium = .radio ∨ b.medium = .television)
 
 def BroadcastPreachingByCanon772 (b : BroadcastPreachingCase) : Prop :=
-  b.medium ∧ b.diocesanPreachingNorms ∧
-  (b.radioOrTelevisionDoctrineOrMorals → b.conferenceBroadcastNorms)
+  BroadcastDoctrineScopeByCanon772p2 b → ∀ prescript,
+    b.prescriptEstablishedByBishopsConferenceApplicableToTalk prescript → b.speakerBoundToObservePrescript prescript
 
 theorem broadcast_doctrine_preaching_is_subject_to_conference_norms
-    (b : BroadcastPreachingCase) (h : BroadcastPreachingByCanon772 b)
-    (doctrine : b.radioOrTelevisionDoctrineOrMorals) : b.conferenceBroadcastNorms :=
-  (h.2.2) doctrine
+    (b : BroadcastPreachingCase) (rule : BroadcastPreachingByCanon772 b)
+    (scope : BroadcastDoctrineScopeByCanon772p2 b) (prescript : b.prescript)
+    (applicable : b.prescriptEstablishedByBishopsConferenceApplicableToTalk prescript) :
+    b.speakerBoundToObservePrescript prescript := rule scope prescript applicable
 
-theorem broadcast_preaching_requires_diocesan_norms
-    (b : BroadcastPreachingCase) (h : BroadcastPreachingByCanon772 b) :
-    b.diocesanPreachingNorms := h.2.1
+structure DiocesanPreachingNormCase where
+  preacher : Type
+  norm : Type
+  preacherExercisesPreaching : preacher → Prop
+  normIssuedByDiocesanBishopAndApplicableToExercise : norm → preacher → Prop
+  preacherBoundToObserveNorm : preacher → norm → Prop
+
+def AllPreachersObserveDiocesanNormsByCanon772p1 (x : DiocesanPreachingNormCase) : Prop :=
+  ∀ preacher norm, x.preacherExercisesPreaching preacher →
+    x.normIssuedByDiocesanBishopAndApplicableToExercise norm preacher →
+      x.preacherBoundToObserveNorm preacher norm
+
+theorem canon772p1_all_exercising_preaching_bound_to_observe_diocesan_prescripts
+    (x : DiocesanPreachingNormCase) (rule : AllPreachersObserveDiocesanNormsByCanon772p1 x)
+    (preacher : x.preacher) (norm : x.norm) (exercise : x.preacherExercisesPreaching preacher)
+    (applicable : x.normIssuedByDiocesanBishopAndApplicableToExercise norm preacher) :
+    x.preacherBoundToObserveNorm preacher norm := rule preacher norm exercise applicable
 
 structure BroadcastDoctrinalParticipationCase where
   clericOrReligiousParticipant : Prop
@@ -679,32 +873,102 @@ structure MissionGovernance where
   missionaryFromMissionTerritory : Prop
   instituteProvidesMissionPreparation : Prop
 
-def UniversalMissionDirection (x : MissionGovernance) : Prop :=
-  x.churchMissionaryByNature ∧ x.evangelizationFundamentalDuty ∧
-  x.supremeDirectionByApostolicSee ∧ x.supremeCoordinationOfMissionaryInitiatives ∧
-  x.particularChurchParticipates
-
 def DiocesanMissionGovernance (x : MissionGovernance) : Prop :=
   x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements
 
-def MissionCatechistFormation (x : MissionGovernance) : Prop :=
-  x.trainedLayCatechists ∧ x.catechistSchoolOrMissionaryFormation
+structure MissionCatechistFormationCase where
+  missionCatechistInScope : Prop
+  schoolsDesignatedForCatechistFormationExistInScope : Prop
+  catechistToBeFormedInDesignatedSchool : Prop
+  catechistToBeFormedUnderMissionaryDirection : Prop
 
-def ConsecratedMissionService (x : MissionGovernance) : Prop :=
-  x.consecratedMembers →
-    (x.dedicatedToChurchServiceByConsecration ∧
-      x.missionaryActionUndertakenInInstituteSpecificManner)
+def MissionCatechistFormation (x : MissionCatechistFormationCase) : Prop :=
+  x.missionCatechistInScope →
+    (x.schoolsDesignatedForCatechistFormationExistInScope →
+      x.catechistToBeFormedInDesignatedSchool) ∧
+    (¬ x.schoolsDesignatedForCatechistFormationExistInScope →
+      x.catechistToBeFormedUnderMissionaryDirection)
+
+structure MissionCatechistWorkCase where
+  missionaryWorkInScope : Prop
+  boundToEmployCatechistsInMissionaryWork : Prop
+  catechist : Type
+  actuallyEmployedAsMissionCatechist : catechist → Prop
+  layChristianFaithful : catechist → Prop
+  dulyInstructed : catechist → Prop
+  outstandingInChristianLife : catechist → Prop
+  subjectToDirectionOfMissionary : catechist → Prop
+  devotedToPresentingGospelDoctrine : catechist → Prop
+  devotedToOrganizingLiturgicalExercises : catechist → Prop
+  devotedToOrganizingWorksOfCharity : catechist → Prop
+
+def MissionCatechistServiceByCanon785p1 (x : MissionCatechistWorkCase) : Prop :=
+  x.missionaryWorkInScope →
+    x.boundToEmployCatechistsInMissionaryWork ∧
+    (∀ catechist, x.actuallyEmployedAsMissionCatechist catechist →
+      x.layChristianFaithful catechist ∧ x.dulyInstructed catechist ∧
+      x.outstandingInChristianLife catechist ∧ x.subjectToDirectionOfMissionary catechist ∧
+      x.devotedToPresentingGospelDoctrine catechist ∧
+      x.devotedToOrganizingLiturgicalExercises catechist ∧ x.devotedToOrganizingWorksOfCharity catechist)
+
+theorem canon785p1_mission_work_requires_catechists_with_qualifications_and_service
+    (x : MissionCatechistWorkCase) (rule : MissionCatechistServiceByCanon785p1 x)
+    (scope : x.missionaryWorkInScope) (catechist : x.catechist)
+    (employed : x.actuallyEmployedAsMissionCatechist catechist) :
+    x.layChristianFaithful catechist ∧ x.dulyInstructed catechist ∧
+    x.outstandingInChristianLife catechist ∧ x.subjectToDirectionOfMissionary catechist ∧
+    x.devotedToPresentingGospelDoctrine catechist ∧
+    x.devotedToOrganizingLiturgicalExercises catechist ∧ x.devotedToOrganizingWorksOfCharity catechist :=
+  (rule scope).2 catechist employed
+
+structure ConsecratedMissionCase where
+  memberOfInstituteOfConsecratedLife : Prop
+  dedicatedToServiceOfChurchByConsecration : Prop
+  obligatedToPerformMissionaryActionInSpecialManner : Prop
+  obligatedToPerformMissionaryActionInMannerProperToInstitute : Prop
+
+def ConsecratedMissionService (x : ConsecratedMissionCase) : Prop :=
+  x.memberOfInstituteOfConsecratedLife →
+    x.dedicatedToServiceOfChurchByConsecration ∧
+    x.obligatedToPerformMissionaryActionInSpecialManner ∧
+    x.obligatedToPerformMissionaryActionInMannerProperToInstitute
 
 def MissionPromotionInEachDiocese (x : MissionGovernance) : Prop :=
   x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks ∧
   x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
 
-def BishopsSponsorMissionaryWork (x : MissionGovernance) : Prop :=
-  x.bishopsSupportMissionChurches ∧ x.bishopSponsorshipOfMissionaryWork
+structure BishopMissionSolicitudeCase where
+  individualBishop : Prop
+  sponsorOfUniversalChurch : Prop
+  particularChurch : Type
+  sponsorOfChurch : particularChurch → Prop
+  ownParticularChurch : particularChurch → Prop
+  boundToHaveSpecialMissionSolicitude : Prop
+  boundToInitiateMissionaryEndeavorsIn : particularChurch → Prop
+  boundToFosterMissionaryEndeavorsIn : particularChurch → Prop
+  boundToSustainMissionaryEndeavorsIn : particularChurch → Prop
+
+def BishopsSponsorMissionaryWork (x : BishopMissionSolicitudeCase) : Prop :=
+  x.individualBishop →
+    x.sponsorOfUniversalChurch ∧ (∀ church, x.sponsorOfChurch church) ∧
+    x.boundToHaveSpecialMissionSolicitude ∧
+    (∀ church, x.ownParticularChurch church →
+      x.boundToInitiateMissionaryEndeavorsIn church ∧ x.boundToFosterMissionaryEndeavorsIn church ∧
+      x.boundToSustainMissionaryEndeavorsIn church)
 
 theorem bishops_sponsor_and_support_missionary_work
-    (x : MissionGovernance) (h : BishopsSponsorMissionaryWork x) :
-    x.bishopsSupportMissionChurches ∧ x.bishopSponsorshipOfMissionaryWork := h
+    (x : BishopMissionSolicitudeCase) (rule : BishopsSponsorMissionaryWork x)
+    (bishop : x.individualBishop) :
+    x.sponsorOfUniversalChurch ∧ (∀ church, x.sponsorOfChurch church) ∧
+      x.boundToHaveSpecialMissionSolicitude :=
+  ⟨(rule bishop).1, (rule bishop).2.1, (rule bishop).2.2.1⟩
+
+theorem canon782p2_bishop_initiates_fosters_sustains_mission_in_own_church
+    (x : BishopMissionSolicitudeCase) (rule : BishopsSponsorMissionaryWork x)
+    (bishop : x.individualBishop) (church : x.particularChurch) (own : x.ownParticularChurch church) :
+    x.boundToInitiateMissionaryEndeavorsIn church ∧ x.boundToFosterMissionaryEndeavorsIn church ∧
+      x.boundToSustainMissionaryEndeavorsIn church :=
+  (rule bishop).2.2.2 church own
 
 def MissionariesObserveDiocesanNorms (x : MissionGovernance) : Prop :=
   x.allMissionariesBoundByDiocesanMissionNorms
@@ -722,33 +986,76 @@ def ConferenceMissionInstituteProvision (x : MissionGovernance) : Prop :=
 def DiocesanMissionCooperation (x : MissionGovernance) : Prop :=
   x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
 
-theorem mission_direction_and_participation_are_distinct_gates
-    (x : MissionGovernance) (h : UniversalMissionDirection x) :
-    x.supremeDirectionByApostolicSee ∧ x.particularChurchParticipates :=
-  ⟨h.2.2.1, h.2.2.2.2⟩
+structure MissionResponsibilityCase where
+  wholeChurchMissionaryByNature : Prop
+  evangelizationToBeHeldAsFundamentalDutyOfPeopleOfGod : Prop
+  person : Type
+  christianFaithful : person → Prop
+  calledToBeConsciousOfOwnMissionResponsibility : person → Prop
+  obligatedToAssumeOwnPartInMissionaryWork : person → Prop
+
+def UniversalMissionResponsibilityByCanon781 (x : MissionResponsibilityCase) : Prop :=
+  x.wholeChurchMissionaryByNature ∧ x.evangelizationToBeHeldAsFundamentalDutyOfPeopleOfGod ∧
+    ∀ person, x.christianFaithful person →
+      x.calledToBeConsciousOfOwnMissionResponsibility person ∧ x.obligatedToAssumeOwnPartInMissionaryWork person
 
 theorem church_mission_is_natural_and_fundamental
-    (x : MissionGovernance) (h : UniversalMissionDirection x) :
-    x.churchMissionaryByNature ∧ x.evangelizationFundamentalDuty := ⟨h.1, h.2.1⟩
+    (x : MissionResponsibilityCase) (rule : UniversalMissionResponsibilityByCanon781 x) :
+    x.wholeChurchMissionaryByNature ∧ x.evangelizationToBeHeldAsFundamentalDutyOfPeopleOfGod :=
+  ⟨rule.1, rule.2.1⟩
 
-theorem apostolic_see_has_direction_and_coordination_scope
-    (x : MissionGovernance) (h : UniversalMissionDirection x) :
-    x.supremeDirectionByApostolicSee ∧ x.supremeCoordinationOfMissionaryInitiatives :=
-  ⟨h.2.2.1, h.2.2.2.1⟩
+theorem canon781_each_faithful_assumes_own_part_in_mission
+    (x : MissionResponsibilityCase) (rule : UniversalMissionResponsibilityByCanon781 x)
+    (person : x.person) (faithful : x.christianFaithful person) :
+    x.calledToBeConsciousOfOwnMissionResponsibility person ∧ x.obligatedToAssumeOwnPartInMissionaryWork person :=
+  rule.2.2 person faithful
+
+structure SupremeMissionDirectionCase where
+  undertaking : Type
+  missionaryWorkInitiative : undertaking → Prop
+  missionaryWorkAction : undertaking → Prop
+  missionaryCooperationInitiative : undertaking → Prop
+  missionaryCooperationAction : undertaking → Prop
+  romanPontiffHasSupremeDirection : undertaking → Prop
+  romanPontiffHasSupremeCoordination : undertaking → Prop
+  collegeOfBishopsHasSupremeDirection : undertaking → Prop
+  collegeOfBishopsHasSupremeCoordination : undertaking → Prop
+
+def UniversalMissionDirection (x : SupremeMissionDirectionCase) : Prop :=
+  ∀ undertaking,
+    (x.missionaryWorkInitiative undertaking ∨ x.missionaryWorkAction undertaking ∨
+      x.missionaryCooperationInitiative undertaking ∨ x.missionaryCooperationAction undertaking) →
+    x.romanPontiffHasSupremeDirection undertaking ∧ x.romanPontiffHasSupremeCoordination undertaking ∧
+    x.collegeOfBishopsHasSupremeDirection undertaking ∧ x.collegeOfBishopsHasSupremeCoordination undertaking
+
+theorem canon782p1_pope_and_college_have_supreme_mission_direction_and_coordination
+    (x : SupremeMissionDirectionCase) (rule : UniversalMissionDirection x) (undertaking : x.undertaking)
+    (scope : x.missionaryWorkInitiative undertaking ∨ x.missionaryWorkAction undertaking ∨
+      x.missionaryCooperationInitiative undertaking ∨ x.missionaryCooperationAction undertaking) :
+    x.romanPontiffHasSupremeDirection undertaking ∧ x.romanPontiffHasSupremeCoordination undertaking ∧
+    x.collegeOfBishopsHasSupremeDirection undertaking ∧ x.collegeOfBishopsHasSupremeCoordination undertaking :=
+  rule undertaking scope
 
 theorem diocesan_mission_authority_coordinates_and_agrees_with_institutes
     (x : MissionGovernance) (h : DiocesanMissionGovernance x) :
     x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements := h
 
 theorem mission_catechist_requires_formation
-    (x : MissionGovernance) (h : MissionCatechistFormation x) :
-    x.trainedLayCatechists ∧ x.catechistSchoolOrMissionaryFormation := h
+    (x : MissionCatechistFormationCase) (rule : MissionCatechistFormation x)
+    (catechist : x.missionCatechistInScope) :
+    (x.schoolsDesignatedForCatechistFormationExistInScope →
+      x.catechistToBeFormedInDesignatedSchool) ∧
+    (¬ x.schoolsDesignatedForCatechistFormationExistInScope →
+      x.catechistToBeFormedUnderMissionaryDirection) :=
+  rule catechist
 
 theorem canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner
-    (x : MissionGovernance) (h : ConsecratedMissionService x) :
-    x.consecratedMembers →
-      (x.dedicatedToChurchServiceByConsecration ∧
-        x.missionaryActionUndertakenInInstituteSpecificManner) := h
+    (x : ConsecratedMissionCase) (rule : ConsecratedMissionService x)
+    (member : x.memberOfInstituteOfConsecratedLife) :
+    x.dedicatedToServiceOfChurchByConsecration ∧
+    x.obligatedToPerformMissionaryActionInSpecialManner ∧
+    x.obligatedToPerformMissionaryActionInMannerProperToInstitute :=
+  rule member
 
 theorem diocesan_mission_promotion_includes_annual_day_and_offering
     (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
@@ -802,19 +1109,26 @@ theorem catechumenate_stages_are_ordered_by_conference_statutes
     x.ritesAndStagesFollowConferenceStatutes := h.2.2.2.2
 
 structure ReligiousPreachingCase where
-  superior : TeachingOffice
-  instituteOrSociety : Prop
-  houseOrSchoolOrApostolicWork : Prop
-  pastoralCare : Prop
-  localOrdinaryDirectionsObserved : Prop
+  religiousSuperior : Prop
+  superiorOfSocietyOfApostolicLife : Prop
+  work : Type
+  ownChurchOfInstituteOrSociety : work → Prop
+  ownSchoolOfInstituteOrSociety : work → Prop
+  otherWorkEntrustedToSuperiorInAnyManner : work → Prop
+  superiorBoundToEnsureCatecheticalInstructionImpartedDiligently : work → Prop
 
 def ReligiousCatechesisWithinPastoralCare (x : ReligiousPreachingCase) : Prop :=
-  x.superior = .religiousSuperior ∧ x.instituteOrSociety ∧
-  x.houseOrSchoolOrApostolicWork ∧ x.pastoralCare ∧ x.localOrdinaryDirectionsObserved
+  (x.religiousSuperior ∨ x.superiorOfSocietyOfApostolicLife) → ∀ work,
+    (x.ownChurchOfInstituteOrSociety work ∨ x.ownSchoolOfInstituteOrSociety work ∨
+      x.otherWorkEntrustedToSuperiorInAnyManner work) →
+    x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work
 
-theorem religious_catechesis_model_retains_local_ordinary_directions
-    (x : ReligiousPreachingCase) (h : ReligiousCatechesisWithinPastoralCare x) :
-    x.localOrdinaryDirectionsObserved := h.2.2.2.2
+theorem canon778_superiors_ensure_diligent_catechesis_in_each_entrusted_work
+    (x : ReligiousPreachingCase) (rule : ReligiousCatechesisWithinPastoralCare x)
+    (superior : x.religiousSuperior ∨ x.superiorOfSocietyOfApostolicLife)
+    (work : x.work) (scope : x.ownChurchOfInstituteOrSociety work ∨ x.ownSchoolOfInstituteOrSociety work ∨
+      x.otherWorkEntrustedToSuperiorInAnyManner work) :
+    x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work := rule superior work scope
 
 structure MissionDialogue where
   missionary : Prop
@@ -870,102 +1184,215 @@ inductive PreacherRole where
   | bishop | presbyter | deacon | religious | layFaithful
   deriving DecidableEq, Repr
 
+inductive PreachingVenue where
+  | church | oratory | other
+  deriving DecidableEq, Repr
+
 structure PreachingCase where
   role : PreacherRole
   churchService : Prop
   authorizedMission : Prop
   bishop : Prop
-  churchOrOratory : Prop
+  refusalIssuedByLocalBishopForThisPlace : Prop
+  refusalExpress : Prop
+  refusalConcernsThisParticularPreachingCase : Prop
+  venue : PreachingVenue
   rectorConsent : Prop
   presumedConsent : Prop
+  churchRectorConsentApplicableToThisExercise : Prop
+  competentOrdinaryWithdrewGeneralPreachingFaculty : Prop
+  competentOrdinaryRestrictedFacultyForThisCase : Prop
+  particularLawRequiresExpressPreachingPermissionInThisCase : Prop
+  expressPreachingPermissionUnderParticularLaw : Prop
   religiousChurchOrOratory : Prop
+  preachingToReligiousWhoBelongToInstituteOfThisVenue : Prop
   religiousSuperiorLicense : Prop
-  layNecessity : Prop
-  layUsefulness : Prop
-  diocesanNormAllows : Prop
+  licensingSuperiorCompetentUnderInstituteConstitutions : Prop
+  preacherIsChaplainOfThisReligiousHouse : Prop
+  religiousAudienceEntrustedToChaplainPastoralCare : Prop
+  chaplainOfficeSufficesForThisPreachingByQualifiedInterpretation : Prop
+  necessityRequiresLayPreachingInTheseCircumstances : Prop
+  usefulnessRecommendsLayPreachingInThisParticularCase : Prop
+  applicableConferencePreachingPrescriptsObserved : Prop
+  proposedPreachingIsHomily : Prop
+  actualLayPreachingAdmissionGrantedByCompetentAuthority : Prop
+  ecclesiaeDeMysterioAppliesToThisLayAdmission : Prop
+  relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio : Prop
+  admissionSuppliesForSacredMinisters : Prop
+  admissionForParticularReasonForeseenByUniversalOrConferenceLaw : Prop
+  admissionTreatedAsOrdinaryPractice : Prop
+  redemptionisSacramentumAppliesToThisLayAdmission : Prop
+  proposedLayPreachingWithinMass : Prop
+  shortageOfSacredMinistersInThisPlaceRequiresSupply : Prop
+  localOrdinaryGrantsLayAdmissionForThisAct : Prop
 
-def BishopPreachingRight (x : PreachingCase) : Prop := x.role = .bishop ∧ x.bishop
+def PreachingCase.churchOrOratory (x : PreachingCase) : Prop :=
+  x.venue = .church ∨ x.venue = .oratory
+
+def RectorConsentAppliesByCanon764 (x : PreachingCase) : Prop :=
+  x.venue = .church ∨ x.churchRectorConsentApplicableToThisExercise
+
+def BishopPreachingRefusalByCanon763 (x : PreachingCase) : Prop :=
+  x.refusalIssuedByLocalBishopForThisPlace ∧ x.refusalExpress ∧
+    x.refusalConcernsThisParticularPreachingCase
+
+/-- The right is not venue-dependent, but the expressly refused particular
+case under the local bishop's authority is excluded. -/
+def BishopPreachingRight (x : PreachingCase) : Prop :=
+  x.role = .bishop ∧ x.bishop ∧ ¬ BishopPreachingRefusalByCanon763 x
 
 theorem bishop_preaching_right_is_not_limited_by_religious_exemption
-    (x : PreachingCase) (h : BishopPreachingRight x) : x.role = .bishop ∧ x.bishop := h
+    (x : PreachingCase) (bishopRole : x.role = .bishop) (bishop : x.bishop)
+    (noRefusal : ¬ BishopPreachingRefusalByCanon763 x) : BishopPreachingRight x :=
+  ⟨bishopRole, bishop, noRefusal⟩
 
 def GeneralPreachingFaculty (x : PreachingCase) : Prop :=
-  (x.role = .bishop ∨ x.role = .presbyter ∨ x.role = .deacon) ∧
-  x.churchService ∧ x.authorizedMission
+  (x.role = .presbyter ∨ x.role = .deacon) ∧
+    ¬ x.competentOrdinaryWithdrewGeneralPreachingFaculty
 
-def MayPreachInChurch (x : PreachingCase) : Prop :=
-  x.bishop ∨
-  (GeneralPreachingFaculty x ∧ x.churchOrOratory ∧
-    (x.rectorConsent ∨ x.presumedConsent))
+def ReligiousPreachingLicenseScopeByCanon765 (x : PreachingCase) : Prop :=
+  x.role ≠ .bishop ∧ x.churchOrOratory ∧ x.religiousChurchOrOratory ∧
+    x.preachingToReligiousWhoBelongToInstituteOfThisVenue
 
-theorem bishop_preaching_right_establishes_local_church_preaching_route
-    (x : PreachingCase) (h : BishopPreachingRight x) : MayPreachInChurch x := Or.inl h.2
+def ValidReligiousPreachingLicenseByCanon765 (x : PreachingCase) : Prop :=
+  x.religiousSuperiorLicense ∧ x.licensingSuperiorCompetentUnderInstituteConstitutions
 
-def MayPreachInReligiousChurch (x : PreachingCase) : Prop :=
-  x.role = .religious ∧ x.churchService ∧ x.authorizedMission ∧
-  x.religiousChurchOrOratory ∧ x.religiousSuperiorLicense
+/-- Canon 566 paragraph 1 grants an office faculty; whether that is
+sufficient without separate canon 765 license for the entrusted religious
+chaplain requires qualified interpretation. The exception is unavailable
+without an affirmative scoped qualification. -/
+def ChaplainOfficePreachingExceptionByCanon765 (x : PreachingCase) : Prop :=
+  x.role = .presbyter ∧ x.preacherIsChaplainOfThisReligiousHouse ∧
+    x.religiousAudienceEntrustedToChaplainPastoralCare ∧
+    x.chaplainOfficeSufficesForThisPreachingByQualifiedInterpretation
+
+def EffectiveReligiousPreachingLicenseByCanon765 (x : PreachingCase) : Prop :=
+  ValidReligiousPreachingLicenseByCanon765 x ∨ ChaplainOfficePreachingExceptionByCanon765 x
+
+def ReligiousPreachingStrictLicenseReadingByCanon765 (x : PreachingCase) : Prop :=
+  ReligiousPreachingLicenseScopeByCanon765 x → ValidReligiousPreachingLicenseByCanon765 x
+
+def ReligiousPreachingChaplainReadingByCanon765 (x : PreachingCase) : Prop :=
+  ReligiousPreachingLicenseScopeByCanon765 x → EffectiveReligiousPreachingLicenseByCanon765 x
+
+/-- The general faculty is distinct from lawful exercise in a specific
+case, including particular-law permission and the reservation of canon 765. -/
+def ExerciseGeneralPreachingFacultyByCanon764 (x : PreachingCase) : Prop :=
+  GeneralPreachingFaculty x ∧ ¬ x.competentOrdinaryRestrictedFacultyForThisCase ∧
+    (RectorConsentAppliesByCanon764 x → x.rectorConsent ∨ x.presumedConsent) ∧
+    (x.particularLawRequiresExpressPreachingPermissionInThisCase → x.expressPreachingPermissionUnderParticularLaw) ∧
+    (ReligiousPreachingLicenseScopeByCanon765 x → EffectiveReligiousPreachingLicenseByCanon765 x)
 
 def LayPreachingException (x : PreachingCase) : Prop :=
-  x.role = .layFaithful ∧ (x.layNecessity ∨ x.layUsefulness) ∧ x.diocesanNormAllows
+  x.role = .layFaithful ∧ x.churchOrOratory ∧
+    (x.necessityRequiresLayPreachingInTheseCircumstances ∨
+      x.usefulnessRecommendsLayPreachingInThisParticularCase) ∧
+    x.applicableConferencePreachingPrescriptsObserved ∧
+    ¬ x.proposedPreachingIsHomily
+
+/-- Ecclesiae de mysterio (1997), art. 2 nn.3-4, supplementary
+requirements on exceptional admission; instrument applicability supplied. -/
+def LayAdmissionConditionsByEcclesiaeDeMysterio (x : PreachingCase) : Prop :=
+  x.ecclesiaeDeMysterioAppliesToThisLayAdmission →
+    x.relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio ∧
+    (x.admissionSuppliesForSacredMinisters ∨
+      x.admissionForParticularReasonForeseenByUniversalOrConferenceLaw) ∧
+    ¬ x.admissionTreatedAsOrdinaryPractice
+
+def LayAdmissionConditionsByRedemptionisSacramentum (x : PreachingCase) : Prop :=
+  x.redemptionisSacramentumAppliesToThisLayAdmission →
+    ¬ x.proposedLayPreachingWithinMass ∧ x.shortageOfSacredMinistersInThisPlaceRequiresSupply ∧
+    ¬ x.admissionTreatedAsOrdinaryPractice ∧ x.localOrdinaryGrantsLayAdmissionForThisAct
+
+def LayPreachingAdmissionByCanon766 (x : PreachingCase) : Prop :=
+  LayPreachingException x ∧ x.actualLayPreachingAdmissionGrantedByCompetentAuthority ∧
+    (ReligiousPreachingLicenseScopeByCanon765 x → EffectiveReligiousPreachingLicenseByCanon765 x) ∧
+    LayAdmissionConditionsByEcclesiaeDeMysterio x ∧ LayAdmissionConditionsByRedemptionisSacramentum x
+
+theorem canon766_lay_admission_does_not_include_reserved_homily
+    (x : PreachingCase) (admission : LayPreachingAdmissionByCanon766 x) :
+    ¬ x.proposedPreachingIsHomily := admission.1.2.2.2.2
+
+theorem canon766_ecclesiae_de_mysterio_admission_requirements
+    (x : PreachingCase) (admission : LayPreachingAdmissionByCanon766 x)
+    (applicable : x.ecclesiaeDeMysterioAppliesToThisLayAdmission) :
+    x.relevantConferencePreachingPrescriptsReceivedApostolicSeeRecognitio ∧
+    (x.admissionSuppliesForSacredMinisters ∨
+      x.admissionForParticularReasonForeseenByUniversalOrConferenceLaw) ∧
+    ¬ x.admissionTreatedAsOrdinaryPractice := admission.2.2.2.1 applicable
+
+theorem canon766_redemptionis_sacramentum_admission_requirements
+    (x : PreachingCase) (admission : LayPreachingAdmissionByCanon766 x)
+    (applicable : x.redemptionisSacramentumAppliesToThisLayAdmission) :
+    ¬ x.proposedLayPreachingWithinMass ∧ x.shortageOfSacredMinistersInThisPlaceRequiresSupply ∧
+    ¬ x.admissionTreatedAsOrdinaryPractice ∧ x.localOrdinaryGrantsLayAdmissionForThisAct :=
+  admission.2.2.2.2 applicable
+
+def MayPreachInChurch (x : PreachingCase) : Prop :=
+  BishopPreachingRight x ∨
+    (x.churchOrOratory ∧ ExerciseGeneralPreachingFacultyByCanon764 x) ∨ LayPreachingAdmissionByCanon766 x
+
+theorem canon764_general_faculty_lawful_exercise_preserves_ordinary_and_particular_law
+    (x : PreachingCase) (h : ExerciseGeneralPreachingFacultyByCanon764 x) :
+    ¬ x.competentOrdinaryWithdrewGeneralPreachingFaculty ∧
+    ¬ x.competentOrdinaryRestrictedFacultyForThisCase ∧
+    (x.particularLawRequiresExpressPreachingPermissionInThisCase → x.expressPreachingPermissionUnderParticularLaw) :=
+  ⟨h.1.2, h.2.1, h.2.2.2.1⟩
+
+theorem canon764_exercise_requires_at_least_presumed_rector_consent_when_applicable
+    (x : PreachingCase) (h : ExerciseGeneralPreachingFacultyByCanon764 x)
+    (applicable : RectorConsentAppliesByCanon764 x) : x.rectorConsent ∨ x.presumedConsent :=
+  h.2.2.1 applicable
+
+theorem canon764_preserves_canon765_religious_superior_license
+    (x : PreachingCase) (h : ExerciseGeneralPreachingFacultyByCanon764 x)
+    (scope : ReligiousPreachingLicenseScopeByCanon765 x) : EffectiveReligiousPreachingLicenseByCanon765 x :=
+  h.2.2.2.2 scope
+
+theorem bishop_preaching_right_establishes_local_church_preaching_route
+    (x : PreachingCase) (h : BishopPreachingRight x) : MayPreachInChurch x := Or.inl h
+
+theorem canon763_express_local_bishop_refusal_blocks_bishops_preaching_route
+    (x : PreachingCase) (role : x.role = .bishop) (refusal : BishopPreachingRefusalByCanon763 x) :
+    ¬ MayPreachInChurch x := by
+  intro h
+  rcases h with bishop | general | lay
+  · exact bishop.2.2 refusal
+  · rcases general.2.1.1 with presbyter | deacon
+    · rw [role] at presbyter; contradiction
+    · rw [role] at deacon; contradiction
+  · have layRole := lay.1.1
+    rw [role] at layRole
+    contradiction
+
+def MayPreachInReligiousChurch (x : PreachingCase) : Prop :=
+  ReligiousPreachingLicenseScopeByCanon765 x ∧ EffectiveReligiousPreachingLicenseByCanon765 x
 
 theorem lay_preaching_exception_is_not_general_clerical_faculty
     (x : PreachingCase) (h : LayPreachingException x) :
-    x.role = .layFaithful ∧ (x.layNecessity ∨ x.layUsefulness) := ⟨h.1, h.2.1⟩
+    x.role = .layFaithful ∧
+      (x.necessityRequiresLayPreachingInTheseCircumstances ∨
+       x.usefulnessRecommendsLayPreachingInThisParticularCase) := ⟨h.1,h.2.2.1⟩
 
 theorem religious_preaching_requires_superior_license
-    (x : PreachingCase) (h : MayPreachInReligiousChurch x) :
-    x.religiousSuperiorLicense := h.2.2.2.2
+    (x : PreachingCase) (h : MayPreachInReligiousChurch x)
+    (noChaplainException : ¬ ChaplainOfficePreachingExceptionByCanon765 x) :
+    ValidReligiousPreachingLicenseByCanon765 x :=
+  h.2.elim id (fun exception => False.elim (noChaplainException exception))
+
+theorem canon765_strict_reading_requires_competent_superior_license
+    (x : PreachingCase) (rule : ReligiousPreachingStrictLicenseReadingByCanon765 x)
+    (scope : ReligiousPreachingLicenseScopeByCanon765 x) :
+    x.religiousSuperiorLicense ∧ x.licensingSuperiorCompetentUnderInstituteConstitutions := rule scope
 
 theorem no_church_faculty_from_unlicensed_nonbishop
     (x : PreachingCase) (nonBishop : ¬ x.bishop)
-    (noGeneral : ¬ GeneralPreachingFaculty x) : ¬ MayPreachInChurch x := by
-  rintro (bishop | ⟨general, _, _⟩)
-  · exact nonBishop bishop
-  · exact noGeneral general
-
-structure HomilyCase where
-  mass : Prop
-  sundayOrHolyDay : Prop
-  peoplePresent : Prop
-  priestOrDeacon : Prop
-  pastorEnsuresCompliance : Prop
-  sufficientCongregationOnOtherDay : Prop
-
-def RequiredHomily (x : HomilyCase) : Prop :=
-  x.mass ∧ x.sundayOrHolyDay ∧ x.peoplePresent → x.priestOrDeacon
-
-theorem canon767_required_day_homily_has_qualified_minister
-    (x : HomilyCase) (required : x.mass ∧ x.sundayOrHolyDay ∧ x.peoplePresent)
-    (rule : RequiredHomily x) : x.priestOrDeacon := rule required
-
-structure CatechesisCase where
-  subject : TeachingOffice
-  entrustedChildren : Prop
-  parishOffice : Prop
-  diocesanNormsKnown : Prop
-  ageAndConditionConsidered : Prop
-  sacramentalPreparation : Prop
-  firstCommunionPreparation : Prop
-  postCommunionFormation : Prop
-  disabilityAccommodationAsConditionAllows : Prop
-  youthAndAdultFormation : Prop
-  parentsTeachByWordAndExample : Prop
-
-def ParishCatechesisDuty (x : CatechesisCase) : Prop :=
-  x.subject = .presbyter ∧ x.parishOffice ∧ x.diocesanNormsKnown ∧
-  x.ageAndConditionConsidered ∧ x.sacramentalPreparation ∧
-  x.firstCommunionPreparation ∧ x.postCommunionFormation ∧
-  x.disabilityAccommodationAsConditionAllows ∧ x.youthAndAdultFormation
-
-def ParentFaithFormationDuty (x : CatechesisCase) : Prop :=
-  x.subject = .parents ∧ x.entrustedChildren ∧ x.parentsTeachByWordAndExample
-
-theorem parish_catechesis_model_requires_all_five_named_provisions
-    (x : CatechesisCase) (h : ParishCatechesisDuty x) :
-    x.sacramentalPreparation ∧ x.firstCommunionPreparation ∧
-      x.postCommunionFormation ∧ x.disabilityAccommodationAsConditionAllows ∧
-      x.youthAndAdultFormation := ⟨h.2.2.2.2.1, h.2.2.2.2.2.1,
-        h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+    (noGeneral : ¬ GeneralPreachingFaculty x) (noLayAdmission : ¬ LayPreachingAdmissionByCanon766 x) :
+    ¬ MayPreachInChurch x := by
+  rintro (bishop | ⟨_, exercise⟩ | lay)
+  · exact nonBishop bishop.2.1
+  · exact noGeneral exercise.1
+  · exact noLayAdmission lay
 
 structure MissionCase where
   actor : TeachingOffice
@@ -982,20 +1409,52 @@ structure MissionCase where
   bishopCoordinates : Prop
   annualMissionSupport : Prop
 
-def ProperlySentMissionary (x : MissionCase) : Prop :=
-  x.commissionedMissionary ∧ x.competentMissionAuthority ∧ x.sent ∧
-  x.territoryNotYetEvangelizedOrChurchNotRooted
+structure MissionarySendingCase where
+  nativeToMissionTerritory : Bool
+  secularCleric : Prop
+  memberOfInstituteOfConsecratedLife : Prop
+  memberOfSocietyOfApostolicLife : Prop
+  otherLayChristianFaithful : Prop
+  sentByCompetentEcclesiasticalAuthority : Prop
+  sentToCarryOutMissionaryWork : Prop
 
-def MissionaryActionImplantsChurch (x : MissionCase) : Prop :=
-  x.commissionedMissionary ∧ x.territoryNotYetEvangelizedOrChurchNotRooted ∧
-  x.churchImplantedAmongPeopleOrGroup
+def MissionaryCandidateClassByCanon784 (x : MissionarySendingCase) : Prop :=
+  x.secularCleric ∨ x.memberOfInstituteOfConsecratedLife ∨
+    x.memberOfSocietyOfApostolicLife ∨ x.otherLayChristianFaithful
+
+def ProperlySentMissionary (x : MissionarySendingCase) : Prop :=
+  x.sentByCompetentEcclesiasticalAuthority ∧ x.sentToCarryOutMissionaryWork
+
+theorem canon784_candidate_class_independent_of_native_origin
+    (x : MissionarySendingCase) (origin : Bool) :
+    MissionaryCandidateClassByCanon784 { x with nativeToMissionTerritory := origin } ↔
+      MissionaryCandidateClassByCanon784 x := Iff.rfl
+
+structure MissionImplantationCase where
+  peopleOrGroup : Type
+  churchNotInitiallyRootedAmong : peopleOrGroup → Prop
+  implantationByChurchIsMissionaryAim : peopleOrGroup → Prop
+  youngChurchEquippedWithOwnResources : peopleOrGroup → Prop
+  youngChurchEquippedWithSufficientMeans : peopleOrGroup → Prop
+  youngChurchAbleToEvangelizeByItself : peopleOrGroup → Prop
+  churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished : peopleOrGroup → Prop
+
+def YoungChurchEstablishmentEndpoint (x : MissionImplantationCase) (group : x.peopleOrGroup) : Prop :=
+  x.youngChurchEquippedWithOwnResources group ∧ x.youngChurchEquippedWithSufficientMeans group ∧
+    x.youngChurchAbleToEvangelizeByItself group
+
+def MissionaryActionImplantsChurch (x : MissionImplantationCase) : Prop :=
+  ∀ group, x.churchNotInitiallyRootedAmong group →
+    x.implantationByChurchIsMissionaryAim group ∧
+    (¬ YoungChurchEstablishmentEndpoint x group →
+      x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished group)
 
 def AdmissionToCatechumenate (x : MissionCase) : Prop :=
   x.candidateFreelyReceivesGospel ∧ x.precatechumenateCompleted
 
 theorem missionary_status_requires_competent_sending
-    (x : MissionCase) (h : ProperlySentMissionary x) :
-    x.competentMissionAuthority ∧ x.sent := ⟨h.2.1, h.2.2.1⟩
+    (x : MissionarySendingCase) (h : ProperlySentMissionary x) :
+    x.sentByCompetentEcclesiasticalAuthority ∧ x.sentToCarryOutMissionaryWork := h
 
 theorem catechumenate_entry_preserves_free_reception
     (x : MissionCase) (h : AdmissionToCatechumenate x) : x.candidateFreelyReceivesGospel := h.1
@@ -1007,267 +1466,905 @@ theorem no_admission_before_precatechumenate
   exact incomplete h.2
 
 theorem mission_action_requires_unrooted_context_and_planting
-    (x : MissionCase) (h : MissionaryActionImplantsChurch x) :
-    x.territoryNotYetEvangelizedOrChurchNotRooted ∧ x.churchImplantedAmongPeopleOrGroup :=
-  ⟨h.2.1, h.2.2⟩
+    (x : MissionImplantationCase) (rule : MissionaryActionImplantsChurch x) (group : x.peopleOrGroup)
+    (unrooted : x.churchNotInitiallyRootedAmong group) :
+    x.implantationByChurchIsMissionaryAim group := (rule group unrooted).1
 
-structure EvangelizationAssignment where
-  actor : TeachingOffice
-  universalChurchMission : Prop
-  particularChurchMission : Prop
-  bishopEntrustedWithParticularChurch : Prop
-  presbyterCooperatesWithBishop : Prop
-  ordainedMinisterPreaches : Prop
-  consecratedWitness : Prop
-  layBaptizedAndConfirmed : Prop
-  layWordAndLifeWitness : Prop
-  entrustedFaithful : Prop
+theorem canon786_gospel_heralds_principal_until_young_church_self_evangelizes
+    (x : MissionImplantationCase) (rule : MissionaryActionImplantsChurch x) (group : x.peopleOrGroup)
+    (unrooted : x.churchNotInitiallyRootedAmong group) (incomplete : ¬ YoungChurchEstablishmentEndpoint x group) :
+    x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished group :=
+  (rule group unrooted).2 incomplete
 
-def UniversalEvangelizationOffice (x : EvangelizationAssignment) : Prop :=
-  (x.actor = .romanPontiff ∨ x.actor = .episcopalCollege) ∧ x.universalChurchMission
 
-def ParticularEvangelizationOffice (x : EvangelizationAssignment) : Prop :=
-  x.actor = .diocesanBishop ∧ x.bishopEntrustedWithParticularChurch ∧
-  x.particularChurchMission
+structure UniversalEvangelizationAssignment where
+  romanPontiffPrincipallyEntrustedWithProclaimingGospelForUniversalChurch : Prop
+  episcopalCollegePrincipallyEntrustedWithProclaimingGospelForUniversalChurch : Prop
 
-def PresbyterEvangelizationOffice (x : EvangelizationAssignment) : Prop :=
-  x.actor = .presbyter ∧ x.presbyterCooperatesWithBishop ∧ x.ordainedMinisterPreaches
+def UniversalEvangelizationOffice (x : UniversalEvangelizationAssignment) : Prop :=
+  x.romanPontiffPrincipallyEntrustedWithProclaimingGospelForUniversalChurch ∧
+    x.episcopalCollegePrincipallyEntrustedWithProclaimingGospelForUniversalChurch
 
-def ConsecratedEvangelicalWitness (x : EvangelizationAssignment) : Prop :=
-  x.actor = .consecratedMember ∧ x.consecratedWitness
+structure ParticularEvangelizationCase where
+  bishop : Type
+  particularChurch : Type
+  churchEntrustedToBishop : bishop → particularChurch → Prop
+  bishopChargedWithGospelOfficeForChurch : bishop → particularChurch → Prop
+  bishopModeratorOfEntireWordMinistryForChurch : bishop → particularChurch → Prop
+  jointlyExercisingGospelOfficeForChurches : List bishop → List particularChurch → Prop
+  jointExerciseAccordingToNormOfLaw : List bishop → List particularChurch → Prop
 
-def LayEvangelicalWitness (x : EvangelizationAssignment) : Prop :=
-  x.actor = .layFaithful ∧ x.layBaptizedAndConfirmed ∧ x.layWordAndLifeWitness
+def ParticularEvangelizationOffice (x : ParticularEvangelizationCase) : Prop :=
+  ∀ bishop church, x.churchEntrustedToBishop bishop church →
+    x.bishopChargedWithGospelOfficeForChurch bishop church ∧
+    x.bishopModeratorOfEntireWordMinistryForChurch bishop church
 
-theorem particular_evangelization_requires_entrusted_pastoral_care
-    (x : EvangelizationAssignment) (h : ParticularEvangelizationOffice x) :
-    x.bishopEntrustedWithParticularChurch := h.2.1
+def JointEvangelizationScopeByCanon756p2 (x : ParticularEvangelizationCase)
+    (bishops : List x.bishop) (churches : List x.particularChurch) : Prop :=
+  2 ≤ bishops.length ∧ bishops.Nodup ∧ 2 ≤ churches.length ∧ churches.Nodup ∧
+    x.jointExerciseAccordingToNormOfLaw bishops churches
 
-theorem universal_mission_belongs_to_pontiff_or_episcopal_college
-    (x : EvangelizationAssignment) (h : UniversalEvangelizationOffice x) :
-    x.actor = .romanPontiff ∨ x.actor = .episcopalCollege := h.1
+def JointEvangelizationByCanon756p2 (x : ParticularEvangelizationCase) : Prop :=
+  ∀ bishops churches, x.jointlyExercisingGospelOfficeForChurches bishops churches →
+    JointEvangelizationScopeByCanon756p2 x bishops churches
 
-theorem lay_witness_model_requires_baptismal_and_confirmational_basis
-    (x : EvangelizationAssignment) (h : LayEvangelicalWitness x) :
-    x.layBaptizedAndConfirmed := h.2.1
+structure OrdainedWordMinistryCase where
+  role : TeachingOffice
+  presbyterCoworkerOfBishops : Prop
+  presbyterChargedToAnnounceGospelOfGod : Prop
+  parishPastor : Prop
+  otherPersonEntrustedWithCareOfSouls : Prop
+  people : Type
+  peopleEntrustedToThisPresbyter : people → Prop
+  presbyterEspeciallyBoundToAnnounceGospelTo : people → Prop
+  deaconChargedToServePeopleOfGodInMinistryOfWord : Prop
+  deaconActuallyServesUnderThisMinistry : Prop
+  deaconServingInCommunionWithBishop : Prop
+  deaconServingInCommunionWithBishopsPresbyterium : Prop
+
+def PresbyterEvangelizationOffice (x : OrdainedWordMinistryCase) : Prop :=
+  x.role = .presbyter → x.presbyterCoworkerOfBishops ∧ x.presbyterChargedToAnnounceGospelOfGod
+
+def SpecialPresbyterEvangelizationDutyByCanon757 (x : OrdainedWordMinistryCase) : Prop :=
+  x.role = .presbyter → (x.parishPastor ∨ x.otherPersonEntrustedWithCareOfSouls) →
+    ∀ people, x.peopleEntrustedToThisPresbyter people → x.presbyterEspeciallyBoundToAnnounceGospelTo people
+
+def DeaconWordMinistryByCanon757 (x : OrdainedWordMinistryCase) : Prop :=
+  x.role = .deacon → x.deaconChargedToServePeopleOfGodInMinistryOfWord ∧
+    (x.deaconActuallyServesUnderThisMinistry →
+      x.deaconServingInCommunionWithBishop ∧ x.deaconServingInCommunionWithBishopsPresbyterium)
+
+structure ConsecratedEvangelizationCase where
+  memberOfInstituteOfConsecratedLife : Prop
+  personallyConsecratedToGod : Prop
+  specialGospelWitnessByVirtueOfOwnConsecration : Prop
+  bishop : Type
+  bishopAppropriatelyCallsOnThisMemberToHelpProclaimGospel : bishop → Prop
+  actuallyEnlistsThisMemberToHelpProclaimGospel : bishop → Prop
+  thisEnlistmentAppropriateToMemberAndMinistry : bishop → Prop
+  bishopChargedToCallOnMembersOfInstitutesAsAppropriate : bishop → Prop
+
+def ConsecratedEvangelicalWitness (x : ConsecratedEvangelizationCase) : Prop :=
+  x.memberOfInstituteOfConsecratedLife →
+    x.personallyConsecratedToGod → x.specialGospelWitnessByVirtueOfOwnConsecration
+
+def ConsecratedAssistanceByCanon758 (x : ConsecratedEvangelizationCase) : Prop :=
+  (∀ bishop, x.bishopChargedToCallOnMembersOfInstitutesAsAppropriate bishop) ∧
+    (∀ bishop, x.actuallyEnlistsThisMemberToHelpProclaimGospel bishop →
+      x.memberOfInstituteOfConsecratedLife ∧ x.thisEnlistmentAppropriateToMemberAndMinistry bishop ∧
+      x.bishopAppropriatelyCallsOnThisMemberToHelpProclaimGospel bishop)
+
+structure LayEvangelizationCase where
+  layMemberOfChristianFaithful : Prop
+  receivedBaptism : Prop
+  receivedConfirmation : Prop
+  isWitnessOfGospelMessageByWord : Prop
+  isWitnessOfGospelMessageByExampleOfChristianLife : Prop
+  mayBeCalledToCooperateWithBishopAndPresbytersInMinistryOfWord : Prop
+  actuallyCalledUnderCanon759 : Prop
+  callForCooperationInMinistryOfWordWithBishop : Prop
+  callForCooperationInMinistryOfWordWithPresbyters : Prop
+
+def LayEvangelicalWitness (x : LayEvangelizationCase) : Prop :=
+  x.layMemberOfChristianFaithful ∧ x.receivedBaptism ∧ x.receivedConfirmation →
+    x.isWitnessOfGospelMessageByWord ∧ x.isWitnessOfGospelMessageByExampleOfChristianLife
+
+def LayWordMinistryCallByCanon759 (x : LayEvangelizationCase) : Prop :=
+  (x.layMemberOfChristianFaithful → x.mayBeCalledToCooperateWithBishopAndPresbytersInMinistryOfWord) ∧
+    (x.actuallyCalledUnderCanon759 →
+      x.layMemberOfChristianFaithful ∧ x.callForCooperationInMinistryOfWordWithBishop ∧
+      x.callForCooperationInMinistryOfWordWithPresbyters)
+
+theorem canon756p2_entrusted_bishop_exercises_office_and_moderates_word_ministry
+    (x : ParticularEvangelizationCase) (rule : ParticularEvangelizationOffice x)
+    (bishop : x.bishop) (church : x.particularChurch) (entrusted : x.churchEntrustedToBishop bishop church) :
+    x.bishopChargedWithGospelOfficeForChurch bishop church ∧
+    x.bishopModeratorOfEntireWordMinistryForChurch bishop church := rule bishop church entrusted
+
+theorem canon756p2_joint_exercise_requires_several_bishops_churches_and_law
+    (x : ParticularEvangelizationCase) (rule : JointEvangelizationByCanon756p2 x)
+    (bishops : List x.bishop) (churches : List x.particularChurch)
+    (actual : x.jointlyExercisingGospelOfficeForChurches bishops churches) :
+    JointEvangelizationScopeByCanon756p2 x bishops churches := rule bishops churches actual
+
+theorem canon756p1_universal_gospel_mission_principally_entrusted_to_both_authorities
+    (x : UniversalEvangelizationAssignment) (h : UniversalEvangelizationOffice x) :
+    x.romanPontiffPrincipallyEntrustedWithProclaimingGospelForUniversalChurch ∧
+      x.episcopalCollegePrincipallyEntrustedWithProclaimingGospelForUniversalChurch := h
+
+theorem canon759_baptism_and_confirmation_ground_lay_word_and_life_witness
+    (x : LayEvangelizationCase) (rule : LayEvangelicalWitness x) (lay : x.layMemberOfChristianFaithful)
+    (baptism : x.receivedBaptism) (confirmation : x.receivedConfirmation) :
+    x.isWitnessOfGospelMessageByWord ∧ x.isWitnessOfGospelMessageByExampleOfChristianLife :=
+  rule ⟨lay, baptism, confirmation⟩
+
+theorem canon759_lay_faithful_may_be_called_without_actual_call
+    (x : LayEvangelizationCase) (rule : LayWordMinistryCallByCanon759 x) (lay : x.layMemberOfChristianFaithful) :
+    x.mayBeCalledToCooperateWithBishopAndPresbytersInMinistryOfWord := rule.1 lay
+
+theorem canon759_actual_call_has_bishop_and_presbyter_cooperation
+    (x : LayEvangelizationCase) (rule : LayWordMinistryCallByCanon759 x) (called : x.actuallyCalledUnderCanon759) :
+    x.callForCooperationInMinistryOfWordWithBishop ∧ x.callForCooperationInMinistryOfWordWithPresbyters :=
+  (rule.2 called).2
 
 theorem presbyter_announces_gospel_in_cooperation_with_bishop
-    (x : EvangelizationAssignment) (h : PresbyterEvangelizationOffice x) :
-    x.presbyterCooperatesWithBishop ∧ x.ordainedMinisterPreaches := ⟨h.2.1, h.2.2⟩
+    (x : OrdainedWordMinistryCase) (rule : PresbyterEvangelizationOffice x) (presbyter : x.role = .presbyter) :
+    x.presbyterCoworkerOfBishops ∧ x.presbyterChargedToAnnounceGospelOfGod := rule presbyter
+
+theorem canon757_pastor_or_other_care_of_souls_has_special_gospel_duty
+    (x : OrdainedWordMinistryCase) (rule : SpecialPresbyterEvangelizationDutyByCanon757 x)
+    (presbyter : x.role = .presbyter) (care : x.parishPastor ∨ x.otherPersonEntrustedWithCareOfSouls)
+    (people : x.people) (entrusted : x.peopleEntrustedToThisPresbyter people) :
+    x.presbyterEspeciallyBoundToAnnounceGospelTo people := rule presbyter care people entrusted
+
+theorem canon757_deacon_word_ministry_in_communion_with_bishop_and_presbyterium
+    (x : OrdainedWordMinistryCase) (rule : DeaconWordMinistryByCanon757 x)
+    (deacon : x.role = .deacon) (service : x.deaconActuallyServesUnderThisMinistry) :
+    x.deaconServingInCommunionWithBishop ∧ x.deaconServingInCommunionWithBishopsPresbyterium :=
+  (rule deacon).2 service
 
 theorem consecrated_state_is_a_distinct_evangelical_witness_basis
-    (x : EvangelizationAssignment) (h : ConsecratedEvangelicalWitness x) :
-    x.consecratedWitness := h.2
+    (x : ConsecratedEvangelizationCase) (rule : ConsecratedEvangelicalWitness x)
+    (member : x.memberOfInstituteOfConsecratedLife) (consecrated : x.personallyConsecratedToGod) :
+    x.specialGospelWitnessByVirtueOfOwnConsecration := rule member consecrated
 
-structure CatechesisGovernance where
-  actor : TeachingOffice
-  allEcclesialMembersShareResponsibility : Prop
-  underLegitimateAuthority : Prop
-  parentsDutyByWordAndExample : Prop
-  parentsOfChildrenInCare : Prop
-  diocesanBishopIssuesNorms : Prop
-  apostolicCatechesisNormsObserved : Prop
-  conferenceMayProvideCatechism : Prop
-  conferenceCatechismApprovedByApostolicSee : Prop
-  conferenceCatechismConfirmedByApostolicSee : Prop
-  conferenceCatecheticalOffice : Prop
-  parishPastorFormsAllAges : Prop
-  religiousSuperiorsProvideCatechesis : Prop
-  suitableTeachingAidsUsed : Prop
-  catechistsAdequatelyPrepared : Prop
-  pastorsEnsureCatechesisOfPeople : Prop
+theorem canon758_bishop_enlistment_of_consecrated_member_is_appropriate
+    (x : ConsecratedEvangelizationCase) (rule : ConsecratedAssistanceByCanon758 x)
+    (bishop : x.bishop) (actual : x.actuallyEnlistsThisMemberToHelpProclaimGospel bishop) :
+    x.memberOfInstituteOfConsecratedLife ∧ x.thisEnlistmentAppropriateToMemberAndMinistry bishop ∧
+      x.bishopAppropriatelyCallsOnThisMemberToHelpProclaimGospel bishop := rule.2 bishop actual
 
-def SharedCatechesisResponsibility (x : CatechesisGovernance) : Prop :=
-  x.allEcclesialMembersShareResponsibility ∧ x.underLegitimateAuthority
+structure SharedCatechesisCase where
+  person : Type
+  memberOfChurch : person → Prop
+  solicitudeForCatechesisBelongsToMemberAccordingToOwnShare : person → Prop
+  membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority : person → Prop
 
-def ParentCatechesisResponsibility (x : CatechesisGovernance) : Prop :=
-  x.parentsOfChildrenInCare ∧ x.parentsDutyByWordAndExample
+def SharedCatechesisResponsibility (x : SharedCatechesisCase) : Prop :=
+  ∀ person, x.memberOfChurch person →
+    x.solicitudeForCatechesisBelongsToMemberAccordingToOwnShare person ∧
+      x.membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority person
 
-def EpiscopalCatechesisProvision (x : CatechesisGovernance) : Prop :=
-  x.diocesanBishopIssuesNorms ∧
-    (x.conferenceMayProvideCatechism ∧ x.conferenceCatecheticalOffice)
+structure FamilyCatechesisCase where
+  person : Type
+  child : Type
+  parentOfChild : person → child → Prop
+  takesPlaceOfParentsForChild : person → child → Prop
+  sponsorOfChild : person → child → Prop
+  parentHasPrimaryFormationResponsibility : person → child → Prop
+  boundToFormInFaithByWord : person → child → Prop
+  boundToFormInFaithByExample : person → child → Prop
+  boundToFormInChristianLifePracticeByWord : person → child → Prop
+  boundToFormInChristianLifePracticeByExample : person → child → Prop
 
-def DiocesanCatecheticalNorms (x : CatechesisGovernance) : Prop :=
-  x.diocesanBishopIssuesNorms ∧ x.apostolicCatechesisNormsObserved
+def FamilyCatechesisObligationsByCanon774p2 (x : FamilyCatechesisCase)
+    (person : x.person) (child : x.child) : Prop :=
+  x.boundToFormInFaithByWord person child ∧ x.boundToFormInFaithByExample person child ∧
+    x.boundToFormInChristianLifePracticeByWord person child ∧
+    x.boundToFormInChristianLifePracticeByExample person child
 
-def ConferenceCatechismProvisionArchive (x : CatechesisGovernance) : Prop :=
-  x.conferenceMayProvideCatechism ∧ x.conferenceCatechismApprovedByApostolicSee
+def ParentCatechesisResponsibility (x : FamilyCatechesisCase) : Prop :=
+  (∀ person child, x.parentOfChild person child →
+    x.parentHasPrimaryFormationResponsibility person child) ∧
+  (∀ person child, (x.parentOfChild person child ∨ x.takesPlaceOfParentsForChild person child ∨
+    x.sponsorOfChild person child) → FamilyCatechesisObligationsByCanon774p2 x person child)
 
-def ConferenceCatechismProvisionRevised2022 (x : CatechesisGovernance) : Prop :=
-  x.conferenceMayProvideCatechism ∧ x.conferenceCatechismConfirmedByApostolicSee
+structure DiocesanCatechesisCase where
+  diocesanBishop : Prop
+  bishopChargedToIssueCatecheticalNorms : Prop
+  bishopChargedToProvideSuitableCatechesisInstruments : Prop
+  bishopJudgesPreparationOfCatechismOpportune : Prop
+  bishopMayPrepareCatechismAsMeansOfProvidingInstruments : Prop
+  bishopActuallyPreparesCatechismUnderCanon775p1 : Prop
+  bishopChargedToFosterCatecheticalUndertakings : Prop
+  bishopChargedToCoordinateCatecheticalUndertakings : Prop
+  apostolicPrescript : Type
+  prescriptIssuedByApostolicSeeAndAppliesToCatechesis : apostolicPrescript → Prop
+  bishopBoundToObservePrescript : apostolicPrescript → Prop
 
-def ConferenceCatecheticalOfficeProvision (x : CatechesisGovernance) : Prop :=
-  x.conferenceCatecheticalOffice
+def DiocesanCatecheticalNorms (x : DiocesanCatechesisCase) : Prop :=
+  x.diocesanBishop → x.bishopChargedToIssueCatecheticalNorms ∧
+    x.bishopChargedToProvideSuitableCatechesisInstruments ∧
+    x.bishopChargedToFosterCatecheticalUndertakings ∧
+    x.bishopChargedToCoordinateCatecheticalUndertakings ∧
+    (∀ prescript, x.prescriptIssuedByApostolicSeeAndAppliesToCatechesis prescript → x.bishopBoundToObservePrescript prescript)
 
-def ParishCatechesisProvision (x : CatechesisGovernance) : Prop :=
-  x.parishPastorFormsAllAges ∧ x.suitableTeachingAidsUsed ∧ x.catechistsAdequatelyPrepared
+def DiocesanCatechismPreparationByCanon775p1 (x : DiocesanCatechesisCase) : Prop :=
+  (x.diocesanBishop ∧ x.bishopJudgesPreparationOfCatechismOpportune →
+    x.bishopMayPrepareCatechismAsMeansOfProvidingInstruments) ∧
+  (x.bishopActuallyPreparesCatechismUnderCanon775p1 →
+    x.diocesanBishop ∧ x.bishopJudgesPreparationOfCatechismOpportune)
 
-def PastoralCatechesisDuty (x : CatechesisGovernance) : Prop :=
-  (x.actor = .diocesanBishop ∨ x.actor = .presbyter) ∧
-  x.pastorsEnsureCatechesisOfPeople ∧ x.underLegitimateAuthority
+structure ConferenceCatechismCaseArchive where
+  conferenceOfBishopsForTerritory : Prop
+  catechismJudgedUseful : Prop
+  catechismPreparedForTerritoryOfConference : Prop
+  conferenceChargedToCareForIssuanceOfTerritorialCatechism : Prop
+  catechismActuallyIssuedUnderArchiveRoute : Prop
+  apostolicSeeApprovalObtainedBeforeThisIssuance : Prop
 
-theorem pastoral_catechesis_is_assigned_to_bishops_and_parish_pastors
-    (x : CatechesisGovernance) (h : PastoralCatechesisDuty x) :
-    x.pastorsEnsureCatechesisOfPeople ∧ x.underLegitimateAuthority := ⟨h.2.1, h.2.2⟩
+def ConferenceCatechismProvisionArchive (x : ConferenceCatechismCaseArchive) : Prop :=
+  (x.conferenceOfBishopsForTerritory ∧ x.catechismJudgedUseful →
+    x.conferenceChargedToCareForIssuanceOfTerritorialCatechism) ∧
+  (x.catechismActuallyIssuedUnderArchiveRoute →
+    x.conferenceOfBishopsForTerritory ∧ x.catechismJudgedUseful ∧
+    x.catechismPreparedForTerritoryOfConference ∧ x.apostolicSeeApprovalObtainedBeforeThisIssuance)
+
+structure ConferenceCatechismCaseRevised2022 where
+  conferenceOfBishopsForTerritory : Prop
+  catechismJudgedUseful : Prop
+  catechismPreparedForTerritoryOfConference : Prop
+  conferenceChargedToCareForIssuanceOfTerritorialCatechism : Prop
+  catechismActuallyIssuedUnder2022Route : Prop
+  apostolicSeeConfirmationObtainedBeforeThisIssuance : Prop
+
+def ConferenceCatechismProvisionRevised2022 (x : ConferenceCatechismCaseRevised2022) : Prop :=
+  (x.conferenceOfBishopsForTerritory ∧ x.catechismJudgedUseful →
+    x.conferenceChargedToCareForIssuanceOfTerritorialCatechism) ∧
+  (x.catechismActuallyIssuedUnder2022Route →
+    x.conferenceOfBishopsForTerritory ∧ x.catechismJudgedUseful ∧
+    x.catechismPreparedForTerritoryOfConference ∧ x.apostolicSeeConfirmationObtainedBeforeThisIssuance)
+
+structure ConferenceCatecheticalOfficeCase where
+  conferenceOfBishops : Prop
+  conferenceMayEstablishCatecheticalOffice : Prop
+  catecheticalOfficeActuallyEstablishedAtConference : Prop
+  diocese : Type
+  dioceseWithinConferenceTerritory : diocese → Prop
+  establishedOfficeHasPrimaryFunctionToAssistDioceseInCatechesis : diocese → Prop
+
+def ConferenceCatecheticalOfficeProvision (x : ConferenceCatecheticalOfficeCase) : Prop :=
+  (x.conferenceOfBishops → x.conferenceMayEstablishCatecheticalOffice) ∧
+  (x.catecheticalOfficeActuallyEstablishedAtConference →
+    x.conferenceOfBishops ∧ (∀ diocese, x.dioceseWithinConferenceTerritory diocese →
+      x.establishedOfficeHasPrimaryFunctionToAssistDioceseInCatechesis diocese))
+
+structure PastoralCatechesisCase where
+  isPastorOfChurch : Prop
+  isPastorOfSouls : Prop
+  hasProperAndGraveDutyToCareForCatechesisOfChristianPeople : Prop
+  especiallyChargedAsPastorOfSouls : Prop
+  catechesisOfChristianPeopleInScope : Prop
+  catechesisUsesDoctrinalInstruction : Prop
+  catechesisUsesExperienceOfChristianLife : Prop
+  catechesisAimsForFaithOfFaithfulToBecomeLiving : Prop
+  catechesisAimsForFaithOfFaithfulToBecomeExplicit : Prop
+  catechesisAimsForFaithOfFaithfulToBecomeActive : Prop
+
+def PastoralCatechesisDuty (x : PastoralCatechesisCase) : Prop :=
+  (x.isPastorOfChurch ∨ x.isPastorOfSouls) →
+    x.hasProperAndGraveDutyToCareForCatechesisOfChristianPeople ∧
+    (x.isPastorOfSouls → x.especiallyChargedAsPastorOfSouls)
+
+def CatechesisMethodsAndGoalByCanon773 (x : PastoralCatechesisCase) : Prop :=
+  x.catechesisOfChristianPeopleInScope →
+    x.catechesisUsesDoctrinalInstruction ∧ x.catechesisUsesExperienceOfChristianLife ∧
+    x.catechesisAimsForFaithOfFaithfulToBecomeLiving ∧
+    x.catechesisAimsForFaithOfFaithfulToBecomeExplicit ∧
+    x.catechesisAimsForFaithOfFaithfulToBecomeActive
+
+theorem canon773_catechesis_is_proper_grave_duty_of_pastors
+    (x : PastoralCatechesisCase) (rule : PastoralCatechesisDuty x)
+    (pastor : x.isPastorOfChurch ∨ x.isPastorOfSouls) :
+    x.hasProperAndGraveDutyToCareForCatechesisOfChristianPeople := (rule pastor).1
+
+theorem canon773_catechesis_uses_both_methods_for_living_explicit_active_faith
+    (x : PastoralCatechesisCase) (rule : CatechesisMethodsAndGoalByCanon773 x)
+    (scope : x.catechesisOfChristianPeopleInScope) :
+    x.catechesisUsesDoctrinalInstruction ∧ x.catechesisUsesExperienceOfChristianLife ∧
+    x.catechesisAimsForFaithOfFaithfulToBecomeLiving ∧ x.catechesisAimsForFaithOfFaithfulToBecomeExplicit ∧
+    x.catechesisAimsForFaithOfFaithfulToBecomeActive := rule scope
 
 theorem catechesis_is_shared_but_remains_under_legitimate_authority
-    (x : CatechesisGovernance) (h : SharedCatechesisResponsibility x) :
-    x.allEcclesialMembersShareResponsibility ∧ x.underLegitimateAuthority := h
+    (x : SharedCatechesisCase) (rule : SharedCatechesisResponsibility x)
+    (person : x.person) (member : x.memberOfChurch person) :
+    x.solicitudeForCatechesisBelongsToMemberAccordingToOwnShare person ∧
+      x.membersCatecheticalResponsibilityUnderDirectionOfLegitimateChurchAuthority person := rule person member
 
 theorem parents_are_primary_catechesis_agents_for_children_in_care
-    (x : CatechesisGovernance) (h : ParentCatechesisResponsibility x) :
-    x.parentsOfChildrenInCare ∧ x.parentsDutyByWordAndExample := h
+    (x : FamilyCatechesisCase) (rule : ParentCatechesisResponsibility x)
+    (person : x.person) (child : x.child) (parent : x.parentOfChild person child) :
+    x.parentHasPrimaryFormationResponsibility person child ∧ FamilyCatechesisObligationsByCanon774p2 x person child :=
+  ⟨rule.1 person child parent, rule.2 person child (Or.inl parent)⟩
+
+theorem canon774p2_substitutes_and_sponsors_have_equal_formation_duties
+    (x : FamilyCatechesisCase) (rule : ParentCatechesisResponsibility x)
+    (person : x.person) (child : x.child)
+    (other : x.takesPlaceOfParentsForChild person child ∨ x.sponsorOfChild person child) :
+    FamilyCatechesisObligationsByCanon774p2 x person child := rule.2 person child (Or.inr other)
 
 theorem diocesan_bishop_issues_catechesis_norms
-    (x : CatechesisGovernance) (h : DiocesanCatecheticalNorms x) :
-    x.diocesanBishopIssuesNorms ∧ x.apostolicCatechesisNormsObserved := h
+    (x : DiocesanCatechesisCase) (rule : DiocesanCatecheticalNorms x) (bishop : x.diocesanBishop) :
+    x.bishopChargedToIssueCatecheticalNorms ∧ x.bishopChargedToProvideSuitableCatechesisInstruments ∧
+      x.bishopChargedToFosterCatecheticalUndertakings ∧ x.bishopChargedToCoordinateCatecheticalUndertakings :=
+  let h := rule bishop
+  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
+
+theorem canon775p1_diocesan_bishop_observes_applicable_apostolic_prescripts
+    (x : DiocesanCatechesisCase) (rule : DiocesanCatecheticalNorms x) (bishop : x.diocesanBishop)
+    (prescript : x.apostolicPrescript) (applicable : x.prescriptIssuedByApostolicSeeAndAppliesToCatechesis prescript) :
+    x.bishopBoundToObservePrescript prescript := (rule bishop).2.2.2.2 prescript applicable
+
+theorem canon775p1_catechism_preparation_is_opportune_option
+    (x : DiocesanCatechesisCase) (rule : DiocesanCatechismPreparationByCanon775p1 x)
+    (bishop : x.diocesanBishop) (opportune : x.bishopJudgesPreparationOfCatechismOpportune) :
+    x.bishopMayPrepareCatechismAsMeansOfProvidingInstruments := rule.1 ⟨bishop, opportune⟩
 
 theorem archived_conference_catechism_requires_prior_approval
-    (x : CatechesisGovernance) (h : ConferenceCatechismProvisionArchive x) :
-    x.conferenceCatechismApprovedByApostolicSee := h.2
+    (x : ConferenceCatechismCaseArchive) (rule : ConferenceCatechismProvisionArchive x)
+    (issued : x.catechismActuallyIssuedUnderArchiveRoute) :
+    x.catechismPreparedForTerritoryOfConference ∧ x.apostolicSeeApprovalObtainedBeforeThisIssuance :=
+  (rule.2 issued).2.2
+
+theorem canon775p2_archive_conference_cares_for_territorial_catechism_when_useful
+    (x : ConferenceCatechismCaseArchive) (rule : ConferenceCatechismProvisionArchive x)
+    (conference : x.conferenceOfBishopsForTerritory) (useful : x.catechismJudgedUseful) :
+    x.conferenceChargedToCareForIssuanceOfTerritorialCatechism := rule.1 ⟨conference,useful⟩
 
 theorem revised_conference_catechism_requires_prior_confirmation
-    (x : CatechesisGovernance) (h : ConferenceCatechismProvisionRevised2022 x) :
-    x.conferenceCatechismConfirmedByApostolicSee := h.2
+    (x : ConferenceCatechismCaseRevised2022) (rule : ConferenceCatechismProvisionRevised2022 x)
+    (issued : x.catechismActuallyIssuedUnder2022Route) :
+    x.catechismPreparedForTerritoryOfConference ∧ x.apostolicSeeConfirmationObtainedBeforeThisIssuance :=
+  (rule.2 issued).2.2
+
+theorem canon775p2_2022_conference_cares_for_territorial_catechism_when_useful
+    (x : ConferenceCatechismCaseRevised2022) (rule : ConferenceCatechismProvisionRevised2022 x)
+    (conference : x.conferenceOfBishopsForTerritory) (useful : x.catechismJudgedUseful) :
+    x.conferenceChargedToCareForIssuanceOfTerritorialCatechism := rule.1 ⟨conference,useful⟩
 
 theorem conference_catechetical_office_is_a_distinct_provision
-    (x : CatechesisGovernance) (h : ConferenceCatecheticalOfficeProvision x) :
-    x.conferenceCatecheticalOffice := h
+    (x : ConferenceCatecheticalOfficeCase) (rule : ConferenceCatecheticalOfficeProvision x)
+    (conference : x.conferenceOfBishops) : x.conferenceMayEstablishCatecheticalOffice := rule.1 conference
 
-theorem parish_catechesis_provision_includes_prepared_catechists
-    (x : CatechesisGovernance) (h : ParishCatechesisProvision x) :
-    x.catechistsAdequatelyPrepared := h.2.2
+theorem canon775p3_established_office_primarily_assists_individual_dioceses
+    (x : ConferenceCatecheticalOfficeCase) (rule : ConferenceCatecheticalOfficeProvision x)
+    (established : x.catecheticalOfficeActuallyEstablishedAtConference)
+    (diocese : x.diocese) (withinTerritory : x.dioceseWithinConferenceTerritory diocese) :
+    x.establishedOfficeHasPrimaryFunctionToAssistDioceseInCatechesis diocese :=
+  (rule.2 established).2 diocese withinTerritory
 
-theorem parish_catechesis_uses_suitable_teaching_aids
-    (x : CatechesisGovernance) (h : ParishCatechesisProvision x) :
-    x.suitableTeachingAidsUsed := h.2.1
+structure CatechistPreparationCase where
+  localOrdinary : Prop
+  catechist : Type
+  catechistUnderOrdinaryCare : catechist → Prop
+  ordinaryChargedToEnsureDuePreparationForFunction : catechist → Prop
+  ordinaryChargedToEnsureContinuingFormationProvided : catechist → Prop
+  ordinaryChargedToEnsureAppropriateKnowledgeOfChurchDoctrine : catechist → Prop
+  ordinaryChargedToEnsureTheoreticalLearningOfPedagogicalMethods : catechist → Prop
+  ordinaryChargedToEnsurePracticalLearningOfPedagogicalMethods : catechist → Prop
+
+def CatechistPreparationByCanon780 (x : CatechistPreparationCase) : Prop :=
+  x.localOrdinary → ∀ catechist, x.catechistUnderOrdinaryCare catechist →
+    x.ordinaryChargedToEnsureDuePreparationForFunction catechist ∧
+    x.ordinaryChargedToEnsureContinuingFormationProvided catechist ∧
+    x.ordinaryChargedToEnsureAppropriateKnowledgeOfChurchDoctrine catechist ∧
+    x.ordinaryChargedToEnsureTheoreticalLearningOfPedagogicalMethods catechist ∧
+    x.ordinaryChargedToEnsurePracticalLearningOfPedagogicalMethods catechist
+
+theorem canon780_local_ordinary_ensures_continuing_doctrinal_and_pedagogical_formation
+    (x : CatechistPreparationCase) (rule : CatechistPreparationByCanon780 x)
+    (ordinary : x.localOrdinary) (catechist : x.catechist) (scope : x.catechistUnderOrdinaryCare catechist) :
+    x.ordinaryChargedToEnsureDuePreparationForFunction catechist ∧
+    x.ordinaryChargedToEnsureContinuingFormationProvided catechist ∧
+    x.ordinaryChargedToEnsureAppropriateKnowledgeOfChurchDoctrine catechist ∧
+    x.ordinaryChargedToEnsureTheoreticalLearningOfPedagogicalMethods catechist ∧
+    x.ordinaryChargedToEnsurePracticalLearningOfPedagogicalMethods catechist :=
+  rule ordinary catechist scope
+
+structure CatecheticalMethodCase where
+  catecheticalInstructionInScope : Prop
+  aid : Type
+  helpForCatechesis : aid → Prop
+  didacticAid : aid → Prop
+  socialCommunicationInstrument : aid → Prop
+  seemsMoreEffectiveForInstruction : aid → Prop
+  boundToUseAid : aid → Prop
+  faithful : Type
+  receivesInstruction : faithful → Prop
+  boundToAdaptToCharacter : faithful → Prop
+  boundToAdaptToCapabilities : faithful → Prop
+  boundToAdaptToAge : faithful → Prop
+  boundToAdaptToLifeConditions : faithful → Prop
+  instructionAimsToEnableFullerLearningOfCatholicDoctrine : faithful → Prop
+  instructionAimsToEnableMoreSuitablePracticeOfDoctrine : faithful → Prop
+
+def CatecheticalInstructionMethodsByCanon779 (x : CatecheticalMethodCase) : Prop :=
+  x.catecheticalInstructionInScope →
+    (∀ aid, (x.helpForCatechesis aid ∨ x.didacticAid aid ∨ x.socialCommunicationInstrument aid) →
+      x.seemsMoreEffectiveForInstruction aid → x.boundToUseAid aid) ∧
+    (∀ faithful, x.receivesInstruction faithful →
+      x.boundToAdaptToCharacter faithful ∧ x.boundToAdaptToCapabilities faithful ∧
+      x.boundToAdaptToAge faithful ∧ x.boundToAdaptToLifeConditions faithful ∧
+      x.instructionAimsToEnableFullerLearningOfCatholicDoctrine faithful ∧
+      x.instructionAimsToEnableMoreSuitablePracticeOfDoctrine faithful)
+
+theorem canon779_each_apparently_more_effective_aid_is_to_be_used
+    (x : CatecheticalMethodCase) (rule : CatecheticalInstructionMethodsByCanon779 x)
+    (scope : x.catecheticalInstructionInScope) (aid : x.aid)
+    (kind : x.helpForCatechesis aid ∨ x.didacticAid aid ∨ x.socialCommunicationInstrument aid)
+    (effective : x.seemsMoreEffectiveForInstruction aid) : x.boundToUseAid aid :=
+  (rule scope).1 aid kind effective
+
+theorem canon779_instruction_adapts_to_each_faithful_and_aims_at_learning_and_practice
+    (x : CatecheticalMethodCase) (rule : CatecheticalInstructionMethodsByCanon779 x)
+    (scope : x.catecheticalInstructionInScope) (faithful : x.faithful)
+    (receives : x.receivesInstruction faithful) :
+    x.boundToAdaptToCharacter faithful ∧ x.boundToAdaptToCapabilities faithful ∧
+      x.boundToAdaptToAge faithful ∧ x.boundToAdaptToLifeConditions faithful ∧
+      x.instructionAimsToEnableFullerLearningOfCatholicDoctrine faithful ∧
+      x.instructionAimsToEnableMoreSuitablePracticeOfDoctrine faithful :=
+  (rule scope).2 faithful receives
+
+inductive HomilyMinisterOrder where
+  | bishop | presbyter | deacon | nonOrdained
+  deriving DecidableEq
+
+inductive MassHomilyMinisterRoute where
+  | celebrant | entrustedConcelebrant | entrustedDeacon | attendingBishopOrPresbyter
+  deriving DecidableEq
 
 structure HomilyPerformance where
   liturgicalHomily : Prop
-  ministerRole : TeachingOffice
-  sundayOrHolyDayMassWithPeople : Prop
-  otherMassWithSufficientPeople : Prop
-  pastorEnsuresRequiredHomily : Prop
+  homilyPartOfLiturgy : Prop
+  homilyPreeminentAmongPreachingForms : Prop
+  homiliesThroughLiturgicalYearGroundedInSacredText : Prop
+  mysteriesOfFaithExplainedThroughLiturgicalYearInHomilies : Prop
+  normsOfChristianLifeExplainedThroughLiturgicalYearInHomilies : Prop
+  ministerOrder : HomilyMinisterOrder
+  withinEucharisticCelebration : Prop
+  celebratedOnSunday : Prop
+  celebratedOnHolyDayOfObligation : Prop
+  massCelebratedWithCongregation : Prop
+  graveCauseForOmittingHomily : Prop
+  homilyRequiredToBeGiven : Prop
+  massCelebratedDuringWeek : Prop
+  sufficientCongregation : Prop
+  duringAdvent : Prop
+  duringLent : Prop
+  occasionOfFeastDay : Prop
+  occasionOfSorrowfulEvent : Prop
+  homilyStronglyRecommended : Prop
+  homilyEspeciallyRecommendedForOccasion : Prop
+  authentic1987InterpretationAppliesToThisDispensation : Prop
+  diocesanBishopCompetentToDispenseFromHomilyReservation : Prop
+  ecclesiaeDeMysterioAppliesToThisHomily : Prop
+  applicableLawOrLiturgicalNormPermitsNonOrdainedHomilyOutsideEucharist : Prop
+  conditionsOfSuchNonEucharisticLawOrNormObserved : Prop
+  ministerDismissedFromClericalStateOrLeftSacredMinistry : Prop
+  redemptionisSacramentumAppliesToThisHomily : Prop
+  massDeliveryRoute : MassHomilyMinisterRoute
+  ministerIsPriestCelebratingMass : Prop
+  ministerIsConcelebratingPriestEntrustedByCelebrant : Prop
+  deaconEntrustedByCelebrantOnOccasionAccordingToCircumstances : Prop
+  particularCaseAndJustCauseForAttendingMinisterToGiveHomily : Prop
+  attendingMinisterCannotConcelebrate : Prop
+  priorNormOrCustomAllowsLayMassHomily : Prop
+
+def HomilyPriestlyOrDiaconalOrder (h : HomilyPerformance) : Prop :=
+  h.ministerOrder = .bishop ∨ h.ministerOrder = .presbyter ∨ h.ministerOrder = .deacon
+
+/-- Ecclesiae de mysterio art. 3 n. 4 allows a distinct route outside
+Eucharistic celebration under applicable law/liturgical norms, when their
+conditions are observed. This is not a diocesan dispensation. -/
+def NonEucharisticNonOrdainedHomilyByEcclesiaeDeMysterio (h : HomilyPerformance) : Prop :=
+  h.ecclesiaeDeMysterioAppliesToThisHomily ∧ ¬ h.withinEucharisticCelebration ∧
+    h.ministerOrder = .nonOrdained ∧
+    h.applicableLawOrLiturgicalNormPermitsNonOrdainedHomilyOutsideEucharist ∧
+    h.conditionsOfSuchNonEucharisticLawOrNormObserved
 
 def HomilyMinisterQualified (h : HomilyPerformance) : Prop :=
-  h.ministerRole = .presbyter ∨ h.ministerRole = .deacon
+  HomilyPriestlyOrDiaconalOrder h ∧
+    (h.ecclesiaeDeMysterioAppliesToThisHomily → ¬ h.ministerDismissedFromClericalStateOrLeftSacredMinistry)
 
-def SundayHomilyObligation (h : HomilyPerformance) : Prop :=
-  h.sundayOrHolyDayMassWithPeople → (h.liturgicalHomily ∧ HomilyMinisterQualified h)
+def HomilyReservationByCanon767p1 (h : HomilyPerformance) : Prop :=
+  h.liturgicalHomily → h.homilyPartOfLiturgy ∧
+    (HomilyMinisterQualified h ∨ NonEucharisticNonOrdainedHomilyByEcclesiaeDeMysterio h)
+
+def HomilyContentByCanon767p1 (h : HomilyPerformance) : Prop :=
+  h.homilyPreeminentAmongPreachingForms ∧ h.homiliesThroughLiturgicalYearGroundedInSacredText ∧
+    h.mysteriesOfFaithExplainedThroughLiturgicalYearInHomilies ∧
+    h.normsOfChristianLifeExplainedThroughLiturgicalYearInHomilies
+
+def HomilyDispensationBy1987Interpretation (h : HomilyPerformance) : Prop :=
+  h.authentic1987InterpretationAppliesToThisDispensation →
+    ¬ h.diocesanBishopCompetentToDispenseFromHomilyReservation
+
+theorem canon767p1_diocesan_bishop_cannot_dispense_homily_reservation
+    (h : HomilyPerformance) (rule : HomilyDispensationBy1987Interpretation h)
+    (applies : h.authentic1987InterpretationAppliesToThisDispensation) :
+    ¬ h.diocesanBishopCompetentToDispenseFromHomilyReservation := rule applies
+
+/-- Redemptionis Sacramentum nn.64-66: ordinary celebrant; delegated
+concelebrant or occasional entrusted deacon; exceptional attending
+bishop/priest unable to concelebrate, in a particular case for just cause.
+No lay Mass homily by prior norm or custom. -/
+def MassHomilyMinisterRouteByRedemptionisSacramentum (h : HomilyPerformance) : Prop :=
+  match h.massDeliveryRoute with
+  | .celebrant =>
+    (h.ministerOrder = .bishop ∨ h.ministerOrder = .presbyter) ∧ h.ministerIsPriestCelebratingMass
+  | .entrustedConcelebrant =>
+    (h.ministerOrder = .bishop ∨ h.ministerOrder = .presbyter) ∧ h.ministerIsConcelebratingPriestEntrustedByCelebrant
+  | .entrustedDeacon =>
+    h.ministerOrder = .deacon ∧ h.deaconEntrustedByCelebrantOnOccasionAccordingToCircumstances
+  | .attendingBishopOrPresbyter =>
+    (h.ministerOrder = .bishop ∨ h.ministerOrder = .presbyter) ∧
+    h.particularCaseAndJustCauseForAttendingMinisterToGiveHomily ∧ h.attendingMinisterCannotConcelebrate
+
+def MassHomilyByRedemptionisSacramentum (h : HomilyPerformance) : Prop :=
+  h.redemptionisSacramentumAppliesToThisHomily →
+    h.liturgicalHomily → h.withinEucharisticCelebration →
+      MassHomilyMinisterRouteByRedemptionisSacramentum h ∧ h.ministerOrder ≠ .nonOrdained
+
+theorem canon767p1_eucharistic_homily_requires_qualified_ordained_minister
+    (h : HomilyPerformance) (rule : HomilyReservationByCanon767p1 h)
+    (actual : h.liturgicalHomily) (mass : h.withinEucharisticCelebration) :
+    HomilyMinisterQualified h := by
+  rcases (rule actual).2 with qualified | external
+  · exact qualified
+  · exact False.elim (external.2.1 mass)
+
+theorem canon767p1_homily_contents_cover_faith_and_life_from_sacred_text_over_year
+    (h : HomilyPerformance) (rule : HomilyContentByCanon767p1 h) :
+    h.homiliesThroughLiturgicalYearGroundedInSacredText ∧
+    h.mysteriesOfFaithExplainedThroughLiturgicalYearInHomilies ∧
+    h.normsOfChristianLifeExplainedThroughLiturgicalYearInHomilies := rule.2
+
+theorem canon767p1_redemptionis_sacramentum_mass_homily_excludes_lay_custom
+    (h : HomilyPerformance) (rule : MassHomilyByRedemptionisSacramentum h)
+    (applicable : h.redemptionisSacramentumAppliesToThisHomily)
+    (actual : h.liturgicalHomily) (mass : h.withinEucharisticCelebration) :
+    h.ministerOrder ≠ .nonOrdained := (rule applicable actual mass).2
+
+def HomilyRequiredDayScopeByCanon767p2 (h : HomilyPerformance) : Prop :=
+  h.withinEucharisticCelebration ∧ (h.celebratedOnSunday ∨ h.celebratedOnHolyDayOfObligation) ∧
+    h.massCelebratedWithCongregation
+
+def RequiredHomily (h : HomilyPerformance) : Prop :=
+  HomilyRequiredDayScopeByCanon767p2 h →
+    (¬ h.graveCauseForOmittingHomily → h.homilyRequiredToBeGiven) ∧
+    (¬ h.liturgicalHomily → h.graveCauseForOmittingHomily)
+
+def AllRequiredDaysHomilyByCanon767p2 (Mass : Type) (homilies : Mass → HomilyPerformance) : Prop :=
+  ∀ mass, RequiredHomily (homilies mass)
+
+theorem canon767p2_sunday_or_obligation_day_mass_requires_homily
+    (h : HomilyPerformance) (rule : RequiredHomily h)
+    (scope : HomilyRequiredDayScopeByCanon767p2 h) (noGraveCause : ¬ h.graveCauseForOmittingHomily) :
+    h.homilyRequiredToBeGiven := (rule scope).1 noGraveCause
+
+theorem canon767p2_omission_of_required_day_homily_requires_grave_cause
+    (h : HomilyPerformance) (rule : RequiredHomily h)
+    (scope : HomilyRequiredDayScopeByCanon767p2 h) (omitted : ¬ h.liturgicalHomily) :
+    h.graveCauseForOmittingHomily := (rule scope).2 omitted
+
+theorem canon767p2_every_mass_observes_required_day_homily_rule
+    {Mass : Type} (homilies : Mass → HomilyPerformance)
+    (rule : AllRequiredDaysHomilyByCanon767p2 Mass homilies) (mass : Mass) :
+    RequiredHomily (homilies mass) := rule mass
+
+def WeekdayHomilyRecommendationScopeByCanon767p3 (h : HomilyPerformance) : Prop :=
+  h.withinEucharisticCelebration ∧ h.massCelebratedDuringWeek ∧ h.sufficientCongregation
+
+def SpecialWeekdayHomilyOccasionByCanon767p3 (h : HomilyPerformance) : Prop :=
+  h.duringAdvent ∨ h.duringLent ∨ h.occasionOfFeastDay ∨ h.occasionOfSorrowfulEvent
 
 def OtherDayHomilyRecommendation (h : HomilyPerformance) : Prop :=
-  h.otherMassWithSufficientPeople → h.liturgicalHomily
+  WeekdayHomilyRecommendationScopeByCanon767p3 h →
+    h.homilyStronglyRecommended ∧
+    (SpecialWeekdayHomilyOccasionByCanon767p3 h → h.homilyEspeciallyRecommendedForOccasion)
 
-theorem required_sunday_homily_is_liturgical_and_minister_is_qualified
-    (h : HomilyPerformance) (rule : SundayHomilyObligation h)
-    (mass : h.sundayOrHolyDayMassWithPeople) :
-    h.liturgicalHomily ∧ HomilyMinisterQualified h := rule mass
+theorem canon767_required_day_homily_has_qualified_minister
+    (h : HomilyPerformance) (reservation : HomilyReservationByCanon767p1 h)
+    (scope : HomilyRequiredDayScopeByCanon767p2 h) (actual : h.liturgicalHomily) :
+    HomilyMinisterQualified h := canon767p1_eucharistic_homily_requires_qualified_ordained_minister
+      h reservation actual scope.1
 
 theorem recommended_other_day_homily_depends_on_sufficient_assembly
     (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
-    (assembly : h.otherMassWithSufficientPeople) : h.liturgicalHomily := rule assembly
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h) :
+    h.homilyStronglyRecommended := (rule scope).1
 
-def PastorEnsuresHomilyCompliance (h : HomilyPerformance) : Prop := h.pastorEnsuresRequiredHomily
+theorem canon767p3_advent_lent_feast_or_sorrow_particularly_recommend_homily
+    (h : HomilyPerformance) (rule : OtherDayHomilyRecommendation h)
+    (scope : WeekdayHomilyRecommendationScopeByCanon767p3 h)
+    (occasion : SpecialWeekdayHomilyOccasionByCanon767p3 h) :
+    h.homilyEspeciallyRecommendedForOccasion := (rule scope).2 occasion
+
+inductive HomilyPrescript where
+  | liturgicalNatureAndMinisterReservation | sacredTextAndDoctrineThroughLiturgicalYear
+  | requiredDaysAndGraveCauseException | weekdayRecommendationAndSpecialOccasions
+  deriving DecidableEq
+
+structure HomilyOversightCase where
+  church : Type
+  officeholder : Type
+  parishPastorOfChurch : officeholder → church → Prop
+  rectorOfChurch : officeholder → church → Prop
+  chargedToEnsureConscientiousObservance : officeholder → church → HomilyPrescript → Prop
+
+def PastorEnsuresHomilyCompliance (h : HomilyOversightCase) : Prop :=
+  ∀ officer church, (h.parishPastorOfChurch officer church ∨ h.rectorOfChurch officer church) →
+    ∀ prescript, h.chargedToEnsureConscientiousObservance officer church prescript
 
 theorem pastor_homily_compliance_duty_is_explicit
-    (h : HomilyPerformance) (rule : PastorEnsuresHomilyCompliance h) :
-    h.pastorEnsuresRequiredHomily := rule
+    (h : HomilyOversightCase) (rule : PastorEnsuresHomilyCompliance h)
+    (officer : h.officeholder) (church : h.church)
+    (assigned : h.parishPastorOfChurch officer church ∨ h.rectorOfChurch officer church)
+    (prescript : HomilyPrescript) : h.chargedToEnsureConscientiousObservance officer church prescript :=
+  rule officer church assigned prescript
 
 theorem ordinary_not_priest_or_deacon_does_not_satisfy_homily_ministry
-    (h : HomilyPerformance) (notPriest : h.ministerRole ≠ .presbyter)
-    (notDeacon : h.ministerRole ≠ .deacon) : ¬ HomilyMinisterQualified h := by
-  rintro (priest | deacon)
-  · exact notPriest priest
-  · exact notDeacon deacon
+    (h : HomilyPerformance) (notBishop : h.ministerOrder ≠ .bishop)
+    (notPriest : h.ministerOrder ≠ .presbyter) (notDeacon : h.ministerOrder ≠ .deacon) :
+    ¬ HomilyMinisterQualified h :=
+  fun qualified => qualified.1.elim notBishop (fun other => other.elim notPriest notDeacon)
 
 structure CatechesisProgram where
   contentRootedInScriptureTraditionLiturgyMagisterium : Prop
   adaptedToAgeConditionAndCulture : Prop
   adaptedToContemporaryNeeds : Prop
-  scheduledByPastorUnderBishopNorms : Prop
-  sacramentalPreparation : Prop
-  firstCommunion : Prop
-  continuedFormationAfterFirstCommunion : Prop
-  accommodatesDisabilityAsPossible : Prop
-  youthAndAdultFaithFormation : Prop
   formationMethodsAndMediaUsed : Prop
   parishPastor : Prop
-  diocesanBishopOrdersSpecialPreaching : Prop
 
 def AdaptedCatechesisProgram (c : CatechesisProgram) : Prop :=
   c.contentRootedInScriptureTraditionLiturgyMagisterium ∧
   c.adaptedToAgeConditionAndCulture ∧ c.adaptedToContemporaryNeeds
 
-def ParishCatechesisProgram (c : CatechesisProgram) : Prop :=
-  c.scheduledByPastorUnderBishopNorms ∧ c.sacramentalPreparation ∧
-  c.firstCommunion ∧ c.continuedFormationAfterFirstCommunion ∧
-  c.accommodatesDisabilityAsPossible ∧ c.youthAndAdultFaithFormation
+inductive ParishCatecheticalPriority where
+  | sacramentalPreparation | childrensFirstSacraments | formationAfterFirstCommunion
+  | catechesisForPersonsWithDisabilities | youthAndAdultFaithFormation
+  deriving DecidableEq
 
-def SacramentalCatechesisPreparation (c : CatechesisProgram) : Prop := c.sacramentalPreparation
+structure ParishCatecheticalPriorityCase where
+  parishPastor : Prop
+  diocesanPrescript : Type
+  prescriptEstablishedByDiocesanBishopAndApplicable : diocesanPrescript → Prop
+  pastorChargedToTakeParticularCareOf : ParishCatecheticalPriority → Prop
+  pastorChargedToTakeAccountOfPrescriptFor : diocesanPrescript → ParishCatecheticalPriority → Prop
 
-def FirstCommunionCatechesisPreparation (c : CatechesisProgram) : Prop := c.firstCommunion
+def ParishCatechesisPriorityDutyByCanon777 (x : ParishCatecheticalPriorityCase) : Prop :=
+  x.parishPastor → ∀ priority, x.pastorChargedToTakeParticularCareOf priority ∧
+    (∀ prescript, x.prescriptEstablishedByDiocesanBishopAndApplicable prescript →
+      x.pastorChargedToTakeAccountOfPrescriptFor prescript priority)
 
-def PostCommunionCatechesis (c : CatechesisProgram) : Prop :=
-  c.continuedFormationAfterFirstCommunion
+theorem canon777_pastor_has_special_care_of_each_named_priority_under_bishop_norms
+    (x : ParishCatecheticalPriorityCase) (rule : ParishCatechesisPriorityDutyByCanon777 x)
+    (pastor : x.parishPastor) (priority : ParishCatecheticalPriority) :
+    x.pastorChargedToTakeParticularCareOf priority ∧
+    (∀ prescript, x.prescriptEstablishedByDiocesanBishopAndApplicable prescript →
+      x.pastorChargedToTakeAccountOfPrescriptFor prescript priority) := rule pastor priority
 
-def AccessibleCatechesis (c : CatechesisProgram) : Prop := c.accommodatesDisabilityAsPossible
+structure SacramentalCatechesisPreparationCase where
+  pastorContext : ParishCatecheticalPriorityCase
+  celebration : Type
+  sacramentCelebrationUnderPastorsCatecheticalCare : celebration → Prop
+  pastorChargedToEnsureSuitableCatechesisForCelebration : celebration → Prop
 
-def YouthAndAdultCatechesis (c : CatechesisProgram) : Prop := c.youthAndAdultFaithFormation
+def SacramentalCatechesisPreparation (c : SacramentalCatechesisPreparationCase) : Prop :=
+  c.pastorContext.parishPastor → ∀ celebration,
+    c.sacramentCelebrationUnderPastorsCatecheticalCare celebration →
+      c.pastorChargedToEnsureSuitableCatechesisForCelebration celebration
+
+theorem canon777i1_suitable_catechesis_for_each_sacramental_celebration
+    (c : SacramentalCatechesisPreparationCase) (rule : SacramentalCatechesisPreparation c)
+    (pastor : c.pastorContext.parishPastor) (celebration : c.celebration)
+    (underCare : c.sacramentCelebrationUnderPastorsCatecheticalCare celebration) :
+    c.pastorChargedToEnsureSuitableCatechesisForCelebration celebration := rule pastor celebration underCare
+
+structure ChildrenFirstSacramentsCatechesisCase where
+  pastorContext : ParishCatecheticalPriorityCase
+  child : Type
+  childUnderPastoralCatecheticalCare : child → Prop
+  pastorChargedToProvideCatecheticalInstructionForAppropriatePeriod : child → Prop
+  pastorChargedToEnsureProperPreparationForFirstPenance : child → Prop
+  pastorChargedToEnsureProperPreparationForFirstEucharist : child → Prop
+  pastorChargedToEnsureProperPreparationForConfirmation : child → Prop
+
+def FirstCommunionCatechesisPreparation (c : ChildrenFirstSacramentsCatechesisCase) : Prop :=
+  c.pastorContext.parishPastor → ∀ child, c.childUnderPastoralCatecheticalCare child →
+    c.pastorChargedToProvideCatecheticalInstructionForAppropriatePeriod child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstPenance child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstEucharist child ∧
+    c.pastorChargedToEnsureProperPreparationForConfirmation child
+
+theorem canon777i2_child_preparation_covers_penance_eucharist_and_confirmation_for_proper_time
+    (c : ChildrenFirstSacramentsCatechesisCase) (rule : FirstCommunionCatechesisPreparation c)
+    (pastor : c.pastorContext.parishPastor) (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child) :
+    c.pastorChargedToProvideCatecheticalInstructionForAppropriatePeriod child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstPenance child ∧
+    c.pastorChargedToEnsureProperPreparationForFirstEucharist child ∧
+    c.pastorChargedToEnsureProperPreparationForConfirmation child := rule pastor child underCare
+
+structure PostCommunionCatechesisCase where
+  pastorContext : ParishCatecheticalPriorityCase
+  child : Type
+  childUnderPastoralCatecheticalCare : child → Prop
+  childHasReceivedFirstCommunion : child → Prop
+  pastorChargedToEnrichChildMoreFullyThroughCatechesis : child → Prop
+  pastorChargedToEnrichChildMoreDeeplyThroughCatechesis : child → Prop
+
+def PostCommunionCatechesis (c : PostCommunionCatechesisCase) : Prop :=
+  c.pastorContext.parishPastor → ∀ child, c.childUnderPastoralCatecheticalCare child →
+    c.childHasReceivedFirstCommunion child →
+    c.pastorChargedToEnrichChildMoreFullyThroughCatechesis child ∧
+    c.pastorChargedToEnrichChildMoreDeeplyThroughCatechesis child
+
+theorem canon777i3_postcommunion_formation_enriches_child_more_fully_and_deeply
+    (c : PostCommunionCatechesisCase) (rule : PostCommunionCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (child : c.child) (underCare : c.childUnderPastoralCatecheticalCare child)
+    (received : c.childHasReceivedFirstCommunion child) :
+    c.pastorChargedToEnrichChildMoreFullyThroughCatechesis child ∧
+    c.pastorChargedToEnrichChildMoreDeeplyThroughCatechesis child := rule pastor child underCare received
+
+structure AccessibleCatechesisCase where
+  pastorContext : ParishCatecheticalPriorityCase
+  recipient : Type
+  recipientUnderPastoralCatecheticalCare : recipient → Prop
+  recipientHasPhysicalImpediment : recipient → Prop
+  recipientHasMentalImpediment : recipient → Prop
+  portionOfCatecheticalInstruction : Type
+  recipientsConditionPermitsInstructionPortion : recipient → portionOfCatecheticalInstruction → Prop
+  pastorChargedToEnsureInstructionPortion : recipient → portionOfCatecheticalInstruction → Prop
+
+def AccessibleCatechesis (c : AccessibleCatechesisCase) : Prop :=
+  c.pastorContext.parishPastor → ∀ recipient, c.recipientUnderPastoralCatecheticalCare recipient →
+    (c.recipientHasPhysicalImpediment recipient ∨ c.recipientHasMentalImpediment recipient) →
+    ∀ portion, c.recipientsConditionPermitsInstructionPortion recipient portion →
+      c.pastorChargedToEnsureInstructionPortion recipient portion
+
+theorem canon777i4_catechesis_to_extent_permitted_by_individual_condition
+    (c : AccessibleCatechesisCase) (rule : AccessibleCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient)
+    (impeded : c.recipientHasPhysicalImpediment recipient ∨ c.recipientHasMentalImpediment recipient)
+    (portion : c.portionOfCatecheticalInstruction) (permits : c.recipientsConditionPermitsInstructionPortion recipient portion) :
+    c.pastorChargedToEnsureInstructionPortion recipient portion := rule pastor recipient underCare impeded portion permits
+
+structure YouthAdultCatechesisCase where
+  pastorContext : ParishCatecheticalPriorityCase
+  recipient : Type
+  recipientUnderPastoralCatecheticalCare : recipient → Prop
+  recipientIsYouth : recipient → Prop
+  recipientIsAdult : recipient → Prop
+  pastorChargedToUseVariousCatecheticalForms : recipient → Prop
+  pastorChargedToUseVariousCatecheticalUndertakings : recipient → Prop
+  pastorChargedToStrengthenFaithThroughCatechesis : recipient → Prop
+  pastorChargedToEnlightenFaithThroughCatechesis : recipient → Prop
+  pastorChargedToDevelopFaithThroughCatechesis : recipient → Prop
+
+def YouthAndAdultCatechesis (c : YouthAdultCatechesisCase) : Prop :=
+  c.pastorContext.parishPastor → ∀ recipient, c.recipientUnderPastoralCatecheticalCare recipient →
+    (c.recipientIsYouth recipient ∨ c.recipientIsAdult recipient) →
+    c.pastorChargedToUseVariousCatecheticalForms recipient ∧
+    c.pastorChargedToUseVariousCatecheticalUndertakings recipient ∧
+    c.pastorChargedToStrengthenFaithThroughCatechesis recipient ∧
+    c.pastorChargedToEnlightenFaithThroughCatechesis recipient ∧
+    c.pastorChargedToDevelopFaithThroughCatechesis recipient
+
+theorem canon777i5_youth_and_adult_faith_formation_uses_various_forms_and_initiatives
+    (c : YouthAdultCatechesisCase) (rule : YouthAndAdultCatechesis c)
+    (pastor : c.pastorContext.parishPastor) (recipient : c.recipient)
+    (underCare : c.recipientUnderPastoralCatecheticalCare recipient)
+    (age : c.recipientIsYouth recipient ∨ c.recipientIsAdult recipient) :
+    c.pastorChargedToUseVariousCatecheticalForms recipient ∧
+    c.pastorChargedToUseVariousCatecheticalUndertakings recipient ∧
+    c.pastorChargedToStrengthenFaithThroughCatechesis recipient ∧
+    c.pastorChargedToEnlightenFaithThroughCatechesis recipient ∧
+    c.pastorChargedToDevelopFaithThroughCatechesis recipient := rule pastor recipient underCare age
 
 structure ParishCatecheticalFormation where
   parishPastor : Prop
-  pastorFormsAdultsYouthAndChildren : Prop
-  parishClergyCooperate : Prop
-  consecratedInstituteMembersCooperate : Prop
-  apostolicSocietyMembersCooperate : Prop
-  cooperationConsidersInstituteNature : Prop
-  layFaithfulCooperate : Prop
-  catechistsCooperate : Prop
-  unimpededNamedCollaboratorsDoNotRefuse : Prop
-  pastorPromotesFamilyCatechesis : Prop
-  pastorFostersFamilyCatechesis : Prop
+  pastorBoundByOfficeToCareForAdultCatechesis : Prop
+  pastorBoundByOfficeToCareForYouthCatechesis : Prop
+  pastorBoundByOfficeToCareForChildCatechesis : Prop
+  pastorChargedToUseCooperationOfParishAttachedClergy : Prop
+  pastorChargedToUseCooperationOfConsecratedInstituteMembers : Prop
+  pastorChargedToUseCooperationOfApostolicSocietyMembers : Prop
+  pastorChargedToRespectNatureOfEachInstituteInCooperation : Prop
+  pastorChargedToUseCooperationOfLayFaithful : Prop
+  pastorChargedEspeciallyToUseCatechistCooperation : Prop
+  collaborator : Type
+  collaboratorIsClericAttachedToParish : collaborator → Prop
+  collaboratorIsMemberOfConsecratedLifeInstitute : collaborator → Prop
+  collaboratorIsMemberOfSocietyOfApostolicLife : collaborator → Prop
+  collaboratorIsLayFaithful : collaborator → Prop
+  collaboratorIsCatechist : collaborator → Prop
+  collaboratorAskedForParishCatechesisHelp : collaborator → Prop
+  collaboratorLegitimatelyImpededFromHelping : collaborator → Prop
+  collaboratorBoundNotToRefuseOfferingHelpWillingly : collaborator → Prop
+  pastorChargedToPromoteParentalRoleInFamilyCatechesisByCanon774p2 : Prop
+  pastorChargedToFosterParentalRoleInFamilyCatechesisByCanon774p2 : Prop
+
+def ParishCatecheticalCollaboratorScopeByCanon776 (c : ParishCatecheticalFormation)
+    (person : c.collaborator) : Prop :=
+  c.collaboratorIsClericAttachedToParish person ∨ c.collaboratorIsMemberOfConsecratedLifeInstitute person ∨
+  c.collaboratorIsMemberOfSocietyOfApostolicLife person ∨ c.collaboratorIsLayFaithful person ∨
+  c.collaboratorIsCatechist person
 
 def ParishCatechesisDutyByCanon776 (c : ParishCatecheticalFormation) : Prop :=
   (c.parishPastor →
-    (c.pastorFormsAdultsYouthAndChildren ∧ c.parishClergyCooperate ∧
-      c.consecratedInstituteMembersCooperate ∧ c.apostolicSocietyMembersCooperate ∧
-      c.cooperationConsidersInstituteNature ∧ c.layFaithfulCooperate ∧
-      c.catechistsCooperate ∧ c.pastorPromotesFamilyCatechesis ∧
-      c.pastorFostersFamilyCatechesis)) ∧
-    c.unimpededNamedCollaboratorsDoNotRefuse
+    c.pastorBoundByOfficeToCareForAdultCatechesis ∧ c.pastorBoundByOfficeToCareForYouthCatechesis ∧
+    c.pastorBoundByOfficeToCareForChildCatechesis ∧
+    c.pastorChargedToUseCooperationOfParishAttachedClergy ∧
+    c.pastorChargedToUseCooperationOfConsecratedInstituteMembers ∧
+    c.pastorChargedToUseCooperationOfApostolicSocietyMembers ∧
+    c.pastorChargedToRespectNatureOfEachInstituteInCooperation ∧
+    c.pastorChargedToUseCooperationOfLayFaithful ∧
+    c.pastorChargedEspeciallyToUseCatechistCooperation ∧
+    c.pastorChargedToPromoteParentalRoleInFamilyCatechesisByCanon774p2 ∧
+    c.pastorChargedToFosterParentalRoleInFamilyCatechesisByCanon774p2) ∧
+  (∀ person, ParishCatecheticalCollaboratorScopeByCanon776 c person →
+    c.collaboratorAskedForParishCatechesisHelp person →
+    ¬ c.collaboratorLegitimatelyImpededFromHelping person →
+    c.collaboratorBoundNotToRefuseOfferingHelpWillingly person)
 
 theorem canon776_pastor_duties_include_all_named_cooperators_and_family_catechesis
     (c : ParishCatecheticalFormation) (h : ParishCatechesisDutyByCanon776 c)
     (pastor : c.parishPastor) :
-    c.pastorFormsAdultsYouthAndChildren ∧ c.parishClergyCooperate ∧
-      c.consecratedInstituteMembersCooperate ∧ c.apostolicSocietyMembersCooperate ∧
-      c.cooperationConsidersInstituteNature ∧ c.layFaithfulCooperate ∧
-      c.catechistsCooperate ∧ c.pastorPromotesFamilyCatechesis ∧
-      c.pastorFostersFamilyCatechesis := h.1 pastor
+    c.pastorBoundByOfficeToCareForAdultCatechesis ∧ c.pastorBoundByOfficeToCareForYouthCatechesis ∧
+    c.pastorBoundByOfficeToCareForChildCatechesis ∧
+    c.pastorChargedToUseCooperationOfParishAttachedClergy ∧
+    c.pastorChargedToUseCooperationOfConsecratedInstituteMembers ∧
+    c.pastorChargedToUseCooperationOfApostolicSocietyMembers ∧
+    c.pastorChargedToRespectNatureOfEachInstituteInCooperation ∧
+    c.pastorChargedToUseCooperationOfLayFaithful ∧
+    c.pastorChargedEspeciallyToUseCatechistCooperation ∧
+    c.pastorChargedToPromoteParentalRoleInFamilyCatechesisByCanon774p2 ∧
+    c.pastorChargedToFosterParentalRoleInFamilyCatechesisByCanon774p2 := h.1 pastor
 
 theorem canon776_unimpeded_collaborators_do_not_refuse_cooperation
-    (c : ParishCatecheticalFormation) (h : ParishCatechesisDutyByCanon776 c) :
-    c.unimpededNamedCollaboratorsDoNotRefuse := h.2
+    (c : ParishCatecheticalFormation) (h : ParishCatechesisDutyByCanon776 c)
+    (person : c.collaborator) (scope : ParishCatecheticalCollaboratorScopeByCanon776 c person)
+    (asked : c.collaboratorAskedForParishCatechesisHelp person)
+    (unimpeded : ¬ c.collaboratorLegitimatelyImpededFromHelping person) :
+    c.collaboratorBoundNotToRefuseOfferingHelpWillingly person := h.2 person scope asked unimpeded
 
-def ParishSpecialPreachingSchedule (c : CatechesisProgram) : Prop :=
-  c.parishPastor ∧ c.diocesanBishopOrdersSpecialPreaching ∧ c.scheduledByPastorUnderBishopNorms
+structure ParishSpecialPreachingCase where
+  parishPastor : Prop
+  time : Type
+  timeForPeriodicSpecialPreaching : time → Prop
+  pastorChargedToArrangeSpecialPreaching : time → Prop
+  spiritualExercisesArranged : time → Prop
+  sacredMissionsArranged : time → Prop
+  otherFormsOfPreachingAdaptedToNeedsArranged : time → Prop
+  arrangementConformsToDiocesanBishopPrescripts : time → Prop
+
+def ParishSpecialPreachingDutyByCanon770 (x : ParishSpecialPreachingCase) : Prop :=
+  x.parishPastor → ∀ time, x.timeForPeriodicSpecialPreaching time →
+    x.pastorChargedToArrangeSpecialPreaching time
+
+def ParishSpecialPreachingSchedule (x : ParishSpecialPreachingCase) : Prop :=
+  x.parishPastor → ∀ time, x.timeForPeriodicSpecialPreaching time →
+    ((x.spiritualExercisesArranged time ∧ x.sacredMissionsArranged time) ∨
+      x.otherFormsOfPreachingAdaptedToNeedsArranged time) ∧
+    x.arrangementConformsToDiocesanBishopPrescripts time
 
 theorem parish_special_preaching_follows_diocesan_prescription
-    (c : CatechesisProgram) (h : ParishSpecialPreachingSchedule c) :
-    c.diocesanBishopOrdersSpecialPreaching ∧ c.scheduledByPastorUnderBishopNorms :=
-  ⟨h.2.1, h.2.2⟩
-
-theorem parish_program_covers_postcommunion_and_accessible_formation
-    (c : CatechesisProgram) (h : ParishCatechesisProgram c) :
-    c.continuedFormationAfterFirstCommunion ∧ c.accommodatesDisabilityAsPossible :=
-  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
-
-theorem parish_program_contains_each_named_sacramental_and_age_stage
-    (c : CatechesisProgram) (h : ParishCatechesisProgram c) :
-    c.sacramentalPreparation ∧ c.firstCommunion ∧
-      c.continuedFormationAfterFirstCommunion ∧
-      c.accommodatesDisabilityAsPossible ∧ c.youthAndAdultFaithFormation :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+    (x : ParishSpecialPreachingCase) (rule : ParishSpecialPreachingSchedule x)
+    (pastor : x.parishPastor) (time : x.time) (due : x.timeForPeriodicSpecialPreaching time) :
+    ((x.spiritualExercisesArranged time ∧ x.sacredMissionsArranged time) ∨
+      x.otherFormsOfPreachingAdaptedToNeedsArranged time) ∧
+    x.arrangementConformsToDiocesanBishopPrescripts time := rule pastor time due
 
 theorem catechesis_adaptation_requires_age_and_current_needs
     (c : CatechesisProgram) (h : AdaptedCatechesisProgram c) :
