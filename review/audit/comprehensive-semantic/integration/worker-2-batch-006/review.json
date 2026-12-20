@@ -124,5 +124,7 @@
     "CIC:785:p2@archive-9184880a33a2",
     "CIC:786:main@archive-9184880a33a2"
   ],
-  "status": "awaiting coordinator semantic review and integration"
+  "status": "integrated_and_verified",
+  "central_review_record": "review/audit/comprehensive-semantic/integration/worker-2-batch-006/coordinator-review.json",
+  "main_commit": "33a72c5"
 }

@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "completed": 0,
+  "assessed": 0,
+  "next_id": "CIC:1562:p1@archive-7eb4bdf06c28",
+  "assigned": 474,
+  "assignment_generation": "six-worker-v2-20261220",
+  "verified_batches": [],
+  "pending_compile": 0
+}
