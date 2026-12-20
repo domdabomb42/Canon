@@ -102,5 +102,15 @@
     "CIC:724:p1@archive-be259afe3e25",
     "CIC:724:p2@archive-be259afe3e25"
   ],
-  "status": "awaiting coordinator semantic review and integration"
+  "status": "integrated_and_verified",
+  "main_commit": "c502d0af1eaff960feea886295705f03bba204fd",
+  "main_verification_passed": true,
+  "source_registry_effects": 4,
+  "source_witnesses_verified": 8,
+  "stage5_refreshed": true,
+  "completion_blockers": [
+    "CIC:705:main@archive-be259afe3e25: official AAS and official Dicastery/2002 sources conflict on the 1986 audience date; retained as BLOCKED_SOURCE."
+  ],
+  "worker_batch_4_counted_primary": 200,
+  "worker_checkpoint_after_commit": 210
 }
