@@ -59,6 +59,7 @@ def commands():
         ("lake-build", ["lake", "build"]),
         ("proof-integrity-audit", python + ["tools/audit.py"]),
         ("book-1-coverage", python + ["tools/stage4_coverage.py"]),
+        ("book-6-historical-source-witnesses", python + ["tools/book6_1983_witnesses.py"]),
     ]
     for book in range(2, 8):
         steps.append((f"book-{book}-coverage", python + [f"tools/stage4_book{book}_coverage.py"]))
