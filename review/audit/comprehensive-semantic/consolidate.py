@@ -101,6 +101,10 @@ def main():
     distinct_kind_counts = Counter(
         next(iter(kinds)) if len(kinds) == 1 else "pending_classification" if not kinds else "mixed_classification"
         for kinds in repair_types.values())
+    translation_discrepancies = [
+        {"worker": row["worker"], "stable_id": row["stable_id"], "evidence": row["translation_semantic_discrepancy"]}
+        for row in receipts if row.get("translation_semantic_discrepancy")
+    ]
     summary = {
         "updated_at_utc": now.isoformat(), "baseline_commit": inventory["baseline_commit"],
         "inventory_total": len(ids), "primary_receipts_recorded": len(receipts) + len(pending),
@@ -113,6 +117,7 @@ def main():
         "reported_repair_kind_receipts": dict(repair_kinds),
         "distinct_reported_repair_kind_counts": dict(distinct_kind_counts),
         "distinct_reported_substantive_model_repair_ids": len(semantic_ids),
+        "reported_structured_translation_discrepancies": translation_discrepancies,
         "corrected_receipts_without_repair_id": sum(not row.get("repair_id") for row in repaired),
         "unresolved_receipts": len(unresolved), "integrated_batches": integrated,
         "integrated_provisions": sum(batch["count"] for batch in integrated if batch["status"] == "integrated_and_verified"),
@@ -136,6 +141,7 @@ def main():
         f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
         f"Reported primary repair kinds by receipt: {dict(repair_kinds)}. Distinct repair IDs, including related repair references: {dict(distinct_kind_counts)}. Distinct substantive-model repair IDs with explicit type: {len(semantic_ids)}.",
         f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
+        f"Explicitly structured translation discrepancies: {len(translation_discrepancies)}. Further differences are documented in individual receipt comparisons.",
         f"Initial grades: {summary['initial_severities']}. Final grades: {summary['final_severities']}.",
         "", "| Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
