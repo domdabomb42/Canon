@@ -20,7 +20,7 @@ Updated: 2026-12-19
 - Original 1983 clauses with a reused local theorem: 11/201. Each reused model is guarded by exact whole-canon Latin equality with the registered 2021 witness and by an explicit theorem allowlist; independent source and contextual canonical review remain pending.
 - Revised clauses with an exact clause-level reuse: 6. These are guarded by equality of the exact Latin clause and its hash, plus the visually collated original clause and a theorem allowlist; neighboring text and legal applicability are not inferred.
 - Original 1983 clauses with a direct version-specific theorem mapping: 190/201. This route requires the pinned original clause hash, agent visual collation, and an explicit substantive theorem list; independent review remains pending.
-- Substantive mapped theorem declarations: 573.
+- Substantive mapped theorem declarations: 585.
 - Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: 0.
 - Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: 0.
 - Historical theorem routes with explicit but externally unverified gravity/severity judgments: 4. These inputs are theorem premises; Lean does not establish the canonical classification or case facts.
