@@ -1,0 +1,39 @@
+{
+  "worker": 1,
+  "batch": 2,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/AdministrativeActs.lean",
+    "CanonLaw/Stage4/AdministrativeDerogation.lean",
+    "CanonLaw/Stage4/AdministrativeExecution.lean",
+    "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "CanonLaw/Stage4/AdministrativeIssuance.lean",
+    "CanonLaw/Stage4/AdministrativeRevocation.lean",
+    "CanonLaw/Stage4/AdministrativeWriting.lean",
+    "CanonLaw/Stage4/DecreeEffectAndNotice.lean",
+    "CanonLaw/Stage4/DecreeInvestigation.lean",
+    "CanonLaw/Stage4/DecreeNotificationExceptions.lean",
+    "CanonLaw/Stage4/DecreeResponseTime.lean",
+    "CanonLaw/Stage4/DecreeScopeAndPriority.lean",
+    "CanonLaw/Stage4/DecreesAndPrecepts.lean",
+    "CanonLaw/Stage4/GeneralDecreesAndInstructions.lean",
+    "CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean",
+    "CanonLaw/Stage4/RescriptDenialHistory.lean",
+    "CanonLaw/Stage4/RescriptPriorityAndRecourse.lean",
+    "CanonLaw/Stage4/RescriptRequestTruth.lean",
+    "CanonLaw/Stage4/ValidityConditionWording.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:65:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.RescriptDenialHistory.LocalDenialCase.petitionCase"
+    }
+  ],
+  "declarations_inspected": 403,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

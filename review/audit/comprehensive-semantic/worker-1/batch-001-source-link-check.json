@@ -1,0 +1,74 @@
+{
+  "batch": 1,
+  "worker": 1,
+  "disposition": "passed_with_direct_lean_constructor_projection_supplement",
+  "mapped_names_checked": 248,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 1,
+  "helper_inspected_declarations": 282,
+  "helper_omitted_constructor_projection_mappings": [
+    {
+      "stable_id": "CIC:6:p1i1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.code1917",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryUniversal",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryParticular",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.apostolicPenal",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.universalDisciplinary",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particularAAS",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particular",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularDefault",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularSpecial",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:25:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CustomFormation.FormationCase.introducedByFaithful",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:25:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CustomFormation.FormationCase.intendsToIntroduceLaw",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:30:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30.expressExecutiveGrant",
+      "possible_matches": []
+    }
+  ],
+  "unresolved_mapping_ids": [],
+  "limits": "All generated post-repair mapping names passed direct Lean #check and #print axioms. Helper lexical inventory excludes projection/constructor names; actual declaration identity resolved by compiler. This establishes the audited declaration links and dependencies only."
+}

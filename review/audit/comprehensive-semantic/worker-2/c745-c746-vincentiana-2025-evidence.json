@@ -1,0 +1,41 @@
+{
+  "source_url": "https://vincentiana.org/sv/article/download/57/54/335",
+  "source_pdf_sha256": "ea89a4d211f3a5cf7c4c5aa60afc512476eee25c6000d6a446a951c1794e58e2",
+  "authority_status": "Scholarly article with reported 27 February 2025 private reply; primary actual reply not retrieved, not independently binding source. Explicit c746 application of c694 p1 item3 is secondary canonical interpretation evidence.",
+  "page_normalization": "normalize_fragment(page.get_text(sort=True))",
+  "records": [
+    {
+      "pdf_zero_based_page": 5,
+      "printed_page": 319,
+      "page_sha256": "fe51dd8b534cedae0a85ef07beff3feeca036ec930581d98f8d1f8bec63ec750",
+      "span": [
+        1043,
+        1661
+      ],
+      "excerpt": "On 27 February 2025, an official reply from the Undersecretary of the Dicastery, Fr. Aitor Jiménez Echave, C.M.F., was received in response to that question. Unfortunately, the Dicastery did not provide any reason, stating only that the Motu Proprio Competentias quasdam decernere, concerning the extension of the indult to reside outside the community under c. 686 §1, does not apply to members of Societies of Apostolic Life. In such cases, the indult is granted to members of Societies of Apostolic Life for a period not exceeding three years, and any extension beyond three years is reserved to the same Dicastery.",
+      "slice_sha256": "25bb30e3fd489721c047311a0743cb7fdf64ee2148dcd48299a738222626e3a5"
+    },
+    {
+      "pdf_zero_based_page": 5,
+      "printed_page": 319,
+      "page_sha256": "fe51dd8b534cedae0a85ef07beff3feeca036ec930581d98f8d1f8bec63ec750",
+      "span": [
+        1824,
+        2084
+      ],
+      "excerpt": "Through the Motu Proprio Communis Vita (2019), Pope Francis established a new and serious cause for ipso facto (by the fact itself) dismissal, applicable to religious, as well as to members of Societies of Apostolic Life, since this canon also applies to them.",
+      "slice_sha256": "7bb53e9ce8226ffcb4f99c596df164378fc7dfd84ee1822209084033e0e610ed"
+    },
+    {
+      "pdf_zero_based_page": 6,
+      "printed_page": 320,
+      "page_sha256": "db1d2400910a3e41e66050cfafefe290eb3653fd961327e8ddb5fd46c3108fae",
+      "span": [
+        765,
+        2327
+      ],
+      "excerpt": "The conditions required for ipso facto dismissal due to illegitimate absence for twelve consecutive months are as follows: First, there must be established facts regarding the illicit absence of the member, meaning that no formal permission was ever granted. Second, there must be established facts regarding the member’s inability to be contacted, i.e., the member is factually untraceable or unreachable by any reasonable means. A member is considered unable to be contacted if: a) he has not provided an address, place of residence, or other information that would allow the Superior to reach him; b) he is known only through insufficient or unreliable information, such as a telephone number, an e-mail address, a social media profile, or a fictitious address.9 Third, the absence must persist for twelve consecutive months. The twelve-month period is calculated from the date on which the Superior formally declares the member to be untraceable by letter. This declaration is necessary to ensure certainty in the computation of time: the day a quo from which the religious cannot be located must not remain uncertain, for this would render the twelve continuous months period undefined (cf. c. 203 §1). If no direct communication or verifiable proof of presence occurs during this period, then upon completion of the twelve months, ipso facto dismissal may be declared. For juridical validity, this declaration must be confirmed by the Holy See; for institutes of diocesan right, the confirmation rests with the Bishop of the principal seat (cf. c. 694 §3).",
+      "slice_sha256": "1690ef6414eb5aa0b3fe504d879d651abdd0b002258d5827b1232ed970143a1e"
+    }
+  ]
+}

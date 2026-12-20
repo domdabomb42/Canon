@@ -1,0 +1,74 @@
+{
+  "worker": 3,
+  "batch": 1,
+  "count": 50,
+  "first_id": "CIC:1311:main@1983-aas-85cd71a9fcf1",
+  "last_id": "CIC:1323:main@1983-aas-85cd71a9fcf1",
+  "initial_severity": {
+    "PASS": 19,
+    "UNRESOLVED": 8,
+    "MINOR": 3,
+    "MAJOR": 20
+  },
+  "final_severity": {
+    "PASS": 39,
+    "UNRESOLVED": 10,
+    "MINOR": 1
+  },
+  "corrected_witnesses": 22,
+  "repair_ids": [
+    "c1312p1i1-2021-reference",
+    "c1312p1i2-2021-reference",
+    "c1312p2-prospective-authority-and-faithful-scope",
+    "c1312p3-2021-reference",
+    "c1312p3-emphasis-not-permission",
+    "c1313p1-temporal-and-favorability",
+    "c1313p2-cessation-ground",
+    "c1314-noncircular-incurrence",
+    "c1315p1-1983-named-target-and-route",
+    "c1315p2-common-actor-consideration",
+    "c1315p2i1-superior-law-congruity",
+    "c1315p2i3-distinct-adjustment-routes",
+    "c1318-2021-intent-and-cumulative-filters",
+    "c1319p1-2021-explicit-conformity",
+    "c1319p2-2021-mature-and-complete-referenced-filters",
+    "c1322-habitual-ground-not-complete-capacity"
+  ],
+  "repair_group_count": 16,
+  "unresolved": 10,
+  "builds": [
+    "lake build CanonLaw.Stage4.PenalLaw CanonLaw.BookVII.ProceduralRules"
+  ],
+  "regression": "Batch001.lean all provision checkpoints compiled; last run successful",
+  "inventory_regeneration": "python tools/stage4_book6_coverage.py 462 rows mapped, no partial mappings under preexisting mathematical gate",
+  "pytest": [
+    {
+      "command": "python -m pytest -q tests/test_stage4_book6_inventory.py",
+      "passed": 22
+    },
+    {
+      "command": "python -m pytest -q tests/test_stage4_source_omission_cases.py tests/test_stage4_book7_inventory.py",
+      "passed": 11
+    }
+  ],
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 1,
+    "count": 50,
+    "modules": [
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 1583,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 2369.67982,
+  "provisions_per_hour_observed": 74.44043642993087,
+  "remaining_hours_at_observed_rate": 16.09340376621315,
+  "limitations": "Historical/revised source and model comparisons are separate per witness. Corrected witnesses sharing a repair group are not distinct implementation defects. No law-in-force, verified canonical interpretation, or exhaustive adequacy claim."
+}

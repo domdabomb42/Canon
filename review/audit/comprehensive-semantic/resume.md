@@ -15,6 +15,18 @@ must finish any pending provision before moving to the next.
 Run `python review/audit/comprehensive-semantic/consolidate.py` to verify the
 partition and refresh live counts, findings, unresolved rows, and rates.
 
+For each new `UNRESOLVED` receipt, include `stable_id` (the provision ID),
+`specific_reason` (the precise outstanding issue), `supporting_evidence`
+(a nonempty list of source/verification references with what each supports),
+`attempted_repairs` (a nonempty list describing each attempt and its result,
+or explicitly explaining why no repair was attempted), and
+`recommended_resolution` (a concrete next review or repair step). Do not
+invent a legal resolution or treat a verified Lean proof as source or legal
+certification. `unresolved_fields.py` audits legacy receipts; `consolidate.py`,
+`review_batch.py`, and `final_pipeline.py` reject newly recorded unresolved
+receipts lacking the explicit fields. Older receipts need separate human
+reconciliation and are not silently filled from narrative notes.
+
 Worker branches commit after 50 verified receipts (or their final partial
 batch). Run `python review/audit/comprehensive-semantic/review_batch.py <worker> <commit>`
 for each next committed batch. Inspect its code, clause comparisons, tests,

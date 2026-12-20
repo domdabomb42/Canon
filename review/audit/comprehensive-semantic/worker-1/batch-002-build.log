@@ -1,0 +1,52 @@
+Building CanonLaw.Stage4.AdministrativeActs
+✔ [12/12] Built CanonLaw.Stage4.AdministrativeActs (2.7s)
+Build completed successfully (12 jobs).
+Building CanonLaw.Stage4.AdministrativeDerogation
+✔ [19/19] Built CanonLaw.Stage4.AdministrativeDerogation (3.1s)
+Build completed successfully (19 jobs).
+Building CanonLaw.Stage4.AdministrativeExecution
+✔ [13/13] Built CanonLaw.Stage4.AdministrativeExecution (2.1s)
+Build completed successfully (13 jobs).
+Building CanonLaw.Stage4.AdministrativeInterpretation
+✔ [9/9] Built CanonLaw.Stage4.AdministrativeInterpretation (1.0s)
+Build completed successfully (9 jobs).
+Building CanonLaw.Stage4.AdministrativeRevocation
+✔ [13/14] Built CanonLaw.Stage4.PrivilegeCessation (2.1s)
+✔ [14/14] Built CanonLaw.Stage4.AdministrativeRevocation (1.0s)
+Build completed successfully (14 jobs).
+Building CanonLaw.Stage4.DecreeEffectAndNotice
+✔ [13/14] Built CanonLaw.Stage4.DecreesAndPrecepts (2.0s)
+✔ [14/14] Built CanonLaw.Stage4.DecreeEffectAndNotice (1.0s)
+Build completed successfully (14 jobs).
+Building CanonLaw.Stage4.DecreeInvestigation
+✔ [14/14] Built CanonLaw.Stage4.DecreeInvestigation (1.9s)
+Build completed successfully (14 jobs).
+Building CanonLaw.Stage4.DecreeNotificationExceptions
+✔ [15/15] Built CanonLaw.Stage4.DecreeNotificationExceptions (2.0s)
+Build completed successfully (15 jobs).
+Building CanonLaw.Stage4.DecreeResponseTime
+✔ [104/104] Built CanonLaw.Stage4.DecreeResponseTime (3.2s)
+Build completed successfully (104 jobs).
+Building CanonLaw.Stage4.DecreeScopeAndPriority
+✔ [14/14] Built CanonLaw.Stage4.DecreeScopeAndPriority (2.1s)
+Build completed successfully (14 jobs).
+Building CanonLaw.Stage4.DecreesAndPrecepts
+Build completed successfully (13 jobs).
+Building CanonLaw.Stage4.GeneralDecreesAndInstructions
+✔ [12/12] Built CanonLaw.Stage4.GeneralDecreesAndInstructions (2.3s)
+Build completed successfully (12 jobs).
+Building CanonLaw.Stage4.RescriptDefinitionAndPresentation
+✔ [101/104] Built CanonLaw.Stage4.RescriptForumAndCrossReference (3.2s)
+✔ [102/104] Built CanonLaw.Stage4.PrivilegeGrantAndPossession (3.3s)
+✔ [103/104] Built CanonLaw.Stage4.AdministrativeIssuance (3.2s)
+✔ [104/104] Built CanonLaw.Stage4.RescriptDefinitionAndPresentation (3.2s)
+Build completed successfully (104 jobs).
+Building CanonLaw.Stage4.RescriptDenialHistory
+✔ [13/13] Built CanonLaw.Stage4.RescriptDenialHistory (2.1s)
+Build completed successfully (13 jobs).
+Building CanonLaw.Stage4.RescriptPriorityAndRecourse
+✔ [13/13] Built CanonLaw.Stage4.RescriptPriorityAndRecourse (2.1s)
+Build completed successfully (13 jobs).
+Building CanonLaw.Stage4.RescriptRequestTruth
+✔ [13/13] Built CanonLaw.Stage4.RescriptRequestTruth (2.0s)
+Build completed successfully (13 jobs).

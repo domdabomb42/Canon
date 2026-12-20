@@ -165,5 +165,11 @@
     "CIC:142:p1@reconciled",
     "CIC:142:p2@reconciled"
   ],
-  "status": "awaiting coordinator semantic review and integration"
+  "status": "integrated_and_verified",
+  "main_commit": "dbf47b7acb97530798f225d1f029c3cf577b4c3d",
+  "central_policy_review": "27 Cat2/Cat3 resolutions accepted; c123 and c128 Cat1 accepted conditionally",
+  "primary_category_1_accepted": 2,
+  "primary_category_2_3_resolved": 27,
+  "open_category_2_blockers": [],
+  "open_category_3_blockers": []
 }

@@ -1,0 +1,115 @@
+{
+  "worker": 3,
+  "batch": 2,
+  "count": 50,
+  "first_id": "CIC:1323:main@CIC:1323:whole:pascite_gregem_dei_2021",
+  "last_id": "CIC:1326:p1i3@1983-aas-85cd71a9fcf1",
+  "initial_severity": {
+    "UNRESOLVED": 1,
+    "PASS": 4,
+    "MAJOR": 41,
+    "MINOR": 4
+  },
+  "final_severity": {
+    "UNRESOLVED": 12,
+    "PASS": 36,
+    "MINOR": 2
+  },
+  "corrected_witnesses": 44,
+  "corrected_witness_primary_repair_kinds": {
+    "substantive_model": 5,
+    "declaration_mapping": 3,
+    "combined": 36
+  },
+  "repair_ids": [
+    "c1323i2-explicit-equivalent-states",
+    "c1323i3-causal-input-scope",
+    "c1323i4-distinct-grave-pressure-and-relative-fear",
+    "c1323i4-editorial-normalization-provenance",
+    "c1323i5-lawful-defensive-purpose-and-target",
+    "c1323i6-original-distinct-references",
+    "c1323i6-revised-supplied-reference-restrictions",
+    "c1324p1-committed-delict-and-response-options",
+    "c1324p1i2-causal-reason-loss-version-restrictions",
+    "c1324p1i3-grave-passion-qualifiers",
+    "c1324p1i5-qualified-pressure-and-excluded-act",
+    "c1324p1i6-lawful-purpose-and-moderation",
+    "c1324p1i7-same-provoker-target",
+    "c1324p1i8-referent-items4-or5",
+    "c1324p2-judge-permission-not-exercise",
+    "c1324p3-1983-exclusion-not-binding",
+    "c1324p3-2021-derived-exclusion-purpose-permission",
+    "c1325-1983-independent-exclusion-candidates",
+    "c1326p1-2021-context-duty-severity-comparison",
+    "c1326p1-judge-offense-prescribed-penalty-context",
+    "c1326p1i1-explicit-disposition-and-prudent-inference",
+    "c1326p1i2-separate-authority-abuse-and-dignity",
+    "c1326p1i3-culpable-penalty-and-event-foresight",
+    "c1326p1i3-editorial-punctuation-provenance"
+  ],
+  "repair_kinds": {
+    "c1323i2-explicit-equivalent-states": "substantive_model",
+    "c1323i3-causal-input-scope": "declaration_mapping",
+    "c1323i4-distinct-grave-pressure-and-relative-fear": "combined",
+    "c1323i4-editorial-normalization-provenance": "source_provenance",
+    "c1323i5-lawful-defensive-purpose-and-target": "substantive_model",
+    "c1323i6-original-distinct-references": "combined",
+    "c1323i6-revised-supplied-reference-restrictions": "declaration_mapping",
+    "c1324p1-committed-delict-and-response-options": "combined",
+    "c1324p1i2-causal-reason-loss-version-restrictions": "combined",
+    "c1324p1i3-grave-passion-qualifiers": "combined",
+    "c1324p1i5-qualified-pressure-and-excluded-act": "combined",
+    "c1324p1i6-lawful-purpose-and-moderation": "combined",
+    "c1324p1i7-same-provoker-target": "combined",
+    "c1324p1i8-referent-items4-or5": "combined",
+    "c1324p2-judge-permission-not-exercise": "combined",
+    "c1324p3-1983-exclusion-not-binding": "combined",
+    "c1324p3-2021-derived-exclusion-purpose-permission": "combined",
+    "c1325-1983-independent-exclusion-candidates": "substantive_model",
+    "c1326p1-judge-offense-prescribed-penalty-context": "combined",
+    "c1326p1-2021-context-duty-severity-comparison": "combined",
+    "c1326p1i1-explicit-disposition-and-prudent-inference": "declaration_mapping",
+    "c1326p1i2-separate-authority-abuse-and-dignity": "combined",
+    "c1326p1i3-culpable-penalty-and-event-foresight": "combined",
+    "c1326p1i3-editorial-punctuation-provenance": "source_provenance"
+  },
+  "repair_group_count": 24,
+  "repair_group_kinds": {
+    "substantive_model": 3,
+    "declaration_mapping": 3,
+    "combined": 16,
+    "source_provenance": 2
+  },
+  "unresolved": 12,
+  "builds": [
+    "lake build CanonLaw.Stage4.PenalLaw CanonLaw.BookVII.ProceduralRules"
+  ],
+  "regression": "Batch001.lean recompiled with adapted original c1323 aggregate; all Batch002.lean checkpoints compiled, latest cumulative fixture successful.",
+  "inventory_regeneration": "python tools/book6_1983_witnesses.py and python tools/stage4_book6_coverage.py; 201 original, 261 revised, all 462 structurally mapped and 594 substantive mapped theorems under the existing source-relative mathematical gate; two original witnesses are explicitly qualified editorial normalizations.",
+  "pytest": [
+    {
+      "command": "python -m pytest -q tests/test_stage4_book6_inventory.py tests/test_stage4_source_omission_cases.py tests/test_stage4_book7_inventory.py",
+      "passed": 33
+    }
+  ],
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 2,
+    "count": 50,
+    "modules": [
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 1600,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 2343.816459,
+  "provisions_per_hour_observed": 75.26186588657282,
+  "remaining_hours_at_observed_rate": 15.25340870142857,
+  "limitations": "Historical and revised comparisons are separate per witness. Shared repairs are deduplicated; two of the repair groups correct source provenance only. Structural or kernel verification does not certify canonical interpretation, source authority, or legal applicability. Twelve unresolved assessments remain; c1323 i4 original wording is disputed, c1326 p1i3 original punctuation is editorially normalized with no detected semantic effect and graded MINOR."
+}

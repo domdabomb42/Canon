@@ -1,0 +1,1228 @@
+CanonLaw.Stage4.Adoption.AdoptionCase : Type
+'CanonLaw.Stage4.Adoption.AdoptionCase' does not depend on any axioms
+CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110 (c : CanonLaw.Stage4.Adoption.AdoptionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110' does not depend on any axioms
+CanonLaw.Stage4.Adoption.actual_adopter_participated_in_civil_act (c : CanonLaw.Stage4.Adoption.AdoptionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (status : CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110 c p) :
+  c.facts.facts.participant c.adoption.id (CanonLaw.Ontology.SubjectId.physical p)
+    CanonLaw.Ontology.ParticipantRole.actor
+'CanonLaw.Stage4.Adoption.actual_adopter_participated_in_civil_act' does not depend on any axioms
+CanonLaw.Stage4.Adoption.adoption_without_civil_compliance_does_not_use_canon110
+  (c : CanonLaw.Stage4.Adoption.AdoptionCase)
+  (noncompliant : ¬c.compliesWithCivilAdoptionLaw c.adoption.id c.jurisdiction)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : ¬CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110 c p
+'CanonLaw.Stage4.Adoption.adoption_without_civil_compliance_does_not_use_canon110' does not depend on any axioms
+CanonLaw.Stage4.Adoption.compliant_adoption_establishes_child_status_for_every_adopter
+  (c : CanonLaw.Stage4.Adoption.AdoptionCase)
+  (civilCompliance : c.compliesWithCivilAdoptionLaw c.adoption.id c.jurisdiction)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : p ∈ c.adopters → CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110 c p
+'CanonLaw.Stage4.Adoption.compliant_adoption_establishes_child_status_for_every_adopter' does not depend on any axioms
+CanonLaw.Stage4.Adoption.unlisted_person_is_not_canon110_adopter (c : CanonLaw.Stage4.Adoption.AdoptionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (unlisted : ¬p ∈ c.adopters) :
+  ¬CanonLaw.Stage4.Adoption.ConsideredChildOfByCanon110 c p
+'CanonLaw.Stage4.Adoption.unlisted_person_is_not_canon110_adopter' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase : Type
+'CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1
+  (c : CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase) :
+  CanonLaw.Stage4.AscriptionPrescription.ChurchId → Prop
+'CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2
+  (c : CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase) :
+  CanonLaw.Stage4.AscriptionPrescription.ChurchId → Prop
+'CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin
+  (c : CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase) : Prop
+'CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.BaptismChoicePermittedByCanon111p3 (baptismCandidate : Prop)
+  (age : CanonLaw.Ontology.Age) (chosen latinChurch : CanonLaw.Stage4.AscriptionPrescription.ChurchId)
+  (isOtherSuiIurisChurch : CanonLaw.Stage4.AscriptionPrescription.ChurchId → Prop) : Prop
+'CanonLaw.Stage4.BaptismalAscription.BaptismChoicePermittedByCanon111p3' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase : Type
+'CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase : Type
+'CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.absent_parental_agreement_selects_fathers_church
+  (c : CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase) (fatherCatholic : c.isCatholic c.father)
+  (motherCatholic : c.isCatholic c.mother)
+  (noAgreement : ¬c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c c.base.fatherChurch
+'CanonLaw.Stage4.BaptismalAscription.absent_parental_agreement_selects_fathers_church' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.both_latin_parents_ascribe_baptized_child_to_latin_church
+  (c : CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase) (fatherCatholic : c.isCatholic c.father)
+  (motherCatholic : c.isCatholic c.mother) (father : c.base.fatherChurch = c.latinChurch)
+  (mother : c.base.motherChurch = c.latinChurch) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c c.latinChurch
+'CanonLaw.Stage4.BaptismalAscription.both_latin_parents_ascribe_baptized_child_to_latin_church' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.canon111p1_de_concordia_2016_parental_conditions_determine_ascription
+  (c : CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase) (fatherCatholic : c.isCatholic c.father)
+  (motherCatholic : c.isCatholic c.mother)
+  (conditions :
+    c.base.fatherChurch = c.latinChurch ∧ c.base.motherChurch = c.latinChurch ∨
+      (c.base.fatherChurch ≠ c.latinChurch ∨ c.base.motherChurch ≠ c.latinChurch) ∧
+          c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch ∨
+        ¬c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c c.latinChurch ∨
+    CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c c.base.fatherChurch
+'CanonLaw.Stage4.BaptismalAscription.canon111p1_de_concordia_2016_parental_conditions_determine_ascription' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.canon111p1_requires_both_catholic_parents
+  (c : CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase)
+  (church : CanonLaw.Stage4.AscriptionPrescription.ChurchId)
+  (ascribed : CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c church) :
+  c.isCatholic c.father ∧ c.isCatholic c.mother
+'CanonLaw.Stage4.BaptismalAscription.canon111p1_requires_both_catholic_parents' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.canon111p2_sole_parent_excludes_canon111p1
+  (c : CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase)
+  (church otherChurch : CanonLaw.Stage4.AscriptionPrescription.ChurchId)
+  (ascribed : CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2 c church) :
+  ¬CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1 c.baptism otherChurch
+'CanonLaw.Stage4.BaptismalAscription.canon111p2_sole_parent_excludes_canon111p1' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.canon111p3_ascription_requires_received_baptism_and_free_choice
+  (c : CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase)
+  (_ascribed : CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin c) :
+  c.baptismOf c.base.event.id c.base.person ∧
+    c.freelyChoosesForBaptism c.choiceAct c.base.event.id c.base.person c.chosen
+'CanonLaw.Stage4.BaptismalAscription.canon111p3_ascription_requires_received_baptism_and_free_choice' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.canon111p3_candidate_can_choose_latin_before_baptism (baptismCandidate : Prop)
+  (age : CanonLaw.Ontology.Age) (latinChurch : CanonLaw.Stage4.AscriptionPrescription.ChurchId)
+  (isOtherSuiIurisChurch : CanonLaw.Stage4.AscriptionPrescription.ChurchId → Prop) (candidate : baptismCandidate)
+  (fourteen : 14 ≤ age.completedYears) :
+  CanonLaw.Stage4.BaptismalAscription.BaptismChoicePermittedByCanon111p3 baptismCandidate age latinChurch latinChurch
+    isOtherSuiIurisChurch
+'CanonLaw.Stage4.BaptismalAscription.canon111p3_candidate_can_choose_latin_before_baptism' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.fourteenth_birthday_allows_identified_choice
+  (c : CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase) (fourteen : 14 ≤ c.age.completedYears) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin c
+'CanonLaw.Stage4.BaptismalAscription.fourteenth_birthday_allows_identified_choice' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.neither_catholic_parent_has_no_canon111p2_route
+  (c : CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase) (fatherNot : ¬c.baptism.isCatholic c.baptism.father)
+  (motherNot : ¬c.baptism.isCatholic c.baptism.mother) (church : CanonLaw.Stage4.AscriptionPrescription.ChurchId) :
+  ¬CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2 c church
+'CanonLaw.Stage4.BaptismalAscription.neither_catholic_parent_has_no_canon111p2_route' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.sole_catholic_father_ascribes_child_to_fathers_church
+  (c : CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase) (father : c.baptism.isCatholic c.baptism.father)
+  (motherNot : ¬c.baptism.isCatholic c.baptism.mother) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2 c c.baptism.base.fatherChurch
+'CanonLaw.Stage4.BaptismalAscription.sole_catholic_father_ascribes_child_to_fathers_church' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.sole_catholic_mother_ascribes_child_to_mothers_church
+  (c : CanonLaw.Stage4.BaptismalAscription.SoleCatholicParentCase) (mother : c.baptism.isCatholic c.baptism.mother)
+  (fatherNot : ¬c.baptism.isCatholic c.baptism.father) :
+  CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2 c c.baptism.base.motherChurch
+'CanonLaw.Stage4.BaptismalAscription.sole_catholic_mother_ascribes_child_to_mothers_church' does not depend on any axioms
+CanonLaw.Stage4.BaptismalAscription.thirteen_completed_years_do_not_meet_choice_route
+  (c : CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase) (under : c.age.completedYears < 14) :
+  ¬CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin c
+'CanonLaw.Stage4.BaptismalAscription.thirteen_completed_years_do_not_meet_choice_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.ApostolicPermissionRoute
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.ApostolicPermissionRoute' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.ApplicableRescriptByCanon112p3
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) (act : CanonLaw.Ontology.ActId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.ApplicableRescriptByCanon112p3' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterCompliantByCanon112p3Latin
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterCompliantByCanon112p3Latin' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterDutyByCanon112p3Latin
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterDutyByCanon112p3Latin' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase : Type
+'CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.DeclarationGroundByCanon112
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase)
+  (d : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence c.transfer) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.DeclarationGroundByCanon112' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) : CanonLaw.Ontology.Instant → Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.IdentifiedRouteByCanon112p1
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.IdentifiedRouteByCanon112p1' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (now : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnToLatinAfterMarriageByCanon112n2
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (now : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnToLatinAfterMarriageByCanon112n2' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.MixedMarriageChildRoute
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.MixedMarriageChildRoute' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.OrdinaryDeclarationFormByCanon112p3
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase)
+  (d : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence c.transfer) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.OrdinaryDeclarationFormByCanon112p3' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.ReturnGroundByCanon112
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.ReturnGroundByCanon112' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (spouse : CanonLaw.Ontology.PhysicalPersonId)
+  (marriage : CanonLaw.Ontology.EventId) (act : CanonLaw.Ontology.ActId) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.apostolicPermission
+  {c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase} :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.ApostolicPermissionRoute c →
+    CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.apostolicPermission' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent
+  {c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase} :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferredParentChildRoute c →
+    CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild
+  {c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase} :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.MixedMarriageChildRoute c →
+    CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.spouseDeclaration
+  {c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase} (spouse : CanonLaw.Ontology.PhysicalPersonId)
+  (marriage : CanonLaw.Ontology.EventId) (act : CanonLaw.Ontology.ActId) (time : CanonLaw.Ontology.Instant) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute c spouse marriage act time →
+    CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.spouseDeclaration' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase : Type
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence
+  (transfer : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Type
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferGroundByCanon112
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferGroundByCanon112' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.TransferredParentChildRoute
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.TransferredParentChildRoute' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.UnderFourteenAtGround
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) : Prop
+'CanonLaw.Stage4.ChurchAscriptionTransfer.UnderFourteenAtGround' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.apostolic_permission_identifies_person_and_target_church
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (act : CanonLaw.Ontology.ActId)
+  (selected : c.apostolicPermission = some act) (permission : c.permissionFor act c.person c.targetChurch)
+  (see : c.permissionFromSee act c.apostolicSee) (obtained : c.obtainedPermissionBy act c.person c.groundAt) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.apostolic_permission_identifies_person_and_target_church' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.canon112p1_transfer_iff_identified_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c ↔
+    CanonLaw.Stage4.ChurchAscriptionTransfer.IdentifiedRouteByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.canon112p1_transfer_iff_identified_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.child_of_transferred_parent_supplies_transfer_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase)
+  (route : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferredParentChildRoute c) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.child_of_transferred_parent_supplies_transfer_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.child_under_fourteen_cannot_use_fourteen_year_return_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (now : CanonLaw.Ontology.Instant)
+  (under : ∀ (age : CanonLaw.Ontology.Age), c.facts.ageAt c.person now = some age → age.completedYears < 14) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3 c now
+'CanonLaw.Stage4.ChurchAscriptionTransfer.child_under_fourteen_cannot_use_fourteen_year_return_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.identified_under_fourteen_child_of_transferred_parent_has_transfer_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (age : CanonLaw.Ontology.Age)
+  (parent : CanonLaw.Ontology.PhysicalPersonId) (recorded : c.facts.ageAt c.person c.groundAt = some age)
+  (underFourteen : age.completedYears < 14) (parentOf : c.parentOf parent c.person)
+  (parentRoute : c.parentTransferUnder112n1Or2 parent c.targetChurch c.groundAt) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.identified_under_fourteen_child_of_transferred_parent_has_transfer_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.identified_under_fourteen_mixed_marriage_child_has_transfer_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (age : CanonLaw.Ontology.Age)
+  (parent spouse : CanonLaw.Ontology.PhysicalPersonId) (marriage : CanonLaw.Ontology.EventId)
+  (recorded : c.facts.ageAt c.person c.groundAt = some age) (underFourteen : age.completedYears < 14)
+  (parentOf : c.parentOf parent c.person) (distinct : parent ≠ spouse)
+  (marriageOf : c.marriageOf marriage parent spouse) (mixed : c.mixedMarriage marriage)
+  (ongoing : c.marriageConcludedOrOngoingAt marriage c.groundAt) (catholic : c.catholicParty parent)
+  (parentTransferred : c.parentLegitimatelyTransferred parent c.targetChurch c.groundAt) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.identified_under_fourteen_mixed_marriage_child_has_transfer_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase)
+  (practice : c.sacramentalPracticeIn c.person c.targetChurch c.groundAt) (noPermission : c.apostolicPermission = none)
+  (noDeclaration : c.marriageDeclaration = none) (noAge : c.facts.ageAt c.person c.groundAt = none) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer' depends on axioms: [propext]
+CanonLaw.Stage4.ChurchAscriptionTransfer.mixed_marriage_child_of_transferred_catholic_parent_supplies_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase)
+  (route : CanonLaw.Stage4.ChurchAscriptionTransfer.MixedMarriageChildRoute c) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.mixed_marriage_child_of_transferred_catholic_parent_supplies_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.one_witness_does_not_meet_ordinary_declaration_form
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase)
+  (d : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence c.transfer)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (one : d.witnesses = [p]) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.OrdinaryDeclarationFormByCanon112p3 c d
+'CanonLaw.Stage4.ChurchAscriptionTransfer.one_witness_does_not_meet_ordinary_declaration_form' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.ordinary_declared_transfer_takes_effect_at_declaration
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase)
+  (d : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence c.transfer)
+  (form : CanonLaw.Stage4.ChurchAscriptionTransfer.OrdinaryDeclarationFormByCanon112p3 c d)
+  (noApplicable : ¬∃ act time, CanonLaw.Stage4.ChurchAscriptionTransfer.ApplicableRescriptByCanon112p3 c act time) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin c d.declaredAt
+'CanonLaw.Stage4.ChurchAscriptionTransfer.ordinary_declared_transfer_takes_effect_at_declaration' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.practice_alone_does_not_supply_transfer_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase)
+  (_practice : c.sacramentalPracticeIn c.person c.targetChurch c.groundAt) (noPermission : c.apostolicPermission = none)
+  (noMarriageDeclaration : c.marriageDeclaration = none)
+  (noChildGround : ¬CanonLaw.Stage4.ChurchAscriptionTransfer.UnderFourteenAtGround c) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.practice_alone_does_not_supply_transfer_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.practice_without_any_legal_ground_does_not_have_effect
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) (time : CanonLaw.Ontology.Instant)
+  (_practice : c.transfer.sacramentalPracticeIn c.transfer.person c.transfer.targetChurch c.transfer.groundAt)
+  (noGround : ¬CanonLaw.Stage4.ChurchAscriptionTransfer.TransferGroundByCanon112 c) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin c time
+'CanonLaw.Stage4.ChurchAscriptionTransfer.practice_without_any_legal_ground_does_not_have_effect' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_during_marriage_supplies_transfer_route
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (spouse : CanonLaw.Ontology.PhysicalPersonId)
+  (marriage : CanonLaw.Ontology.EventId) (act : CanonLaw.Ontology.ActId) (time : CanonLaw.Ontology.Instant)
+  (route : CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute c spouse marriage act time) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1 c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_during_marriage_supplies_transfer_route' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_must_target_spouses_church
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.ChurchTransferCase) (spouse : CanonLaw.Ontology.PhysicalPersonId)
+  (marriage : CanonLaw.Ontology.EventId) (act : CanonLaw.Ontology.ActId) (time : CanonLaw.Ontology.Instant)
+  (different : ¬c.ascribedAt spouse c.targetChurch time) :
+  ¬CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute c spouse marriage act time
+'CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_must_target_spouses_church' does not depend on any axioms
+CanonLaw.Stage4.ChurchAscriptionTransfer.unrecorded_effective_transfer_violates_register_duty
+  (c : CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase) (time : CanonLaw.Ontology.Instant)
+  (effect : CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin c time)
+  (unrecorded : ¬c.enteredInBaptismRegister c.transfer.person c.transfer.baptism c.transfer.targetChurch time) :
+  CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterDutyByCanon112p3Latin c ∧
+    ¬CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterCompliantByCanon112p3Latin c
+'CanonLaw.Stage4.ChurchAscriptionTransfer.unrecorded_effective_transfer_violates_register_duty' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.AffairBallot : Type
+'CanonLaw.Stage4.CollegialVoting.AffairBallot' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.BetterRank (c : CanonLaw.Stage4.CollegialVoting.ElectionCase)
+  (a b : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.CollegialVoting.BetterRank' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.CollegialMeeting : Type
+'CanonLaw.Stage4.CollegialVoting.CollegialMeeting' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2 (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase) : Bool → Prop
+'CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies (m : CanonLaw.Stage4.CollegialVoting.CollegialMeeting) : Prop
+'CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 (c : CanonLaw.Stage4.CollegialVoting.ElectionCase) :
+  CanonLaw.Ontology.PhysicalPersonId → Prop
+'CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.ElectionBallot (meeting : CanonLaw.Stage4.CollegialVoting.CollegialMeeting)
+  (candidates : List CanonLaw.Ontology.PhysicalPersonId) : Type
+'CanonLaw.Stage4.CollegialVoting.ElectionBallot' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.ElectionBallot.votesFor {m : CanonLaw.Stage4.CollegialVoting.CollegialMeeting}
+  {candidates : List CanonLaw.Ontology.PhysicalPersonId}
+  (b : CanonLaw.Stage4.CollegialVoting.ElectionBallot m candidates) (candidate : CanonLaw.Ontology.PhysicalPersonId) :
+  Nat
+'CanonLaw.Stage4.CollegialVoting.ElectionBallot.votesFor' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.ElectionCase : Type
+'CanonLaw.Stage4.CollegialVoting.ElectionCase' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority (votes electorate : Nat) : Prop
+'CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.Indecisive (c : CanonLaw.Stage4.CollegialVoting.ElectionCase)
+  (ballot : CanonLaw.Stage4.CollegialVoting.ElectionBallot c.meeting c.candidates) : Prop
+'CanonLaw.Stage4.CollegialVoting.Indecisive' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.MayBreakTieByCanon119n2 (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase) : Prop
+'CanonLaw.Stage4.CollegialVoting.MayBreakTieByCanon119n2' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.OtherAffairCase : Type
+'CanonLaw.Stage4.CollegialVoting.OtherAffairCase' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 (m : CanonLaw.Stage4.CollegialVoting.CollegialMeeting) : Prop
+'CanonLaw.Stage4.CollegialVoting.QuorumByCanon119' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.TopTwoAfterTwoBallots (c : CanonLaw.Stage4.CollegialVoting.ElectionCase)
+  (a b : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.CollegialVoting.TopTwoAfterTwoBallots' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.TwoEqualBallots (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase) : Prop
+'CanonLaw.Stage4.CollegialVoting.TwoEqualBallots' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.exactly_half_present_is_not_canon119_quorum
+  (m : CanonLaw.Stage4.CollegialVoting.CollegialMeeting) (half : 2 * m.present.length = m.membersToConvoke.length) :
+  ¬CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 m
+'CanonLaw.Stage4.CollegialVoting.exactly_half_present_is_not_canon119_quorum' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.first_ballot_absolute_majority_elects_candidate
+  (c : CanonLaw.Stage4.CollegialVoting.ElectionCase) (winner : CanonLaw.Ontology.PhysicalPersonId)
+  (default : CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies c.meeting)
+  (quorum : CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting) (candidate : winner ∈ c.candidates)
+  (majority : CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority (c.first.votesFor winner) c.meeting.present.length) :
+  CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 c winner
+'CanonLaw.Stage4.CollegialVoting.first_ballot_absolute_majority_elects_candidate' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.identified_contrary_rule_blocks_canon119_default
+  (m : CanonLaw.Stage4.CollegialVoting.CollegialMeeting) (witness : CanonLaw.Ontology.WitnessId)
+  (applicable : m.applicableLawOrStatute witness m.college m.collegialAct)
+  (changes : m.explicitlyChangesVotingRule witness m.college m.collegialAct) :
+  ¬CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies m
+'CanonLaw.Stage4.CollegialVoting.identified_contrary_rule_blocks_canon119_default' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.majority_of_present_with_quorum_approves_affair
+  (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase)
+  (default : CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies c.meeting)
+  (quorum : CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting)
+  (yesMajority : CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority c.first.yesVotes.length c.meeting.present.length) :
+  CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2 c true
+'CanonLaw.Stage4.CollegialVoting.majority_of_present_with_quorum_approves_affair' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_all_canon119_election_routes
+  (c : CanonLaw.Stage4.CollegialVoting.ElectionCase)
+  (noQuorum : ¬CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting)
+  (candidate : CanonLaw.Ontology.PhysicalPersonId) : ¬CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 c candidate
+'CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_all_canon119_election_routes' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_canon119_affair_decision
+  (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase)
+  (noQuorum : ¬CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting) (outcome : Bool) :
+  ¬CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2 c outcome
+'CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_canon119_affair_decision' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.third_ballot_tie_elects_older_finalist
+  (c : CanonLaw.Stage4.CollegialVoting.ElectionCase) (older younger : CanonLaw.Ontology.PhysicalPersonId)
+  (default : CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies c.meeting)
+  (quorum : CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting)
+  (firstIndecisive : CanonLaw.Stage4.CollegialVoting.Indecisive c c.first)
+  (secondIndecisive : CanonLaw.Stage4.CollegialVoting.Indecisive c c.second)
+  (secondHeld : c.scrutinyHeld c.eventId 2 c.second.votes) (thirdHeld : c.scrutinyHeld c.eventId 3 c.third.votes)
+  (finalists : CanonLaw.Stage4.CollegialVoting.TopTwoAfterTwoBallots c older younger)
+  (tied : c.third.votesFor older = c.third.votesFor younger) (olderBirth : c.bornAt older (c.birthInstant older))
+  (youngerBirth : c.bornAt younger (c.birthInstant younger))
+  (olderByBirth : (c.birthInstant older).tick < (c.birthInstant younger).tick) :
+  CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 c older
+'CanonLaw.Stage4.CollegialVoting.third_ballot_tie_elects_older_finalist' does not depend on any axioms
+CanonLaw.Stage4.CollegialVoting.two_equal_ballots_allow_chair_to_break_tie
+  (c : CanonLaw.Stage4.CollegialVoting.OtherAffairCase)
+  (default : CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies c.meeting)
+  (quorum : CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.meeting)
+  (tied : CanonLaw.Stage4.CollegialVoting.TwoEqualBallots c)
+  (presides : c.presidesOver c.meeting.chair c.meeting.college c.meeting.collegialAct)
+  (linked : c.tieBreakFor c.chairTieBreak c.meeting.collegialAct)
+  (chairYes : c.chairVotesYes c.chairTieBreak c.meeting.chair) :
+  CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2 c true
+'CanonLaw.Stage4.CollegialVoting.two_equal_ballots_allow_chair_to_break_tie' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) : Prop
+'CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon103Domicile (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) :
+  Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon103Domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) :
+  Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) :
+  Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes
+  (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) : Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon105OwnDomicileGround (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) : Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon105OwnDomicileGround' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon105OwnQuasiDomicileGround
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) : Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon105OwnQuasiDomicileGround' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.Canon106LossGround (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel)
+  (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind) : Prop
+'CanonLaw.Stage4.DomicileDerivation.Canon106LossGround' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel : Type
+'CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.DepartureModel : Type
+'CanonLaw.Stage4.DomicileDerivation.DepartureModel' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104 (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) :
+  Prop
+'CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.HomeKind : Type
+'CanonLaw.Stage4.DomicileDerivation.HomeKind' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106 (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) :
+  CanonLaw.Stage4.DomicileDerivation.HomeKind → Prop
+'CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.IndependentHomeByCanon105 (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) :
+  CanonLaw.Stage4.DomicileDerivation.HomeKind → Prop
+'CanonLaw.Stage4.DomicileDerivation.IndependentHomeByCanon105' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (place : CanonLaw.Ontology.TerritoryId) : Prop
+'CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105.otherCare
+  {m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {kind : CanonLaw.Stage4.DomicileDerivation.HomeKind} {place : CanonLaw.Ontology.TerritoryId}
+  (guardian : CanonLaw.Ontology.PhysicalPersonId) :
+  guardian ≠ p →
+    m.legitimateCareOtherThanMinority p guardian m.age.instant →
+      kind.held m.homes guardian place m.age.instant →
+        CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 m p kind place
+'CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105.otherCare' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104 (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.NoParochialHomeAnywhere
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.DomicileDerivation.NoParochialHomeAnywhere' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel : Type
+'CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (t : CanonLaw.Ontology.Instant) : CanonLaw.Ontology.OfficeId → Prop
+'CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientDiocesanResidence
+  {m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {t : CanonLaw.Ontology.Instant} (diocese : CanonLaw.Ontology.TerritoryId) :
+  CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t →
+    m.currentlyResidesInDiocese p diocese t →
+      m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
+        CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+'CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientDiocesanResidence' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientResidence
+  {m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {t : CanonLaw.Ontology.Instant} (diocese parish : CanonLaw.Ontology.TerritoryId) :
+  CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t →
+    m.map.parishOf parish diocese →
+      m.currentlyResidesInParish p parish t →
+        m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
+          CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+'CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientResidence' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (t : CanonLaw.Ontology.Instant) : CanonLaw.Ontology.OfficeId → Prop
+'CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.diocesanOnlyResidence
+  {m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {t : CanonLaw.Ontology.Instant} (diocese parish : CanonLaw.Ontology.TerritoryId) :
+  CanonLaw.Stage4.PersonsAndDomicile.diocesanOnlyHome m.map m.facts p diocese t →
+    m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
+      CanonLaw.Stage4.DomicileDerivation.NoParochialHomeAnywhere m p t →
+        m.currentlyResidesInParish p parish t →
+          m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
+            CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish)
+'CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.diocesanOnlyResidence' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.transientResidence
+  {m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {t : CanonLaw.Ontology.Instant} (parish : CanonLaw.Ontology.TerritoryId) :
+  CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t →
+    m.currentlyResidesInParish p parish t →
+      m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
+        CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish)
+'CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.transientResidence' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel : Type
+'CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase : Type
+'CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.attached_religious_member_acquires_canon103_domicile
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (community house : CanonLaw.Ontology.InstitutionId) (place : CanonLaw.Ontology.TerritoryId)
+  (t : CanonLaw.Ontology.Instant)
+  (kind :
+    m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.religiousInstitute ∨
+      m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.societyOfApostolicLife)
+  (member : m.memberOf p community t) (attached : m.attachedTo p house t) (belongs : m.houseOf community house)
+  (located : m.houseLocatedAt house place t) : CanonLaw.Stage4.DomicileDerivation.Canon103Domicile m p place t
+'CanonLaw.Stage4.DomicileDerivation.attached_religious_member_acquires_canon103_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.canon103_quasi_domicile_agrees_with_canon102_ground
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (home : CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile m p place t) :
+  CanonLaw.Stage4.PersonsAndDomicile.quasiAcquisitionGround m.acquisition.facts p place t ∧
+    CanonLaw.Stage4.PersonsAndDomicile.temporaryResidentAt m.acquisition.facts p place t
+'CanonLaw.Stage4.DomicileDerivation.canon103_quasi_domicile_agrees_with_canon102_ground' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.canon105_inheritance_prevents_canon106_loss
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (inherited : CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 c.custodial c.person kind c.place) :
+  ¬CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106 c kind
+'CanonLaw.Stage4.DomicileDerivation.canon105_inheritance_prevents_canon106_loss' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.canon106_ground_produces_legal_loss
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (ground : CanonLaw.Stage4.DomicileDerivation.Canon106LossGround c kind) :
+  CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106 c kind
+'CanonLaw.Stage4.DomicileDerivation.canon106_ground_produces_legal_loss' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.canon106_legal_loss_matches_later_state
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (lost : CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106 c kind)
+  (notReacquired : ¬c.reacquiredBetween kind c.person c.place c.departure.occurredAt c.later) :
+  ¬kind.held c.after c.person c.place c.later
+'CanonLaw.Stage4.DomicileDerivation.canon106_legal_loss_matches_later_state' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.common_home_duty_does_not_create_a_factual_home
+  (p q : CanonLaw.Ontology.PhysicalPersonId) (different : p ≠ q) (t : CanonLaw.Ontology.Instant) :
+  ∃ c,
+    CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty c ∧
+      ¬CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome c
+'CanonLaw.Stage4.DomicileDerivation.common_home_duty_does_not_create_a_factual_home' depends on axioms: [propext]
+CanonLaw.Stage4.DomicileDerivation.departure_alone_does_not_meet_canon106_ground
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (noIntent : ¬c.intendsNotToReturn c.person c.place c.departure.id) :
+  ¬CanonLaw.Stage4.DomicileDerivation.Canon106LossGround c kind
+'CanonLaw.Stage4.DomicileDerivation.departure_alone_does_not_meet_canon106_ground' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.departure_with_nonreturn_intent_loses_domicile
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel)
+  (home : c.before.domicile c.person c.place c.departure.occurredAt)
+  (intent : c.intendsNotToReturn c.person c.place c.departure.id)
+  (noDerivative : ¬c.derivativeHomePreservedBy105 CanonLaw.Stage4.DomicileDerivation.HomeKind.domicile c.person c.place)
+  (notReacquired :
+    ¬c.reacquiredBetween CanonLaw.Stage4.DomicileDerivation.HomeKind.domicile c.person c.place c.departure.occurredAt
+        c.later) :
+  ¬c.after.domicile c.person c.place c.later
+'CanonLaw.Stage4.DomicileDerivation.departure_with_nonreturn_intent_loses_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.departure_with_nonreturn_intent_loses_quasi_domicile
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel)
+  (home : c.before.quasiDomicile c.person c.place c.departure.occurredAt)
+  (intent : c.intendsNotToReturn c.person c.place c.departure.id)
+  (noDerivative :
+    ¬c.derivativeHomePreservedBy105 CanonLaw.Stage4.DomicileDerivation.HomeKind.quasiDomicile c.person c.place)
+  (notReacquired :
+    ¬c.reacquiredBetween CanonLaw.Stage4.DomicileDerivation.HomeKind.quasiDomicile c.person c.place
+        c.departure.occurredAt c.later) :
+  ¬c.after.quasiDomicile c.person c.place c.later
+'CanonLaw.Stage4.DomicileDerivation.departure_with_nonreturn_intent_loses_quasi_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.derivative_home_blocks_canon106_ground
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (derivative : c.derivativeHomePreservedBy105 kind c.person c.place) :
+  ¬CanonLaw.Stage4.DomicileDerivation.Canon106LossGround c kind
+'CanonLaw.Stage4.DomicileDerivation.derivative_home_blocks_canon106_ground' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.diocesan_only_home_uses_actual_parish_for_pastor
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (parish diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (onlyDiocesan : CanonLaw.Stage4.PersonsAndDomicile.diocesanOnlyHome m.map m.facts p diocese t)
+  (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t)
+  (noParishHome : CanonLaw.Stage4.DomicileDerivation.NoParochialHomeAnywhere m p t)
+  (present : m.currentlyResidesInParish p parish t)
+  (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t) :
+  CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+    ¬CanonLaw.Stage4.PersonsAndDomicile.parochialHome m.facts p parish t
+'CanonLaw.Stage4.DomicileDerivation.diocesan_only_home_uses_actual_parish_for_pastor' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.emancipated_minor_with_canon102_ground_can_have_own_home
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+  (emancipated : m.emancipatedUnderCivilLaw p m.age.instant)
+  (scope : m.recognizedEcclesiasticalTerritory place m.age.instant)
+  (ground : CanonLaw.Stage4.PersonsAndDomicile.domicileAcquisitionGround m.homes p place m.age.instant) :
+  CanonLaw.Stage4.DomicileDerivation.Canon105OwnDomicileGround m p place
+'CanonLaw.Stage4.DomicileDerivation.emancipated_minor_with_canon102_ground_can_have_own_home' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.infant_cannot_use_canon105_own_quasi_route
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (infant : CanonLaw.Stage4.Pilot97.infantByAge m.age p) :
+  ¬CanonLaw.Stage4.DomicileDerivation.Canon105OwnQuasiDomicileGround m p place
+'CanonLaw.Stage4.DomicileDerivation.infant_cannot_use_canon105_own_quasi_route' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.institute_member_has_house_domicile
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (community house : CanonLaw.Ontology.InstitutionId) (place : CanonLaw.Ontology.TerritoryId)
+  (t : CanonLaw.Ontology.Instant)
+  (kind : m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.religiousInstitute)
+  (member : m.memberOf p community t) (attached : m.attachedTo p house t) (belongs : m.houseOf community house)
+  (located : m.houseLocatedAt house place t) :
+  CanonLaw.Stage4.PersonsAndDomicile.residentAt m.acquisition.facts p place t
+'CanonLaw.Stage4.DomicileDerivation.institute_member_has_house_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.just_cause_relaxes_common_home_duty
+  (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) (cause : c.otherJustCause) :
+  CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes c ∧
+    ¬CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty c
+'CanonLaw.Stage4.DomicileDerivation.just_cause_relaxes_common_home_duty' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.legitimate_other_care_inherits_both_home_kinds
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p guardian : CanonLaw.Ontology.PhysicalPersonId)
+  (domicilePlace quasiPlace : CanonLaw.Ontology.TerritoryId) (otherPerson : guardian ≠ p)
+  (care : m.legitimateCareOtherThanMinority p guardian m.age.instant)
+  (domicile : m.homes.domicile guardian domicilePlace m.age.instant)
+  (quasi : m.homes.quasiDomicile guardian quasiPlace m.age.instant) :
+  CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 m p CanonLaw.Stage4.DomicileDerivation.HomeKind.domicile
+      domicilePlace ∧
+    CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 m p
+      CanonLaw.Stage4.DomicileDerivation.HomeKind.quasiDomicile quasiPlace
+'CanonLaw.Stage4.DomicileDerivation.legitimate_other_care_inherits_both_home_kinds' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.minor_inherits_domicile_of_authority
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p authority : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p) (other : authority ≠ p)
+  (power : m.lawfulUnderPower p authority m.age.instant) (home : m.homes.domicile authority place m.age.instant) :
+  CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 m p CanonLaw.Stage4.DomicileDerivation.HomeKind.domicile
+    place
+'CanonLaw.Stage4.DomicileDerivation.minor_inherits_domicile_of_authority' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.minor_inherits_quasi_domicile_of_authority
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p authority : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p) (other : authority ≠ p)
+  (power : m.lawfulUnderPower p authority m.age.instant) (home : m.homes.quasiDomicile authority place m.age.instant) :
+  CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105 m p
+    CanonLaw.Stage4.DomicileDerivation.HomeKind.quasiDomicile place
+'CanonLaw.Stage4.DomicileDerivation.minor_inherits_quasi_domicile_of_authority' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.no_membership_excludes_canon103_domicile
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (noMembership : ∀ (community : CanonLaw.Ontology.InstitutionId), ¬m.memberOf p community t) :
+  ¬CanonLaw.Stage4.DomicileDerivation.Canon103Domicile m p place t
+'CanonLaw.Stage4.DomicileDerivation.no_membership_excludes_canon103_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.no_membership_excludes_canon103_quasi
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (noMembership : ∀ (community : CanonLaw.Ontology.InstitutionId), ¬m.memberOf p community t) :
+  ¬CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile m p place t
+'CanonLaw.Stage4.DomicileDerivation.no_membership_excludes_canon103_quasi' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.noninfant_minor_acquires_independent_quasi_route
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId)
+  (ground : CanonLaw.Stage4.DomicileDerivation.Canon105OwnQuasiDomicileGround m p place) :
+  CanonLaw.Stage4.DomicileDerivation.IndependentHomeByCanon105 m p place
+    CanonLaw.Stage4.DomicileDerivation.HomeKind.quasiDomicile
+'CanonLaw.Stage4.DomicileDerivation.noninfant_minor_acquires_independent_quasi_route' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.noninfant_minor_with_canon102_ground_can_have_own_quasi
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+  (notInfant : ¬CanonLaw.Stage4.Pilot97.infantByAge m.age p)
+  (scope : m.recognizedEcclesiasticalTerritory place m.age.instant)
+  (ground : CanonLaw.Stage4.PersonsAndDomicile.quasiAcquisitionGround m.homes p place m.age.instant) :
+  CanonLaw.Stage4.DomicileDerivation.Canon105OwnQuasiDomicileGround m p place
+'CanonLaw.Stage4.DomicileDerivation.noninfant_minor_with_canon102_ground_can_have_own_quasi' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.nonreturn_intent_is_necessary_for_canon106_loss
+  (c : CanonLaw.Stage4.DomicileDerivation.DepartureModel) (kind : CanonLaw.Stage4.DomicileDerivation.HomeKind)
+  (noIntent : ¬c.intendsNotToReturn c.person c.place c.departure.id) :
+  ¬CanonLaw.Stage4.DomicileDerivation.HomeLostByCanon106 c kind
+'CanonLaw.Stage4.DomicileDerivation.nonreturn_intent_is_necessary_for_canon106_loss' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.parochial_home_yields_pastor_and_ordinary
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (parish diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (within : m.map.parishOf parish diocese) (home : CanonLaw.Stage4.PersonsAndDomicile.parochialHome m.facts p parish t)
+  (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t)
+  (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
+  CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+    CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+'CanonLaw.Stage4.DomicileDerivation.parochial_home_yields_pastor_and_ordinary' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.residence_in_house_with_three_month_ground_gives_quasi_domicile
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (home : CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile m p place t) :
+  CanonLaw.Stage4.PersonsAndDomicile.temporaryResidentAt m.acquisition.facts p place t
+'CanonLaw.Stage4.DomicileDerivation.residence_in_house_with_three_month_ground_gives_quasi_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.resident_member_with_three_month_ground_acquires_canon103_quasi
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (community house : CanonLaw.Ontology.InstitutionId) (place : CanonLaw.Ontology.TerritoryId)
+  (t : CanonLaw.Ontology.Instant)
+  (kind :
+    m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.religiousInstitute ∨
+      m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.societyOfApostolicLife)
+  (member : m.memberOf p community t) (isHouse : m.religiousHouse house) (located : m.houseLocatedAt house place t)
+  (scope : m.houseWithinEcclesiasticalTerritory house place t) (residence : m.residingInHouse p house t)
+  (duration : m.houseIntendsThreeMonthsUnlessCalled p house t ∨ m.houseCompletedThreeMonths p house t) :
+  CanonLaw.Stage4.DomicileDerivation.Canon103QuasiDomicile m p place t
+'CanonLaw.Stage4.DomicileDerivation.resident_member_with_three_month_ground_acquires_canon103_quasi' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.separation_relaxes_common_home_duty
+  (c : CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase) (separated : c.legitimateSeparation) :
+  CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes c ∧
+    ¬CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty c
+'CanonLaw.Stage4.DomicileDerivation.separation_relaxes_common_home_duty' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.society_member_has_house_domicile
+  (m : CanonLaw.Stage4.DomicileDerivation.ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (community house : CanonLaw.Ontology.InstitutionId) (place : CanonLaw.Ontology.TerritoryId)
+  (t : CanonLaw.Ontology.Instant)
+  (kind : m.kindOf community CanonLaw.Stage4.DomicileDerivation.ReligiousCommunityKind.societyOfApostolicLife)
+  (member : m.memberOf p community t) (attached : m.attachedTo p house t) (belongs : m.houseOf community house)
+  (located : m.houseLocatedAt house place t) :
+  CanonLaw.Stage4.PersonsAndDomicile.residentAt m.acquisition.facts p place t
+'CanonLaw.Stage4.DomicileDerivation.society_member_has_house_domicile' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.transient_current_residence_yields_local_pastor_and_ordinary
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (parish diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (transient : CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t) (within : m.map.parishOf parish diocese)
+  (present : m.currentlyResidesInParish p parish t)
+  (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t)
+  (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
+  CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+    CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+'CanonLaw.Stage4.DomicileDerivation.transient_current_residence_yields_local_pastor_and_ordinary' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.transient_diocesan_residence_yields_local_ordinary
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (transient : CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t)
+  (residence : m.currentlyResidesInDiocese p diocese t)
+  (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
+  CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+'CanonLaw.Stage4.DomicileDerivation.transient_diocesan_residence_yields_local_ordinary' does not depend on any axioms
+CanonLaw.Stage4.DomicileDerivation.unemancipated_minor_has_no_independent_canon105_domicile_route
+  (m : CanonLaw.Stage4.DomicileDerivation.CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (place : CanonLaw.Ontology.TerritoryId) (notEmancipated : ¬m.emancipatedUnderCivilLaw p m.age.instant) :
+  ¬CanonLaw.Stage4.DomicileDerivation.IndependentHomeByCanon105 m p place
+      CanonLaw.Stage4.DomicileDerivation.HomeKind.domicile
+'CanonLaw.Stage4.DomicileDerivation.unemancipated_minor_has_no_independent_canon105_domicile_route' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.AssetKind : Type
+'CanonLaw.Stage4.JuridicAggregates.AssetKind' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2 (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) :
+  Prop
+'CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.CollegialDecisionByCanon115p2
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) (decision : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.JuridicAggregates.CollegialDecisionByCanon115p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.ConstitutablePersonsAggregateByCanon115p2
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) : Prop
+'CanonLaw.Stage4.JuridicAggregates.ConstitutablePersonsAggregateByCanon115p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.DirectedFoundationByCanon115p3
+  (c : CanonLaw.Stage4.JuridicAggregates.ThingsAggregateCase) : Prop
+'CanonLaw.Stage4.JuridicAggregates.DirectedFoundationByCanon115p3' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.NoncollegialByCanon115p2
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) : Prop
+'CanonLaw.Stage4.JuridicAggregates.NoncollegialByCanon115p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase : Type
+'CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.ThingsAggregateCase : Type
+'CanonLaw.Stage4.JuridicAggregates.ThingsAggregateCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.collegial_decision_has_actual_member_participation
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) (decision : CanonLaw.Ontology.ActId)
+  (collegial : CanonLaw.Stage4.JuridicAggregates.CollegialDecisionByCanon115p2 c decision) :
+  ∃ p, p ∈ c.memberList ∧ c.decisionParticipation p decision
+'CanonLaw.Stage4.JuridicAggregates.collegial_decision_has_actual_member_participation' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.identified_person_can_direct_things_aggregate
+  (c : CanonLaw.Stage4.JuridicAggregates.ThingsAggregateCase) (director : CanonLaw.Ontology.PhysicalPersonId)
+  (listed : c.physicalDirectors = [director])
+  (lawful : c.directAccordingToLawAndStatutes (CanonLaw.Ontology.SubjectId.physical director) c.entity.identity) :
+  CanonLaw.Stage4.JuridicAggregates.DirectedFoundationByCanon115p3 c
+'CanonLaw.Stage4.JuridicAggregates.identified_person_can_direct_things_aggregate' depends on axioms: [propext]
+CanonLaw.Stage4.JuridicAggregates.juridic_entity_is_persons_or_things (e : CanonLaw.Stage4.JuridicPersons.Entity) :
+  e.kind = CanonLaw.Stage4.JuridicPersons.AggregateKind.persons ∨
+    e.kind = CanonLaw.Stage4.JuridicPersons.AggregateKind.things
+'CanonLaw.Stage4.JuridicAggregates.juridic_entity_is_persons_or_things' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.no_director_or_college_blocks_canon115_direction
+  (c : CanonLaw.Stage4.JuridicAggregates.ThingsAggregateCase) (nonePersons : c.physicalDirectors = [])
+  (noCollege : c.directingCollege = none) : ¬CanonLaw.Stage4.JuridicAggregates.DirectedFoundationByCanon115p3 c
+'CanonLaw.Stage4.JuridicAggregates.no_director_or_college_blocks_canon115_direction' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.persons_aggregate_with_two_members_cannot_be_constituted
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) (two : c.memberList.length ≤ 2) :
+  ¬CanonLaw.Stage4.JuridicAggregates.ConstitutablePersonsAggregateByCanon115p2 c
+'CanonLaw.Stage4.JuridicAggregates.persons_aggregate_with_two_members_cannot_be_constituted' does not depend on any axioms
+CanonLaw.Stage4.JuridicAggregates.unequal_decision_weights_do_not_alter_collegial_classification
+  (c : CanonLaw.Stage4.JuridicAggregates.PersonsAggregateCase) (weights : CanonLaw.Ontology.PhysicalPersonId → Nat)
+  (collegial : CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2 c) :
+  CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2
+    { entity := c.entity, personsKind := ⋯, memberList := c.memberList, distinctMembers := ⋯, membershipCoherent := ⋯,
+      countCoherent := ⋯, membersDetermineActionThroughDecisions := c.membersDetermineActionThroughDecisions,
+      governanceAccordingToLawAndStatutes := c.governanceAccordingToLawAndStatutes,
+      decisionParticipation := c.decisionParticipation, decisionWeight := weights,
+      determinesAggregateAction := c.determinesAggregateAction,
+      memberParticipationDetermines := c.memberParticipationDetermines,
+      accordingToLawAndStatutes := c.accordingToLawAndStatutes,
+      collegialAssessmentComplete := c.collegialAssessmentComplete }
+'CanonLaw.Stage4.JuridicAggregates.unequal_decision_weights_do_not_alter_collegial_classification' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.ClassifiedByCanon116p1
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase) (status : CanonLaw.Stage4.JuridicPersons.Publicity) :
+  Prop
+'CanonLaw.Stage4.JuridicPersonPublicity.ClassifiedByCanon116p1' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.CompetentIssuerForEntity
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase) (decree : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.JuridicPersonPublicity.CompetentIssuerForEntity' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase) : CanonLaw.Stage4.JuridicPersons.Publicity → Prop
+'CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.MissionCategoryByCanon116p1
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase) : CanonLaw.Stage4.JuridicPersons.Publicity → Prop
+'CanonLaw.Stage4.JuridicPersonPublicity.MissionCategoryByCanon116p1' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase : Type
+'CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase : Type
+'CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.QualifiesAsPublicByCanon116p1
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPublicity.QualifiesAsPublicByCanon116p1' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.complete_review_without_public_mission_classifies_private
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase)
+  (personality : c.hasJuridicPersonality c.entity.identity) (review : c.publicQualificationReviewComplete)
+  (notPublic : ¬CanonLaw.Stage4.JuridicPersonPublicity.QualifiesAsPublicByCanon116p1 c) :
+  CanonLaw.Stage4.JuridicPersonPublicity.ClassifiedByCanon116p1 c CanonLaw.Stage4.JuridicPersons.Publicity.privateEntity
+'CanonLaw.Stage4.JuridicPersonPublicity.complete_review_without_public_mission_classifies_private' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.private_personality_requires_express_special_decree
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase)
+  (granted :
+    CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c
+      CanonLaw.Stage4.JuridicPersons.Publicity.privateEntity) :
+  ∃ decree,
+    c.specialDecree decree c.mission.entity.identity ∧
+      c.expresslyGrants decree c.mission.entity.identity ∧
+        CanonLaw.Stage4.JuridicPersonPublicity.CompetentIssuerForEntity c decree
+'CanonLaw.Stage4.JuridicPersonPublicity.private_personality_requires_express_special_decree' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.public_juridic_person_requires_public_mission
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase)
+  (classified :
+    CanonLaw.Stage4.JuridicPersonPublicity.ClassifiedByCanon116p1 c
+      CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity) :
+  c.authorizedInNameOfChurch c.entity.identity c.properFunction ∧ c.forPublicGood c.entity.identity c.properFunction
+'CanonLaw.Stage4.JuridicPersonPublicity.public_juridic_person_requires_public_mission' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPublicity.public_personality_can_be_granted_by_law
+  (c : CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase) (law : CanonLaw.Ontology.VersionId)
+  (publicStatus :
+    CanonLaw.Stage4.JuridicPersonPublicity.MissionCategoryByCanon116p1 c.mission
+      CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity)
+  (grant : c.lawGrant law c.mission.entity.identity) (applicable : c.lawApplicable law c.mission.entity.identity) :
+  CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c
+    CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity
+'CanonLaw.Stage4.JuridicPersonPublicity.public_personality_can_be_granted_by_law' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.ActualCompetentConferralByCanon114p3
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.ActualCompetentConferralByCanon114p3' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeKind (c : CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase) :
+  Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeKind' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeQualified
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeQualified' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.ConferableByCanon114p3 (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase) :
+  Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.ConferableByCanon114p3' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.ConferralCompliantByCanon114p3
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.ConferralCompliantByCanon114p3' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.ConstitutionGroundByCanon114p1
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.ConstitutionGroundByCanon114p1' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.FormationCase : Type
+'CanonLaw.Stage4.JuridicPersonPurpose.FormationCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.HasForeseenEfficientMeans
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase) : Prop
+'CanonLaw.Stage4.JuridicPersonPurpose.HasForeseenEfficientMeans' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase : Type
+'CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.WorkKind : Type
+'CanonLaw.Stage4.JuridicPersonPurpose.WorkKind' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.WorkMode : Type
+'CanonLaw.Stage4.JuridicPersonPurpose.WorkMode' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.charitable_spiritual_or_temporal_purpose_is_named_canon114_kind
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase) (mode : CanonLaw.Stage4.JuridicPersonPurpose.WorkMode)
+  (charity : c.workKind c.purpose CanonLaw.Stage4.JuridicPersonPurpose.WorkKind.charity)
+  (modeFact : c.workMode c.purpose mode) : CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeKind c
+'CanonLaw.Stage4.JuridicPersonPurpose.charitable_spiritual_or_temporal_purpose_is_named_canon114_kind' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.mission_compatible_but_merely_individual_purpose_is_insufficient
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase)
+  (notTranscending : ¬c.transcendsIndividualPurposes c.entity.identity c.purpose) :
+  ¬CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeQualified c
+'CanonLaw.Stage4.JuridicPersonPurpose.mission_compatible_but_merely_individual_purpose_is_insufficient' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.no_foreseen_efficient_means_blocks_canon114_conferral
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase)
+  (noMeans : ¬CanonLaw.Stage4.JuridicPersonPurpose.HasForeseenEfficientMeans c.purpose) :
+  ¬CanonLaw.Stage4.JuridicPersonPurpose.ConferableByCanon114p3 c
+'CanonLaw.Stage4.JuridicPersonPurpose.no_foreseen_efficient_means_blocks_canon114_conferral' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersonPurpose.useful_purpose_and_efficient_means_pass_canon114_limit
+  (c : CanonLaw.Stage4.JuridicPersonPurpose.FormationCase)
+  (qualified : CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeQualified c.purpose)
+  (named : CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeKind c.purpose)
+  (useful : c.purpose.trulyUseful c.purpose.purpose)
+  (considered : c.purpose.allCircumstancesConsidered c.purpose.entity.identity)
+  (means : CanonLaw.Stage4.JuridicPersonPurpose.HasForeseenEfficientMeans c.purpose) :
+  CanonLaw.Stage4.JuridicPersonPurpose.ConferableByCanon114p3 c
+'CanonLaw.Stage4.JuridicPersonPurpose.useful_purpose_and_efficient_means_pass_canon114_limit' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersons.AggregateKind : Type
+'CanonLaw.Stage4.JuridicPersons.AggregateKind' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase : Type
+'CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.CompetentlyApprovedStatutes
+  (c : CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase) : Prop
+'CanonLaw.Stage4.JuridicStatuteApproval.CompetentlyApprovedStatutes' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.MayAcquirePersonalityUnderCanons116And117
+  (c : CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase) : Prop
+'CanonLaw.Stage4.JuridicStatuteApproval.MayAcquirePersonalityUnderCanons116And117' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.incompetent_approval_alone_does_not_satisfy_canon117
+  (c : CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase)
+  (noCompetentApprover :
+    ∀ (authority : CanonLaw.Ontology.SubjectId) (time : CanonLaw.Ontology.Instant),
+      ¬c.competentApprover authority c.statutes.entity.identity time) :
+  ¬CanonLaw.Stage4.JuridicStatuteApproval.CompetentlyApprovedStatutes c
+'CanonLaw.Stage4.JuridicStatuteApproval.incompetent_approval_alone_does_not_satisfy_canon117' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.personality_grant_with_approved_statutes_passes_both_gates
+  (c : CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase)
+  (intends : c.intendsPersonality c.statutes.entity.identity)
+  (grant :
+    CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c.grant c.grant.mission.entity.publicity)
+  (approved : CanonLaw.Stage4.JuridicStatuteApproval.CompetentlyApprovedStatutes c) :
+  CanonLaw.Stage4.JuridicStatuteApproval.MayAcquirePersonalityUnderCanons116And117 c
+'CanonLaw.Stage4.JuridicStatuteApproval.personality_grant_with_approved_statutes_passes_both_gates' does not depend on any axioms
+CanonLaw.Stage4.JuridicStatuteApproval.unapproved_statutes_block_personality_acquisition
+  (c : CanonLaw.Stage4.JuridicStatuteApproval.AcquisitionCase)
+  (noApproval : ¬CanonLaw.Stage4.JuridicStatuteApproval.CompetentlyApprovedStatutes c) :
+  ¬CanonLaw.Stage4.JuridicStatuteApproval.MayAcquirePersonalityUnderCanons116And117 c
+'CanonLaw.Stage4.JuridicStatuteApproval.unapproved_statutes_block_personality_acquisition' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.CanonicalJuridicSubjectByCanon113p2
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel) (p : CanonLaw.Ontology.JuridicPersonId) : Prop
+'CanonLaw.Stage4.JuridicSubjectStatus.CanonicalJuridicSubjectByCanon113p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.ChurchIdentityModel : Type
+'CanonLaw.Stage4.JuridicSubjectStatus.ChurchIdentityModel' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel : Type
+'CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectObligationByCanon113p2
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel) (p : CanonLaw.Ontology.JuridicPersonId)
+  (duty : String) : Prop
+'CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectObligationByCanon113p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectRightByCanon113p2
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel) (p : CanonLaw.Ontology.JuridicPersonId)
+  (right : String) : Prop
+'CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectRightByCanon113p2' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.MoralPersonByCanon113p1
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchIdentityModel) : CanonLaw.Ontology.JuridicPersonId → Prop
+'CanonLaw.Stage4.JuridicSubjectStatus.MoralPersonByCanon113p1' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.c113_moral_personality_requires_identified_ordinance
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchIdentityModel) (p : CanonLaw.Ontology.JuridicPersonId)
+  (h : CanonLaw.Stage4.JuridicSubjectStatus.MoralPersonByCanon113p1 m p) : m.divineOrdinance p
+'CanonLaw.Stage4.JuridicSubjectStatus.c113_moral_personality_requires_identified_ordinance' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.church_and_see_have_separately_identified_moral_personality
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchIdentityModel) :
+  CanonLaw.Stage4.JuridicSubjectStatus.MoralPersonByCanon113p1 m m.catholicChurch ∧
+    CanonLaw.Stage4.JuridicSubjectStatus.MoralPersonByCanon113p1 m m.apostolicSee
+'CanonLaw.Stage4.JuridicSubjectStatus.church_and_see_have_separately_identified_moral_personality' does not depend on any axioms
+CanonLaw.Stage4.JuridicSubjectStatus.unrelated_physical_subject_right_does_not_establish_juridic_right
+  (m : CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel) (p : CanonLaw.Ontology.JuridicPersonId) (r : String)
+  (noJuridicRight : ¬m.subjectOfCanonicalRight (CanonLaw.Ontology.SubjectId.juridic p) r) :
+  ¬CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectRightByCanon113p2 m p r
+'CanonLaw.Stage4.JuridicSubjectStatus.unrelated_physical_subject_right_does_not_establish_juridic_right' does not depend on any axioms
+CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 (c : CanonLaw.Stage4.KinshipEffects.AffinityCase)
+  (p relative : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) : Prop
+'CanonLaw.Stage4.KinshipEffects.AffinityByCanon109' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.AffinityCase : Type
+'CanonLaw.Stage4.KinshipEffects.AffinityCase' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree (g : CanonLaw.Stage4.KinshipEffects.Genealogy)
+  (p q : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) : Prop
+'CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.Genealogy : Type
+'CanonLaw.Stage4.KinshipEffects.Genealogy' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.affinity_preserves_validated_degree (c : CanonLaw.Stage4.KinshipEffects.AffinityCase)
+  (p relative : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (affinity : CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c p relative kind degree) : 0 < degree
+'CanonLaw.Stage4.KinshipEffects.affinity_preserves_validated_degree' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.canon108_collateral_degree_counts_both_validated_branches
+  (line : CanonLaw.Ontology.ValidatedLine) (left right : CanonLaw.Ontology.PhysicalPersonId)
+  (leftRest rightRest : List CanonLaw.Ontology.PhysicalPersonId)
+  (shape : line.line = CanonLaw.BookI.Kinship.Line.collateral left leftRest right rightRest) :
+  line.classification = (CanonLaw.BookI.Kinship.LineKind.collateral, leftRest.length + 1 + (rightRest.length + 1))
+'CanonLaw.Stage4.KinshipEffects.canon108_collateral_degree_counts_both_validated_branches' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.canon108_direct_degree_counts_validated_generations
+  (line : CanonLaw.Ontology.ValidatedLine) (child : CanonLaw.Ontology.PhysicalPersonId)
+  (rest : List CanonLaw.Ontology.PhysicalPersonId) (shape : line.line = CanonLaw.BookI.Kinship.Line.direct child rest) :
+  line.classification = (CanonLaw.BookI.Kinship.LineKind.direct, rest.length + 1)
+'CanonLaw.Stage4.KinshipEffects.canon108_direct_degree_counts_validated_generations' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.canon109_affinity_is_symmetric (c : CanonLaw.Stage4.KinshipEffects.AffinityCase)
+  (p relative : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (affinity : CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c p relative kind degree) :
+  CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c relative p kind degree
+'CanonLaw.Stage4.KinshipEffects.canon109_affinity_is_symmetric' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.no_valid_marriage_no_canon109_affinity (c : CanonLaw.Stage4.KinshipEffects.AffinityCase)
+  (p relative : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (invalid : ¬c.validMarriage c.husband c.wife) :
+  ¬CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c p relative kind degree
+'CanonLaw.Stage4.KinshipEffects.no_valid_marriage_no_canon109_affinity' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.unconsummated_valid_marriage_keeps_affinity_route
+  (c : CanonLaw.Stage4.KinshipEffects.AffinityCase) (relative : CanonLaw.Ontology.PhysicalPersonId)
+  (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) (marriage : c.validMarriage c.husband c.wife)
+  (_unconsummated : ¬c.consummated)
+  (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree c.genealogy c.wife relative kind degree) :
+  CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c c.husband relative kind degree
+'CanonLaw.Stage4.KinshipEffects.unconsummated_valid_marriage_keeps_affinity_route' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.valid_marriage_transfers_husbands_blood_degree_to_wife
+  (c : CanonLaw.Stage4.KinshipEffects.AffinityCase) (relative : CanonLaw.Ontology.PhysicalPersonId)
+  (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) (marriage : c.validMarriage c.husband c.wife)
+  (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree c.genealogy c.husband relative kind degree) :
+  CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c c.wife relative kind degree
+'CanonLaw.Stage4.KinshipEffects.valid_marriage_transfers_husbands_blood_degree_to_wife' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.valid_marriage_transfers_wifes_blood_degree_to_husband
+  (c : CanonLaw.Stage4.KinshipEffects.AffinityCase) (relative : CanonLaw.Ontology.PhysicalPersonId)
+  (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) (marriage : c.validMarriage c.husband c.wife)
+  (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree c.genealogy c.wife relative kind degree) :
+  CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c c.husband relative kind degree
+'CanonLaw.Stage4.KinshipEffects.valid_marriage_transfers_wifes_blood_degree_to_husband' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.validated_blood_relation_has_positive_degree
+  (g : CanonLaw.Stage4.KinshipEffects.Genealogy) (p q : CanonLaw.Ontology.PhysicalPersonId)
+  (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree g p q kind degree) : 0 < degree
+'CanonLaw.Stage4.KinshipEffects.validated_blood_relation_has_positive_degree' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.validated_blood_relation_is_symmetric (g : CanonLaw.Stage4.KinshipEffects.Genealogy)
+  (p q : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (blood : CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree g p q kind degree) :
+  CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree g q p kind degree
+'CanonLaw.Stage4.KinshipEffects.validated_blood_relation_is_symmetric' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.validated_line_enters_shared_genealogy (g : CanonLaw.Stage4.KinshipEffects.Genealogy)
+  (line : CanonLaw.Ontology.ValidatedLine) (p q : CanonLaw.Ontology.PhysicalPersonId)
+  (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat) (sameParent : line.Parent = g.Parent)
+  (endpoints : line.first = p ∧ line.second = q) (classified : line.classification = (kind, degree)) :
+  CanonLaw.Stage4.KinshipEffects.BloodRelatedAtDegree g p q kind degree
+'CanonLaw.Stage4.KinshipEffects.validated_line_enters_shared_genealogy' depends on axioms: [propext]
+CanonLaw.Stage4.KinshipEffects.validated_wifes_line_transfers_its_degree_to_husband
+  (c : CanonLaw.Stage4.KinshipEffects.AffinityCase) (line : CanonLaw.Ontology.ValidatedLine)
+  (relative : CanonLaw.Ontology.PhysicalPersonId) (kind : CanonLaw.BookI.Kinship.LineKind) (degree : Nat)
+  (marriage : c.validMarriage c.husband c.wife) (sameParent : line.Parent = c.genealogy.Parent)
+  (endpoints : line.first = c.wife ∧ line.second = relative) (classified : line.classification = (kind, degree)) :
+  CanonLaw.Stage4.KinshipEffects.AffinityByCanon109 c c.husband relative kind degree
+'CanonLaw.Stage4.KinshipEffects.validated_wifes_line_transfers_its_degree_to_husband' depends on axioms: [propext]
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104
+  (c : CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase) (place : CanonLaw.Ontology.TerritoryId) :
+  Prop
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104' does not depend on any axioms
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeDutySatisfiedByCanon104
+  (c : CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase) : Prop
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeDutySatisfiedByCanon104' does not depend on any axioms
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading : Type
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading' does not depend on any axioms
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase : Type
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase' does not depend on any axioms
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.legitimate_separation_does_not_require_shared_factual_home
+  (c : CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase)
+  (separated : c.spouses.legitimateSeparation) :
+  CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeDutySatisfiedByCanon104 c
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.legitimate_separation_does_not_require_shared_factual_home' does not depend on any axioms
+CanonLaw.Stage4.OriginAndSpousalHomeReadings.same_kind_common_home_is_common_on_either_kind_reading
+  (c : CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase) (place : CanonLaw.Ontology.TerritoryId)
+  (same :
+    CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104
+      { spouses := c.spouses, reading := CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading.sameKind }
+      place) :
+  CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104
+    { spouses := c.spouses, reading := CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading.eitherKind } place
+'CanonLaw.Stage4.OriginAndSpousalHomeReadings.same_kind_common_home_is_common_on_either_kind_reading' does not depend on any axioms
+CanonLaw.Stage4.PersonsAndDomicile.parochial_home_is_diocesan
+  (map : CanonLaw.Stage4.PersonsAndDomicile.EcclesiasticalMap) (f : CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (parish diocese : CanonLaw.Ontology.TerritoryId)
+  (t : CanonLaw.Ontology.Instant) (within : map.parishOf parish diocese)
+  (h : CanonLaw.Stage4.PersonsAndDomicile.parochialHome f p parish t) :
+  CanonLaw.Stage4.PersonsAndDomicile.diocesanHome map f p diocese t
+'CanonLaw.Stage4.PersonsAndDomicile.parochial_home_is_diocesan' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) :
+  CanonLaw.Ontology.PhysicalPersonId → CanonLaw.Stage4.ResidenceReckoning.PlaceScope → CanonLaw.Ontology.Instant → Prop
+'CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.HomeScopeClass : Type
+'CanonLaw.Stage4.ResidenceReckoning.HomeScopeClass' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.PlaceScope : Type
+'CanonLaw.Stage4.ResidenceReckoning.PlaceScope' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) : Type
+'CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (e : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode w)
+  (n : Nat) : Prop
+'CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld : Type
+'CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.acquired_diocesan_home_is_diocesan
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (h :
+    CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired w p
+        (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.diocese diocese) t ∨
+      CanonLaw.Stage4.ResidenceReckoning.QuasiDomicileAcquired w p
+        (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.diocese diocese) t) :
+  CanonLaw.Stage4.ResidenceReckoning.classifiedHome w p (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.diocese diocese)
+    t CanonLaw.Stage4.ResidenceReckoning.HomeScopeClass.diocesan
+'CanonLaw.Stage4.ResidenceReckoning.acquired_diocesan_home_is_diocesan' depends on axioms: [propext]
+CanonLaw.Stage4.ResidenceReckoning.acquired_parish_home_is_parochial
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (parish : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (h :
+    CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired w p
+        (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish) t ∨
+      CanonLaw.Stage4.ResidenceReckoning.QuasiDomicileAcquired w p
+        (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish) t) :
+  CanonLaw.Stage4.ResidenceReckoning.classifiedHome w p (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish) t
+    CanonLaw.Stage4.ResidenceReckoning.HomeScopeClass.parochial
+'CanonLaw.Stage4.ResidenceReckoning.acquired_parish_home_is_parochial' depends on axioms: [propext]
+CanonLaw.Stage4.ResidenceReckoning.classifiedExistingHome (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld)
+  (f : CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts) (map : CanonLaw.Stage4.PersonsAndDomicile.EcclesiasticalMap)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (scope : CanonLaw.Stage4.ResidenceReckoning.PlaceScope)
+  (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ResidenceReckoning.classifiedExistingHome' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.classifiedHome (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (scope : CanonLaw.Stage4.ResidenceReckoning.PlaceScope)
+  (t : CanonLaw.Ontology.Instant) (kind : CanonLaw.Stage4.ResidenceReckoning.HomeScopeClass) : Prop
+'CanonLaw.Stage4.ResidenceReckoning.classifiedHome' depends on axioms: [propext]
+CanonLaw.Stage4.ResidenceReckoning.derivedPlaceFacts (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) :
+  CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts
+'CanonLaw.Stage4.ResidenceReckoning.derivedPlaceFacts' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.diocesan_only_home_classified_without_parish
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (f : CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts)
+  (map : CanonLaw.Stage4.PersonsAndDomicile.EcclesiasticalMap) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (recognized : w.scopeRecognizedAt (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.diocese diocese) t)
+  (home : CanonLaw.Stage4.PersonsAndDomicile.diocesanOnlyHome map f p diocese t) :
+  CanonLaw.Stage4.ResidenceReckoning.classifiedExistingHome w f map p
+    (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.diocese diocese) t
+'CanonLaw.Stage4.ResidenceReckoning.diocesan_only_home_classified_without_parish' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.domicile_acquisition_enters_shared_place_facts
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (scope : CanonLaw.Stage4.ResidenceReckoning.PlaceScope) (t : CanonLaw.Ontology.Instant)
+  (h : CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired w p scope t) :
+  CanonLaw.Stage4.PersonsAndDomicile.residentAt (CanonLaw.Stage4.ResidenceReckoning.derivedPlaceFacts w) p
+    scope.territory t
+'CanonLaw.Stage4.ResidenceReckoning.domicile_acquisition_enters_shared_place_facts' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.elapsed_date_without_continuous_residence_is_insufficient
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (scope : CanonLaw.Stage4.ResidenceReckoning.PlaceScope) (t : CanonLaw.Ontology.Instant)
+  (absent : ¬w.resides p scope.territory t) :
+  ¬CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired w p scope t ∧
+    ¬CanonLaw.Stage4.ResidenceReckoning.QuasiDomicileAcquired w p scope t
+'CanonLaw.Stage4.ResidenceReckoning.elapsed_date_without_continuous_residence_is_insufficient' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.existing_parish_home_classified_without_new_acquisition
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (f : CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts)
+  (map : CanonLaw.Stage4.PersonsAndDomicile.EcclesiasticalMap) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (parish : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant)
+  (recognized : w.scopeRecognizedAt (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish) t)
+  (home : CanonLaw.Stage4.PersonsAndDomicile.parochialHome f p parish t) :
+  CanonLaw.Stage4.ResidenceReckoning.classifiedExistingHome w f map p
+    (CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish) t
+'CanonLaw.Stage4.ResidenceReckoning.existing_parish_home_classified_without_new_acquisition' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.five_year_episode_acquires_domicile
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (e : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode w)
+  (elapsed : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears w e 5) :
+  CanonLaw.Stage4.ResidenceReckoning.DomicileAcquired w e.person e.scope e.ending
+'CanonLaw.Stage4.ResidenceReckoning.five_year_episode_acquires_domicile' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.five_year_parish_episode_yields_proper_pastor_and_ordinary
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (e : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode w)
+  (parish diocese : CanonLaw.Ontology.TerritoryId)
+  (scope : e.scope = CanonLaw.Stage4.ResidenceReckoning.PlaceScope.parish parish)
+  (elapsed : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears w e 5)
+  (m : CanonLaw.Stage4.DomicileDerivation.PastoralTerritoryModel)
+  (sameFacts : m.facts = CanonLaw.Stage4.ResidenceReckoning.derivedPlaceFacts w)
+  (within : m.map.parishOf parish diocese)
+  (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish e.ending)
+  (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese e.ending) :
+  CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107 m e.person e.ending (m.pastorOf parish) ∧
+    CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107 m e.person e.ending (m.ordinaryOf diocese)
+'CanonLaw.Stage4.ResidenceReckoning.five_year_parish_episode_yields_proper_pastor_and_ordinary' does not depend on any axioms
+CanonLaw.Stage4.ResidenceReckoning.five_year_route_requires_later_calendar_date
+  (w : CanonLaw.Stage4.ResidenceReckoning.ResidenceWorld) (e : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode w)
+  (elapsed : CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears w e 5) :
+  w.calendar.ordinalDay (w.dateAt e.beginning) < w.calendar.ordinalDay (w.dateAt e.ending)
+'CanonLaw.Stage4.ResidenceReckoning.five_year_route_requires_later_calendar_date' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase) : Prop
+'CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase) : Prop
+'CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase : Type
+'CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.competent_representative_acting_in_name
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (authority : CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c)
+  (participates : c.facts.participant c.act c.actor CanonLaw.Ontology.ParticipantRole.actor)
+  (inName : c.actsInNameOf c.act c.actor c.entity.identity) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName c
+'CanonLaw.Stage4.SubjectAndRepresentation.competent_representative_acting_in_name' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.private_representation_requires_statute
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPrivate : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.privateEntity)
+  (h : CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName c) :
+  c.statuteCompetence c.entity.identity c.actor c.act
+'CanonLaw.Stage4.SubjectAndRepresentation.private_representation_requires_statute' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.private_statute_authorizes_act
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPrivate : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.privateEntity)
+  (personality : c.hasJuridicPersonality c.entity.identity)
+  (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+  (statute : c.statuteCompetence c.entity.identity c.actor c.act) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c
+'CanonLaw.Stage4.SubjectAndRepresentation.private_statute_authorizes_act' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.private_universal_recognition_alone_insufficient
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPrivate : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.privateEntity)
+  (_universal : c.universalLawCompetence c.entity.identity c.actor c.act)
+  (noStatute : ¬c.statuteCompetence c.entity.identity c.actor c.act) :
+  ¬CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName c
+'CanonLaw.Stage4.SubjectAndRepresentation.private_universal_recognition_alone_insufficient' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.public_particular_law_representative
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPublic : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity)
+  (personality : c.hasJuridicPersonality c.entity.identity)
+  (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+  (recognized : c.particularLawCompetence c.entity.identity c.actor c.act) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c
+'CanonLaw.Stage4.SubjectAndRepresentation.public_particular_law_representative' depends on axioms: [propext]
+CanonLaw.Stage4.SubjectAndRepresentation.public_statute_representative
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPublic : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity)
+  (personality : c.hasJuridicPersonality c.entity.identity)
+  (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+  (recognized : c.statuteCompetence c.entity.identity c.actor c.act) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c
+'CanonLaw.Stage4.SubjectAndRepresentation.public_statute_representative' depends on axioms: [propext]
+CanonLaw.Stage4.SubjectAndRepresentation.public_universal_law_representative
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
+  (hPublic : c.entity.publicity = CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity)
+  (personality : c.hasJuridicPersonality c.entity.identity)
+  (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+  (recognized : c.universalLawCompetence c.entity.identity c.actor c.act) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c
+'CanonLaw.Stage4.SubjectAndRepresentation.public_universal_law_representative' depends on axioms: [propext]

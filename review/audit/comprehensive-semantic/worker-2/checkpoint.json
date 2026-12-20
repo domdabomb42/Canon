@@ -1,7 +1,7 @@
 {
   "worker": 2,
-  "completed": 213,
-  "next_id": "CIC:733:p2@archive-be259afe3e25",
+  "completed": 241,
+  "next_id": "CIC:750:p1@CIC:750:whole:ad_tuendam_fidem_1998",
   "assigned": 1251,
   "verified_batches": [
     {
@@ -47,6 +47,6 @@
       "residual_receipts_triaged": 4
     }
   ],
-  "updated_at": "2026-12-20T18:16:47.420898+00:00",
+  "updated_at": "2026-12-20T19:05:57.868975+00:00",
   "pending_compile": 0
 }

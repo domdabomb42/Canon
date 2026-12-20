@@ -1,31 +1,31 @@
 {
-  "updated_at_utc": "2026-12-20T18:18:20.597031+00:00",
+  "updated_at_utc": "2026-12-20T19:06:56.970048+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 664,
-  "individually_compile_verified_receipts": 664,
+  "primary_receipts_recorded": 734,
+  "individually_compile_verified_receipts": 734,
   "pending_receipts": 0,
-  "remaining": 3106,
+  "remaining": 3036,
   "workers": [
     {
       "worker": 1,
       "assigned": 1271,
-      "recorded": 248,
-      "individually_compile_verified": 248,
-      "remaining": 1023,
-      "next_id": "CIC:142:p1@reconciled",
+      "recorded": 266,
+      "individually_compile_verified": 266,
+      "remaining": 1005,
+      "next_id": "CIC:153:p2@reconciled",
       "initial_severities": {
         "MINOR": 10,
         "PASS": 18,
-        "MAJOR": 196,
+        "MAJOR": 214,
         "UNRESOLVED": 24
       },
       "final_severities": {
-        "PASS": 50,
-        "UNRESOLVED": 198
+        "PASS": 62,
+        "UNRESOLVED": 204
       },
-      "corrections_reported": 206,
-      "unresolved": 198,
+      "corrections_reported": 224,
+      "unresolved": 204,
       "verified_batches": [
         {
           "batch": 1,
@@ -62,30 +62,40 @@
           "report": "batch-004-report.md",
           "regression_proofs": 84,
           "source_link_mappings": 243
+        },
+        {
+          "batch": 5,
+          "count": 50,
+          "start_id": "CIC:119:maini3@reconciled",
+          "end_id": "CIC:142:p2@reconciled",
+          "report": "batch-005-report.md",
+          "regression_proofs": 164,
+          "source_link_mappings": 366,
+          "legacy_supplemental_regression_proofs": 54
         }
       ],
-      "provisional_rate_per_hour": 49.29,
-      "estimated_remaining_hours": 20.75
+      "provisional_rate_per_hour": 45.54,
+      "estimated_remaining_hours": 22.07
     },
     {
       "worker": 2,
       "assigned": 1251,
-      "recorded": 214,
-      "individually_compile_verified": 214,
-      "remaining": 1037,
-      "next_id": "CIC:734:main@archive-be259afe3e25",
+      "recorded": 241,
+      "individually_compile_verified": 241,
+      "remaining": 1010,
+      "next_id": "CIC:750:p1@CIC:750:whole:ad_tuendam_fidem_1998",
       "initial_severities": {
-        "MAJOR": 157,
+        "MAJOR": 184,
         "MINOR": 11,
         "PASS": 8,
         "UNRESOLVED": 1,
         "CRITICAL": 37
       },
       "final_severities": {
-        "PASS": 146,
+        "PASS": 173,
         "UNRESOLVED": 68
       },
-      "corrections_reported": 205,
+      "corrections_reported": 232,
       "unresolved": 68,
       "verified_batches": [
         {
@@ -131,29 +141,29 @@
           "residual_receipts_triaged": 4
         }
       ],
-      "provisional_rate_per_hour": 42.53,
-      "estimated_remaining_hours": 24.38
+      "provisional_rate_per_hour": 41.26,
+      "estimated_remaining_hours": 24.48
     },
     {
       "worker": 3,
       "assigned": 1248,
-      "recorded": 202,
-      "individually_compile_verified": 202,
-      "remaining": 1046,
-      "next_id": "CIC:1338:p1@CIC:1338:whole:pascite_gregem_dei_2021",
+      "recorded": 227,
+      "individually_compile_verified": 227,
+      "remaining": 1021,
+      "next_id": "CIC:1342:p2@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 143,
+        "MAJOR": 168,
         "CRITICAL": 4
       },
       "final_severities": {
-        "PASS": 152,
+        "PASS": 177,
         "UNRESOLVED": 46,
         "MINOR": 4
       },
-      "corrections_reported": 164,
+      "corrections_reported": 189,
       "unresolved": 46,
       "verified_batches": [
         1,
@@ -161,40 +171,40 @@
         3,
         4
       ],
-      "provisional_rate_per_hour": 40.15,
-      "estimated_remaining_hours": 26.05
+      "provisional_rate_per_hour": 38.86,
+      "estimated_remaining_hours": 26.27
     }
   ],
   "initial_severities": {
     "MINOR": 38,
     "PASS": 55,
-    "MAJOR": 496,
+    "MAJOR": 566,
     "UNRESOLVED": 34,
     "CRITICAL": 41
   },
   "final_severities": {
-    "PASS": 348,
-    "UNRESOLVED": 312,
+    "PASS": 412,
+    "UNRESOLVED": 318,
     "MINOR": 4
   },
-  "corrections_reported_by_workers": 575,
-  "distinct_reported_repair_ids": 487,
+  "corrections_reported_by_workers": 645,
+  "distinct_reported_repair_ids": 552,
   "reported_repair_kind_receipts": {
     "pending_classification": 76,
-    "combined": 298,
-    "substantive_model": 179,
+    "combined": 343,
+    "substantive_model": 204,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 67,
-    "combined": 236,
-    "substantive_model": 157,
-    "source_provenance": 8,
+    "combined": 274,
+    "substantive_model": 182,
+    "source_provenance": 10,
     "declaration_mapping": 18,
     "mixed_classification": 1
   },
-  "distinct_reported_substantive_model_repair_ids": 394,
+  "distinct_reported_substantive_model_repair_ids": 457,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -454,13 +464,33 @@
         "english_reading": "Second sentence says an order to reside in a certain place, without repeating territory as in first sentence.",
         "qualification": "Latin second clause elliptically repeats residence prescription and c1336 §2 n1 directly mentions place or territory. No invented replacement English; source scope includes both."
       }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1339:p1@CIC:1339:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "precision_difference_contextually_compatible",
+        "source_based_reading": "Suspicion of a committed offense is grave against the particular person warned and arises from an investigation that has been completed.",
+        "english_reading": "After an investigation, serious suspicion that an offense was committed; the Ordinary can warn 'that person'.",
+        "qualification": "Context supplies person reference; Latin more explicitly marks completion and relation to the suspect. No alternate English invented or material contradictory translation asserted."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1339:p2@CIC:1339:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "potential_scope_difference",
+        "source_based_reading": "Serious disturbance of order (gravis ordinis perturbatio) without explicit public qualifier.",
+        "english_reading": "Serious disturbance of public order.",
+        "qualification": "English adds public, possibly narrowing the concept if qualified legal interpretation recognizes another order disturbance. Latin controls conditional model with source term; no alternative translation or legal threshold fabricated."
+      }
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 312,
-  "residual_nonpass_receipts": 316,
+  "unresolved_receipts": 318,
+  "residual_nonpass_receipts": 322,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 312,
+    "UNRESOLVED": 318,
     "MINOR": 4
   },
   "integrated_batches": [
@@ -1716,7 +1746,7 @@
         "CIC:724:p2@archive-be259afe3e25"
       ],
       "status": "integrated_and_verified",
-      "main_commit": "c502d0a",
+      "main_commit": "c502d0af1eaff960feea886295705f03bba204fd",
       "verified_at_utc": "2026-12-20T18:12:00Z",
       "main_lake_build_exit": 0,
       "main_regression_exit": 0,
@@ -1735,20 +1765,215 @@
       "open_category_3_blockers": [],
       "completion_gates_satisfied": false,
       "downstream_stage_artifacts_pending_final_rebuild": true
+    },
+    {
+      "worker": 1,
+      "worker_commit": "5613fbf7c96592f357fa474718e6f2b853266f6e",
+      "parent": "9e82e39b34cf2c4707beb5c7f6e23ddfae723ea5",
+      "start_inclusive": 200,
+      "end_exclusive": 250,
+      "count": 50,
+      "paths_changed": [
+        "CanonLaw/Stage4/AuthenticInterpretation.lean",
+        "CanonLaw/Stage4/CodeTransition.lean",
+        "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+        "CanonLaw/Stage4/CollegialVoting.lean",
+        "CanonLaw/Stage4/ConcurrentExecutiveAuthority.lean",
+        "CanonLaw/Stage4/CustomAsInterpreter.lean",
+        "CanonLaw/Stage4/CustomFormation.lean",
+        "CanonLaw/Stage4/DecreeResponseTime.lean",
+        "CanonLaw/Stage4/DelegatedPowerCessation.lean",
+        "CanonLaw/Stage4/DispensationCompetence.lean",
+        "CanonLaw/Stage4/DoubtAndIgnorance.lean",
+        "CanonLaw/Stage4/ExecutivePowerInterpretation.lean",
+        "CanonLaw/Stage4/ExecutivePrescriptObservance.lean",
+        "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+        "CanonLaw/Stage4/ExecutiveTerritorialScope.lean",
+        "CanonLaw/Stage4/ExpressInvalidity.lean",
+        "CanonLaw/Stage4/Governance.lean",
+        "CanonLaw/Stage4/GovernancePowerKinds.lean",
+        "CanonLaw/Stage4/GovernancePowerRules.lean",
+        "CanonLaw/Stage4/GovernanceSubjects.lean",
+        "CanonLaw/Stage4/JuridicContinuance.lean",
+        "CanonLaw/Stage4/JuridicDivision.lean",
+        "CanonLaw/Stage4/JuridicPatrimony.lean",
+        "CanonLaw/Stage4/LawInterpretiveMethods.lean",
+        "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+        "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+        "CanonLaw/Stage4/OrdinaryPowerContinuity.lean",
+        "CanonLaw/Stage4/OrdinaryRoles.lean",
+        "CanonLaw/Stage4/RequiredConsultation.lean",
+        "CanonLaw/Stage4/SubjectAndRepresentation.lean",
+        "CanonLaw/Stage4/TemporalLawNorms.lean",
+        "CanonLaw/Stage4/TerritorialLawScope.lean",
+        "CanonLaw/Stage5/LegislativeApplicability.lean",
+        "review/audit/comprehensive-semantic/worker-1/assessments.jsonl",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-build.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-prior001-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-prior002-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-prior003-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-prior004-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-proof-inspection.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-proof-inspection.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-proof-inspection.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-python-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-report.md",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-source-link-check.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-source-link-check.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-source-link-check.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-supplemental-mapping-dependencies.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-supplemental-mappings.json",
+        "review/audit/comprehensive-semantic/worker-1/checkpoint.json",
+        "review/audit/comprehensive-semantic/worker-1/progress.md",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/aas-1990-interpretation-119.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon128-interpretive-evidence.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/commission-general-norms-session14.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/dicastery-prot-18375-2024.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/dlt-prot-18715-2025.json",
+        "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_005.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "tests/test_comprehensive_semantic_worker1_source_corrections.py",
+        "tools/stage4_coverage.py"
+      ],
+      "code_and_regression_paths": [
+        "CanonLaw/Stage4/AuthenticInterpretation.lean",
+        "CanonLaw/Stage4/CodeTransition.lean",
+        "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+        "CanonLaw/Stage4/CollegialVoting.lean",
+        "CanonLaw/Stage4/ConcurrentExecutiveAuthority.lean",
+        "CanonLaw/Stage4/CustomAsInterpreter.lean",
+        "CanonLaw/Stage4/CustomFormation.lean",
+        "CanonLaw/Stage4/DecreeResponseTime.lean",
+        "CanonLaw/Stage4/DelegatedPowerCessation.lean",
+        "CanonLaw/Stage4/DispensationCompetence.lean",
+        "CanonLaw/Stage4/DoubtAndIgnorance.lean",
+        "CanonLaw/Stage4/ExecutivePowerInterpretation.lean",
+        "CanonLaw/Stage4/ExecutivePrescriptObservance.lean",
+        "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+        "CanonLaw/Stage4/ExecutiveTerritorialScope.lean",
+        "CanonLaw/Stage4/ExpressInvalidity.lean",
+        "CanonLaw/Stage4/Governance.lean",
+        "CanonLaw/Stage4/GovernancePowerKinds.lean",
+        "CanonLaw/Stage4/GovernancePowerRules.lean",
+        "CanonLaw/Stage4/GovernanceSubjects.lean",
+        "CanonLaw/Stage4/JuridicContinuance.lean",
+        "CanonLaw/Stage4/JuridicDivision.lean",
+        "CanonLaw/Stage4/JuridicPatrimony.lean",
+        "CanonLaw/Stage4/LawInterpretiveMethods.lean",
+        "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+        "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+        "CanonLaw/Stage4/OrdinaryPowerContinuity.lean",
+        "CanonLaw/Stage4/OrdinaryRoles.lean",
+        "CanonLaw/Stage4/RequiredConsultation.lean",
+        "CanonLaw/Stage4/SubjectAndRepresentation.lean",
+        "CanonLaw/Stage4/TemporalLawNorms.lean",
+        "CanonLaw/Stage4/TerritorialLawScope.lean",
+        "CanonLaw/Stage5/LegislativeApplicability.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_005.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "tests/test_comprehensive_semantic_worker1_source_corrections.py",
+        "tools/stage4_coverage.py"
+      ],
+      "patch_sha256": "3973715068fad7d4d2ee4f3544c1a02d6bbe78cb9cc0562c948d8f8cc50924a2",
+      "batch_receipt_ids": [
+        "CIC:119:maini3@reconciled",
+        "CIC:120:p1@reconciled",
+        "CIC:120:p2@reconciled",
+        "CIC:121:main@reconciled",
+        "CIC:122:main@reconciled",
+        "CIC:122:maini1@reconciled",
+        "CIC:122:maini2@reconciled",
+        "CIC:123:main@reconciled",
+        "CIC:124:p1@reconciled",
+        "CIC:124:p2@reconciled",
+        "CIC:125:p1@reconciled",
+        "CIC:125:p2@reconciled",
+        "CIC:126:main@reconciled",
+        "CIC:127:p1@reconciled",
+        "CIC:127:p2@reconciled",
+        "CIC:127:p2i1@reconciled",
+        "CIC:127:p2i2@reconciled",
+        "CIC:127:p3@reconciled",
+        "CIC:128:main@reconciled",
+        "CIC:129:p1@reconciled",
+        "CIC:129:p2@reconciled",
+        "CIC:130:main@reconciled",
+        "CIC:131:p1@reconciled",
+        "CIC:131:p2@reconciled",
+        "CIC:131:p3@reconciled",
+        "CIC:132:p1@reconciled",
+        "CIC:132:p2@reconciled",
+        "CIC:133:p1@reconciled",
+        "CIC:133:p2@reconciled",
+        "CIC:134:p1@reconciled",
+        "CIC:134:p2@reconciled",
+        "CIC:134:p3@reconciled",
+        "CIC:135:p1@reconciled",
+        "CIC:135:p2@reconciled",
+        "CIC:135:p3@reconciled",
+        "CIC:135:p4@reconciled",
+        "CIC:136:main@reconciled",
+        "CIC:137:p1@reconciled",
+        "CIC:137:p2@reconciled",
+        "CIC:137:p3@reconciled",
+        "CIC:137:p4@reconciled",
+        "CIC:138:main@reconciled",
+        "CIC:139:p1@reconciled",
+        "CIC:139:p2@reconciled",
+        "CIC:140:p1@reconciled",
+        "CIC:140:p2@reconciled",
+        "CIC:140:p3@reconciled",
+        "CIC:141:main@reconciled",
+        "CIC:142:p1@reconciled",
+        "CIC:142:p2@reconciled"
+      ],
+      "status": "integrated_and_verified",
+      "main_commit": "dbf47b7acb97530798f225d1f029c3cf577b4c3d",
+      "verified_at_utc": "2026-12-20T19:05:08Z",
+      "main_lake_build_exit": 0,
+      "main_regression_exit": 0,
+      "main_proof_audit_exit": 0,
+      "main_proof_declarations": 20157,
+      "main_proof_violations": 0,
+      "main_focused_python_tests": 15,
+      "additional_focused_python_tests": 28,
+      "stage4_coverage_regenerated": true,
+      "stage5_refreshed": true,
+      "source_registry_effects": 5,
+      "source_witnesses_verified": 8,
+      "open_category_2_blockers": [],
+      "open_category_3_blockers": [],
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "reviewed_policy_counts": {
+        "CATEGORY_1_accepted_uncertainty": 2,
+        "CATEGORY_2_resolved": 9,
+        "CATEGORY_3_resolved": 18
+      },
+      "supplemental_c57_commit": "26ab81b52ad66cb889807c3b42ba4de61ed73611",
+      "supplemental_primary_credit": 0,
+      "reviewed_at_utc": "2026-12-20T19:05:46Z"
     }
   ],
-  "integrated_provisions": 550,
+  "integrated_provisions": 600,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 263,
-    "integrated_corrected_reverified_provisions": 216,
-    "CATEGORY_3_review_pending_issues": 80,
-    "CATEGORY_1_review_pending_issues": 29,
-    "unclassified_residual_provisions": 205,
-    "CATEGORY_2_review_pending_issues": 18,
-    "CATEGORY_1_accepted_uncertainty_issues": 2,
-    "CATEGORY_2_resolved_issues": 2,
-    "CATEGORY_3_resolved_issues": 2,
-    "CATEGORY_2_blocked_source_issues": 1
+    "integrated_semantically_verified_provisions": 311,
+    "integrated_corrected_reverified_provisions": 264,
+    "CATEGORY_3_review_pending_issues": 88,
+    "CATEGORY_1_review_pending_issues": 28,
+    "unclassified_residual_provisions": 193,
+    "CATEGORY_2_review_pending_issues": 15,
+    "CATEGORY_1_accepted_uncertainty_issues": 7,
+    "CATEGORY_3_resolved_issues": 19,
+    "CATEGORY_2_resolved_issues": 11,
+    "CATEGORY_2_open_issues": 2,
+    "CATEGORY_2_blocked_source_issues": 2
   },
   "unresolved_policy_failures": [
     {
@@ -2283,7 +2508,18 @@
     {
       "worker": 1,
       "stable_id": "CIC:57:p3@reconciled",
-      "reason": "residual grade lacks triage"
+      "issue_id": "worker1-c57p3-reparation-authority-link",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:57:p3@reconciled",
+      "issue_id": "worker1-c57p3-explicit-fault-required-conditional-wrapper",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
@@ -2862,193 +3098,71 @@
     },
     {
       "worker": 1,
-      "stable_id": "CIC:119:maini3@reconciled",
-      "issue_id": "worker1-c119n3-unanimity-duty-scope",
+      "stable_id": "CIC:144:p1@reconciled",
+      "issue_id": "worker1-c144p1-scoped-common-error-and-same-question-doubt",
       "category": "CATEGORY_3",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:120:p1@reconciled",
-      "issue_id": "worker1-c120p1-historical-extinction",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:120:p1@reconciled",
-      "issue_id": "source-WEB-120-P1",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:120:p2@reconciled",
-      "issue_id": "worker1-c120p2-sole-survivor-current-rights",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:121:main@reconciled",
-      "issue_id": "worker1-c121-actual-merger-rights-preservation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:122:main@reconciled",
-      "issue_id": "worker1-c122-actual-division-and-duty",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:122:maini1@reconciled",
-      "issue_id": "worker1-c122n1-complete-common-divisible-allocation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:122:maini2@reconciled",
-      "issue_id": "worker1-c122n2-indivisible-rights-and-burdens",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:122:maini2@reconciled",
-      "issue_id": "source-WEB-122-MAINI2",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:123:main@reconciled",
-      "issue_id": "worker1-c123-actual-extinction-destination-and-fallback",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:123:main@reconciled",
-      "issue_id": "interpretation-CIC:123:main@reconciled",
+      "stable_id": "CIC:144:p1@reconciled",
+      "issue_id": "interpretation-CIC:144:p1@reconciled",
       "category": "CATEGORY_1",
       "state": "review_pending",
       "reason": "independent canonical review not accepted"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:124:p1@reconciled",
-      "issue_id": "worker1-c124p1-act-specific-necessary-elements",
+      "stable_id": "CIC:144:p2@reconciled",
+      "issue_id": "worker1-c144p2-exact-specified-faculty-target",
       "category": "CATEGORY_3",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:124:p2@reconciled",
-      "issue_id": "worker1-c124p2-scoped-regularity-rebuttal",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:125:p2@reconciled",
-      "issue_id": "worker1-c125p2-cause-and-actual-judicial-sentence",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:125:p2@reconciled",
-      "issue_id": "source-CIC:125:p2@reconciled",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:127:p1@reconciled",
-      "issue_id": "worker1-c127p1-convocation-duty-actual-consultation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:127:p2i2@reconciled",
-      "issue_id": "source-AAS-1983-ERRATUM-127-P2I2",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:128:main@reconciled",
-      "issue_id": "worker1-c128-causal-actor-identified-harm-conditional-fault",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:128:main@reconciled",
-      "issue_id": "interpretation-CIC:128:main@reconciled",
+      "stable_id": "CIC:144:p2@reconciled",
+      "issue_id": "interpretation-CIC:144:p2@reconciled",
       "category": "CATEGORY_1",
       "state": "review_pending",
       "reason": "independent canonical review not accepted"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:128:main@reconciled",
-      "issue_id": "source-CLSGI-EN-128",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:129:p1@reconciled",
-      "issue_id": "worker1-c129p1-valid-orders-and-individual-legal-qualification",
+      "stable_id": "CIC:147:main@reconciled",
+      "issue_id": "worker1-c147-canonical-route-actual-linked-provision-act-and-institution",
       "category": "CATEGORY_3",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:129:p1@reconciled",
-      "issue_id": "source-WEB-129-P1",
+      "stable_id": "CIC:147:main@reconciled",
+      "issue_id": "source-CIC:147:main@reconciled",
       "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Vatican English installation versus canonical institution/CLSGBI appointment; alternate source passage needs central propagation."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:149:p1@reconciled",
+      "issue_id": "worker1-c149p1-suitability-current-applicable-qualities-complete-review",
+      "category": "CATEGORY_3",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
-      "stable_id": "CIC:133:p2@reconciled",
-      "reason": "residual grade lacks triage"
+      "stable_id": "CIC:149:p1@reconciled",
+      "issue_id": "source-CIC:149:p1@reconciled",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Raw HTML officum vs officium, confirmed by exact rendered AAS OCR p53. Registration and independent source regeneration pending."
     },
     {
       "worker": 1,
-      "stable_id": "CIC:135:p4@reconciled",
-      "reason": "residual grade lacks triage"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:136:main@reconciled",
+      "stable_id": "CIC:153:p1@reconciled",
       "reason": "residual grade lacks triage"
     },
     {
@@ -3228,67 +3342,174 @@
     {
       "worker": 2,
       "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-circular-timing",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-circular-translation",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-absence-only-declaration",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-confirmation-trigger",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-concurrent-grounds",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-circular-timing",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-circular-timing",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i1@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "reason": "empty issue list lacks independent no-open-issue review"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "reason": "empty issue list lacks independent no-open-issue review"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i2@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "reason": "empty issue list lacks independent no-open-issue review"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "reason": "empty issue list lacks independent no-open-issue review"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i3@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-circular-timing",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p1i3@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-circular-translation",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-circular-timing",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
+      "issue_id": "W2-c694-circular-translation",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p2@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-absence-only-declaration",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p2@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-concurrent-grounds",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p2@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-absence-only-declaration",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p2@archive-be259afe3e25",
+      "issue_id": "W2-c694-concurrent-grounds",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p3@CIC:694:whole:communis_vita_2019",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-confirmation-trigger",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p3@CIC:694:whole:communis_vita_2019",
+      "issue_id": "W2-c694-concurrent-grounds",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 2,
       "stable_id": "CIC:694:p3@archive-be259afe3e25",
-      "reason": "residual grade lacks triage"
+      "issue_id": "W2-c694-confirmation-trigger",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:694:p3@archive-be259afe3e25",
+      "issue_id": "W2-c694-concurrent-grounds",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 2,
@@ -3363,6 +3584,14 @@
     {
       "worker": 2,
       "stable_id": "CIC:705:main@archive-be259afe3e25",
+      "issue_id": "W2-c705-rota-analogy",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:705:main@archive-be259afe3e25",
       "issue_id": "W2-c705-1986-audience-date-conflict",
       "category": "CATEGORY_2",
       "state": "blocked_source",
@@ -3383,6 +3612,14 @@
       "category": "CATEGORY_1",
       "state": "review_pending",
       "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:745:main@archive-be259afe3e25",
+      "issue_id": "W2-c745-2025-reported-reserved-extension-primary",
+      "category": "CATEGORY_2",
+      "state": "blocked_source",
+      "reason": "A peer-reviewed 2025 article reports an official Dicastery Undersecretary reply dated 27 February 2025 concerning extension of the c745 indult beyond three years, reserved to Dicastery. The primary reply/authority instrument (including case scope, protocol and exact wording) is not located. The source cannot independently substantiate a general legally available reserved-extension route."
     },
     {
       "worker": 3,
@@ -3451,18 +3688,18 @@
     {
       "worker": 3,
       "stable_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1321-p1-CATEGORY_1-1",
-      "category": "CATEGORY_1",
+      "issue_id": "c1321-substantive-threshold-CATEGORY_3-evidence-fault",
+      "category": "CATEGORY_3",
       "state": "review_pending",
-      "reason": "independent canonical review not accepted"
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
       "stable_id": "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1321-p2-CATEGORY_1-1",
-      "category": "CATEGORY_1",
+      "issue_id": "c1321-substantive-threshold-CATEGORY_3-evidence-fault",
+      "category": "CATEGORY_3",
       "state": "review_pending",
-      "reason": "independent canonical review not accepted"
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -3731,18 +3968,18 @@
     {
       "worker": 3,
       "stable_id": "CIC:1333:p2@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1333-p2-CATEGORY_1-1",
-      "category": "CATEGORY_1",
+      "issue_id": "c1333-p2-CATEGORY_3-effect-event",
+      "category": "CATEGORY_3",
       "state": "review_pending",
-      "reason": "independent canonical review not accepted"
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
       "stable_id": "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1333-p2-CATEGORY_1-1",
-      "category": "CATEGORY_1",
+      "issue_id": "c1333-p2-CATEGORY_3-effect-event",
+      "category": "CATEGORY_3",
       "state": "review_pending",
-      "reason": "independent canonical review not accepted"
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -3775,22 +4012,6 @@
       "category": "CATEGORY_3",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1335:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1335-original-request-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1335:p2@CIC:1335:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1335-revised-request-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 3,

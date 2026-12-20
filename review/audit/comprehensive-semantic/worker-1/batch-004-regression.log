@@ -1,0 +1,85 @@
+'worker1_c102p3_existing_without_acquisition' does not depend on any axioms
+'worker1_c102p3_only_diocese_home' does not depend on any axioms
+'worker1_c103_no_attached_house_at_place' does not depend on any axioms
+'worker1_c104_marriage_relevant_instant' does not depend on any axioms
+'worker1_c104_permission_for_both_without_home' does not depend on any axioms
+'worker1_c105p1_own_home_unrecognized_territory' does not depend on any axioms
+'worker1_c105p2_distinct_places_inherited' does not depend on any axioms
+'worker1_c106_loss_with_reacquisition' does not depend on any axioms
+'worker1_c106_no_reacquisition_later_absence' does not depend on any axioms
+'worker1_c107p1_unrecognized_pastor_office' does not depend on any axioms
+'worker1_c107p2_diocesan_residence_without_parish' does not depend on any axioms
+'worker1_c107p3_actual_parish_home_excludes_only_diocesan' does not depend on any axioms
+'worker1_c107p3_actual_residence_outside_domicile_diocese' does not depend on any axioms
+'worker1_c108p1_no_zero_and_symmetric' depends on axioms: [propext, Quot.sound]
+'worker1_c108p2_immediate_child_one' depends on axioms: [propext]
+'worker1_c108p3_unequal_branches_sum' depends on axioms: [propext]
+'worker1_c109p1_relative_to_husband' depends on axioms: [propext]
+'worker1_c109p1_invalid_even_if_consum' depends on axioms: [propext]
+'worker1_c109p2_same_collateral_degree' depends on axioms: [propext]
+'worker1_c110_every_listed_and_no_unlisted' does not depend on any axioms
+'worker1_c111_whole_sole_mother_not_father_default' does not depend on any axioms
+'worker1_c111_whole_p3_actual_event' does not depend on any axioms
+'worker1_c111p1_two_parent_default' does not depend on any axioms
+'worker1_c111p1_non_catholic_father_blocks' does not depend on any axioms
+'worker1_c111_archive_p1_both_latin' does not depend on any axioms
+'worker1_c111_archive_p1_mother_not_catholic_blocks' does not depend on any axioms
+'worker1_c111p2_sole_father_excludes_p1' does not depend on any axioms
+'worker1_c111p2_not_both' does not depend on any axioms
+'worker1_c111_archive_p2_sole_mother' does not depend on any axioms
+'worker1_c111_archive_p2_neither' does not depend on any axioms
+'worker1_c111p3_permission_before_exercise' does not depend on any axioms
+'worker1_c111p3_under_14' does not depend on any axioms
+'worker1_c111_archive_p3_other_allowed' does not depend on any axioms
+'worker1_c111_archive_p3_nonchurch_blocked' does not depend on any axioms
+'worker1_c112_whole_permission_unmarried' does not depend on any axioms
+'worker1_c112_whole_duty_survives_omission' does not depend on any axioms
+'worker1_c112p1_actual_baptism_before_ground' does not depend on any axioms
+'worker1_c112p1_no_ground_from_name_alone' does not depend on any axioms
+'worker1_c112_archive_p1_distinct_target' does not depend on any axioms
+'worker1_c112p1i1_not_obtained_blocks' does not depend on any axioms
+'worker1_c112_archive_p1i1_no_marriage_or_parent' does not depend on any axioms
+'worker1_c112p1i2_return_before_exercise' does not depend on any axioms
+'worker1_c112_archive_p1i2_wrong_target_blocks' does not depend on any axioms
+'worker1_c112_archive_p1i2_no_prior_blocks_return' does not depend on any axioms
+'worker1_c112p1i3_no_underage_ground' does not depend on any axioms
+'worker1_c112p1i3_return_without_declaration' does not depend on any axioms
+'worker1_c112_archive_p1i3_child_not_married' does not depend on any axioms
+'worker1_c112_archive_p1i3_age_return_not_early' does not depend on any axioms
+'worker1_c112p2_no_ground_no_effect' does not depend on any axioms
+'worker1_c112_archive_p2_practice_with_permission' does not depend on any axioms
+'worker1_c112_archive_p2_no_ground' does not depend on any axioms
+'worker1_c112p3_one_witness' does not depend on any axioms
+'worker1_c112p3_rescript_without_ordinary' does not depend on any axioms
+'worker1_c112p3_missing_entry_duty' does not depend on any axioms
+'worker1_c112_archive_p3_ordinary_no_applicable' does not depend on any axioms
+'worker1_c112_archive_p3_wrong_authority' does not depend on any axioms
+'worker1_c112_archive_p3_register_duty' does not depend on any axioms
+'worker1_c113p1_distinct_both' does not depend on any axioms
+'worker1_c113p1_no_third' does not depend on any axioms
+'worker1_c113p2_no_personality' does not depend on any axioms
+'worker1_c114p1_purpose_alone_not_constitution' does not depend on any axioms
+'worker1_c114p1_ground_requires_transcendent_purpose' does not depend on any axioms
+'worker1_c114p2_piety_without_mode' does not depend on any axioms
+'worker1_c114p2_temporal_charity' does not depend on any axioms
+'worker1_c114p3_foreseen_unpossessed_blocks' does not depend on any axioms
+'worker1_c114p3_actual_conferral_without_means_noncompliant' does not depend on any axioms
+'worker1_c115p1_exclusive_kind' does not depend on any axioms
+CanonLaw.Stage4.JuridicPersons.AggregateKind : Type
+'worker1_c115p2_governance_no_decisions' does not depend on any axioms
+'worker1_c115p2_two_initial_members' does not depend on any axioms
+'worker1_c115p3_bad_joint_director' does not depend on any axioms
+'worker1_c115p3_singleton' depends on axioms: [propext]
+'worker1_c116p1_no_personality_no_classification' does not depend on any axioms
+'worker1_c116p1_mandate_without_exercise' does not depend on any axioms
+'worker1_c116p2_no_applicable_law_or_express_decree' does not depend on any axioms
+'worker1_c116p2_private_requires_competence' does not depend on any axioms
+'worker1_c117_future_approval_blocks' depends on axioms: [propext, Quot.sound]
+'worker1_c118_public_authorized_not_exercised' depends on axioms: [propext]
+'worker1_c118_private_universal_not_statute' does not depend on any axioms
+'worker1_c119_header_any_applicable_override' does not depend on any axioms
+'worker1_c119_header_noncollegial_blocks_default' does not depend on any axioms
+'worker1_c119n1_first_wins_without_later_scrutiny_or_birth' does not depend on any axioms
+'worker1_c119n1_no_second_after_ineffective_first' does not depend on any axioms
+'worker1_c119n2_tie_permission_before_vote' does not depend on any axioms
+'worker1_c119n2_unheld_second_blocks_tie' does not depend on any axioms

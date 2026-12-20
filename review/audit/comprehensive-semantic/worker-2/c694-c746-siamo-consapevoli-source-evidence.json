@@ -1,0 +1,98 @@
+{
+  "source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/COMMUNIS-italiano.pdf",
+  "pdf_sha256": "7732c48be84423b494a75ca751c17b0cee7b88c09e63d0c1f4df8b6e89e83b03",
+  "primary_document": "Congregazione per gli Istituti di vita consacrata e le Societa di vita apostolica, Lettera circolare sul Motu proprio Communis vita, Citta del Vaticano 8 September 2019, Prefect and Secretary; operative guidance text published in official Dicastery PDF. Communicationes 51 (2019) 423-426 publication reference identified in academic index; exact print collation pending. No new frozen provision identity or amendment claim.",
+  "page_normalization": "normalize_fragment(page.get_text())",
+  "records": [
+    {
+      "pdf_zero_based_page": 8,
+      "page_sha256": "55e49448368798b34b46487afdc163b0b5d4bb1eafcba8e42ff63e2a6414cec1",
+      "span": [
+        0,
+        173
+      ],
+      "excerpt": "Congregazione per gli Istituti di vita consacrata e le Società di vita apostolica Lettera circolare sul Motu proprio Communis vita Alle Moderatrici e ai Moderatori Generali,",
+      "slice_sha256": "ea00951efcf08aa57a2623cf533813e34fa5ab0180b4ee1030c2a6f056bdce26"
+    },
+    {
+      "pdf_zero_based_page": 10,
+      "page_sha256": "9699e3e5803205d5146df65c11a60a4ada1ed78f1db45b7f367456feed9ff1ac",
+      "span": [
+        0,
+        78
+      ],
+      "excerpt": "dodici mesi ininterrotti, unitamente alla irreperibilità del religioso stesso.",
+      "slice_sha256": "d6d4e444d5dbb92d9df50a149c41f3f4f76637eae9b45c0e5de10e49065143d8"
+    },
+    {
+      "pdf_zero_based_page": 11,
+      "page_sha256": "915cdfaa3ef4e4dfa05481fe5a644f686025c6b7f1ccea98f92d1d75603e663c",
+      "span": [
+        306,
+        774
+      ],
+      "excerpt": "2. Pertanto il can. 694 §1, 3° si applica esclusivamente ai religiosi/e e ai sodali delle Società di vita apostolica assenti illegittimamente e irreperibili. Non si applica: ‒ ai religiosi/e assenti legittimamente ma irreperibili; ‒ ai religiosi/e assenti illegittimamente, ma reperibili. Si considera irreperibile la persona di cui si conosca solo: ‒ il recapito telefonico; ‒ l’indirizzo di posta elettronica; ‒ il profilo sui social network; ‒ l’indirizzo fittizio.",
+      "slice_sha256": "23ab20ea25aa04df7d8b89eb0965223f556fd1fba3f906aedd2c7b29c5842e43"
+    },
+    {
+      "pdf_zero_based_page": 12,
+      "page_sha256": "88868dcbf3946ce43f14b82082ad8348f5dc9df024ad40671bb480cc65430f0c",
+      "span": [
+        0,
+        578
+      ],
+      "excerpt": "3. Il Superiore Maggiore ha il dovere di cercare il religioso/a assente illegittimamente e irreperibile mediante la richiesta di informazioni: ‒ ai confratelli/consorelle, ai precedenti Superiori Maggiori, ai Vescovi, al clero locale, ai familiari o parenti; ‒ alle istanze delle autorità civili nel rispetto della legislazione nazionale e della normativa sulla privacy. Il Superiore competente non limita il suo impegno a saltuarie e affrettate indagini, ma esprime la sua sollecitudine verso il religioso/a perché ritorni e perseveri nella propria vocazione (cf. can. 665 §2).",
+      "slice_sha256": "35f7963a7a3223c3f3fd836493e493b4e0f7f70f12e90f2d1fb6a24551403d42"
+    },
+    {
+      "pdf_zero_based_page": 12,
+      "page_sha256": "88868dcbf3946ce43f14b82082ad8348f5dc9df024ad40671bb480cc65430f0c",
+      "span": [
+        579,
+        968
+      ],
+      "excerpt": "4. Sovente i risultati delle ricerche danno esito negativo, anche se reiterate nel tempo. Altre volte si deve prendere atto che i sodali si rendono volutamente irreperibili. I Superiori competenti, di fronte a queste situazioni, hanno chiesto al Dicastero come comportarsi per « dare certezza giuridica alla situazione di fatto ». A tal fine, è utile precisare che il Superiore competente:",
+      "slice_sha256": "2bf2d327f32a1ec1dd8a390e01879da2542146be7e496f3631c4482d31c50e9b"
+    },
+    {
+      "pdf_zero_based_page": 13,
+      "page_sha256": "0966b1d8c122bbef3319e64485538b5681cc9c1f79105da12fac2f7bdeb6dbb8",
+      "span": [
+        0,
+        899
+      ],
+      "excerpt": "‒ è tenuto a produrre prova certa, mediante documentazione verificabile, delle ricerche espletate, dei tentativi di contatto o comunicazione; ‒ di fronte all’esito negativo delle ricerche, procede alla dichiarazione di irreperibilità del sodale. 5. Il Superiore competente valuta il caso con il suo Consiglio ed emette una dichiarazione di irreperibilità. Tale dichiarazione è resa necessaria per la certezza del computo del tempo: ‒ del giorno a quo, a partire dal quale si prende atto dell’irreperibilità (cf. can. 203 §1), che non può rimanere incerto perché renderebbe indefinito il periodo di dodici mesi continui; ‒ della decorrenza dei termini per fissare la scadenza dei dodici mesi continui. 6. Trascorsi dodici mesi continui, durante i quali non fosse, in alcun modo, cambiata la situazione di irreperibilità del sodale assente illegittimamente, il Superiore competente deve procedere alla",
+      "slice_sha256": "0966b1d8c122bbef3319e64485538b5681cc9c1f79105da12fac2f7bdeb6dbb8"
+    },
+    {
+      "pdf_zero_based_page": 14,
+      "page_sha256": "a9297eb079df75443b8baf58848a16a171173ebe3e6765dda5f1b0300861f702",
+      "span": [
+        0,
+        319
+      ],
+      "excerpt": "dichiarazione del fatto perché consti giuridicamente la dimissione a norma del can. 694. Tale dichiarazione deve essere confermata dalla Santa Sede se l’Istituto da cui il sodale viene dimesso è di diritto pontificio, mentre deve essere confermata dal Vescovo della sede principale se l’Istituto è di diritto diocesano.",
+      "slice_sha256": "954c151119d45c52282683faf209ce9dc5fae4b7b954e3ab248201691a649740"
+    },
+    {
+      "pdf_zero_based_page": 14,
+      "page_sha256": "a9297eb079df75443b8baf58848a16a171173ebe3e6765dda5f1b0300861f702",
+      "span": [
+        320,
+        760
+      ],
+      "excerpt": "7. Il nuovo dispositivo (can. 694 §1, 3°) non si applica alle fattispecie antecedenti il 10 aprile 2019, in altri termini non può dirsi retroattivo, diversamente il Legislatore lo avrebbe dovuto dichiarare espressamente (cf. can. 9). Il m.p. Communis vita ha comportato la modifica del can. 729 che regola la vita degli istituti secolari, perché ai membri di tali istituti non si applica la dimissione dall’istituto per assenza illegittima.",
+      "slice_sha256": "c6fd3980b118aa049c4435fb367d51be1ea9fd81ab6f38bfdf35b4a9c192d637"
+    },
+    {
+      "pdf_zero_based_page": 15,
+      "page_sha256": "eaac7695fff4c034ba012d3e556b6e8ba46905b4d5116a39f649c63ba05bd8a0",
+      "span": [
+        207,
+        361
+      ],
+      "excerpt": "Città del Vaticano, 8 settembre 2019 Natività della Beata Vergine Maria João Braz Card. de Aviz Prefetto c José Rodríguez Carballo, Arcivescovo Segretario",
+      "slice_sha256": "89cf398a8ccedd6c4c0ec5923fe10b68a8178085658607cb9bc833510b3e4d50"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "worker": 1,
+  "batch": 3,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/AdministrativeActs.lean",
+    "CanonLaw/Stage4/AdministrativeInterpretation.lean",
+    "CanonLaw/Stage4/AdministrativeRevocation.lean",
+    "CanonLaw/Stage4/AgeAdapters.lean",
+    "CanonLaw/Stage4/AssemblyRules.lean",
+    "CanonLaw/Stage4/BaptismalPersonhood.lean",
+    "CanonLaw/Stage4/DispensationAuthorityAndLimits.lean",
+    "CanonLaw/Stage4/DispensationCause.lean",
+    "CanonLaw/Stage4/DispensationClericalGuard.lean",
+    "CanonLaw/Stage4/DispensationCompetence.lean",
+    "CanonLaw/Stage4/DispensationTerritory.lean",
+    "CanonLaw/Stage4/DomicileDerivation.lean",
+    "CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean",
+    "CanonLaw/Stage4/PersonsAndDomicile.lean",
+    "CanonLaw/Stage4/PrivilegeCessation.lean",
+    "CanonLaw/Stage4/PrivilegeDestruction.lean",
+    "CanonLaw/Stage4/PrivilegeGrantAndPossession.lean",
+    "CanonLaw/Stage4/ReasonAdapters.lean",
+    "CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean",
+    "CanonLaw/Stage4/RescriptExtensions.lean",
+    "CanonLaw/Stage4/RescriptForumAndCrossReference.lean",
+    "CanonLaw/Stage4/ResidenceReckoning.lean",
+    "CanonLaw/Stage4/RightsAdapters.lean",
+    "CanonLaw/Stage4/Statutes.lean",
+    "CanonLaw/Stage4/SuccessiveDispensationCessation.lean",
+    "CanonLaw/Stage4/TerritorialLawScope.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:102:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears"
+    },
+    {
+      "stable_id": "CIC:102:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedMonths"
+    }
+  ],
+  "declarations_inspected": 582,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

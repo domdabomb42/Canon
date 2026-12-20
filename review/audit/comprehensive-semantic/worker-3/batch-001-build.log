@@ -1,0 +1,243 @@
+⚠ [107/111] Replayed CanonLaw.Stage4.PenalLaw
+warning: CanonLaw/Stage4/PenalLaw.lean:113:5: Variable name `omission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1076:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1076:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1077:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1077:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1079:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1079:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, declared, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1079:39: This simp argument is unused:
+  declared
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1091:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1091:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1092:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1092:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1094:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1094:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, declared, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1094:39: This simp argument is unused:
+  declared
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1102:14: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1441:5: Variable name `greaterEvils` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _greaterEvils
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:2006:5: Variable name `absent` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _absent
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:2565:5: Variable name `penalty` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _penalty
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4587:5: Variable name `departed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _departed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4611:38: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4621:8: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [latae, undeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4632:8: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [latae, undeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4885:5: Variable name `notIn1355or1356` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notIn1355or1356
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:4938:5: Variable name `prohibition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _prohibition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5574:48: Variable name `onlyPrecept` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _onlyPrecept
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7574:5: Variable name `kind` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _kind
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7866:5: Variable name `authorityEnded` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _authorityEnded
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7963:12: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared] at route
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7974:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7985:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:7993:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:8004:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [111/111] Built CanonLaw.BookVII.ProceduralRules (7.1s)
+warning: CanonLaw/BookVII/ProceduralRules.lean:92:51: Variable name `accusedPresent` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _accusedPresent
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:136:4: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reservedPanelValid, reservedCauseRequiresThreeJudges] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:233:39: Variable name `panel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _panel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (111 jobs).

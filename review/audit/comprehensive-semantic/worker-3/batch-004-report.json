@@ -1,0 +1,259 @@
+{
+  "worker": 3,
+  "batch": 4,
+  "count": 50,
+  "first_id": "CIC:1333:p1i3@1983-aas-85cd71a9fcf1",
+  "last_id": "CIC:1337:p2@1983-aas-85cd71a9fcf1",
+  "initial_severity": {
+    "MAJOR": 43,
+    "PASS": 6,
+    "MINOR": 1
+  },
+  "final_severity": {
+    "PASS": 42,
+    "UNRESOLVED": 8
+  },
+  "corrected_witnesses": 44,
+  "corrected_witness_primary_repair_kinds": {
+    "combined": 43,
+    "declaration_mapping": 1
+  },
+  "repair_group_count": 39,
+  "repair_kinds": {
+    "c1333p1i3-office-attached-right-duty-all-or-particular-exercise-scope": "combined",
+    "c1333p2-1983-special-rule-post-sentence-governance-incapacity-version": "combined",
+    "c1333p2-2021-special-rule-post-sentence-or-decree-this-penalty": "combined",
+    "c1333p3-1983-never-affects-any-applicable-exclusion-gate": "combined",
+    "c1333p3-2021-never-affects-any-applicable-exclusion-gate": "combined",
+    "c1333p3i1-object-and-penalty-constituting-superior-authority": "combined",
+    "c1333p3i1-2021-no-permission-converse": "substantive_model",
+    "c1333p3i2-held-residence-right-by-reason-of-office": "combined",
+    "c1333p3i2-2021-no-permission-converse": "substantive_model",
+    "c1333p3i3-held-right-to-administer-office-related-goods": "combined",
+    "c1333p4-listed-receipts-and-suspension-prohibition": "combined",
+    "c1334p1-2021-direct-proof-all-four-source-alternatives": "declaration_mapping",
+    "c1334p2-prospective-law-only-and-actual-full-scope": "combined",
+    "c1335-exact-act-linked-emergency-and-separate-request-permission": "combined",
+    "c1335p1-explicit-competent-judgment-permission-not-actual-imposition": "combined",
+    "c1335p2-2021-latin-and-english-extraction-spaces": "source_provenance",
+    "c1336p1-1983-offender-and-listed-or-other-legal-source": "combined",
+    "c1336p1-2021-open-catalogue-offender-scope": "combined",
+    "c1336p1i1-1983-residence-modes-and-specified-location": "combined",
+    "c1336p1i2-1983-nine-deprivation-objects-honorary-included": "combined",
+    "c1336p1i3-1983-referenced-object-and-geographic-exercise-scope": "combined",
+    "c1336p1i4-1983-penal-transfer-other-office-identity": "combined",
+    "c1336p2-1983-exact-item3-automatic-catalogue-reference": "combined",
+    "c1336p2i1-2021-residence-prescription-specific-location": "combined",
+    "c1336p2i2-2021-monetary-order-church-purpose-conference-guidelines": "combined",
+    "c1336p3i1-2021-residence-prohibition-specific-location": "combined",
+    "c1336p3i2-2021-office-task-and-geographic-exercise-scope": "combined",
+    "c1336p3i3-2021-order-power-act-all-or-specified-identity": "combined",
+    "c1336p3i4-2021-governance-power-act-all-or-specified-identity": "combined",
+    "c1336p3i5-2021-right-privilege-insignia-title-use-identities": "combined",
+    "c1336p3i6-2021-electoral-voice-and-voting-entitlement-scope": "combined",
+    "c1336p3i7-2021-wearing-ecclesiastical-or-religious-dress": "combined",
+    "c1336p4i1-2021-selected-held-office-or-task-deprivation-scope": "combined",
+    "c1336p4i2-2021-held-confession-or-preaching-faculty-identity": "combined",
+    "c1336p4i3-2021-held-delegated-governance-power-identity": "combined",
+    "c1336p4i4-2021-held-specified-right-privilege-insignia-title": "combined",
+    "c1336p4i5-2021-whole-or-part-remuneration-guidelines-and-support": "combined",
+    "c1337p1-clerical-status-and-religious-membership-distinct-scope": "combined",
+    "c1337p2-same-location-consent-and-extradiocesan-designated-house": "combined"
+  },
+  "repair_group_kinds": {
+    "combined": 35,
+    "substantive_model": 2,
+    "declaration_mapping": 1,
+    "source_provenance": 1
+  },
+  "new_repair_group_ids": [
+    "c1333p1i3-office-attached-right-duty-all-or-particular-exercise-scope",
+    "c1333p2-1983-special-rule-post-sentence-governance-incapacity-version",
+    "c1333p2-2021-special-rule-post-sentence-or-decree-this-penalty",
+    "c1333p3-1983-never-affects-any-applicable-exclusion-gate",
+    "c1333p3-2021-never-affects-any-applicable-exclusion-gate",
+    "c1333p3i1-2021-no-permission-converse",
+    "c1333p3i1-object-and-penalty-constituting-superior-authority",
+    "c1333p3i2-2021-no-permission-converse",
+    "c1333p3i2-held-residence-right-by-reason-of-office",
+    "c1333p3i3-held-right-to-administer-office-related-goods",
+    "c1333p4-listed-receipts-and-suspension-prohibition",
+    "c1334p1-2021-direct-proof-all-four-source-alternatives",
+    "c1334p2-prospective-law-only-and-actual-full-scope",
+    "c1335-exact-act-linked-emergency-and-separate-request-permission",
+    "c1335p1-explicit-competent-judgment-permission-not-actual-imposition",
+    "c1335p2-2021-latin-and-english-extraction-spaces",
+    "c1336p1-1983-offender-and-listed-or-other-legal-source",
+    "c1336p1-2021-open-catalogue-offender-scope",
+    "c1336p1i1-1983-residence-modes-and-specified-location",
+    "c1336p1i2-1983-nine-deprivation-objects-honorary-included",
+    "c1336p1i3-1983-referenced-object-and-geographic-exercise-scope",
+    "c1336p1i4-1983-penal-transfer-other-office-identity",
+    "c1336p2-1983-exact-item3-automatic-catalogue-reference",
+    "c1336p2i1-2021-residence-prescription-specific-location",
+    "c1336p2i2-2021-monetary-order-church-purpose-conference-guidelines",
+    "c1336p3i1-2021-residence-prohibition-specific-location",
+    "c1336p3i2-2021-office-task-and-geographic-exercise-scope",
+    "c1336p3i3-2021-order-power-act-all-or-specified-identity",
+    "c1336p3i4-2021-governance-power-act-all-or-specified-identity",
+    "c1336p3i5-2021-right-privilege-insignia-title-use-identities",
+    "c1336p3i6-2021-electoral-voice-and-voting-entitlement-scope",
+    "c1336p3i7-2021-wearing-ecclesiastical-or-religious-dress",
+    "c1336p4i1-2021-selected-held-office-or-task-deprivation-scope",
+    "c1336p4i2-2021-held-confession-or-preaching-faculty-identity",
+    "c1336p4i3-2021-held-delegated-governance-power-identity",
+    "c1336p4i4-2021-held-specified-right-privilege-insignia-title",
+    "c1336p4i5-2021-whole-or-part-remuneration-guidelines-and-support",
+    "c1337p1-clerical-status-and-religious-membership-distinct-scope",
+    "c1337p2-same-location-consent-and-extradiocesan-designated-house"
+  ],
+  "new_repair_group_count": 39,
+  "new_repair_group_kinds": {
+    "combined": 35,
+    "substantive_model": 2,
+    "declaration_mapping": 1,
+    "source_provenance": 1
+  },
+  "shared_with_previous_batches": [],
+  "supplemental_repairs_of_previously_assessed_witnesses": [
+    {
+      "repair_id": "c1311p2-charge-level-pastoral-duty-and-incident-level-penal-response",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Batch001 and Supplemental004"
+    },
+    {
+      "repair_id": "c1315-revised-qualified-cross-axis-eligibility-and-c1317-same-proposal",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1315:p2@CIC:1315:whole:pascite_gregem_dei_2021",
+        "CIC:1315:p2i1@CIC:1315:whole:pascite_gregem_dei_2021",
+        "CIC:1315:p2i2@CIC:1315:whole:pascite_gregem_dei_2021",
+        "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Batch001 and Supplemental004"
+    },
+    {
+      "repair_id": "c1315p3-1983-qualified-cross-axis-replacement",
+      "kind": "substantive_model",
+      "stable_ids": [
+        "CIC:1315:p3@1983-aas-85cd71a9fcf1"
+      ],
+      "verified": "Batch001 and Supplemental004"
+    },
+    {
+      "repair_id": "c1316-per-feasible-matter-care",
+      "kind": "substantive_model",
+      "stable_ids": [
+        "CIC:1316:main@1983-aas-85cd71a9fcf1",
+        "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Batch001 and Supplemental004"
+    },
+    {
+      "repair_id": "c1319p2-matching-precept-issuer-penalty-reference-review",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1319:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1319:p2@CIC:1319:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Batch001 and Supplemental004"
+    },
+    {
+      "repair_id": "c1335-same-actual-case-censure-exception-review",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1331:p2i2@1983-aas-85cd71a9fcf1",
+        "CIC:1331:p2i2@CIC:1331:whole:pascite_gregem_dei_2021",
+        "CIC:1332:main@1983-aas-85cd71a9fcf1",
+        "CIC:1332:p1@CIC:1332:whole:pascite_gregem_dei_2021",
+        "CIC:1332:p3@CIC:1332:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Supplemental004"
+    },
+    {
+      "repair_id": "c1323i4-c1326i3-c1327-1983-official-printed-edition-corroboration",
+      "kind": "source_provenance",
+      "stable_ids": [
+        "CIC:1323:maini4@1983-aas-85cd71a9fcf1",
+        "CIC:1326:p1i3@1983-aas-85cd71a9fcf1",
+        "CIC:1327:main@1983-aas-85cd71a9fcf1"
+      ],
+      "verified": "Exact LEV 1983 scan page/hash/crop checks and inventory tests; coordinator independently visually confirmed"
+    }
+  ],
+  "unresolved": [
+    {
+      "stable_id": "CIC:1333:p2@1983-aas-85cd71a9fcf1",
+      "reason": "Qualified source legal effect of post sententiam including competent issuance, notice/effectivity and scope of governance acts subject to special rule and suspension exclusions, distinct from revised decree provisions. No actual validity case conclusion certified."
+    },
+    {
+      "stable_id": "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021",
+      "reason": "Qualified interpretation of post sententiam vel decretum (legal effectiveness/notification time), scope of special rule vis-à-vis governance suspension exclusions and competent authority, actual decision's effect and governance act validity. Source shape conditional, no actual case finding."
+    },
+    {
+      "stable_id": "CIC:1333:p3@1983-aas-85cd71a9fcf1",
+      "reason": "Actual scope/identity and legal applicability of each of three referenced exclusions require individual source audits and qualified canonical review, including interaction with suspension competence and c1334. Direct 'never affects' relationship modeled conditionally, not certified effect."
+    },
+    {
+      "stable_id": "CIC:1333:p3@CIC:1333:whole:pascite_gregem_dei_2021",
+      "reason": "Qualified specific legal exclusions in referenced child items, actual superior authority and office status, automatic penalty and goods classification, and cross-provision interplay with suspension scope. Exact heading relationship modeled conditionally; child-specific comparisons follow."
+    },
+    {
+      "stable_id": "CIC:1333:p3i1@1983-aas-85cd71a9fcf1",
+      "reason": "Canonical meaning and actual jurisdiction of Superior poenam constituentis, legal authority over particular office/governance power and applicable penalty/competence limits. Explicit facts remain supplied; no legal jurisdiction finding."
+    },
+    {
+      "stable_id": "CIC:1333:p3i1@CIC:1333:whole:pascite_gregem_dei_2021",
+      "reason": "Actual legal power of competent constituting superior over same office or governance power and applicability of related scope restrictions require qualified review. No general legal permission to affect within-authority target derived."
+    },
+    {
+      "stable_id": "CIC:1335:main@1983-aas-85cd71a9fcf1",
+      "reason": "Canonical question: whether historical undeclared automatic suspension on a faithful's actual request has independent just-cause prerequisite, or just cause conditions request's lawfulness separately, and what legal effect a request without established just cause has. Dicastery revised guidance supports cautious just-cause route, does not expressly settle historical non-just case. Actual sacramental validity and cross-canon effect remain supplied."
+    },
+    {
+      "stable_id": "CIC:1335:p2@CIC:1335:whole:pascite_gregem_dei_2021",
+      "reason": "Effect of a faithful's actual request without established just cause: literal first request condition lacks that explicit qualifier, while current Dicastery §42 guide positive route includes it. Qualified legal review needed to settle whether just cause governs requested act's lifting as necessary condition or separately governs request lawfulness. Source scope and positive justified exception verified."
+    }
+  ],
+  "triage_current_proposals": {
+    "CATEGORY_3:resolved": 27,
+    "CATEGORY_2:resolved": 6,
+    "CATEGORY_1:open": 19
+  },
+  "triage_provisions": 50,
+  "triage_coordinator_status": "Independent central review pending on worker proposals; immutable original grades retained.",
+  "builds": [
+    "lake build CanonLaw.Stage4.PenalLaw CanonLaw.BookVII.ProceduralRules (111 jobs) passed"
+  ],
+  "regression": "Individual Batch004 compile checkpoints and all cumulative Batch001, Batch002, Batch003, Batch004, Supplemental004 fixtures recompiled successfully.",
+  "inventory_regeneration": "python tools/book6_1983_witnesses.py; python tools/stage4_book6_coverage.py. 201 original and 261 revised, 462 structurally mapped. Four revised Latin alternate source collations, one revised alternate English, three historical editorial readings corroborated by distinct LEV 1983 edition. Exact original AAS physical print unverified. This is structural only.",
+  "pytest": [
+    {
+      "command": "python -m pytest tests/test_stage4_book6_inventory.py tests/test_stage4_source_omission_cases.py tests/test_stage4_book7_inventory.py -q",
+      "passed": 36
+    }
+  ],
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 4,
+    "count": 50,
+    "modules": [
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 1910,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 7291.137575,
+  "provisions_per_hour_observed": 24.193755526551012,
+  "remaining_hours_at_observed_rate": 43.31696246371882,
+  "limitations": "Primary initial/final grades unchanged by supplemental triage; proposed resolutions and source corroboration independently reviewed by coordinator. Scoped source-relative conditional mathematical statements only, no certification of canonical interpretations, applicability, sacramental validity, actual penalty liability, or full assignment completion. Pauses and supplemental rework included in observed elapsed rate."
+}

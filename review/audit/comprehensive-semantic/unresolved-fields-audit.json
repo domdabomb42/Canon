@@ -1,0 +1,3071 @@
+{
+  "generated_at_utc": "2026-12-20T16:29:58.971130+00:00",
+  "scope": "Live primary JSONL receipts with final_severity UNRESOLVED; excludes MINOR residuals",
+  "cutover_receipt_ordinals": {
+    "1": 206,
+    "2": 155,
+    "3": 162
+  },
+  "total_unresolved": 299,
+  "lacking_any_required_field": 299,
+  "missing_by_field": {
+    "stable_id": 0,
+    "specific_reason": 0,
+    "supporting_evidence": 299,
+    "attempted_repairs": 299,
+    "recommended_resolution": 299
+  },
+  "by_initial_severity": {
+    "CRITICAL": {
+      "total": 16,
+      "lacking_any": 16,
+      "supporting_evidence": 16,
+      "attempted_repairs": 16,
+      "recommended_resolution": 16
+    },
+    "MAJOR": {
+      "total": 239,
+      "lacking_any": 239,
+      "supporting_evidence": 239,
+      "attempted_repairs": 239,
+      "recommended_resolution": 239
+    },
+    "MINOR": {
+      "total": 8,
+      "lacking_any": 8,
+      "supporting_evidence": 8,
+      "attempted_repairs": 8,
+      "recommended_resolution": 8
+    },
+    "PASS": {
+      "total": 2,
+      "lacking_any": 2,
+      "supporting_evidence": 2,
+      "attempted_repairs": 2,
+      "recommended_resolution": 2
+    },
+    "UNRESOLVED": {
+      "total": 34,
+      "lacking_any": 34,
+      "supporting_evidence": 34,
+      "attempted_repairs": 34,
+      "recommended_resolution": 34
+    }
+  },
+  "by_worker": {
+    "1": {
+      "total": 189,
+      "lacking_any": 189,
+      "supporting_evidence": 189,
+      "attempted_repairs": 189,
+      "recommended_resolution": 189
+    },
+    "2": {
+      "total": 66,
+      "lacking_any": 66,
+      "supporting_evidence": 66,
+      "attempted_repairs": 66,
+      "recommended_resolution": 66
+    },
+    "3": {
+      "total": 44,
+      "lacking_any": 44,
+      "supporting_evidence": 44,
+      "attempted_repairs": 44,
+      "recommended_resolution": 44
+    }
+  },
+  "incomplete": [
+    {
+      "worker": 1,
+      "ordinal": 4,
+      "stable_id": "CIC:4:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 5,
+      "stable_id": "CIC:5:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 9,
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 10,
+      "stable_id": "CIC:6:p1i3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 12,
+      "stable_id": "CIC:6:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 13,
+      "stable_id": "CIC:7:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 14,
+      "stable_id": "CIC:8:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 15,
+      "stable_id": "CIC:8:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 16,
+      "stable_id": "CIC:9:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 17,
+      "stable_id": "CIC:10:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 18,
+      "stable_id": "CIC:11:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 19,
+      "stable_id": "CIC:12:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 20,
+      "stable_id": "CIC:12:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 21,
+      "stable_id": "CIC:12:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 22,
+      "stable_id": "CIC:13:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 23,
+      "stable_id": "CIC:13:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 24,
+      "stable_id": "CIC:13:p2i1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 25,
+      "stable_id": "CIC:13:p2i2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 26,
+      "stable_id": "CIC:13:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 27,
+      "stable_id": "CIC:14:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 28,
+      "stable_id": "CIC:15:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 29,
+      "stable_id": "CIC:15:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 30,
+      "stable_id": "CIC:16:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 31,
+      "stable_id": "CIC:16:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 32,
+      "stable_id": "CIC:16:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 33,
+      "stable_id": "CIC:17:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 34,
+      "stable_id": "CIC:18:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 35,
+      "stable_id": "CIC:19:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 36,
+      "stable_id": "CIC:20:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 37,
+      "stable_id": "CIC:21:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 38,
+      "stable_id": "CIC:22:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 39,
+      "stable_id": "CIC:23:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 41,
+      "stable_id": "CIC:24:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 42,
+      "stable_id": "CIC:25:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 43,
+      "stable_id": "CIC:26:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 44,
+      "stable_id": "CIC:27:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 45,
+      "stable_id": "CIC:28:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 46,
+      "stable_id": "CIC:29:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 47,
+      "stable_id": "CIC:30:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 48,
+      "stable_id": "CIC:31:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 49,
+      "stable_id": "CIC:31:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 50,
+      "stable_id": "CIC:32:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 51,
+      "stable_id": "CIC:33:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 52,
+      "stable_id": "CIC:33:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 53,
+      "stable_id": "CIC:34:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 54,
+      "stable_id": "CIC:34:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 55,
+      "stable_id": "CIC:34:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 56,
+      "stable_id": "CIC:35:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 57,
+      "stable_id": "CIC:36:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 59,
+      "stable_id": "CIC:37:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 60,
+      "stable_id": "CIC:38:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 62,
+      "stable_id": "CIC:40:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 63,
+      "stable_id": "CIC:41:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 64,
+      "stable_id": "CIC:42:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 65,
+      "stable_id": "CIC:43:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 66,
+      "stable_id": "CIC:44:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 67,
+      "stable_id": "CIC:45:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 68,
+      "stable_id": "CIC:46:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 69,
+      "stable_id": "CIC:47:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 70,
+      "stable_id": "CIC:48:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 71,
+      "stable_id": "CIC:49:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 72,
+      "stable_id": "CIC:50:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 73,
+      "stable_id": "CIC:51:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 74,
+      "stable_id": "CIC:52:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 75,
+      "stable_id": "CIC:53:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 76,
+      "stable_id": "CIC:54:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 77,
+      "stable_id": "CIC:54:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 78,
+      "stable_id": "CIC:55:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 79,
+      "stable_id": "CIC:56:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 80,
+      "stable_id": "CIC:57:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 81,
+      "stable_id": "CIC:57:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 82,
+      "stable_id": "CIC:57:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 83,
+      "stable_id": "CIC:58:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 84,
+      "stable_id": "CIC:58:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 86,
+      "stable_id": "CIC:59:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 87,
+      "stable_id": "CIC:60:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 88,
+      "stable_id": "CIC:61:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 89,
+      "stable_id": "CIC:62:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 90,
+      "stable_id": "CIC:63:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 91,
+      "stable_id": "CIC:63:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 92,
+      "stable_id": "CIC:63:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 93,
+      "stable_id": "CIC:64:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 94,
+      "stable_id": "CIC:65:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 95,
+      "stable_id": "CIC:65:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 96,
+      "stable_id": "CIC:65:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 97,
+      "stable_id": "CIC:66:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 98,
+      "stable_id": "CIC:67:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 99,
+      "stable_id": "CIC:67:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 101,
+      "stable_id": "CIC:68:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 102,
+      "stable_id": "CIC:69:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 103,
+      "stable_id": "CIC:70:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 104,
+      "stable_id": "CIC:71:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 105,
+      "stable_id": "CIC:72:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 106,
+      "stable_id": "CIC:73:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 107,
+      "stable_id": "CIC:74:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 108,
+      "stable_id": "CIC:75:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 109,
+      "stable_id": "CIC:76:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 110,
+      "stable_id": "CIC:76:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 111,
+      "stable_id": "CIC:77:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 112,
+      "stable_id": "CIC:78:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 113,
+      "stable_id": "CIC:78:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 114,
+      "stable_id": "CIC:78:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 115,
+      "stable_id": "CIC:79:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 116,
+      "stable_id": "CIC:80:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 117,
+      "stable_id": "CIC:80:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 118,
+      "stable_id": "CIC:80:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 119,
+      "stable_id": "CIC:81:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 120,
+      "stable_id": "CIC:82:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 121,
+      "stable_id": "CIC:83:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 122,
+      "stable_id": "CIC:83:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 123,
+      "stable_id": "CIC:84:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 124,
+      "stable_id": "CIC:85:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 125,
+      "stable_id": "CIC:86:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 126,
+      "stable_id": "CIC:87:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 127,
+      "stable_id": "CIC:87:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 128,
+      "stable_id": "CIC:88:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 129,
+      "stable_id": "CIC:89:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 130,
+      "stable_id": "CIC:90:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 131,
+      "stable_id": "CIC:90:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 132,
+      "stable_id": "CIC:91:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 133,
+      "stable_id": "CIC:92:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 134,
+      "stable_id": "CIC:93:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 135,
+      "stable_id": "CIC:94:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 136,
+      "stable_id": "CIC:94:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 137,
+      "stable_id": "CIC:94:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 138,
+      "stable_id": "CIC:95:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 139,
+      "stable_id": "CIC:95:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 140,
+      "stable_id": "CIC:96:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 142,
+      "stable_id": "CIC:97:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 143,
+      "stable_id": "CIC:98:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 144,
+      "stable_id": "CIC:98:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 145,
+      "stable_id": "CIC:99:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 146,
+      "stable_id": "CIC:100:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 147,
+      "stable_id": "CIC:101:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 148,
+      "stable_id": "CIC:101:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 149,
+      "stable_id": "CIC:102:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 150,
+      "stable_id": "CIC:102:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 151,
+      "stable_id": "CIC:102:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 152,
+      "stable_id": "CIC:103:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 153,
+      "stable_id": "CIC:104:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 154,
+      "stable_id": "CIC:105:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 155,
+      "stable_id": "CIC:105:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 156,
+      "stable_id": "CIC:106:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 157,
+      "stable_id": "CIC:107:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 158,
+      "stable_id": "CIC:107:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 159,
+      "stable_id": "CIC:107:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 163,
+      "stable_id": "CIC:109:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 164,
+      "stable_id": "CIC:109:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 166,
+      "stable_id": "CIC:111:main@CIC:111:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 167,
+      "stable_id": "CIC:111:p1@CIC:111:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 168,
+      "stable_id": "CIC:111:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 169,
+      "stable_id": "CIC:111:p2@CIC:111:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 170,
+      "stable_id": "CIC:111:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 171,
+      "stable_id": "CIC:111:p3@CIC:111:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 172,
+      "stable_id": "CIC:111:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 173,
+      "stable_id": "CIC:112:main@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 174,
+      "stable_id": "CIC:112:p1@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 175,
+      "stable_id": "CIC:112:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 176,
+      "stable_id": "CIC:112:p1i1@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 177,
+      "stable_id": "CIC:112:p1i1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 178,
+      "stable_id": "CIC:112:p1i2@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 179,
+      "stable_id": "CIC:112:p1i2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 180,
+      "stable_id": "CIC:112:p1i3@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 181,
+      "stable_id": "CIC:112:p1i3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 182,
+      "stable_id": "CIC:112:p2@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 183,
+      "stable_id": "CIC:112:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 184,
+      "stable_id": "CIC:112:p3@CIC:112:whole:de_concordia_2016",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 185,
+      "stable_id": "CIC:112:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 186,
+      "stable_id": "CIC:113:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 187,
+      "stable_id": "CIC:113:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 188,
+      "stable_id": "CIC:114:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 189,
+      "stable_id": "CIC:114:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 190,
+      "stable_id": "CIC:114:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 192,
+      "stable_id": "CIC:115:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 193,
+      "stable_id": "CIC:115:p3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 194,
+      "stable_id": "CIC:116:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 195,
+      "stable_id": "CIC:116:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 196,
+      "stable_id": "CIC:117:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 197,
+      "stable_id": "CIC:118:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 198,
+      "stable_id": "CIC:119:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 199,
+      "stable_id": "CIC:119:maini1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 200,
+      "stable_id": "CIC:119:maini2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 201,
+      "stable_id": "CIC:119:maini3@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 202,
+      "stable_id": "CIC:120:p1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 203,
+      "stable_id": "CIC:120:p2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 204,
+      "stable_id": "CIC:121:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 205,
+      "stable_id": "CIC:122:main@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 206,
+      "stable_id": "CIC:122:maini1@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 1,
+      "ordinal": 207,
+      "stable_id": "CIC:122:maini2@reconciled",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 6,
+      "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 19,
+      "stable_id": "CIC:648:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 22,
+      "stable_id": "CIC:649:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 35,
+      "stable_id": "CIC:653:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 49,
+      "stable_id": "CIC:658:maini2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 63,
+      "stable_id": "CIC:665:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 65,
+      "stable_id": "CIC:666:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 69,
+      "stable_id": "CIC:667:p4@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 70,
+      "stable_id": "CIC:668:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 72,
+      "stable_id": "CIC:668:p3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 73,
+      "stable_id": "CIC:668:p4@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 75,
+      "stable_id": "CIC:669:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 79,
+      "stable_id": "CIC:672:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 86,
+      "stable_id": "CIC:677:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 89,
+      "stable_id": "CIC:678:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 91,
+      "stable_id": "CIC:679:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 93,
+      "stable_id": "CIC:681:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 97,
+      "stable_id": "CIC:683:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 98,
+      "stable_id": "CIC:683:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 100,
+      "stable_id": "CIC:684:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 101,
+      "stable_id": "CIC:684:p3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 102,
+      "stable_id": "CIC:684:p4@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 104,
+      "stable_id": "CIC:685:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 106,
+      "stable_id": "CIC:686:p1@CIC:686:p1:competentias_2022",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 107,
+      "stable_id": "CIC:686:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 109,
+      "stable_id": "CIC:686:p3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 110,
+      "stable_id": "CIC:687:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 112,
+      "stable_id": "CIC:688:p2@CIC:688:p2:competentias_2022",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 113,
+      "stable_id": "CIC:688:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 115,
+      "stable_id": "CIC:689:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 116,
+      "stable_id": "CIC:689:p3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 117,
+      "stable_id": "CIC:690:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 118,
+      "stable_id": "CIC:690:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 121,
+      "stable_id": "CIC:692:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 122,
+      "stable_id": "CIC:693:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 123,
+      "stable_id": "CIC:694:main@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 124,
+      "stable_id": "CIC:694:p1@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 125,
+      "stable_id": "CIC:694:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 126,
+      "stable_id": "CIC:694:p1i1@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 127,
+      "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 128,
+      "stable_id": "CIC:694:p1i2@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 129,
+      "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 130,
+      "stable_id": "CIC:694:p1i3@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 131,
+      "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 132,
+      "stable_id": "CIC:694:p2@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 133,
+      "stable_id": "CIC:694:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 134,
+      "stable_id": "CIC:694:p3@CIC:694:whole:communis_vita_2019",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 135,
+      "stable_id": "CIC:694:p3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 136,
+      "stable_id": "CIC:695:p1@CIC:695:p1:recognitum_2022",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 137,
+      "stable_id": "CIC:695:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 138,
+      "stable_id": "CIC:695:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 139,
+      "stable_id": "CIC:696:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 140,
+      "stable_id": "CIC:696:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 141,
+      "stable_id": "CIC:697:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 142,
+      "stable_id": "CIC:697:maini1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 143,
+      "stable_id": "CIC:697:maini2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 144,
+      "stable_id": "CIC:697:maini3@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 146,
+      "stable_id": "CIC:699:p1@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 147,
+      "stable_id": "CIC:699:p2@CIC:699:p2:competentias_2022",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 148,
+      "stable_id": "CIC:699:p2@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 149,
+      "stable_id": "CIC:700:main@CIC:700:whole:competentias_2022",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 150,
+      "stable_id": "CIC:700:main@CIC:700:whole:expedit_2023",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 151,
+      "stable_id": "CIC:700:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 152,
+      "stable_id": "CIC:701:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 155,
+      "stable_id": "CIC:703:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 2,
+      "ordinal": 157,
+      "stable_id": "CIC:705:main@archive-be259afe3e25",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 3,
+      "stable_id": "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 26,
+      "stable_id": "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 27,
+      "stable_id": "CIC:1315:p3@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 29,
+      "stable_id": "CIC:1316:main@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 30,
+      "stable_id": "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 37,
+      "stable_id": "CIC:1319:p2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 38,
+      "stable_id": "CIC:1319:p2@CIC:1319:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 41,
+      "stable_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 44,
+      "stable_id": "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 50,
+      "stable_id": "CIC:1323:main@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 51,
+      "stable_id": "CIC:1323:main@CIC:1323:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 58,
+      "stable_id": "CIC:1323:maini4@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 62,
+      "stable_id": "CIC:1323:maini6@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 63,
+      "stable_id": "CIC:1323:maini6@CIC:1323:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 66,
+      "stable_id": "CIC:1324:p1@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 67,
+      "stable_id": "CIC:1324:p1@CIC:1324:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 70,
+      "stable_id": "CIC:1324:p1i2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 71,
+      "stable_id": "CIC:1324:p1i2@CIC:1324:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 72,
+      "stable_id": "CIC:1324:p1i3@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 73,
+      "stable_id": "CIC:1324:p1i3@CIC:1324:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 94,
+      "stable_id": "CIC:1326:p1@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 95,
+      "stable_id": "CIC:1326:p1@CIC:1326:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 105,
+      "stable_id": "CIC:1326:p3@CIC:1326:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 110,
+      "stable_id": "CIC:1328:p2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 111,
+      "stable_id": "CIC:1328:p2@CIC:1328:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 114,
+      "stable_id": "CIC:1329:p2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 115,
+      "stable_id": "CIC:1329:p2@CIC:1329:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 126,
+      "stable_id": "CIC:1331:p1i4@CIC:1331:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 129,
+      "stable_id": "CIC:1331:p2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 133,
+      "stable_id": "CIC:1331:p2i2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 134,
+      "stable_id": "CIC:1331:p2i2@CIC:1331:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 137,
+      "stable_id": "CIC:1331:p2i4@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 139,
+      "stable_id": "CIC:1331:p2i5@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 140,
+      "stable_id": "CIC:1331:p2i5@CIC:1331:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 141,
+      "stable_id": "CIC:1332:main@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 142,
+      "stable_id": "CIC:1332:p1@CIC:1332:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 143,
+      "stable_id": "CIC:1332:p2@CIC:1332:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 144,
+      "stable_id": "CIC:1332:p3@CIC:1332:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 153,
+      "stable_id": "CIC:1333:p2@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 154,
+      "stable_id": "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 155,
+      "stable_id": "CIC:1333:p3@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 156,
+      "stable_id": "CIC:1333:p3@CIC:1333:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 157,
+      "stable_id": "CIC:1333:p3i1@1983-aas-85cd71a9fcf1",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    },
+    {
+      "worker": 3,
+      "ordinal": 158,
+      "stable_id": "CIC:1333:p3i1@CIC:1333:whole:pascite_gregem_dei_2021",
+      "missing": [
+        "supporting_evidence",
+        "attempted_repairs",
+        "recommended_resolution"
+      ]
+    }
+  ],
+  "interpretation": "stable_id is the provision ID; legacy unresolved/unresolved_reason counts as a specific reason. Legacy evidence and repair notes are not promoted to explicit fields, and no recommendation is inferred."
+}

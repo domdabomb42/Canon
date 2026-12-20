@@ -1,0 +1,20 @@
+[
+  {
+    "repair_id": "c1333p2-effective-decision-event-c54-c1614",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1333:p2@1983-aas-85cd71a9fcf1",
+      "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Supplemental005, Batch004, Batch005 and affected module build"
+  },
+  {
+    "repair_id": "c1321-both-versions-substantive-fault-and-adjudicative-proof-separation",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+      "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Supplemental005, Batch001, Batch005, 111 affected build jobs and 35 targeted pytest"
+  }
+]
