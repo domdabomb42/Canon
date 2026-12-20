@@ -268,7 +268,9 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
     def test_historical_editorial_normalization_preserves_raw_ocr_distinction(self):
         coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
-        for canon, clause in ((1323, "maini4"), (1326, "p1i3")):
+        from book6_1983_witnesses import EDITORIALLY_NORMALIZED_TEXT
+        self.assertTrue({(1323, "maini4"), (1326, "p1i3")} <= set(EDITORIALLY_NORMALIZED_TEXT))
+        for canon, clause in sorted(EDITORIALLY_NORMALIZED_TEXT):
             original = next(row for row in coverage if row["canon"] == canon and row["clause"] == clause
                             and row["version_track"] == "pinned_1983_archive_witness")
             with self.subTest(canon=canon, clause=clause):
