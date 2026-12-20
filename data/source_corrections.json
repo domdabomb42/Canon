@@ -329,6 +329,32 @@
         "end": 1646,
         "clause_text_sha256": "2279e19bdeefd31d0f1c40396e54f079107fbe20d97dee2ff6b36588586c78fc"
       }
+    },
+    {
+      "id": "WEB-74-MAIN",
+      "canon": "74",
+      "provision": "main",
+      "language": "latin",
+      "observed": "tenentur",
+      "editorial_reading": "tenetur",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 10, PDF page index 40",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "The rendered Vatican AAS OCR-retypeset page 40 (printed p. 10) reads tenetur. The singular quis and pinned English corroborate this grammatical reading. The original print and legal applicability remain pending independent review. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenetur illam pro foro externo probare, quoties id legitime ab eo petatur.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 40,
+        "page_text_sha256": "b3bffb760427d887874397ffa42d70240dae7e5c42d02caec13ecbed083fb5d4",
+        "start": 1483,
+        "end": 1628,
+        "clause_text_sha256": "68e0134b03da88b63a1e68413ca2294a7488ee940ee2633b7e770fb110c2e73a"
+      }
     }
   ]
 }
