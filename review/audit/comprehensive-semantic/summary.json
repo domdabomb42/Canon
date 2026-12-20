@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T21:44:12.394467+00:00",
+  "updated_at_utc": "2026-12-20T21:45:24.392821+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
   "primary_receipts_recorded": 929,
@@ -87,8 +87,8 @@
           "bridge_supplemental_regression_proofs": 1
         }
       ],
-      "provisional_rate_per_hour": 37.58,
-      "estimated_remaining_hours": 12.61
+      "provisional_rate_per_hour": 37.49,
+      "estimated_remaining_hours": 12.64
     },
     {
       "worker": 2,
@@ -180,8 +180,8 @@
           "residual_receipts_triaged": 1
         }
       ],
-      "provisional_rate_per_hour": 38.17,
-      "estimated_remaining_hours": 12.39
+      "provisional_rate_per_hour": 38.08,
+      "estimated_remaining_hours": 12.42
     },
     {
       "worker": 3,
@@ -211,8 +211,8 @@
         4,
         5
       ],
-      "provisional_rate_per_hour": 34.03,
-      "estimated_remaining_hours": 13.93
+      "provisional_rate_per_hour": 33.95,
+      "estimated_remaining_hours": 13.96
     },
     {
       "worker": 4,

@@ -1,6 +1,6 @@
 # Comprehensive Stage 4 semantic audit progress
 
-Updated 2026-12-20T21:44:12.394467+00:00. Baseline commit `a7eec678fa5d7697db50b5cfd95d1519589bd4b7`.
+Updated 2026-12-20T21:45:24.392821+00:00. Baseline commit `a7eec678fa5d7697db50b5cfd95d1519589bd4b7`.
 
 **929/3770 primary assessments with individual compile evidence recorded.** 2841 remaining, including 0 pending receipts.
 Worker-reported corrected provision receipts: 839. Unresolved: 328.
@@ -15,9 +15,9 @@ Initial grades: {'MINOR': 40, 'PASS': 56, 'MAJOR': 742, 'UNRESOLVED': 34, 'CRITI
 
 | Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 792 | 318 | 275 | 212 | 6 | 37.58 | 12.61 |
-| 2 | 796 | 323 | 314 | 69 | 6 | 38.17 | 12.39 |
-| 3 | 762 | 288 | 250 | 47 | 5 | 34.03 | 13.93 |
+| 1 | 792 | 318 | 275 | 212 | 6 | 37.49 | 12.64 |
+| 2 | 796 | 323 | 314 | 69 | 6 | 38.08 | 12.42 |
+| 3 | 762 | 288 | 250 | 47 | 5 | 33.95 | 13.96 |
 | 4 | 473 | 0 | 0 | 0 | 0 | 0.0 | Unavailable |
 | 5 | 473 | 0 | 0 | 0 | 0 | 0.0 | Unavailable |
 | 6 | 474 | 0 | 0 | 0 | 0 | 0.0 | Unavailable |
