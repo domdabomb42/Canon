@@ -26,12 +26,6 @@ VISUALLY_CORRECTED_TEXT = {
     (1312, "p1"): (
         "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
         "I o", "1\u00b0"),
-    (1323, "maini4"): (
-        "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
-        "maius", "malus"),
-    (1326, "p1i3"): (
-        "f713f8c7103f61eb7eec57e2c6a013863ac6c554d6d0e941bbc6ac35ae2e0256",
-        "sit,' eventum", "sit, eventum"),
     (1327, "main"): (
         "5f7adeb8d6da43d62839139352c2c58ea79b837d3067dc24c64cf940a325bb23",
         "atténuent", "attenuent"),
@@ -41,6 +35,50 @@ VISUALLY_CORRECTED_TEXT = {
     (1379, "main"): (
         "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
         "sacramen tum", "sacramentum"),
+}
+# OCR-retypeset AAS page 259 renders "maius"; independent historical
+# witnesses corroborate the editorial "malus". The original print is unverified.
+EDITORIALLY_NORMALIZED_TEXT = {
+    (1326, "p1i3"): (
+        "f713f8c7103f61eb7eec57e2c6a013863ac6c554d6d0e941bbc6ac35ae2e0256",
+        "sit,' eventum", "sit, eventum"),
+    (1323, "maini4"): (
+        "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
+        "maius", "malus"),
+}
+EDITORIALLY_NORMALIZED_HASHES = {
+    (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
+    (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
+}
+EDITORIAL_CORROBORATION = {
+    (1326, "p1i3"): {
+        "correction_method": "editorial_punctuation_normalization",
+        "raw_observed_reading": "sit,' eventum",
+        "normalized_reading": "sit, eventum",
+        "rendered_pdf_page_zero_based": 260,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending.",
+    },
+    (1323, "maini4"): {
+        "correction_method": "corroborated_editorial_normalization",
+        "raw_observed_reading": "maius",
+        "normalized_reading": "malus",
+        "rendered_pdf_page_zero_based": 259,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.clerus.org/clerus/dati/2000-02/12-2/DirittoCanonico.rtf.html",
+            "https://www.jgray.org/codes/1983CICLat_annotated_tablet.pdf",
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending.",
+    },
 }
 AGENT_VISUALLY_COLLATED = {
     # Rendered AAS PDF page 257 (printed p. 227), compared clause by clause.
@@ -67,13 +105,12 @@ AGENT_VISUALLY_COLLATED = {
     (1321, "p1"): "93ca3bc0a79d9c3d878f250ba8474d1038551890719e36d865e1e5a5038419f1",
     (1321, "p2"): "c3f868e819090f296d7cb26ea0b1a6c8ca915255ee38cd5f517d34ce731d9080",
     (1321, "p3"): "c737f6d3f7bbc9d0ecf35f7824c12455a3ec2e1c6bbc86594964ea7db50b0d19",
-    # Rendered AAS PDF page 259 (printed p. 229). Item 4 includes a
-    # source-anchored correction of the OCR's "maius" to printed "malus".
+    # Rendered OCR AAS PDF page 259 (printed p. 229); item 4 is separately
+    # editorially normalized because the rendered PDF reads "maius".
     (1323, "main"): "67fd19eb846a33069a30e6a64b274187330d30d9a0fe6d1f2ecc9495b7766750",
     (1323, "maini1"): "aaf68e79894086ba674a7a75d138a746f1291fa61b96fd4cef3ca85546d5b24c",
     (1323, "maini2"): "4909a9ae4e684beef6e4171539013de1d8a07d4b3fe1fd8e68754389f664f771",
     (1323, "maini3"): "cf65e08a0420bd4d70420d1b8411671d71822476c512dacdfae4d45e857aa29d",
-    (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
     (1323, "maini5"): "5c2614a588fc45e1240a4639f424bdc94d52a28b1d9334289e668a4f050e321b",
     (1323, "maini6"): "50aa40b07c277cee3b114bd5e79a3573b8d1127df0d18646e84404c49a4bf69a",
     (1323, "maini7"): "299d75873325ea80759d42393aa930d06f4b9230ab6c83b7a0d4cfa39978e29b",
@@ -96,7 +133,6 @@ AGENT_VISUALLY_COLLATED = {
     (1326, "p1"): "4bfa1ccdefcacbc0687a74f14cb3609bc3aebb74399637e76c9e13697f2da100",
     (1326, "p1i1"): "c66c97d7471c6bdd2c554c99298a8f0c57587beb70044edf58821a9df86be2d0",
     (1326, "p1i2"): "7ef6fee280357ba1e7ef063de3b69dbd23a265fe315a5eb64249b84c9628c9d9",
-    (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
     (1326, "p2"): "b877f35ecf96d1601300b7233e8b1675b3c8a9d8be64589d00bf008634d0a606",
     (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1329, "p1"): "d00df1cafc3f06f47574fd8bd8fc2605b95d6140abec39d4542f2c2c009ed9a2",
@@ -359,6 +395,14 @@ def build() -> dict:
                 if digest(value) != expected_ocr_hash or value.count(old) != 1:
                     raise ValueError(f"1983 visual correction anchor changed: {canon}:{identifier}")
                 value = value.replace(old, new)
+            editorial = EDITORIALLY_NORMALIZED_TEXT.get((canon, identifier))
+            if editorial is not None:
+                expected_ocr_hash, old, new = editorial
+                if digest(value) != expected_ocr_hash or value.count(old) != 1:
+                    raise ValueError(f"1983 editorial correction anchor changed: {canon}:{identifier}")
+                value = value.replace(old, new)
+                if digest(value) != EDITORIALLY_NORMALIZED_HASHES[(canon, identifier)]:
+                    raise ValueError(f"1983 editorial normalized clause changed: {canon}:{identifier}")
             collated_hash = AGENT_VISUALLY_COLLATED.get((canon, identifier))
             if collated_hash is not None and digest(value) != collated_hash:
                 raise ValueError(f"Visually collated 1983 clause changed: {canon}:{identifier}")
@@ -385,12 +429,20 @@ def build() -> dict:
                     "visual_correction": ({"ocr_normalized_clause_sha256": correction[0],
                         "replacement_from": correction[1], "replacement_to": correction[2]}
                         if correction else None),
+                    **({"editorial_correction": {
+                        "ocr_normalized_clause_sha256": editorial[0],
+                        "replacement_from": editorial[1], "replacement_to": editorial[2],
+                        **EDITORIAL_CORROBORATION[(canon, identifier)],
+                    }} if editorial else {}),
                     "normalized_clause_sha256": digest(value),
                     "clause_text_sha256": digest(value),
                 },
                 "source_transcription_status": (
                     "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending"
-                    if collated_hash else "OCR_clause_from_pinned_1983_AAS;_visual_collation_pending"
+                    if collated_hash else (
+                        "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending"
+                        if editorial else "OCR_clause_from_pinned_1983_AAS;_visual_collation_pending"
+                    )
                 ),
                 "agent_visual_collation": ({"pdf_page_zero_based": PAGE_RANGE.start +
                     bisect.bisect_right(starts, absolute_start) - 1,
@@ -412,6 +464,7 @@ def build() -> dict:
         "source_sha256": SOURCE_SHA256,
         "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
         "agent_visually_collated_clause_count": len(AGENT_VISUALLY_COLLATED),
+        "editorially_normalized_unverified_original_clause_count": len(EDITORIALLY_NORMALIZED_TEXT),
         "canon_count": len(headers),
         "clause_count": len(rows),
         "clauses": rows,

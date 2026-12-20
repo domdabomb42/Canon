@@ -24,6 +24,7 @@ from edition_registry import split_registered_witness  # noqa: E402
 from source_parser import normalize  # noqa: E402
 from book6_1983_witnesses import (  # noqa: E402
     build as build_1983_witnesses, normalize_fragment,
+    EDITORIALLY_NORMALIZED_HASHES,
 )
 
 MODULE = ROOT / "CanonLaw/Stage4/PenalLaw.lean"
@@ -170,7 +171,7 @@ _HISTORICAL_DIRECT_BATCHES = {
         ["canon1321p3_1983_external_violation_gives_rebuttable_presumption",
          "canon1321p3_1983_contrary_evidence_blocks_presumption"]),
     (1323, "main"): ("67fd19eb846a33069a30e6a64b274187330d30d9a0fe6d1f2ecc9495b7766750",
-        ["Canon1323ExemptionGrounds", "PunishableAfterOriginalCanon1323Review"],
+        ["Canon1323OriginalExemptionGrounds", "AnyOriginalExemptionGroundByCanon1323", "PunishableAfterOriginalCanon1323Review"],
         ["canon1323main_1983_established_ground_excludes_penalty"]),
     (1323, "maini1"): ("aaf68e79894086ba674a7a75d138a746f1291fa61b96fd4cef3ca85546d5b24c",
         ["AgeExemptionByCanon1323", "ExemptFromPenaltyByCanon1323"],
@@ -184,7 +185,7 @@ _HISTORICAL_DIRECT_BATCHES = {
         ["canon1323i3_1983_unforeseeable_or_unavoidable_fortuity_exempts",
          "canon1323i3_foreseeable_event_alone_is_not_the_accident_route"]),
     (1323, "maini4"): ("16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
-        ["NecessityOrGraveFearByCanon1323i4", "NecessityExemptionByCanon1323i4"],
+        ["NecessityOrGraveFearByCanon1323i4", "QualifyingPressureByCanon1323i4", "NecessityExemptionByCanon1323i4"],
         ["canon1323i4_1983_grave_pressure_retains_both_exclusions",
          "canon1323i4_intrinsic_evil_falls_outside_exception"]),
     (1323, "maini5"): ("5c2614a588fc45e1240a4639f424bdc94d52a28b1d9334289e668a4f050e321b",
@@ -192,9 +193,10 @@ _HISTORICAL_DIRECT_BATCHES = {
         ["canon1323i5_1983_unjust_attack_and_due_moderation_exempt",
          "canon1323i5_excessive_defense_is_outside_this_exemption"]),
     (1323, "maini6"): ("50aa40b07c277cee3b114bd5e79a3573b8d1127df0d18646e84404c49a4bf69a",
-        ["LackOfReasonByCanon1323i6", "ExemptForLackOfReasonByCanon1323i6"],
+        ["OriginalLackOfReasonByCanon1323i6", "OriginalLackOfReasonExemptionByCanon1323i6"],
         ["canon1323i6_1983_lack_of_reason_retains_cross_references",
-         "canon1323i6_cross_referenced_exceptions_must_be_checked"]),
+         "canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground",
+         "canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground"]),
     (1323, "maini7"): ("299d75873325ea80759d42393aa930d06f4b9230ab6c83b7a0d4cfa39978e29b",
         ["MistakenExemptingCircumstanceByCanon1323i7",
          "ExemptByInculpableMistakeAboutCircumstancesByCanon1323i7"],
@@ -207,17 +209,21 @@ _HISTORICAL_DIRECT_BATCHES = {
          "canon1325_1983_voluntarily_nourished_passion_is_excluded"]),
     (1326, "p1"): ("4bfa1ccdefcacbc0687a74f14cb3609bc3aebb74399637e76c9e13697f2da100",
         ["AggravatingFactsByCanon1326p1", "OriginalAggravatingGroundByCanon1326p1",
-         "OriginalMayIncreasePenaltyByCanon1326p1"],
+         "AggravationContextByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
         ["canon1326p1_1983_any_original_ground_permits_aggravation",
-         "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"]),
+         "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation",
+         "canon1326p1_1983_no_context_no_aggravation_permission"]),
     (1326, "p1i1"): ("c66c97d7471c6bdd2c554c99298a8f0c57587beb70044edf58821a9df86be2d0",
-        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1",
+         "PersistentOffendingGroundByCanon1326p1i1"],
         ["canon1326p1_1983_first_ground_permits_aggravation"]),
     (1326, "p1i2"): ("7ef6fee280357ba1e7ef063de3b69dbd23a265fe315a5eb64249b84c9628c9d9",
-        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1",
+         "DignityOrAbuseGroundByCanon1326p1i2"],
         ["canon1326p1_1983_dignity_or_office_abuse_permits_aggravation"]),
     (1326, "p1i3"): ("8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
-        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1"],
+        ["OriginalAggravatingGroundByCanon1326p1", "OriginalMayIncreasePenaltyByCanon1326p1",
+         "ForeseenCulpableOffenseGroundByCanon1326p1i3"],
         ["canon1326p1_1983_foreseen_culpable_result_and_omitted_precautions_permit_aggravation"]),
     (1326, "p2"): ("b877f35ecf96d1601300b7233e8b1675b3c8a9d8be64589d00bf008634d0a606",
         ["OriginalAdditionalPenaltyOrPenanceByCanon1326p2"],
@@ -262,22 +268,34 @@ _ORIGINAL_1324_ITEMS = {
 for _clause, (_hash, _theorem) in _ORIGINAL_1324_ITEMS.items():
     _HISTORICAL_DIRECT_BATCHES[(1324, _clause)] = (_hash,
         ["MitigatingFactsByCanon1324p1", "MitigationResponseByCanon1324p1",
-         "ListedMitigationGroundByCanon1324", "MitigationDirectiveByCanon1324"],
-        [_theorem, "canon1324p1_untempered_unsubstituted_response_fails_directive"])
+         "ListedMitigationGroundByCanon1324", "MitigationDirectiveByCanon1324",
+         *(["CulpableReasonLossByCanon1324p1i2", "OriginalMitigatesByCanon1324p1i2"]
+           if _clause == "p1i2" else []),
+         *(["QualifyingPressureByCanon1323i4", "MitigatesByCanon1324p1i5"]
+           if _clause == "p1i5" else []),
+         *(["LegitimateDefenseByCanon1323i5", "MitigatesByCanon1324p1i6"]
+           if _clause == "p1i6" else []),
+         *(["MitigatesByCanon1324p1i7"] if _clause == "p1i7" else []),
+         *(["MitigatesByCanon1324p1i8"] if _clause == "p1i8" else [])],
+        [_theorem, "canon1324p1_untempered_unsubstituted_response_fails_directive",
+         *(["canon1324p1i3_voluntarily_excited_passion_is_excluded",
+            "canon1324p1i3_voluntarily_nourished_passion_is_excluded"] if _clause == "p1i3" else [])])
 _HISTORICAL_DIRECT_BATCHES[(1324, "p1")] = (
     "f31e4d31f8577355745ffb44bc6c83a11d4ff79fb7c9105c2c36e7670f2cc6b3",
-    ["Canon1324TextVersion", "ListedMitigationGroundByCanon1324",
+    ["Canon1324TextVersion", "MitigationResponseByCanon1324p1", "ListedMitigationGroundByCanon1324",
      "MitigationDirectiveByCanon1324", "MitigationDirectiveCompliedWithByCanon1324"],
     ["canon1324p1_1983_listed_ground_creates_mitigation_directive",
      "canon1324p1_1983_mitigation_does_not_erase_established_liability",
-     "canon1324p1_untempered_unsubstituted_response_fails_directive"])
+     "canon1324p1_untempered_unsubstituted_response_fails_directive",
+     "canon1324p1_no_committed_delict_no_mitigation_directive",
+     "canon1324p1_no_prescribed_penalty_no_mitigation_directive"])
 _HISTORICAL_DIRECT_BATCHES[(1324, "p2")] = (
     "dc007cc725b98e612e59661193529fed9b854f2e93de26c64757b8556082dd86",
-    ["OtherMitigationByCanon1324p2", "OtherMitigationPermissionByCanon1324p2"],
+    ["OtherMitigationByCanon1324p2", "JudgeMayApplyOtherMitigationByCanon1324p2", "OtherMitigationPermissionByCanon1324p2"],
     ["canon1324p2_1983_other_gravity_reducing_circumstance_permits_judge"])
 _HISTORICAL_DIRECT_BATCHES[(1324, "p3")] = (
     "44047e76f611fca7affd3ceb0f0f77c1c81c0cded10ee85067fa2b24405eb2d3",
-    ["OriginalLataeBindingAfterCanon1324p3", "ListedMitigationGroundByCanon1324"],
+    ["OriginalLataeExclusionGroundByCanon1324p3", "ListedMitigationGroundByCanon1324"],
     ["canon1324p3_1983_listed_mitigation_precludes_automatic_binding"])
 _CENSURE_1331_HASHES = {
     "p1": "50a405d6671bddb22789a59d75a5acf47a83296832043dcbae92f0fee6698c4b",
@@ -826,9 +844,9 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1323, 'maini1'): ['AgeExemptionByCanon1323', 'UnderSixteenByCanon1323', 'ExemptFromPenaltyByCanon1323', 'canon1323maini1_under_sixteen_is_exempt_from_penalty', 'canon1323maini1_sixteen_year_boundary'],
     (1323, 'maini2'): ['InculpableIgnoranceByCanon1323i2', 'IgnoranceExemptionByCanon1323i2', 'canon1323i2_inadvertence_or_error_without_fault_exempts', 'canon1323i2_faulty_ignorance_does_not_meet_the_exemption'],
     (1323, 'maini3'): ['PhysicalForceOrFortuitousEventByCanon1323i3', 'ForceOrFortuitousExemptionByCanon1323i3', 'canon1323i3_foreseeable_event_alone_is_not_the_accident_route'],
-    (1323, 'maini4'): ['NecessityOrGraveFearByCanon1323i4', 'NecessityExemptionByCanon1323i4', 'canon1323i4_grave_pressure_exemption_keeps_both_exclusions', 'canon1323i4_intrinsic_evil_falls_outside_exception'],
+    (1323, 'maini4'): ['NecessityOrGraveFearByCanon1323i4', 'QualifyingPressureByCanon1323i4', 'NecessityExemptionByCanon1323i4', 'canon1323i4_grave_pressure_exemption_keeps_both_exclusions', 'canon1323i4_intrinsic_evil_falls_outside_exception'],
     (1323, 'maini5'): ['LegitimateDefenseByCanon1323i5', 'DefenseExemptionByCanon1323i5', 'canon1323i5_excessive_defense_is_outside_this_exemption'],
-    (1323, 'maini6'): ['LackOfReasonByCanon1323i6', 'ExemptForLackOfReasonByCanon1323i6', 'canon1323i6_cross_referenced_exceptions_must_be_checked'],
+    (1323, 'maini6'): ['LackOfReasonByCanon1323i6', 'ExemptForLackOfReasonByCanon1323i6', 'canon1323i6_cross_referenced_exceptions_must_be_checked', 'canon1323i6_revised_canon1326p1i4_restriction_blocks_lack_of_reason_ground'],
     (1323, 'maini7'): ['MistakenExemptingCircumstanceByCanon1323i7', 'ExemptByInculpableMistakeAboutCircumstancesByCanon1323i7', 'canon1323i7_inculpable_belief_about_exempting_circumstance_exempts', 'canon1323i7_culpable_mistake_does_not_meet_exemption'],
     (1324, 'p1'): ['MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i1'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i1', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
@@ -842,13 +860,13 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1324, 'p1i8'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i8', 'canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p1i9'): ['MitigatingFactsByCanon1324p1', 'MitigatesByCanon1324p1i9', 'canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground', 'MitigationResponseByCanon1324p1', 'AnyListedMitigationByCanon1324p1', 'ResponseRequiredForListedMitigationByCanon1324p1', 'canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance'],
     (1324, 'p2'): ['OtherMitigationByCanon1324p2', 'JudgeMayApplyOtherMitigationByCanon1324p2', 'canon1324p2_other_gravity_reducing_circumstance_permits_mitigation'],
-    (1324, 'p3'): ['ListedMitigationOutcomeByCanon1324p3', 'OutcomeForListedMitigationByCanon1324p3', 'exampleMinorLataePenaltyOutcome', 'canon1324p3_listed_mitigation_removes_latae_binding_but_allows_other_response', 'canon1324p3_minor_countermodel_separates_mitigation_from_exemption'],
+    (1324, 'p3'): ['ListedMitigationOutcomeByCanon1324p3', 'RevisedLataeExclusionGroundByCanon1324p3', 'MilderPenaltyOrPenancePermittedByCanon1324p3', 'canon1324p3_2021_listed_mitigation_precludes_automatic_binding', 'canon1324p3_2021_milder_response_permitted_for_either_purpose', 'canon1324p3_2021_no_named_purpose_blocks_milder_response_permission'],
     (1325, 'main'): ['IgnoranceQualityByCanon1325', 'IgnoranceConsideredUnder1323or1324ByCanon1325', 'canon1325_gross_ignorance_is_never_counted_for_exemption_or_mitigation', 'canon1325_affected_ignorance_is_never_counted_for_exemption_or_mitigation'],
-    (1326, 'p1'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'MoreSeverePenaltyRequiredByCanon1326p1', 'canon1326p1_established_listed_circumstance_requires_more_severe_penalty', 'canon1326p1_no_increased_severity_fails_the_aggravation_consequence'],
-    (1326, 'p1i1'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'MoreSeverePenaltyRequiredByCanon1326p1', 'canon1326p1_established_listed_circumstance_requires_more_severe_penalty', 'canon1326p1_no_increased_severity_fails_the_aggravation_consequence'],
-    (1326, 'p1i2'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'MoreSeverePenaltyRequiredByCanon1326p1', 'canon1326p1_established_listed_circumstance_requires_more_severe_penalty', 'canon1326p1_no_increased_severity_fails_the_aggravation_consequence'],
-    (1326, 'p1i3'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'MoreSeverePenaltyRequiredByCanon1326p1', 'canon1326p1_established_listed_circumstance_requires_more_severe_penalty', 'canon1326p1_no_increased_severity_fails_the_aggravation_consequence'],
-    (1326, 'p1i4'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'MoreSeverePenaltyRequiredByCanon1326p1', 'canon1326p1_established_listed_circumstance_requires_more_severe_penalty', 'canon1326p1_no_increased_severity_fails_the_aggravation_consequence'],
+    (1326, 'p1'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
+    (1326, 'p1i1'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
+    (1326, 'p1i2'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
+    (1326, 'p1i3'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
+    (1326, 'p1i4'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
     (1326, 'p2'): ['AggravatedPenaltyByCanon1326', 'AdditionalPenaltyOrPenancePermittedByCanon1326p2', 'canon1326p2_listed_aggravation_allows_additional_penalty_or_penance', 'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule'],
     (1326, 'p3'): ['AggravatedPenaltyByCanon1326', 'FacultativePenaltyBecomesMandatoryByCanon1326p3', 'canon1326p3_listed_aggravation_converts_facultative_penalty_to_mandatory', 'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory'],
     (1327, 'main'): ['Canon1327CircumstanceEffect', 'Canon1327NormSource', 'CircumstanceRuleByCanon1327', 'CircumstanceRuleAuthorizedByCanon1327', 'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes'],
@@ -1126,17 +1144,29 @@ _REVISED_1324_ITEM_THEOREMS = {
     "p1i9": "canon1324p1i9_2021_inculpable_penalty_ignorance_creates_directive",
     "p1i10": "canon1324p1i10_2021_grave_incomplete_imputability_creates_directive",
 }
-DECLARATIONS[(1324, "p1")] = ["Canon1324TextVersion", "ListedMitigationGroundByCanon1324",
+DECLARATIONS[(1324, "p1")] = ["Canon1324TextVersion", "MitigationResponseByCanon1324p1", "ListedMitigationGroundByCanon1324",
     "MitigationDirectiveByCanon1324", "MitigationDirectiveCompliedWithByCanon1324",
     "canon1324p1_2021_listed_ground_creates_mitigation_directive",
-    "canon1324p1_untempered_unsubstituted_response_fails_directive"]
+    "canon1324p1_untempered_unsubstituted_response_fails_directive",
+    "canon1324p1_no_committed_delict_no_mitigation_directive",
+    "canon1324p1_no_prescribed_penalty_no_mitigation_directive"]
 for _clause, _theorem in _REVISED_1324_ITEM_THEOREMS.items():
     DECLARATIONS[(1324, _clause)] = ["MitigatingFactsByCanon1324p1",
         "MitigationResponseByCanon1324p1", "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324", _theorem,
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"]
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        *(["CulpableReasonLossByCanon1324p1i2", "MitigatesByCanon1324p1i2"]
+          if _clause == "p1i2" else []),
+        *(["QualifyingPressureByCanon1323i4", "MitigatesByCanon1324p1i5"]
+          if _clause == "p1i5" else []),
+        *(["LegitimateDefenseByCanon1323i5", "MitigatesByCanon1324p1i6"]
+          if _clause == "p1i6" else []),
+        *(["MitigatesByCanon1324p1i7"] if _clause == "p1i7" else []),
+        *(["MitigatesByCanon1324p1i8"] if _clause == "p1i8" else []),
+        *(["canon1324p1i3_voluntarily_excited_passion_is_excluded",
+           "canon1324p1i3_voluntarily_nourished_passion_is_excluded"] if _clause == "p1i3" else [])]
 DECLARATIONS[(1324, "p2")] = ["OtherMitigationByCanon1324p2",
-    "OtherMitigationPermissionByCanon1324p2",
+    "JudgeMayApplyOtherMitigationByCanon1324p2", "OtherMitigationPermissionByCanon1324p2",
     "canon1324p2_2021_other_gravity_reducing_circumstance_permits_judge"]
 DECLARATIONS[(1335, "p1")] = ["CensureAndExpiatoryPenaltyByCanon1335p1",
     "ExpiatoryAdditionPermittedByCanon1335p1",
@@ -1151,9 +1181,12 @@ for _clause, _specific in {
 }.items():
     DECLARATIONS[(1326, _clause)] = [
         "AggravatingFactsByCanon1326p1", "AggravatingCircumstanceByCanon1326p1",
-        "RevisedMustIncreasePenaltyByCanon1326p1", "AggravatedPenaltySelectionByCanon1326p1",
+        "AggravationContextByCanon1326p1", "RevisedMustIncreasePenaltyByCanon1326p1", "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1", _specific,
         "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty",
+        *(["PersistentOffendingGroundByCanon1326p1i1"] if _clause == "p1i1" else []),
+        *(["DignityOrAbuseGroundByCanon1326p1i2"] if _clause == "p1i2" else []),
     ]
 DECLARATIONS[(1340, "p3")] = ["OrdinaryPenanceAdditionByCanon1340p3",
     "PenanceAdditionPermittedByCanon1340p3",
@@ -1353,11 +1386,11 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground',
     'canon1324p1i9_faulty_ignorance_does_not_fit_the_unavoidable_ignorance_ground',
     'canon1324p2_other_gravity_reducing_circumstance_permits_mitigation',
-    'canon1324p3_minor_countermodel_separates_mitigation_from_exemption',
+    'canon1324p3_2021_listed_mitigation_precludes_automatic_binding',
+    'canon1324p3_2021_milder_response_permitted_for_either_purpose',
+    'canon1324p3_2021_no_named_purpose_blocks_milder_response_permission',
     'canon1325_affected_ignorance_is_never_counted_for_exemption_or_mitigation',
     'canon1325_gross_ignorance_is_never_counted_for_exemption_or_mitigation',
-    'canon1326p1_established_listed_circumstance_requires_more_severe_penalty',
-    'canon1326p1_no_increased_severity_fails_the_aggravation_consequence',
     'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule',
     'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory',
     'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes',
@@ -1909,11 +1942,14 @@ def build() -> dict:
     historical = build_1983_witnesses()
     for clause in historical["clauses"]:
         agent_collated = clause.get("agent_visual_collation") is not None
+        editorial = clause["source_witness"].get("editorial_correction")
         rows.append({
             **clause,
             "version_track": "pinned_1983_archive_witness",
             "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
-                                 if agent_collated else "original_1983_Latin_OCR;_no_English_translation"),
+                                 if agent_collated else (
+                                     "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation"
+                                     if editorial else "original_1983_Latin_OCR;_no_English_translation")),
             "english_language_status": "translation_unavailable",
             "source_inventory_snapshot_verified": False,
             "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
@@ -2032,8 +2068,15 @@ def build() -> dict:
         original = archived_by_canon[canon][clause]
         if original["source_witness"]["clause_text_sha256"] != proof["clause_sha256"]:
             raise ValueError(f"Version-specific historical clause text changed: {key}")
-        if original.get("agent_visual_collation") is None:
-            raise ValueError(f"Historical direct proof lacks agent source collation: {key}")
+        agent_collated = original.get("agent_visual_collation") is not None
+        editorial = original["source_witness"].get("editorial_correction")
+        editorial_witness = (
+            EDITORIALLY_NORMALIZED_HASHES.get(key) == proof["clause_sha256"] and
+            editorial is not None and editorial["original_print_verified"] is False and
+            editorial["independent_review_pending"] is True
+        )
+        if not (agent_collated or editorial_witness):
+            raise ValueError(f"Historical direct proof lacks agent source collation or qualified editorial witness: {key}")
         mapped = proof["declarations"]
         missing = [name for name in mapped if name not in kinds]
         theorem_names = [name for name in mapped if kinds.get(name) in {"theorem", "lemma"}]
@@ -2059,7 +2102,9 @@ def build() -> dict:
         original["historical_direct_proof"] = {
             "basis": "version_specific_original_1983_clause_model",
             "original_clause_sha256": proof["clause_sha256"],
-            "agent_visual_collation_complete": True,
+            "agent_visual_collation_complete": agent_collated,
+            **({"editorially_normalized_witness": True,
+                "source_qualification": editorial["qualification"]} if editorial_witness else {}),
             "contextual_legal_review_complete": False,
             "law_in_force_certified": False,
             "selected_substantive_theorems": substantive,
@@ -2131,6 +2176,8 @@ def build() -> dict:
             "historical_direct_version_specific_witnesses": len(HISTORICAL_DIRECT_PROOFS),
             "historical_agent_visually_collated_witnesses": sum(
                 bool(r.get("agent_visual_collation")) for r in rows),
+            "historical_editorially_normalized_unverified_original_witnesses": sum(
+                bool(r["source_witness"].get("editorial_correction")) for r in rows),
             "source_linked_clause_models": sum(bool(r["source_linked_clause_model"]) for r in rows),
             "substantive_mapped_theorems": len({n for r in rows for n in r["substantive_theorem_declarations"]}),
             "assumed_rule_mapped_theorems": len({n for r in rows for n in r.get("assumed_rule_theorem_declarations", [])}),
@@ -2220,7 +2267,7 @@ Updated: 2026-12-19
 ## Scope and source versions
 
 - Canons 1311-1399: 89 canons.
-- Original 1983 AAS OCR clause witnesses: {s['archive_clause_witness_count']}; {c['historical_agent_visually_collated_witnesses']} agent visually collated against the pinned PDF, with independent review pending.
+- Original 1983 AAS OCR clause witnesses: {s['archive_clause_witness_count']}; {c['historical_agent_visually_collated_witnesses']} agent visually collated against the pinned PDF, {c['historical_editorially_normalized_unverified_original_witnesses']} editorially normalized with original print unverified, and independent review pending.
 - Registered 2021 replacement clauses: {s['registered_2021_replacement_clause_count']}.
 - Versioned source witnesses: {s['versioned_witness_count']}; the 1983 text and 2021 revision remain separate.
 - The registered 2021 replacement has an effective-date witness for 8 December 2021; individual law-in-force applicability is not certified. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
@@ -2234,7 +2281,7 @@ Updated: 2026-12-19
 - Revised 2021 clauses mathematically complete: {revised_complete}/{len(revised)} ({revised_complete / len(revised):.1%}); remaining revised clauses partial: {len(revised) - revised_complete}. Archive witnesses remain distinct and are not counted as revised-law implementations.
 - Original 1983 clauses with a reused local theorem: {c['historical_exact_text_proof_reuse_witnesses']}/{s['archive_clause_witness_count']}. Each reused model is guarded by exact whole-canon Latin equality with the registered 2021 witness and by an explicit theorem allowlist; independent source and contextual canonical review remain pending.
 - Revised clauses with an exact clause-level reuse: {c['historical_clause_exact_text_proof_reuse_witnesses']}. These are guarded by equality of the exact Latin clause and its hash, plus the visually collated original clause and a theorem allowlist; neighboring text and legal applicability are not inferred.
-- Original 1983 clauses with a direct version-specific theorem mapping: {c['historical_direct_version_specific_witnesses']}/{s['archive_clause_witness_count']}. This route requires the pinned original clause hash, agent visual collation, and an explicit substantive theorem list; independent review remains pending.
+- Original 1983 clauses with a direct version-specific theorem mapping: {c['historical_direct_version_specific_witnesses']}/{s['archive_clause_witness_count']}. This route requires the pinned witness clause hash, agent visual collation or an explicitly qualified editorial normalization, and an explicit substantive theorem list. Direct models for editorially normalized witnesses are complete only relative to the normalized text; original print and independent review remain pending.
 - Substantive mapped theorem declarations: {c['substantive_mapped_theorems']}.
 - Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: {c['assumed_rule_mapped_theorems']}.
 - Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: {c['assumed_consequence_mapped_theorems']}.

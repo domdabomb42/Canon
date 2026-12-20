@@ -40,14 +40,15 @@
     "historical_exact_text_proof_reuse_witnesses": 11,
     "historical_clause_exact_text_proof_reuse_witnesses": 6,
     "historical_direct_version_specific_witnesses": 190,
-    "historical_agent_visually_collated_witnesses": 195,
+    "historical_agent_visually_collated_witnesses": 193,
+    "historical_editorially_normalized_unverified_original_witnesses": 2,
     "source_linked_clause_models": 462,
-    "substantive_mapped_theorems": 585,
+    "substantive_mapped_theorems": 594,
     "assumed_rule_mapped_theorems": 0,
     "assumed_consequence_mapped_theorems": 0,
     "external_judgment_premise_theorems": 4,
     "coverage_rate": 1.0,
-    "penal_law_theorem_declarations": 760
+    "penal_law_theorem_declarations": 767
   },
   "source_certification": {
     "pinned_hashes_and_available_spans_verified": true,
@@ -1673,7 +1674,8 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "Canon1323ExemptionGrounds",
+        "Canon1323OriginalExemptionGrounds",
+        "AnyOriginalExemptionGroundByCanon1323",
         "PunishableAfterOriginalCanon1323Review",
         "canon1323main_1983_established_ground_excludes_penalty"
       ],
@@ -1907,26 +1909,34 @@
         "canon_pdf_page_end_zero_based": 259,
         "canon_extracted_text_sha256": "212eab2aba916ef495c8cb843c4ddc57312b56e0cf29d1d3a0690580267cfcd7",
         "ocr_clause_fragment_sha256": "d6fe6c7b1422a2aa636b55f5c61216b35454ee227fa1bab56ee0df627ee03c9e",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
           "replacement_from": "maius",
-          "replacement_to": "malus"
+          "replacement_to": "malus",
+          "correction_method": "corroborated_editorial_normalization",
+          "raw_observed_reading": "maius",
+          "normalized_reading": "malus",
+          "rendered_pdf_page_zero_based": 259,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.clerus.org/clerus/dati/2000-02/12-2/DirittoCanonico.rtf.html",
+            "https://www.jgray.org/codes/1983CICLat_annotated_tablet.pdf",
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending."
         },
         "normalized_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
         "clause_text_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 259,
-        "printed_page": 229,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "translation_unavailable",
       "version_track": "pinned_1983_archive_witness",
-      "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
+      "alignment_status": "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
       "mathematical_formalization": "complete",
@@ -1934,6 +1944,7 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "NecessityOrGraveFearByCanon1323i4",
+        "QualifyingPressureByCanon1323i4",
         "NecessityExemptionByCanon1323i4",
         "canon1323i4_1983_grave_pressure_retains_both_exclusions",
         "canon1323i4_intrinsic_evil_falls_outside_exception"
@@ -1950,7 +1961,9 @@
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
-        "agent_visual_collation_complete": true,
+        "agent_visual_collation_complete": false,
+        "editorially_normalized_witness": true,
+        "source_qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending.",
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
@@ -2063,18 +2076,21 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "LackOfReasonByCanon1323i6",
-        "ExemptForLackOfReasonByCanon1323i6",
+        "OriginalLackOfReasonByCanon1323i6",
+        "OriginalLackOfReasonExemptionByCanon1323i6",
         "canon1323i6_1983_lack_of_reason_retains_cross_references",
-        "canon1323i6_cross_referenced_exceptions_must_be_checked"
+        "canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground",
+        "canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground"
       ],
       "proved_theorem_declarations": [
         "canon1323i6_1983_lack_of_reason_retains_cross_references",
-        "canon1323i6_cross_referenced_exceptions_must_be_checked"
+        "canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground",
+        "canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground"
       ],
       "substantive_theorem_declarations": [
         "canon1323i6_1983_lack_of_reason_retains_cross_references",
-        "canon1323i6_cross_referenced_exceptions_must_be_checked"
+        "canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground",
+        "canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -2085,7 +2101,8 @@
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
           "canon1323i6_1983_lack_of_reason_retains_cross_references",
-          "canon1323i6_cross_referenced_exceptions_must_be_checked"
+          "canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground",
+          "canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground"
         ]
       }
     },
@@ -2194,22 +2211,29 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "Canon1324TextVersion",
+        "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "MitigationDirectiveCompliedWithByCanon1324",
         "canon1324p1_1983_listed_ground_creates_mitigation_directive",
         "canon1324p1_1983_mitigation_does_not_erase_established_liability",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "proved_theorem_declarations": [
         "canon1324p1_1983_listed_ground_creates_mitigation_directive",
         "canon1324p1_1983_mitigation_does_not_erase_established_liability",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "substantive_theorem_declarations": [
         "canon1324p1_1983_listed_ground_creates_mitigation_directive",
         "canon1324p1_1983_mitigation_does_not_erase_established_liability",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -2221,7 +2245,9 @@
         "selected_substantive_theorems": [
           "canon1324p1_1983_listed_ground_creates_mitigation_directive",
           "canon1324p1_1983_mitigation_does_not_erase_established_liability",
-          "canon1324p1_untempered_unsubstituted_response_fails_directive"
+          "canon1324p1_untempered_unsubstituted_response_fails_directive",
+          "canon1324p1_no_committed_delict_no_mitigation_directive",
+          "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
         ]
       }
     },
@@ -2335,6 +2361,8 @@
         "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
+        "CulpableReasonLossByCanon1324p1i2",
+        "OriginalMitigatesByCanon1324p1i2",
         "canon1324p1i2_1983_culpable_disturbance_creates_directive",
         "canon1324p1_untempered_unsubstituted_response_fails_directive"
       ],
@@ -2403,15 +2431,21 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i3_1983_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i3_1983_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "substantive_theorem_declarations": [
         "canon1324p1i3_1983_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -2422,7 +2456,9 @@
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
           "canon1324p1i3_1983_grave_unexcited_passion_creates_directive",
-          "canon1324p1_untempered_unsubstituted_response_fails_directive"
+          "canon1324p1_untempered_unsubstituted_response_fails_directive",
+          "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+          "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
         ]
       }
     },
@@ -2536,6 +2572,8 @@
         "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
+        "QualifyingPressureByCanon1323i4",
+        "MitigatesByCanon1324p1i5",
         "canon1324p1i5_1983_grave_pressure_with_excluded_act_creates_directive",
         "canon1324p1_untempered_unsubstituted_response_fails_directive"
       ],
@@ -2603,6 +2641,8 @@
         "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
+        "LegitimateDefenseByCanon1323i5",
+        "MitigatesByCanon1324p1i6",
         "canon1324p1i6_1983_excessive_defense_creates_directive",
         "canon1324p1_untempered_unsubstituted_response_fails_directive"
       ],
@@ -2670,6 +2710,7 @@
         "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
+        "MitigatesByCanon1324p1i7",
         "canon1324p1i7_1983_unjust_provocation_creates_directive",
         "canon1324p1_untempered_unsubstituted_response_fails_directive"
       ],
@@ -2737,6 +2778,7 @@
         "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
+        "MitigatesByCanon1324p1i8",
         "canon1324p1i8_1983_culpable_mistake_creates_directive",
         "canon1324p1_untempered_unsubstituted_response_fails_directive"
       ],
@@ -2935,6 +2977,7 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OtherMitigationByCanon1324p2",
+        "JudgeMayApplyOtherMitigationByCanon1324p2",
         "OtherMitigationPermissionByCanon1324p2",
         "canon1324p2_1983_other_gravity_reducing_circumstance_permits_judge"
       ],
@@ -2995,7 +3038,7 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
-        "OriginalLataeBindingAfterCanon1324p3",
+        "OriginalLataeExclusionGroundByCanon1324p3",
         "ListedMitigationGroundByCanon1324",
         "canon1324p3_1983_listed_mitigation_precludes_automatic_binding"
       ],
@@ -3127,17 +3170,21 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "OriginalAggravatingGroundByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "OriginalMayIncreasePenaltyByCanon1326p1",
         "canon1326p1_1983_any_original_ground_permits_aggravation",
-        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"
+        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation",
+        "canon1326p1_1983_no_context_no_aggravation_permission"
       ],
       "proved_theorem_declarations": [
         "canon1326p1_1983_any_original_ground_permits_aggravation",
-        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"
+        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation",
+        "canon1326p1_1983_no_context_no_aggravation_permission"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1_1983_any_original_ground_permits_aggravation",
-        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"
+        "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation",
+        "canon1326p1_1983_no_context_no_aggravation_permission"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -3148,7 +3195,8 @@
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
           "canon1326p1_1983_any_original_ground_permits_aggravation",
-          "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation"
+          "canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation",
+          "canon1326p1_1983_no_context_no_aggravation_permission"
         ]
       }
     },
@@ -3193,6 +3241,7 @@
       "lean_declarations": [
         "OriginalAggravatingGroundByCanon1326p1",
         "OriginalMayIncreasePenaltyByCanon1326p1",
+        "PersistentOffendingGroundByCanon1326p1i1",
         "canon1326p1_1983_first_ground_permits_aggravation"
       ],
       "proved_theorem_declarations": [
@@ -3254,6 +3303,7 @@
       "lean_declarations": [
         "OriginalAggravatingGroundByCanon1326p1",
         "OriginalMayIncreasePenaltyByCanon1326p1",
+        "DignityOrAbuseGroundByCanon1326p1i2",
         "canon1326p1_1983_dignity_or_office_abuse_permits_aggravation"
       ],
       "proved_theorem_declarations": [
@@ -3291,26 +3341,32 @@
         "canon_pdf_page_end_zero_based": 260,
         "canon_extracted_text_sha256": "eb28ba0ddff7e605d82498dbfa997b0af233763014557293c0c8cf139fe51022",
         "ocr_clause_fragment_sha256": "73dc8c403f80547fc02e77b6668fe217f5d241146564e974367b3e67fccdd872",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "f713f8c7103f61eb7eec57e2c6a013863ac6c554d6d0e941bbc6ac35ae2e0256",
           "replacement_from": "sit,' eventum",
-          "replacement_to": "sit, eventum"
+          "replacement_to": "sit, eventum",
+          "correction_method": "editorial_punctuation_normalization",
+          "raw_observed_reading": "sit,' eventum",
+          "normalized_reading": "sit, eventum",
+          "rendered_pdf_page_zero_based": 260,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending."
         },
         "normalized_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
         "clause_text_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 260,
-        "printed_page": 230,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "translation_unavailable",
       "version_track": "pinned_1983_archive_witness",
-      "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
+      "alignment_status": "original_1983_Latin_editorially_normalized_original_print_pending;_no_English_translation",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
       "mathematical_formalization": "complete",
@@ -3319,6 +3375,7 @@
       "lean_declarations": [
         "OriginalAggravatingGroundByCanon1326p1",
         "OriginalMayIncreasePenaltyByCanon1326p1",
+        "ForeseenCulpableOffenseGroundByCanon1326p1i3",
         "canon1326p1_1983_foreseen_culpable_result_and_omitted_precautions_permit_aggravation"
       ],
       "proved_theorem_declarations": [
@@ -3331,7 +3388,9 @@
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
         "original_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
-        "agent_visual_collation_complete": true,
+        "agent_visual_collation_complete": false,
+        "editorially_normalized_witness": true,
+        "source_qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending.",
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
@@ -15205,6 +15264,7 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "NecessityOrGraveFearByCanon1323i4",
+        "QualifyingPressureByCanon1323i4",
         "NecessityExemptionByCanon1323i4",
         "canon1323i4_grave_pressure_exemption_keeps_both_exclusions",
         "canon1323i4_intrinsic_evil_falls_outside_exception"
@@ -15340,10 +15400,12 @@
       "lean_declarations": [
         "LackOfReasonByCanon1323i6",
         "ExemptForLackOfReasonByCanon1323i6",
-        "canon1323i6_cross_referenced_exceptions_must_be_checked"
+        "canon1323i6_cross_referenced_exceptions_must_be_checked",
+        "canon1323i6_revised_canon1326p1i4_restriction_blocks_lack_of_reason_ground"
       ],
       "proved_theorem_declarations": [
-        "canon1323i6_cross_referenced_exceptions_must_be_checked"
+        "canon1323i6_cross_referenced_exceptions_must_be_checked",
+        "canon1323i6_revised_canon1326p1i4_restriction_blocks_lack_of_reason_ground"
       ],
       "substantive_theorem_declarations": [
         "canon1323i6_cross_referenced_exceptions_must_be_checked"
@@ -15473,19 +15535,26 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "Canon1324TextVersion",
+        "MitigationResponseByCanon1324p1",
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "MitigationDirectiveCompliedWithByCanon1324",
         "canon1324p1_2021_listed_ground_creates_mitigation_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "proved_theorem_declarations": [
         "canon1324p1_2021_listed_ground_creates_mitigation_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "substantive_theorem_declarations": [
         "canon1324p1_2021_listed_ground_creates_mitigation_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1_no_committed_delict_no_mitigation_directive",
+        "canon1324p1_no_prescribed_penalty_no_mitigation_directive"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -15619,7 +15688,9 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i2_2021_culpable_disturbance_without_aggravator_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "CulpableReasonLossByCanon1324p1i2",
+        "MitigatesByCanon1324p1i2"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i2_2021_culpable_disturbance_without_aggravator_creates_directive",
@@ -15690,15 +15761,21 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i3_2021_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i3_2021_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "substantive_theorem_declarations": [
         "canon1324p1i3_2021_grave_unexcited_passion_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "canon1324p1i3_voluntarily_excited_passion_is_excluded",
+        "canon1324p1i3_voluntarily_nourished_passion_is_excluded"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -15832,7 +15909,9 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i5_2021_grave_pressure_with_excluded_act_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "QualifyingPressureByCanon1323i4",
+        "MitigatesByCanon1324p1i5"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i5_2021_grave_pressure_with_excluded_act_creates_directive",
@@ -15903,7 +15982,9 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i6_2021_excessive_defense_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "LegitimateDefenseByCanon1323i5",
+        "MitigatesByCanon1324p1i6"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i6_2021_excessive_defense_creates_directive",
@@ -15974,7 +16055,8 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i7_2021_unjust_provocation_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "MitigatesByCanon1324p1i7"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i7_2021_unjust_provocation_creates_directive",
@@ -16045,7 +16127,8 @@
         "ListedMitigationGroundByCanon1324",
         "MitigationDirectiveByCanon1324",
         "canon1324p1i8_2021_culpable_mistake_creates_directive",
-        "canon1324p1_untempered_unsubstituted_response_fails_directive"
+        "canon1324p1_untempered_unsubstituted_response_fails_directive",
+        "MitigatesByCanon1324p1i8"
       ],
       "proved_theorem_declarations": [
         "canon1324p1i8_2021_culpable_mistake_creates_directive",
@@ -16254,6 +16337,7 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OtherMitigationByCanon1324p2",
+        "JudgeMayApplyOtherMitigationByCanon1324p2",
         "OtherMitigationPermissionByCanon1324p2",
         "canon1324p2_2021_other_gravity_reducing_circumstance_permits_judge"
       ],
@@ -16320,17 +16404,21 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "ListedMitigationOutcomeByCanon1324p3",
-        "OutcomeForListedMitigationByCanon1324p3",
-        "exampleMinorLataePenaltyOutcome",
-        "canon1324p3_listed_mitigation_removes_latae_binding_but_allows_other_response",
-        "canon1324p3_minor_countermodel_separates_mitigation_from_exemption"
+        "RevisedLataeExclusionGroundByCanon1324p3",
+        "MilderPenaltyOrPenancePermittedByCanon1324p3",
+        "canon1324p3_2021_listed_mitigation_precludes_automatic_binding",
+        "canon1324p3_2021_milder_response_permitted_for_either_purpose",
+        "canon1324p3_2021_no_named_purpose_blocks_milder_response_permission"
       ],
       "proved_theorem_declarations": [
-        "canon1324p3_listed_mitigation_removes_latae_binding_but_allows_other_response",
-        "canon1324p3_minor_countermodel_separates_mitigation_from_exemption"
+        "canon1324p3_2021_listed_mitigation_precludes_automatic_binding",
+        "canon1324p3_2021_milder_response_permitted_for_either_purpose",
+        "canon1324p3_2021_no_named_purpose_blocks_milder_response_permission"
       ],
       "substantive_theorem_declarations": [
-        "canon1324p3_minor_countermodel_separates_mitigation_from_exemption"
+        "canon1324p3_2021_listed_mitigation_precludes_automatic_binding",
+        "canon1324p3_2021_milder_response_permitted_for_either_purpose",
+        "canon1324p3_2021_no_named_purpose_blocks_milder_response_permission"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -16459,15 +16547,18 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "RevisedMustIncreasePenaltyByCanon1326p1",
         "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1",
         "canon1326p1_2021_listed_ground_creates_aggravation_duty",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "proved_theorem_declarations": [
         "canon1326p1_2021_listed_ground_creates_aggravation_duty",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1_2021_listed_ground_creates_aggravation_duty",
@@ -16531,15 +16622,19 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "RevisedMustIncreasePenaltyByCanon1326p1",
         "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1",
         "canon1326p1i1_2021_persistent_bad_will_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty",
+        "PersistentOffendingGroundByCanon1326p1i1"
       ],
       "proved_theorem_declarations": [
         "canon1326p1i1_2021_persistent_bad_will_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1i1_2021_persistent_bad_will_requires_aggravation",
@@ -16603,15 +16698,19 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "RevisedMustIncreasePenaltyByCanon1326p1",
         "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1",
         "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty",
+        "DignityOrAbuseGroundByCanon1326p1i2"
       ],
       "proved_theorem_declarations": [
         "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
@@ -16675,15 +16774,18 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "RevisedMustIncreasePenaltyByCanon1326p1",
         "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1",
         "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "proved_theorem_declarations": [
         "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
@@ -16747,15 +16849,18 @@
       "lean_declarations": [
         "AggravatingFactsByCanon1326p1",
         "AggravatingCircumstanceByCanon1326p1",
+        "AggravationContextByCanon1326p1",
         "RevisedMustIncreasePenaltyByCanon1326p1",
         "AggravatedPenaltySelectionByCanon1326p1",
         "AggravatedSelectionCompliesByCanon1326p1",
         "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "proved_theorem_declarations": [
         "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",
-        "canon1326p1_2021_unincreased_selection_fails_duty_compliance"
+        "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
+        "canon1326p1_2021_no_context_no_aggravation_duty"
       ],
       "substantive_theorem_declarations": [
         "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",

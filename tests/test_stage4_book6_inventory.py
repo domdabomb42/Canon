@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage4_book6_coverage import registered_clauses  # noqa: E402
 from book6_1983_witnesses import (SOURCE, SOURCE_SHA256, PAGE_RANGE, digest,
-    normalize_fragment, AGENT_VISUALLY_COLLATED)  # noqa: E402
+    normalize_fragment, AGENT_VISUALLY_COLLATED, EDITORIALLY_NORMALIZED_TEXT)  # noqa: E402
 
 
 class Book6InventoryRegressionTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 excerpt = text[witness["ocr_clause_start"]:witness["ocr_clause_end"]]
                 self.assertEqual(digest(excerpt), witness["ocr_clause_fragment_sha256"])
                 extracted = normalize_fragment(excerpt)
-                correction = witness.get("visual_correction")
+                correction = witness.get("visual_correction") or witness.get("editorial_correction")
                 if correction:
                     self.assertEqual(digest(extracted), correction["ocr_normalized_clause_sha256"])
                     self.assertEqual(extracted.count(correction["replacement_from"]), 1)
@@ -80,11 +80,22 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                                      witness["pdf_page_start_zero_based"])
                     self.assertEqual(row["agent_visual_collation"]["printed_page"],
                                      witness["pdf_page_start_zero_based"] - 30)
+                elif (row["canon"], row["clause"]) in EDITORIALLY_NORMALIZED_TEXT:
+                    self.assertIn("editorial_normalization", row["source_transcription_status"])
+                    self.assertIsNone(row["agent_visual_collation"])
+                    self.assertIsNone(witness["visual_correction"])
+                    self.assertFalse(correction["original_print_verified"])
+                    self.assertTrue(correction["independent_review_pending"])
+                    self.assertEqual(correction["raw_observed_reading"], correction["replacement_from"])
+                    self.assertFalse(row["historical_direct_proof"]["agent_visual_collation_complete"])
+                    self.assertTrue(row["historical_direct_proof"]["editorially_normalized_witness"])
+                    self.assertTrue(row["historical_direct_proof"]["source_qualification"])
                 else:
                     self.assertIn("visual_collation_pending", row["source_transcription_status"])
                 self.assertIsNone(row["english_text"])
         self.assertEqual(len(original), 201)
-        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 194)
+        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 192)
+        self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), 2)
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
 
@@ -253,7 +264,14 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         supplied_rule_theorems = _assumed_rule_theorems()
         supplied_consequence_theorems = (
             supplied_rule_theorems | ADDITIONAL_ASSUMED_CONSEQUENCE_PROJECTIONS)
-        self.assertGreaterEqual(len(supplied_rule_theorems), 47)
+        # The inventory can shrink when an assumed-consequence wrapper is
+        # replaced with a directly derived clause model.
+        self.assertNotIn(
+            "canon1324p3_listed_mitigation_removes_latae_binding_but_allows_other_response",
+            supplied_rule_theorems)
+        self.assertNotIn(
+            "canon1326p1_established_listed_circumstance_requires_more_severe_penalty",
+            supplied_rule_theorems)
         for row in self.rows:
             with self.subTest(stable_id=row["stable_id"]):
                 self.assertFalse(set(row["substantive_theorem_declarations"]) & supplied_consequence_theorems)
@@ -303,9 +321,17 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         original_mitigation = self.by_id["CIC:1324:p1i5@1983-aas-85cd71a9fcf1"]
         self.assertTrue(any("with_excluded_act" in name
                             for name in original_mitigation["substantive_theorem_declarations"]))
-        for canon, clause in ((1323, "maini4"), (1326, "p1i3"), (1327, "main")):
+        for canon, clause, method, observed, normalized in (
+            (1323, "maini4", "corroborated_editorial_normalization", "maius", "malus"),
+            (1326, "p1i3", "editorial_punctuation_normalization", "sit,' eventum", "sit, eventum"),
+        ):
             original = self.by_id[f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"]
-            self.assertIsNotNone(original["source_witness"]["visual_correction"])
+            correction = original["source_witness"]["editorial_correction"]
+            self.assertEqual(correction["correction_method"], method)
+            self.assertEqual(correction["raw_observed_reading"], observed)
+            self.assertEqual(correction["normalized_reading"], normalized)
+        original_1327 = self.by_id["CIC:1327:main@1983-aas-85cd71a9fcf1"]
+        self.assertIsNotNone(original_1327["source_witness"]["visual_correction"])
 
     def test_original_censure_catalogue_and_public_stage_mapping(self):
         originals = [r for r in self.rows if 1331 <= r["canon"] <= 1335

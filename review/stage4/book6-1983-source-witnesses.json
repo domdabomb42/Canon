@@ -3,7 +3,8 @@
   "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
   "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
   "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
-  "agent_visually_collated_clause_count": 194,
+  "agent_visually_collated_clause_count": 192,
+  "editorially_normalized_unverified_original_clause_count": 2,
   "canon_count": 89,
   "clause_count": 201,
   "clauses": [
@@ -848,22 +849,30 @@
         "canon_pdf_page_end_zero_based": 259,
         "canon_extracted_text_sha256": "212eab2aba916ef495c8cb843c4ddc57312b56e0cf29d1d3a0690580267cfcd7",
         "ocr_clause_fragment_sha256": "d6fe6c7b1422a2aa636b55f5c61216b35454ee227fa1bab56ee0df627ee03c9e",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
           "replacement_from": "maius",
-          "replacement_to": "malus"
+          "replacement_to": "malus",
+          "correction_method": "corroborated_editorial_normalization",
+          "raw_observed_reading": "maius",
+          "normalized_reading": "malus",
+          "rendered_pdf_page_zero_based": 259,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.clerus.org/clerus/dati/2000-02/12-2/DirittoCanonico.rtf.html",
+            "https://www.jgray.org/codes/1983CICLat_annotated_tablet.pdf",
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The pinned OCR-retypeset PDF renders maius, matching extraction. The editorial malus is corroborated by pre-2021 transcriptions and the revised Vatican Latin. Neither the 1983 OCR appendix nor the 1988 AAS corrigenda resolves the discrepancy. Verification against original print or an authoritative erratum remains pending."
         },
         "normalized_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
         "clause_text_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 259,
-        "printed_page": 229,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
@@ -1524,22 +1533,28 @@
         "canon_pdf_page_end_zero_based": 260,
         "canon_extracted_text_sha256": "eb28ba0ddff7e605d82498dbfa997b0af233763014557293c0c8cf139fe51022",
         "ocr_clause_fragment_sha256": "73dc8c403f80547fc02e77b6668fe217f5d241146564e974367b3e67fccdd872",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "f713f8c7103f61eb7eec57e2c6a013863ac6c554d6d0e941bbc6ac35ae2e0256",
           "replacement_from": "sit,' eventum",
-          "replacement_to": "sit, eventum"
+          "replacement_to": "sit, eventum",
+          "correction_method": "editorial_punctuation_normalization",
+          "raw_observed_reading": "sit,' eventum",
+          "normalized_reading": "sit, eventum",
+          "rendered_pdf_page_zero_based": 260,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The rendered OCR-retypeset PDF includes an apostrophe-like mark after the comma in sit, matching extraction. Editorial removal of this mark has no identified semantic effect; original print verification remains pending."
         },
         "normalized_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
         "clause_text_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 260,
-        "printed_page": 230,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
