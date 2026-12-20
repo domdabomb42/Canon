@@ -12,8 +12,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1080,
-    "distinct_mapped_theorems": 1055
+    "stage4_module_theorem_declarations": 1092,
+    "distinct_mapped_theorems": 1067
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -43850,11 +43850,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
-        "InvalidAdmissionByCanon643p1",
-        "invalid_novitiate_impediment_precludes_valid_admission"
+        "ProperLawAdmissionProvisionAuthorizedByCanon643p2",
+        "canon643p2_proper_law_may_establish_impediments_or_conditions",
+        "InvalidAdmissionFromProperLawByCanon643p2",
+        "canon643p2_invalidating_proper_law_impediment_precludes_valid_admission"
       ],
       "proved_theorem_declarations": [
-        "invalid_novitiate_impediment_precludes_valid_admission"
+        "canon643p2_proper_law_may_establish_impediments_or_conditions",
+        "canon643p2_invalidating_proper_law_impediment_precludes_valid_admission"
       ],
       "blocker": null
     },
@@ -43900,10 +43903,13 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "ClericConsultationByCanon644",
-        "secular_cleric_admission_consults_proper_ordinary"
+        "secular_cleric_admission_consults_proper_ordinary",
+        "DebtAdmissionProhibitionByCanon644",
+        "canon644_admission_of_indebted_candidate_requires_ability_to_repay"
       ],
       "proved_theorem_declarations": [
-        "secular_cleric_admission_consults_proper_ordinary"
+        "secular_cleric_admission_consults_proper_ordinary",
+        "canon644_admission_of_indebted_candidate_requires_ability_to_repay"
       ],
       "blocker": null
     },
@@ -44047,10 +44053,15 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "AdditionalSuitabilityEvidenceByCanon645p3",
-        "canon645p3_proper_law_may_require_additional_suitability_evidence"
+        "canon645p3_proper_law_may_require_additional_suitability_evidence",
+        "AdditionalProofAuthorizedByCanon645p3",
+        "canon645p3_proper_law_may_require_proof_of_suitability_and_freedom_from_impediments",
+        "canon645p3_required_impediment_freedom_proof_must_be_provided"
       ],
       "proved_theorem_declarations": [
-        "canon645p3_proper_law_may_require_additional_suitability_evidence"
+        "canon645p3_proper_law_may_require_additional_suitability_evidence",
+        "canon645p3_proper_law_may_require_proof_of_suitability_and_freedom_from_impediments",
+        "canon645p3_required_impediment_freedom_proof_must_be_provided"
       ],
       "blocker": null
     },
@@ -44243,10 +44254,13 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "HouseDesignationByCanon647p2",
-        "valid_novitiate_requires_properly_designated_house"
+        "valid_novitiate_requires_properly_designated_house",
+        "AlternateHouseAuthorizationByCanon647p2",
+        "canon647p2_exceptional_house_route_requires_grant_consent_and_approved_direction"
       ],
       "proved_theorem_declarations": [
-        "valid_novitiate_requires_properly_designated_house"
+        "valid_novitiate_requires_properly_designated_house",
+        "canon647p2_exceptional_house_route_requires_grant_consent_and_approved_direction"
       ],
       "blocker": null
     },
@@ -44292,10 +44306,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "TemporaryAlternateHouseByCanon647p3",
-        "canon647p3_temporary_novice_group_uses_moderator_designated_house"
+        "canon647p3_major_superior_can_permit_specified_group_stay"
       ],
       "proved_theorem_declarations": [
-        "canon647p3_temporary_novice_group_uses_moderator_designated_house"
+        "canon647p3_major_superior_can_permit_specified_group_stay"
       ],
       "blocker": null
     },
@@ -44390,10 +44404,13 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "ApostolicPracticeByCanon648p2",
-        "canon648p2_constitutions_set_apostolic_exercise_period"
+        "canon648p2_constitutions_set_apostolic_exercise_period",
+        "ApostolicPracticeLocationByCanon648p2",
+        "canon648p2_established_practice_period_is_outside_and_additional"
       ],
       "proved_theorem_declarations": [
-        "canon648p2_constitutions_set_apostolic_exercise_period"
+        "canon648p2_constitutions_set_apostolic_exercise_period",
+        "canon648p2_established_practice_period_is_outside_and_additional"
       ],
       "blocker": null
     },
@@ -44488,10 +44505,14 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "NovitiateAbsenceByCanon649p1",
-        "permitted_absence_within_stated_limit_does_not_invalidate_novitiate"
+        "AbsenceBeyondThreeMonthsByCanon649p1",
+        "AbsenceNeedsMakeupByCanon649p1",
+        "canon649p1_absence_over_three_months_renders_novitiate_invalid",
+        "canon649p1_absence_over_fifteen_days_requires_makeup"
       ],
       "proved_theorem_declarations": [
-        "permitted_absence_within_stated_limit_does_not_invalidate_novitiate"
+        "canon649p1_absence_over_three_months_renders_novitiate_invalid",
+        "canon649p1_absence_over_fifteen_days_requires_makeup"
       ],
       "blocker": null
     },
@@ -44537,6 +44558,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "AnticipatedProfessionByCanon649p2",
+        "FirstProfessionAnticipationAuthorizedByCanon649p2",
         "permitted_anticipated_first_profession_is_limited_to_fifteen_days"
       ],
       "proved_theorem_declarations": [
@@ -44684,10 +44706,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "NoviceDirectorQualificationByCanon651p1",
-        "novice_director_is_perpetually_professed_and_approved"
+        "novice_director_is_member_perpetually_professed_and_legitimately_designated"
       ],
       "proved_theorem_declarations": [
-        "novice_director_is_perpetually_professed_and_approved"
+        "novice_director_is_member_perpetually_professed_and_legitimately_designated"
       ],
       "blocker": null
     },
@@ -44733,6 +44755,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "NoviceCooperatorsByCanon651p2",
+        "CooperatorAssignmentAuthorizedByCanon651p2",
         "canon651p2_formation_cooperator_is_subordinate_to_director"
       ],
       "proved_theorem_declarations": [
@@ -45125,10 +45148,15 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "NoviceDispositionByCanon653p2",
-        "suitable_novice_is_admitted_to_temporary_profession"
+        "suitable_novice_is_admitted_to_temporary_profession",
+        "ProbationExtensionAuthorizedByCanon653p2",
+        "canon653p2_unsuitable_novice_at_end_is_dismissed",
+        "canon653p2_doubtful_novice_may_receive_authorized_extension"
       ],
       "proved_theorem_declarations": [
-        "suitable_novice_is_admitted_to_temporary_profession"
+        "suitable_novice_is_admitted_to_temporary_profession",
+        "canon653p2_unsuitable_novice_at_end_is_dismissed",
+        "canon653p2_doubtful_novice_may_receive_authorized_extension"
       ],
       "blocker": null
     },
@@ -45223,10 +45251,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "TemporaryProfessionDurationByCanon655",
-        "temporary_profession_observes_three_year_minimum_and_proper_law"
+        "temporary_profession_observes_three_to_six_year_range_and_proper_law"
       ],
       "proved_theorem_declarations": [
-        "temporary_profession_observes_three_year_minimum_and_proper_law"
+        "temporary_profession_observes_three_to_six_year_range_and_proper_law"
       ],
       "blocker": null
     },
@@ -45566,10 +45594,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "RenewalByCanon657p1Exact",
-        "canon657p1_renewal_requires_free_request_and_suitability"
+        "canon657p1_renewal_requires_free_request_and_suitability",
+        "canon657p1_departure_when_free_request_or_suitability_missing"
       ],
       "proved_theorem_declarations": [
-        "canon657p1_renewal_requires_free_request_and_suitability"
+        "canon657p1_renewal_requires_free_request_and_suitability",
+        "canon657p1_departure_when_free_request_or_suitability_missing"
       ],
       "blocker": null
     },
@@ -45615,6 +45645,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "ProfessionExtensionByCanon657p2",
+        "ProfessionExtensionAuthorizedByCanon657p2",
         "canon657p2_extension_cannot_exceed_nine_years_of_temporary_profession"
       ],
       "proved_theorem_declarations": [
@@ -45664,6 +45695,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "AnticipatedPerpetualProfessionByCanon657p3",
+        "PerpetualProfessionAnticipationAuthorizedByCanon657p3",
         "canon657p3_anticipated_perpetual_profession_is_limited_to_three_months"
       ],
       "proved_theorem_declarations": [
@@ -45811,6 +45843,7 @@
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
         "PerpetualProfessionByCanon658",
+        "PriorTemporaryProfessionRequirementByCanon658i2",
         "perpetual_profession_requires_age_and_prior_temporary_profession"
       ],
       "proved_theorem_declarations": [
@@ -45859,11 +45892,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousFormationAndProfession.lean",
       "lean_declarations": [
-        "ContinuingFormationByCanon659",
-        "religious_formation_continues_under_program_defined_by_proper_law"
+        "ContinuingFormationByCanon659p1",
+        "canon659p1_all_members_continue_formation_after_first_profession"
       ],
       "proved_theorem_declarations": [
-        "religious_formation_continues_under_program_defined_by_proper_law"
+        "canon659p1_all_members_continue_formation_after_first_profession"
       ],
       "blocker": null
     },

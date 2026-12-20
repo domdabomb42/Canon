@@ -41,8 +41,8 @@ Updated: 2026-12-19
 - Versioned witnesses: 1127, including 15 newly inventoried registered amendments. Four reuse an existing theorem because canon, clause, Latin text, and the registered source slice match exactly. Three 2022 witnesses (cc.237 §2, 242 §1, and 265) have separate models from their older archive wording.
 - Complete: 1127/1127 (100.0%).
 - Partial: 0.
-- Stage 4 theorem declarations in new modules: 1080.
-- Distinct mapped theorem names: 1055.
+- Stage 4 theorem declarations in new modules: 1092.
+- Distinct mapped theorem names: 1067.
 
 Only rows with a source span, a typed clause model, and an elaborated theorem are counted complete. Detailed remaining blockers are in `book2-blockers.json`.
 
