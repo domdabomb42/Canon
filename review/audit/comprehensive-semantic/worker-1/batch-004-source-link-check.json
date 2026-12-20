@@ -1,0 +1,57 @@
+{
+  "batch": 4,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 243,
+  "supplemental_prior_mappings_checked": 10,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 354,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:105:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.DomicileDerivation.InheritedHomeByCanon105.otherCare"
+    },
+    {
+      "stable_id": "CIC:107:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.transientResidence"
+    },
+    {
+      "stable_id": "CIC:107:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientResidence"
+    },
+    {
+      "stable_id": "CIC:107:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientDiocesanResidence"
+    },
+    {
+      "stable_id": "CIC:107:p3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.diocesanOnlyResidence"
+    },
+    {
+      "stable_id": "CIC:112:p1i1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.apostolicPermission"
+    },
+    {
+      "stable_id": "CIC:112:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.spouseDeclaration"
+    },
+    {
+      "stable_id": "CIC:112:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent"
+    },
+    {
+      "stable_id": "CIC:112:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild"
+    },
+    {
+      "stable_id": "CIC:119:maini1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialVoting.ElectionBallot.votesFor"
+    }
+  ],
+  "regression_proofs": 84,
+  "prior001_regression_proofs": 70,
+  "prior002_regression_proofs": 85,
+  "prior003_regression_proofs": 90
+}

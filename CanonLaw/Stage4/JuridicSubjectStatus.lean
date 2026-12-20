@@ -11,6 +11,7 @@ open CanonLaw.Ontology
 structure ChurchIdentityModel where
   catholicChurch : JuridicPersonId
   apostolicSee : JuridicPersonId
+  distinctIdentities : catholicChurch ≠ apostolicSee
   divineOrdinance : JuridicPersonId → Prop
   churchGround : divineOrdinance catholicChurch
   seeGround : divineOrdinance apostolicSee
@@ -35,19 +36,24 @@ theorem c113_moral_personality_requires_identified_ordinance
 
 structure ChurchSubjectModel where
   inChurch : JuridicPersonId → Prop
+  hasJuridicPersonality : JuridicPersonId → Prop
   subjectOfCanonicalRight : SubjectId → String → Prop
   subjectOfCanonicalObligation : SubjectId → String → Prop
   rightCorrespondsToNature : JuridicPersonId → String → Prop
   obligationCorrespondsToNature : JuridicPersonId → String → Prop
 
+def CanonicalJuridicSubjectByCanon113p2 (m : ChurchSubjectModel)
+    (p : JuridicPersonId) : Prop :=
+  m.inChurch p ∧ m.hasJuridicPersonality p
+
 def JuridicSubjectRightByCanon113p2 (m : ChurchSubjectModel)
     (p : JuridicPersonId) (right : String) : Prop :=
-  m.inChurch p ∧ m.rightCorrespondsToNature p right ∧
+  CanonicalJuridicSubjectByCanon113p2 m p ∧ m.rightCorrespondsToNature p right ∧
     m.subjectOfCanonicalRight (.juridic p) right
 
 def JuridicSubjectObligationByCanon113p2 (m : ChurchSubjectModel)
     (p : JuridicPersonId) (duty : String) : Prop :=
-  m.inChurch p ∧ m.obligationCorrespondsToNature p duty ∧
+  CanonicalJuridicSubjectByCanon113p2 m p ∧ m.obligationCorrespondsToNature p duty ∧
     m.subjectOfCanonicalObligation (.juridic p) duty
 
 theorem unrelated_physical_subject_right_does_not_establish_juridic_right

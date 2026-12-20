@@ -18,7 +18,8 @@ def test_controlling_witness_preserves_raw_archive_before_and_after_ingestion():
         and row.get("controlling_witness_latin_text")
     }
     assert {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1",
-            "WEB-63-P1", "WEB-63-P2", "WEB-65-P1", "WEB-74-MAIN", "WEB-80-P1"} <= set(corrected)
+            "WEB-63-P1", "WEB-63-P2", "WEB-65-P1", "WEB-74-MAIN", "WEB-80-P1",
+            "WEB-105-P1", "WEB-119-MAINI1"} <= set(corrected)
     locks = json.loads((ROOT / "data/source_lock.json").read_text(encoding="utf-8"))["sources"]
     for ident, row in corrected.items():
         raw_text = row["observed"]
@@ -51,3 +52,25 @@ def test_c79_official_erratum_preserves_archive_source_identity():
     assert row["source_provenance"]["latin_source_span"]
     assert "source_correction_id" not in row
     assert row["official_erratum_witness"]["corrected_reading"] == "firmo praescripto can. 81."
+
+
+def test_correction_alignment_metadata_describes_actual_discrepancy():
+    coverage = json.loads((ROOT / "review/stage4/coverage.json").read_text(encoding="utf-8"))
+    rows = {(row["canon"], row["clause"]): row for row in coverage["provisions"]
+            if not row.get("stable_id")}
+    expected = {
+        (74, "main"): ("latin_archive_number_agreement_corrected_aas_ocr",
+                       "english_matches_aas_ocr_singular_obligor"),
+        (80, "p1"): ("latin_archive_spelling_and_agreement_corrected_aas_ocr",
+                     "english_matches_aas_ocr_competent_authority_acceptance"),
+        (105, "p1"): ("latin_archive_typo_confirmed_aas_ocr",
+                      "english_matches_aas_ocr_corrected_latin_spelling"),
+        (119, "maini1"): ("latin_archive_typo_confirmed_aas_ocr",
+                         "english_matches_aas_ocr_corrected_latin_spelling"),
+    }
+    for key, (alignment, language) in expected.items():
+        row = rows[key]
+        assert row["alignment_status"] == alignment
+        assert row["english_language_status"] == language
+        assert row["source_provenance"]["alignment_status"] == alignment
+        assert row["source_provenance"]["english_language_status"] == language

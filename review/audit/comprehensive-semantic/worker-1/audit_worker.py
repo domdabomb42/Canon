@@ -20,6 +20,21 @@ def evidence(r, lang):
     span=r.get('latin_source_span' if lang=='la' else 'english_source_span') or witness
     url=witness.get('source_url')
     if not text: return dict(status='unavailable',url=url)
+    if lang=='la' and witness.get('source_id'):
+        # Re-read the locked instrument bytes and registered hashed slices.
+        sys.path.insert(0,str(WORK/'tools'))
+        from stage5_applicability_review import exact_registered_clause_witness, registered_source_blocks
+        verified,reason=exact_registered_clause_witness(r,text)
+        if verified:
+            loaded=registered_source_blocks(witness['source_id'])
+            source,blocks=loaded
+            pieces=[blocks[q['paragraph_index']][q['start']:q['end']] for q in verified['slices']]
+            actual=' '.join(pieces)
+            assert actual==text
+            return dict(status='pinned_registered_clause_verified',url=verified['source_url'],
+                        cache=source['cache_path'],sha256=verified['source_sha256'],locked=True,
+                        exact_span=actual,text=text,registered_coordinates=verified)
+        return dict(status=reason or 'registered_clause_resolution_pending',url=url,text=text)
     possible=[s for s in SOURCES if s['language']==lang]
     if url: possible=[s for s in possible if s['url']==url]
     elif lang=='la': possible=[s for s in possible if s['url'].endswith('cic_liberI_la.html')]
@@ -53,7 +68,7 @@ def save_record(a):
     assert a['initial_severity'] in RUBRIC and a['final_severity'] in RUBRIC
     assert a.get('semantic_comparison') and a.get('boundary_case') and a.get('regression')
     a.update(canon=r['canon'],clause=r['clause'],worker=1,version_track=r.get('version_track','reconciled_archive_witness'),module=r['lean_module'],mapped_declarations=r['lean_declarations'],latin_evidence=evidence(r,'la'),english_evidence=evidence(r,'en'),translation_status=r.get('english_language_status'),law_in_force_certified=False,assessed_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
-    if a['latin_evidence']['status']!='pinned_page_clause_verified': a['source_blocker']=a['latin_evidence']['status']
+    if a['latin_evidence']['status'] not in {'pinned_page_clause_verified','pinned_registered_clause_verified'}: a['source_blocker']=a['latin_evidence']['status']
     a['verification_status']='pending'
     batch=(len(records)//50)+1
     test=WORK/'tests/fixtures'/f'comprehensive_semantic_worker_1_batch_{batch:03}.lean'

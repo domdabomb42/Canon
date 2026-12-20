@@ -1,0 +1,41 @@
+# Worker 1 batch 004
+
+All 50 assigned versioned provisions individually assessed and locally compiled in order, from CIC:102:p3@reconciled through CIC:119:maini2@reconciled. Cumulative 200/1271. Next CIC:119:maini3@reconciled. The batch is limited to these exact 50 identities. Previous c102 §1 receives supplemental verification of its changed c107 bridge; no new primary assessment is counted.
+
+## Grades and remediation
+
+| Grade | Initial | Final |
+|---|---:|---:|
+| PASS | 6 | 5 |
+| MINOR | 1 | 0 |
+| MAJOR | 43 | 0 |
+| CRITICAL | 0 | 0 |
+| UNRESOLVED | 0 | 45 |
+
+There are 44 corrected receipts, 37 substantive-model, six combined, and one declaration-mapping correction. These have 26 distinct repair identifiers, with shared repairs across separate registered and reconciled Latin witnesses of cc111–112, related paragraphs of cc109 and 114, and separate source-linked corrections. These counts distinguish versioned provision receipts from distinct implementation changes. They do not certify mathematically independent defects, canonical interpretation or law in force. Final PASS applies to narrow cc108 §§1–3 classification/count, c110 considered-child route and c115 §1 exhaustive aggregate-kind identity. C112 §2 retains faithful practice-alone exclusion with new preservation regression; its two versioned receipts have corrected=false.
+
+## Source and translation evidence
+
+Thirty-nine reconciled Latin clauses matched pinned Vatican pages, and eleven registered 2016 instrument provisions independently re-read the locked Vatican instrument and verified exact registered text slices and clause/provision hashes using the existing registered-witness verifier. Each receipt records coordinates and SHA-256 and specifies that individual amendment effective date/applicability remains pending. Thirty-seven corresponding archived English passages matched their pinned pages. Thirteen current English passages are unavailable, left empty. The archive English c111 §2 corresponds to former adolescent-choice clause, not sole-Catholic-parent Latin §2; earlier English is preserved as unusable for that clause, with separate structured discrepancy. Earlier c111 §1 terminology and missing whole-canon amendment context remain qualified.
+
+C105 §1 ilius / illius and c119 n.1 malformed suffra giorumpartem / suffragiorum partem were independently visually checked in the locked authoritative-domain AAS OCR PDF and centrally registered as WEB-105-P1 and WEB-119-MAINI1. Coverage preserves raw archive text, stable identity, source span and available witness metadata and exact alternate PDF coordinates. Independent physical-original collation remains pending. C74/c80 §1 source-alignment labels now describe number agreement and spelling/acceptance respectively rather than disclosure transition. This is a source metadata refinement only; earlier primary receipts remain intact. Source fixture covers all eleven registered Book I corrections and c79 official erratum, with raw and corrected ingestion formats tested.
+
+## Build, regression and mapping evidence
+
+Sixteen module-target builds succeeded, covering thirteen changed Stage 4 modules and ElectionProclamation, GroupPresentationElection and ConcurrentExecutiveAuthority. Their exact commands and output are in batch-004-build.log. Cumulative fixture tests/fixtures/comprehensive_semantic_worker_1_batch_004.lean passes via lake env lean -j 1 with 84 named proofs; all three prior fixtures also pass with 70, 85 and 90 proofs. C107 §1 constructor pattern and c114 §1 grant projection were updated for subsequent same-batch refinements before cumulative verification, keeping their original semantic assertions.
+
+Coordinator audit_batch_proofs.py 1 4 returned 0, inspecting 354 distinct scoped names, including ten generated/direct declarations, no unresolved mapping, no missing inspection, no forbidden source token and no unapproved axiom. Supplemental direct Lean checks verified 243 distinct current-batch mapped names and ten prior c102 §1 names, exit 0, with permitted axiom dependencies only. Source mapping and kernel checks are distinct from legal/semantic grading and do not certify actual facts. See batch-004-proof-inspection.json and batch-004-source-link-check.json, accompanying Lean check fixtures and logs.
+
+Local Book I coverage and an overlay of actual scoped axiom results on the baseline were rebuilt for reconciliation and declaration-provenance tests. Fourteen Python tests passed. Generated coverage and proof-dependency output and the coordinator-owned source correction registry are excluded from this commit; the coordinator performs full derived Stage 4 and downstream rebuilds.
+
+## Principal source-relative repairs
+
+- C102 §3 recognizes existing parochial and diocesan home classification without requiring new acquisition. C103 attaches house residence to particular house and duration, c104 identifies recognized marriage at relevant time, c105 distinguishes actual other guardians and territory, and c106 distinguishes actual past loss from later reacquisition. C107 identifies proper pastor/ordinary offices and actual residence, including transient residence without parish and diocesan-only domicile with residence outside domicile territory.
+- C109 bilateral affinity preserves identical validated blood degree/line in either orientation, requiring valid supplied marriage without requiring consummation. C108 arithmetic and c110 actual compliant adopter route were verified unchanged.
+- C111 requires consistent Catholic-parent facts, excludes competing paternal fallback in sole-Catholic-parent case, preserves parental routes, and separates candidate's free choice permission at fourteen from actual reception of baptism and free personal choice.
+- C112 correctly separates common baptized-person case from specific permission, spousal and child routes, requires actual same spouse/marriage and time-scope, evaluates children's age at qualifying transfer, identifies actual parent's mixed marriage, and separates eligibility to return from actual exercise. Ordinary declaration and apostolic exception are scoped to legal ground, specific act/target/official and evidence. Effective transfer still carries baptism-register duty even if corresponding entry is absent. No validity conclusion from compliance. Child representation and actual legal effects remain qualified cross-canon questions.
+- C113 preserves separate moral-subject identities and actual juridic personality before nature-appropriate substantive rights or duties. C114 local constitution ground joins purpose and grant; charity mode does not burden piety/apostolate categories, prospective conferral requires actual possessed foreseen sufficient means, and improper actual conferral is distinguished from invalidity. C115 corrects kind mapping, distinguishes structural collegial governance from actual decision, and requires actual foundation asset and lawful identified directing authority. Dependent c120 model now uses structural collegial qualification pending its own primary review.
+- C116 requires identified entrusted mission within purpose, authorization independent of exercise, and actual juridic personality for public/private status distinct from candidate grant category. Public grant by law requires applicability; decree grant identifies competent issuer for target. C117 requires actual own statutes approval by competent authority at or before assessment. C118 distinguishes act-specific competence and actual exercise in entity's name.
+- C119 header excludes any applicable contrary rule for the actual collegial act, independent of selection. Election and other affair later-round routes require actual scrutiny of the same election/affair; age evidence is required for actual age-based ranking/tie only. The presiding person's tie-breaking authority is distinct from linked actual vote. Equal-age ranking, third-round plurality versus absolute-majority questions, precise two-ballot tie interpretation, procedural and factual legality and individual approval branch remain separately qualified, with c119 n.3 still next in sequence.
+
+All remaining factual, interpretive, source-text and applicability issues are explicit in the individual receipts. No claim of complete canonical correctness is made.

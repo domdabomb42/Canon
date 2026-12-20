@@ -100,9 +100,7 @@ structure SurvivingMemberCase where
   member : aggregate.entity.members survivor
   aliveAt : PhysicalPersonId → Instant → Prop
   surviving : aliveAt survivor assessment
-  collegialDecision : ActId
-  collegial : JuridicAggregates.CollegialByCanon115p2
-    aggregate collegialDecision
+  collegial : JuridicAggregates.CollegialByCanon115p2 aggregate
   aggregateCeasedUnderStatutes : JuridicPersonId → Prop
   rightsOfAggregate : JuridicPersonId → Pilot98.RightId → Prop
 
