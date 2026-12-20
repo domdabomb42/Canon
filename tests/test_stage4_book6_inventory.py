@@ -94,8 +94,10 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertIn("visual_collation_pending", row["source_transcription_status"])
                 self.assertIsNone(row["english_text"])
         self.assertEqual(len(original), 201)
-        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 192)
-        self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), 2)
+        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 191)
+        self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], 191)
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 3)
+        self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), 3)
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
 
@@ -139,6 +141,25 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertTrue(pieces)
                     self.assertEqual(hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest(),
                                      clause["source_witness"]["clause_text_sha256"])
+
+    def test_revised_c1317_and_c1325_internal_spaces_use_exact_alternate_pdf_span(self):
+        for canon, page_index, old, new in (
+            (1317, 1, "constitu antur", "constituantur"),
+            (1325, 2, "a ffectata", "affectata"),
+        ):
+            row = self.by_id[f"CIC:{canon}:main@CIC:{canon}:whole:pascite_gregem_dei_2021"]
+            with self.subTest(stable_id=row["stable_id"]):
+                anomaly = row["source_anomaly"]
+                self.assertEqual(row["source_witness"]["coordinate"], "normalized_pymupdf_page_text")
+                self.assertEqual(row["source_witness"]["page_zero_based"], page_index)
+                self.assertEqual(anomaly["previous_extraction_text"].replace(old, new), row["latin_text"])
+                self.assertEqual(digest(anomaly["previous_extraction_text"]),
+                                 anomaly["previous_extraction_witness"]["clause_text_sha256"])
+                self.assertEqual(anomaly["raw_observed_extraction"], old)
+                self.assertEqual(anomaly["alternate_visual_reading"], new)
+                self.assertFalse(anomaly["semantic_effect_identified"])
+                self.assertEqual(anomaly["agent_visual_collation"]["normalized_clause_sha256"],
+                                 row["source_witness"]["clause_text_sha256"])
 
     def test_canon1336_p3i6_uses_correct_word_from_visual_pdf_source(self):
         row = self.by_id["CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021"]
@@ -324,14 +345,13 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         for canon, clause, method, observed, normalized in (
             (1323, "maini4", "corroborated_editorial_normalization", "maius", "malus"),
             (1326, "p1i3", "editorial_punctuation_normalization", "sit,' eventum", "sit, eventum"),
+            (1327, "main", "editorial_diacritic_normalization", "atténuent", "attenuent"),
         ):
             original = self.by_id[f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"]
             correction = original["source_witness"]["editorial_correction"]
             self.assertEqual(correction["correction_method"], method)
             self.assertEqual(correction["raw_observed_reading"], observed)
             self.assertEqual(correction["normalized_reading"], normalized)
-        original_1327 = self.by_id["CIC:1327:main@1983-aas-85cd71a9fcf1"]
-        self.assertIsNotNone(original_1327["source_witness"]["visual_correction"])
 
     def test_original_censure_catalogue_and_public_stage_mapping(self):
         originals = [r for r in self.rows if 1331 <= r["canon"] <= 1335

@@ -226,22 +226,35 @@ _HISTORICAL_DIRECT_BATCHES = {
          "ForeseenCulpableOffenseGroundByCanon1326p1i3"],
         ["canon1326p1_1983_foreseen_culpable_result_and_omitted_precautions_permit_aggravation"]),
     (1326, "p2"): ("b877f35ecf96d1601300b7233e8b1675b3c8a9d8be64589d00bf008634d0a606",
-        ["OriginalAdditionalPenaltyOrPenanceByCanon1326p2"],
-        ["canon1326p2_1983_automatic_penalty_with_original_ground_allows_addition"]),
+        ["OriginalAdditionalPenaltyOrPenanceByCanon1326p2", "AdditionalMeasureByCanon1326p2",
+         "OriginalAdditionalMeasurePermittedByCanon1326p2"],
+        ["canon1326p2_1983_automatic_penalty_with_original_ground_allows_addition",
+         "canon1326p2_1983_no_established_prescribed_penalty_no_addition_ground"]),
     (1327, "main"): ("22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
-        ["OriginalCanon1327Case", "OriginalCircumstanceRuleAuthorizedByCanon1327"],
+        ["OriginalCanon1327LawForm", "Canon1327LawForm", "Canon1327NormSource", "Canon1327CircumstanceEffect",
+         "CircumstanceRuleByCanon1327", "Canon1327Case", "OriginalCanon1327Case",
+         "CircumstanceRuleAuthorizedByCanon1327", "OriginalCircumstanceRuleAuthorizedByCanon1327"],
         ["canon1327_1983_particular_law_may_add_each_effect_in_either_form",
+         "canon1327_1983_precept_own_penalty_route",
          "canon1327_1983_precept_effect_requires_its_own_penalty"]),
     (1329, "p1"): ("d00df1cafc3f06f47574fd8bd8fc2605b95d6140abec39d4542f2c2c009ed9a2",
-        ["OriginalCanon1329Outcome", "OriginalFerendaeAccomplicePenaltyByCanon1329p1"],
-        ["canon1329p1_1983_common_plan_permits_same_or_lesser_gravity",
-         "canon1329p1_1983_graver_accomplice_penalty_is_outside_this_route"]),
+        ["AccompliceAssessmentByCanon1329", "FerendaeAccomplicePenaltyRequiredByCanon1329p1",
+         "AccomplicePenaltySelectionByCanon1329p1", "AccomplicePenaltySelectionWithinScopeByCanon1329p1",
+         "AccompliceOutcomeByCanon1329p1", "FerendaeAccompliceSelectionCompliesByCanon1329p1",
+         "OriginalCanon1329Outcome", "OriginalFerendaeAccomplicePenaltyByCanon1329p1"],
+        ["canon1329p1_1983_established_case_requires_ferendae_penalty",
+         "canon1329p1_1983_common_plan_permits_same_or_lesser_gravity",
+         "canon1329p1_1983_graver_accomplice_penalty_is_outside_this_route",
+         "canon1329p1_1983_participation_and_constituted_principal_penalty_required"]),
     (1329, "p2"): ("6464ab7e85ce337439845cadca492340ae6a4aba4bd97edf9e80a4358557123f",
-        ["AccompliceAssessmentByCanon1329", "OriginalLataeAccomplicePenaltyByCanon1329p2",
-         "OriginalFerendaeFallbackByCanon1329p2"],
+        ["AccompliceAssessmentByCanon1329", "UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2",
+         "UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2",
+         "FerendaeFallbackPermittedByCanon1329p2",
+         "OriginalLataeAccomplicePenaltyByCanon1329p2", "OriginalFerendaeFallbackPermittedByCanon1329p2"],
         ["canon1329p2_1983_indispensable_suitable_cooperator_incurs_automatic_penalty",
          "canon1329p2_1983_nonessential_cooperator_has_imposed_fallback",
-         "canon1329p2_1983_unsuitable_automatic_penalty_has_imposed_fallback"]),
+         "canon1329p2_1983_unsuitable_automatic_penalty_has_imposed_fallback",
+         "canon1329p2_1983_no_attached_penalty_no_incurrence_or_fallback"]),
 }
 _ORIGINAL_1324_ITEMS = {
     "p1i1": ("6b6e6395e1a49fcf6a3eb3fb7b8b1ff683a6996581791cd94842e955e2a9f26c",
@@ -311,32 +324,87 @@ _CENSURE_1331_HASHES = {
 }
 _CENSURE_1331_THEOREMS = {
     "p1": "canon1331p1_1983_all_three_catalogue_groups_follow_excommunication",
-    "p1i1": "canon1331p1i1_1983_ministerial_liturgical_participation_prohibited",
+    "p1i1": "canon1331p1i1_1983_ministerial_participation_in_worship_prohibited",
     "p1i2": "canon1331p1i2_1983_sacramental_celebration_and_reception_prohibited",
     "p1i3": "canon1331p1i3_1983_office_ministry_and_governance_prohibited",
     "p2": "canon1331p2_1983_later_effects_require_imposition_or_declaration",
-    "p2i1": "canon1331p2i1_1983_liturgical_restraint_requires_attempt_without_grave_cause",
+    "p2i1": "canon1331p2i1_1983_wishes_to_contravene_first_item_triggers_required_response",
     "p2i2": "canon1331p2i2_1983_governance_invalidity_needs_public_stage",
     "p2i3": "canon1331p2i3_1983_previously_granted_privileges_forbidden",
-    "p2i4": "canon1331p2i4_1983_ecclesiastical_acquisition_invalid",
-    "p2i5": "canon1331p2i5_1983_ecclesiastical_fruits_not_owned",
+    "p2i4": "canon1331p2i4_1983_cannot_validly_acquire_listed_church_title",
+    "p2i5": "canon1331p2i5_1983_listed_source_fruits_not_acquired_as_own",
 }
 for _clause, _hash in _CENSURE_1331_HASHES.items():
-    _models = (["ExcommunicationDispositionByCanon1331",
+    _models = (["ExcommunicationDispositionByCanon1331", "ExcommunicatedByCanon1331p1",
         "OriginalExcommunicationProhibitionByCanon1331p1",
         "OriginalExcommunicationProhibitsByCanon1331p1"]
         if _clause.startswith("p1") else
-        ["OriginalExcommunicationPublicCaseByCanon1331p2",
+        ["ExcommunicationDispositionByCanon1331", "ExcommunicatedByCanon1331p1",
+         "OriginalAdditionalEffectsByCanon1331p2",
+         "OriginalExcommunicationPublicCaseByCanon1331p2",
          "OriginalExcommunicationPublicEffectByCanon1331p2",
          "OriginalPublicEffectTriggeredByCanon1331p2"])
+    if _clause == "p1i1":
+        _models += ["OriginalWorshipCelebrationKindByCanon1331p1i1",
+                    "OriginalWorshipParticipationByCanon1331p1i1",
+                    "OriginalMinisterialParticipationWithinSourceScopeByCanon1331p1i1",
+                    "OriginalMinisterialParticipationProhibitedByCanon1331p1i1"]
+    if _clause == "p1i2":
+        _models += ["OriginalSacramentalActByCanon1331p1i2",
+                    "OriginalSacramentalActWithinSourceScopeByCanon1331p1i2",
+                    "OriginalSacramentalActProhibitedByCanon1331p1i2"]
+    if _clause == "p1i3":
+        _models += ["OriginalOfficeOrGovernanceActByCanon1331p1i3",
+                    "OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3"]
+    if _clause == "p2i1":
+        _models += ["OriginalMinisterialParticipationProhibitedByCanon1331p1i1",
+                    "LiturgicalRestraintOrCessationResponseByCanon1331p2i1",
+                    "LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1"]
+    if _clause == "p2i2":
+        _models += ["OriginalOfficeOrGovernanceActByCanon1331p1i3",
+                    "OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3"]
+    if _clause == "p2i4":
+        _models += ["OriginalChurchAcquisitionKindByCanon1331p2i4",
+                    "OriginalChurchAcquisitionKindListedByCanon1331p2i4"]
+    if _clause == "p2i5":
+        _models += ["OriginalFruitSourceKindByCanon1331p2i5",
+                    "OriginalFruitSourceQualifiesByCanon1331p2i5"]
     _HISTORICAL_DIRECT_BATCHES[(1331, _clause)] = (
-        _hash, _models, [_CENSURE_1331_THEOREMS[_clause]])
+        _hash, _models, [_CENSURE_1331_THEOREMS[_clause],
+            *(["canon1331p1_1983_without_current_excommunication_no_catalogue_prohibition"]
+               if _clause == "p1" else []),
+            *(["canon1331p1i1_1983_nonministerial_participation_outside_this_prohibition"]
+               if _clause == "p1i1" else []),
+            *(["canon1331p1i2_1983_receiving_sacramentals_outside_this_item"]
+               if _clause == "p1i2" else []),
+            *(["canon1331p1i3_1983_unrelated_act_outside_this_prohibition"]
+               if _clause == "p1i3" else []),
+            *(["canon1331p2_1983_current_excommunication_and_either_public_route",
+               "canon1331p2_1983_no_current_excommunication_no_public_stage_effect"]
+               if _clause == "p2" else []),
+            *(["canon1331p2i1_1983_grave_cause_blocks_this_response_duty",
+               "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"]
+               if _clause == "p2i1" else []),
+            *(["canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground"]
+               if _clause == "p2i2" else []),
+            *(["canon1331p2i3_1983_no_previous_grant_no_prohibition_under_this_item"]
+               if _clause == "p2i3" else []),
+            *(["canon1331p2i4_1983_outside_church_or_unlisted_acquisition_no_incapacity_under_item"]
+               if _clause == "p2i4" else []),
+            *(["canon1331p2i5_1983_unlinked_or_nonqualifying_source_no_nonacquisition_under_item"]
+               if _clause == "p2i5" else [])])
 _HISTORICAL_DIRECT_BATCHES.update({
     (1332, "main"): ("18ccb205ba84bca2b901bd9702f6a4e97811cb1775765e5818b0434d72dca995",
         ["OriginalInterdictCaseByCanon1332", "OriginalInterdictActByCanon1332",
-         "OriginalInterdictProhibitsByCanon1332", "OriginalInterdictRestraintByCanon1332"],
+         "OriginalInterdictActWithinReferencedItemsByCanon1332",
+         "OriginalMinisterialParticipationWithinSourceScopeByCanon1331p1i1",
+         "OriginalSacramentalActWithinSourceScopeByCanon1331p1i2",
+         "OriginalInterdictProhibitsByCanon1332", "OriginalInterdictRestraintByCanon1332",
+         "LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1"],
         ["canon1332_1983_interdict_carries_two_original_excommunication_groups",
-         "canon1332_1983_public_interdict_adds_liturgical_restraint"]),
+         "canon1332_1983_public_interdict_adds_liturgical_restraint",
+         "canon1332_1983_no_current_interdict_no_liturgical_restraint_duty",
+         "canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative"]),
     (1334, "p1"): ("4edd7e1c172d539c1b8f84707e32689ec3aaee51c236de7ccdd22de8067d7391",
         ["SuspensionScopeDeterminationByCanon1334p1", "SuspensionScopeDeterminedByCanon1334p1"],
         ["canon1334p1_1983_law_precept_sentence_or_decree_sets_limited_scope",
@@ -377,7 +445,9 @@ _SUSPENSION_1333_THEOREMS = {
     "p4": "canon1333p4_1983_illicit_receipt_requires_restoration_even_in_good_faith",
 }
 for _clause, _hash in _SUSPENSION_1333_HASHES.items():
-    _models = (["OriginalSuspensionCaseByCanon1333p1", "OriginalSuspensionProhibitsByCanon1333p1"]
+    _models = (["OriginalSuspensionCaseByCanon1333p1", "OriginalSuspensionTargetCoveredByCanon1333p1",
+        "SuspensionScopeByCanon1333p1", "SuspensionEffectByCanon1333p1",
+        "SuspensionEffectSpecifiedByCanon1333p1", "OriginalSuspensionProhibitsByCanon1333p1"]
         if _clause.startswith("p1") else
         ["SuspensionDispositionByCanon1333", "GovernanceActInvalidByCanon1333p2"]
         if _clause == "p2" else
@@ -385,8 +455,17 @@ for _clause, _hash in _SUSPENSION_1333_HASHES.items():
          "OriginalSuspensionExclusionAppliesByCanon1333p3"]
         if _clause.startswith("p3") else
         ["SuspensionDispositionByCanon1333", "DutyToRestoreByCanon1333p4"])
+    if _clause in ("p1i1", "p1i2"):
+        _models += ["SuspensionActScopeByCanon1333p1", "SuspensionActIncludedByCanon1333p1"]
     _HISTORICAL_DIRECT_BATCHES[(1333, _clause)] = (
-        _hash, _models, [_SUSPENSION_1333_THEOREMS[_clause]])
+        _hash, _models, [_SUSPENSION_1333_THEOREMS[_clause],
+            *(["canon1333p1_1983_currently_suspended_cleric_prohibited_for_specified_scope",
+               "canon1333p1_1983_no_current_suspension_no_local_prohibition"]
+               if _clause == "p1" else []),
+            *(["canon1333p1i1_1983_unselected_order_act_no_prohibition_under_this_scope"]
+               if _clause == "p1i1" else []),
+            *(["canon1333p1i2_1983_unselected_governance_act_no_prohibition_under_this_scope"]
+               if _clause == "p1i2" else [])])
 _EXPIATORY_1336_1344 = {
     (1336, "p1"): ("1350340d5a7dc08e60c9dde459d32b54e0f3ee5ff5f7377a076101251af2811b", "canon1336p1_1983_five_listed_kinds_with_three_durations"),
     (1336, "p1i1"): ("7c0178b76cf7bbaec0df6e29e59667c38448dfc2697bb3a7b55cd08829bbdb2d", "canon1336p1i1_1983_residence_penalty_is_listed"),
@@ -770,11 +849,15 @@ HISTORICAL_REUSE_THEOREMS: dict[tuple[int, str], list[str]] = {
     (1320, "main"): ["canon1320_no_subjection_no_local_ordinary_penal_competence"],
     (1322, "main"): ["canon1322_habitual_lack_of_reason_establishes_incapacity_ground", "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"],
     (1328, "p1"): ["canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception",
-                    "canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection"],
+                    "canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection",
+                    "canon1328p1_applicable_contrary_law_or_precept_blocks_this_exclusion"],
     (1328, "p2"): ["canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route",
-                    "canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route",
+                    "canon1328p2_harm_after_desistance_allows_lesser_route_and_blocks_remedy_or_penance",
+                    "canon1328p2_attempt_permits_either_remedy_or_penance",
+                    "canon1328p2_completed_offense_is_outside_attempt_response_routes",
                     "canon1328p2_non_lighter_penalty_is_outside_the_harm_route"],
-    (1330, "main"): ["canon1330_unperceived_manifestation_is_not_consummated"],
+    (1330, "main"): ["canon1330_unperceived_manifestation_must_be_deemed_not_consummated",
+                     "canon1330_perceived_or_unreviewed_has_no_classification_under_this_rule"],
     (1340, "p1"): ["canon1340p1_external_penances_have_three_distinct_forms",
                      "canon1340p1_every_named_work_is_in_external_penance_catalogue",
                      "canon1340p1_enumeration_has_no_duplicate_works"],
@@ -867,33 +950,150 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1326, 'p1i2'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
     (1326, 'p1i3'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
     (1326, 'p1i4'): ['AggravatingFactsByCanon1326p1', 'AggravatingCircumstanceByCanon1326p1', 'AggravatedPenaltySelectionByCanon1326p1', 'AggravationContextByCanon1326p1', 'RevisedMustIncreasePenaltyByCanon1326p1', 'AggravatedSelectionCompliesByCanon1326p1', 'canon1326p1_2021_listed_ground_creates_aggravation_duty', 'canon1326p1_2021_unincreased_selection_fails_duty_compliance'],
-    (1326, 'p2'): ['AggravatedPenaltyByCanon1326', 'AdditionalPenaltyOrPenancePermittedByCanon1326p2', 'canon1326p2_listed_aggravation_allows_additional_penalty_or_penance', 'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule'],
-    (1326, 'p3'): ['AggravatedPenaltyByCanon1326', 'FacultativePenaltyBecomesMandatoryByCanon1326p3', 'canon1326p3_listed_aggravation_converts_facultative_penalty_to_mandatory', 'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory'],
-    (1327, 'main'): ['Canon1327CircumstanceEffect', 'Canon1327NormSource', 'CircumstanceRuleByCanon1327', 'CircumstanceRuleAuthorizedByCanon1327', 'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes'],
-    (1328, 'p1'): ['AttemptedOffenseByCanon1328', 'CompletedOffensePenaltyAppliesByCanon1328p1', 'FailedAttemptProtectedByCanon1328p1', 'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception', 'canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection'],
-    (1328, 'p2'): ['AttemptedOffenseByCanon1328', 'PenalRemedyOrPenancePossibleByCanon1328p2', 'LesserPenaltyPossibleOnHarmByCanon1328p2', 'LesserPenaltyChoiceByCanon1328p2', 'LesserPenaltyChoicePermittedByCanon1328p2', 'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route', 'canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route', 'canon1328p2_harm_route_is_available_with_either_desistance_status', 'canon1328p2_non_lighter_penalty_is_outside_the_harm_route'],
-    (1329, 'p1'): ['AccompliceAssessmentByCanon1329', 'FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1', 'canon1329p1_no_common_plan_no_ferendae_accomplice_liability'],
-    (1329, 'p2'): ['AccompliceAssessmentByCanon1329', 'LataePenaltyAppliesToUnlistedAccompliceByCanon1329p2', 'canon1329p2_nonessential_cooperation_excludes_latae_liability'],
-    (1330, 'main'): ['ManifestationOffenseByCanon1330', 'OffenseConsummatedByCanon1330', 'canon1330_unperceived_manifestation_is_not_consummated'],
-    (1331, 'p1'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i1'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i2'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i3'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i4'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i5'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p1i6'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition'],
-    (1331, 'p2'): ['ExcommunicationDispositionByCanon1331', 'AdditionalEffectsByCanon1331p2', 'canon1331p2_additional_effects_require_imposition_or_declaration', 'canon1331_undeclared_automatic_excommunication_has_no_additional_effects'],
-    (1331, 'p2i1'): ['ExcommunicationPublicEffectsByCanon1331p2', 'MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1', 'canon1331p2i1_grave_cause_limits_liturgical_restraint_duty'],
-    (1331, 'p2i2'): ['GovernanceActInvalidByCanon1331p2i2', 'canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act', 'canon1331p2i2_undeclared_latae_does_not_trigger_invalidity'],
-    (1331, 'p2i3'): ['ExcommunicationPublicEffectsByCanon1331p2', 'MayEnjoyPreviouslyGrantedPrivilegeByCanon1331p2', 'canon1331p2i3to5_public_stage_excludes_privilege_remuneration_and_eligibility'],
-    (1331, 'p2i4'): ['ExcommunicationPublicEffectsByCanon1331p2', 'MayAcquireEcclesiasticalTitleRemunerationByCanon1331p2', 'canon1331p2i3to5_public_stage_excludes_privilege_remuneration_and_eligibility'],
-    (1331, 'p2i5'): ['ExcommunicationPublicEffectsByCanon1331p2', 'MayAcquireEcclesiasticalOfficeOrRightByCanon1331p2', 'canon1331p2i3to5_public_stage_excludes_privilege_remuneration_and_eligibility'],
-    (1332, 'p1'): ['InterdictProhibitedActByCanon1332p1', 'InterdictCaseByCanon1332', 'ProhibitedByInterdictByCanon1332p1', 'canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions'],
-    (1332, 'p2'): ['InterdictCaseByCanon1332', 'ProhibitedUnderLimitedInterdictByCanon1332p2', 'canon1332p2_limited_interdict_requires_this_act_to_be_specified'],
-    (1332, 'p3'): ['InterdictLiturgicalActionByCanon1332p3', 'InterdictRestraintRequiredByCanon1332p3', 'canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint'],
-    (1333, 'p1'): ['SuspensionScopeByCanon1333p1', 'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_order_acts', 'canon1333p1_suspension_prohibits_specified_governance_acts', 'canon1333p1_suspension_prohibits_specified_office_rights_or_duties'],
-    (1333, 'p1i1'): ['SuspensionScopeByCanon1333p1', 'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_order_acts'],
-    (1333, 'p1i2'): ['SuspensionScopeByCanon1333p1', 'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_governance_acts'],
+    (1326, 'p2'): ['AggravatedPenaltyByCanon1326', 'RevisedAggravatedCaseByCanon1326',
+        'AdditionalPenaltyOrPenancePermittedByCanon1326p2', 'AdditionalMeasureByCanon1326p2',
+        'RevisedAdditionalMeasurePermittedByCanon1326p2',
+        'canon1326p2_listed_aggravation_allows_additional_penalty_or_penance',
+        'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule',
+        'canon1326p2_2021_no_prescribed_penalty_no_addition_rule'],
+    (1326, 'p3'): ['AggravatedPenaltyByCanon1326', 'RevisedAggravatedCaseByCanon1326',
+        'FacultativePenaltyBecomesMandatoryByCanon1326p3',
+        'canon1326p3_listed_aggravation_converts_facultative_penalty_to_mandatory',
+        'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory',
+        'canon1326p3_no_prescribed_penalty_no_facultative_conversion',
+        'canon1326p3_nonfacultative_penalty_no_conversion_under_this_rule'],
+    (1327, 'main'): ['Canon1327CircumstanceEffect', 'Canon1327NormSource', 'CircumstanceRuleByCanon1327',
+        'Canon1327LawForm', 'Canon1327Case', 'CircumstanceRuleAuthorizedByCanon1327',
+        'canon1327_2021_particular_law_may_add_each_effect_in_either_form',
+        'canon1327_2021_precept_own_penalty_route',
+        'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes'],
+    (1328, 'p1'): ['AttemptedOffenseByCanon1328', 'ActOrOmissionDirectedToOffenseByCanon1328',
+        'FailedAttemptProtectedByCanon1328p1',
+        'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception',
+        'canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection',
+        'canon1328p1_applicable_contrary_law_or_precept_blocks_this_exclusion'],
+    (1328, 'p2'): ['AttemptedOffenseByCanon1328', 'AttemptExecutionGroundByCanon1328p2',
+        'PenalRemedyOrPenancePossibleByCanon1328p2', 'AttemptResponseByCanon1328p2',
+        'AttemptResponsePermittedByCanon1328p2', 'ResultingHarmGroundByCanon1328p2',
+        'LesserPenaltyPossibleOnHarmByCanon1328p2', 'LesserPenaltyChoiceByCanon1328p2',
+        'LesserPenaltyChoicePermittedByCanon1328p2',
+        'canon1328p2_attempt_permits_either_remedy_or_penance',
+        'canon1328p2_completed_offense_is_outside_attempt_response_routes',
+        'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route',
+        'canon1328p2_harm_after_desistance_allows_lesser_route_and_blocks_remedy_or_penance',
+        'canon1328p2_harm_route_is_available_with_either_desistance_status',
+        'canon1328p2_non_lighter_penalty_is_outside_the_harm_route'],
+    (1329, 'p1'): ['AccompliceAssessmentByCanon1329', 'FerendaeAccomplicePenaltyRequiredByCanon1329p1',
+        'AccomplicePenaltySelectionByCanon1329p1', 'AccomplicePenaltySelectionWithinScopeByCanon1329p1',
+        'AccompliceOutcomeByCanon1329p1', 'FerendaeAccompliceSelectionCompliesByCanon1329p1',
+        'canon1329p1_2021_established_case_requires_ferendae_penalty',
+        'canon1329p1_2021_established_case_and_within_scope_selection_complies',
+        'canon1329p1_2021_graver_selection_outside_route',
+        'canon1329p1_no_common_plan_no_ferendae_accomplice_duty_ground'],
+    (1329, 'p2'): ['AccompliceAssessmentByCanon1329', 'UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2',
+        'UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2', 'FerendaeFallbackPermittedByCanon1329p2',
+        'canon1329p2_2021_indispensable_suitable_cooperator_has_automatic_incurrence_ground',
+        'canon1329p2_2021_nonessential_or_unsuitable_cooperator_has_permissive_fallback',
+        'canon1329p2_2021_missing_committed_offense_blocks_both_local_routes',
+        'canon1329p2_nonessential_cooperation_excludes_this_automatic_ground'],
+    (1330, 'main'): ['ManifestationPerceptionByCanon1330', 'ManifestationOffenseByCanon1330',
+        'ListedManifestationOffenseFormByCanon1330', 'MustDeemNonConsummatedByCanon1330',
+        'canon1330_unperceived_manifestation_must_be_deemed_not_consummated',
+        'canon1330_perceived_or_unreviewed_has_no_classification_under_this_rule'],
+    (1331, 'p1'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1', 'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1', 'canon1331p1_excommunication_prohibits_each_enumerated_act', 'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p1i1'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'canon1331p1i1_2021_eucharist_and_other_sacraments_prohibited',
+        'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p1i2'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'canon1331p1i2_2021_receiving_sacraments_prohibited',
+        'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p1i3'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'canon1331p1i3_2021_sacramental_administration_and_other_worship_celebration_prohibited',
+        'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p1i4'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'ActiveParticipationCaseByCanon1331p1i4', 'ActiveParticipationProhibitedByCanon1331p1i4',
+        'canon1331p1i4_2021_active_participation_in_listed_celebration_prohibited',
+        'canon1331p1i4_2021_nonlisted_or_nonactive_outside_this_prohibition'],
+    (1331, 'p1i5'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'canon1331p1i5_2021_ecclesiastical_offices_duties_ministries_functions_prohibited',
+        'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p1i6'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'ExcommunicationForbiddenActByCanon1331p1', 'ProhibitedActByCanon1331p1',
+        'canon1331p1i6_2021_governance_acts_prohibited',
+        'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition'],
+    (1331, 'p2'): ['ExcommunicationDispositionByCanon1331', 'ExcommunicatedByCanon1331p1',
+        'AdditionalEffectsByCanon1331p2', 'canon1331p2_additional_effects_require_imposition_or_declaration',
+        'canon1331p2_2021_current_excommunication_and_paired_public_route',
+        'canon1331p2_2021_no_current_excommunication_no_public_stage_effect',
+        'canon1331_undeclared_automatic_excommunication_has_no_additional_effects'],
+    (1331, 'p2i1'): ['ExcommunicationPublicEffectsByCanon1331p2', 'ExcommunicationActUnderFirstFourItemsByCanon1331',
+        'MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1', 'ProhibitedActByCanon1331p1',
+        'LiturgicalRestraintOrCessationResponseByCanon1331p2i1',
+        'LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1',
+        'canon1331p2i1_2021_wishes_to_contravene_first_four_items_requires_response',
+        'canon1331p2i1_grave_cause_limits_liturgical_restraint_duty',
+        'canon1331p2i1_2021_act_outside_first_four_items_no_response_duty',
+        'canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative'],
+    (1331, 'p2i2'): ['GovernanceActCaseByCanon1331p2i2', 'GovernanceActInvalidByCanon1331p2i2',
+        'ExcommunicationForbiddenActByCanon1331p1',
+        'canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act',
+        'canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage',
+        'canon1331p2i2_2021_missing_actual_illicit_act_blocks_this_invalidity_ground',
+        'canon1331p2i2_undeclared_latae_does_not_trigger_invalidity'],
+    (1331, 'p2i3'): ['PriorPrivilegeCaseByCanon1331p2i3',
+        'PreviouslyGrantedPrivilegeEnjoymentProhibitedByCanon1331p2i3',
+        'canon1331p2i3_2021_previously_granted_privilege_enjoyment_prohibited',
+        'canon1331p2i3_2021_no_prior_grant_no_prohibition_under_this_item'],
+    (1331, 'p2i4'): ['EcclesiasticalRemunerationCaseByCanon1331p2i4',
+        'RemunerationNotAcquiredByCanon1331p2i4',
+        'canon1331p2i4_2021_title_based_remuneration_not_acquired',
+        'canon1331p2i4_2021_no_qualifying_title_no_nonacquisition_under_item'],
+    (1331, 'p2i5'): ['AcquisitionKindByCanon1331p2i5', 'AcquisitionKindListedByCanon1331p2i5',
+        'IneligibleForAcquisitionByCanon1331p2i5',
+        'canon1331p2i5_2021_ineligible_for_each_listed_acquisition',
+        'canon1331p2i5_2021_unrelated_acquisition_outside_this_incapacity'],
+    (1332, 'p1'): ['InterdictProhibitedActByCanon1332p1', 'InterdictScopeByCanon1332',
+        'InterdictCaseByCanon1332', 'ExcommunicationActUnderFirstFourItemsByCanon1331',
+        'ProhibitedByInterdictByCanon1332p1',
+        'canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions',
+        'canon1332p1_nondefault_scope_no_default_prohibition'],
+    (1332, 'p2'): ['InterdictCaseByCanon1332', 'InterdictScopeByCanon1332',
+        'LimitedInterdictTargetByCanon1332p2', 'LimitedInterdictTargetWithinSourceScopeByCanon1332p2',
+        'LimitedInterdictNormSourceByCanon1332p2', 'LimitedInterdictDefinitionByCanon1332p2',
+        'LimitedInterdictScopeWithinSourceByCanon1332p2', 'ProhibitedUnderLimitedInterdictByCanon1332p2',
+        'canon1332p2_limited_scope_definition_requires_only_source_targets',
+        'canon1332p2_reviewed_limited_scope_prohibits_exact_specified_target',
+        'canon1332p2_limited_interdict_requires_this_target_to_be_specified',
+        'canon1332p2_no_reviewed_definition_no_limited_prohibition'],
+    (1332, 'p3'): ['InterdictLiturgicalActionByCanon1332p3',
+        'InterdictActuallyProhibitsReferencedActionByCanon1332p3',
+        'InterdictRestraintRequiredByCanon1332p3',
+        'LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1',
+        'canon1332p3_referenced_action_and_reviewed_context_requires_response',
+        'canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint',
+        'canon1332p3_unreviewed_reference_context_no_response_duty',
+        'canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative'],
+    (1333, 'p1'): ['SuspensionScopeByCanon1333p1', 'SuspensionCaseByCanon1333p1',
+        'SuspensionEffectByCanon1333p1', 'SuspensionEffectSpecifiedByCanon1333p1',
+        'SuspensionProhibitsByCanon1333p1',
+        'canon1333p1_2021_currently_suspended_person_prohibited_for_specified_scope',
+        'canon1333p1_2021_no_current_suspension_no_local_prohibition',
+        'canon1333p1_suspension_prohibits_specified_order_acts',
+        'canon1333p1_suspension_prohibits_specified_governance_acts',
+        'canon1333p1_suspension_prohibits_specified_office_rights_or_duties'],
+    (1333, 'p1i1'): ['SuspensionScopeByCanon1333p1', 'SuspensionActScopeByCanon1333p1',
+        'SuspensionActIncludedByCanon1333p1', 'SuspensionCaseByCanon1333p1',
+        'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_order_acts',
+        'canon1333p1i1_2021_unselected_order_act_no_prohibition_under_this_scope'],
+    (1333, 'p1i2'): ['SuspensionScopeByCanon1333p1', 'SuspensionActScopeByCanon1333p1',
+        'SuspensionActIncludedByCanon1333p1', 'SuspensionCaseByCanon1333p1',
+        'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_governance_acts',
+        'canon1333p1i2_2021_unselected_governance_act_no_prohibition_under_this_scope'],
     (1333, 'p1i3'): ['SuspensionScopeByCanon1333p1', 'SuspensionProhibitsByCanon1333p1', 'canon1333p1_suspension_prohibits_specified_office_rights_or_duties'],
     (1333, 'p2'): ['SuspensionDispositionByCanon1333', 'GovernanceActInvalidByCanon1333p2', 'canon1333p2_suspension_alone_does_not_make_governance_act_invalid'],
     (1333, 'p3'): ['SuspensionExclusionByCanon1333p3', 'canon1333p3i1_suspension_does_not_reach_power_outside_superiors_authority', 'canon1333p3i2_suspension_does_not_affect_office_attached_residence_right', 'canon1333p3i3_latae_suspension_excludes_administration_of_office_goods'],
@@ -1187,6 +1387,10 @@ for _clause, _specific in {
         "canon1326p1_2021_no_context_no_aggravation_duty",
         *(["PersistentOffendingGroundByCanon1326p1i1"] if _clause == "p1i1" else []),
         *(["DignityOrAbuseGroundByCanon1326p1i2"] if _clause == "p1i2" else []),
+        *(["ForeseenCulpableOffenseGroundByCanon1326p1i3"] if _clause == "p1i3" else []),
+        *(["DeliberateDisturbanceOrPassionGroundByCanon1326p1i4",
+           "canon1326p1i4_2021_absent_offense_state_or_causal_passion_no_fourth_ground"]
+          if _clause == "p1i4" else []),
     ]
 DECLARATIONS[(1340, "p3")] = ["OrdinaryPenanceAdditionByCanon1340p3",
     "PenanceAdditionPermittedByCanon1340p3",
@@ -1364,8 +1568,13 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1340p1_enumeration_has_no_duplicate_works',
     'canon1354p2_without_specific_law_or_precept_empowerment_no_competence',
     'canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions',
+    'canon1332p1_nondefault_scope_no_default_prohibition',
     'canon1333p1_suspension_prohibits_specified_order_acts',
+    'canon1333p1i1_2021_unselected_order_act_no_prohibition_under_this_scope',
+    'canon1333p1_2021_currently_suspended_person_prohibited_for_specified_scope',
+    'canon1333p1_2021_no_current_suspension_no_local_prohibition',
     'canon1333p1_suspension_prohibits_specified_governance_acts',
+    'canon1333p1i2_2021_unselected_governance_act_no_prohibition_under_this_scope',
     'canon1333p1_suspension_prohibits_specified_office_rights_or_duties',
     'canon1339p2_scandal_or_grave_disturbance_allows_adapted_correction',
     'canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission',
@@ -1392,25 +1601,64 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1325_affected_ignorance_is_never_counted_for_exemption_or_mitigation',
     'canon1325_gross_ignorance_is_never_counted_for_exemption_or_mitigation',
     'canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule',
+    'canon1326p2_2021_no_prescribed_penalty_no_addition_rule',
     'canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory',
+    'canon1326p3_no_prescribed_penalty_no_facultative_conversion',
+    'canon1326p3_nonfacultative_penalty_no_conversion_under_this_rule',
     'canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes',
+    'canon1327_2021_particular_law_may_add_each_effect_in_either_form',
+    'canon1327_2021_precept_own_penalty_route',
     'canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception',
     'canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection',
-    'canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route',
+    'canon1328p1_applicable_contrary_law_or_precept_blocks_this_exclusion',
+    'canon1328p2_harm_after_desistance_allows_lesser_route_and_blocks_remedy_or_penance',
+    'canon1328p2_attempt_permits_either_remedy_or_penance',
+    'canon1328p2_completed_offense_is_outside_attempt_response_routes',
     'canon1328p2_harm_route_is_available_with_either_desistance_status',
     'canon1328p2_non_lighter_penalty_is_outside_the_harm_route',
     'canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route',
-    'canon1329p1_no_common_plan_no_ferendae_accomplice_liability',
-    'canon1329p2_nonessential_cooperation_excludes_latae_liability',
-    'canon1330_unperceived_manifestation_is_not_consummated',
+    'canon1329p1_no_common_plan_no_ferendae_accomplice_duty_ground',
+    'canon1329p1_2021_established_case_requires_ferendae_penalty',
+    'canon1329p1_2021_established_case_and_within_scope_selection_complies',
+    'canon1329p1_2021_graver_selection_outside_route',
+    'canon1329p2_nonessential_cooperation_excludes_this_automatic_ground',
+    'canon1329p2_2021_indispensable_suitable_cooperator_has_automatic_incurrence_ground',
+    'canon1329p2_2021_nonessential_or_unsuitable_cooperator_has_permissive_fallback',
+    'canon1329p2_2021_missing_committed_offense_blocks_both_local_routes',
+    'canon1330_unperceived_manifestation_must_be_deemed_not_consummated',
+    'canon1330_perceived_or_unreviewed_has_no_classification_under_this_rule',
     'canon1331_undeclared_automatic_excommunication_has_no_additional_effects',
+    'canon1331p2_2021_current_excommunication_and_paired_public_route',
+    'canon1331p2_2021_no_current_excommunication_no_public_stage_effect',
     'canon1331p1_excommunication_prohibits_each_enumerated_act',
-    'canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition',
+    'canon1331p1i1_2021_eucharist_and_other_sacraments_prohibited',
+    'canon1331p1i2_2021_receiving_sacraments_prohibited',
+    'canon1331p1i3_2021_sacramental_administration_and_other_worship_celebration_prohibited',
+    'canon1331p1i4_2021_active_participation_in_listed_celebration_prohibited',
+    'canon1331p1i4_2021_nonlisted_or_nonactive_outside_this_prohibition',
+    'canon1331p1i5_2021_ecclesiastical_offices_duties_ministries_functions_prohibited',
+    'canon1331p1i6_2021_governance_acts_prohibited',
+    'canon1331p1_without_current_excommunication_no_enumerated_act_prohibition',
     'canon1331p2i1_grave_cause_limits_liturgical_restraint_duty',
+    'canon1331p2i1_2021_wishes_to_contravene_first_four_items_requires_response',
+    'canon1331p2i1_2021_act_outside_first_four_items_no_response_duty',
+    'canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative',
     'canon1331p2i2_undeclared_latae_does_not_trigger_invalidity',
-    'canon1331p2i3to5_public_stage_excludes_privilege_remuneration_and_eligibility',
-    'canon1332p2_limited_interdict_requires_this_act_to_be_specified',
+    'canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage',
+    'canon1331p2i2_2021_missing_actual_illicit_act_blocks_this_invalidity_ground',
+    'canon1331p2i5_2021_ineligible_for_each_listed_acquisition',
+    'canon1331p2i5_2021_unrelated_acquisition_outside_this_incapacity',
+    'canon1331p2i4_2021_title_based_remuneration_not_acquired',
+    'canon1331p2i4_2021_no_qualifying_title_no_nonacquisition_under_item',
+    'canon1331p2i3_2021_previously_granted_privilege_enjoyment_prohibited',
+    'canon1331p2i3_2021_no_prior_grant_no_prohibition_under_this_item',
+    'canon1332p2_limited_interdict_requires_this_target_to_be_specified',
+    'canon1332p2_limited_scope_definition_requires_only_source_targets',
+    'canon1332p2_reviewed_limited_scope_prohibits_exact_specified_target',
+    'canon1332p2_no_reviewed_definition_no_limited_prohibition',
     'canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint',
+    'canon1332p3_referenced_action_and_reviewed_context_requires_response',
+    'canon1332p3_unreviewed_reference_context_no_response_duty',
     'canon1333p1_suspension_prohibits_specified_governance_acts',
     'canon1333p1_suspension_prohibits_specified_office_rights_or_duties',
     'canon1333p1_suspension_prohibits_specified_order_acts',
@@ -1622,6 +1870,7 @@ SUBSTANTIVE_DECLARATIONS.update({
     "canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation",
     "canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation",
     "canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation",
+    "canon1326p1i4_2021_absent_offense_state_or_causal_passion_no_fourth_ground",
     "canon1326p1_2021_unincreased_selection_fails_duty_compliance",
 })
 SUBSTANTIVE_DECLARATIONS.update(
@@ -1771,6 +2020,20 @@ def _registered_text(version: dict, registry: dict, language: str) -> tuple[str,
     return text, witness, source, segments
 
 
+# Both exact clauses have a pypdf internal-space artifact; the alternate
+# PyMuPDF extraction is independently pinned to the same PDF bytes and page.
+REVISED_SPACING_RECOVERY = {
+    ("CIC:1317:whole:pascite_gregem_dei_2021", "main"): (
+        1, "constitu antur", "constituantur",
+        "2f246d8113815ab41c72512fdfc9340852d727b47c2cd8595edb8d6cba0f7b41",
+        "1a5526dbd1cb474e6a4ba8295670c9f6a9bf9874334137084a7d29e4008853f0"),
+    ("CIC:1325:whole:pascite_gregem_dei_2021", "main"): (
+        2, "a ffectata", "affectata",
+        "626362f432d05eb9ef8b0a2d4e07df41da1005057935bb48778bb55ab457d5e5",
+        "9359a78787b4b3ea1d004f758b9674d48d15defe976c0311136af9798417a279"),
+}
+
+
 def registered_clauses(version: dict, registry: dict) -> list[dict]:
     reconstructed = _registered_text(version, registry, "la")
     if reconstructed is None:
@@ -1812,7 +2075,42 @@ def registered_clauses(version: dict, registry: dict) -> list[dict]:
                            "source_sha256": source["sha256"], "coordinate": "normalized_registered_block_text_slices",
                            "clause_text_sha256": digest(clause["text"]), "slices": pieces}
         recovered = None
-        if (version["id"] == "CIC:1336:whole:pascite_gregem_dei_2021" and
+        spacing_recovery = REVISED_SPACING_RECOVERY.get((version["id"], clause["id"]))
+        if spacing_recovery:
+            page_index, old_word, new_word, previous_hash, corrected_hash = spacing_recovery
+            previous_text = clause["text"]
+            if digest(previous_text) != previous_hash or previous_text.count(old_word) != 1:
+                raise ValueError(f"Registered spacing-recovery source anchor changed: {version['id']}")
+            corrected_latin = previous_text.replace(old_word, new_word)
+            with pymupdf.open(ROOT / source["cache_path"]) as pdf:
+                page = normalize_fragment(pdf[page_index].get_text())
+            if page.count(corrected_latin) != 1 or digest(corrected_latin) != corrected_hash:
+                raise ValueError(f"Exact alternate PDF extraction failed: {version['id']}")
+            clause_start = page.find(corrected_latin)
+            previous = source_witness
+            source_witness = {
+                "source_id": witness["source_id"], "source_url": source["url"],
+                "source_sha256": source["sha256"], "coordinate": "normalized_pymupdf_page_text",
+                "page_zero_based": page_index, "page_text_sha256": digest(page),
+                "start": clause_start, "end": clause_start + len(corrected_latin),
+                "clause_text_sha256": digest(corrected_latin),
+            }
+            recovered = {
+                "classification": "pypdf_text_extractor_inserted_internal_space",
+                "previous_extraction_text": previous_text,
+                "previous_extraction_witness": previous,
+                "raw_observed_extraction": old_word,
+                "alternate_visual_reading": new_word,
+                "semantic_effect_identified": False,
+                "resolution_extractor": "PyMuPDF page text, checked against the rendered official PDF page",
+                "agent_visual_collation": {
+                    "pdf_page_zero_based": page_index, "printed_page": page_index + 1,
+                    "date": "2026-12-20", "normalized_clause_sha256": corrected_hash,
+                    "limit": "Agent visual comparison of the official PDF page; independent transcription and canonical review remain pending.",
+                },
+            }
+            clause = {**clause, "text": corrected_latin}
+        elif (version["id"] == "CIC:1336:whole:pascite_gregem_dei_2021" and
                 clause["id"] == "p3i6"):
             raw = (ROOT / source["cache_path"]).read_bytes()
             if digest(raw) != source["sha256"]:
@@ -2175,7 +2473,11 @@ def build() -> dict:
             "historical_clause_exact_text_proof_reuse_witnesses": len(HISTORICAL_CLAUSE_REUSE_THEOREMS),
             "historical_direct_version_specific_witnesses": len(HISTORICAL_DIRECT_PROOFS),
             "historical_agent_visually_collated_witnesses": sum(
-                bool(r.get("agent_visual_collation")) for r in rows),
+                bool(r.get("agent_visual_collation")) for r in rows
+                if r["version_track"] == "pinned_1983_archive_witness"),
+            "revised_agent_visually_collated_witnesses": sum(
+                bool(r.get("agent_visual_collation")) for r in rows
+                if r["version_track"] == "registered_2021_replacement_witness"),
             "historical_editorially_normalized_unverified_original_witnesses": sum(
                 bool(r["source_witness"].get("editorial_correction")) for r in rows),
             "source_linked_clause_models": sum(bool(r["source_linked_clause_model"]) for r in rows),
@@ -2268,7 +2570,7 @@ Updated: 2026-12-19
 
 - Canons 1311-1399: 89 canons.
 - Original 1983 AAS OCR clause witnesses: {s['archive_clause_witness_count']}; {c['historical_agent_visually_collated_witnesses']} agent visually collated against the pinned PDF, {c['historical_editorially_normalized_unverified_original_witnesses']} editorially normalized with original print unverified, and independent review pending.
-- Registered 2021 replacement clauses: {s['registered_2021_replacement_clause_count']}.
+- Registered 2021 replacement clauses: {s['registered_2021_replacement_clause_count']}; {c['revised_agent_visually_collated_witnesses']} have agent-verified alternate PDF extraction, independent review pending.
 - Versioned source witnesses: {s['versioned_witness_count']}; the 1983 text and 2021 revision remain separate.
 - The registered 2021 replacement has an effective-date witness for 8 December 2021; individual law-in-force applicability is not certified. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
 - A live consolidated Vatican Code page had previously been mislabeled as the 1983 archive, producing 261 false historical identities. They were removed and replaced with clause identities extracted from the original 1983 Acta Apostolicae Sedis PDF. The OCR source and each derived clause retain hashes and page coordinates; independent review of the transcription remains open.
