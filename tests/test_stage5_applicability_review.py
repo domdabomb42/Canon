@@ -265,6 +265,25 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
                 self.assertFalse(reviewed["fully_integrated"])
 
+    def test_official_erratum_preserves_corrected_archive_witness_and_original_print(self):
+        registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        self.assertIn("AAS-1983-ERRATUM-79-MAIN", {row["id"] for row in registry["official_errata_witnesses"]})
+        for erratum in registry["official_errata_witnesses"]:
+            canon, clause = erratum["canon"], erratum["provision"]
+            raw = next(row for row in self.inventory[canon - 1]["clauses"] if row["id"] == clause)
+            row = {**raw, "canon": canon, "clause": clause, "official_erratum_witness": erratum}
+            reviewed = assess_clause(row, roster[canon - 1], book_of(canon))
+            self.assertTrue(reviewed["mechanically_assessed"])
+            self.assertTrue(reviewed["official_erratum_span_verified"])
+            self.assertEqual(reviewed["official_erratum_witness"], erratum)
+            self.assertIn("official_erratum_applicability_review_pending", reviewed["unresolved_applicability"])
+            self.assertFalse(reviewed["fully_integrated"])
+            altered = {**erratum, "corrected_reading": "unverified text"}
+            rejected = assess_clause({**row, "official_erratum_witness": altered}, roster[canon - 1], book_of(canon))
+            self.assertFalse(rejected["official_erratum_span_verified"])
+            self.assertIn("official_erratum_witness_verification_pending", rejected["unresolved_applicability"])
+
     def test_historical_editorial_normalization_preserves_raw_ocr_distinction(self):
         coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))

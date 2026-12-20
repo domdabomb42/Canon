@@ -456,7 +456,7 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
     supplied = row.get("source_witness") or {}
     coordinate = supplied.get("coordinate")
     if coordinate not in {"normalized_pdf_page_text", "normalized_pymupdf_page_text",
-                          "normalized_concatenated_page_text"}:
+                          "normalized_concatenated_page_text", "raw_PyMuPDF_page_text"}:
         return None, None
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
     source_url = supplied.get("source_url")
@@ -474,12 +474,14 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
         return None, "pinned_pdf_bytes_changed"
     import pymupdf
     pdf = pymupdf.open(path)
-    if coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text"}:
+    if coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text", "raw_PyMuPDF_page_text"}:
         page_index = supplied.get("page_zero_based")
         if not isinstance(page_index, int) or not 0 <= page_index < len(pdf):
             return None, "pinned_pdf_page_coordinate_invalid"
         from book6_1983_witnesses import normalize_fragment
-        page_text = normalize_fragment(pdf[page_index].get_text())
+        page_text = pdf[page_index].get_text()
+        if coordinate != "raw_PyMuPDF_page_text":
+            page_text = normalize_fragment(page_text)
         if hashlib.sha256(page_text.encode("utf-8")).hexdigest() != supplied.get("page_text_sha256"):
             return None, "pinned_pdf_page_text_hash_mismatch"
         start, end = supplied.get("start"), supplied.get("end")
@@ -507,6 +509,26 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
     return ({**supplied, "source_url": source_url or record.get("url"),
              "source_sha256": actual, "clause_text_sha256": clause_hash},
             "exact_clause_span_verified_in_locked_pdf")
+
+
+def verify_official_erratum(record: dict, canon: int, clause: str, latin: str) -> bool:
+    """Verify both original publication and erratum without changing the archive identity."""
+    registry = load(ROOT / "data/source_corrections.json").get("official_errata_witnesses", [])
+    if record not in registry or record.get("canon") != canon or record.get("provision") != clause:
+        return False
+    original = record["original_text"]
+    erratum = record["erratum"]
+    old, new = record["original_reading"], record["corrected_reading"]
+    if original["text"].count(old) != 1 or new not in erratum["text"] or record.get("current_law_certified") is not False:
+        return False
+    if normalize_source_text(original["text"].replace(old, new, 1)) != normalize_source_text(latin):
+        return False
+    for coordinates in (original, erratum):
+        witness = {**coordinates, "source_url": record["source_url"], "source_sha256": record["source_sha256"]}
+        checked, _ = exact_other_pdf_witness({"source_witness": witness}, coordinates["text"])
+        if checked is None:
+            return False
+    return True
 
 
 @lru_cache(maxsize=32)
@@ -787,6 +809,11 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     if witness and witness.get("editorial_correction"):
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
+    erratum = row.get("official_erratum_witness")
+    erratum_verified = bool(erratum and witness and verify_official_erratum(erratum, roster["canon"], clause, latin))
+    if erratum:
+        issues.append("official_erratum_applicability_review_pending" if erratum_verified
+                      else "official_erratum_witness_verification_pending")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
         issues.append("earlier_version_history_incomplete")
     witness_present = witness is not None
@@ -812,6 +839,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
+        **({"official_erratum_witness": erratum, "official_erratum_span_verified": erratum_verified}
+           if erratum else {}),
         **({"historical_editorial_source_correction": witness["editorial_correction"]}
            if witness and witness.get("editorial_correction") else {}),
         **({"editorial_source_correction": {

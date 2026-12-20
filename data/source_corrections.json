@@ -355,6 +355,66 @@
         "end": 1628,
         "clause_text_sha256": "68e0134b03da88b63a1e68413ca2294a7488ee940ee2633b7e770fb110c2e73a"
       }
+    },
+    {
+      "id": "WEB-80-P1",
+      "canon": "80",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "competendi auctoritate fuerit accepta",
+      "editorial_reading": "competenti auctoritate fuerit acceptata",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 11, PDF page index 41",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset p. 41 (printed p. 11) reads competenti auctoritate fuerit acceptata. Both grammatical discrepancies in pinned web Latin are corroborated by the rendered witness and English meaning. Original physical transcription and legal applicability remain pending. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Nullum privilegium per renuntiationem cessat, nisi haec a competenti auctoritate fuerit acceptata.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 41,
+        "page_text_sha256": "69bfdd9129a8f7b71263ec16bb747f31e548fb98dee32da9e9b1af5e25cbe8c7",
+        "start": 987,
+        "end": 1085,
+        "clause_text_sha256": "1b6573485f607f5c113994631577c097578e341afe33efc09687134a815101e8"
+      }
+    }
+  ],
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-79-MAIN",
+      "canon": 79,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 41,
+        "page_text_sha256": "69bfdd9129a8f7b71263ec16bb747f31e548fb98dee32da9e9b1af5e25cbe8c7",
+        "start": 865,
+        "end": 971,
+        "clause_text_sha256": "b538a4e0df0c0a536648c6e9f469fd890a46a23cc7aed3e50445a97f049c0d1e",
+        "text": "Privilegium cessat per revocationem competentis auctoritatis ad normam can. 47, firmo praescripto can. 46."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 522,
+        "end": 568,
+        "clause_text_sha256": "ebffa4e4f8f7688e97aeb1aa7d9f7f96c035f21432249afb5dc65b0e60e40f9a",
+        "text": "Can. \n79 \nlegatur: firmo praescripto can. 81. "
+      },
+      "corrected_reading": "firmo praescripto can. 81.",
+      "corroborating_reprint": "https://www.chiesacattolica.it/wp-content/uploads/sites/31/2017/06/26/Notiziario_7_1983.pdf#page=40",
+      "status": "official_erratum_exact_locked_ocr_and_rendered_text_agent_collated",
+      "current_law_certified": false,
+      "review_limit": "The rendered AAS appendix and CEI reprint explicitly correct the crossreference; the pinned Vatican HTML and English reflect the corrected number. Individual applicability, time of legal effect, physical-original source review and qualified interpretation remain pending.",
+      "original_reading": "firmo praescripto can. 46."
     }
   ]
 }
