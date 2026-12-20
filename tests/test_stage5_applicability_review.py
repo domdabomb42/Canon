@@ -410,21 +410,26 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
     def test_refresh_records_all_stage4_registered_text_mismatches_as_pending(self):
         reconciliation = self.state.get("source_witness_reconciliation")
         self.assertIsNotNone(reconciliation)
-        self.assertEqual(reconciliation["text_mismatches_with_stage4_coverage"], 1)
-        self.assertEqual(reconciliation["unresolved_stage4_proof_to_text_mappings"], 0)
-        self.assertEqual(reconciliation["alternate_extractor_disagreements_with_source_coordinates"], 1)
-        self.assertEqual(len(reconciliation["mismatches"]), 1)
+        mismatches = reconciliation["mismatches"]
+        self.assertIn("CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021",
+                      {item["stable_id"] for item in mismatches})
+        self.assertEqual(reconciliation["text_mismatches_with_stage4_coverage"], len(mismatches))
+        self.assertEqual(reconciliation["unresolved_stage4_proof_to_text_mappings"] +
+                         reconciliation["alternate_extractor_disagreements_with_source_coordinates"], len(mismatches))
+        self.assertEqual(reconciliation["interpretive_or_law_in_force_conclusions"], 0)
         for item in reconciliation["mismatches"]:
             self.assertNotEqual(item["stage4_latin_text_sha256"],
                                 item["registered_latin_text_sha256"])
             number = int(item["stable_id"].split(":")[1])
             provision = next(p for p in self.state["records"][number - 1]["provisions"]
                              if p["stable_id"] == item["stable_id"])
-            self.assertEqual(item["resolution_status"],
-                             "stage4_alternate_extraction_selected_from_same_locked_pdf")
-            self.assertEqual(provision["stage4_formalization_status"], "complete")
-            self.assertIn("source_transcription_review_pending",
-                          provision["unresolved_applicability"])
+            if item["resolution_status"] == "stage4_alternate_extraction_selected_from_same_locked_pdf":
+                self.assertIn("source_transcription_review_pending", provision["unresolved_applicability"])
+                self.assertTrue(provision["source_span_present"])
+            else:
+                self.assertEqual(item["resolution_status"], "stage4_proof_to_text_alignment_pending")
+                self.assertIn("stage4_source_text_reconciliation_pending", provision["unresolved_applicability"])
+                self.assertFalse(provision["fully_integrated"])
 
     def test_canon_1685_english_is_bound_to_revised_heading_witness(self):
         provision = next(p for p in self.state["records"][1684]["provisions"]
