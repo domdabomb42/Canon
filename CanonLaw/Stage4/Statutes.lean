@@ -18,19 +18,19 @@ structure ProperStatutesCase where
   ordinance : ActId
   establishedAccordingToLaw : ActId → JuridicPersonId → Prop
   lawfulEstablishment : establishedAccordingToLaw ordinance entity.identity
-  defines : ActId → StatuteTopic → Prop
-  definesPurpose : defines ordinance .purpose
-  definesConstitution : defines ordinance .constitution
-  definesGovernment : defines ordinance .government
-  definesOperation : defines ordinance .operation
-  legitimateMember : PhysicalPersonId → JuridicPersonId → Prop
-  memberCoherent : ∀ p,
-    legitimateMember p entity.identity → entity.members p
+  defines : ActId → JuridicPersonId → StatuteTopic → Prop
+  definesPurpose : defines ordinance entity.identity .purpose
+  definesConstitution : defines ordinance entity.identity .constitution
+  definesGovernment : defines ordinance entity.identity .government
+  definesOperation : defines ordinance entity.identity .operation
+  legitimateMember : SubjectId → JuridicPersonId → Prop
+  physicalMemberCoherent : ∀ p,
+    legitimateMember (.physical p) entity.identity → entity.members p
   directs : SubjectId → JuridicPersonId → Prop
 
 def IsProperStatutesByCanon94p1 (c : ProperStatutesCase) : Prop :=
   c.establishedAccordingToLaw c.ordinance c.entity.identity ∧
-    (∀ topic, c.defines c.ordinance topic)
+    (∀ topic, c.defines c.ordinance c.entity.identity topic)
 
 theorem four_required_topics_establish_statute_content
     (c : ProperStatutesCase) : IsProperStatutesByCanon94p1 c := by
@@ -44,20 +44,20 @@ theorem four_required_topics_establish_statute_content
     | operation => exact c.definesOperation
 
 inductive BoundByCanon94p2 (c : ProperStatutesCase) : SubjectId → Prop where
-  | personAggregate (p : PhysicalPersonId) :
+  | personAggregate (p : SubjectId) :
       c.entity.kind = .persons →
       c.legitimateMember p c.entity.identity →
-      BoundByCanon94p2 c (.physical p)
+      BoundByCanon94p2 c p
   | thingAggregate (s : SubjectId) :
       c.entity.kind = .things →
       c.directs s c.entity.identity →
       BoundByCanon94p2 c s
 
 theorem legitimate_member_bound_by_persons_statutes
-    (c : ProperStatutesCase) (p : PhysicalPersonId)
+    (c : ProperStatutesCase) (p : SubjectId)
     (persons : c.entity.kind = .persons)
     (member : c.legitimateMember p c.entity.identity) :
-    BoundByCanon94p2 c (.physical p) :=
+    BoundByCanon94p2 c p :=
   .personAggregate p persons member
 
 theorem director_bound_by_things_statutes
@@ -68,14 +68,14 @@ theorem director_bound_by_things_statutes
   .thingAggregate s things director
 
 theorem nonmember_cannot_be_bound_by_persons_route
-    (c : ProperStatutesCase) (p : PhysicalPersonId)
+    (c : ProperStatutesCase) (p : SubjectId)
     (persons : c.entity.kind = .persons)
     (notMember : ¬ c.legitimateMember p c.entity.identity) :
-    ¬ BoundByCanon94p2 c (.physical p) := by
+    ¬ BoundByCanon94p2 c p := by
   intro bound
   cases bound with
-  | personAggregate _ _ member => exact notMember member
-  | thingAggregate _ things director =>
+  | personAggregate _ member => exact notMember member
+  | thingAggregate things director =>
       rw [persons] at things
       cases things
 
@@ -84,32 +84,39 @@ structure LegislativeStatutePrescript where
   provision : VersionId
   containedIn : VersionId → ActId → Prop
   identifiedProvision : containedIn provision statutes.ordinance
+  facts : CoherentFacts
+  enactmentEvent : EventId
+  enactedAt : Instant
+  enactmentOccurred : facts.facts.eventOccurred enactmentEvent enactedAt
   promulgationEvent : EventId
   promulgatedAt : Instant
-  facts : CoherentFacts
+  enactmentBeforePromulgation : enactedAt.tick ≤ promulgatedAt.tick
   occurred : facts.facts.eventOccurred promulgationEvent promulgatedAt
   promulgates : EventId → VersionId → Prop
   identifiedPromulgation : promulgates promulgationEvent provision
-  enactedByLegislativePower : VersionId → Prop
+  enactedByLegislativePower : EventId → VersionId → Prop
+  promulgatedByLegislativePower : EventId → VersionId → Prop
 
 inductive GovernedAsLawByCanon94p3
     (c : LegislativeStatutePrescript) : Prop where
   | legislativePrescript :
-      c.enactedByLegislativePower c.provision →
+      c.enactedByLegislativePower c.enactmentEvent c.provision →
+      c.promulgatedByLegislativePower c.promulgationEvent c.provision →
       GovernedAsLawByCanon94p3 c
 
 theorem promulgated_legislative_statute_prescript_uses_law_rules
     (c : LegislativeStatutePrescript)
-    (legislative : c.enactedByLegislativePower c.provision) :
+    (legislative : c.enactedByLegislativePower c.enactmentEvent c.provision)
+    (promulgated : c.promulgatedByLegislativePower c.promulgationEvent c.provision) :
     GovernedAsLawByCanon94p3 c :=
-  .legislativePrescript legislative
+  .legislativePrescript legislative promulgated
 
 theorem nonlegislative_statute_has_no_canon94_lawlike_route
     (c : LegislativeStatutePrescript)
-    (notLegislative : ¬ c.enactedByLegislativePower c.provision) :
+    (notLegislative : ¬ c.enactedByLegislativePower c.enactmentEvent c.provision) :
     ¬ GovernedAsLawByCanon94p3 c := by
   intro lawlike
   cases lawlike with
-  | legislativePrescript legislative => exact notLegislative legislative
+  | legislativePrescript legislative _ => exact notLegislative legislative
 
 end CanonLaw.Stage4.Statutes

@@ -217,7 +217,7 @@ theorem common_home_duty_does_not_create_a_factual_home
       Canon104CommonHomeDuty c ∧ ¬ ActuallyCommonHome c := by
   let facts : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
     fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False,
-    fun _ _ _ => False, fun _ _ _ => False⟩
+    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
   let c : SpousesHomeCase := ⟨facts, p, q, different,
     fun a b => a = p ∧ b = q, ⟨rfl, rfl⟩, t, False, False⟩
   refine ⟨c, by simp [Canon104CommonHomeDuty, c], ?_⟩

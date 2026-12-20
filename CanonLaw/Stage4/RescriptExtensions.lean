@@ -23,24 +23,22 @@ structure ExtensionCase where
   bishopOffice : OfficeId
   diocesanBishopOffice : OfficeId → Prop
   bishopOfficeKind : diocesanBishopOffice bishopOffice
-  extension : Act
-  extensionEvent : Event
-  extensionCoherent : actCoherent facts extension
-  eventCoherentHere : eventCoherent facts extensionEvent
-  extensionEventMatches : extension.event = extensionEvent.id
-  bishopHeldOffice : facts.facts.officeHeld bishop bishopOffice
-    extensionEvent.occurredAt
-  bishopActor : facts.facts.participant extension.id (.physical bishop) .actor
+  proposedExtension : ActId
+  proposedAt : Instant
+  bishopHeldOffice : facts.facts.officeHeld bishop bishopOffice proposedAt
+  competentBishopForRescript : PhysicalPersonId → ActId → Prop
   extendsRescript : ActId → ActId → Prop
-  linked : extendsRescript extension.id rescript.identity
-  afterExpiry : expiredAt.tick ≤ extensionEvent.occurredAt.tick
+  linked : extendsRescript proposedExtension rescript.identity
+  afterExpiry : expiredAt.tick ≤ proposedAt.tick
   justCause : Prop
   priorExtensions : List ActId
-  priorExtensionOf : ActId → ActId → Prop
+  priorExtensionOf : ActId → ActId → Instant → Prop
   rosterComplete : ∀ act, act ∈ priorExtensions ↔
-    priorExtensionOf act rescript.identity
+    priorExtensionOf act rescript.identity proposedAt
   calendar : CalendarCorrespondence
   dateOf : Instant → CalendarDate
+  dateMonotone : ∀ a b, a.tick ≤ b.tick →
+    calendar.ordinalDay (dateOf a) ≤ calendar.ordinalDay (dateOf b)
   expiryDate : CalendarDate
   expiryDateMatches : dateOf expiredAt = expiryDate
   extensionEndsOn : CalendarDate
@@ -50,8 +48,9 @@ def ThreeMonthLimit (c : ExtensionCase) : CalendarDate :=
 
 inductive MayExtendByCanon72 (c : ExtensionCase) : Prop where
   | oneTime : c.priorExtensions = [] →
+      c.competentBishopForRescript c.bishop c.rescript.identity →
       c.justCause →
-      c.calendar.ordinalDay c.expiryDate ≤
+      c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
         c.calendar.ordinalDay c.extensionEndsOn →
       c.calendar.ordinalDay c.extensionEndsOn ≤
         c.calendar.ordinalDay (ThreeMonthLimit c) →
@@ -59,13 +58,15 @@ inductive MayExtendByCanon72 (c : ExtensionCase) : Prop where
 
 theorem first_justified_extension_within_three_months_permitted
     (c : ExtensionCase)
-    (first : c.priorExtensions = []) (cause : c.justCause)
-    (afterExpiry : c.calendar.ordinalDay c.expiryDate ≤
+    (first : c.priorExtensions = [])
+    (competent : c.competentBishopForRescript c.bishop c.rescript.identity)
+    (cause : c.justCause)
+    (afterExpiry : c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
       c.calendar.ordinalDay c.extensionEndsOn)
     (within : c.calendar.ordinalDay c.extensionEndsOn ≤
       c.calendar.ordinalDay (ThreeMonthLimit c)) :
     MayExtendByCanon72 c :=
-  .oneTime first cause afterExpiry within
+  .oneTime first competent cause afterExpiry within
 
 theorem second_extension_is_not_permitted_by_canon72
     (c : ExtensionCase) (prior : ActId)
@@ -73,7 +74,7 @@ theorem second_extension_is_not_permitted_by_canon72
     ¬ MayExtendByCanon72 c := by
   intro permitted
   cases permitted with
-  | oneTime none _ _ _ =>
+  | oneTime none _ _ _ _ =>
     rw [none] at existsPrior
     cases existsPrior
 
@@ -84,16 +85,18 @@ theorem beyond_three_month_endpoint_is_not_permitted
     ¬ MayExtendByCanon72 c := by
   intro permitted
   cases permitted with
-  | oneTime _ _ _ within => exact (Nat.not_le_of_gt late) within
+  | oneTime _ _ _ _ within => exact (Nat.not_le_of_gt late) within
 
 theorem exactly_three_month_endpoint_is_within_limit
     (c : ExtensionCase)
-    (first : c.priorExtensions = []) (cause : c.justCause)
-    (startBeforeLimit : c.calendar.ordinalDay c.expiryDate ≤
+    (first : c.priorExtensions = [])
+    (competent : c.competentBishopForRescript c.bishop c.rescript.identity)
+    (cause : c.justCause)
+    (startBeforeLimit : c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
       c.calendar.ordinalDay (ThreeMonthLimit c))
     (exact : c.extensionEndsOn = ThreeMonthLimit c) :
     MayExtendByCanon72 c := by
-  refine MayExtendByCanon72.oneTime first cause ?_ ?_
+  refine MayExtendByCanon72.oneTime first competent cause ?_ ?_
   · rw [exact]
     exact startBeforeLimit
   · rw [exact]

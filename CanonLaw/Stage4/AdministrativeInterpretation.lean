@@ -104,22 +104,32 @@ structure PrivilegeInterpretationCase where
   base : InterpretationCase
   privilege : ActId
   identifiesPrivilege : base.act = privilege
-  beneficiary : SubjectId
-  favorObtained : ActId → SubjectId → CaseId → Prop
+  beneficiaries : List SubjectId
+  beneficiariesNonempty : beneficiaries ≠ []
+  actualBeneficiary : ActId → SubjectId → Prop
+  beneficiaryRosterComplete : ∀ person,
+    person ∈ beneficiaries ↔ actualBeneficiary privilege person
+  confersRealFavorUnderReading : InterpretationCase → SubjectId → Prop
 
 def PrivilegeReadingByCanon77 (c : PrivilegeInterpretationCase) : Prop :=
   ReadingByCanon36p1 c.base ∧
-  c.favorObtained c.privilege c.beneficiary c.base.matter
+  ∀ person, person ∈ c.beneficiaries →
+    c.confersRealFavorUnderReading c.base person
 
 theorem strict_doubt_without_favor_cannot_interpret_privilege
-    (c : PrivilegeInterpretationCase)
-    (noFavor : ¬ c.favorObtained c.privilege c.beneficiary c.base.matter) :
+    (c : PrivilegeInterpretationCase) (person : SubjectId)
+    (beneficiary : c.actualBeneficiary c.privilege person)
+    (noFavor : ¬ c.confersRealFavorUnderReading c.base person) :
     ¬ PrivilegeReadingByCanon77 c :=
-  fun reading => noFavor reading.2
+  fun reading => noFavor (reading.2 person ((c.beneficiaryRosterComplete person).2 beneficiary))
 
 structure DispensationInterpretationCase where
   dispensation : InterpretationCase
+  isDispensation : ActId → Prop
+  identifiedDispensation : isDispensation dispensation.act
   powerGrant : InterpretationCase
+  grantsDispensingPower : ActId → Prop
+  identifiedDispensingPower : grantsDispensingPower powerGrant.act
   grantForParticularCase : ActId → CaseId → Prop
   identifiedGrant : grantForParticularCase powerGrant.act powerGrant.matter
 
@@ -127,6 +137,13 @@ inductive StrictByCanon92 (c : DispensationInterpretationCase) :
     ActId → CaseId → Prop where
   | dispensation : StrictByCanon92 c c.dispensation.act c.dispensation.matter
   | particularPower : StrictByCanon92 c c.powerGrant.act c.powerGrant.matter
+
+/-- C.92 identifies the strict width. The lexical requirements of c.36 §1
+are still required for the proposed interpretation. -/
+def ReadingByCanon92 (c : DispensationInterpretationCase)
+    (reading : InterpretationCase) : Prop :=
+  (reading = c.dispensation ∨ reading = c.powerGrant) ∧
+  WordsAllow reading ∧ reading.proposedWidth = some .strict
 
 theorem particular_dispensation_power_is_strict_even_without_doubt
     (c : DispensationInterpretationCase)

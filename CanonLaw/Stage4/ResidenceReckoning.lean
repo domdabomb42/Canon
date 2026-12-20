@@ -32,7 +32,9 @@ structure ResidenceWorld where
     calendar.ordinalDay date <
       calendar.ordinalDay
         (TimeComputation.defaultFinalEndpoint calendar.model date (.years n)).date
+  scopeRecognizedAt : PlaceScope → Instant → Prop
   resides : PhysicalPersonId → TerritoryId → Instant → Prop
+  presentAt : PhysicalPersonId → TerritoryId → Instant → Prop
   intendsPermanentUnlessCalled : PhysicalPersonId → TerritoryId → Instant → Prop
   intendsAtLeastThreeMonthsUnlessCalled : PhysicalPersonId → TerritoryId → Instant → Prop
 
@@ -42,6 +44,8 @@ structure ResidenceEpisode (w : ResidenceWorld) where
   beginning : Instant
   ending : Instant
   ordered : beginning.tick ≤ ending.tick
+  recognizedThroughout : ∀ t, beginning.tick ≤ t.tick → t.tick ≤ ending.tick →
+    w.scopeRecognizedAt scope t
   throughout : ∀ t, beginning.tick ≤ t.tick → t.tick ≤ ending.tick →
     w.resides person scope.territory t
 
@@ -64,6 +68,7 @@ episode's residence fact cannot be replaced by an elapsed-date assertion. -/
 inductive DomicileAcquired (w : ResidenceWorld) :
     PhysicalPersonId → PlaceScope → Instant → Prop where
   | intention (p : PhysicalPersonId) (scope : PlaceScope) (t : Instant) :
+      w.scopeRecognizedAt scope t →
       w.resides p scope.territory t →
       w.intendsPermanentUnlessCalled p scope.territory t →
       DomicileAcquired w p scope t
@@ -73,6 +78,7 @@ inductive DomicileAcquired (w : ResidenceWorld) :
 inductive QuasiDomicileAcquired (w : ResidenceWorld) :
     PhysicalPersonId → PlaceScope → Instant → Prop where
   | intention (p : PhysicalPersonId) (scope : PlaceScope) (t : Instant) :
+      w.scopeRecognizedAt scope t →
       w.resides p scope.territory t →
       w.intendsAtLeastThreeMonthsUnlessCalled p scope.territory t →
       QuasiDomicileAcquired w p scope t
@@ -109,11 +115,11 @@ theorem elapsed_date_without_continuous_residence_is_insufficient
   constructor
   · intro h
     cases h with
-    | intention _ _ _ residence _ => exact absent residence
+    | intention _ _ _ _ residence _ => exact absent residence
     | fiveYears e _ => exact absent (e.throughout e.ending e.ordered (Nat.le_refl _))
   · intro h
     cases h with
-    | intention _ _ _ residence _ => exact absent residence
+    | intention _ _ _ _ residence _ => exact absent residence
     | threeMonths e _ => exact absent (e.throughout e.ending e.ordered (Nat.le_refl _))
 
 /-- C.102 §3: location classifies a home already acquired. A parish home
@@ -147,6 +153,7 @@ def derivedPlaceFacts (w : ResidenceWorld) : PersonsAndDomicile.PlaceFacts where
   quasiDomicile p place t := ∃ scope, scope.territory = place ∧
     QuasiDomicileAcquired w p scope t
   resides := w.resides
+  presentAt := w.presentAt
   intendsPermanent := w.intendsPermanentUnlessCalled
   intendsThreeMonths := w.intendsAtLeastThreeMonthsUnlessCalled
   completedFiveYears p place t := ∃ e : ResidenceEpisode w,

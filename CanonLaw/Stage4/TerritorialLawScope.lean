@@ -21,6 +21,8 @@ structure TerritorialLawCase where
   presentPlace : PhysicalPersonId → Instant → TerritoryId
   actuallyPresent : presentPlace person time = place
   home : PlaceFacts
+  presenceMatchesHomeFacts : ∀ p territory t,
+    home.presentAt p territory t ↔ presentPlace p t = territory
   lawTerritory : TerritoryId
   issuedFor : VersionId → PhysicalPersonId → Prop
   inForceAt : VersionId → TerritoryId → Instant → Prop

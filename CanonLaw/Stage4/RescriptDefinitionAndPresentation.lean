@@ -127,9 +127,14 @@ structure ApostolicRescriptPresentationCase where
   timing : RescriptTimingCase
   apostolicSee : SubjectId
   apostolicIssuer : timing.rescript.issuer = apostolicSee
-  beneficiaryOrdinary : SubjectId
+  isApostolicSee : SubjectId → Prop
+  identifiedSee : isApostolicSee apostolicSee
+  obtainer : SubjectId
+  obtainedBy : ActId → SubjectId → Prop
+  identifiedObtainer : obtainedBy timing.rescript.identity obtainer
+  obtainerOrdinary : SubjectId
   ordinaryOf : SubjectId → SubjectId → Prop
-  identifiedOrdinary : ordinaryOf timing.rescript.beneficiary beneficiaryOrdinary
+  identifiedOrdinary : ordinaryOf obtainer obtainerOrdinary
   letterPrescribesPresentation : ActId → Prop
   concernsPublicMatter : ActId → Prop
   conditionsNeedVerification : ActId → Prop
@@ -141,13 +146,13 @@ inductive PresentationDutyByCanon68
       (c.letterPrescribesPresentation c.timing.rescript.identity ∨
        c.concernsPublicMatter c.timing.rescript.identity ∨
        c.conditionsNeedVerification c.timing.rescript.identity) →
-      PresentationDutyByCanon68 c c.beneficiaryOrdinary
+      PresentationDutyByCanon68 c c.obtainerOrdinary
 
-theorem public_matter_triggers_presentation_to_beneficiary_ordinary
+theorem public_matter_triggers_presentation_to_obtainer_ordinary
     (c : ApostolicRescriptPresentationCase)
     (noExecutor : c.timing.executor = none)
     (publicMatter : c.concernsPublicMatter c.timing.rescript.identity) :
-    PresentationDutyByCanon68 c c.beneficiaryOrdinary :=
+    PresentationDutyByCanon68 c c.obtainerOrdinary :=
   .required noExecutor (Or.inr (Or.inl publicMatter))
 
 theorem no_listed_presentation_trigger_no_canon68_duty
@@ -155,7 +160,7 @@ theorem no_listed_presentation_trigger_no_canon68_duty
     (noLetter : ¬ c.letterPrescribesPresentation c.timing.rescript.identity)
     (notPublic : ¬ c.concernsPublicMatter c.timing.rescript.identity)
     (noVerification : ¬ c.conditionsNeedVerification c.timing.rescript.identity) :
-    ¬ PresentationDutyByCanon68 c c.beneficiaryOrdinary := by
+    ¬ PresentationDutyByCanon68 c c.obtainerOrdinary := by
   intro duty
   cases duty with
   | required _ grounds =>

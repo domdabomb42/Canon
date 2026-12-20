@@ -23,20 +23,24 @@ structure DestructionCase where
   facts : CoherentFacts
   destructionEvent : EventId
   destructionTime : Instant
+  grantBeforeDestruction : privilege.act.issuedAt.tick ≤ destructionTime.tick
+  privilegeInForceBeforeDestruction : ActId → Instant → Prop
   eventOccurred : facts.facts.eventOccurred destructionEvent destructionTime
   completelyDestroyed : EventId → RealTarget → Prop
 
 inductive CeasedByCompleteDestructionByCanon78p3
     (c : DestructionCase) : Prop where
   | complete :
+      c.privilegeInForceBeforeDestruction c.privilege.act.identity c.destructionTime →
       c.completelyDestroyed c.destructionEvent c.target →
       CeasedByCompleteDestructionByCanon78p3 c
 
 theorem complete_destruction_ends_identified_real_privilege
     (c : DestructionCase)
+    (inForce : c.privilegeInForceBeforeDestruction c.privilege.act.identity c.destructionTime)
     (complete : c.completelyDestroyed c.destructionEvent c.target) :
     CeasedByCompleteDestructionByCanon78p3 c :=
-  .complete complete
+  .complete inForce complete
 
 theorem partial_destruction_does_not_meet_canon78p3_route
     (c : DestructionCase)
@@ -44,7 +48,7 @@ theorem partial_destruction_does_not_meet_canon78p3_route
     ¬ CeasedByCompleteDestructionByCanon78p3 c := by
   intro ceased
   cases ceased with
-  | complete h => exact notComplete h
+  | complete _ h => exact notComplete h
 
 structure LocalRestorationCase where
   destruction : DestructionCase
@@ -58,6 +62,7 @@ structure LocalRestorationCase where
     calendar.ordinalDay date < calendar.ordinalDay
       (TimeComputation.defaultFinalEndpoint calendar.model date (.years 50)).date
   restorationEvent : EventId
+  distinctRestoration : restorationEvent ≠ destruction.destructionEvent
   restorationTime : Instant
   restorationOccurred : destruction.facts.facts.eventOccurred
     restorationEvent restorationTime

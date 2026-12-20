@@ -26,9 +26,10 @@ structure ParentalOriginCase where
   birthOccurred : eventCoherent facts birth
   bornTo : EventId → PhysicalPersonId → Prop
   identifiedChild : bornTo birth.id child
-  parentOf : PhysicalPersonId → PhysicalPersonId → Prop
-  fatherIsParent : parentOf father child
-  motherIsParent : parentOf mother child
+  fatherOf : PhysicalPersonId → PhysicalPersonId → Prop
+  motherOf : PhysicalPersonId → PhysicalPersonId → Prop
+  fatherIsParent : fatherOf father child
+  motherIsParent : motherOf mother child
   priority : ParentPriority
 
 def CommonDomicile (c : ParentalOriginCase)
@@ -44,7 +45,8 @@ def CommonQuasiDomicile (c : ParentalOriginCase)
 def MaternalHome (c : ParentalOriginCase)
     (place : TerritoryId) : Prop :=
   c.homes.domicile c.mother place c.birth.occurredAt ∨
-  c.homes.quasiDomicile c.mother place c.birth.occurredAt
+  ((∀ other, ¬ c.homes.domicile c.mother other c.birth.occurredAt) ∧
+    c.homes.quasiDomicile c.mother place c.birth.occurredAt)
 
 def DivergentParentalDomiciles (c : ParentalOriginCase) : Prop :=
   ∃ fatherPlace motherPlace,
@@ -90,62 +92,83 @@ inductive SpecialOriginPriority where
   | transientFirst | abandonedFirst | bothRoutes
   deriving DecidableEq
 
-structure SpecialOriginCase where
+structure TransientBirthEvidence where
   parental : ParentalOriginCase
   birthPlace : TerritoryId
   bornIn : EventId → TerritoryId → Prop
   identifiedBirthPlace : bornIn parental.birth.id birthPlace
+  fatherTransient : transientAt parental.homes parental.father parental.birth.occurredAt
+  motherTransient : transientAt parental.homes parental.mother parental.birth.occurredAt
+
+structure AbandonedFindingEvidence where
+  facts : CoherentFacts
+  child : PhysicalPersonId
   discovery : Event
-  discoveryOccurred : eventCoherent parental.facts discovery
+  discoveryOccurred : eventCoherent facts discovery
   foundPlace : TerritoryId
   foundIn : EventId → PhysicalPersonId → TerritoryId → Prop
-  identifiedFinding : foundIn discovery.id parental.child foundPlace
+  identifiedFinding : foundIn discovery.id child foundPlace
+
+/-- Neither parentage nor place of birth must be known for the abandoned-child
+route, and discovery is not required for the child-of-transients route. -/
+structure SpecialOriginCase where
+  child : PhysicalPersonId
+  facts : CoherentFacts
+  childOfTransients : PhysicalPersonId → Prop
   abandoned : PhysicalPersonId → Prop
+  acceptsBirthEvidence : TransientBirthEvidence → Prop
+  acceptsFindingEvidence : AbandonedFindingEvidence → Prop
   priority : SpecialOriginPriority
 
 def ChildOfTransients (c : SpecialOriginCase) : Prop :=
-  transientAt c.parental.homes c.parental.father
-    c.parental.birth.occurredAt ∧
-  transientAt c.parental.homes c.parental.mother
-    c.parental.birth.occurredAt
+  c.childOfTransients c.child
 
 inductive OriginByCanon101p2 (c : SpecialOriginCase) :
     TerritoryId → Prop where
-  | transients : ChildOfTransients c →
-      (¬ c.abandoned c.parental.child ∨
+  | transients (b : TransientBirthEvidence) : ChildOfTransients c →
+      c.acceptsBirthEvidence b →
+      b.parental.child = c.child → b.parental.facts = c.facts →
+      (¬ c.abandoned c.child ∨
         c.priority = .transientFirst ∨ c.priority = .bothRoutes) →
-      OriginByCanon101p2 c c.birthPlace
-  | abandoned : c.abandoned c.parental.child →
+      OriginByCanon101p2 c b.birthPlace
+  | abandoned (f : AbandonedFindingEvidence) : c.abandoned c.child →
+      c.acceptsFindingEvidence f →
+      f.child = c.child → f.facts = c.facts →
       (¬ ChildOfTransients c ∨
         c.priority = .abandonedFirst ∨ c.priority = .bothRoutes) →
-      OriginByCanon101p2 c c.foundPlace
+      OriginByCanon101p2 c f.foundPlace
 
 theorem overlapping_special_routes_can_retain_both_places
     (c : SpecialOriginCase)
-    (transient : ChildOfTransients c)
-    (abandoned : c.abandoned c.parental.child)
+    (b : TransientBirthEvidence) (f : AbandonedFindingEvidence)
+    (transient : ChildOfTransients c) (abandoned : c.abandoned c.child)
+    (birthAccepted : c.acceptsBirthEvidence b) (findingAccepted : c.acceptsFindingEvidence f)
+    (sameChildBirth : b.parental.child = c.child) (sameFactsBirth : b.parental.facts = c.facts)
+    (sameChildFinding : f.child = c.child) (sameFactsFinding : f.facts = c.facts)
     (both : c.priority = .bothRoutes) :
-    OriginByCanon101p2 c c.birthPlace ∧
-      OriginByCanon101p2 c c.foundPlace :=
-  ⟨.transients transient (Or.inr (Or.inr both)),
-    .abandoned abandoned (Or.inr (Or.inr both))⟩
+    OriginByCanon101p2 c b.birthPlace ∧
+      OriginByCanon101p2 c f.foundPlace :=
+  ⟨.transients b transient birthAccepted sameChildBirth sameFactsBirth (Or.inr (Or.inr both)),
+    .abandoned f abandoned findingAccepted sameChildFinding sameFactsFinding (Or.inr (Or.inr both))⟩
 
 inductive OriginByCanon101 (c : SpecialOriginCase) :
     TerritoryId → Prop where
-  | ordinary (place : TerritoryId) :
+  | ordinary (place : TerritoryId) (parental : ParentalOriginCase) :
+      parental.child = c.child → parental.facts = c.facts →
       ¬ ChildOfTransients c →
-      ¬ c.abandoned c.parental.child →
-      OriginByCanon101p1 c.parental place →
-      OriginByCanon101 c place
+      ¬ c.abandoned c.child →
+      OriginByCanon101p1 parental place → OriginByCanon101 c place
   | special (place : TerritoryId) :
       OriginByCanon101p2 c place → OriginByCanon101 c place
 
 theorem abandoned_child_uses_identified_special_route
-    (c : SpecialOriginCase)
-    (abandoned : c.abandoned c.parental.child)
-    (notTransient : ¬ ChildOfTransients c) :
-    OriginByCanon101 c c.foundPlace :=
-  .special c.foundPlace (.abandoned abandoned (Or.inl notTransient))
+    (c : SpecialOriginCase) (f : AbandonedFindingEvidence)
+    (abandoned : c.abandoned c.child)
+    (accepted : c.acceptsFindingEvidence f)
+    (sameChild : f.child = c.child) (sameFacts : f.facts = c.facts)
+    (route : ¬ ChildOfTransients c ∨ c.priority = .abandonedFirst ∨ c.priority = .bothRoutes) :
+    OriginByCanon101 c f.foundPlace :=
+  .special f.foundPlace (.abandoned f abandoned accepted sameChild sameFacts route)
 
 inductive CommonHomeReading where | sameKind | eitherKind
   deriving DecidableEq

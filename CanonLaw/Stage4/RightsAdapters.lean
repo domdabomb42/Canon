@@ -113,10 +113,11 @@ structure CivilCase where
   civilJurisdiction : PhysicalPersonId → MatterId → JurisdictionId → Prop
   canonicalOtherwise : PhysicalPersonId → MatterId → JurisdictionId → GuardianTopic → Prop
   diocesanOffice : OfficeId → JurisdictionId → Prop
-  bishopCompetence : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
+  bishopCompetence : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
   particularCase : PhysicalPersonId → MatterId → JurisdictionId → Prop
-  justCause : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
+  justCause : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
   decisionContent : ActId → PhysicalPersonId → PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
+  decisionStillApplicable : ActId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
 
 /-- Establish a decision to provide another guardian, not appointment validity.
     Officeholding, office type, jurisdiction-specific competence, just cause,
@@ -128,15 +129,16 @@ structure BishopDecision (c : CivilCase) (p : PhysicalPersonId) (m : MatterId)
   office : OfficeId
   act : Act
   event : Event
-  heldOffice : c.rights.reasonCase.ageCase.model.facts.officeHeld bishop office c.rights.reasonCase.ageCase.instant
+  heldOffice : c.rights.reasonCase.ageCase.model.facts.officeHeld bishop office event.occurredAt
   officeKind : c.diocesanOffice office j
-  competent : c.bishopCompetence bishop p m j
+  competent : c.bishopCompetence bishop p m j event.occurredAt
   particular : c.particularCase p m j
-  cause : c.justCause bishop p m j
+  cause : c.justCause bishop p m j event.occurredAt
   coherentAct : actCoherent c.rights.reasonCase.ageCase.model act
   coherentEvent : eventCoherent c.rights.reasonCase.ageCase.model event
   actEvent : act.event = event.id
-  sameTime : event.occurredAt = c.rights.reasonCase.ageCase.instant
+  byAssessment : event.occurredAt.tick ≤ c.rights.reasonCase.ageCase.instant.tick
+  stillApplicable : c.decisionStillApplicable act.id p m j c.rights.reasonCase.ageCase.instant
   actor : c.rights.reasonCase.ageCase.model.facts.participant act.id (.physical bishop) .actor
   content : c.decisionContent act.id bishop p otherGuardian m j
 

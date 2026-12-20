@@ -158,6 +158,8 @@ MODULES = {
 }
 
 CLAUSE_MODULES = {
+    (78, "p1"): "AdministrativeActs",
+    (78, "p2"): "AdministrativeActs",
     (158, "p2"): "GroupPresentationElection",
     (166, "p1"): "ElectionConvocation",
     (166, "p2"): "ElectionConvocation",
@@ -217,7 +219,8 @@ DECLARATIONS = {
                      "AnalogousPrivilegeCessationGround",
                      "CertainTotalCauseCessation", "CeasedByCanon93",
                      "certain_total_loss_of_motivating_cause_ends_successive_dispensation",
-                     "non_successive_dispensation_has_no_canon93_cessation_route"],
+                     "non_successive_dispensation_has_no_canon93_cessation_route",
+                     "unnotified_revocation_does_not_supply_revocation_method"],
     (162, "main"): ["PresentationHistory",
                       "NoTimelyPresentationByCanon162",
                       "TwiceUnsuitableByCanon162",
@@ -331,8 +334,8 @@ DECLARATIONS = {
                      "MayCooperateByCanon129p2",
                      "lay_cooperation_needs_legal_permission",
                      "baptized_lay_member_with_permission_may_cooperate"],
-    (96, "main"): ["BaptismalPersonCase", "IncorporatedByCanon96",
-                     "ConstitutedPersonByCanon96", "HasProperRightByCanon96",
+    (96, "main"): ["EntitlementKind", "BaptismalPersonCase", "IncorporatedByCanon96",
+                     "ConstitutedPersonByCanon96", "LawfulSanctionBlocks", "HasProperRightByCanon96",
                      "BearsProperDutyByCanon96",
                      "absent_communion_blocks_this_right_route_without_erasing_person",
                      "sanctioned_right_is_blocked_but_other_rights_are_not_inferred_blocked"],
@@ -451,7 +454,7 @@ DECLARATIONS = {
     (77, "main"): ["PrivilegeInterpretationCase",
                      "PrivilegeReadingByCanon77",
                      "strict_doubt_without_favor_cannot_interpret_privilege"],
-    (92, "main"): ["DispensationInterpretationCase", "StrictByCanon92",
+    (92, "main"): ["DispensationInterpretationCase", "StrictByCanon92", "ReadingByCanon92",
                      "particular_dispensation_power_is_strict_even_without_doubt"],
     (5, "p1"): ["CustomTransitionCase", "HasExpressExceptionByCanon5p1", "TolerableContraryCustomByCanon5p1",
                     "SuppressedByCanon5p1", "NoRevivalByCanon5p1",
@@ -999,7 +1002,7 @@ DECLARATIONS = {
                      "doubt_about_matter_blocks_canon66_protection_route"],
     (68, "main"): ["ApostolicRescriptPresentationCase",
                      "PresentationDutyByCanon68",
-                     "public_matter_triggers_presentation_to_beneficiary_ordinary",
+                     "public_matter_triggers_presentation_to_obtainer_ordinary",
                      "no_listed_presentation_trigger_no_canon68_duty"],
     (2, "main"): ["LiturgicalLawCase", "ContinuesByCanon2",
                    "prior_noncontrary_liturgical_law_retains_its_force",
@@ -1144,6 +1147,7 @@ DECLARATIONS = {
                     "illegitimate_requests_alone_do_not_trigger_canon74_duty"],
     (75, "main"): ["AdditionalNormFamily", "RescriptContentCase",
                     "AdditionalNormAppliesByCanon75",
+                    "CanonNumberInAdditionalNormFamily", "AdditionalCanonAppliesByCanon75",
                     "combined_rescript_uses_both_norm_families",
                     "no_dispensation_content_no_dispensation_norm_route"],
     (47, "main"): ["RevocationCase", "QualifiedRevocation",
@@ -1325,7 +1329,7 @@ DECLARATIONS = {
                    "CivilAppointmentRequirement", "CivilAuthorityRequirement",
                    "canon98_minor_authority", "divine_exemption_blocks",
                    "canonical_exemption_blocks", "civil_appointment_default",
-                   "civil_guardian_authority_default",
+                   "civil_guardian_authority_default", "BishopDecision", "bishopAppointmentException",
                    "bishop_exception_blocks_appointment_default",
                    "bishop_appointment_exception_does_not_cancel_civil_authority_rule",
                    "authority_specific_canonical_override_blocks_civil_default"],
@@ -1373,7 +1377,8 @@ DECLARATIONS = {
                       "separation_relaxes_common_home_duty",
                       "just_cause_relaxes_common_home_duty",
                       "common_home_duty_does_not_create_a_factual_home"],
-    (84, "main"): ["PrivilegeAbuseCase", "DeservesDeprivationByCanon84",
+    (84, "main"): ["PrivilegeAbuseCase", "WarnedPrivilegeAbuseCase", "DeservesDeprivationByCanon84",
+                    "WarnedGraveAbuseByCanon84",
                      "DutyToDepriveByCanon84", "DutyToNotifyApostolicSeeByCanon84",
                      "warned_grave_abuse_of_own_grant_requires_deprivation",
                      "apostolic_grant_requires_notification_not_own_grant_route",
@@ -1388,19 +1393,22 @@ DECLARATIONS = {
                      "incompetent_issuer_does_not_meet_canon48"],
     (49, "main"): ["PreceptCase", "DirectedConduct", "Canon49SingularPrecept",
                      "lawful_precept_is_particular_decree", "precept_applies_only_to_recorded_addressees"],
-    (80, "p1"): ["PrivilegeCase", "ActualRenunciation",
+    (80, "p1"): ["PrivilegeCase", "ActualRenunciation", "CompetentAcceptanceOfRenunciation",
                     "CeasedByCanon80Renunciation",
                     "unaccepted_renunciation_does_not_end_privilege"],
     (80, "p2"): ["MayRenounceUnderCanon80",
                     "individual_may_renounce_individual_grant"],
     (80, "p3"): ["MayRenounceUnderCanon80",
                     "individual_cannot_renounce_juridic_grant",
-                    "harmful_juridic_renunciation_is_not_permitted"],
+                    "harmful_juridic_renunciation_is_not_permitted",
+                    "MayRenounceDignityGrantAsJuridicPerson",
+                    "individual_cannot_renounce_dignity_grant",
+                    "dignity_grant_to_juridic_person_requires_no_harm"],
     (82, "main"): ["PrivilegeUseCase", "CeasedByCanon82Use",
                        "unburdensome_privilege_survives_nonuse",
                        "burdensome_privilege_lost_by_prescription",
                        "contrary_use_without_prescription_does_not_end_privilege"],
-    (83, "p1"): ["PrivilegeTermCase", "TermOrCaseExhausted",
+    (83, "p1"): ["PrivilegeTermCase", "ElapsedPrivilegeTerm", "TermOrCaseExhausted",
                    "CeasedByCanon83p1", "term_expiry_ends_unprotected_privilege",
                    "exact_case_limit_ends_unprotected_privilege",
                    "canon142p2_exception_blocks_this_expiry_route"],
@@ -1412,7 +1420,8 @@ DECLARATIONS = {
                      "fraud_blocks_open_presentation",
                      "later_presentation_remains_permitted"],
     (70, "main"): ["EntrustedFavorCase", "FavorDecision",
-                     "AuthorizedDecisionByCanon70",
+                     "DiscretionToGrantOrDenyByCanon70", "AuthorizedDecisionByCanon70",
+                    "entrusting_concession_confers_discretion_before_decision",
                      "prudent_executor_can_grant_or_deny",
                      "other_executors_assessment_does_not_authorize_decision"],
     (7, "main"): [
@@ -1499,10 +1508,10 @@ DECLARATIONS = {
         "reports_without_accepted_findings_do_not_defeat_presumption",
     ],
     (78, "p2"): [
-        "PersonalPrivilegeCase", "ExtinguishedByCanon78p2",
-        "personal_privilege_ends_at_holder_death",
+        "PersonalPrivilegeCase", "PrivilegeHolderExtinguished", "ExtinguishedByCanon78p2",
+        "personal_privilege_ends_at_holder_extinction",
         "nonpersonal_privilege_not_ended_by_this_route",
-        "death_of_other_person_does_not_end_this_privilege",
+        "another_persons_extinction_does_not_end_this_privilege",
     ],
     (81, "main"): [
         "PleasureClause", "PrivilegeIssuerExpiryCase",
@@ -1511,12 +1520,14 @@ DECLARATIONS = {
         "express_pleasure_clause_removes_canon81_protection",
     ],
     (95, "p1"): [
-        "AssemblyKind", "OrderTopic", "Assembly", "OrderRule", "AssemblyCase",
-        "Canon95Binds", "Canon95Observed",
+        "AssemblyKind", "OrderTopic", "Assembly", "OrderRule", "AssemblyRuleContext",
+        "IsRuleOfOrderByCanon95p1", "AssemblyCase",
+        "Canon95Binds", "Canon95Observed", "Canon95Violation",
         "canon95_violation_requires_bound_participant",
         "canon95_observance_for_bound_person",
     ],
     (95, "p2"): [
+        "Canon95Binds", "Canon95Observed", "Canon95Violation",
         "canon95_participant_bound", "canon95_wrong_assembly_does_not_bind",
         "canon95_nonparticipant_not_bound",
         "canon95_violation_requires_bound_participant",
@@ -1601,6 +1612,8 @@ DECLARATIONS = {
     (97, "p2"): [
         "infantByAge", "reasonPresumptionTriggered", "infant_implies_minor",
         "infant_presumption_disjoint", "boundary_six", "boundary_seven",
+        "Pilot99.DeemedNonSelfResponsible", "Pilot99.deemedNonSelfResponsible",
+        "Pilot99.canon97_infant_deeming",
         "Pilot99.PresumedUseOfReason", "Pilot99.canon97_reason_presumption",
         "Pilot99.infant_not_presumed_by_age", "Pilot99.seven_year_boundary_presumed",
     ],
@@ -1610,7 +1623,7 @@ DECLARATIONS = {
         "canon99_two_effects", "absence_of_findings_underdetermines",
     ],
     (100, "main"): [
-        "residentAt", "temporaryResidentAt", "travelerAt", "transientAt",
+        "PlaceFacts", "residentAt", "temporaryResidentAt", "travelerAt", "transientAt",
         "traveler_retains_home", "traveler_not_transient",
         "traveler_not_resident_at_current", "no_local_home_with_no_retained_home_is_not_travel",
         "traveler_and_transient_cases_are_satisfiable",
@@ -1624,9 +1637,10 @@ DECLARATIONS = {
         "five_year_parish_episode_yields_proper_pastor_and_ordinary",
     ],
     (101, "p2"): [
-        "specialOriginPlace", "transient_child_origin_is_birthplace",
-        "abandoned_child_origin_is_discovery_place",
-        "overlapping_special_origin_routes",
+        "TransientBirthEvidence", "AbandonedFindingEvidence", "SpecialOriginCase",
+        "ChildOfTransients", "OriginByCanon101p2", "OriginByCanon101",
+        "overlapping_special_routes_can_retain_both_places",
+        "abandoned_child_uses_identified_special_route",
     ],
     (102, "p2"): [
         "ResidenceEpisode.completedMonths", "QuasiDomicileAcquired",
@@ -2013,10 +2027,16 @@ UNTOUCHED_CLAUSES = {
 }
 
 
-def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
+def controlling_witness_metadata(
+    correction: dict | None, clause: dict, raw_source_sha256: str | None = None
+) -> dict:
     """Retain the archived Latin witness while exposing the collated AAS OCR text."""
     if correction is None:
         return {}
+    controlling = correction["controlling_witness_coordinates"]
+    raw_witness = clause.get("raw_source_witness")
+    if raw_witness is None and clause.get("source_witness") != controlling:
+        raw_witness = clause.get("source_witness")
     return {
         "source_correction_id": correction["id"],
         "latin_text": correction["controlling_witness_latin_text"],
@@ -2026,6 +2046,10 @@ def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
             "correction_id": correction["id"],
             "archive_latin_text": clause.get("raw_latin_text") or clause.get("latin_text"),
             "archive_observed": correction["observed"],
+            "archive_source_url": correction["web_source"],
+            "archive_source_sha256": raw_source_sha256,
+            "archive_latin_source_span": clause.get("latin_source_span"),
+            "archive_source_witness": raw_witness,
             "editorial_reading": correction["editorial_reading"],
             "archive_text_retained": True,
         },
@@ -2044,17 +2068,60 @@ def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
 
 def main() -> None:
     inventory = json.loads(SOURCE.read_text(encoding="utf-8"))["canons"]
-    corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+    correction_registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
+    corrections = correction_registry["corrections"]
+    errata_by_key = {
+        (int(erratum["canon"]), erratum["provision"]): erratum
+        for erratum in correction_registry.get("official_errata_witnesses", [])
+        if 1 <= int(erratum["canon"]) <= 203
+    }
+    source_lock = json.loads((ROOT / "data/source_lock.json").read_text(encoding="utf-8"))["sources"]
     correction_by_key = {
         (int(correction["canon"]), correction["provision"]): correction
         for correction in corrections
-        if correction["id"] in {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1", "WEB-63-P1", "WEB-63-P2", "WEB-65-P1"}
+        if 1 <= int(correction["canon"]) <= 203
+        and correction.get("language") == "latin"
+        and correction.get("provision")
+        and correction.get("controlling_witness_coordinates")
+        and correction.get("controlling_witness_latin_text")
+    }
+    translation_discrepancies = {
+        (10, "main"): {
+            "status": "english_substantive_wording_error",
+            "source_based_reading": "The person is declared incapable (inhabilis).",
+            "english_reading": "The person is effected.",
+            "qualification": "Exact English archive witness retained; disqualification meaning follows Latin.",
+            "controlling_witness": "Latin",
+        },
+        (12, "p3"): {
+            "status": "english_conjunction_scope_ambiguous",
+            "source_based_reading": "Domicile or quasi-domicile, together with actual residence.",
+            "english_reading": "Domicile or quasi-domicile and actual residence can be read with different conjunction scope.",
+            "qualification": "Qualified review of territorial law and conjunction scope pending.",
+            "controlling_witness": "Latin",
+        },
+        (59, "p2"): {
+            "status": "oral_permission_scope_review",
+            "source_based_reading": "Grants of permission and favors granted by word of mouth are separately named.",
+            "english_reading": "The English applies oral granting to permissions or favors.",
+            "qualification": "Qualified review of Latin grammar and scope of prescript extension pending.",
+            "controlling_witness": "Latin",
+        },
+        (78, "p2"): {
+            "status": "person_extinction_scope_review",
+            "source_based_reading": "The privilege extinguishes with the person whom it follows.",
+            "english_reading": "The privilege extinguishes with death of that person.",
+            "qualification": "Qualified review of application to juridic persons and c120 pending.",
+            "controlling_witness": "Latin",
+        },
     }
     provisions = []
     for canon in inventory[:203]:
         number = int(canon["id"])
         for clause in canon["clauses"]:
             key = (number, clause["id"])
+            correction = correction_by_key.get(key)
+            raw_sha256 = source_lock.get(correction["web_source"], {}).get("sha256") if correction else None
             module = CLAUSE_MODULES.get(key, MODULES.get(number))
             declarations = DECLARATIONS.get(key, [])
             mathematical = (
@@ -2077,9 +2144,10 @@ def main() -> None:
                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (65, "p1") else "english_permission_scope_requires_review"
-                if key == (59, "p2") else clause.get("alignment_status"),
+                if key == (59, "p2") else "english_person_extinction_scope_requires_review"
+                if key == (78, "p2") else clause.get("alignment_status"),
                 "english_language_status": "earlier_wording_unusable_for_latin_p2"
                 if key == (111, "p2") else "english_wording_unusable_for_disqualification"
                 if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
@@ -2087,9 +2155,10 @@ def main() -> None:
                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
-                if key == (59, "p2") else clause.get("english_language_status"),
+                if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
+                if key == (78, "p2") else clause.get("english_language_status"),
                 "lean_module": f"CanonLaw.Stage4.{module}" if module else None,
                 "supporting_lean_modules": ["CanonLaw.Stage4.ReasonAdapters"]
                 if key == (97, "p2") else
@@ -2117,9 +2186,10 @@ def main() -> None:
                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (65, "p1") else "english_permission_scope_requires_review"
-                    if key == (59, "p2") else clause.get("alignment_status"),
+                    if key == (59, "p2") else "english_person_extinction_scope_requires_review"
+                    if key == (78, "p2") else clause.get("alignment_status"),
                     "english_language_status": "earlier_wording_unusable_for_latin_p2"
                     if key == (111, "p2") else "english_wording_unusable_for_disqualification"
                     if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
@@ -2127,11 +2197,14 @@ def main() -> None:
                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
-                    if key == (59, "p2") else clause.get("english_language_status"),
+                    if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
+                    if key == (78, "p2") else clause.get("english_language_status"),
                 },
-                **controlling_witness_metadata(correction_by_key.get(key), clause),
+                **controlling_witness_metadata(correction, clause, raw_sha256),
+                **({"official_erratum_witness": errata_by_key[key]} if key in errata_by_key else {}),
+                **({"translation_semantic_discrepancy": translation_discrepancies[key]} if key in translation_discrepancies else {}),
                 "interpretive_blocker": INTERPRETIVE_BLOCKERS.get(key),
                 "parameterized_interpretive_choice":
                     PARAMETERIZED_INTERPRETIVE_CHOICES.get(key),

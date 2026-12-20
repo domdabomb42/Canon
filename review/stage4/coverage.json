@@ -662,6 +662,13 @@
         "alignment_status": "english_substantive_wording_error",
         "english_language_status": "english_wording_unusable_for_disqualification"
       },
+      "translation_semantic_discrepancy": {
+        "status": "english_substantive_wording_error",
+        "source_based_reading": "The person is declared incapable (inhabilis).",
+        "english_reading": "The person is effected.",
+        "qualification": "Exact English archive witness retained; disqualification meaning follows Latin.",
+        "controlling_witness": "Latin"
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -810,6 +817,13 @@
         },
         "alignment_status": "english_conjunction_scope_ambiguous",
         "english_language_status": "english_wording_ambiguous_for_conjunctive_subject_scope"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_conjunction_scope_ambiguous",
+        "source_based_reading": "Domicile or quasi-domicile, together with actual residence.",
+        "english_reading": "Domicile or quasi-domicile and actual residence can be read with different conjunction scope.",
+        "qualification": "Qualified review of territorial law and conjunction scope pending.",
+        "controlling_witness": "Latin"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -2195,6 +2209,14 @@
         "correction_id": "WEB-36-P1",
         "archive_latin_text": "Actus administrativus intellegendus est secundum propriam verborum significationem et communem loquendi usum; in dubio, qui ad lites referuntur aut ad poenas comminandas infligendasve attinent aut personae iura aliis quaesita laedunt aut adversantur legi incommodum privatorum, strictae subsunt interpretationi; ceteri omnes, latae.",
         "archive_observed": "aut personae iura aliis quaesita laedunt aut adversantur legi incommodum privatorum",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 10303,
+          "end": 10730,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "aut personae iura coarctant aut iura aliis quaesita laedunt aut adversantur legi in commodum privatorum",
         "archive_text_retained": true
       },
@@ -2348,6 +2370,14 @@
         "correction_id": "WEB-38-MAIN",
         "archive_latin_text": "Actus administrativus, etiam si agatur de rescripto Motu proprio dato, effectu caret quatenus ius quaesitum laedit aut legi consuetudinive probatae contrarium est, nisi auctoritas competens expresse clausulam derogatoriam addiderit.",
         "archive_observed": "ius quaesitum laedit aut legi consuetudinive probatae contrarium est",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 10879,
+          "end": 11122,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "ius alteri quaesitum laedit aut legi consuetudinive probatae contrarius est",
         "archive_text_retained": true
       },
@@ -2938,6 +2968,14 @@
         "correction_id": "WEB-52-MAIN",
         "archive_latin_text": "Decretum singulare vim habet tantum quoad res de quibus datum est; eas vero ubique obligat, nisi aliud constet.",
         "archive_observed": "quoad res de quibus datum est",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 13848,
+          "end": 13970,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "quoad res de quibus decernit et pro personis quibus datum est",
         "archive_text_retained": true
       },
@@ -3330,6 +3368,14 @@
         "correction_id": "WEB-58-P1",
         "archive_latin_text": "Decretum singulare vim habere desinit legitima revocatione ab auctoritate competendi facta necnon cessante lege ad cuius exsecutionem datum est.",
         "archive_observed": "ab auctoritate competendi facta",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 15474,
+          "end": 15731,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "ab auctoritate competenti facta",
         "archive_text_retained": true
       },
@@ -3455,6 +3501,13 @@
         },
         "alignment_status": "english_permission_scope_requires_review",
         "english_language_status": "english_oral_permission_scope_ambiguous_against_latin"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "oral_permission_scope_review",
+        "source_based_reading": "Grants of permission and favors granted by word of mouth are separately named.",
+        "english_reading": "The English applies oral granting to permissions or favors.",
+        "qualification": "Qualified review of Latin grammar and scope of prescript extension pending.",
+        "controlling_witness": "Latin"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -3628,6 +3681,14 @@
         "correction_id": "WEB-63-P1",
         "archive_latin_text": "Validitati rescripti obstat subreptio seu reticentia veri, si in precibus expressa non fuerint quae secundum legem, stilum et praxim canonicam ad validitatem sunt experimenda, nisi agatur de rescripto gratiae, quod Motu proprio datum sit.",
         "archive_observed": "ad validitatem sunt experimenda",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 16515,
+          "end": 17031,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "ad validitatem sunt exprimenda",
         "archive_text_retained": true
       },
@@ -3695,6 +3756,14 @@
         "correction_id": "WEB-63-P2",
         "archive_latin_text": "Item validitati rescripti obstat obreptio seu exposito falsi, sine una quidem causa motiva proposita sit vera.",
         "archive_observed": "obreptio seu exposito falsi, sine una quidem causa",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 16515,
+          "end": 17031,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "obreptio seu expositio falsi, si ne una quidem causa",
         "archive_text_retained": true
       },
@@ -3843,6 +3912,14 @@
         "correction_id": "WEB-65-P1",
         "archive_latin_text": "Salvis praescriptis §§ 2 et 3, nemo gratiam a proprio Ordinario denegatam ab alio Ordinario petat, nisi facta denegationis mentione; Ordinarius gratiam ne concedat, nisi habitis a priore Ordinario denegationis rationibus.",
         "archive_observed": "nisi facta denegationis mentione; Ordinarius",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 17298,
+          "end": 18064,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
         "editorial_reading": "nisi facta denegationis mentione ; facta autem mentione, Ordinarius",
         "archive_text_retained": true
       },
@@ -4097,7 +4174,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.RescriptDefinitionAndPresentation.ApostolicRescriptPresentationCase",
         "CanonLaw.Stage4.RescriptDefinitionAndPresentation.PresentationDutyByCanon68",
-        "CanonLaw.Stage4.RescriptDefinitionAndPresentation.public_matter_triggers_presentation_to_beneficiary_ordinary",
+        "CanonLaw.Stage4.RescriptDefinitionAndPresentation.public_matter_triggers_presentation_to_obtainer_ordinary",
         "CanonLaw.Stage4.RescriptDefinitionAndPresentation.no_listed_presentation_trigger_no_canon68_duty"
       ],
       "source_provenance": {
@@ -4172,7 +4249,9 @@
       "lean_declarations": [
         "CanonLaw.Stage4.AdministrativeActs.EntrustedFavorCase",
         "CanonLaw.Stage4.AdministrativeActs.FavorDecision",
+        "CanonLaw.Stage4.AdministrativeActs.DiscretionToGrantOrDenyByCanon70",
         "CanonLaw.Stage4.AdministrativeActs.AuthorizedDecisionByCanon70",
+        "CanonLaw.Stage4.AdministrativeActs.entrusting_concession_confers_discretion_before_decision",
         "CanonLaw.Stage4.AdministrativeActs.prudent_executor_can_grant_or_deny",
         "CanonLaw.Stage4.AdministrativeActs.other_executors_assessment_does_not_authorize_decision"
       ],
@@ -4318,8 +4397,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.RescriptForumAndCrossReference",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -4344,8 +4423,46 @@
           "end": 11806,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-74-MAIN",
+      "latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenetur illam pro foro externo probare, quoties id legitime ab eo petatur.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 40,
+        "page_text_sha256": "b3bffb760427d887874397ffa42d70240dae7e5c42d02caec13ecbed083fb5d4",
+        "start": 1483,
+        "end": 1628,
+        "clause_text_sha256": "68e0134b03da88b63a1e68413ca2294a7488ee940ee2633b7e770fb110c2e73a"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-74-MAIN",
+        "archive_latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenentur illam pro foro externo probare, quoties id legitime ab eo petatur.",
+        "archive_observed": "tenentur",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 19635,
+          "end": 19792,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "tenetur",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 10, PDF page index 40",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenetur illam pro foro externo probare, quoties id legitime ab eo petatur.",
+        "corroboration": [],
+        "review_limit": "The rendered Vatican AAS OCR-retypeset page 40 (printed p. 10) reads tenetur. The singular quis and pinned English corroborate this grammatical reading. The original print and legal applicability remain pending independent review. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -4365,6 +4482,8 @@
         "CanonLaw.Stage4.RescriptForumAndCrossReference.AdditionalNormFamily",
         "CanonLaw.Stage4.RescriptForumAndCrossReference.RescriptContentCase",
         "CanonLaw.Stage4.RescriptForumAndCrossReference.AdditionalNormAppliesByCanon75",
+        "CanonLaw.Stage4.RescriptForumAndCrossReference.CanonNumberInAdditionalNormFamily",
+        "CanonLaw.Stage4.RescriptForumAndCrossReference.AdditionalCanonAppliesByCanon75",
         "CanonLaw.Stage4.RescriptForumAndCrossReference.combined_rescript_uses_both_norm_families",
         "CanonLaw.Stage4.RescriptForumAndCrossReference.no_dispensation_content_no_dispensation_norm_route"
       ],
@@ -4511,18 +4630,18 @@
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
       "english_language_status": "language_unverified",
-      "lean_module": "CanonLaw.Stage4.PrivilegeDestruction",
+      "lean_module": "CanonLaw.Stage4.AdministrativeActs",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.PrivilegeDestruction.ContraryDurationClaim",
-        "CanonLaw.Stage4.PrivilegeDestruction.PrivilegeDurationReport",
-        "CanonLaw.Stage4.PrivilegeDestruction.PrivilegeDurationFinding",
-        "CanonLaw.Stage4.PrivilegeDestruction.PrivilegeDurationEvidence",
-        "CanonLaw.Stage4.PrivilegeDestruction.ContraryDurationProved",
-        "CanonLaw.Stage4.PrivilegeDestruction.PresumedPerpetualByCanon78p1",
-        "CanonLaw.Stage4.PrivilegeDestruction.no_accepted_contrary_finding_presumes_perpetuity",
-        "CanonLaw.Stage4.PrivilegeDestruction.accepted_contrary_finding_defeats_presumption",
-        "CanonLaw.Stage4.PrivilegeDestruction.reports_without_accepted_findings_do_not_defeat_presumption"
+        "CanonLaw.Stage4.AdministrativeActs.ContraryDurationClaim",
+        "CanonLaw.Stage4.AdministrativeActs.PrivilegeDurationReport",
+        "CanonLaw.Stage4.AdministrativeActs.PrivilegeDurationFinding",
+        "CanonLaw.Stage4.AdministrativeActs.PrivilegeDurationEvidence",
+        "CanonLaw.Stage4.AdministrativeActs.ContraryDurationProved",
+        "CanonLaw.Stage4.AdministrativeActs.PresumedPerpetualByCanon78p1",
+        "CanonLaw.Stage4.AdministrativeActs.no_accepted_contrary_finding_presumes_perpetuity",
+        "CanonLaw.Stage4.AdministrativeActs.accepted_contrary_finding_defeats_presumption",
+        "CanonLaw.Stage4.AdministrativeActs.reports_without_accepted_findings_do_not_defeat_presumption"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -4551,16 +4670,17 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
-      "lean_module": "CanonLaw.Stage4.PrivilegeDestruction",
+      "alignment_status": "english_person_extinction_scope_requires_review",
+      "english_language_status": "english_death_scope_ambiguous_against_latin",
+      "lean_module": "CanonLaw.Stage4.AdministrativeActs",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.PrivilegeDestruction.PersonalPrivilegeCase",
-        "CanonLaw.Stage4.PrivilegeDestruction.ExtinguishedByCanon78p2",
-        "CanonLaw.Stage4.PrivilegeDestruction.personal_privilege_ends_at_holder_death",
-        "CanonLaw.Stage4.PrivilegeDestruction.nonpersonal_privilege_not_ended_by_this_route",
-        "CanonLaw.Stage4.PrivilegeDestruction.death_of_other_person_does_not_end_this_privilege"
+        "CanonLaw.Stage4.AdministrativeActs.PersonalPrivilegeCase",
+        "CanonLaw.Stage4.AdministrativeActs.PrivilegeHolderExtinguished",
+        "CanonLaw.Stage4.AdministrativeActs.ExtinguishedByCanon78p2",
+        "CanonLaw.Stage4.AdministrativeActs.personal_privilege_ends_at_holder_extinction",
+        "CanonLaw.Stage4.AdministrativeActs.nonpersonal_privilege_not_ended_by_this_route",
+        "CanonLaw.Stage4.AdministrativeActs.another_persons_extinction_does_not_end_this_privilege"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -4576,8 +4696,15 @@
           "end": 12837,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "english_person_extinction_scope_requires_review",
+        "english_language_status": "english_death_scope_ambiguous_against_latin"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "person_extinction_scope_review",
+        "source_based_reading": "The privilege extinguishes with the person whom it follows.",
+        "english_reading": "The privilege extinguishes with death of that person.",
+        "qualification": "Qualified review of application to juridic persons and c120 pending.",
+        "controlling_witness": "Latin"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -4660,6 +4787,38 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-79-MAIN",
+        "canon": 79,
+        "provision": "main",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 41,
+          "page_text_sha256": "69bfdd9129a8f7b71263ec16bb747f31e548fb98dee32da9e9b1af5e25cbe8c7",
+          "start": 865,
+          "end": 971,
+          "clause_text_sha256": "b538a4e0df0c0a536648c6e9f469fd890a46a23cc7aed3e50445a97f049c0d1e",
+          "text": "Privilegium cessat per revocationem competentis auctoritatis ad normam can. 47, firmo praescripto can. 46."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 522,
+          "end": 568,
+          "clause_text_sha256": "ebffa4e4f8f7688e97aeb1aa7d9f7f96c035f21432249afb5dc65b0e60e40f9a",
+          "text": "Can. \n79 \nlegatur: firmo praescripto can. 81. "
+        },
+        "corrected_reading": "firmo praescripto can. 81.",
+        "corroborating_reprint": "https://www.chiesacattolica.it/wp-content/uploads/sites/31/2017/06/26/Notiziario_7_1983.pdf#page=40",
+        "status": "official_erratum_exact_locked_ocr_and_rendered_text_agent_collated",
+        "current_law_certified": false,
+        "review_limit": "The rendered AAS appendix and CEI reprint explicitly correct the crossreference; the pinned Vatican HTML and English reflect the corrected number. Individual applicability, time of legal effect, physical-original source review and qualified interpretation remain pending.",
+        "original_reading": "firmo praescripto can. 46."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -4670,13 +4829,14 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.PrivilegeCessation",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase",
         "CanonLaw.Stage4.PrivilegeCessation.ActualRenunciation",
+        "CanonLaw.Stage4.PrivilegeCessation.CompetentAcceptanceOfRenunciation",
         "CanonLaw.Stage4.PrivilegeCessation.CeasedByCanon80Renunciation",
         "CanonLaw.Stage4.PrivilegeCessation.unaccepted_renunciation_does_not_end_privilege"
       ],
@@ -4694,8 +4854,46 @@
           "end": 13478,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-80-P1",
+      "latin_text": "Nullum privilegium per renuntiationem cessat, nisi haec a competenti auctoritate fuerit acceptata.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 41,
+        "page_text_sha256": "69bfdd9129a8f7b71263ec16bb747f31e548fb98dee32da9e9b1af5e25cbe8c7",
+        "start": 987,
+        "end": 1085,
+        "clause_text_sha256": "1b6573485f607f5c113994631577c097578e341afe33efc09687134a815101e8"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-80-P1",
+        "archive_latin_text": "Nullum privilegium per renuntiationem cessat, nisi haec a competendi auctoritate fuerit accepta.",
+        "archive_observed": "competendi auctoritate fuerit accepta",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 20854,
+          "end": 21322,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "competenti auctoritate fuerit acceptata",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 11, PDF page index 41",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Nullum privilegium per renuntiationem cessat, nisi haec a competenti auctoritate fuerit acceptata.",
+        "corroboration": [],
+        "review_limit": "Rendered Vatican AAS OCR-retypeset p. 41 (printed p. 11) reads competenti auctoritate fuerit acceptata. Both grammatical discrepancies in pinned web Latin are corroborated by the rendered witness and English meaning. Original physical transcription and legal applicability remain pending. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -4749,7 +4947,10 @@
       "lean_declarations": [
         "CanonLaw.Stage4.PrivilegeCessation.MayRenounceUnderCanon80",
         "CanonLaw.Stage4.PrivilegeCessation.individual_cannot_renounce_juridic_grant",
-        "CanonLaw.Stage4.PrivilegeCessation.harmful_juridic_renunciation_is_not_permitted"
+        "CanonLaw.Stage4.PrivilegeCessation.harmful_juridic_renunciation_is_not_permitted",
+        "CanonLaw.Stage4.PrivilegeCessation.MayRenounceDignityGrantAsJuridicPerson",
+        "CanonLaw.Stage4.PrivilegeCessation.individual_cannot_renounce_dignity_grant",
+        "CanonLaw.Stage4.PrivilegeCessation.dignity_grant_to_juridic_person_requires_no_harm"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -4860,6 +5061,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PrivilegeCessation.PrivilegeTermCase",
+        "CanonLaw.Stage4.PrivilegeCessation.ElapsedPrivilegeTerm",
         "CanonLaw.Stage4.PrivilegeCessation.TermOrCaseExhausted",
         "CanonLaw.Stage4.PrivilegeCessation.CeasedByCanon83p1",
         "CanonLaw.Stage4.PrivilegeCessation.term_expiry_ends_unprotected_privilege",
@@ -4936,7 +5138,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PrivilegeCessation.PrivilegeAbuseCase",
+        "CanonLaw.Stage4.PrivilegeCessation.WarnedPrivilegeAbuseCase",
         "CanonLaw.Stage4.PrivilegeCessation.DeservesDeprivationByCanon84",
+        "CanonLaw.Stage4.PrivilegeCessation.WarnedGraveAbuseByCanon84",
         "CanonLaw.Stage4.PrivilegeCessation.DutyToDepriveByCanon84",
         "CanonLaw.Stage4.PrivilegeCessation.DutyToNotifyApostolicSeeByCanon84",
         "CanonLaw.Stage4.PrivilegeCessation.warned_grave_abuse_of_own_grant_requires_deprivation",
@@ -5326,6 +5530,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.AdministrativeInterpretation.DispensationInterpretationCase",
         "CanonLaw.Stage4.AdministrativeInterpretation.StrictByCanon92",
+        "CanonLaw.Stage4.AdministrativeInterpretation.ReadingByCanon92",
         "CanonLaw.Stage4.AdministrativeInterpretation.particular_dispensation_power_is_strict_even_without_doubt"
       ],
       "source_provenance": {
@@ -5365,7 +5570,8 @@
         "CanonLaw.Stage4.SuccessiveDispensationCessation.CertainTotalCauseCessation",
         "CanonLaw.Stage4.SuccessiveDispensationCessation.CeasedByCanon93",
         "CanonLaw.Stage4.SuccessiveDispensationCessation.certain_total_loss_of_motivating_cause_ends_successive_dispensation",
-        "CanonLaw.Stage4.SuccessiveDispensationCessation.non_successive_dispensation_has_no_canon93_cessation_route"
+        "CanonLaw.Stage4.SuccessiveDispensationCessation.non_successive_dispensation_has_no_canon93_cessation_route",
+        "CanonLaw.Stage4.SuccessiveDispensationCessation.unnotified_revocation_does_not_supply_revocation_method"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -5514,9 +5720,12 @@
         "CanonLaw.Stage4.AssemblyRules.OrderTopic",
         "CanonLaw.Stage4.AssemblyRules.Assembly",
         "CanonLaw.Stage4.AssemblyRules.OrderRule",
+        "CanonLaw.Stage4.AssemblyRules.AssemblyRuleContext",
+        "CanonLaw.Stage4.AssemblyRules.IsRuleOfOrderByCanon95p1",
         "CanonLaw.Stage4.AssemblyRules.AssemblyCase",
         "CanonLaw.Stage4.AssemblyRules.Canon95Binds",
         "CanonLaw.Stage4.AssemblyRules.Canon95Observed",
+        "CanonLaw.Stage4.AssemblyRules.Canon95Violation",
         "CanonLaw.Stage4.AssemblyRules.canon95_violation_requires_bound_participant",
         "CanonLaw.Stage4.AssemblyRules.canon95_observance_for_bound_person"
       ],
@@ -5552,6 +5761,9 @@
       "lean_module": "CanonLaw.Stage4.AssemblyRules",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.AssemblyRules.Canon95Binds",
+        "CanonLaw.Stage4.AssemblyRules.Canon95Observed",
+        "CanonLaw.Stage4.AssemblyRules.Canon95Violation",
         "CanonLaw.Stage4.AssemblyRules.canon95_participant_bound",
         "CanonLaw.Stage4.AssemblyRules.canon95_wrong_assembly_does_not_bind",
         "CanonLaw.Stage4.AssemblyRules.canon95_nonparticipant_not_bound",
@@ -5590,9 +5802,11 @@
       "lean_module": "CanonLaw.Stage4.BaptismalPersonhood",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.BaptismalPersonhood.EntitlementKind",
         "CanonLaw.Stage4.BaptismalPersonhood.BaptismalPersonCase",
         "CanonLaw.Stage4.BaptismalPersonhood.IncorporatedByCanon96",
         "CanonLaw.Stage4.BaptismalPersonhood.ConstitutedPersonByCanon96",
+        "CanonLaw.Stage4.BaptismalPersonhood.LawfulSanctionBlocks",
         "CanonLaw.Stage4.BaptismalPersonhood.HasProperRightByCanon96",
         "CanonLaw.Stage4.BaptismalPersonhood.BearsProperDutyByCanon96",
         "CanonLaw.Stage4.BaptismalPersonhood.absent_communion_blocks_this_right_route_without_erasing_person",
@@ -5680,6 +5894,9 @@
         "CanonLaw.Stage4.Pilot97.infant_presumption_disjoint",
         "CanonLaw.Stage4.Pilot97.boundary_six",
         "CanonLaw.Stage4.Pilot97.boundary_seven",
+        "CanonLaw.Stage4.Pilot99.DeemedNonSelfResponsible",
+        "CanonLaw.Stage4.Pilot99.deemedNonSelfResponsible",
+        "CanonLaw.Stage4.Pilot99.canon97_infant_deeming",
         "CanonLaw.Stage4.Pilot99.PresumedUseOfReason",
         "CanonLaw.Stage4.Pilot99.canon97_reason_presumption",
         "CanonLaw.Stage4.Pilot99.infant_not_presumed_by_age",
@@ -5764,6 +5981,8 @@
         "CanonLaw.Stage4.Pilot98.canonical_exemption_blocks",
         "CanonLaw.Stage4.Pilot98.civil_appointment_default",
         "CanonLaw.Stage4.Pilot98.civil_guardian_authority_default",
+        "CanonLaw.Stage4.Pilot98.BishopDecision",
+        "CanonLaw.Stage4.Pilot98.bishopAppointmentException",
         "CanonLaw.Stage4.Pilot98.bishop_exception_blocks_appointment_default",
         "CanonLaw.Stage4.Pilot98.bishop_appointment_exception_does_not_cancel_civil_authority_rule",
         "CanonLaw.Stage4.Pilot98.authority_specific_canonical_override_blocks_civil_default"
@@ -5839,6 +6058,7 @@
       "lean_module": "CanonLaw.Stage4.PersonsAndDomicile",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PersonsAndDomicile.PlaceFacts",
         "CanonLaw.Stage4.PersonsAndDomicile.residentAt",
         "CanonLaw.Stage4.PersonsAndDomicile.temporaryResidentAt",
         "CanonLaw.Stage4.PersonsAndDomicile.travelerAt",
@@ -5921,10 +6141,14 @@
       "lean_module": "CanonLaw.Stage4.OriginAndSpousalHomeReadings",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.specialOriginPlace",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.transient_child_origin_is_birthplace",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.abandoned_child_origin_is_discovery_place",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.overlapping_special_origin_routes"
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.TransientBirthEvidence",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.AbandonedFindingEvidence",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpecialOriginCase",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.ChildOfTransients",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.OriginByCanon101p2",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.OriginByCanon101",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.overlapping_special_routes_can_retain_both_places",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.abandoned_child_uses_identified_special_route"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",

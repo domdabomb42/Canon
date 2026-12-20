@@ -77,7 +77,7 @@ theorem revocation_cannot_take_effect_before_issuance
 structure PrivilegeRevocationCase where
   privilege : CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase
   revocation : RevocationCase
-  sameGrant : revocation.original.identity = privilege.act.identity
+  sameGrant : revocation.original = privilege.act
 
 def CeasedByRevocationUnderCanon79 (c : PrivilegeRevocationCase)
     (t : Instant) : Prop :=
