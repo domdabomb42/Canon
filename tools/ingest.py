@@ -99,6 +99,18 @@ def apply_recorded_source_correction(identifier:str, latin:dict)->None:
         latin['text']=original.replace(rule['observed'],rule['editorial_reading'],1)
         latin.setdefault('editorial_corrections',[]).append(rule['id'])
 
+def corrective_clause_metadata(identifier: str, clause_id: str, raw_clauses: dict, correction: dict) -> dict:
+    """Retain the actual raw clause alongside the controlling alternate witness."""
+    raw_clause = raw_clauses.get(clause_id, {}).get("text")
+    if not raw_clause or raw_clause.count(correction["observed"]) != 1:
+        raise ValueError(f"Corrective source clause {identifier}:{clause_id} does not match the raw witness")
+    return {
+        "raw_latin_text": raw_clause,
+        "source_correction_id": correction["id"],
+        "controlling_latin_text": correction["controlling_witness_latin_text"],
+        "controlling_source_witness": correction["controlling_witness_coordinates"],
+    }
+
 def build(offline:bool)->dict:
     indexes={lang:soup_for(cached_get(url,offline)[0]) for lang,url in INDEX.items()}
     editions={};source_manifest=[]
@@ -114,12 +126,20 @@ def build(offline:bool)->dict:
         editions[lang]=edition
     ids=sorted(set(editions['la'])|set(editions['en']),key=int)
     canons=[]
+    correction_file = ROOT / "data/source_corrections.json"
+    recorded_corrections = json.loads(correction_file.read_text(encoding="utf-8"))["corrections"] if correction_file.exists() else []
+    explicit_source_corrections = {
+        (rule["canon"], rule["provision"]): rule
+        for rule in recorded_corrections
+        if rule.get("provision") and rule.get("controlling_witness_coordinates")
+    }
     assessments=json.loads((ROOT/'data/amendments/witness_assessments.json').read_text(encoding='utf-8'))['assessments']
     for identifier in ids:
         number=int(identifier);latin=editions['la'].get(identifier);english=editions['en'].get(identifier)
         if not latin or not latin['text']:raise ValueError(f'Missing Latin witness {identifier}')
         apply_recorded_source_correction(identifier,latin)
         la={q['id']:q for q in split_clauses(latin['text'])}
+        raw_la = {q["id"]: q for q in split_clauses(latin["raw_selected_text"])} if latin.get("raw_selected_text") else {}
         en={q['id']:q for q in split_clauses(english['text'])} if english and english['text'] else {}
         clauses=[]
         for cid in dict.fromkeys([*la,*en]):
@@ -133,6 +153,9 @@ def build(offline:bool)->dict:
                             'english_language_status':english_language,
                             'latin_source_span':latin.get('source_span') if lt is not None else None,
                             'english_source_span':english.get('source_span') if et is not None else None})
+            correction = explicit_source_corrections.get((identifier, cid))
+            if correction:
+                clauses[-1].update(corrective_clause_metadata(identifier, cid, raw_la, correction))
         assessment=assessments.get(identifier,{'relation':'unreviewed','instrument':None})
         any_latin_on_english=any(q['english_language_status']=='latin_in_english_page' for q in clauses)
         translation_status=('unavailable_in_source_page' if not english or not english['text'] else
