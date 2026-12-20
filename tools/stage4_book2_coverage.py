@@ -878,45 +878,77 @@ DECLARATIONS = {
     (684, "p1"): ["TransferGrantAndConsentRequirementsByCanon684p1", "TransferByCanon684p1",
       "canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents"],
     (684, "p2"): ["ProbationByCanon684p2"],
-    (684, "p3"): ["AutonomousMonasteryTransferByCanon684p3", "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter"],
+    (684, "p3"): ["AutonomousMonasteryTransferScopeByCanon684p3", "AutonomousMonasteryTransferAuthorizedByCanon684p3",
+      "AutonomousMonasteryTransferByCanon684p3", "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter",
+      "canon684p3_consents_suffice_preserving_proper_law", "canon684p3_new_profession_not_required_for_this_transfer"],
     (684, "p4"): ["TransferProbationByCanon684p4", "canon684p4_proper_law_sets_preprofession_probation_time_and_manner"],
-    (684, "p5"): ["CrossFormTransferByCanon684p5", "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"],
-    (685, "p1"): ["InterimStatusByCanon685p1", "origin_rights_and_obligations_continue_until_new_profession"],
+    (684, "p5"): ["CrossFormTransferScopeByCanon684p5", "CrossFormTransferByCanon684p5",
+      "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"],
+    (685, "p1"): ["InterimStatusByCanon685p1",
+      "canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession",
+      "canon685p1_new_institute_proper_law_observed_from_start_of_probation"],
     (684, "p2"): ["ProbationRequirementForAdmissionByCanon684p2", "ProbationByCanon684p2",
       "canon684p2_transfer_probation_precedes_perpetual_profession",
       "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"],
-    (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows"],
+    (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations"],
     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
     (686, "p1"): ["VoluntaryExclaustrationCase",
                     "CommonOrdinaryExclaustrationConditions",
+                    "ExclaustrationDurationWithinYearLimit",
+                    "ExclaustrationDurationExceedsYearLimit",
+                    "ReservedExclaustrationAuthorityByCanon686p1",
                     "OrdinaryExclaustrationByCanon686p1Archive",
                     "ArchiveExtensionOrOverlimitByCanon686p1",
                     "archive_ordinary_exclaustration_has_three_year_limit",
+                    "archive_ordinary_exclaustration_excludes_three_years_with_residual_time",
                     "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
                     "archive_extension_needs_reserved_authority",
                     "no_holy_see_or_diocesan_bishop_blocks_reserved_route"],
     (686, "p2"): ["NunExclaustrationByCanon686p2", "canon686p2_nun_exclaustration_indult_is_reserved_to_apostolic_see"],
-    (686, "p3"): ["ImposedExclaustrationByCanon686p3", "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"],
-    (694, "p1"): ["canon694p1_1983_ground_is_one_of_three_enumerated_routes"],
+    (686, "p3"): ["ImposedExclaustrationAuthorizedByCanon686p3", "ImposedExclaustrationByCanon686p3",
+      "canon686p3_imposed_exclaustration_requires_petition_council_cause_equity_charity_and_authority"],
+    (694, "p1"): ["C694AutomaticGround", "C694AutomaticDismissalBy2019Witness", "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"],
     (694, "p1i1"): ["canon694p1i1_notorious_defection_is_a_dismissal_ground"],
-    (694, "p1i2"): ["canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
-    (694, "p1i3"): ["canon694p1i3_absence_ground_has_twelve_month_threshold"],
-    (694, "p2"): ["canon694p2_declaration_includes_superior_council_and_collected_proofs"],
-    (694, "p3"): ["canon694p3_confirmation_route_depends_on_institute_right"],
-    (695, "p1"): ["canon695p1_mandatory_grounds_and_narrow_exception_are_separate"],
-    (695, "p2"): ["canon695p2_process_preserves_imputability_defense_and_record_sequence"],
-    (696, "p1"): ["canon696p1_other_ground_requires_serious_external_imputable_proven"],
-    (696, "p2"): ["canon696p2_temporary_vow_route_depends_on_proper_law"],
-    (697, "main"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
-    (697, "maini1"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
-    (697, "maini2"): ["canon697p2_warning_route_requires_cause_threat_defense_and_interval"],
-    (697, "maini3"): ["canon697p3_referral_requires_second_failure_council_review_and_interval"],
-    (698, "main"): ["canon698_direct_defense_route_survives_dismissal_process"],
-    (699, "p1"): ["canon699p1_decision_requires_four_members_review_ballot_and_reasons"],
-    (699, "p2"): ["canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"],
+    (694, "p1i2"): ["C694MarriageGround", "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
+    (694, "p1i3"): ["C694AbsenceGround", "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"],
+    (694, "p2"): ["C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs"],
+    (694, "p3"): ["C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right"],
+    (695, "p1"): ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
+            "C695MandatoryDismissal", "C695DismissalDutyByCanon695p1",
+            "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+            "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+            "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"],
+    (695, "p2"): ["C695DefenseProceeding", "C695DefenseProcess",
+      "canon695p2_process_preserves_imputability_defense_and_record_sequence",
+      "canon695p2_each_act_signed_by_major_superior_and_notary_and_transmitted",
+      "canon695p2_member_responses_written_signed_and_transmitted_together"],
+    (696, "p1"): ["C696CauseCase", "C696p1AbsenceCause", "C696p1ListedOrProperLawCause", "C696p1Ground",
+      "C696p1OtherGroundForPermittedDismissal", "C696p1DismissalGroundRequirement",
+      "canon696p1_other_ground_requires_serious_external_imputable_proven",
+      "canon696p1_actual_dismissal_on_other_cause_requires_qualified_ground"],
+    (696, "p2"): ["C696p2TemporaryVowCause", "C696p2LesserGravityDismissalGroundRequirement",
+      "canon696p2_temporary_vow_route_depends_on_proper_law", "canon696p2_actual_lesser_gravity_route_requires_proper_law_cause"],
+    (697, "main"): ["C697Proceeding", "C697ProcessScope", "C697ProcessInitiationByCanon697",
+      "canon697_process_scope_requires_696_case_council_hearing_and_major_superior_decision"],
+    (697, "maini1"): ["C697p1ProofCollection",
+      "canon697i1_major_superior_collects_or_completes_proofs_after_qualified_decision"],
+    (697, "maini2"): ["C697WarningRecord", "C697WarningComplies", "C697p2Warnings",
+      "canon697i2_warning_requires_form_threat_cause_and_full_defense",
+      "canon697i2_futile_first_warning_requires_second_warning_after_fifteen_days"],
+    (697, "maini3"): ["C697ReferralProceeding", "C697ReferralConditions", "C697ReferralPacketComplies", "C697p3Referral",
+      "canon697i3_referral_requires_both_failed_warnings_council_judgments_and_interval",
+      "canon697i3_qualified_referral_requires_all_signed_acts_and_responses"],
+    (698, "main"): ["C698DefenseCase", "C698DefenseRight", "canon698_direct_defense_route_survives_dismissal_process"],
+    (699, "p1"): ["C699p1Case", "C699p1CouncilCompositionRequirement", "C699p1DecreeReasonRequirements", "C699p1Decision",
+      "canon699p1_supreme_moderator_and_council_collegially_review_proofs_arguments_defenses",
+      "canon699p1_secret_ballot_dismissal_decision_requires_decree_by_supreme_moderator",
+      "canon699p1_asserted_valid_decree_requires_four_member_council_and_both_reasons"],
+    (699, "p2"): ["C699p2ArchiveCase", "C699p2ArchiveAuthority", "C699p2ArchiveDecision",
+      "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop",
+      "canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop"],
     (700, "main"): ["canon700_1983_recoursal_term_is_thirty_days"],
     (701, "main"): ["canon701_legitimate_dismissal_separates_profession_effects_and_order_route"],
     (702, "p1"): ["canon702p1_legitimate_separation_blocks_work_claim"],
@@ -924,22 +956,42 @@ DECLARATIONS = {
     (703, "main"): ["canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
                     "canon703_followup_is_dismissal_process_or_apostolic_referral"],
     (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
-    (687, "main"): ["ExclaustratedObligationsByCanon687", "exclaustration_releases_only_incompatible_obligations", "canon687_exclaustrated_member_remains_under_superior_care", "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary", "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"],
-    (688, "p1"): ["TemporaryProfessionDepartureByCanon688p1", "temporary_profession_expiry_and_petition_allow_departure"],
+    (687, "main"): ["ExclaustratedMemberStatus", "ExclaustratedObligationsByCanon687",
+      "canon687_exclaustration_releases_incompatible_obligation", "canon687_exclaustrated_member_remains_under_superior_care",
+      "canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care",
+      "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise",
+      "canon687_exclaustrated_member_lacks_active_and_passive_voice"],
+    (688, "p1"): ["TemporaryProfessionDepartureAuthorizedByCanon688p1", "TemporaryProfessionDepartureByCanon688p1",
+      "canon688p1_profession_expiry_and_wish_authorize_departure",
+      "canon688p1_actual_departure_under_this_canon_follows_profession_expiry"],
     (688, "p2"): ["TemporaryDepartureIndultCase",
+                    "CommonTemporaryDepartureConditions",
                     "ArchivePontificalDeparturePermissionByCanon688p2",
                     "ArchiveConfirmationConditionByCanon688p2",
+                    "ArchiveDepartureGrantByCanon688p2",
+                    "archive_temporary_departure_grant_requires_common_and_pontifical_conditions",
                     "archive_pontifical_departure_requires_moderator_and_council",
                     "archive_diocesan_or_monastery_indult_needs_confirmation"],
-    (689, "p1"): ["ExclusionByCanon689p1", "canon689p1_just_cause_after_temporary_profession_allows_nonrenewal"],
-    (689, "p2"): ["IllnessExclusionByCanon689p2", "canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused"],
-    (689, "p3"): ["IncapacityProtectionByCanon689p3", "canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity"],
-    (690, "p1"): ["ReadmissionByCanon690p1", "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"],
-    (690, "p2"): ["ReadmissionByCanon690p2", "canon690p2_sui_iuris_monastery_superior_may_readmit"],
-    (691, "p1"): ["PerpetualDeparturePetitionByCanon691p1", "perpetual_departure_indult_is_sought_through_supreme_moderator"],
-    (691, "p2"): ["PerpetualDepartureAuthorityByCanon691p2", "canon691p2_perpetual_departure_authority_tracks_institute_right"],
-    (692, "main"): ["IndultEffectByCanon692", "departure_indult_takes_effect_at_notification_if_not_rejected"],
-    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_indult_requires_incardination_or_ad_experimentum", "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"],
+    (689, "p1"): ["ExclusionAuthorizedByCanon689p1", "ExclusionByCanon689p1",
+      "canon689p1_just_causes_after_completion_authorize_exclusion_from_subsequent_profession",
+      "canon689p1_actual_exclusion_requires_authority_just_causes_and_own_council_hearing"],
+    (689, "p2"): ["IllnessGroundConstitutedByCanon689p2", "IllnessExclusionByCanon689p2",
+      "canon689p2_qualifying_illness_constitutes_ground_for_nonadmission",
+      "canon689p2_actual_illness_ground_exclusion_requires_qualifying_illness_and_exceptions_absent"],
+    (689, "p3"): ["IncapacityProtectionByCanon689p3", "canon689p3_religious_becoming_amens_during_temporary_vows_is_not_dismissed"],
+    (690, "p1"): ["ReadmissionAuthorizedByCanon690p1", "ReadmissionByCanon690p1",
+      "canon690p1_readmission_faculty_after_legitimate_departure", "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"],
+    (690, "p2"): ["MonasteryReadmissionAuthorizedByCanon690p2", "ReadmissionByCanon690p2",
+      "canon690p2_sui_iuris_monastery_superior_may_readmit", "canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requirements"],
+    (691, "p1"): ["PerpetualDeparturePetitionByCanon691p1",
+      "canon691p1_perpetual_departure_petition_requires_gravest_causes_considered_before_lord",
+      "canon691p1_supreme_moderator_transmits_petition_with_own_and_council_opinions"],
+    (691, "p2"): ["PerpetualDepartureGrantorAuthorizedByCanon691p2", "PerpetualDepartureAuthorityByCanon691p2",
+      "canon691p2_perpetual_departure_authority_tracks_institute_right",
+      "canon691p2_diocesan_assignment_house_bishop_also_has_grant_faculty"],
+    (692, "main"): ["DepartureIndultNotificationCase", "IndultDispensationConditionsByCanon692", "IndultEffectByCanon692",
+      "canon692_departure_indult_entails_dispensation_from_vows_and_profession_obligations"],
+    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_indult_requires_incardination_or_ad_experimentum", "canon693_ad_experimentum_cleric_incardinated_by_law_at_five_years_absent_refusal"],
     (704, "main"): ["SeparationReportByCanon704", "canon704_separated_religious_are_included_in_report_to_apostolic_see"],
     (705, "main"): ["ReligiousBishopByCanon705", "canon705_raised_religious_bishop_remains_member_and_obeys_only_pontiff"],
     (706, "main"): ["GoodsOfReligiousBishopByCanon706", "canon706_religious_bishop_goods_respect_profession_status_and_donor_intent"],
@@ -1517,6 +1569,60 @@ def build() -> dict:
                     row[key] = selected[key]
             if split_recovery:
                 row["source_split_recovery"] = split_recovery
+            if (n, cid) == (699, "p2"):
+                row["alignment_status"] = "english_reflects_later_wording"
+                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
+                row["translation_semantic_discrepancy"] = {
+                    "status": "version_mismatch",
+                    "latin_authority": "diocesan bishop, superior submits own-council-reviewed acts",
+                    "english_authority": "major superior with own council consent (2022 revised)",
+                    "controlling_witness": "Latin archive",
+                    "note": "English reflects later registered wording and cannot control archive decision authority.",
+                }
+                row["source_editorial_annotation"] = (
+                    "Both raw witness spans end with the opening bracket of the linked 25 March 2026 "
+                    "Rescriptum ex Audientia Sanctissimi; it is an editorial link marker beyond the canon sentence. "
+                    "The original AAS text ends at submittat."
+                )
+            if (n, cid) == (695, "p1"):
+                row["alignment_status"] = "english_field_contains_latin"
+                row["english_language_status"] = "latin_text_in_english_witness_unusable"
+                row["translation_semantic_discrepancy"] = {
+                    "status": "latin_in_english_page",
+                    "note": "Pinned English-page clause is the same Latin 2022 revised text. An actual English translation is unavailable in these witnesses.",
+                }
+            if n == 694:
+                row["historical_source_scope"] = (
+                    "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. "
+                    "The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
+                )
+                if cid in ("p2", "p3"):
+                    row["translation_semantic_discrepancy"] = {
+                        "status": "interpretation_sensitive",
+                        "latin_phrase": "ut iuridice constet",
+                        "english_phrase": "juridically constituted",
+                        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
+                    }
+            if (n, cid) == (688, "p2"):
+                row["alignment_status"] = "english_reflects_later_wording"
+                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
+                row["translation_semantic_discrepancy"] = {
+                    "status": "version_mismatch",
+                    "latin_confirmation_scope": "diocesan-right institutes or monasteries in canon 615",
+                    "english_confirmation_scope": "autonomous monastery mentioned in canon 615",
+                    "controlling_witness": "Latin archive",
+                    "note": "Pinned English reflects the 2022 amendment; omits the archive diocesan-right institutes confirmation scope.",
+                }
+            if (n, cid) == (686, "p1"):
+                row["alignment_status"] = "english_reflects_later_wording"
+                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
+                row["translation_semantic_discrepancy"] = {
+                    "status": "version_mismatch",
+                    "latin_threshold": "three years (triennium)",
+                    "english_threshold": "five years",
+                    "controlling_witness": "Latin archive",
+                    "note": "Pinned English reflects the separately registered 2022 amendment; unusable for the archive duration threshold.",
+                }
             if (n, cid) == (672, "main"):
                 row["translation_semantic_discrepancy"] = {
                     "status": "crossreference_mismatch",
@@ -1551,21 +1657,33 @@ def build() -> dict:
                 aas_path = ROOT / "data/editions/book6_1983_aas.pdf"
                 if digest(aas_path.read_bytes()) != coordinates["source_sha256"]:
                     raise ValueError(f"{correction_id}: controlling AAS document hash mismatch")
-                with pymupdf.open(aas_path) as document:
-                    aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
-                if (digest(aas_page) != coordinates["page_text_sha256"]
-                    or aas_page[coordinates["start"]:coordinates["end"]] != corrected
-                    or digest(corrected) != coordinates["clause_text_sha256"]
-                    or row["latin_text"].replace(correction["observed"], correction["editorial_reading"]) != corrected):
+                if coordinates["coordinate"] == "official_erratum_composite":
+                    from aas_erratum_witness import verify_composite_aas_witness
+                    verified = verify_composite_aas_witness(coordinates, corrected, aas_path)
+                else:
+                    with pymupdf.open(aas_path) as document:
+                        aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+                    verified = (
+                        digest(aas_page) == coordinates["page_text_sha256"]
+                        and aas_page[coordinates["start"]:coordinates["end"]] == corrected
+                        and digest(corrected) == coordinates["clause_text_sha256"]
+                    )
+                if (not verified or row["latin_text"].replace(
+                        correction["observed"], correction["editorial_reading"]) != corrected):
                     raise ValueError(f"{correction_id}: controlling AAS clause span mismatch")
                 row["source_correction_id"] = correction_id
                 row["controlling_latin_text"] = corrected
                 row["controlling_source_witness"] = coordinates
                 row["source_context_note"] = (
-                    "The formal model uses the corrected reading from the verified AAS alternate, "
-                    "corroborated by the Vatican English text. The raw Vatican HTML witness and its "
-                    "exact pinned hash and span remain unchanged."
+                    "The formal model uses the corrected reading from the verified AAS alternate "
+                    "and its registered official erratum where applicable. The raw Vatican HTML "
+                    "witness retains its exact pinned hash and span."
                 )
+                if (n, cid) == (688, "p2"):
+                    row["source_context_note"] += (
+                        " The English rendering corroborates departure terminology only; its authority "
+                        "and confirmation scope follows the later registered witness."
+                    )
             if n == 746:
                 row["source_editorial_annotation"] = (
                     "Pinned Latin page includes a parenthetical Italian editorial marker after the canon sentence; "
@@ -1728,6 +1846,42 @@ def build() -> dict:
         })
 
     append_missing(rows, 204, 746)
+    # Nontextual supplementary authorization remains distinct from both
+    # existing statutory wording witnesses.
+    from build_ledger import verify_nontextual_source_witnesses
+    effect = next(e for e in read("data/amendments/nontextual_effects.json")["effects"]
+                  if e["id"] == "rescript_699_2026")
+    if "699:p2" not in effect["affected_subdivisions"] or not verify_nontextual_source_witnesses(effect, offline=True):
+        raise ValueError("rescript_699_2026 supplementary source witness verification failed")
+    supplementary = [
+        "C699p2Rescript2026Case", "C699p2Rescript2026DicasteryFaculty",
+        "C699p2Rescript2026DicasteryGrantRequirement", "C699p2Rescript2026BishopFaculty",
+        "C699p2Rescript2026DecreeRequirement",
+        "canon699p2_rescript2026_dicastery_may_authorize_competent_bishop_for_monastery_major_superior",
+        "canon699p2_rescript2026_actual_bishop_decree_requires_dicastery_authorization",
+    ]
+    if any(name not in declaration_kinds["ReligiousDismissal"] for name in supplementary):
+        raise ValueError("Supplementary rescript_699_2026 declaration mapping missing")
+    for row in rows:
+        if row["canon"] == 699 and row["clause"] == "p2":
+            row["supplementary_authority_effect_id"] = effect["id"]
+            row["supplementary_authority_declarations"] = supplementary
+            row["supplementary_authority_effect_source_verified"] = True
+            row["supplementary_authority_effect_applicability"] = "qualified_review_pending"
+            if row["stable_id"] == "CIC:699:p2@CIC:699:p2:competentias_2022":
+                row["supplementary_authority_mapping_anchor"] = True
+        if row["canon"] == 694 and row["version_track"] == "registered_amendment_witness":
+            row["historical_source_scope"] = (
+                "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original "
+                "1983 two-ground version is absent from the frozen Stage 4 version inventory."
+            )
+            if row["clause"] in ("main", "p2", "p3"):
+                row["translation_semantic_discrepancy"] = {
+                    "status": "interpretation_sensitive",
+                    "latin_phrase": "ut iuridice constet",
+                    "english_phrase": "juridically constituted",
+                    "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
+                }
     complete = sum(x["mathematical_formalization"] == "complete" for x in rows)
     partial_rows = [x for x in rows if x["mathematical_formalization"] != "complete"]
     mapped_theorems = {d for x in rows for d in x.get("proved_theorem_declarations", [])}

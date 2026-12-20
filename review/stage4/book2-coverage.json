@@ -12,8 +12,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1109,
-    "distinct_mapped_theorems": 1084
+    "stage4_module_theorem_declarations": 1146,
+    "distinct_mapped_theorems": 1119
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -45960,7 +45960,7 @@
         "end": 1013,
         "clause_text_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a"
       },
-      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:659:p3@archive-be259afe3e25",
@@ -46768,7 +46768,7 @@
         "end": 98,
         "clause_text_sha256": "1a7ce39531354a0229d70537e29dcc185f2cb073ae94c388b9fc80a70992978e"
       },
-      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:667:p3@archive-be259afe3e25",
@@ -46833,7 +46833,7 @@
         "end": 368,
         "clause_text_sha256": "a68e1d941a062825d4cd4d57a8b1368c49eb0e86d41f7c54e6aee4d0207d9668"
       },
-      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:667:p4@archive-be259afe3e25",
@@ -46898,7 +46898,7 @@
         "end": 668,
         "clause_text_sha256": "66860c148268e6e47ee58db2f82757eb700319d96873aca6bb6a920141ac03a4"
       },
-      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate, corroborated by the Vatican English text. The raw Vatican HTML witness and its exact pinned hash and span remain unchanged."
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:668:p1@archive-be259afe3e25",
@@ -48507,11 +48507,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "AutonomousMonasteryTransferScopeByCanon684p3",
+        "AutonomousMonasteryTransferAuthorizedByCanon684p3",
         "AutonomousMonasteryTransferByCanon684p3",
-        "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter"
+        "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter",
+        "canon684p3_consents_suffice_preserving_proper_law",
+        "canon684p3_new_profession_not_required_for_this_transfer"
       ],
       "proved_theorem_declarations": [
-        "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter"
+        "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter",
+        "canon684p3_consents_suffice_preserving_proper_law",
+        "canon684p3_new_profession_not_required_for_this_transfer"
       ],
       "blocker": null
     },
@@ -48605,13 +48611,27 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
+        "CrossFormTransferScopeByCanon684p5",
         "CrossFormTransferByCanon684p5",
         "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"
       ],
       "proved_theorem_declarations": [
         "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-684-P5",
+      "controlling_latin_text": "Ut ad institutum saeculare aut ad societatem vitae apostolicae vel ex illis ad institutum religiosum fiat transitus, requiritur licentia Sanctae Sedis, cuius mandatis standum est.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 156,
+        "page_text_sha256": "1ce4ac5793d94bcfbd84c2a150afccb9ac9a9e976e249d4f27d828fd8dffb64a",
+        "start": 1006,
+        "end": 1185,
+        "clause_text_sha256": "368268a335b76f4375282def9029a8c495cabce63707f350ea3b5054dc54f48d"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:685:p1@archive-be259afe3e25",
@@ -48655,10 +48675,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "InterimStatusByCanon685p1",
-        "origin_rights_and_obligations_continue_until_new_profession"
+        "canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession",
+        "canon685p1_new_institute_proper_law_observed_from_start_of_probation"
       ],
       "proved_theorem_declarations": [
-        "origin_rights_and_obligations_continue_until_new_profession"
+        "canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession",
+        "canon685p1_new_institute_proper_law_observed_from_start_of_probation"
       ],
       "blocker": null
     },
@@ -48704,10 +48726,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "IncorporationByCanon685p2",
-        "canon685p2_new_profession_incorporates_and_ends_old_vows"
+        "canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations"
       ],
       "proved_theorem_declarations": [
-        "canon685p2_new_profession_incorporates_and_ends_old_vows"
+        "canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations"
       ],
       "blocker": null
     },
@@ -48744,8 +48766,8 @@
           "end": 40340
         }
       },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "english_reflects_later_wording",
+      "english_language_status": "later_wording_unusable_for_archive_latin",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
@@ -48754,20 +48776,32 @@
       "lean_declarations": [
         "VoluntaryExclaustrationCase",
         "CommonOrdinaryExclaustrationConditions",
+        "ExclaustrationDurationWithinYearLimit",
+        "ExclaustrationDurationExceedsYearLimit",
+        "ReservedExclaustrationAuthorityByCanon686p1",
         "OrdinaryExclaustrationByCanon686p1Archive",
         "ArchiveExtensionOrOverlimitByCanon686p1",
         "archive_ordinary_exclaustration_has_three_year_limit",
+        "archive_ordinary_exclaustration_excludes_three_years_with_residual_time",
         "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
         "archive_extension_needs_reserved_authority",
         "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
       ],
       "proved_theorem_declarations": [
         "archive_ordinary_exclaustration_has_three_year_limit",
+        "archive_ordinary_exclaustration_excludes_three_years_with_residual_time",
         "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
         "archive_extension_needs_reserved_authority",
         "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "version_mismatch",
+        "latin_threshold": "three years (triennium)",
+        "english_threshold": "five years",
+        "controlling_witness": "Latin archive",
+        "note": "Pinned English reflects the separately registered 2022 amendment; unusable for the archive duration threshold."
+      }
     },
     {
       "stable_id": "CIC:686:p2@archive-be259afe3e25",
@@ -48859,11 +48893,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "ImposedExclaustrationAuthorizedByCanon686p3",
         "ImposedExclaustrationByCanon686p3",
-        "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"
+        "canon686p3_imposed_exclaustration_requires_petition_council_cause_equity_charity_and_authority"
       ],
       "proved_theorem_declarations": [
-        "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"
+        "canon686p3_imposed_exclaustration_requires_petition_council_cause_equity_charity_and_authority"
       ],
       "blocker": null
     },
@@ -48908,17 +48943,20 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "ExclaustratedMemberStatus",
         "ExclaustratedObligationsByCanon687",
-        "exclaustration_releases_only_incompatible_obligations",
+        "canon687_exclaustration_releases_incompatible_obligation",
         "canon687_exclaustrated_member_remains_under_superior_care",
-        "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary",
-        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"
+        "canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care",
+        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise",
+        "canon687_exclaustrated_member_lacks_active_and_passive_voice"
       ],
       "proved_theorem_declarations": [
-        "exclaustration_releases_only_incompatible_obligations",
+        "canon687_exclaustration_releases_incompatible_obligation",
         "canon687_exclaustrated_member_remains_under_superior_care",
-        "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary",
-        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"
+        "canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care",
+        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise",
+        "canon687_exclaustrated_member_lacks_active_and_passive_voice"
       ],
       "blocker": null
     },
@@ -48963,11 +49001,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "TemporaryProfessionDepartureAuthorizedByCanon688p1",
         "TemporaryProfessionDepartureByCanon688p1",
-        "temporary_profession_expiry_and_petition_allow_departure"
+        "canon688p1_profession_expiry_and_wish_authorize_departure",
+        "canon688p1_actual_departure_under_this_canon_follows_profession_expiry"
       ],
       "proved_theorem_declarations": [
-        "temporary_profession_expiry_and_petition_allow_departure"
+        "canon688p1_profession_expiry_and_wish_authorize_departure",
+        "canon688p1_actual_departure_under_this_canon_follows_profession_expiry"
       ],
       "blocker": null
     },
@@ -49004,8 +49045,8 @@
           "end": 41240
         }
       },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "english_reflects_later_wording",
+      "english_language_status": "later_wording_unusable_for_archive_latin",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
@@ -49013,16 +49054,61 @@
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
         "TemporaryDepartureIndultCase",
+        "CommonTemporaryDepartureConditions",
         "ArchivePontificalDeparturePermissionByCanon688p2",
         "ArchiveConfirmationConditionByCanon688p2",
+        "ArchiveDepartureGrantByCanon688p2",
+        "archive_temporary_departure_grant_requires_common_and_pontifical_conditions",
         "archive_pontifical_departure_requires_moderator_and_council",
         "archive_diocesan_or_monastery_indult_needs_confirmation"
       ],
       "proved_theorem_declarations": [
+        "archive_temporary_departure_grant_requires_common_and_pontifical_conditions",
         "archive_pontifical_departure_requires_moderator_and_council",
         "archive_diocesan_or_monastery_indult_needs_confirmation"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "version_mismatch",
+        "latin_confirmation_scope": "diocesan-right institutes or monasteries in canon 615",
+        "english_confirmation_scope": "autonomous monastery mentioned in canon 615",
+        "controlling_witness": "Latin archive",
+        "note": "Pinned English reflects the 2022 amendment; omits the archive diocesan-right institutes confirmation scope."
+      },
+      "source_correction_id": "WEB-688-P2",
+      "controlling_latin_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii; in institutis autem iuris dioecesani et in monasteriis, de quibus in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
+      "controlling_source_witness": {
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "clause_text_sha256": "24b62ad63c6062cff75e56f48e6549b71d63d09e6c71ac0aea30504acfe862d9",
+        "replacement_from": "monasteriis de quibus in can. 615",
+        "replacement_to": "monasteriis, de quibus in can. 615,",
+        "slices": [
+          {
+            "role": "original_clause",
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 157,
+            "page_text_sha256": "8cf3a6155e214a08e01c42e61f8f18d8809d02052de6f6ba6f8870d1ee37585d",
+            "start": 791,
+            "end": 1140,
+            "clause_text_sha256": "43bbbdf4703a74acc14ece6f299883901a2171f809130490c8b06bd654ece5fc",
+            "text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii ; in institutis autem iuris dioecesani et in monasteriis de quibus in can. 615 indultum, ut valeat, confirmari debet ab Episcopo domus assignationis."
+          },
+          {
+            "role": "published_erratum",
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 353,
+            "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+            "start": 468,
+            "end": 532,
+            "clause_text_sha256": "1d0a562920a5464073c81b1efa37a1b866a0fd078d42fbc07803cd708c1735e9",
+            "text": "       688,  i 2        »    monasteriis, de quibus in can. 615,"
+          }
+        ]
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span. The English rendering corroborates departure terminology only; its authority and confirmation scope follows the later registered witness."
     },
     {
       "stable_id": "CIC:689:p1@archive-be259afe3e25",
@@ -49065,11 +49151,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "ExclusionAuthorizedByCanon689p1",
         "ExclusionByCanon689p1",
-        "canon689p1_just_cause_after_temporary_profession_allows_nonrenewal"
+        "canon689p1_just_causes_after_completion_authorize_exclusion_from_subsequent_profession",
+        "canon689p1_actual_exclusion_requires_authority_just_causes_and_own_council_hearing"
       ],
       "proved_theorem_declarations": [
-        "canon689p1_just_cause_after_temporary_profession_allows_nonrenewal"
+        "canon689p1_just_causes_after_completion_authorize_exclusion_from_subsequent_profession",
+        "canon689p1_actual_exclusion_requires_authority_just_causes_and_own_council_hearing"
       ],
       "blocker": null
     },
@@ -49114,13 +49203,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "IllnessGroundConstitutedByCanon689p2",
         "IllnessExclusionByCanon689p2",
-        "canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused"
+        "canon689p2_qualifying_illness_constitutes_ground_for_nonadmission",
+        "canon689p2_actual_illness_ground_exclusion_requires_qualifying_illness_and_exceptions_absent"
       ],
       "proved_theorem_declarations": [
-        "canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused"
+        "canon689p2_qualifying_illness_constitutes_ground_for_nonadmission",
+        "canon689p2_actual_illness_ground_exclusion_requires_qualifying_illness_and_exceptions_absent"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-689-P2",
+      "controlling_latin_text": "Infirmitas physica vel psychica, etiam post professionem contracta, quae, de iudicio peritorum, sodalem, de quo in § 1, reddit ineptum ad vitam in instituto ducendam, causam constituit eum non admittendi ad professionem renovandam vel ad perpetuam emittendam, nisi ob neglegentiam instituti vel ob laborem in instituto peractum infirmitas contracta fuerit.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 157,
+        "page_text_sha256": "8cf3a6155e214a08e01c42e61f8f18d8809d02052de6f6ba6f8870d1ee37585d",
+        "start": 1335,
+        "end": 1691,
+        "clause_text_sha256": "62693bd7b6caf58b6a233a2996010a0befddc97fa00686a439870405ff15dbce"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:689:p3@archive-be259afe3e25",
@@ -49164,10 +49269,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
         "IncapacityProtectionByCanon689p3",
-        "canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity"
+        "canon689p3_religious_becoming_amens_during_temporary_vows_is_not_dismissed"
       ],
       "proved_theorem_declarations": [
-        "canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity"
+        "canon689p3_religious_becoming_amens_during_temporary_vows_is_not_dismissed"
       ],
       "blocker": null
     },
@@ -49212,10 +49317,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "ReadmissionAuthorizedByCanon690p1",
         "ReadmissionByCanon690p1",
+        "canon690p1_readmission_faculty_after_legitimate_departure",
         "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"
       ],
       "proved_theorem_declarations": [
+        "canon690p1_readmission_faculty_after_legitimate_departure",
         "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"
       ],
       "blocker": null
@@ -49261,11 +49369,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "MonasteryReadmissionAuthorizedByCanon690p2",
         "ReadmissionByCanon690p2",
-        "canon690p2_sui_iuris_monastery_superior_may_readmit"
+        "canon690p2_sui_iuris_monastery_superior_may_readmit",
+        "canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requirements"
       ],
       "proved_theorem_declarations": [
-        "canon690p2_sui_iuris_monastery_superior_may_readmit"
+        "canon690p2_sui_iuris_monastery_superior_may_readmit",
+        "canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requirements"
       ],
       "blocker": null
     },
@@ -49311,10 +49422,12 @@
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
         "PerpetualDeparturePetitionByCanon691p1",
-        "perpetual_departure_indult_is_sought_through_supreme_moderator"
+        "canon691p1_perpetual_departure_petition_requires_gravest_causes_considered_before_lord",
+        "canon691p1_supreme_moderator_transmits_petition_with_own_and_council_opinions"
       ],
       "proved_theorem_declarations": [
-        "perpetual_departure_indult_is_sought_through_supreme_moderator"
+        "canon691p1_perpetual_departure_petition_requires_gravest_causes_considered_before_lord",
+        "canon691p1_supreme_moderator_transmits_petition_with_own_and_council_opinions"
       ],
       "blocker": null
     },
@@ -49359,11 +49472,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "PerpetualDepartureGrantorAuthorizedByCanon691p2",
         "PerpetualDepartureAuthorityByCanon691p2",
-        "canon691p2_perpetual_departure_authority_tracks_institute_right"
+        "canon691p2_perpetual_departure_authority_tracks_institute_right",
+        "canon691p2_diocesan_assignment_house_bishop_also_has_grant_faculty"
       ],
       "proved_theorem_declarations": [
-        "canon691p2_perpetual_departure_authority_tracks_institute_right"
+        "canon691p2_perpetual_departure_authority_tracks_institute_right",
+        "canon691p2_diocesan_assignment_house_bishop_also_has_grant_faculty"
       ],
       "blocker": null
     },
@@ -49408,11 +49524,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
+        "DepartureIndultNotificationCase",
+        "IndultDispensationConditionsByCanon692",
         "IndultEffectByCanon692",
-        "departure_indult_takes_effect_at_notification_if_not_rejected"
+        "canon692_departure_indult_entails_dispensation_from_vows_and_profession_obligations"
       ],
       "proved_theorem_declarations": [
-        "departure_indult_takes_effect_at_notification_if_not_rejected"
+        "canon692_departure_indult_entails_dispensation_from_vows_and_profession_obligations"
       ],
       "blocker": null
     },
@@ -49460,11 +49578,11 @@
         "ClericDepartureByCanon693",
         "AdExperimentumIncardinationByCanon693",
         "cleric_departure_indult_requires_incardination_or_ad_experimentum",
-        "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"
+        "canon693_ad_experimentum_cleric_incardinated_by_law_at_five_years_absent_refusal"
       ],
       "proved_theorem_declarations": [
         "cleric_departure_indult_requires_incardination_or_ad_experimentum",
-        "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"
+        "canon693_ad_experimentum_cleric_incardinated_by_law_at_five_years_absent_refusal"
       ],
       "blocker": null
     },
@@ -49509,12 +49627,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+        "C694AutomaticGround",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
       ],
       "proved_theorem_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "stable_id": "CIC:694:p1i1@archive-be259afe3e25",
@@ -49562,7 +49683,8 @@
       "proved_theorem_declarations": [
         "canon694p1i1_notorious_defection_is_a_dismissal_ground"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "stable_id": "CIC:694:p1i2@archive-be259afe3e25",
@@ -49605,12 +49727,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694MarriageGround",
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
       ],
       "proved_theorem_declarations": [
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "stable_id": "CIC:694:p1i3@archive-be259afe3e25",
@@ -49653,12 +49777,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+        "C694AbsenceGround",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
       "proved_theorem_declarations": [
-        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "stable_id": "CIC:694:p2@archive-be259afe3e25",
@@ -49701,12 +49827,20 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs"
       ],
       "proved_theorem_declarations": [
         "canon694p2_declaration_includes_superior_council_and_collected_proofs"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "ut iuridice constet",
+        "english_phrase": "juridically constituted",
+        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+      }
     },
     {
       "stable_id": "CIC:694:p3@archive-be259afe3e25",
@@ -49749,12 +49883,21 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
       "proved_theorem_declarations": [
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "ut iuridice constet",
+        "english_phrase": "juridically constituted",
+        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+      }
     },
     {
       "stable_id": "CIC:695:p1@archive-be259afe3e25",
@@ -49789,20 +49932,34 @@
           "end": 45428
         }
       },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "latin_in_english_page",
+      "alignment_status": "english_field_contains_latin",
+      "english_language_status": "latin_text_in_english_witness_unusable",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+        "C695Case",
+        "C695CitedDelict",
+        "C695ExceptionEligibleDelict",
+        "C695NarrowException",
+        "C695MandatoryDismissal",
+        "C695DismissalDutyByCanon695p1",
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+        "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+        "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"
       ],
       "proved_theorem_declarations": [
-        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+        "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+        "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "latin_in_english_page",
+        "note": "Pinned English-page clause is the same Latin 2022 revised text. An actual English translation is unavailable in these witnesses."
+      }
     },
     {
       "stable_id": "CIC:695:p2@archive-be259afe3e25",
@@ -49845,10 +50002,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon695p2_process_preserves_imputability_defense_and_record_sequence"
+        "C695DefenseProceeding",
+        "C695DefenseProcess",
+        "canon695p2_process_preserves_imputability_defense_and_record_sequence",
+        "canon695p2_each_act_signed_by_major_superior_and_notary_and_transmitted",
+        "canon695p2_member_responses_written_signed_and_transmitted_together"
       ],
       "proved_theorem_declarations": [
-        "canon695p2_process_preserves_imputability_defense_and_record_sequence"
+        "canon695p2_process_preserves_imputability_defense_and_record_sequence",
+        "canon695p2_each_act_signed_by_major_superior_and_notary_and_transmitted",
+        "canon695p2_member_responses_written_signed_and_transmitted_together"
       ],
       "blocker": null
     },
@@ -49893,10 +50056,18 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon696p1_other_ground_requires_serious_external_imputable_proven"
+        "C696CauseCase",
+        "C696p1AbsenceCause",
+        "C696p1ListedOrProperLawCause",
+        "C696p1Ground",
+        "C696p1OtherGroundForPermittedDismissal",
+        "C696p1DismissalGroundRequirement",
+        "canon696p1_other_ground_requires_serious_external_imputable_proven",
+        "canon696p1_actual_dismissal_on_other_cause_requires_qualified_ground"
       ],
       "proved_theorem_declarations": [
-        "canon696p1_other_ground_requires_serious_external_imputable_proven"
+        "canon696p1_other_ground_requires_serious_external_imputable_proven",
+        "canon696p1_actual_dismissal_on_other_cause_requires_qualified_ground"
       ],
       "blocker": null
     },
@@ -49941,10 +50112,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon696p2_temporary_vow_route_depends_on_proper_law"
+        "C696p2TemporaryVowCause",
+        "C696p2LesserGravityDismissalGroundRequirement",
+        "canon696p2_temporary_vow_route_depends_on_proper_law",
+        "canon696p2_actual_lesser_gravity_route_requires_proper_law_cause"
       ],
       "proved_theorem_declarations": [
-        "canon696p2_temporary_vow_route_depends_on_proper_law"
+        "canon696p2_temporary_vow_route_depends_on_proper_law",
+        "canon696p2_actual_lesser_gravity_route_requires_proper_law_cause"
       ],
       "blocker": null
     },
@@ -49989,10 +50164,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+        "C697Proceeding",
+        "C697ProcessScope",
+        "C697ProcessInitiationByCanon697",
+        "canon697_process_scope_requires_696_case_council_hearing_and_major_superior_decision"
       ],
       "proved_theorem_declarations": [
-        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+        "canon697_process_scope_requires_696_case_council_hearing_and_major_superior_decision"
       ],
       "blocker": null
     },
@@ -50037,10 +50215,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+        "C697p1ProofCollection",
+        "canon697i1_major_superior_collects_or_completes_proofs_after_qualified_decision"
       ],
       "proved_theorem_declarations": [
-        "canon697p1_initiated_process_requires_proofs_collected_or_completed"
+        "canon697i1_major_superior_collects_or_completes_proofs_after_qualified_decision"
       ],
       "blocker": null
     },
@@ -50085,10 +50264,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon697p2_warning_route_requires_cause_threat_defense_and_interval"
+        "C697WarningRecord",
+        "C697WarningComplies",
+        "C697p2Warnings",
+        "canon697i2_warning_requires_form_threat_cause_and_full_defense",
+        "canon697i2_futile_first_warning_requires_second_warning_after_fifteen_days"
       ],
       "proved_theorem_declarations": [
-        "canon697p2_warning_route_requires_cause_threat_defense_and_interval"
+        "canon697i2_warning_requires_form_threat_cause_and_full_defense",
+        "canon697i2_futile_first_warning_requires_second_warning_after_fifteen_days"
       ],
       "blocker": null
     },
@@ -50133,10 +50317,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon697p3_referral_requires_second_failure_council_review_and_interval"
+        "C697ReferralProceeding",
+        "C697ReferralConditions",
+        "C697ReferralPacketComplies",
+        "C697p3Referral",
+        "canon697i3_referral_requires_both_failed_warnings_council_judgments_and_interval",
+        "canon697i3_qualified_referral_requires_all_signed_acts_and_responses"
       ],
       "proved_theorem_declarations": [
-        "canon697p3_referral_requires_second_failure_council_review_and_interval"
+        "canon697i3_referral_requires_both_failed_warnings_council_judgments_and_interval",
+        "canon697i3_qualified_referral_requires_all_signed_acts_and_responses"
       ],
       "blocker": null
     },
@@ -50181,6 +50371,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C698DefenseCase",
+        "C698DefenseRight",
         "canon698_direct_defense_route_survives_dismissal_process"
       ],
       "proved_theorem_declarations": [
@@ -50229,10 +50421,18 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon699p1_decision_requires_four_members_review_ballot_and_reasons"
+        "C699p1Case",
+        "C699p1CouncilCompositionRequirement",
+        "C699p1DecreeReasonRequirements",
+        "C699p1Decision",
+        "canon699p1_supreme_moderator_and_council_collegially_review_proofs_arguments_defenses",
+        "canon699p1_secret_ballot_dismissal_decision_requires_decree_by_supreme_moderator",
+        "canon699p1_asserted_valid_decree_requires_four_member_council_and_both_reasons"
       ],
       "proved_theorem_declarations": [
-        "canon699p1_decision_requires_four_members_review_ballot_and_reasons"
+        "canon699p1_supreme_moderator_and_council_collegially_review_proofs_arguments_defenses",
+        "canon699p1_secret_ballot_dismissal_decision_requires_decree_by_supreme_moderator",
+        "canon699p1_asserted_valid_decree_requires_four_member_council_and_both_reasons"
       ],
       "blocker": null
     },
@@ -50269,20 +50469,45 @@
           "end": 48008
         }
       },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "english_reflects_later_wording",
+      "english_language_status": "later_wording_unusable_for_archive_latin",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"
+        "C699p2ArchiveCase",
+        "C699p2ArchiveAuthority",
+        "C699p2ArchiveDecision",
+        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop",
+        "canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop"
       ],
       "proved_theorem_declarations": [
-        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"
+        "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop",
+        "canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "version_mismatch",
+        "latin_authority": "diocesan bishop, superior submits own-council-reviewed acts",
+        "english_authority": "major superior with own council consent (2022 revised)",
+        "controlling_witness": "Latin archive",
+        "note": "English reflects later registered wording and cannot control archive decision authority."
+      },
+      "source_editorial_annotation": "Both raw witness spans end with the opening bracket of the linked 25 March 2026 Rescriptum ex Audientia Sanctissimi; it is an editorial link marker beyond the canon sentence. The original AAS text ends at submittat.",
+      "supplementary_authority_effect_id": "rescript_699_2026",
+      "supplementary_authority_declarations": [
+        "C699p2Rescript2026Case",
+        "C699p2Rescript2026DicasteryFaculty",
+        "C699p2Rescript2026DicasteryGrantRequirement",
+        "C699p2Rescript2026BishopFaculty",
+        "C699p2Rescript2026DecreeRequirement",
+        "canon699p2_rescript2026_dicastery_may_authorize_competent_bishop_for_monastery_major_superior",
+        "canon699p2_rescript2026_actual_bishop_decree_requires_dicastery_authorization"
+      ],
+      "supplementary_authority_effect_source_verified": true,
+      "supplementary_authority_effect_applicability": "qualified_review_pending"
     },
     {
       "stable_id": "CIC:700:main@archive-be259afe3e25",
@@ -50524,7 +50749,20 @@
         "canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
         "canon703_followup_is_dismissal_process_or_apostolic_referral"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-703-MAIN",
+      "controlling_latin_text": "In casu gravis scandali exterioris vel gravissimi nocumenti instituto imminentis, sodalis statim a Superiore maiore vel, si periculum sit in mora, a Superiore locali cum consensu sui consilii e domo religiosa eici potest. Superior maior, si opus sit, dimissionis processum ad normam iuris instituendum curet, aut rem Sedi Apostolicae deferat.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 160,
+        "page_text_sha256": "c1c6e5c30b7aae804e0cfec7c41a34826078721b0191e2a8e34f2177a740c9ab",
+        "start": 423,
+        "end": 765,
+        "clause_text_sha256": "147ccad0a62b7a098c948355ebc5e786260327fa1bf734a431e8ad36ae467ce3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:704:main@archive-be259afe3e25",
@@ -54735,10 +54973,14 @@
       "lean_declarations": [
         "VoluntaryExclaustrationCase",
         "CommonOrdinaryExclaustrationConditions",
+        "ExclaustrationDurationWithinYearLimit",
+        "ExclaustrationDurationExceedsYearLimit",
+        "ReservedExclaustrationAuthorityByCanon686p1",
         "OrdinaryExclaustrationByCanon686p1Revised2022",
         "RevisedExtensionOrOverlimitByCanon686p1",
         "revised_four_year_request_is_new_ordinary_window",
         "revised_ordinary_exclaustration_excludes_over_five_years",
+        "revised_ordinary_exclaustration_excludes_five_years_with_residual_time",
         "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
         "revised_extension_needs_reserved_authority",
         "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
@@ -54746,6 +54988,7 @@
       "proved_theorem_declarations": [
         "revised_four_year_request_is_new_ordinary_window",
         "revised_ordinary_exclaustration_excludes_over_five_years",
+        "revised_ordinary_exclaustration_excludes_five_years_with_residual_time",
         "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
         "revised_extension_needs_reserved_authority",
         "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
@@ -54753,6 +54996,7 @@
       "substantive_theorem_declarations": [
         "revised_four_year_request_is_new_ordinary_window",
         "revised_ordinary_exclaustration_excludes_over_five_years",
+        "revised_ordinary_exclaustration_excludes_five_years_with_residual_time",
         "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
         "revised_extension_needs_reserved_authority",
         "no_holy_see_or_diocesan_bishop_blocks_reserved_route"
@@ -54805,18 +55049,23 @@
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
         "TemporaryDepartureIndultCase",
+        "CommonTemporaryDepartureConditions",
         "RevisedDeparturePermissionByCanon688p2",
         "RevisedConfirmationConditionByCanon688p2",
+        "RevisedDepartureGrantByCanon688p2",
+        "revised_temporary_departure_grant_requires_source_permission_conditions",
         "revised_temporary_departure_requires_grave_cause_and_council",
         "revised_autonomous_monastery_indult_needs_confirmation",
         "revised_diocesan_nonmonastery_route_differs_from_archive"
       ],
       "proved_theorem_declarations": [
+        "revised_temporary_departure_grant_requires_source_permission_conditions",
         "revised_temporary_departure_requires_grave_cause_and_council",
         "revised_autonomous_monastery_indult_needs_confirmation",
         "revised_diocesan_nonmonastery_route_differs_from_archive"
       ],
       "substantive_theorem_declarations": [
+        "revised_temporary_departure_grant_requires_source_permission_conditions",
         "revised_temporary_departure_requires_grave_cause_and_council",
         "revised_autonomous_monastery_indult_needs_confirmation",
         "revised_diocesan_nonmonastery_route_differs_from_archive"
@@ -54868,16 +55117,34 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C699p2RevisedCase",
         "C699p2RevisedAuthority",
-        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+        "C699p2RevisedDecision",
+        "canon699p2_2022_route_uses_major_superior_and_council_consent",
+        "canon699p2_revised_actual_decision_requires_source_authority"
       ],
       "proved_theorem_declarations": [
-        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+        "canon699p2_2022_route_uses_major_superior_and_council_consent",
+        "canon699p2_revised_actual_decision_requires_source_authority"
       ],
       "substantive_theorem_declarations": [
-        "canon699p2_2022_route_uses_major_superior_and_council_consent"
+        "canon699p2_2022_route_uses_major_superior_and_council_consent",
+        "canon699p2_revised_actual_decision_requires_source_authority"
       ],
-      "blocker": null
+      "blocker": null,
+      "supplementary_authority_effect_id": "rescript_699_2026",
+      "supplementary_authority_declarations": [
+        "C699p2Rescript2026Case",
+        "C699p2Rescript2026DicasteryFaculty",
+        "C699p2Rescript2026DicasteryGrantRequirement",
+        "C699p2Rescript2026BishopFaculty",
+        "C699p2Rescript2026DecreeRequirement",
+        "canon699p2_rescript2026_dicastery_may_authorize_competent_bishop_for_monastery_major_superior",
+        "canon699p2_rescript2026_actual_bishop_decree_requires_dicastery_authorization"
+      ],
+      "supplementary_authority_effect_source_verified": true,
+      "supplementary_authority_effect_applicability": "qualified_review_pending",
+      "supplementary_authority_mapping_anchor": true
     },
     {
       "canon": 700,
@@ -54924,14 +55191,26 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "C700ArchiveRecourse",
-        "canon700_1983_recoursal_term_is_thirty_days"
+        "C700NotificationCase",
+        "C700NotificationEffect",
+        "C700RecourseWindow2022",
+        "C700RecourseBy2022",
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2022_recoursal_term_is_ten_days",
+        "canon700_2022_valid_decree_must_indicate_competent_authority_recourse_with_ten_day_term",
+        "canon700_2022_timely_actual_recourse_has_suspensive_effect"
       ],
       "proved_theorem_declarations": [
-        "canon700_1983_recoursal_term_is_thirty_days"
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2022_recoursal_term_is_ten_days",
+        "canon700_2022_valid_decree_must_indicate_competent_authority_recourse_with_ten_day_term",
+        "canon700_2022_timely_actual_recourse_has_suspensive_effect"
       ],
       "substantive_theorem_declarations": [
-        "canon700_1983_recoursal_term_is_thirty_days"
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2022_recoursal_term_is_ten_days",
+        "canon700_2022_valid_decree_must_indicate_competent_authority_recourse_with_ten_day_term",
+        "canon700_2022_timely_actual_recourse_has_suspensive_effect"
       ],
       "blocker": null
     },
@@ -54979,14 +55258,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "C700Recourse",
-        "canon700_2023_recoursal_term_is_ten_days"
+        "C700NotificationCase",
+        "C700NotificationEffect",
+        "C700RecourseWindow2023",
+        "C700RecourseBy2023",
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2023_recoursal_term_is_thirty_days",
+        "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
+        "canon700_2023_prior_canon1734p1_petition_not_required",
+        "canon700_2023_timely_actual_recourse_has_suspensive_effect"
       ],
       "proved_theorem_declarations": [
-        "canon700_2023_recoursal_term_is_ten_days"
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2023_recoursal_term_is_thirty_days",
+        "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
+        "canon700_2023_prior_canon1734p1_petition_not_required",
+        "canon700_2023_timely_actual_recourse_has_suspensive_effect"
       ],
       "substantive_theorem_declarations": [
-        "canon700_2023_recoursal_term_is_ten_days"
+        "canon700_effect_on_notification_of_issued_valid_decree",
+        "canon700_2023_recoursal_term_is_thirty_days",
+        "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
+        "canon700_2023_prior_canon1734p1_petition_not_required",
+        "canon700_2023_timely_actual_recourse_has_suspensive_effect"
       ],
       "blocker": null
     },
@@ -55035,13 +55329,25 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+        "C695Case",
+        "C695CitedDelict",
+        "C695ExceptionEligibleDelict",
+        "C695NarrowException",
+        "C695MandatoryDismissal",
+        "C695DismissalDutyByCanon695p1",
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+        "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+        "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"
       ],
       "proved_theorem_declarations": [
-        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+        "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+        "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"
       ],
       "substantive_theorem_declarations": [
-        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"
+        "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
+        "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
+        "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"
       ],
       "blocker": null
     },
@@ -55124,22 +55430,45 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694Case",
+        "C694MarriageGround",
+        "C694AbsenceGround",
         "C694AutomaticGround",
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
+        "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
       "proved_theorem_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
       "substantive_theorem_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
+        "canon694p1i1_notorious_defection_is_a_dismissal_ground",
+        "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs",
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "ut iuridice constet",
+        "english_phrase": "juridically constituted",
+        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+      }
     },
     {
       "canon": 694,
@@ -55186,15 +55515,18 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+        "C694AutomaticGround",
+        "C694AutomaticDismissalBy2019Witness",
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
       ],
       "proved_theorem_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
       ],
       "substantive_theorem_declarations": [
-        "canon694p1_1983_ground_is_one_of_three_enumerated_routes"
+        "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "canon": 694,
@@ -55249,7 +55581,8 @@
       "substantive_theorem_declarations": [
         "canon694p1i1_notorious_defection_is_a_dismissal_ground"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "canon": 694,
@@ -55296,6 +55629,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694MarriageGround",
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
       ],
       "proved_theorem_declarations": [
@@ -55304,7 +55638,8 @@
       "substantive_theorem_declarations": [
         "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "canon": 694,
@@ -55351,15 +55686,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
-        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+        "C694AbsenceGround",
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
       "proved_theorem_declarations": [
-        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
       "substantive_theorem_declarations": [
-        "canon694p1i3_absence_ground_has_twelve_month_threshold"
+        "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
     },
     {
       "canon": 694,
@@ -55406,6 +55743,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694Declaration",
         "canon694p2_declaration_includes_superior_council_and_collected_proofs"
       ],
       "proved_theorem_declarations": [
@@ -55414,7 +55752,14 @@
       "substantive_theorem_declarations": [
         "canon694p2_declaration_includes_superior_council_and_collected_proofs"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "ut iuridice constet",
+        "english_phrase": "juridically constituted",
+        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+      }
     },
     {
       "canon": 694,
@@ -55461,6 +55806,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ReligiousDismissal.lean",
       "lean_declarations": [
+        "C694p3ConfirmationCompetence",
+        "C694p3Confirmation",
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
       "proved_theorem_declarations": [
@@ -55469,7 +55816,14 @@
       "substantive_theorem_declarations": [
         "canon694p3_confirmation_route_depends_on_institute_right"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_scope": "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory.",
+      "translation_semantic_discrepancy": {
+        "status": "interpretation_sensitive",
+        "latin_phrase": "ut iuridice constet",
+        "english_phrase": "juridically constituted",
+        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation."
+      }
     },
     {
       "canon": 729,

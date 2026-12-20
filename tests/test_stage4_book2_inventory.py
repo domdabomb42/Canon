@@ -35,6 +35,24 @@ class Book2InventoryRegressionTests(unittest.TestCase):
         self.assertFalse(amendment["source_version"]["earlier_history_complete"])
         self.assertFalse(amendment["source_version"]["law_in_force_certified"])
 
+    def test_canon699_supplementary_authority_has_one_registered_mapping_anchor(self):
+        from build_ledger import verify_nontextual_source_witnesses
+        rows = [row for row in self.rows if row["canon"] == 699 and row["clause"] == "p2"]
+        self.assertEqual(len(rows), 2)
+        anchors = [row["stable_id"] for row in rows if row.get("supplementary_authority_mapping_anchor")]
+        self.assertEqual(anchors, ["CIC:699:p2@CIC:699:p2:competentias_2022"])
+        effects = json.loads((ROOT / "data/amendments/nontextual_effects.json").read_text(encoding="utf-8"))["effects"]
+        effect = next(effect for effect in effects if effect["id"] == "rescript_699_2026")
+        self.assertTrue(verify_nontextual_source_witnesses(effect))
+        for row in rows:
+            self.assertEqual(row["supplementary_authority_effect_id"], effect["id"])
+            self.assertTrue(row["supplementary_authority_effect_source_verified"])
+            self.assertEqual(row["supplementary_authority_effect_applicability"], "qualified_review_pending")
+            declarations = row["supplementary_authority_declarations"]
+            self.assertEqual(len(set(declarations)), 7)
+            primary = {name.rsplit(".", 1)[-1] for name in row["lean_declarations"]}
+            self.assertTrue(primary.isdisjoint(declarations))
+
     def test_canon463p1_headnote_maps_both_summons_and_attendance_content(self):
         row = next(r for r in self.rows if r["canon"] == 463 and r["clause"] == "p1"
                    and r["version_track"] == "pinned_archive_page_witness")

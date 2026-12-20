@@ -334,10 +334,16 @@ structure InstituteTransfer where
   memberObtainedIndultOfSecularization : Prop
   memberReturnsToOriginInstitute : Prop
   transferredMember : Prop
-  originRightsContinueDuringProbation : Prop
-  originObligationsContinueDuringProbation : Prop
+  newProfessionInReceivingEmitted : Prop
+  originVowsRemain : Prop
+  originRightsSuspended : Prop
+  originObligationsSuspended : Prop
+  probationStarted : Prop
+  memberObservesProperLawOfReceivingInstitute : Prop
   incorporationAtNewProfession : Prop
   oldVowsCeaseOnNewProfession : Prop
+  oldRightsCeaseOnNewProfession : Prop
+  oldObligationsCeaseOnNewProfession : Prop
 
 def TransferGrantAndConsentRequirementsByCanon684p1 (t : InstituteTransfer) : Prop :=
   t.originSupremeModeratorGrantsTransfer ∧ t.receivingSupremeModeratorGrantsTransfer ∧
@@ -358,10 +364,14 @@ def ProbationByCanon684p2 (t : InstituteTransfer) : Prop :=
       ¬ t.memberObtainedIndultOfSecularization) → t.memberReturnsToOriginInstitute)
 
 def InterimStatusByCanon685p1 (t : InstituteTransfer) : Prop :=
-  t.transferredMember → (t.originRightsContinueDuringProbation ∧ t.originObligationsContinueDuringProbation)
+  (t.transferredMember ∧ ¬ t.newProfessionInReceivingEmitted →
+    t.originVowsRemain ∧ t.originRightsSuspended ∧ t.originObligationsSuspended) ∧
+  (t.transferredMember ∧ t.probationStarted → t.memberObservesProperLawOfReceivingInstitute)
 
 def IncorporationByCanon685p2 (t : InstituteTransfer) : Prop :=
-  (t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession)
+  t.transferredMember ∧ t.newProfessionInReceivingEmitted →
+    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession ∧
+      t.oldRightsCeaseOnNewProfession ∧ t.oldObligationsCeaseOnNewProfession
 
 theorem canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents
     (t : InstituteTransfer) (h : TransferByCanon684p1 t)
@@ -385,14 +395,24 @@ theorem canon684p2_return_after_refusal_or_nonadmission_unless_secularization_in
     t.memberReturnsToOriginInstitute :=
   h.2 ⟨transferred, refusedOrDenied, noIndult⟩
 
-theorem origin_rights_and_obligations_continue_until_new_profession
+theorem canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession
     (t : InstituteTransfer) (h : InterimStatusByCanon685p1 t)
-    (transferred : t.transferredMember) :
-    t.originRightsContinueDuringProbation ∧ t.originObligationsContinueDuringProbation := h transferred
+    (transferred : t.transferredMember) (beforeProfession : ¬ t.newProfessionInReceivingEmitted) :
+    t.originVowsRemain ∧ t.originRightsSuspended ∧ t.originObligationsSuspended :=
+  h.1 ⟨transferred, beforeProfession⟩
 
-theorem canon685p2_new_profession_incorporates_and_ends_old_vows
-    (t : InstituteTransfer) (h : IncorporationByCanon685p2 t) :
-    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession := h
+theorem canon685p1_new_institute_proper_law_observed_from_start_of_probation
+    (t : InstituteTransfer) (h : InterimStatusByCanon685p1 t)
+    (transferred : t.transferredMember) (started : t.probationStarted) :
+    t.memberObservesProperLawOfReceivingInstitute :=
+  h.2 ⟨transferred, started⟩
+
+theorem canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations
+    (t : InstituteTransfer) (h : IncorporationByCanon685p2 t)
+    (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted) :
+    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession ∧
+      t.oldRightsCeaseOnNewProfession ∧ t.oldObligationsCeaseOnNewProfession :=
+  h ⟨transferred, profession⟩
 
 structure MajorSuperiorConference where
   commonActionUseful : Prop
@@ -1129,45 +1149,99 @@ theorem canon683p2_actual_remedy_under_this_canon_requires_visitation_abuse_and_
     EpiscopalRemedyAuthorizedByCanon683p2 r :=
   h remedy
 
+inductive CanonicalInstituteForm
+  | religiousInstitute
+  | secularInstitute
+  | societyOfApostolicLife
+  | other
+  deriving DecidableEq
+
 structure AutonomousMonasteryTransfer where
-  transferWithinSameInstituteOrFederation : Prop
+  transferSubjectIsReligious : Prop
+  originMonasteryIsSuiIuris : Prop
+  receivingMonasteryIsAnotherMonastery : Prop
+  sameInstitute : Prop
+  sameFederation : Prop
+  sameConfederation : Prop
+  autonomousMonasteryTransferOccurs : Prop
   originMajorSuperiorConsents : Prop
   receivingMajorSuperiorConsents : Prop
   receivingChapterConsents : Prop
   otherProperLawRequirementsObserved : Prop
-  requiredConsentsSuffice : Prop
-  newProfessionRequired : Prop
-  properLawDefinesProbationTimeAndMode : Prop
+  newProfessionRequiredForThisTransfer : Prop
+  transferRouteRequiresProfessionInNewInstitute : Prop
+  properLawDefinesProbationTime : Prop
+  properLawDefinesProbationManner : Prop
+  memberMakesProfessionInNewInstitute : Prop
   probationPrecedesProfessionInNewInstitute : Prop
-  transferBetweenReligiousAndSecularForm : Prop
+  transferBetweenInstitutesOrSocietyOccurs : Prop
+  transferOriginForm : CanonicalInstituteForm
+  transferDestinationForm : CanonicalInstituteForm
   holySeePermissionGranted : Prop
   holySeeMandatesObserved : Prop
 
+def AutonomousMonasteryTransferScopeByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
+  t.transferSubjectIsReligious ∧ t.originMonasteryIsSuiIuris ∧ t.receivingMonasteryIsAnotherMonastery ∧
+    (t.sameInstitute ∨ t.sameFederation ∨ t.sameConfederation)
+
+/-- The required and sufficient consents, preserving additional requirements of proper law. -/
+def AutonomousMonasteryTransferAuthorizedByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
+  AutonomousMonasteryTransferScopeByCanon684p3 t ∧
+    t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
+    t.otherProperLawRequirementsObserved
+
 def AutonomousMonasteryTransferByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
-  t.transferWithinSameInstituteOrFederation →
-    (t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
-      t.otherProperLawRequirementsObserved ∧ t.requiredConsentsSuffice ∧ ¬ t.newProfessionRequired)
+  (t.autonomousMonasteryTransferOccurs → AutonomousMonasteryTransferAuthorizedByCanon684p3 t) ∧
+  (AutonomousMonasteryTransferScopeByCanon684p3 t → ¬ t.newProfessionRequiredForThisTransfer)
 
 def TransferProbationByCanon684p4 (t : AutonomousMonasteryTransfer) : Prop :=
-  t.properLawDefinesProbationTimeAndMode ∧ t.probationPrecedesProfessionInNewInstitute
+  t.transferRouteRequiresProfessionInNewInstitute →
+    t.properLawDefinesProbationTime ∧ t.properLawDefinesProbationManner ∧
+      (t.memberMakesProfessionInNewInstitute → t.probationPrecedesProfessionInNewInstitute)
+
+def CrossFormTransferScopeByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop :=
+  (t.transferOriginForm = .religiousInstitute ∧
+    (t.transferDestinationForm = .secularInstitute ∨
+      t.transferDestinationForm = .societyOfApostolicLife)) ∨
+  ((t.transferOriginForm = .secularInstitute ∨
+      t.transferOriginForm = .societyOfApostolicLife) ∧
+    t.transferDestinationForm = .religiousInstitute)
 
 def CrossFormTransferByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop :=
-  t.transferBetweenReligiousAndSecularForm →
-    (t.holySeePermissionGranted ∧ t.holySeeMandatesObserved)
+  t.transferBetweenInstitutesOrSocietyOccurs ∧ CrossFormTransferScopeByCanon684p5 t →
+    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved
 
 theorem canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter
     (t : AutonomousMonasteryTransfer) (h : AutonomousMonasteryTransferByCanon684p3 t)
-    (transfer : t.transferWithinSameInstituteOrFederation) :
-    t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
-      t.otherProperLawRequirementsObserved ∧ t.requiredConsentsSuffice ∧ ¬ t.newProfessionRequired := h transfer
+    (transfer : t.autonomousMonasteryTransferOccurs) :
+    AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
+  h.1 transfer
+
+theorem canon684p3_consents_suffice_preserving_proper_law
+    (t : AutonomousMonasteryTransfer) (scope : AutonomousMonasteryTransferScopeByCanon684p3 t)
+    (origin : t.originMajorSuperiorConsents) (receiving : t.receivingMajorSuperiorConsents)
+    (chapter : t.receivingChapterConsents) (proper : t.otherProperLawRequirementsObserved) :
+    AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
+  ⟨scope, origin, receiving, chapter, proper⟩
+
+theorem canon684p3_new_profession_not_required_for_this_transfer
+    (t : AutonomousMonasteryTransfer) (h : AutonomousMonasteryTransferByCanon684p3 t)
+    (scope : AutonomousMonasteryTransferScopeByCanon684p3 t) :
+    ¬ t.newProfessionRequiredForThisTransfer :=
+  h.2 scope
 
 theorem canon684p4_proper_law_sets_preprofession_probation_time_and_manner
-    (t : AutonomousMonasteryTransfer) (h : TransferProbationByCanon684p4 t) :
-    t.properLawDefinesProbationTimeAndMode ∧ t.probationPrecedesProfessionInNewInstitute := h
+    (t : AutonomousMonasteryTransfer) (h : TransferProbationByCanon684p4 t)
+    (route : t.transferRouteRequiresProfessionInNewInstitute) :
+    t.properLawDefinesProbationTime ∧ t.properLawDefinesProbationManner ∧
+      (t.memberMakesProfessionInNewInstitute → t.probationPrecedesProfessionInNewInstitute) :=
+  h route
 
 theorem canon684p5_cross_form_transfer_requires_see_permission_and_mandates
     (t : AutonomousMonasteryTransfer) (h : CrossFormTransferByCanon684p5 t)
-    (transfer : t.transferBetweenReligiousAndSecularForm) :
-    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved := h transfer
+    (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
+    (scope : CrossFormTransferScopeByCanon684p5 t) :
+    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved :=
+  h ⟨transfer, scope⟩
 
 end CanonLaw.Stage4.ReligiousGovernanceAndTransfer
