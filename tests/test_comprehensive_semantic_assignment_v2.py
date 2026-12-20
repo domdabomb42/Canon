@@ -9,7 +9,7 @@ AUDIT = ROOT / "review/audit/comprehensive-semantic"
 sys.path.insert(0, str(AUDIT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from assignment_support import validate_receipt_sequence
+from assignment_support import validate_receipt_sequence, workers as active_workers
 from unresolved_fields import validate_new
 
 
@@ -33,6 +33,15 @@ class SixWorkerAssignmentTests(unittest.TestCase):
         self.assertEqual(len(set(assigned)), 3770)
         self.assertEqual(set(assigned), set(inventory))
         self.assertEqual([row["worker"] for row in self.manifest["workers"]], list(range(1, 7)))
+
+    def test_active_worker_enumeration_and_module_ownership_are_six_worker_safe(self):
+        self.assertEqual([row["worker"] for row in active_workers(AUDIT)], list(range(1, 7)))
+        allowed = set(range(1, 7))
+        for key in ("primary_module_owners", "mapped_module_owners"):
+            ownership = self.manifest[key]
+            self.assertTrue(ownership)
+            self.assertTrue(all(owner in allowed for owner in ownership.values()))
+        self.assertTrue(all(owner in allowed for owner in self.manifest["primary_module_owners"].values()))
 
     def test_assessed_identity_ownership_and_receipt_bytes_are_preserved(self):
         old_owner = {sid: row["worker"] for row in self.original["workers"] for sid in row["provision_ids"]}
@@ -77,6 +86,9 @@ class SixWorkerAssignmentTests(unittest.TestCase):
 
     def test_workers_four_to_six_require_complete_unresolved_fields_from_receipt_one(self):
         for worker in (4, 5, 6):
+            assignment = self.manifest["workers"][worker - 1]
+            self.assertRegex(assignment["starting_commit"], r"^[0-9a-f]{40}$")
+            self.assertEqual(assignment["legacy_cutover_ordinal"], 0)
             row = {"final_severity": "UNRESOLVED"}
             with self.subTest(worker=worker), self.assertRaises(ValueError):
                 validate_new(row, worker, 1)
