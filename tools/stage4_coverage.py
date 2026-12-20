@@ -1187,6 +1187,8 @@ DECLARATIONS = {
     (57, "p3"): ["ResponseDamageCase",
                     "presumed_negative_response_does_not_end_issue_duty",
                     "unlawful_damaging_omission_keeps_canon128_reparation_duty",
+                    "culpable_juridic_omission_keeps_canon128_reparation_duty",
+                    "issue_duty_remains_without_fault_required_reparation",
                     "negligent_damaging_omission_keeps_canon128_reparation_duty",
                     "fraudulent_damaging_omission_keeps_canon128_reparation_duty"],
     (74, "main"): ["OralFavorCase", "MayUseInInternalForumByCanon74",
