@@ -1,0 +1,76 @@
+{
+  "scope": "isolated offline ingest smoke, before final integration and not final source rebuild",
+  "canons": 1752,
+  "corpus_sha256": "74e24138a811f0f4d8a105daf1f6d136607e3412c1e4fdd345f53a0308738310",
+  "corrections": [
+    {
+      "canon": "36",
+      "provision": "p1",
+      "source_correction_id": "WEB-36-P1",
+      "raw_latin_sha256": "72c6a9fbe1763526ad044b16e66725aae48181239d2daa3972bc41d489340d51",
+      "edited_latin_sha256": "596da9548de6b3c4b575aa2b024f4b8ed1c487c1d69e65e6d86fc30fa174b4ea",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 36,
+        "page_text_sha256": "74889f76210a257d5d5f824cbec19e6e685f13eada6614f489ab1dca1d21ece0",
+        "start": 263,
+        "end": 616,
+        "clause_text_sha256": "ac711a018192a3fc5ff5f578c3930214a87fd65527558f7063bb16e26bfc1398"
+      }
+    },
+    {
+      "canon": "38",
+      "provision": "main",
+      "source_correction_id": "WEB-38-MAIN",
+      "raw_latin_sha256": "8573b9928eadbdd659af01685052fa5799a3a0674d5d8b815989e2ba6df66f1e",
+      "edited_latin_sha256": "176a1fe05521e644b4d13e96cf2f09a46fe1df1c3bc104c54df8f23b5a1a290d",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 36,
+        "page_text_sha256": "74889f76210a257d5d5f824cbec19e6e685f13eada6614f489ab1dca1d21ece0",
+        "start": 856,
+        "end": 1095,
+        "clause_text_sha256": "176a1fe05521e644b4d13e96cf2f09a46fe1df1c3bc104c54df8f23b5a1a290d"
+      }
+    },
+    {
+      "canon": "52",
+      "provision": "main",
+      "source_correction_id": "WEB-52-MAIN",
+      "raw_latin_sha256": "275b31a67fa6989f19bb30589b237d49dbd864b08321730cd614aa816881fff4",
+      "edited_latin_sha256": "1b6e53a648c21778dfa943089db9a4f335b9d4244be3ee5e7f9a5868a683a8ed",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 37,
+        "page_text_sha256": "4815bd6c737e1860fdf0bba5c3824b4f593491561afe3a4ede5d647d432dd8bd",
+        "start": 1828,
+        "end": 1972,
+        "clause_text_sha256": "389d0d0d9d3e4e044921ecbe4c7059921f2a9a997d2dff4fec8c1811201d0b11"
+      }
+    },
+    {
+      "canon": "659",
+      "provision": "p2",
+      "source_correction_id": "WEB-659-P2",
+      "raw_latin_sha256": "0e83d7dfb313601b7869abf223a4f21e395a6ae755448b98bdd7e973c62923ee",
+      "edited_latin_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 151,
+        "page_text_sha256": "ace0d4326fb110929b99b077a5b9d8768f7f36e5293ff57ee9c7a8b8a1b0df86",
+        "start": 805,
+        "end": 1013,
+        "clause_text_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a"
+      }
+    }
+  ],
+  "verified_against_frozen_raw": true
+}

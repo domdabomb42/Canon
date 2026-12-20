@@ -36,6 +36,11 @@ def main():
     summary = load(HERE / "summary.json")
     if summary["individually_compile_verified_receipts"] != summary["inventory_total"]:
         raise RuntimeError("The independent final sample must be drawn after exhaustive primary review and integration")
+    if summary["integrated_provisions"] != summary["inventory_total"]:
+        raise RuntimeError("The independently sampled artifacts must include every verified worker batch")
+    pipeline = load(HERE / "final-verification/checkpoint.json")
+    if not pipeline["rebuild_and_regression_passed"]:
+        raise RuntimeError("Rebuild the affected artifacts before selecting the independent sample")
     VALIDATION.mkdir(exist_ok=True)
     target = VALIDATION / "sample-manifest.json"
     if target.exists():

@@ -84,6 +84,9 @@ def main():
     integrated = load(integrated_file) if integrated_file.exists() else []
     repaired = [row for row in receipts if row["corrected"]]
     repair_ids = {row["repair_id"] for row in repaired if row.get("repair_id")}
+    repair_kinds = Counter(row.get("repair_kind") or "pending_classification" for row in repaired)
+    semantic_ids = {row["repair_id"] for row in repaired
+                    if row.get("repair_id") and row.get("repair_kind") in {"substantive_model", "combined"}}
     summary = {
         "updated_at_utc": now.isoformat(), "baseline_commit": inventory["baseline_commit"],
         "inventory_total": len(ids), "primary_receipts_recorded": len(receipts) + len(pending),
@@ -93,6 +96,8 @@ def main():
         "final_severities": dict(Counter(row["final_severity"] for row in receipts)),
         "corrections_reported_by_workers": sum(row["corrected"] for row in receipts),
         "distinct_reported_repair_ids": len(repair_ids),
+        "reported_repair_kind_receipts": dict(repair_kinds),
+        "distinct_reported_substantive_model_repair_ids": len(semantic_ids),
         "corrected_receipts_without_repair_id": sum(not row.get("repair_id") for row in repaired),
         "unresolved_receipts": len(unresolved), "integrated_batches": integrated,
         "integrated_provisions": sum(batch["count"] for batch in integrated if batch["status"] == "integrated_and_verified"),
@@ -114,6 +119,7 @@ def main():
         f"**{len(receipts)}/{len(ids)} primary assessments with individual compile evidence recorded.** {len(ids)-len(receipts)} remaining, including {len(pending)} pending receipts.",
         f"Worker-reported corrected provision receipts: {summary['corrections_reported_by_workers']}. Unresolved: {len(unresolved)}.",
         f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
+        f"Reported repair kinds: {dict(repair_kinds)}; distinct substantive-model repair IDs with explicit type: {len(semantic_ids)}.",
         f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
         f"Initial grades: {summary['initial_severities']}. Final grades: {summary['final_severities']}.",
         "", "| Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |",
