@@ -80,34 +80,58 @@ structure InvalidityIgnoranceCase where
     CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10 classification
 
 def ExpressExceptionByCanon15p1 (c : InvalidityIgnoranceCase) : Prop :=
-  ∃ exception, c.ignorance.expressKnowledgeException = some exception ∧
-    c.ignorance.expresslyMakesKnowledgeRelevant exception c.ignorance.law
+  ∃ exception, c.ignorance.expresslyMakesKnowledgeRelevant exception c.ignorance.law
 
 def EffectUnaffectedByIgnoranceByCanon15p1
     (c : InvalidityIgnoranceCase) : Prop :=
+  c.ignorance.object = .law ∧
   c.ignorance.lawHasEffect c.ignorance.law c.ignorance.person ∧
   c.ignorance.exceptionSurveyComplete ∧
   ¬ ExpressExceptionByCanon15p1 c
 
-def PresumedIgnoranceByCanon15p2 (c : IgnoranceCase) : Prop :=
+/-- C.15 §2 presumes the alternative of ignorance or error; this is an
+    evidentiary presumption, not proof of an actual mental state. -/
+def PresumedIgnoranceOrErrorByCanon15p2 (c : IgnoranceCase) : Prop :=
   c.object = .nonnotoriousOtherFact ∧
   ¬ c.contraryKnowledgeProved c.law c.person c.object
 
+/-- Compatibility name for the combined ignorance-or-error presumption. -/
+abbrev PresumedIgnoranceByCanon15p2 := PresumedIgnoranceOrErrorByCanon15p2
+
 theorem ignorance_does_not_defeat_effect_without_express_exception
     (c : InvalidityIgnoranceCase)
+    (objectLaw : c.ignorance.object = .law)
     (_ignorant : c.ignorance.ignorant c.ignorance.law
       c.ignorance.person c.ignorance.object c.ignorance.atTime)
     (effect : c.ignorance.lawHasEffect c.ignorance.law c.ignorance.person)
     (survey : c.ignorance.exceptionSurveyComplete)
     (noException : ¬ ExpressExceptionByCanon15p1 c) :
     EffectUnaffectedByIgnoranceByCanon15p1 c :=
-  ⟨effect, survey, noException⟩
+  ⟨objectLaw, effect, survey, noException⟩
+
+theorem error_does_not_defeat_effect_without_express_exception
+    (c : InvalidityIgnoranceCase)
+    (objectLaw : c.ignorance.object = .law)
+    (_mistaken : c.ignorance.mistaken c.ignorance.law
+      c.ignorance.person c.ignorance.object c.ignorance.atTime)
+    (effect : c.ignorance.lawHasEffect c.ignorance.law c.ignorance.person)
+    (survey : c.ignorance.exceptionSurveyComplete)
+    (noException : ¬ ExpressExceptionByCanon15p1 c) :
+    EffectUnaffectedByIgnoranceByCanon15p1 c :=
+  ⟨objectLaw, effect, survey, noException⟩
+
+theorem express_knowledge_exception_blocks_canon15p1_default
+    (c : InvalidityIgnoranceCase) (v : VersionId)
+    (express : c.ignorance.expresslyMakesKnowledgeRelevant v c.ignorance.law) :
+    ¬ EffectUnaffectedByIgnoranceByCanon15p1 c := by
+  intro unaffected
+  exact unaffected.2.2.2 ⟨v, express⟩
 
 theorem ignorance_of_own_fact_is_not_presumed
     (c : IgnoranceCase) (own : c.object = .ownFact) :
     ¬ PresumedIgnoranceByCanon15p2 c := by
   intro presumed
-  unfold PresumedIgnoranceByCanon15p2 at presumed
+  unfold PresumedIgnoranceByCanon15p2 PresumedIgnoranceOrErrorByCanon15p2 at presumed
   rw [own] at presumed
   cases presumed.1
 

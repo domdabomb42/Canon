@@ -54,6 +54,9 @@ inductive PromulgatedByCanon8 (c : Canon8Case) : Prop where
   | universalAlternative (method : String) :
       c.reach = .universal → c.mode = .other method →
       c.prescribedAlternative c.version method → PromulgatedByCanon8 c
+  | particularAAS : c.reach = .particular →
+      c.mode = .actaApostolicaeSedis →
+      c.legislatorDetermined c.version "Acta Apostolicae Sedis" → PromulgatedByCanon8 c
   | particular (method : String) :
       c.reach = .particular → c.mode = .other method →
       c.legislatorDetermined c.version method → PromulgatedByCanon8 c
@@ -65,6 +68,7 @@ inductive ForceBeginsByCanon8 (c : Canon8Case) : Instant → Prop where
   | universalSpecial (t : Instant) : PromulgatedByCanon8 c →
       c.reach = .universal → c.specialTerm = some t →
       c.expresslySetsSpecialTerm c.version t →
+      c.promulgatedAt.tick ≤ t.tick →
       ForceBeginsByCanon8 c t
   | universalDefault : PromulgatedByCanon8 c →
       c.reach = .universal →
@@ -74,6 +78,7 @@ inductive ForceBeginsByCanon8 (c : Canon8Case) : Instant → Prop where
   | particularSpecial (t : Instant) : PromulgatedByCanon8 c →
       c.reach = .particular → c.specialTerm = some t →
       c.expresslySetsSpecialTerm c.version t →
+      c.promulgatedAt.tick ≤ t.tick →
       ForceBeginsByCanon8 c t
   | particularDefault : PromulgatedByCanon8 c →
       c.reach = .particular →
@@ -93,6 +98,19 @@ theorem default_universal_law_waits_three_calendar_months
     ForceBeginsByCanon8 c (c.threeMonthsAfter c.universalBaseDate) :=
   .universalDefault promulgated universal notImmediate survey none
 
+/-- A shorter universal vacatio may be zero but cannot establish force
+    before the identified promulgation event. -/
+theorem universal_force_cannot_precede_promulgation
+    (c : Canon8Case) (t : Instant) (reach : c.reach = .universal)
+    (force : ForceBeginsByCanon8 c t) :
+    c.promulgatedAt.tick ≤ t.tick := by
+  cases force with
+  | universalImmediate _ _ _ => exact Nat.le_refl _
+  | universalSpecial _ _ _ _ _ order => exact order
+  | universalDefault _ _ _ _ _ => exact c.threeMonthsLater
+  | particularSpecial _ _ particular _ _ _ => rw [reach] at particular; cases particular
+  | particularDefault _ particular _ _ => rw [reach] at particular; cases particular
+
 theorem default_particular_law_waits_one_calendar_month
     (c : Canon8Case)
     (promulgated : PromulgatedByCanon8 c)
@@ -102,15 +120,26 @@ theorem default_particular_law_waits_one_calendar_month
     ForceBeginsByCanon8 c (c.oneMonthAfter c.promulgationDate) :=
   .particularDefault promulgated particular survey none
 
+theorem particular_force_cannot_precede_promulgation
+    (c : Canon8Case) (t : Instant) (reach : c.reach = .particular)
+    (force : ForceBeginsByCanon8 c t) :
+    c.promulgatedAt.tick ≤ t.tick := by
+  cases force with
+  | universalImmediate _ universal _ => rw [reach] at universal; cases universal
+  | universalSpecial _ _ universal _ _ _ => rw [reach] at universal; cases universal
+  | universalDefault _ universal _ _ _ => rw [reach] at universal; cases universal
+  | particularSpecial _ _ _ _ _ order => exact order
+  | particularDefault _ _ _ _ => exact c.oneMonthLater
+
 theorem unpublished_version_has_no_canon8_force_route
     (c : Canon8Case) (notPromulgated : ¬ PromulgatedByCanon8 c)
     (t : Instant) : ¬ InForceByCanon8 c t := by
   intro ⟨_, began, _⟩
   cases began with
   | universalImmediate p _ _ => exact notPromulgated p
-  | universalSpecial _ p _ _ _ => exact notPromulgated p
+  | universalSpecial _ p _ _ _ _ => exact notPromulgated p
   | universalDefault p _ _ _ _ => exact notPromulgated p
-  | particularSpecial _ p _ _ _ => exact notPromulgated p
+  | particularSpecial _ p _ _ _ _ => exact notPromulgated p
   | particularDefault p _ _ _ => exact notPromulgated p
 
 theorem force_persists_after_start (c : Canon8Case)

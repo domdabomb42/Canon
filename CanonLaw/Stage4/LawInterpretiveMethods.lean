@@ -69,6 +69,9 @@ structure LacunaCase where
   expressParticularLaw : VersionId → String → Prop
   penal : String → Prop
   similarLaws : List VersionId
+  relevantSimilarLaw : VersionId → String → Prop
+  completeSimilarLawList : ∀ law,
+    relevantSimilarLaw law matter ↔ law ∈ similarLaws
   consideredSimilarLaw : String → VersionId → Prop
   consideredGeneralPrinciples : String → Prop
   appliedCanonicalEquity : String → Prop
@@ -103,5 +106,13 @@ theorem omitted_similar_law_violates_canon19_method
     (omitted : ¬ c.consideredSimilarLaw c.proposedResolution law) :
     ¬ ResolutionMethodByCanon19 c :=
   fun method => omitted (method.2.1 law similar)
+
+theorem omitted_relevant_similar_law_violates_canon19_method
+    (c : LacunaCase) (law : VersionId)
+    (relevant : c.relevantSimilarLaw law c.matter)
+    (omitted : ¬ c.consideredSimilarLaw c.proposedResolution law) :
+    ¬ ResolutionMethodByCanon19 c :=
+  omitted_similar_law_violates_canon19_method c law
+    ((c.completeSimilarLawList law).1 relevant) omitted
 
 end CanonLaw.Stage4.LawInterpretiveMethods

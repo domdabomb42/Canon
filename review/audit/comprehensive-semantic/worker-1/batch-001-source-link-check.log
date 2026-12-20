@@ -1,0 +1,1011 @@
+CanonLaw.BookI.Canon1.concerns {Church : Type} (latin church : Church) : Prop
+'CanonLaw.BookI.Canon1.concerns' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.IntactByCanon4 (reading : CanonLaw.BookI.Canon4.Reading)
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) (outcome : Option CanonLaw.BookI.Canon4.Title) :
+  Prop
+'CanonLaw.Stage4.AcquiredRightsTransition.IntactByCanon4' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.NoExpressRevocation
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) : Prop
+'CanonLaw.Stage4.AcquiredRightsTransition.NoExpressRevocation' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.PrivilegeRoute
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) : Prop
+'CanonLaw.Stage4.AcquiredRightsTransition.PrivilegeRoute' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4 (reading : CanonLaw.BookI.Canon4.Reading)
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) : Prop
+'CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.RightRoute (reading : CanonLaw.BookI.Canon4.Reading)
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) : Prop
+'CanonLaw.Stage4.AcquiredRightsTransition.RightRoute' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase : Type
+'CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.express_revocation_blocks_both_readings
+  (reading : CanonLaw.BookI.Canon4.Reading) (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase)
+  (version : CanonLaw.Ontology.VersionId) (_selected : c.selectedRevocation = some version)
+  (express : c.expressCodeRevocation version c.title) :
+  ¬CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4 reading c
+'CanonLaw.Stage4.AcquiredRightsTransition.express_revocation_blocks_both_readings' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.protected_title_retains_exact_terms (reading : CanonLaw.BookI.Canon4.Reading)
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase) (post : Option CanonLaw.BookI.Canon4.Title)
+  (protection : CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4 reading c)
+  (intact : CanonLaw.Stage4.AcquiredRightsTransition.IntactByCanon4 reading c post) : post = some c.title
+'CanonLaw.Stage4.AcquiredRightsTransition.protected_title_retains_exact_terms' does not depend on any axioms
+CanonLaw.Stage4.AcquiredRightsTransition.shared_conditions_protection_implies_independent_protection
+  (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase)
+  (protection :
+    CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4 CanonLaw.BookI.Canon4.Reading.sharedConditions c) :
+  CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4 CanonLaw.BookI.Canon4.Reading.independentRights c
+'CanonLaw.Stage4.AcquiredRightsTransition.shared_conditions_protection_implies_independent_protection' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase) : Prop
+'CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase : Type
+'CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3
+  (c : CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation) (person : CanonLaw.Ontology.SubjectId)
+  (matter : String) : Prop
+'CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.InterpretationAppliesByCanon16p2
+  (c : CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.AuthenticInterpretation.InterpretationAppliesByCanon16p2' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.InterpretationKind : Type
+'CanonLaw.Stage4.AuthenticInterpretation.InterpretationKind' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.LawForceByCanon16p2
+  (c : CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation) : Prop
+'CanonLaw.Stage4.AuthenticInterpretation.LawForceByCanon16p2' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation : Type
+'CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.MustPromulgateLawFormInterpretationByCanon16p2
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase) (v : CanonLaw.Ontology.VersionId)
+  (issuedAsLaw : CanonLaw.Ontology.ActId → CanonLaw.Ontology.VersionId → Prop) : Prop
+'CanonLaw.Stage4.AuthenticInterpretation.MustPromulgateLawFormInterpretationByCanon16p2' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.ParticularForm : Type
+'CanonLaw.Stage4.AuthenticInterpretation.ParticularForm' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation : Type
+'CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.authentic_law_form_requires_promulgation
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase) (v : CanonLaw.Ontology.VersionId)
+  (issuedAsLaw : CanonLaw.Ontology.ActId → CanonLaw.Ontology.VersionId → Prop)
+  (authentic : CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1 c)
+  (lawForm : issuedAsLaw c.interpretation v) :
+  CanonLaw.Stage4.AuthenticInterpretation.MustPromulgateLawFormInterpretationByCanon16p2 c v issuedAsLaw
+'CanonLaw.Stage4.AuthenticInterpretation.authentic_law_form_requires_promulgation' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.competent_particular_interpretation_binds_addressed_scope
+  (c : CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation) (person : CanonLaw.Ontology.SubjectId)
+  (matter : String) (competent : c.competentForParticularAct c.base.issuer c.form c.base.interpretation)
+  (addressed : c.addressedTo c.base.interpretation person) (concerns : c.concernsMatter c.base.interpretation matter) :
+  CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3 c person matter
+'CanonLaw.Stage4.AuthenticInterpretation.competent_particular_interpretation_binds_addressed_scope' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.declaration_of_certain_words_applies_to_earlier_law_time
+  (c : CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation)
+  (authentic : CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1 c.base)
+  (certain : c.kind = CanonLaw.Stage4.AuthenticInterpretation.InterpretationKind.declaresCertain)
+  (time : CanonLaw.Ontology.Instant) (original : c.originalAppliesAt c.base.law time) :
+  CanonLaw.Stage4.AuthenticInterpretation.InterpretationAppliesByCanon16p2 c time
+'CanonLaw.Stage4.AuthenticInterpretation.declaration_of_certain_words_applies_to_earlier_law_time' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.entrusted_interpreter_issues_authentic_interpretation
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase) (legislator : CanonLaw.Ontology.SubjectId)
+  (authority : c.legislatorOf legislator c.law) (entrusted : c.entrustedBy legislator c.issuer c.law) :
+  CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1 c
+'CanonLaw.Stage4.AuthenticInterpretation.entrusted_interpreter_issues_authentic_interpretation' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.interpreter_without_legislative_or_entrusted_power_is_not_authentic
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase)
+  (notLegislator : ¬c.legislatorOf c.issuer c.law)
+  (noEntrustment :
+    ∀ (legislator : CanonLaw.Ontology.SubjectId),
+      c.legislatorOf legislator c.law → ¬c.entrustedBy legislator c.issuer c.law) :
+  ¬CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1 c
+'CanonLaw.Stage4.AuthenticInterpretation.interpreter_without_legislative_or_entrusted_power_is_not_authentic' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.legislator_issues_authentic_interpretation
+  (c : CanonLaw.Stage4.AuthenticInterpretation.AuthenticInterpretationCase)
+  (legislator : c.legislatorOf c.issuer c.law) : CanonLaw.Stage4.AuthenticInterpretation.AuthenticByCanon16p1 c
+'CanonLaw.Stage4.AuthenticInterpretation.legislator_issues_authentic_interpretation' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_cannot_affect_unaddressed_matter
+  (c : CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation) (person : CanonLaw.Ontology.SubjectId)
+  (matter : String) (unaddressed : ¬c.concernsMatter c.base.interpretation matter) :
+  ¬CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3 c person matter
+'CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_cannot_affect_unaddressed_matter' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_has_no_general_personal_scope
+  (c : CanonLaw.Stage4.AuthenticInterpretation.ParticularInterpretation) (person : CanonLaw.Ontology.SubjectId)
+  (matter : String) (bound : CanonLaw.Stage4.AuthenticInterpretation.BindsByCanon16p3 c person matter) :
+  c.addressedTo c.base.interpretation person ∧ c.concernsMatter c.base.interpretation matter
+'CanonLaw.Stage4.AuthenticInterpretation.particular_interpretation_has_no_general_personal_scope' does not depend on any axioms
+CanonLaw.Stage4.AuthenticInterpretation.restrictive_reading_does_not_apply_before_promulgation
+  (c : CanonLaw.Stage4.AuthenticInterpretation.LawFormInterpretation)
+  (restrictive : c.kind = CanonLaw.Stage4.AuthenticInterpretation.InterpretationKind.restricts)
+  (time : CanonLaw.Ontology.Instant) (earlier : time.tick < c.promulgatedAt.tick) :
+  ¬CanonLaw.Stage4.AuthenticInterpretation.InterpretationAppliesByCanon16p2 c time
+'CanonLaw.Stage4.AuthenticInterpretation.restrictive_reading_does_not_apply_before_promulgation' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.CanonScopeCase : Type
+'CanonLaw.Stage4.CodeScope.CanonScopeCase' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.RegardedByCodeByCanon1 (c : CanonLaw.Stage4.CodeScope.CanonScopeCase) : Prop
+'CanonLaw.Stage4.CodeScope.RegardedByCodeByCanon1' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.WithinCodeAndPersonalScope (c : CanonLaw.Stage4.CodeScope.CanonScopeCase)
+  (personal : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) : Prop
+'CanonLaw.Stage4.CodeScope.WithinCodeAndPersonalScope' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.canon11_personal_scope_does_not_override_canon1_other_church
+  (c : CanonLaw.Stage4.CodeScope.CanonScopeCase)
+  (personal : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (other : c.church ≠ c.latinChurch) :
+  ¬CanonLaw.Stage4.CodeScope.WithinCodeAndPersonalScope c personal
+'CanonLaw.Stage4.CodeScope.canon11_personal_scope_does_not_override_canon1_other_church' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.latin_church_is_within_canon1_scope (c : CanonLaw.Stage4.CodeScope.CanonScopeCase)
+  (latin : c.church = c.latinChurch) : CanonLaw.Stage4.CodeScope.RegardedByCodeByCanon1 c
+'CanonLaw.Stage4.CodeScope.latin_church_is_within_canon1_scope' does not depend on any axioms
+CanonLaw.Stage4.CodeScope.other_church_is_outside_canon1_scope (c : CanonLaw.Stage4.CodeScope.CanonScopeCase)
+  (other : c.church ≠ c.latinChurch) : ¬CanonLaw.Stage4.CodeScope.RegardedByCodeByCanon1 c
+'CanonLaw.Stage4.CodeScope.other_church_is_outside_canon1_scope' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) : Prop
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.apostolicPenal {c : CanonLaw.Stage4.CodeTransition.AbrogationCase} :
+  CanonLaw.Stage4.CodeTransition.ApostolicPenalByCanon6n3 c → CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.apostolicPenal' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.code1917 {c : CanonLaw.Stage4.CodeTransition.AbrogationCase} :
+  c.isCode1917 c.oldLaw → c.identifiesCode1917 c.oldLaw → CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.code1917' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryParticular
+  {c : CanonLaw.Stage4.CodeTransition.AbrogationCase} :
+  CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2 c → CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryParticular' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryUniversal
+  {c : CanonLaw.Stage4.CodeTransition.AbrogationCase} :
+  c.universalLaw c.oldVersion →
+    c.contraryToCode c.oldVersion c.code1983 → CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryUniversal' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.universalDisciplinary
+  {c : CanonLaw.Stage4.CodeTransition.AbrogationCase} :
+  c.universalLaw c.oldVersion →
+    c.universalDisciplinary c.oldVersion →
+      c.completelyReordersMatter c.code1983 c.oldVersion → CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.universalDisciplinary' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.AbrogationCase : Type
+'CanonLaw.Stage4.CodeTransition.AbrogationCase' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.ApostolicPenalByCanon6n3 (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) : Prop
+'CanonLaw.Stage4.CodeTransition.ApostolicPenalByCanon6n3' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2 (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) : Prop
+'CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.CustomTransitionCase : Type
+'CanonLaw.Stage4.CodeTransition.CustomTransitionCase' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.HasExpressExceptionByCanon5p1 (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) :
+  Prop
+'CanonLaw.Stage4.CodeTransition.HasExpressExceptionByCanon5p1' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.NoRevivalByCanon5p1 (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) : Prop
+'CanonLaw.Stage4.CodeTransition.NoRevivalByCanon5p1' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.PreservedByCanon5p2 (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) : Prop
+'CanonLaw.Stage4.CodeTransition.PreservedByCanon5p2' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.SuppressedByCanon5p1 (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) : Prop
+'CanonLaw.Stage4.CodeTransition.SuppressedByCanon5p1' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.TolerableContraryCustomByCanon5p1
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) : Prop
+'CanonLaw.Stage4.CodeTransition.TolerableContraryCustomByCanon5p1' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.TraditionAssessmentCase : Type
+'CanonLaw.Stage4.CodeTransition.TraditionAssessmentCase' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.TraditionDutyByCanon6p2 (c : CanonLaw.Stage4.CodeTransition.TraditionAssessmentCase) :
+  Prop
+'CanonLaw.Stage4.CodeTransition.TraditionDutyByCanon6p2' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.any_express_exception_blocks_particular_abrogation
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (exception : CanonLaw.Ontology.VersionId)
+  (excepted : c.expresslyExceptsParticular exception c.oldVersion) :
+  ¬CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2 c
+'CanonLaw.Stage4.CodeTransition.any_express_exception_blocks_particular_abrogation' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.apostolic_penal_law_not_contained_in_code_is_abrogated
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase)
+  (penal : CanonLaw.Stage4.CodeTransition.ApostolicPenalByCanon6n3 c) :
+  CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.apostolic_penal_law_not_contained_in_code_is_abrogated' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.centenary_custom_needs_ordinary_judgment_for_tolerance
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) (_noExpress : c.selectedException = none)
+  (noJudgment : ¬c.judgesCannotRemoveDueToCircumstances c.ordinary c.custom) :
+  ¬CanonLaw.Stage4.CodeTransition.TolerableContraryCustomByCanon5p1 c
+'CanonLaw.Stage4.CodeTransition.centenary_custom_needs_ordinary_judgment_for_tolerance' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.contained_penal_law_avoids_canon6_penal_abrogation_route
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (contained : c.containedInCode c.oldVersion c.code1983) :
+  ¬CanonLaw.Stage4.CodeTransition.ApostolicPenalByCanon6n3 c
+'CanonLaw.Stage4.CodeTransition.contained_penal_law_avoids_canon6_penal_abrogation_route' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.contrary_custom_cannot_use_beyond_law_preservation
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase)
+  (contrary : c.relation = CanonLaw.Stage4.CodeTransition.CustomRelation.contrary) :
+  ¬CanonLaw.Stage4.CodeTransition.PreservedByCanon5p2 c
+'CanonLaw.Stage4.CodeTransition.contrary_custom_cannot_use_beyond_law_preservation' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.contrary_particular_law_without_identified_exception_is_abrogated
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase)
+  (particular : CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2 c) :
+  CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.contrary_particular_law_without_identified_exception_is_abrogated' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.contrary_universal_law_is_abrogated_at_transition
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (universal : c.universalLaw c.oldVersion)
+  (contrary : c.contraryToCode c.oldVersion c.code1983) : CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.contrary_universal_law_is_abrogated_at_transition' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.express_exception_prevents_residual_suppression
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) (notReprobated : ¬c.expresslyReprobated c.code c.custom)
+  (excepted : CanonLaw.Stage4.CodeTransition.HasExpressExceptionByCanon5p1 c) :
+  ¬CanonLaw.Stage4.CodeTransition.SuppressedByCanon5p1 c
+'CanonLaw.Stage4.CodeTransition.express_exception_prevents_residual_suppression' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.express_reprobation_suppresses_and_bars_revival
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase)
+  (contrary : c.relation = CanonLaw.Stage4.CodeTransition.CustomRelation.contrary)
+  (reprobated : c.expresslyReprobated c.code c.custom) :
+  CanonLaw.Stage4.CodeTransition.SuppressedByCanon5p1 c ∧ CanonLaw.Stage4.CodeTransition.NoRevivalByCanon5p1 c
+'CanonLaw.Stage4.CodeTransition.express_reprobation_suppresses_and_bars_revival' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.expressly_excepted_particular_law_avoids_canon6_contrary_route
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (exception : CanonLaw.Ontology.VersionId)
+  (_selected : c.exceptionProvision = some exception) (excepted : c.expresslyExceptsParticular exception c.oldVersion) :
+  ¬CanonLaw.Stage4.CodeTransition.ContraryParticularByCanon6n2 c
+'CanonLaw.Stage4.CodeTransition.expressly_excepted_particular_law_avoids_canon6_contrary_route' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.original_1917_code_is_abrogated_at_transition
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (kind : c.isCode1917 c.oldLaw)
+  (identity : c.identifiesCode1917 c.oldLaw) : CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.original_1917_code_is_abrogated_at_transition' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.prior_beyond_law_custom_is_preserved
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase)
+  (beyond : c.relation = CanonLaw.Stage4.CodeTransition.CustomRelation.beyondLaw) :
+  CanonLaw.Stage4.CodeTransition.PreservedByCanon5p2 c
+'CanonLaw.Stage4.CodeTransition.prior_beyond_law_custom_is_preserved' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.repeated_former_law_requires_relevant_tradition_in_assessment
+  (c : CanonLaw.Stage4.CodeTransition.TraditionAssessmentCase) (repeats : c.repeatsFormerLaw c.canon c.formerLaw)
+  (relevant : c.traditionRelevantTo c.canonicalTradition c.formerLaw)
+  (compliant : CanonLaw.Stage4.CodeTransition.TraditionDutyByCanon6p2 c) :
+  c.considersTradition c.assessment c.canonicalTradition
+'CanonLaw.Stage4.CodeTransition.repeated_former_law_requires_relevant_tradition_in_assessment' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.reprobated_custom_cannot_be_tolerated
+  (c : CanonLaw.Stage4.CodeTransition.CustomTransitionCase) (reprobated : c.expresslyReprobated c.code c.custom) :
+  ¬CanonLaw.Stage4.CodeTransition.TolerableContraryCustomByCanon5p1 c
+'CanonLaw.Stage4.CodeTransition.reprobated_custom_cannot_be_tolerated' does not depend on any axioms
+CanonLaw.Stage4.CodeTransition.wholly_reordered_universal_disciplinary_law_is_abrogated
+  (c : CanonLaw.Stage4.CodeTransition.AbrogationCase) (universal : c.universalLaw c.oldVersion)
+  (disciplinary : c.universalDisciplinary c.oldVersion)
+  (reordered : c.completelyReordersMatter c.code1983 c.oldVersion) :
+  CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1 c
+'CanonLaw.Stage4.CodeTransition.wholly_reordered_universal_disciplinary_law_is_abrogated' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.BestInterpreterReading : Type
+'CanonLaw.Stage4.CustomAsInterpreter.BestInterpreterReading' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase : Type 1
+'CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.InterpretiveRoleByCanon27
+  (c : CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase) : Prop
+'CanonLaw.Stage4.CustomAsInterpreter.InterpretiveRoleByCanon27' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.MustConsiderCustomByCanon27
+  (c : CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase) : Prop
+'CanonLaw.Stage4.CustomAsInterpreter.MustConsiderCustomByCanon27' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.PreferCustomReadingByCanon27
+  (c : CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase) : Prop
+'CanonLaw.Stage4.CustomAsInterpreter.PreferCustomReadingByCanon27' does not depend on any axioms
+CanonLaw.Stage4.CustomAsInterpreter.evidentiary_reading_requires_consideration_without_preference
+  (c : CanonLaw.Stage4.CustomAsInterpreter.CustomInterpretationCase)
+  (evidentiary : c.selection = CanonLaw.Stage4.CustomAsInterpreter.BestInterpreterReading.evidentiary)
+  (qualified : CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c.custom) :
+  CanonLaw.Stage4.CustomAsInterpreter.MustConsiderCustomByCanon27 c ∧
+    ¬CanonLaw.Stage4.CustomAsInterpreter.PreferCustomReadingByCanon27 c
+'CanonLaw.Stage4.CustomAsInterpreter.evidentiary_reading_requires_consideration_without_preference' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.ApprovedByCanon23 (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.ApprovedByCanon23' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.DurationOrApprovalByCanon26 (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.DurationOrApprovalByCanon26' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.FormationCase : Type
+'CanonLaw.Stage4.CustomFormation.FormationCase' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.FormationCase.intendsToIntroduceLaw
+  (self : CanonLaw.Stage4.CustomFormation.FormationCase) :
+  CanonLaw.Ontology.InstitutionId → CanonLaw.Stage4.CodeTransition.CustomId → CanonLaw.Ontology.Interval → Prop
+'CanonLaw.Stage4.CustomFormation.FormationCase.intendsToIntroduceLaw' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.FormationCase.introducedByFaithful
+  (self : CanonLaw.Stage4.CustomFormation.FormationCase) :
+  CanonLaw.Stage4.CodeTransition.CustomId → CanonLaw.Ontology.InstitutionId → Prop
+'CanonLaw.Stage4.CustomFormation.FormationCase.introducedByFaithful' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.FutureCustomAllowedByCanon26 (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.FutureCustomAllowedByCanon26' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.LegitimatelyObservedThirtyYearsByCanon26
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.LegitimatelyObservedThirtyYearsByCanon26' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.ReasonableByCanon24p2 (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.ReasonableByCanon24p2' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.ThirtyContinuousCompleteYears (c : CanonLaw.Stage4.CustomFormation.FormationCase) : Prop
+'CanonLaw.Stage4.CustomFormation.ThirtyContinuousCompleteYears' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.any_express_reprobation_blocks_nonconforming_custom_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (law : CanonLaw.Ontology.VersionId)
+  (nonconforming : c.relation ≠ CanonLaw.Stage4.CustomFormation.RelationToLaw.conforming)
+  (reprobated : c.expresslyReprobated law c.custom) : ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.any_express_reprobation_blocks_nonconforming_custom_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.beyond_law_custom_does_not_need_ancient_prohibition_exception
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase)
+  (beyond : c.relation = CanonLaw.Stage4.CustomFormation.RelationToLaw.beyondLaw) :
+  CanonLaw.Stage4.CustomFormation.FutureCustomAllowedByCanon26 c
+'CanonLaw.Stage4.CustomFormation.beyond_law_custom_does_not_need_ancient_prohibition_exception' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.custom_not_introduced_by_faithful_lacks_canon25_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (notIntroduced : ¬c.introducedByFaithful c.custom c.community) :
+  ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.custom_not_introduced_by_faithful_lacks_canon25_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.custom_without_law_receiving_community_lacks_canon25_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (notCapable : ¬c.capableOfReceivingLaw c.community) :
+  ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.custom_without_law_receiving_community_lacks_canon25_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.custom_without_legal_intent_lacks_canon25_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase)
+  (notIntent : ¬c.intendsToIntroduceLaw c.community c.custom c.observation) :
+  ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.custom_without_legal_intent_lacks_canon25_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_approval
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (notApproved : ¬c.specificallyApproves c.legislator c.custom)
+  (notElapsed : ¬CanonLaw.Stage4.CustomFormation.ThirtyContinuousCompleteYears c) :
+  ¬CanonLaw.Stage4.CustomFormation.ApprovedByCanon23 c
+'CanonLaw.Stage4.CustomFormation.custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_approval' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.divine_law_conflict_blocks_custom_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (conflict : c.contraryToDivineLaw c.custom) :
+  ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.divine_law_conflict_blocks_custom_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.express_reprobation_blocks_contrary_custom_force
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase)
+  (contrary : c.relation = CanonLaw.Stage4.CustomFormation.RelationToLaw.contrary)
+  (reprobated : c.expresslyReprobated c.law c.custom) : ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.express_reprobation_blocks_contrary_custom_force' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.no_canon23_approval_blocks_qualified_custom
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase)
+  (notApproved : ¬CanonLaw.Stage4.CustomFormation.ApprovedByCanon23 c) :
+  ¬CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c
+'CanonLaw.Stage4.CustomFormation.no_canon23_approval_blocks_qualified_custom' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.prohibitory_clause_requires_ancient_custom
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (prohibited : c.prohibitsFutureCustoms c.law)
+  (qualified : CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c)
+  (contrary : c.relation = CanonLaw.Stage4.CustomFormation.RelationToLaw.contrary) :
+  c.centenary c.custom ∨ c.immemorial c.custom
+'CanonLaw.Stage4.CustomFormation.prohibitory_clause_requires_ancient_custom' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.qualified_custom_requires_intent_in_observation_period
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase)
+  (qualified : CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c) :
+  c.intendsToIntroduceLaw c.community c.custom c.observation
+'CanonLaw.Stage4.CustomFormation.qualified_custom_requires_intent_in_observation_period' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.thirty_year_route_requires_completed_period
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (noApproval : ¬c.specificallyApproves c.legislator c.custom)
+  (qualified : CanonLaw.Stage4.CustomFormation.QualifiedCustomByCanons23to26 c)
+  (contrary : c.relation = CanonLaw.Stage4.CustomFormation.RelationToLaw.contrary) :
+  CanonLaw.Stage4.CustomFormation.ThirtyContinuousCompleteYears c
+'CanonLaw.Stage4.CustomFormation.thirty_year_route_requires_completed_period' does not depend on any axioms
+CanonLaw.Stage4.CustomFormation.unlawful_observation_without_approval_lacks_canon26_route
+  (c : CanonLaw.Stage4.CustomFormation.FormationCase) (noApproval : ¬c.specificallyApproves c.legislator c.custom)
+  (notLegitimate : ¬c.legitimatelyObserved c.custom c.community c.observation) :
+  ¬CanonLaw.Stage4.CustomFormation.DurationOrApprovalByCanon26 c
+'CanonLaw.Stage4.CustomFormation.unlawful_observation_without_approval_lacks_canon26_route' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.CustomRevocationCase : Type
+'CanonLaw.Stage4.CustomRevocation.CustomRevocationCase' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.LawExceptionByCanon28 (c : CanonLaw.Stage4.CustomRevocation.CustomRevocationCase) :
+  Prop
+'CanonLaw.Stage4.CustomRevocation.LawExceptionByCanon28' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.RevokedByCanon28 (c : CanonLaw.Stage4.CustomRevocation.CustomRevocationCase) : Prop
+'CanonLaw.Stage4.CustomRevocation.RevokedByCanon28' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.custom_or_law_without_force_cannot_revoke
+  (c : CanonLaw.Stage4.CustomRevocation.CustomRevocationCase)
+  (noCustomForce : ¬c.laterCustomInForce c.laterCustom c.operativeAt)
+  (noLawForce : ¬c.laterLawInForce c.laterLaw c.operativeAt) : ¬CanonLaw.Stage4.CustomRevocation.RevokedByCanon28 c
+'CanonLaw.Stage4.CustomRevocation.custom_or_law_without_force_cannot_revoke' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.universal_law_without_mention_does_not_revoke_particular_custom
+  (c : CanonLaw.Stage4.CustomRevocation.CustomRevocationCase) (universal : c.lawUniversal c.laterLaw)
+  (particular : c.targetReach = CanonLaw.Stage4.CodeTransition.CustomReach.particular)
+  (unmentioned : ¬c.expresslyMentions c.laterLaw c.target) : CanonLaw.Stage4.CustomRevocation.LawExceptionByCanon28 c
+'CanonLaw.Stage4.CustomRevocation.universal_law_without_mention_does_not_revoke_particular_custom' does not depend on any axioms
+CanonLaw.Stage4.CustomRevocation.unmentioned_centenary_custom_blocks_law_route
+  (c : CanonLaw.Stage4.CustomRevocation.CustomRevocationCase) (centenary : c.centenary c.target)
+  (unmentioned : ¬c.expresslyMentions c.laterLaw c.target) : CanonLaw.Stage4.CustomRevocation.LawExceptionByCanon28 c
+'CanonLaw.Stage4.CustomRevocation.unmentioned_centenary_custom_blocks_law_route' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.DoesNotObligeByCanon14 (c : CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase) : Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.DoesNotObligeByCanon14' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase : Type
+'CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase) : Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.ExpressExceptionByCanon15p1
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase) : Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.ExpressExceptionByCanon15p1' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase : Type
+'CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase : Type
+'CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject : Type
+'CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.MayDispenseInFactDoubtByCanon14 (c : CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase) :
+  Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.MayDispenseInFactDoubtByCanon14' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceByCanon15p2 (c : CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase) :
+  Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceByCanon15p2' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceOrErrorByCanon15p2
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase) : Prop
+'CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceOrErrorByCanon15p2' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.error_does_not_defeat_effect_without_express_exception
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase)
+  (objectLaw : c.ignorance.object = CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject.law)
+  (_mistaken : c.ignorance.mistaken c.ignorance.law c.ignorance.person c.ignorance.object c.ignorance.atTime)
+  (effect : c.ignorance.lawHasEffect c.ignorance.law c.ignorance.person) (survey : c.ignorance.exceptionSurveyComplete)
+  (noException : ¬CanonLaw.Stage4.DoubtAndIgnorance.ExpressExceptionByCanon15p1 c) :
+  CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1 c
+'CanonLaw.Stage4.DoubtAndIgnorance.error_does_not_defeat_effect_without_express_exception' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.express_knowledge_exception_blocks_canon15p1_default
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase) (v : CanonLaw.Ontology.VersionId)
+  (express : c.ignorance.expresslyMakesKnowledgeRelevant v c.ignorance.law) :
+  ¬CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1 c
+'CanonLaw.Stage4.DoubtAndIgnorance.express_knowledge_exception_blocks_canon15p1_default' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.ignorance_does_not_defeat_effect_without_express_exception
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.InvalidityIgnoranceCase)
+  (objectLaw : c.ignorance.object = CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject.law)
+  (_ignorant : c.ignorance.ignorant c.ignorance.law c.ignorance.person c.ignorance.object c.ignorance.atTime)
+  (effect : c.ignorance.lawHasEffect c.ignorance.law c.ignorance.person) (survey : c.ignorance.exceptionSurveyComplete)
+  (noException : ¬CanonLaw.Stage4.DoubtAndIgnorance.ExpressExceptionByCanon15p1 c) :
+  CanonLaw.Stage4.DoubtAndIgnorance.EffectUnaffectedByIgnoranceByCanon15p1 c
+'CanonLaw.Stage4.DoubtAndIgnorance.ignorance_does_not_defeat_effect_without_express_exception' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.ignorance_of_own_fact_is_not_presumed
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase)
+  (own : c.object = CanonLaw.Stage4.DoubtAndIgnorance.KnowledgeObject.ownFact) :
+  ¬CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceByCanon15p2 c
+'CanonLaw.Stage4.DoubtAndIgnorance.ignorance_of_own_fact_is_not_presumed' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.law_doubt_prevents_obligation_even_for_express_invalidating_law
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase)
+  (classification : CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification) (_sameLaw : classification.law = c.law)
+  (_invalidating : CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10 classification)
+  (doubt : c.doubtOfLaw c.law c.matter) : CanonLaw.Stage4.DoubtAndIgnorance.DoesNotObligeByCanon14 c
+'CanonLaw.Stage4.DoubtAndIgnorance.law_doubt_prevents_obligation_even_for_express_invalidating_law' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.proven_knowledge_rebuts_other_fact_presumption
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.IgnoranceCase) (proved : c.contraryKnowledgeProved c.law c.person c.object) :
+  ¬CanonLaw.Stage4.DoubtAndIgnorance.PresumedIgnoranceByCanon15p2 c
+'CanonLaw.Stage4.DoubtAndIgnorance.proven_knowledge_rebuts_other_fact_presumption' does not depend on any axioms
+CanonLaw.Stage4.DoubtAndIgnorance.reserved_fact_doubt_needs_usual_grant
+  (c : CanonLaw.Stage4.DoubtAndIgnorance.DoubtCase) (authority : CanonLaw.Ontology.SubjectId)
+  (selected : c.reservedTo = some authority)
+  (may : CanonLaw.Stage4.DoubtAndIgnorance.MayDispenseInFactDoubtByCanon14 c) : c.usuallyGrants authority c.law c.matter
+'CanonLaw.Stage4.DoubtAndIgnorance.reserved_fact_doubt_needs_usual_grant' does not depend on any axioms
+CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10
+  (c : CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification) : Prop
+'CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10' does not depend on any axioms
+CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification : Type
+'CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification' does not depend on any axioms
+CanonLaw.Stage4.ExpressInvalidity.express_nullity_is_a_canon10_invalidating_route
+  (c : CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification)
+  (express : c.expresslyMakesActNull c.law c.targetAct) : CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10 c
+'CanonLaw.Stage4.ExpressInvalidity.express_nullity_is_a_canon10_invalidating_route' does not depend on any axioms
+CanonLaw.Stage4.ExpressInvalidity.nonexpress_law_has_neither_canon10_classification
+  (c : CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification)
+  (noNullity : ¬c.expresslyMakesActNull c.law c.targetAct)
+  (noDisqualification : ¬c.expresslyDisqualifiesPerson c.law c.targetPerson) :
+  ¬CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10 c
+'CanonLaw.Stage4.ExpressInvalidity.nonexpress_law_has_neither_canon10_classification' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30.expressExecutiveGrant
+  {c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase} (grant : CanonLaw.Ontology.VersionId)
+  (grantor : CanonLaw.Ontology.SubjectId) :
+  c.hasOnlyExecutivePower c.issuer →
+    c.grantIssuedBy grant grantor →
+      c.legislatorFor grantor c.community c.decree.id →
+        c.expresslyGrantsInParticularCase grant c.issuer c.decree.id →
+          c.grantAccordingToLaw grant c.decree.id →
+            c.conditionsInGrantObserved grant c.decree.id →
+              CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30 c
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30.expressExecutiveGrant' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization : Type
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase : Type
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryPurpose : Type
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryPurpose' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.ForceBeginsByCanon31p2
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.ForceBeginsByCanon31p2' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.LawProperByCanon29
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.LawProperByCanon29' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase : Type
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.MayIssueExecutoryDecreeByCanon31p1
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.MayIssueExecutoryDecreeByCanon31p1' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.MustFollowCanon8ByCanon31p2
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization)
+  (issued : CanonLaw.Ontology.ActId → Prop) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.MustFollowCanon8ByCanon31p2' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.ObligedByCanon32
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (person : CanonLaw.Ontology.SubjectId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.ObligedByCanon32' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.canon29_proper_legislative_decree_requires_community_capable_of_receiving_law
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase)
+  (proper : CanonLaw.Stage4.GeneralDecreesAndInstructions.LawProperByCanon29 c) : c.canReceiveLaw c.community
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.canon29_proper_legislative_decree_requires_community_capable_of_receiving_law' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.decree_binds_only_person_bound_by_parent_law
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (person : CanonLaw.Ontology.SubjectId)
+  (time : CanonLaw.Ontology.Instant) (notBound : ¬c.bindsUnderLaw c.law person time) :
+  ¬CanonLaw.Stage4.GeneralDecreesAndInstructions.ObligedByCanon32 c person time
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.decree_binds_only_person_bound_by_parent_law' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_grant_requires_observed_conditions
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase)
+  (executiveOnly : c.hasOnlyExecutivePower c.issuer)
+  (law : CanonLaw.Stage4.GeneralDecreesAndInstructions.LawProperByCanon29 c) :
+  ∃ grant grantor,
+    c.grantIssuedBy grant grantor ∧
+      c.legislatorFor grantor c.community c.decree.id ∧
+        c.expresslyGrantsInParticularCase grant c.issuer c.decree.id ∧
+          c.grantAccordingToLaw grant c.decree.id ∧ c.conditionsInGrantObserved grant c.decree.id
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_grant_requires_observed_conditions' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_power_within_competence_can_issue_executory_decree
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (power : c.executivePower c.issuer)
+  (competence : c.withinCompetence c.issuer c.decree.id) :
+  CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1 c
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_power_within_competence_can_issue_executory_decree' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_without_express_grant_cannot_issue_canon29_law
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.LegislativeDecreeCase)
+  (executiveOnly : c.hasOnlyExecutivePower c.issuer)
+  (noGrant : ∀ (grant : CanonLaw.Ontology.VersionId), ¬c.expresslyGrantsInParticularCase grant c.issuer c.decree.id) :
+  ¬CanonLaw.Stage4.GeneralDecreesAndInstructions.LawProperByCanon29 c
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.executive_without_express_grant_cannot_issue_canon29_law' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.issued_executory_decree_requires_canon8
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeAuthorization)
+  (issued : CanonLaw.Ontology.ActId → Prop)
+  (permission : CanonLaw.Stage4.GeneralDecreesAndInstructions.MayIssueExecutoryDecreeByCanon31p1 c)
+  (actualIssue : issued c.decree) : CanonLaw.Stage4.GeneralDecreesAndInstructions.MustFollowCanon8ByCanon31p2 c issued
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.issued_executory_decree_requires_canon8' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.nonoperative_decree_does_not_bind_by_canon32
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (person : CanonLaw.Ontology.SubjectId)
+  (time : CanonLaw.Ontology.Instant) (nonoperative : ¬c.decreeOperativeAt c.decree.id time) :
+  ¬CanonLaw.Stage4.GeneralDecreesAndInstructions.ObligedByCanon32 c person time
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.nonoperative_decree_does_not_bind_by_canon32' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.outside_competence_blocks_executory_decree_issuance
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase)
+  (outside : ¬c.withinCompetence c.issuer c.decree.id) :
+  ¬CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1 c
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.outside_competence_blocks_executory_decree_issuance' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.promulgated_executory_decree_begins_with_canon8_term
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (t : CanonLaw.Ontology.Instant)
+  (competence : CanonLaw.Stage4.GeneralDecreesAndInstructions.IssuableByCanon31p1 c)
+  (term : CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c.promulgation t) :
+  CanonLaw.Stage4.GeneralDecreesAndInstructions.ForceBeginsByCanon31p2 c t
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.promulgated_executory_decree_begins_with_canon8_term' does not depend on any axioms
+CanonLaw.Stage4.GeneralDecreesAndInstructions.unpromulgated_executory_decree_has_no_canon31_force
+  (c : CanonLaw.Stage4.GeneralDecreesAndInstructions.ExecutoryDecreeCase) (t : CanonLaw.Ontology.Instant)
+  (unpromulgated : ¬CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c.promulgation) :
+  ¬CanonLaw.Stage4.GeneralDecreesAndInstructions.ForceBeginsByCanon31p2 c t
+'CanonLaw.Stage4.GeneralDecreesAndInstructions.unpromulgated_executory_decree_has_no_canon31_force' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case : Type
+'CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.Canon18Case : Type
+'CanonLaw.Stage4.LawInterpretiveMethods.Canon18Case' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.InterpretedByCanon17 (c : CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case) :
+  Prop
+'CanonLaw.Stage4.LawInterpretiveMethods.InterpretedByCanon17' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.LacunaByCanon19 (c : CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase) : Prop
+'CanonLaw.Stage4.LawInterpretiveMethods.LacunaByCanon19' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase : Type
+'CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase) : Prop
+'CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.StrictByCanon18 (c : CanonLaw.Stage4.LawInterpretiveMethods.Canon18Case) : Prop
+'CanonLaw.Stage4.LawInterpretiveMethods.StrictByCanon18' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.law_restricting_free_exercise_of_rights_is_strict
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.Canon18Case) (restriction : c.restrictsFreeExerciseOfRights c.law) :
+  CanonLaw.Stage4.LawInterpretiveMethods.StrictByCanon18 c
+'CanonLaw.Stage4.LawInterpretiveMethods.law_restricting_free_exercise_of_rights_is_strict' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.obscure_reading_must_consult_each_identified_parallel
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case) (obscure : c.doubtfulOrObscure c.law c.reading)
+  (method : CanonLaw.Stage4.LawInterpretiveMethods.InterpretedByCanon17 c) (parallel : CanonLaw.Ontology.VersionId)
+  (relevant : c.relevantParallel c.law parallel) : c.consultedParallel c.reading parallel
+'CanonLaw.Stage4.LawInterpretiveMethods.obscure_reading_must_consult_each_identified_parallel' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.omitted_relevant_similar_law_violates_canon19_method
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase) (law : CanonLaw.Ontology.VersionId)
+  (relevant : c.relevantSimilarLaw law c.matter) (omitted : ¬c.consideredSimilarLaw c.proposedResolution law) :
+  ¬CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19 c
+'CanonLaw.Stage4.LawInterpretiveMethods.omitted_relevant_similar_law_violates_canon19_method' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.omitted_similar_law_violates_canon19_method
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase) (law : CanonLaw.Ontology.VersionId)
+  (similar : law ∈ c.similarLaws) (omitted : ¬c.consideredSimilarLaw c.proposedResolution law) :
+  ¬CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19 c
+'CanonLaw.Stage4.LawInterpretiveMethods.omitted_similar_law_violates_canon19_method' does not depend on any axioms
+CanonLaw.Stage4.LawInterpretiveMethods.penal_case_cannot_use_canon19_lacuna_route
+  (c : CanonLaw.Stage4.LawInterpretiveMethods.LacunaCase) (penal : c.penal c.matter) :
+  ¬CanonLaw.Stage4.LawInterpretiveMethods.ResolutionMethodByCanon19 c
+'CanonLaw.Stage4.LawInterpretiveMethods.penal_case_cannot_use_canon19_lacuna_route' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case : Type
+'CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case) :
+  CanonLaw.Ontology.Instant → Prop
+'CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularDefault
+  {c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case} :
+  CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c →
+    c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular →
+      c.specialTermSurveyComplete →
+        c.specialTerm = none →
+          CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c (c.oneMonthAfter c.promulgationDate)
+'CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularDefault' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularSpecial
+  {c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case} (t : CanonLaw.Ontology.Instant) :
+  CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c →
+    c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular →
+      c.specialTerm = some t →
+        c.expresslySetsSpecialTerm c.version t →
+          c.promulgatedAt.tick ≤ t.tick → CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c t
+'CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularSpecial' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.InForceByCanon8 (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case)
+  (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.LawPromulgationAndForce.InForceByCanon8' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case) :
+  Prop
+'CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particular
+  {c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case} (method : String) :
+  c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular →
+    c.mode = CanonLaw.Stage4.LawPromulgationAndForce.PromulgationMode.other method →
+      c.legislatorDetermined c.version method → CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c
+'CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particular' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particularAAS
+  {c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case} :
+  c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular →
+    c.mode = CanonLaw.Stage4.LawPromulgationAndForce.PromulgationMode.actaApostolicaeSedis →
+      c.legislatorDetermined c.version "Acta Apostolicae Sedis" →
+        CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c
+'CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particularAAS' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.default_particular_law_waits_one_calendar_month
+  (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case)
+  (promulgated : CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c)
+  (particular : c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular)
+  (survey : c.specialTermSurveyComplete) (none : c.specialTerm = none) :
+  CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c (c.oneMonthAfter c.promulgationDate)
+'CanonLaw.Stage4.LawPromulgationAndForce.default_particular_law_waits_one_calendar_month' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.default_universal_law_waits_three_calendar_months
+  (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case)
+  (promulgated : CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c)
+  (universal : c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.universal)
+  (notImmediate : ¬c.natureImmediatelyBinds c.version) (survey : c.specialTermSurveyComplete)
+  (none : c.specialTerm = none) :
+  CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c (c.threeMonthsAfter c.universalBaseDate)
+'CanonLaw.Stage4.LawPromulgationAndForce.default_universal_law_waits_three_calendar_months' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.particular_force_cannot_precede_promulgation
+  (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case) (t : CanonLaw.Ontology.Instant)
+  (reach : c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.particular)
+  (force : CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c t) : c.promulgatedAt.tick ≤ t.tick
+'CanonLaw.Stage4.LawPromulgationAndForce.particular_force_cannot_precede_promulgation' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.universal_force_cannot_precede_promulgation
+  (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case) (t : CanonLaw.Ontology.Instant)
+  (reach : c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.universal)
+  (force : CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8 c t) : c.promulgatedAt.tick ≤ t.tick
+'CanonLaw.Stage4.LawPromulgationAndForce.universal_force_cannot_precede_promulgation' does not depend on any axioms
+CanonLaw.Stage4.LawPromulgationAndForce.unpublished_version_has_no_canon8_force_route
+  (c : CanonLaw.Stage4.LawPromulgationAndForce.Canon8Case)
+  (notPromulgated : ¬CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8 c) (t : CanonLaw.Ontology.Instant) :
+  ¬CanonLaw.Stage4.LawPromulgationAndForce.InForceByCanon8 c t
+'CanonLaw.Stage4.LawPromulgationAndForce.unpublished_version_has_no_canon8_force_route' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase : Type
+'CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.DisplacedByCanon20
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.DisplacedByCanon20' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.DisplacementGroundByCanon20
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.DisplacementGroundByCanon20' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.DispositionByCanon21
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase) :
+  CanonLaw.Stage4.LawSuccessionAndReception.DoubtDisposition → Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.DispositionByCanon21' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.DispositionCompliesByCanon21
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase)
+  (decision : CanonLaw.Stage4.LawSuccessionAndReception.DoubtDisposition) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.DispositionCompliesByCanon21' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.HarmonizationDutyByCanon21
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.HarmonizationDutyByCanon21' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase : Type
+'CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.ProtectedEarlierLawByCanon20
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.ProtectedEarlierLawByCanon20' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase : Type
+'CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase)
+  (effect : CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId) : Prop
+'CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.any_canonical_exception_blocks_civil_effect
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase)
+  (effect : CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId) (exception : CanonLaw.Ontology.VersionId)
+  (otherwise : c.canonProvidesOtherwise exception c.matter effect) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22 c effect
+'CanonLaw.Stage4.LawSuccessionAndReception.any_canonical_exception_blocks_civil_effect' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.civil_effect_conflicting_with_divine_law_is_not_received
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase)
+  (effect : CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId)
+  (contrary : c.contraryToDivineLaw c.civilLaw c.matter effect) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22 c effect
+'CanonLaw.Stage4.LawSuccessionAndReception.civil_effect_conflicting_with_divine_law_is_not_received' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.doubtful_revocation_cannot_be_presumed
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.DispositionByCanon21 c
+      CanonLaw.Stage4.LawSuccessionAndReception.DoubtDisposition.presumeRevoked
+'CanonLaw.Stage4.LawSuccessionAndReception.doubtful_revocation_cannot_be_presumed' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.express_displacement_defeats_protection
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase)
+  (express : c.expresslyDisplaces c.later c.earlier c.affectedExtent) :
+  CanonLaw.Stage4.LawSuccessionAndReception.DisplacedByCanon20 c
+'CanonLaw.Stage4.LawSuccessionAndReception.express_displacement_defeats_protection' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.harmonizable_doubt_requires_harmonized_reading
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase) (doubt : c.doubtfulRevocation c.later c.earlier)
+  (possible : c.harmonizable c.later c.earlier)
+  (duty : CanonLaw.Stage4.LawSuccessionAndReception.HarmonizationDutyByCanon21 c) : c.harmonized c.later c.earlier
+'CanonLaw.Stage4.LawSuccessionAndReception.harmonizable_doubt_requires_harmonized_reading' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.identified_canonical_exception_blocks_civil_effect
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase)
+  (effect : CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId) (exception : CanonLaw.Ontology.VersionId)
+  (_selected : c.contraryCanonicalProvision = some exception)
+  (otherwise : c.canonProvidesOtherwise exception c.matter effect) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22 c effect
+'CanonLaw.Stage4.LawSuccessionAndReception.identified_canonical_exception_blocks_civil_effect' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.later_universal_law_does_not_displace_unmentioned_particular_law
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.LawSuccessionCase)
+  (universal : c.laterReach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.universal)
+  (particular : c.earlierParticular c.earlier) (unmentioned : ¬c.expresslyTouchesProtectedLaw c.later c.earlier)
+  (noExpress : ¬c.expresslyDisplaces c.later c.earlier c.affectedExtent) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.DisplacedByCanon20 c
+'CanonLaw.Stage4.LawSuccessionAndReception.later_universal_law_does_not_displace_unmentioned_particular_law' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.presuming_revocation_in_doubt_violates_canon21
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.RevocationDoubtCase) (doubt : c.doubtfulRevocation c.later c.earlier) :
+  ¬CanonLaw.Stage4.LawSuccessionAndReception.DispositionCompliesByCanon21 c
+      CanonLaw.Stage4.LawSuccessionAndReception.DoubtDisposition.presumeRevoked
+'CanonLaw.Stage4.LawSuccessionAndReception.presuming_revocation_in_doubt_violates_canon21' does not depend on any axioms
+CanonLaw.Stage4.LawSuccessionAndReception.received_effect_requires_same_referred_matter
+  (c : CanonLaw.Stage4.LawSuccessionAndReception.CivilReceptionCase)
+  (effect : CanonLaw.Stage4.LawSuccessionAndReception.CivilEffectId)
+  (received : CanonLaw.Stage4.LawSuccessionAndReception.SameEffectInCanonLawByCanon22 c effect) :
+  c.civilEffect c.civilLaw c.matter effect
+'CanonLaw.Stage4.LawSuccessionAndReception.received_effect_requires_same_referred_matter' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.AgreementCase : Type
+'CanonLaw.Stage4.PriorLawContinuity.AgreementCase' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.AgreementCodeOutcome : Type
+'CanonLaw.Stage4.PriorLawContinuity.AgreementCodeOutcome' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.Canon3Outcome (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase)
+  (outcome : CanonLaw.Stage4.PriorLawContinuity.AgreementCodeOutcome) : Prop
+'CanonLaw.Stage4.PriorLawContinuity.Canon3Outcome' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.ContinuesByCanon2 (c : CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase) : Prop
+'CanonLaw.Stage4.PriorLawContinuity.ContinuesByCanon2' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase : Type
+'CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.PreservedAgreementByCanon3 (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase) :
+  String → Prop
+'CanonLaw.Stage4.PriorLawContinuity.PreservedAgreementByCanon3' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.contrary_code_prescript_does_not_defeat_canon3_route
+  (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase) (codeVersion : CanonLaw.Ontology.VersionId)
+  (maker : c.maker = c.apostolicSee) (political : c.politicalSociety c.counterparty)
+  (entered : c.enteredInto c.agreement c.maker c.counterparty) (prior : c.inForceBeforeCode c.agreement)
+  (_contrary : c.contraryCodePrescript codeVersion c.agreement) :
+  CanonLaw.Stage4.PriorLawContinuity.PreservedAgreementByCanon3 c (c.priorTerms c.agreement)
+'CanonLaw.Stage4.PriorLawContinuity.contrary_code_prescript_does_not_defeat_canon3_route' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.established_contrariety_blocks_only_canon2_preservation_route
+  (c : CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase) (contrary : c.contraryToCode c.law) :
+  ¬CanonLaw.Stage4.PriorLawContinuity.ContinuesByCanon2 c
+'CanonLaw.Stage4.PriorLawContinuity.established_contrariety_blocks_only_canon2_preservation_route' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.nonapostolic_agreement_has_no_canon3_route
+  (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase) (otherMaker : c.maker ≠ c.apostolicSee) (terms : String) :
+  ¬CanonLaw.Stage4.PriorLawContinuity.PreservedAgreementByCanon3 c terms
+'CanonLaw.Stage4.PriorLawContinuity.nonapostolic_agreement_has_no_canon3_route' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.preserved_agreement_is_not_abrogated_or_derogated_by_code
+  (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase)
+  (outcome : CanonLaw.Stage4.PriorLawContinuity.AgreementCodeOutcome)
+  (h : CanonLaw.Stage4.PriorLawContinuity.Canon3Outcome c outcome) :
+  outcome.effect.abrogates = false ∧
+    outcome.effect.derogates = false ∧
+      outcome.effect.continuesAsBefore = true ∧ outcome.terms = c.priorTerms c.agreement
+'CanonLaw.Stage4.PriorLawContinuity.preserved_agreement_is_not_abrogated_or_derogated_by_code' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.prior_noncontrary_liturgical_law_retains_its_force
+  (c : CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase) (liturgical : c.liturgical c.law)
+  (prior : c.inForceBeforeCode c.law) (notContrary : ¬c.contraryToCode c.law) :
+  CanonLaw.Stage4.PriorLawContinuity.ContinuesByCanon2 c
+'CanonLaw.Stage4.PriorLawContinuity.prior_noncontrary_liturgical_law_retains_its_force' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.qualifying_agreement_has_unchanged_code_outcome
+  (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase) (maker : c.maker = c.apostolicSee)
+  (political : c.politicalSociety c.counterparty) (entered : c.enteredInto c.agreement c.maker c.counterparty)
+  (prior : c.inForceBeforeCode c.agreement) :
+  CanonLaw.Stage4.PriorLawContinuity.Canon3Outcome c (CanonLaw.Stage4.PriorLawContinuity.unchangedAgreementOutcome c)
+'CanonLaw.Stage4.PriorLawContinuity.qualifying_agreement_has_unchanged_code_outcome' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.unchangedAgreementOutcome (c : CanonLaw.Stage4.PriorLawContinuity.AgreementCase) :
+  CanonLaw.Stage4.PriorLawContinuity.AgreementCodeOutcome
+'CanonLaw.Stage4.PriorLawContinuity.unchangedAgreementOutcome' does not depend on any axioms
+CanonLaw.Stage4.PriorLawContinuity.unknown_prior_force_does_not_establish_canon2_continuity
+  (c : CanonLaw.Stage4.PriorLawContinuity.LiturgicalLawCase) (noEstablishedPrior : ¬c.inForceBeforeCode c.law) :
+  ¬CanonLaw.Stage4.PriorLawContinuity.ContinuesByCanon2 c
+'CanonLaw.Stage4.PriorLawContinuity.unknown_prior_force_does_not_establish_canon2_continuity' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.Canon11AgeCondition
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (years : Nat) : Prop
+'CanonLaw.Stage4.SubjectAndRepresentation.Canon11AgeCondition' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) : Prop
+'CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase : Type
+'CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_default_seven_year_scope
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (defaultAge : c.expressAgeCondition = none)
+  (ecclesiastical : c.merelyEcclesiastical)
+  (member :
+    c.baptizedInCatholicChurch c.person c.ageCase.instant ∨ c.receivedIntoCatholicChurch c.person c.ageCase.instant)
+  (reason : c.effectiveUseOfReason c.person c.ageCase.instant)
+  (age : CanonLaw.Stage4.Pilot97.validatedCompletedYears c.ageCase c.person 7) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_default_seven_year_scope' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_default_six_year_boundary
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (defaultAge : c.expressAgeCondition = none)
+  (age : CanonLaw.Stage4.Pilot97.validatedCompletedYears c.ageCase c.person 6) :
+  ¬CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_default_six_year_boundary' depends on axioms: [propext]
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_express_age_condition_controls
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (condition : Nat → Prop)
+  (express : c.expressAgeCondition = some condition)
+  (scope : CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c) :
+  ∃ years, CanonLaw.Stage4.Pilot97.validatedCompletedYears c.ageCase c.person years ∧ condition years
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_express_age_condition_controls' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_express_rule_can_include_six_year_old
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase) (condition : Nat → Prop)
+  (express : c.expressAgeCondition = some condition) (acceptsSix : condition 6)
+  (ecclesiastical : c.merelyEcclesiastical)
+  (member :
+    c.baptizedInCatholicChurch c.person c.ageCase.instant ∨ c.receivedIntoCatholicChurch c.person c.ageCase.instant)
+  (reason : c.effectiveUseOfReason c.person c.ageCase.instant)
+  (age : CanonLaw.Stage4.Pilot97.validatedCompletedYears c.ageCase c.person 6) :
+  CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_express_rule_can_include_six_year_old' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_no_membership_no_personal_scope
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase)
+  (noBaptism : ¬c.baptizedInCatholicChurch c.person c.ageCase.instant)
+  (noReception : ¬c.receivedIntoCatholicChurch c.person c.ageCase.instant) :
+  ¬CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_no_membership_no_personal_scope' does not depend on any axioms
+CanonLaw.Stage4.SubjectAndRepresentation.canon11_requires_effective_reason
+  (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase)
+  (scope : CanonLaw.Stage4.SubjectAndRepresentation.Canon11PersonalScope c) :
+  c.effectiveUseOfReason c.person c.ageCase.instant
+'CanonLaw.Stage4.SubjectAndRepresentation.canon11_requires_effective_reason' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.EstablishedBy (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext)
+  (v : CanonLaw.Ontology.VersionId) (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.TemporalLawNorms.EstablishedBy' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.PromulgatedAt (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext)
+  (v : CanonLaw.Ontology.VersionId) (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.TemporalLawNorms.PromulgatedAt' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.PromulgationContext : Type
+'CanonLaw.Stage4.TemporalLawNorms.PromulgationContext' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.TemporalScope : Type
+'CanonLaw.Stage4.TemporalLawNorms.TemporalScope' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope (s : CanonLaw.Stage4.TemporalLawNorms.TemporalScope)
+  (matterTime : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.established_status_persists (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext)
+  (v : CanonLaw.Ontology.VersionId) (earlier later : CanonLaw.Ontology.Instant)
+  (established : CanonLaw.Stage4.TemporalLawNorms.EstablishedBy c v earlier) (order : earlier.tick ≤ later.tick) :
+  CanonLaw.Stage4.TemporalLawNorms.EstablishedBy c v later
+'CanonLaw.Stage4.TemporalLawNorms.established_status_persists' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.express_clause_does_not_cover_unstated_past
+  (s : CanonLaw.Stage4.TemporalLawNorms.TemporalScope) (t : CanonLaw.Ontology.Instant)
+  (past : t.tick < s.effectiveFrom.tick) (outside : ¬s.retroactiveMatter t) :
+  ¬CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope s t
+'CanonLaw.Stage4.TemporalLawNorms.express_clause_does_not_cover_unstated_past' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.future_matter_within_canon9_scope (s : CanonLaw.Stage4.TemporalLawNorms.TemporalScope)
+  (t : CanonLaw.Ontology.Instant) (future : s.effectiveFrom.tick ≤ t.tick) :
+  CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope s t
+'CanonLaw.Stage4.TemporalLawNorms.future_matter_within_canon9_scope' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.no_prior_promulgation_does_not_establish
+  (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext) (v : CanonLaw.Ontology.VersionId)
+  (t : CanonLaw.Ontology.Instant)
+  (noneOccurred :
+    ∀ (instrument : CanonLaw.Ontology.InstrumentId) (event : CanonLaw.Ontology.EventId)
+      (issueTime : CanonLaw.Ontology.Instant),
+      c.instrumentOf v instrument →
+        c.publiclyPromulgates instrument event →
+          issueTime.tick ≤ t.tick → ¬c.facts.facts.eventOccurred event issueTime) :
+  ¬CanonLaw.Stage4.TemporalLawNorms.EstablishedBy c v t
+'CanonLaw.Stage4.TemporalLawNorms.no_prior_promulgation_does_not_establish' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.nonretroactive_law_excludes_past (s : CanonLaw.Stage4.TemporalLawNorms.TemporalScope)
+  (t : CanonLaw.Ontology.Instant) (past : t.tick < s.effectiveFrom.tick) (noExpress : ¬s.expresslyRetroactive) :
+  ¬CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope s t
+'CanonLaw.Stage4.TemporalLawNorms.nonretroactive_law_excludes_past' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.past_matter_requires_express_scope (s : CanonLaw.Stage4.TemporalLawNorms.TemporalScope)
+  (t : CanonLaw.Ontology.Instant) (past : t.tick < s.effectiveFrom.tick)
+  (included : CanonLaw.Stage4.TemporalLawNorms.WithinCanon9Scope s t) : s.expresslyRetroactive ∧ s.retroactiveMatter t
+'CanonLaw.Stage4.TemporalLawNorms.past_matter_requires_express_scope' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.promulgation_establishes_version
+  (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext) (v : CanonLaw.Ontology.VersionId)
+  (instrument : CanonLaw.Ontology.InstrumentId) (event : CanonLaw.Ontology.EventId) (t : CanonLaw.Ontology.Instant)
+  (belongs : c.instrumentOf v instrument) (publication : c.publiclyPromulgates instrument event)
+  (occurred : c.facts.facts.eventOccurred event t) (later : CanonLaw.Ontology.Instant) (order : t.tick ≤ later.tick) :
+  CanonLaw.Stage4.TemporalLawNorms.EstablishedBy c v later
+'CanonLaw.Stage4.TemporalLawNorms.promulgation_establishes_version' does not depend on any axioms
+CanonLaw.Stage4.TemporalLawNorms.promulgation_event_time_coherent
+  (c : CanonLaw.Stage4.TemporalLawNorms.PromulgationContext) (e : CanonLaw.Ontology.EventId)
+  (t u : CanonLaw.Ontology.Instant) (atT : c.facts.facts.eventOccurred e t) (atU : c.facts.facts.eventOccurred e u) :
+  t = u
+'CanonLaw.Stage4.TemporalLawNorms.promulgation_event_time_coherent' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p1 (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p1' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p3 (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p3' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.BoundTransientByCanon13p3
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.BoundTransientByCanon13p3' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n2
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n2' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.ExemptByCanon12p2 (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) :
+  Prop
+'CanonLaw.Stage4.TerritorialLawScope.ExemptByCanon12p2' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase : Type
+'CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.TerritorialPresumptionByCanon13p1
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.TerritorialPresumptionByCanon13p1' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.TravelerAtDestination (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) :
+  Prop
+'CanonLaw.Stage4.TerritorialLawScope.TravelerAtDestination' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.TravelerDestinationLawExceptionByCanon13n2
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.TravelerDestinationLawExceptionByCanon13n2' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.TravelerOwnLawExceptionByCanon13n1
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) : Prop
+'CanonLaw.Stage4.TerritorialLawScope.TravelerOwnLawExceptionByCanon13n1' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.canon12_particular_binding_requires_presence_in_law_territory
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (bound : CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p3 c) : c.place = c.lawTerritory
+'CanonLaw.Stage4.TerritorialLawScope.canon12_particular_binding_requires_presence_in_law_territory' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.ordinary_destination_law_does_not_bind_traveler_by_canon13
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) (noOrder : ¬c.publicOrder c.law)
+  (noFormality : ¬c.actFormalities c.law) (noImmovable : ¬c.immovableIn c.law c.place) :
+  ¬CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n2 c
+'CanonLaw.Stage4.TerritorialLawScope.ordinary_destination_law_does_not_bind_traveler_by_canon13' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.personal_evidence_blocks_territorial_presumption
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) (witness : CanonLaw.Ontology.VersionId)
+  (identifies : c.identifiesPersonalException witness c.law) :
+  ¬CanonLaw.Stage4.TerritorialLawScope.TerritorialPresumptionByCanon13p1 c
+'CanonLaw.Stage4.TerritorialLawScope.personal_evidence_blocks_territorial_presumption' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.presumed_territorial_law_is_not_established_personal
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (territorial : CanonLaw.Stage4.TerritorialLawScope.TerritorialPresumptionByCanon13p1 c) : ¬c.personallyDirected c.law
+'CanonLaw.Stage4.TerritorialLawScope.presumed_territorial_law_is_not_established_personal' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.transient_with_local_force_and_subject_scope_is_bound
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (transient : CanonLaw.Stage4.PersonsAndDomicile.transientAt c.home c.person c.time)
+  (force : c.inForceAt c.law c.place c.time) (subject : c.issuedFor c.law c.person) :
+  CanonLaw.Stage4.TerritorialLawScope.BoundTransientByCanon13p3 c
+'CanonLaw.Stage4.TerritorialLawScope.transient_with_local_force_and_subject_scope_is_bound' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.traveler_absent_from_home_needs_harm_or_personal_law
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (noHarm : ¬c.harmInHomeTerritory c.law c.person c.lawTerritory) (notPersonal : ¬c.personallyDirected c.law) :
+  ¬CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1 c
+'CanonLaw.Stage4.TerritorialLawScope.traveler_absent_from_home_needs_harm_or_personal_law' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.traveler_home_and_destination_exception_routes_are_disjoint
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) :
+  ¬(CanonLaw.Stage4.TerritorialLawScope.TravelerOwnLawExceptionByCanon13n1 c ∧
+      CanonLaw.Stage4.TerritorialLawScope.TravelerDestinationLawExceptionByCanon13n2 c)
+'CanonLaw.Stage4.TerritorialLawScope.traveler_home_and_destination_exception_routes_are_disjoint' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.traveler_own_law_requires_home_in_law_territory
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (bound : CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1 c) :
+  c.home.domicile c.person c.lawTerritory c.time ∨ c.home.quasiDomicile c.person c.lawTerritory c.time
+'CanonLaw.Stage4.TerritorialLawScope.traveler_own_law_requires_home_in_law_territory' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.traveler_without_either_listed_exception_is_unbound_by_canon13p2
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (noHomeHarm : ¬c.harmInHomeTerritory c.law c.person c.lawTerritory) (notPersonal : ¬c.personallyDirected c.law)
+  (noPublicOrder : ¬c.publicOrder c.law) (noFormality : ¬c.actFormalities c.law)
+  (noImmovable : ¬c.immovableIn c.law c.place) :
+  ¬(CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n1 c ∨
+      CanonLaw.Stage4.TerritorialLawScope.BoundTravelerByCanon13n2 c)
+'CanonLaw.Stage4.TerritorialLawScope.traveler_without_either_listed_exception_is_unbound_by_canon13p2' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.universal_law_binds_its_intended_subject_where_in_force
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase)
+  (universal : c.reach = CanonLaw.Stage4.LawPromulgationAndForce.LawReach.universal)
+  (subject : c.issuedFor c.law c.person) (force : c.inForceAt c.law c.place c.time) :
+  CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p1 c
+'CanonLaw.Stage4.TerritorialLawScope.universal_law_binds_its_intended_subject_where_in_force' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.universal_law_does_not_bind_a_person_outside_its_subject_scope
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) (notSubject : ¬c.issuedFor c.law c.person) :
+  ¬CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p1 c
+'CanonLaw.Stage4.TerritorialLawScope.universal_law_does_not_bind_a_person_outside_its_subject_scope' does not depend on any axioms
+CanonLaw.Stage4.TerritorialLawScope.universal_law_without_local_force_does_not_bind_by_canon12
+  (c : CanonLaw.Stage4.TerritorialLawScope.TerritorialLawCase) (noLocalForce : ¬c.inForceAt c.law c.place c.time) :
+  ¬CanonLaw.Stage4.TerritorialLawScope.BoundByCanon12p1 c
+'CanonLaw.Stage4.TerritorialLawScope.universal_law_without_local_force_does_not_bind_by_canon12' does not depend on any axioms

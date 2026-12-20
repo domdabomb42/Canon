@@ -1,0 +1,93 @@
+{
+  "worker": 1,
+  "batch": 1,
+  "count": 50,
+  "modules": [
+    "CanonLaw/BookI/Canon1.lean",
+    "CanonLaw/Stage4/AcquiredRightsTransition.lean",
+    "CanonLaw/Stage4/AuthenticInterpretation.lean",
+    "CanonLaw/Stage4/CodeScope.lean",
+    "CanonLaw/Stage4/CodeTransition.lean",
+    "CanonLaw/Stage4/CustomAsInterpreter.lean",
+    "CanonLaw/Stage4/CustomFormation.lean",
+    "CanonLaw/Stage4/CustomRevocation.lean",
+    "CanonLaw/Stage4/DoubtAndIgnorance.lean",
+    "CanonLaw/Stage4/ExpressInvalidity.lean",
+    "CanonLaw/Stage4/GeneralDecreesAndInstructions.lean",
+    "CanonLaw/Stage4/LawInterpretiveMethods.lean",
+    "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+    "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "CanonLaw/Stage4/PriorLawContinuity.lean",
+    "CanonLaw/Stage4/SubjectAndRepresentation.lean",
+    "CanonLaw/Stage4/TemporalLawNorms.lean",
+    "CanonLaw/Stage4/TerritorialLawScope.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [
+    {
+      "stable_id": "CIC:6:p1i1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.code1917",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryUniversal",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.contraryParticular",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.apostolicPenal",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:6:p1i4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CodeTransition.AbrogatedByCanon6p1.universalDisciplinary",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particularAAS",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.PromulgatedByCanon8.particular",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularDefault",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.particularSpecial",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:25:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CustomFormation.FormationCase.introducedByFaithful",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:25:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CustomFormation.FormationCase.intendsToIntroduceLaw",
+      "possible_matches": []
+    },
+    {
+      "stable_id": "CIC:30:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.GeneralDecreesAndInstructions.AuthorizedToIssueByCanons29and30.expressExecutiveGrant",
+      "possible_matches": []
+    }
+  ],
+  "declarations_inspected": 282,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

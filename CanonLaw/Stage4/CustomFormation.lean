@@ -27,11 +27,15 @@ structure FormationCase where
   thirtyYearEnd : CalendarDate → Instant
   thirtyYearLater : observation.start.tick <
     (thirtyYearEnd (calendarDateAt observation.start)).tick
+  /-- Legal qualification of the same observation interval for c.26. -/
+  legitimatelyObserved : CustomId → InstitutionId → Interval → Prop
   introducedByFaithful : CustomId → InstitutionId → Prop
   capableOfReceivingLaw : InstitutionId → Prop
-  intendsToIntroduceLaw : InstitutionId → CustomId → Prop
+  /-- Intent of introducing law during the identified period of observation. -/
+  intendsToIntroduceLaw : InstitutionId → CustomId → Interval → Prop
   contraryToDivineLaw : CustomId → Prop
   reasonable : CustomId → Prop
+  /-- Express reprobation in an applicable legal version for this custom. -/
   expresslyReprobated : VersionId → CustomId → Prop
   legislator : SubjectId
   competentFor : SubjectId → VersionId → Prop
@@ -46,26 +50,30 @@ def ThirtyContinuousCompleteYears (c : FormationCase) : Prop :=
 
 def ReasonableByCanon24p2 (c : FormationCase) : Prop :=
   c.reasonable c.custom ∧
-  ¬ c.expresslyReprobated c.law c.custom
+  (∀ law, ¬ c.expresslyReprobated law c.custom)
+
+def LegitimatelyObservedThirtyYearsByCanon26 (c : FormationCase) : Prop :=
+  ThirtyContinuousCompleteYears c ∧
+    c.legitimatelyObserved c.custom c.community c.observation
 
 def DurationOrApprovalByCanon26 (c : FormationCase) : Prop :=
   (c.competentFor c.legislator c.law ∧
     c.specificallyApproves c.legislator c.custom) ∨
-  ThirtyContinuousCompleteYears c
+  LegitimatelyObservedThirtyYearsByCanon26 c
 
 def FutureCustomAllowedByCanon26 (c : FormationCase) : Prop :=
-  ¬ c.prohibitsFutureCustoms c.law ∨
+  c.relation ≠ .contrary ∨ ¬ c.prohibitsFutureCustoms c.law ∨
   c.centenary c.custom ∨ c.immemorial c.custom
 
 def ApprovedByCanon23 (c : FormationCase) : Prop :=
   (c.competentFor c.legislator c.law ∧
     c.specificallyApproves c.legislator c.custom) ∨
-  (c.relation ≠ .conforming ∧ ThirtyContinuousCompleteYears c)
+  (c.relation ≠ .conforming ∧ LegitimatelyObservedThirtyYearsByCanon26 c)
 
 def QualifiedCustomByCanons23to26 (c : FormationCase) : Prop :=
   (c.introducedByFaithful c.custom c.community ∧
   c.capableOfReceivingLaw c.community ∧
-  c.intendsToIntroduceLaw c.community c.custom ∧
+  c.intendsToIntroduceLaw c.community c.custom c.observation ∧
   ¬ c.contraryToDivineLaw c.custom ∧
   (c.relation = .conforming ∨ ReasonableByCanon24p2 c) ∧
   (c.relation = .conforming ∨
@@ -80,7 +88,7 @@ theorem custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_a
   intro approval
   rcases approval with ⟨_, specific⟩ | ⟨_, elapsed⟩
   · exact notApproved specific
-  · exact notElapsed elapsed
+  · exact notElapsed elapsed.1
 
 theorem no_canon23_approval_blocks_qualified_custom
     (c : FormationCase)
@@ -97,9 +105,14 @@ theorem custom_without_law_receiving_community_lacks_canon25_force
 
 theorem custom_without_legal_intent_lacks_canon25_force
     (c : FormationCase)
-    (notIntent : ¬ c.intendsToIntroduceLaw c.community c.custom) :
+    (notIntent : ¬ c.intendsToIntroduceLaw c.community c.custom c.observation) :
     ¬ QualifiedCustomByCanons23to26 c :=
   fun qualified => notIntent qualified.1.2.2.1
+
+theorem qualified_custom_requires_intent_in_observation_period
+    (c : FormationCase) (qualified : QualifiedCustomByCanons23to26 c) :
+    c.intendsToIntroduceLaw c.community c.custom c.observation :=
+  qualified.1.2.2.1
 
 theorem custom_not_introduced_by_faithful_lacks_canon25_force
     (c : FormationCase)
@@ -122,7 +135,17 @@ theorem express_reprobation_blocks_contrary_custom_force
   rcases route with conforming | reasonable
   · rw [contrary] at conforming
     cases conforming
-  · exact reasonable.2 reprobated
+  · exact reasonable.2 c.law reprobated
+
+theorem any_express_reprobation_blocks_nonconforming_custom_force
+    (c : FormationCase) (law : VersionId)
+    (nonconforming : c.relation ≠ .conforming)
+    (reprobated : c.expresslyReprobated law c.custom) :
+    ¬ QualifiedCustomByCanons23to26 c := by
+  intro qualified
+  rcases qualified.1.2.2.2.2.1 with conforming | reasonable
+  · exact nonconforming conforming
+  · exact reasonable.2 law reprobated
 
 theorem thirty_year_route_requires_completed_period
     (c : FormationCase)
@@ -136,20 +159,40 @@ theorem thirty_year_route_requires_completed_period
     cases conforming
   · rcases route with ⟨_, approval⟩ | elapsed
     · exact False.elim (noApproval approval)
-    · exact elapsed
+    · exact elapsed.1
+
+/-- A thirty-year period alone is insufficient if it was not legitimately observed. -/
+theorem unlawful_observation_without_approval_lacks_canon26_route
+    (c : FormationCase)
+    (noApproval : ¬ c.specificallyApproves c.legislator c.custom)
+    (notLegitimate : ¬ c.legitimatelyObserved c.custom c.community c.observation) :
+    ¬ DurationOrApprovalByCanon26 c := by
+  intro route
+  cases route with
+  | inl approved => exact noApproval approved.2
+  | inr observed => exact notLegitimate observed.2
 
 theorem prohibitory_clause_requires_ancient_custom
     (c : FormationCase)
     (prohibited : c.prohibitsFutureCustoms c.law)
     (qualified : QualifiedCustomByCanons23to26 c)
-    (beyond : c.relation = .beyondLaw) :
+    (contrary : c.relation = .contrary) :
     c.centenary c.custom ∨ c.immemorial c.custom := by
   rcases qualified with ⟨⟨_, _, _, _, _, duration⟩, _⟩
   rcases duration with conforming | ⟨_, allowed⟩
-  · rw [beyond] at conforming
+  · rw [contrary] at conforming
     cases conforming
-  · rcases allowed with noProhibition | ancient
+  · rcases allowed with noncontrary | noProhibition | ancient
+    · exact False.elim (noncontrary contrary)
     · exact False.elim (noProhibition prohibited)
     · exact ancient
+
+theorem beyond_law_custom_does_not_need_ancient_prohibition_exception
+    (c : FormationCase) (beyond : c.relation = .beyondLaw) :
+    FutureCustomAllowedByCanon26 c := by
+  apply Or.inl
+  intro contrary
+  rw [beyond] at contrary
+  cases contrary
 
 end CanonLaw.Stage4.CustomFormation
