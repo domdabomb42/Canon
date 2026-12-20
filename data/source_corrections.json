@@ -557,6 +557,32 @@
         "end": 608,
         "clause_text_sha256": "daa38542746017b3c32a936131c776a494ffb0e753c660ea903dcd58cdfff3f3"
       }
+    },
+    {
+      "id": "WEB-703-MAIN",
+      "canon": "703",
+      "provision": "main",
+      "language": "latin",
+      "observed": "scandali exteritoris",
+      "editorial_reading": "scandali exterioris",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 130, PDF page index 160",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset page 160 (printed page 130) reads scandali exterioris, corroborated by the pinned English grave external scandal. Raw HTML preserved; physical-original transcription, individual effect and qualified canonical interpretation remain unresolved. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "In casu gravis scandali exterioris vel gravissimi nocumenti instituto imminentis, sodalis statim a Superiore maiore vel, si periculum sit in mora, a Superiore locali cum consensu sui consilii e domo religiosa eici potest. Superior maior, si opus sit, dimissionis processum ad normam iuris instituendum curet, aut rem Sedi Apostolicae deferat.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 160,
+        "page_text_sha256": "c1c6e5c30b7aae804e0cfec7c41a34826078721b0191e2a8e34f2177a740c9ab",
+        "start": 423,
+        "end": 765,
+        "clause_text_sha256": "147ccad0a62b7a098c948355ebc5e786260327fa1bf734a431e8ad36ae467ce3"
+      }
     }
   ],
   "official_errata_witnesses": [
