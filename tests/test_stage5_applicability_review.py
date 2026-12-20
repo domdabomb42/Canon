@@ -284,6 +284,19 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             self.assertFalse(rejected["official_erratum_span_verified"])
             self.assertIn("official_erratum_witness_verification_pending", rejected["unresolved_applicability"])
 
+    def test_canon_672_translation_crossreference_is_preserved_and_flagged(self):
+        coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        row = next(row for row in coverage if row["canon"] == 672 and row["clause"] == "main"
+                   and row["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("can. 285, § 4", row["latin_text"])
+        self.assertIn("can. 255, §4", row["english_text"])
+        reviewed = assess_clause(row, roster[671], 2)
+        self.assertTrue(reviewed["mechanically_assessed"])
+        self.assertEqual(reviewed["translation_semantic_discrepancy"], row["translation_semantic_discrepancy"])
+        self.assertIn("translation_semantic_discrepancy_requires_review", reviewed["unresolved_applicability"])
+        self.assertFalse(reviewed["fully_integrated"])
+
     def test_historical_editorial_normalization_preserves_raw_ocr_distinction(self):
         coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))

@@ -799,6 +799,9 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("english_witness_status_requires_review")
     if row.get("english_language_status") == "translation_unavailable":
         issues.append("english_translation_unavailable")
+    translation_discrepancy = row.get("translation_semantic_discrepancy")
+    if translation_discrepancy:
+        issues.append("translation_semantic_discrepancy_requires_review")
     if row.get("registered_version_comparison"):
         issues.append("registered_version_comparison_requires_review")
     if row.get("source_correction_id"):
@@ -839,6 +842,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
+        **({"translation_semantic_discrepancy": translation_discrepancy} if translation_discrepancy else {}),
         **({"official_erratum_witness": erratum, "official_erratum_span_verified": erratum_verified}
            if erratum else {}),
         **({"historical_editorial_source_correction": witness["editorial_correction"]}
