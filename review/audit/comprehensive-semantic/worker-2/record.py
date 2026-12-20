@@ -75,6 +75,7 @@ def main():
         assert record["unresolved_reason"]
     if record["corrected"]:
         record.setdefault("repair_id", f"W2-c{row['canon']}-{row['clause']}")
+        record.setdefault("repair_kind", "combined" if record.get("post_repair_mapping") or record.get("source_correction_id") else "substantive_model")
     record.update(canon=row["canon"], clause=row["clause"], book=row["book"], worker=2,
                   version_track=row["version_track"], latin=latin, english=english,
                   translation_status=row.get("english_language_status"), mapping=row["lean_declarations"],
@@ -99,7 +100,7 @@ def main():
         f"Initial grades: {dict(initial)}.\n\nFinal grades: {dict(final)}.\n\n"
         f"Corrections: {sum(r['corrected'] for r in assessments)}.\n\n"
         f"Unresolved: {final['UNRESOLVED']}.\n\nNext: {checkpoint['next_id']}.\n", encoding="utf-8")
-    for name in ("assessments.jsonl", "checkpoint.json", "progress.md", "Regression.lean"):
+    for name in ("assessments.jsonl", "checkpoint.json", "progress.md"):
         p = HERE / name
         if p.exists():
             tmp = MIRROR / (name + ".tmp")

@@ -1,0 +1,76 @@
+{
+  "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "pdf_zero_based_page": 353,
+  "printed_page": 323,
+  "appendix_date": "1983-09-22",
+  "normalized_page_sha256": "2c4b3d310b4cbddd46556ceea15376f75e87d5be4458511935e2a3ca1f31ed91",
+  "visual_evidence": "aas-errata-p353.png",
+  "limitations": "Rendered AAS OCR page and pinned web comparison. OCR renders some paragraph marks/numbers indistinctly; locations assigned by exact matching corrected words within reviewed clauses. Physical print and applicability remain uncertified.",
+  "supplemental_assessments": [
+    {
+      "stable_id": "CIC:652:p5@archive-be259afe3e25",
+      "errata_fragment": "quae huic formationi non",
+      "coordinates": [
+        136,
+        160
+      ],
+      "archive_latin": "Tempus novitiatus, de quo in can. 648, § 1, in opus formationis proprie impendatur, ideoque novitii ne occupentur in studiis et muniis, quae huic formationi non directe inserviunt.",
+      "archive_span": [
+        192788,
+        192968
+      ],
+      "archive_source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "status": "corrected reading present in pinned archive",
+      "mathematical_grade_changed": false
+    },
+    {
+      "stable_id": "CIC:657:p3@archive-be259afe3e25",
+      "errata_fragment": "trimestre.",
+      "coordinates": [
+        163,
+        173
+      ],
+      "archive_latin": "Professio perpetua anticipari potest ex iusta causa, non tamen ultra trimestre.",
+      "archive_span": [
+        194529,
+        194608
+      ],
+      "archive_source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "status": "corrected reading present in pinned archive",
+      "mathematical_grade_changed": false
+    },
+    {
+      "stable_id": "CIC:664:main@archive-be259afe3e25",
+      "errata_fragment": "conversione ... et ad paenitentiae",
+      "coordinates": [
+        176,
+        210
+      ],
+      "archive_latin": "In animi erga Deum conversione insistant religiosi, conscientiam etiam cotidie examinent et ad paenitentiae sacramentum frequenter accedant.",
+      "archive_span": [
+        196918,
+        197058
+      ],
+      "archive_source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "status": "corrected reading present in pinned archive",
+      "mathematical_grade_changed": false
+    },
+    {
+      "stable_id": "CIC:666:main@archive-be259afe3e25",
+      "errata_fragment": "communicationis socialis servetur",
+      "coordinates": [
+        214,
+        247
+      ],
+      "archive_latin": "In usu mediorum communicationis socialis servetur necessaria discretio atque vitentur quae sunt vocationi propriae nociva et castitati personae consecratae periculosa.",
+      "archive_span": [
+        197688,
+        197855
+      ],
+      "archive_source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "status": "corrected reading present in pinned archive",
+      "mathematical_grade_changed": false
+    }
+  ]
+}

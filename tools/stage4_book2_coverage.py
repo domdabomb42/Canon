@@ -801,19 +801,30 @@ DECLARATIONS = {
     (660, "p1"): ["SystematicFormationByCanon660p1", "canon660p1_formation_is_systematic_and_integral"],
     (659, "p1"): ["ContinuingFormationByCanon659p1",
       "canon659p1_all_members_continue_formation_after_first_profession"],
-    (659, "p2"): ["ContinuingFormationByCanon659", "religious_formation_continues_under_program_defined_by_proper_law"],
+    (659, "p2"): ["ContinuingFormationProgramByCanon659p2",
+      "canon659p2_proper_law_defines_program_and_duration_with_stated_considerations"],
     (661, "main"): ["LifelongFormationByCanon661", "canon661_religious_continue_formation_with_superiors_assistance"],
-    (660, "p2"): ["FormationProtectionByCanon660p2", "formation_impeding_office_is_excluded_during_formation"],
-    (665, "p1"): ["CommonResidenceByCanon665p1", "religious_common_residence_requires_house_or_permission"],
-    (665, "p2"): ["AbandonmentByCanon665p2", "prolonged_intended_abandonment_is_reported_to_holy_see"],
-    (666, "main"): ["CommunicationByCanon666", "canon666_communications_use_proper_discretion_and_protect_vocation"],
-    (668, "p1"): ["PreProfessionAdministrationByCanon668p1", "first_profession_follows_prior_goods_administration_disposition"],
-    (668, "p2"): ["ChangeGoodsDispositionByCanon668p2", "canon668p2_change_to_goods_disposition_requires_superior_permission"],
-    (668, "p3"): ["InstituteAcquisitionByCanon668p3", "institute_acquires_goods_from_member_effort_or_institute_activity"],
+    (660, "p2"): ["FormationProtectionByCanon660p2", "formation_impeding_office_is_excluded_during_formation",
+      "formation_impeding_task_is_excluded_during_formation"],
+    (665, "p1"): ["CommonResidenceByCanon665p1", "religious_common_residence_requires_house_or_permission",
+      "LongAbsenceDurationConditionByCanon665p1", "LongAbsenceAuthorizationByCanon665p1",
+      "OwnHouseAbsenceAuthorizedByCanon665p1", "canon665p1_lengthy_absence_requires_grant_and_authorization"],
+    (665, "p2"): ["AbandonmentByCanon665p2", "canon665p2_superiors_seek_and_help_member_return_and_persevere"],
+    (666, "main"): ["CommunicationByCanon666", "CommunicationRiskByCanon666",
+      "canon666_communications_use_proper_discretion_and_protect_vocation"],
+    (668, "p1"): ["PreProfessionAdministrationByCanon668p1", "first_profession_follows_prior_goods_administration_disposition",
+      "canon668p1_civilly_valid_testament_must_precede_perpetual_profession"],
+    (668, "p2"): ["ChangeGoodsDispositionByCanon668p2", "canon668p2_change_to_goods_disposition_requires_superior_permission",
+      "canon668p2_any_temporal_goods_act_requires_competent_superior_permission"],
+    (668, "p3"): ["InstituteAcquisitionByCanon668p3", "institute_acquires_goods_from_member_effort_or_institute_activity",
+      "canon668p3_pension_subsidy_insurance_accrue_to_institute_unless_proper_law_otherwise"],
     (668, "p4"): ["RenunciationBeforeProfessionByCanon668p4", "LaterRenunciationByCanon668p4", "canon668p4_required_renunciation_precedes_profession_and_takes_effect_on_it", "canon668p4_later_renunciation_requires_proper_law_and_moderator_permission"],
-    (668, "p5"): ["RenunciationEffectByCanon668p5", "full_renunciation_required_by_institute_nature_ends_ownership"],
+    (668, "p5"): ["RenunciationEffectByCanon668p5",
+      "canon668p5_full_renunciation_ends_capacity_and_invalidates_acts_contrary_to_poverty",
+      "canon668p5_post_renunciation_accruals_ceded_to_institute_under_proper_law"],
     (662, "main"): ["ReligiousSupremeRuleByCanon662", "canon662_religious_following_of_christ_is_expressed_in_constitutions"],
-    (663, "p1"): ["ReligiousPrayerByCanon663p1", "canon663p1_contemplation_and_prayer_union_is_first_duty"],
+    (663, "p1"): ["ReligiousPrayerByCanon663p1", "canon663p1_contemplation_and_prayer_union_is_first_duty",
+      "ForemostDutyIdentifiedByCanon663p1", "canon663p1_identifies_both_foremost_duties"],
     (663, "p2"): ["ReligiousEucharisticLifeByCanon663p2", "canon663p2_eucharistic_participation_includes_communion_and_adoration"],
     (663, "p3"): ["ReligiousPrayerPracticeByCanon663p3", "canon663p3_scripture_hours_and_piety_observe_proper_law_and_clerical_duty"],
     (663, "p4"): ["MarianDevotionByCanon663p4", "canon663p4_marian_veneration_includes_rosary"],
@@ -822,13 +833,19 @@ DECLARATIONS = {
     (667, "p1"): ["HouseCloisterByCanon667p1", "canon667p1_cloister_is_adapted_by_proper_law_with_member_only_space"],
     (667, "p2"): ["ContemplativeCloisterByCanon667p2", "canon667p2_contemplative_monasteries_observe_stricter_cloister"],
     (667, "p3"): ["NunsCloisterByCanon667p3", "AdaptedNunsCloisterByCanon667p3", "canon667p3_fully_contemplative_nuns_observe_papal_cloister", "canon667p3_other_nuns_monasteries_define_character_appropriate_cloister"],
-    (667, "p4"): ["EpiscopalCloisterPermissionByCanon667p4", "canon667p4_nonmember_cloister_access_is_cause_and_duration_limited"],
+    (667, "p4"): ["EpiscopalCloisterPermissionByCanon667p4", "canon667p4_nonmember_cloister_access_is_cause_and_duration_limited",
+      "EpiscopalPersonalCloisterEntryAuthorizedByCanon667p4",
+      "EpiscopalOtherCloisterEntryAuthorizedByCanon667p4", "EpiscopalNunCloisterExitAuthorizedByCanon667p4"],
     (669, "p1"): ["ReligiousHabitByCanon669p1", "canon669p1_habit_is_proper_law_governed_sign_of_consecration_and_poverty"],
     (669, "p2"): ["ClericalReligiousDressByCanon669p2", "canon669p2_cleric_without_institute_habit_observes_clerical_dress_norm"],
     (670, "main"): ["InstituteProvidesVocationNeedsByCanon670", "canon670_institute_supplies_vocation_needs_under_constitutions"],
-    (672, "main"): ["ReligiousObligationsByCanon672", "canon672_religious_obligations_retain_clerical_and_permission_conditions"],
+    (672, "main"): ["ReligiousObligationsByCanon672", "canon672_religious_obligations_retain_clerical_conditions",
+      "Canon285p4PermissionFacultyByCanon672",
+      "canon672_own_major_superior_of_pontifical_lay_institute_has_285p4_permission_faculty"],
     (673, "main"): ["ReligiousWitnessByCanon673", "canon673_consecrated_witness_is_fostered_by_prayer_and_penance"],
-    (674, "main"): ["ContemplativeMinistryProtectionByCanon674", "canon674_entirely_contemplative_member_is_not_summoned_to_active_pastoral_ministry"],
+    (674, "main"): ["ContemplativeInstituteCharacterizationByCanon674",
+      "ContemplativeMinistryProtectionByCanon674", "canon674_entirely_contemplative_institutes_hold_distinguished_place",
+      "canon674_entirely_contemplative_member_is_not_summoned_to_pastoral_assistance"],
     (675, "p1"): ["ApostolicInstituteLifeByCanon675p1", "canon675p1_apostolic_institute_unifies_whole_life_and_action"],
     (675, "p2"): ["ApostolicUnionByCanon675p2", "canon675p2_apostolic_action_proceeds_from_and_fosters_union_with_god"],
     (676, "main"): ["LayInstituteMercyByCanon676", "canon676_lay_institutes_persevere_through_works_of_mercy"],
@@ -836,24 +853,38 @@ DECLARATIONS = {
     (677, "p2"): ["AssociationAssistanceByCanon677p2", "canon677p2_institute_assists_associated_faithful_in_family_spirit"],
     (678, "p1"): ["BishopAuthorityOverApostolateByCanon678p1", "canon678p1_bishop_authority_applies_to_pastoral_worship_and_apostolate"],
     (678, "p3"): ["MutualConsultationByCanon678p3", "canon678p3_bishop_and_superior_mutually_consult_on_apostolate"],
-    (679, "main"): ["EpiscopalResidenceProhibitionByCanon679", "canon679_residence_prohibition_requires_extreme_cause_and_immediate_reference"],
-    (680, "main"): ["ApostolicCoordinationByCanon680", "canon680_diocesan_coordination_preserves_institute_character"],
+    (679, "main"): ["EpiscopalResidenceProhibitionAuthorizedByCanon679",
+      "EpiscopalResidenceProhibitionByCanon679", "canon679_conditions_authorize_residence_prohibition",
+      "canon679_residence_prohibition_requires_extreme_cause_and_immediate_reference"],
+    (680, "main"): ["ApostolicCoordinationByCanon680", "canon680_diocesan_coordination_preserves_institute_character",
+      "canon680_ordered_cooperation_and_all_apostolic_coordination_fostered"],
     (681, "p1"): ["EntrustedWorkAuthorityByCanon681p1", "canon681p1_entrusted_work_is_under_bishop_direction_without_erasing_superior_rights"],
-    (682, "p2"): ["RemovalOfEntrustedOfficeByCanon682p2", "canon682p2_either_authority_can_remove_after_notifying_the_other"],
-    (683, "p1"): ["EpiscopalVisitationByCanon683p1", "canon683p1_eligible_work_is_within_bishops_visitation_faculty"],
-    (683, "p2"): ["EpiscopalRemedyByCanon683p2", "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile"],
-    (671, "main"): ["ExternalOfficeByCanon671", "external_office_requires_major_superior_permission"],
-    (675, "p3"): ["ChurchMandateByCanon675p3", "church_mandated_apostolate_requires_competent_mission"],
-    (678, "p2"): ["DualObedienceByCanon678p2", "canon678p2_religious_subject_is_bound_by_bishop_and_superior"],
+    (682, "p2"): ["EntrustedOfficeRemovalAuthorizedByCanon682p2", "RemovalOfEntrustedOfficeByCanon682p2",
+      "canon682p2_entrusting_authority_can_remove_after_informing_superior",
+      "canon682p2_superior_can_remove_after_informing_entrusting_authority",
+      "canon682p2_actual_removal_requires_authorized_actor_and_notice"],
+    (683, "p1"): ["EligibleVisitationSiteByCanon683p1", "EpiscopalVisitationAuthorizedByCanon683p1",
+      "EpiscopalVisitationByCanon683p1", "canon683p1_eligible_work_is_within_bishops_visitation_faculty",
+      "canon683p1_actual_visitation_requires_source_specific_authorization"],
+    (683, "p2"): ["EpiscopalRemedyAuthorizedByCanon683p2", "EpiscopalRemedyByCanon683p2",
+      "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile",
+      "canon683p2_actual_remedy_under_this_canon_requires_visitation_abuse_and_warning"],
+    (671, "main"): ["ExternalOfficeByCanon671", "canon671_external_function_or_office_requires_legitimate_superior_permission"],
+    (675, "p3"): ["ChurchMandateByCanon675p3", "canon675p3_apostolic_action_in_name_mandate_and_communion_of_church"],
+    (678, "p2"): ["DualObedienceByCanon678p2", "canon678p2_external_apostolate_retains_own_superiors_and_discipline",
+      "canon678p2_bishop_urges_obligation_if_case_warrants"],
     (681, "p2"): ["WrittenWorkAgreementByCanon681p2", "entrusted_religious_work_requires_written_bishop_superior_agreement"],
-    (682, "p1"): ["OfficeConferralByCanon682p1", "ecclesiastical_office_conferral_hears_proper_superior"],
-    (684, "p1"): ["TransferByCanon684p1", "perpetual_member_transfer_requires_receiving_and_senior_consents"],
+    (682, "p1"): ["OfficeConferralByCanon682p1", "canon682p1_diocesan_bishop_appointment_requires_superior_presentation_or_assent"],
+    (684, "p1"): ["TransferGrantAndConsentRequirementsByCanon684p1", "TransferByCanon684p1",
+      "canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents"],
     (684, "p2"): ["ProbationByCanon684p2"],
     (684, "p3"): ["AutonomousMonasteryTransferByCanon684p3", "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter"],
     (684, "p4"): ["TransferProbationByCanon684p4", "canon684p4_proper_law_sets_preprofession_probation_time_and_manner"],
     (684, "p5"): ["CrossFormTransferByCanon684p5", "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"],
     (685, "p1"): ["InterimStatusByCanon685p1", "origin_rights_and_obligations_continue_until_new_profession"],
-    (684, "p2"): ["ProbationByCanon684p2", "canon684p2_transfer_probation_precedes_perpetual_profession"],
+    (684, "p2"): ["ProbationRequirementForAdmissionByCanon684p2", "ProbationByCanon684p2",
+      "canon684p2_transfer_probation_precedes_perpetual_profession",
+      "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"],
     (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows"],
     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
@@ -1379,6 +1410,15 @@ def build() -> dict:
     corpus_by_num = {int(c["id"]): c for c in corpus["canons"] if 204 <= int(c["id"]) <= 746}
     reconciled_by_num = {int(c["id"]): c for c in reconciled["canons"] if 204 <= int(c["id"]) <= 746}
     page_cache: dict[str, str] = {}
+    aas_corrections = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["corrections"]
+        if entry.get("language") == "latin"
+        and entry.get("provision") and entry.get("controlling_witness_coordinates")
+        and entry.get("controlling_witness_latin_text")
+        and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
+        and 204 <= int(entry["canon"]) <= 746
+    }
     declaration_kinds = {}
     for module, path in MODULES.items():
         declaration_kinds[module] = {
@@ -1432,9 +1472,12 @@ def build() -> dict:
             theorem_decls = [x for x in decls if declaration_kinds[module].get(x) in {"theorem", "lemma"}]
             source_spans = {}
             source_errors = []
+            # A correction supported by an alternate witness must not replace
+            # the raw HTML text used for the archive row's exact source span.
+            raw_latin = selected.get("raw_latin_text") or selected.get("latin_text")
             for lang, key in (("latin", "latin_text"), ("english", "english_text")):
                 edition_lang = canon.get(lang)
-                text = selected.get(key)
+                text = raw_latin if lang == "latin" else selected.get(key)
                 if edition_lang and edition_lang.get("source_span") and text:
                     url = edition_lang["url"]
                     source = manifest[url]
@@ -1452,7 +1495,7 @@ def build() -> dict:
             row = {
                 "stable_id": stable, "canon": n, "clause": cid,
                 "version_track": "pinned_archive_page_witness",
-                "latin_text": selected.get("latin_text"), "english_text": selected.get("english_text"),
+                "latin_text": raw_latin, "english_text": selected.get("english_text"),
                 "source_witness": source_spans.get("latin"),
                 "translation_witness": source_spans.get("english"),
                 "alignment_status": ("unreviewed_same_id_after_pinned_split_recovery"
@@ -1469,8 +1512,19 @@ def build() -> dict:
                 "blocker": None if complete else "; ".join(
                     ([f"No reviewed clause-specific substantive theorem mapping for {n}:{cid}."] if not decls or not theorem_decls else []) + source_errors),
             }
+            for key in ("source_correction_id", "controlling_latin_text", "controlling_source_witness"):
+                if key in selected:
+                    row[key] = selected[key]
             if split_recovery:
                 row["source_split_recovery"] = split_recovery
+            if (n, cid) == (672, "main"):
+                row["translation_semantic_discrepancy"] = {
+                    "status": "crossreference_mismatch",
+                    "latin_crossreference": "canon 285 paragraph 4",
+                    "english_crossreference": "canon 255 paragraph 4",
+                    "controlling_witness": "Latin",
+                    "note": "Exact pinned English preserved; cannot control final crossreference.",
+                }
             if (n, cid) == (463, "p1"):
                 row["source_context_note"] = (
                     "The p1 lead-in requires the listed people to be summoned as synod members and binds them "
@@ -1484,6 +1538,33 @@ def build() -> dict:
                     "titular-bishop class is qualified by a function entrusted by the Apostolic See or Episcopal "
                     "Conference and exercised in the territory; the Stage 4 rule requires both qualifiers before "
                     "it yields the call and deliberative vote."
+                )
+            if (n, cid) in aas_corrections:
+                # Verify the controlling AAS alternate while preserving the
+                # raw Vatican HTML archive identity and exact source span.
+                import pymupdf
+                from book6_1983_witnesses import normalize_fragment
+                correction = aas_corrections[(n, cid)]
+                coordinates = correction["controlling_witness_coordinates"]
+                corrected = correction["controlling_witness_latin_text"]
+                correction_id = correction["id"]
+                aas_path = ROOT / "data/editions/book6_1983_aas.pdf"
+                if digest(aas_path.read_bytes()) != coordinates["source_sha256"]:
+                    raise ValueError(f"{correction_id}: controlling AAS document hash mismatch")
+                with pymupdf.open(aas_path) as document:
+                    aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+                if (digest(aas_page) != coordinates["page_text_sha256"]
+                    or aas_page[coordinates["start"]:coordinates["end"]] != corrected
+                    or digest(corrected) != coordinates["clause_text_sha256"]
+                    or row["latin_text"].replace(correction["observed"], correction["editorial_reading"]) != corrected):
+                    raise ValueError(f"{correction_id}: controlling AAS clause span mismatch")
+                row["source_correction_id"] = correction_id
+                row["controlling_latin_text"] = corrected
+                row["controlling_source_witness"] = coordinates
+                row["source_context_note"] = (
+                    "The formal model uses the corrected reading from the verified AAS alternate, "
+                    "corroborated by the Vatican English text. The raw Vatican HTML witness and its "
+                    "exact pinned hash and span remain unchanged."
                 )
             if n == 746:
                 row["source_editorial_annotation"] = (

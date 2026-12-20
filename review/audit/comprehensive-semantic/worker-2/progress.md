@@ -1,13 +1,13 @@
 # Worker 2
 
-50/1251 individually assessed.
+100/1251 individually assessed.
 
-Initial grades: {'MAJOR': 33, 'MINOR': 3, 'PASS': 1, 'UNRESOLVED': 1, 'CRITICAL': 12}.
+Initial grades: {'MAJOR': 68, 'MINOR': 7, 'PASS': 3, 'UNRESOLVED': 1, 'CRITICAL': 21}.
 
-Final grades: {'PASS': 45, 'UNRESOLVED': 5}.
+Final grades: {'PASS': 80, 'UNRESOLVED': 20}.
 
-Corrections: 48.
+Corrections: 96.
 
-Unresolved: 5.
+Unresolved: 20.
 
-Next: CIC:659:p2@archive-be259afe3e25.
+Next: CIC:684:p3@archive-be259afe3e25.
