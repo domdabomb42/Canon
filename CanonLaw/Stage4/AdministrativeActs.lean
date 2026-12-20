@@ -518,10 +518,14 @@ structure ContraryLawRescriptCase where
   contraryLaw : WitnessId
   lawContraryToRescript : WitnessId → ActId → Prop
   lawExpresslyRevokes : WitnessId → ActId → Prop
+  lawOperativeAt : WitnessId → Instant → Prop
+  revocationTime : Instant
 
 def RevokedByContraryLawUnderCanon73 (c : ContraryLawRescriptCase) : Prop :=
   c.lawContraryToRescript c.contraryLaw c.rescript.identity ∧
-    c.lawExpresslyRevokes c.contraryLaw c.rescript.identity
+    c.lawExpresslyRevokes c.contraryLaw c.rescript.identity ∧
+    c.lawOperativeAt c.contraryLaw c.revocationTime ∧
+    c.rescript.issuedAt.tick ≤ c.revocationTime.tick
 
 theorem contrary_law_without_express_clause_does_not_revoke_rescript
     (c : ContraryLawRescriptCase)
@@ -529,13 +533,16 @@ theorem contrary_law_without_express_clause_does_not_revoke_rescript
     (notExpress : ¬ c.lawExpresslyRevokes c.contraryLaw c.rescript.identity) :
     ¬ RevokedByContraryLawUnderCanon73 c := by
   intro revoked
-  exact notExpress revoked.2
+  exact notExpress revoked.2.1
 
 theorem express_contrary_law_can_revoke_rescript
     (c : ContraryLawRescriptCase)
     (contrary : c.lawContraryToRescript c.contraryLaw c.rescript.identity)
-    (express : c.lawExpresslyRevokes c.contraryLaw c.rescript.identity) :
-    RevokedByContraryLawUnderCanon73 c := ⟨contrary, express⟩
+    (express : c.lawExpresslyRevokes c.contraryLaw c.rescript.identity)
+    (operative : c.lawOperativeAt c.contraryLaw c.revocationTime)
+    (afterIssue : c.rescript.issuedAt.tick ≤ c.revocationTime.tick) :
+    RevokedByContraryLawUnderCanon73 c :=
+  ⟨contrary, express, operative, afterIssue⟩
 
 /-- C.78 §1 concerns a presumption, not objective perpetuity. A report of
 finite duration and an accepted contrary proof are separate. -/
@@ -553,64 +560,78 @@ structure PrivilegeDurationFinding where
   foundAt : Instant
 
 structure PrivilegeDurationEvidence where
+  isPrivilege : ActId → Prop
+  assessedAt : Instant
   reported : PrivilegeDurationReport → Prop
   accepted : PrivilegeDurationFinding → Prop
 
 def ContraryDurationProved (e : PrivilegeDurationEvidence)
     (privilege : ActId) : Prop :=
-  ∃ finding, e.accepted finding ∧ finding.content.privilege = privilege
+  ∃ finding, e.accepted finding ∧ finding.content.privilege = privilege ∧
+    finding.foundAt.tick ≤ e.assessedAt.tick
 
 def PresumedPerpetualByCanon78p1 (e : PrivilegeDurationEvidence)
     (privilege : ActId) : Prop :=
-  ¬ ContraryDurationProved e privilege
+  e.isPrivilege privilege ∧ ¬ ContraryDurationProved e privilege
 
 theorem no_accepted_contrary_finding_presumes_perpetuity
     (e : PrivilegeDurationEvidence) (privilege : ActId)
+    (privilegeKind : e.isPrivilege privilege)
     (none : ∀ finding, ¬ e.accepted finding) :
     PresumedPerpetualByCanon78p1 e privilege := by
+  refine ⟨privilegeKind, ?_⟩
   intro contrary
-  rcases contrary with ⟨finding, accepted, _⟩
+  rcases contrary with ⟨finding, accepted, _, _⟩
   exact none finding accepted
 
 theorem accepted_contrary_finding_defeats_presumption
     (e : PrivilegeDurationEvidence) (privilege : ActId)
     (finding : PrivilegeDurationFinding) (accepted : e.accepted finding)
-    (same : finding.content.privilege = privilege) :
+    (same : finding.content.privilege = privilege)
+    (beforeAssessment : finding.foundAt.tick ≤ e.assessedAt.tick) :
     ¬ PresumedPerpetualByCanon78p1 e privilege := by
   intro presumed
-  exact presumed ⟨finding, accepted, same⟩
+  exact presumed.2 ⟨finding, accepted, same, beforeAssessment⟩
 
 theorem reports_without_accepted_findings_do_not_defeat_presumption
-    (privilege : ActId) (reports : PrivilegeDurationReport → Prop) :
-    ∃ e : PrivilegeDurationEvidence,
-      e.reported = reports ∧ PresumedPerpetualByCanon78p1 e privilege := by
-  let e : PrivilegeDurationEvidence := ⟨reports, fun _ => False⟩
-  exact ⟨e, rfl, no_accepted_contrary_finding_presumes_perpetuity e privilege
-    (fun _ accepted => accepted)⟩
+    (e : PrivilegeDurationEvidence) (privilege : ActId)
+    (privilegeKind : e.isPrivilege privilege)
+    (noAccepted : ¬ ContraryDurationProved e privilege) :
+    PresumedPerpetualByCanon78p1 e privilege :=
+  ⟨privilegeKind, noAccepted⟩
 
-/-- C.78 §2 extinguishes an identified personal privilege with the death
-of the person it follows. The death event is checked in a coherent model. -/
+/-- C.78 §2 speaks of extinction of the person whom the privilege follows.
+A physical person's death and juridic person's extinction are distinct
+factual routes; their canonical predicates are supplied. -/
 structure PersonalPrivilegeCase where
   facts : CoherentFacts
   grant : ActId
-  person : PhysicalPersonId
+  person : SubjectId
   grantedAt : Instant
-  followsPerson : ActId → PhysicalPersonId → Prop
-  deathEvent : EventId
-  deathAt : Instant
+  privilegeGrantedAt : ActId → Instant → Prop
+  actualGrant : privilegeGrantedAt grant grantedAt
+  followsPerson : ActId → SubjectId → Prop
+  extinctionEvent : EventId
+  extinctionAt : Instant
   deathOf : EventId → PhysicalPersonId → Prop
-  deathOccurred : facts.facts.eventOccurred deathEvent deathAt
-  grantBeforeDeath : grantedAt.tick ≤ deathAt.tick
+  juridicExtinctionOf : EventId → JuridicPersonId → Prop
+  extinctionOccurred : facts.facts.eventOccurred extinctionEvent extinctionAt
+  grantBeforeExtinction : grantedAt.tick ≤ extinctionAt.tick
+
+def PrivilegeHolderExtinguished (c : PersonalPrivilegeCase) : Prop :=
+  match c.person with
+  | .physical person => c.deathOf c.extinctionEvent person
+  | .juridic person => c.juridicExtinctionOf c.extinctionEvent person
 
 inductive ExtinguishedByCanon78p2 (c : PersonalPrivilegeCase) : Prop where
-  | death : c.followsPerson c.grant c.person →
-      c.deathOf c.deathEvent c.person → ExtinguishedByCanon78p2 c
+  | personExtinguished : c.followsPerson c.grant c.person →
+      PrivilegeHolderExtinguished c → ExtinguishedByCanon78p2 c
 
-theorem personal_privilege_ends_at_holder_death (c : PersonalPrivilegeCase)
+theorem personal_privilege_ends_at_holder_extinction (c : PersonalPrivilegeCase)
     (personal : c.followsPerson c.grant c.person)
-    (death : c.deathOf c.deathEvent c.person) :
+    (extinct : PrivilegeHolderExtinguished c) :
     ExtinguishedByCanon78p2 c :=
-  ExtinguishedByCanon78p2.death personal death
+  ExtinguishedByCanon78p2.personExtinguished personal extinct
 
 theorem nonpersonal_privilege_not_ended_by_this_route
     (c : PersonalPrivilegeCase)
@@ -618,15 +639,15 @@ theorem nonpersonal_privilege_not_ended_by_this_route
     ¬ ExtinguishedByCanon78p2 c := by
   intro ended
   cases ended with
-  | death personal _ => exact notPersonal personal
+  | personExtinguished personal _ => exact notPersonal personal
 
-theorem death_of_other_person_does_not_end_this_privilege
+theorem another_persons_extinction_does_not_end_this_privilege
     (c : PersonalPrivilegeCase)
-    (notHolderDeath : ¬ c.deathOf c.deathEvent c.person) :
+    (notHolderExtinction : ¬ PrivilegeHolderExtinguished c) :
     ¬ ExtinguishedByCanon78p2 c := by
   intro ended
   cases ended with
-  | death _ holderDeath => exact notHolderDeath holderDeath
+  | personExtinguished _ holderExtinct => exact notHolderExtinction holderExtinct
 
 /-- C.81's exception names an express pleasure clause or an equivalent
 expression. Such a clause removes the c.81 protection; it does not by itself
@@ -636,32 +657,34 @@ inductive PleasureClause where
   | equivalent : WitnessId → PleasureClause
 
 structure PrivilegeIssuerExpiryCase where
-  privilege : ActId
+  privilege : SingularAct
+  isPrivilege : ActId → Prop
+  establishedPrivilege : isPrivilege privilege.identity
   grantor : SubjectId
+  sameGrantor : grantor = privilege.issuer
   facts : CoherentFacts
   authorityExpiryEvent : EventId
   expiredAt : Instant
-  authorityEnded : SubjectId → EventId → Prop
+  authorityEnded : SubjectId → ActId → EventId → Prop
   occurred : facts.facts.eventOccurred authorityExpiryEvent expiredAt
-  ended : authorityEnded grantor authorityExpiryEvent
-  pleasureClause : Option PleasureClause
+  ended : authorityEnded grantor privilege.identity authorityExpiryEvent
+  grantBeforeExpiry : privilege.issuedAt.tick ≤ expiredAt.tick
+  containsPleasureClause : ActId → PleasureClause → Prop
 
 def ProtectedFromIssuerExpiryByCanon81 (c : PrivilegeIssuerExpiryCase) : Prop :=
-  c.pleasureClause = none
+  ∀ clause, ¬ c.containsPleasureClause c.privilege.identity clause
 
 theorem ordinary_issuer_expiry_does_not_extinguish_privilege
     (c : PrivilegeIssuerExpiryCase)
-    (noClause : c.pleasureClause = none) :
+    (noClause : ∀ clause, ¬ c.containsPleasureClause c.privilege.identity clause) :
     ProtectedFromIssuerExpiryByCanon81 c := noClause
 
 theorem express_pleasure_clause_removes_canon81_protection
     (c : PrivilegeIssuerExpiryCase) (clause : PleasureClause)
-    (express : c.pleasureClause = some clause) :
+    (express : c.containsPleasureClause c.privilege.identity clause) :
     ¬ ProtectedFromIssuerExpiryByCanon81 c := by
   intro hProtected
-  unfold ProtectedFromIssuerExpiryByCanon81 at hProtected
-  rw [express] at hProtected
-  cases hProtected
+  exact hProtected clause express
 
 /-- C.69's open presentation period applies only when the rescript does not
 specify one. The proposed presentation must follow the act's issue; fraud
@@ -672,33 +695,40 @@ structure RescriptPresentationCase where
   executor : SubjectId
   designatedExecutor : ActId → SubjectId → Prop
   designated : designatedExecutor act.identity executor
-  specifiedDeadline : Option Instant
-  fraud : Prop
-  malice : Prop
+  executorRequired : act.executorRequired = true
+  presentationTimeSpecified : ActId → Prop
+  fraudAt : ActId → SubjectId → Instant → Prop
+  maliceAt : ActId → SubjectId → Instant → Prop
 
 def MayPresentAtByCanon69 (c : RescriptPresentationCase)
     (t : Instant) : Prop :=
-  c.specifiedDeadline = none ∧ c.act.issuedAt.tick ≤ t.tick ∧
-  ¬ c.fraud ∧ ¬ c.malice
+  ¬ c.presentationTimeSpecified c.act.identity ∧
+  c.act.issuedAt.tick ≤ t.tick ∧
+  ¬ c.fraudAt c.act.identity c.executor t ∧
+  ¬ c.maliceAt c.act.identity c.executor t
 
 theorem open_rescript_presentation_has_no_elapsed_time_limit
     (c : RescriptPresentationCase)
-    (openTime : c.specifiedDeadline = none)
-    (honest : ¬ c.fraud) (withoutMalice : ¬ c.malice)
-    (t : Instant) (afterIssue : c.act.issuedAt.tick ≤ t.tick) :
+    (openTime : ¬ c.presentationTimeSpecified c.act.identity)
+    (t : Instant)
+    (honest : ¬ c.fraudAt c.act.identity c.executor t)
+    (withoutMalice : ¬ c.maliceAt c.act.identity c.executor t)
+    (afterIssue : c.act.issuedAt.tick ≤ t.tick) :
     MayPresentAtByCanon69 c t :=
   ⟨openTime, afterIssue, honest, withoutMalice⟩
 
 theorem fraud_blocks_open_presentation (c : RescriptPresentationCase)
-    (fraud : c.fraud) (t : Instant) :
+    (t : Instant) (fraud : c.fraudAt c.act.identity c.executor t) :
     ¬ MayPresentAtByCanon69 c t := by
   intro permitted
   exact permitted.2.2.1 fraud
 
 theorem later_presentation_remains_permitted (c : RescriptPresentationCase)
-    (t : Instant) (elapsed : Nat) (permitted : MayPresentAtByCanon69 c t) :
+    (t : Instant) (elapsed : Nat) (permitted : MayPresentAtByCanon69 c t)
+    (honestLater : ¬ c.fraudAt c.act.identity c.executor ⟨t.tick + elapsed⟩)
+    (withoutMaliceLater : ¬ c.maliceAt c.act.identity c.executor ⟨t.tick + elapsed⟩) :
     MayPresentAtByCanon69 c ⟨t.tick + elapsed⟩ := by
-  refine ⟨permitted.1, ?_, permitted.2.2.1, permitted.2.2.2⟩
+  refine ⟨permitted.1, ?_, honestLater, withoutMaliceLater⟩
   exact Nat.le_trans permitted.2.1 (Nat.le_add_right _ _)
 
 /-- C.70 entrusts the choice to an identified executor. The decision must
@@ -712,13 +742,17 @@ structure EntrustedFavorCase where
   executor : SubjectId
   entrusted : ActId → SubjectId → Prop
   entrustedHere : entrusted act.identity executor
+  executorRequired : act.executorRequired = true
   assessment : ActId
   assessmentBy : ActId → SubjectId → Prop
   assessmentOf : ActId → ActId → Prop
   prudentInConscience : ActId → Prop
   decision : FavorDecision
   decisionOf : ActId → ActId → FavorDecision → Prop
-  actualDecision : decisionOf assessment act.identity decision
+
+/-- The faculty of decision exists before the executor exercises it. -/
+def DiscretionToGrantOrDenyByCanon70 (c : EntrustedFavorCase) : Prop :=
+  c.entrusted c.act.identity c.executor
 
 def AuthorizedDecisionByCanon70 (c : EntrustedFavorCase) : Prop :=
   c.assessmentBy c.assessment c.executor ∧
@@ -729,9 +763,14 @@ def AuthorizedDecisionByCanon70 (c : EntrustedFavorCase) : Prop :=
 theorem prudent_executor_can_grant_or_deny (c : EntrustedFavorCase)
     (byExecutor : c.assessmentBy c.assessment c.executor)
     (aboutRescript : c.assessmentOf c.assessment c.act.identity)
-    (prudent : c.prudentInConscience c.assessment) :
+    (prudent : c.prudentInConscience c.assessment)
+    (actualDecision : c.decisionOf c.assessment c.act.identity c.decision) :
     AuthorizedDecisionByCanon70 c :=
-  ⟨byExecutor, aboutRescript, prudent, c.actualDecision⟩
+  ⟨byExecutor, aboutRescript, prudent, actualDecision⟩
+
+theorem entrusting_concession_confers_discretion_before_decision
+    (c : EntrustedFavorCase) : DiscretionToGrantOrDenyByCanon70 c :=
+  c.entrustedHere
 
 theorem other_executors_assessment_does_not_authorize_decision
     (c : EntrustedFavorCase)

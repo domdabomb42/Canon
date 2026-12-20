@@ -1,4 +1,4 @@
-import CanonLaw.Stage4.AdministrativeActs
+import CanonLaw.Stage4.DispensationAuthorityAndLimits
 
 /-! C.91, local witness in
 `data/processed/reconciled-candidate-inventory.json`. This concerns the
@@ -8,57 +8,58 @@ unknown or unsurveyed witness. -/
 namespace CanonLaw.Stage4.DispensationTerritory
 
 open CanonLaw.Ontology
-open CanonLaw.Stage4.AdministrativeActs
+open CanonLaw.Stage4.DispensationAuthorityAndLimits
 
 structure TerritorialDispensationCase where
-  dispensation : DispensationCase
+  dispensation : GrantingAuthorityModel
   holder : SubjectId
-  holderIsIssuer : holder = dispensation.act.issuer
+  holderIsIssuer : holder = dispensation.matter.proposedAct.issuer
   recipient : SubjectId
-  recipientIsBeneficiary : recipient = dispensation.act.beneficiary
+  recipientIsBeneficiary : recipient = dispensation.matter.proposedAct.beneficiary
   holderTerritory : TerritoryId
+  territoryOfHolder : SubjectId → TerritoryId → Instant → Prop
+  identifiedTerritory : territoryOfHolder holder holderTerritory dispensation.matter.proposedAct.issuedAt
   locationAt : SubjectId → Instant → TerritoryId → Prop
-  subjectOf : SubjectId → SubjectId → Prop
+  subjectOf : SubjectId → SubjectId → Instant → Prop
   traveler : SubjectId → Instant → Prop
-  selectedContrary : Option WitnessId
-  expresslyProhibitsTravelerDispensation : WitnessId → SubjectId → TerritoryId → Prop
+  expresslyProhibitsTravelerDispensation : WitnessId → SubjectId → TerritoryId → VersionId → SubjectId → Instant → Prop
   contrarySurveyComplete : Prop
 
 def HasEstablishedExpressContrary (c : TerritorialDispensationCase) : Prop :=
-  ∃ witness, c.selectedContrary = some witness ∧
-    c.expresslyProhibitsTravelerDispensation witness c.holder c.holderTerritory
+  ∃ witness, c.expresslyProhibitsTravelerDispensation witness c.holder c.holderTerritory
+    c.dispensation.matter.law c.recipient c.dispensation.matter.proposedAct.issuedAt
 
 inductive MayExerciseDispensingPowerByCanon91
     (c : TerritorialDispensationCase) : Prop where
   | subject :
-      authorityGround c.dispensation →
-      c.subjectOf c.holder c.recipient →
+      GrantableUnderCanon85 c.dispensation →
+      c.subjectOf c.holder c.recipient c.dispensation.matter.proposedAct.issuedAt →
       MayExerciseDispensingPowerByCanon91 c
   | travelerPresent :
-      authorityGround c.dispensation →
-      c.traveler c.recipient c.dispensation.act.issuedAt →
-      c.locationAt c.recipient c.dispensation.act.issuedAt
+      GrantableUnderCanon85 c.dispensation →
+      c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt →
+      c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
         c.holderTerritory →
       c.contrarySurveyComplete →
       ¬ HasEstablishedExpressContrary c →
       MayExerciseDispensingPowerByCanon91 c
   | self :
-      authorityGround c.dispensation →
+      GrantableUnderCanon85 c.dispensation →
       c.recipient = c.holder →
       MayExerciseDispensingPowerByCanon91 c
 
 theorem power_over_subject_independent_of_both_locations
     (c : TerritorialDispensationCase)
-    (power : authorityGround c.dispensation)
-    (subject : c.subjectOf c.holder c.recipient) :
+    (power : GrantableUnderCanon85 c.dispensation)
+    (subject : c.subjectOf c.holder c.recipient c.dispensation.matter.proposedAct.issuedAt) :
     MayExerciseDispensingPowerByCanon91 c :=
   .subject power subject
 
 theorem present_traveler_requires_completed_contrary_survey
     (c : TerritorialDispensationCase)
-    (power : authorityGround c.dispensation)
-    (traveler : c.traveler c.recipient c.dispensation.act.issuedAt)
-    (present : c.locationAt c.recipient c.dispensation.act.issuedAt
+    (power : GrantableUnderCanon85 c.dispensation)
+    (traveler : c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt)
+    (present : c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
       c.holderTerritory)
     (survey : c.contrarySurveyComplete)
     (noContrary : ¬ HasEstablishedExpressContrary c) :
@@ -67,14 +68,14 @@ theorem present_traveler_requires_completed_contrary_survey
 
 theorem self_dispensation_uses_existing_power
     (c : TerritorialDispensationCase)
-    (power : authorityGround c.dispensation)
+    (power : GrantableUnderCanon85 c.dispensation)
     (self : c.recipient = c.holder) :
     MayExerciseDispensingPowerByCanon91 c :=
   .self power self
 
 theorem absence_of_power_blocks_all_canon91_routes
     (c : TerritorialDispensationCase)
-    (noPower : ¬ authorityGround c.dispensation) :
+    (noPower : ¬ GrantableUnderCanon85 c.dispensation) :
     ¬ MayExerciseDispensingPowerByCanon91 c := by
   intro route
   cases route with
@@ -85,9 +86,9 @@ theorem absence_of_power_blocks_all_canon91_routes
 theorem identified_contrary_blocks_traveler_route
     (c : TerritorialDispensationCase)
     (contrary : HasEstablishedExpressContrary c) :
-    ¬ (authorityGround c.dispensation ∧
-      c.traveler c.recipient c.dispensation.act.issuedAt ∧
-      c.locationAt c.recipient c.dispensation.act.issuedAt
+    ¬ (GrantableUnderCanon85 c.dispensation ∧
+      c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt ∧
+      c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
         c.holderTerritory ∧ c.contrarySurveyComplete ∧
       ¬ HasEstablishedExpressContrary c) := by
   intro route

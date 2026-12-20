@@ -28,6 +28,7 @@ structure PlaceFacts where
   intendsThreeMonths : PhysicalPersonId → TerritoryId → Instant → Prop
   completedFiveYears : PhysicalPersonId → TerritoryId → Instant → Prop
   completedThreeMonths : PhysicalPersonId → TerritoryId → Instant → Prop
+  presentAt : PhysicalPersonId → TerritoryId → Instant → Prop
 
 def domicileAcquisitionGround (f : PlaceFacts) (p : PhysicalPersonId)
     (place : TerritoryId) (t : Instant) : Prop :=
@@ -52,19 +53,19 @@ every place where either kind of home is held. `current` is the supplied
 actual location; it is not the sustained residence used for c.102. -/
 def travelerAt (f : PlaceFacts) (p : PhysicalPersonId) (current : TerritoryId)
     (t : Instant) : Prop :=
-  ¬ f.domicile p current t ∧ ¬ f.quasiDomicile p current t ∧
+  f.presentAt p current t ∧ ¬ f.domicile p current t ∧ ¬ f.quasiDomicile p current t ∧
   (∃ home, f.domicile p home t ∨ f.quasiDomicile p home t)
 
 theorem traveler_retains_home (f : PlaceFacts) (p : PhysicalPersonId)
     (current : TerritoryId) (t : Instant) (h : travelerAt f p current t) :
     ∃ home, residentAt f p home t ∨ temporaryResidentAt f p home t := by
-  exact h.2.2
+  exact h.2.2.2
 
 theorem traveler_not_transient (f : PlaceFacts) (p : PhysicalPersonId)
     (current : TerritoryId) (t : Instant) (h : travelerAt f p current t) :
     ¬ transientAt f p t := by
   intro ht
-  rcases h.2.2 with ⟨home, hd | hq⟩
+  rcases h.2.2.2 with ⟨home, hd | hq⟩
   · exact (ht home).1 hd
   · exact (ht home).2 hq
 
@@ -72,7 +73,7 @@ theorem traveler_not_resident_at_current (f : PlaceFacts)
     (p : PhysicalPersonId) (current : TerritoryId) (t : Instant)
     (h : travelerAt f p current t) :
     ¬ residentAt f p current t ∧ ¬ temporaryResidentAt f p current t :=
-  ⟨h.1, h.2.1⟩
+  ⟨h.2.1, h.2.2.1⟩
 
 theorem no_local_home_with_no_retained_home_is_not_travel
     (f : PlaceFacts) (p : PhysicalPersonId) (current : TerritoryId)
@@ -91,13 +92,13 @@ theorem traveler_and_transient_cases_are_satisfiable
   · let f : PlaceFacts := ⟨fun _ place _ => place = home,
       fun _ _ _ => False, fun _ _ _ => True,
       fun _ _ _ => False, fun _ _ _ => False,
-      fun _ _ _ => False, fun _ _ _ => False⟩
+      fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
     refine ⟨f, p, current, t, ?_⟩
-    exact ⟨distinct, (fun impossible => impossible),
+    exact ⟨trivial, distinct, (fun impossible => impossible),
       home, Or.inl rfl⟩
   · let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
       fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
-      fun _ _ _ => False, fun _ _ _ => False⟩
+      fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
     exact ⟨f, p, t, fun _ =>
       ⟨(fun impossible => impossible), (fun impossible => impossible)⟩⟩
 
@@ -147,7 +148,7 @@ theorem acquisition_model_short_stay_boundary :
       ¬ temporaryResidentAt m.facts p place t := by
   let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
     fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
-    fun _ _ _ => False, fun _ _ _ => False⟩
+    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
   let m : AcquisitionModel := ⟨f,
     by intro p place t h; simp [domicileAcquisitionGround, f] at h,
     by intro p place t h; simp [quasiAcquisitionGround, f] at h⟩
@@ -227,7 +228,7 @@ theorem residence_alone_not_acquisition :
       f.resides p place t ∧ ¬ domicileAcquisitionGround f p place t := by
   let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
     fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
-    fun _ _ _ => False, fun _ _ _ => False⟩
+    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
   exact ⟨f, ⟨"p"⟩, ⟨"place"⟩, ⟨0⟩, trivial, by simp [domicileAcquisitionGround, f]⟩
 
 /-- Departure requires a separately supplied intent and respects derivative

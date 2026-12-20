@@ -1,0 +1,23 @@
+{
+  "batch": 3,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 317,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 582,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:102:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedYears"
+    },
+    {
+      "stable_id": "CIC:102:p2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ResidenceReckoning.ResidenceEpisode.completedMonths"
+    }
+  ],
+  "regression_proofs": 90,
+  "prior001_regression_proofs": 70,
+  "prior002_regression_proofs": 85
+}

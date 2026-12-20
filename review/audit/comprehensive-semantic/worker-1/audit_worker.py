@@ -60,12 +60,17 @@ def save_record(a):
     src=test.read_text(encoding='utf-8') if test.exists() else ''
     imports=set(re.findall(r'^import (\S+)',src,flags=re.M))
     imports.add(modulepath(r['lean_module']))
+    imports.update(modulepath(m) for m in r.get('supporting_lean_modules', []))
+    imports.update(modulepath(m) for m in r.get('mapping_modules', []))
     src=re.sub(r'^import .*\n','',src,flags=re.M).lstrip('\n')
     a['regression_file']=test.relative_to(WORK).as_posix()
     env = dict(os.environ, LEAN_PATH=str(WORK/'.lake/build/lib/lean'))
     current=WORK/'tmp/worker1-current.lean'
     current.parent.mkdir(exist_ok=True)
-    current.write_text('import '+modulepath(r['lean_module'])+'\n\n'+a['regression']+'\n',encoding='utf-8')
+    current_imports={modulepath(r['lean_module'])}
+    current_imports.update(modulepath(m) for m in r.get('supporting_lean_modules', []))
+    current_imports.update(modulepath(m) for m in r.get('mapping_modules', []))
+    current.write_text(''.join(f'import {m}\n' for m in sorted(current_imports))+'\n'+a['regression']+'\n',encoding='utf-8')
     try:
         proc=subprocess.run(['lean','-j','1',str(current.relative_to(WORK))],cwd=WORK,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
     except subprocess.TimeoutExpired:

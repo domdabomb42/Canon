@@ -18,7 +18,8 @@ structure ClericalDispensationCase where
   ministerialRole : PhysicalPersonId → MinisterialRole → Instant → Prop
   ordainedRoleCoherent : ∀ p role t,
     ministerialRole p role t → facts.ordainedAt p t
-  expressGrant : WitnessId → PhysicalPersonId → VersionId → Prop
+  expressGrant : WitnessId → PhysicalPersonId → VersionId → String → Prop
+  expressGrantOperativeAt : WitnessId → Instant → Prop
 
 def HasCanon89Role (c : ClericalDispensationCase) : Prop :=
   ∃ role, c.ministerialRole c.person role
@@ -26,6 +27,8 @@ def HasCanon89Role (c : ClericalDispensationCase) : Prop :=
 
 def ExpressDispensingGrant (c : ClericalDispensationCase) : Prop :=
   ∃ witness, c.expressGrant witness c.person c.authority.matter.law
+    c.authority.matter.particularCase ∧
+    c.expressGrantOperativeAt witness c.authority.matter.proposedAct.issuedAt
 
 /-- An express grant is a necessary additional gate for the specified roles.
 It does not bypass the c.85 authority and merely ecclesiastical-law tests. -/

@@ -15,36 +15,44 @@ structure PrivilegeGrantCase where
   particularAct : ActId → Prop
   isFavor : ActId → Prop
   benefits : ActId → SubjectId → Prop
-  beneficiary : SubjectId
-  identifiedBenefit : benefits act.identity beneficiary
+  beneficiaries : List SubjectId
+  beneficiariesDistinct : beneficiaries.Nodup
+  primaryIncluded : act.beneficiary ∈ beneficiaries
+  identifiedBenefits : ∀ person, person ∈ beneficiaries ↔ benefits act.identity person
   legislator : SubjectId → Prop
+  legislatorCompetentFor : SubjectId → ActId → Instant → Prop
   executivePower : SubjectId → Instant → Prop
   legislatorGrantedPrivilegePower : SubjectId → SubjectId → Prop
+  delegatedPrivilegeScope : SubjectId → SubjectId → ActId → Instant → Prop
 
 def Canon76PrivilegeContent (c : PrivilegeGrantCase) : Prop :=
   c.particularAct c.act.identity ∧ c.isFavor c.act.identity ∧
-    c.benefits c.act.identity c.beneficiary
+    (∀ person, person ∈ c.beneficiaries ↔ c.benefits c.act.identity person)
 
 inductive AuthorizedPrivilegeGrantByCanon76p1
     (c : PrivilegeGrantCase) : Prop where
   | legislator :
       Canon76PrivilegeContent c →
       c.legislator c.act.issuer →
+      c.legislatorCompetentFor c.act.issuer c.act.identity c.act.issuedAt →
       AuthorizedPrivilegeGrantByCanon76p1 c
   | delegatedExecutive (lawgiver : SubjectId) :
       Canon76PrivilegeContent c →
       c.legislator lawgiver →
+      c.legislatorCompetentFor lawgiver c.act.identity c.act.issuedAt →
       c.executivePower c.act.issuer c.act.issuedAt →
       c.legislatorGrantedPrivilegePower lawgiver c.act.issuer →
+      c.delegatedPrivilegeScope lawgiver c.act.issuer c.act.identity c.act.issuedAt →
       AuthorizedPrivilegeGrantByCanon76p1 c
 
 theorem legislator_can_grant_identified_particular_favor
     (c : PrivilegeGrantCase)
     (particular : c.particularAct c.act.identity)
     (favor : c.isFavor c.act.identity)
-    (legislator : c.legislator c.act.issuer) :
+    (legislator : c.legislator c.act.issuer)
+    (competent : c.legislatorCompetentFor c.act.issuer c.act.identity c.act.issuedAt) :
     AuthorizedPrivilegeGrantByCanon76p1 c :=
-  .legislator ⟨particular, favor, c.identifiedBenefit⟩ legislator
+  .legislator ⟨particular, favor, c.identifiedBenefits⟩ legislator competent
 
 theorem executive_power_alone_does_not_supply_privilege_grant_route
     (c : PrivilegeGrantCase)
@@ -54,8 +62,8 @@ theorem executive_power_alone_does_not_supply_privilege_grant_route
     ¬ AuthorizedPrivilegeGrantByCanon76p1 c := by
   intro route
   cases route with
-  | legislator _ issuerLawgiver => exact notLegislator issuerLawgiver
-  | delegatedExecutive lawgiver _ _ _ grant =>
+  | legislator _ issuerLawgiver _ => exact notLegislator issuerLawgiver
+  | delegatedExecutive lawgiver _ _ _ _ grant _ =>
       exact noLegislatorGrant lawgiver grant
 
 structure PrivilegePossessionCase where
