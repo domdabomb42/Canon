@@ -658,6 +658,15 @@ def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dic
         return None, "latin_text_missing"
     latin_hash = hashlib.sha256(latin.encode("utf-8")).hexdigest()
     supplied = row.get("source_witness") or {}
+    if supplied.get("coordinate") == "official_erratum_composite":
+        from aas_erratum_witness import verify_composite_aas_witness
+        registered = next((correction for correction in load(ROOT / "data/source_corrections.json")["corrections"]
+                           if correction["id"] == row.get("source_correction_id")), None)
+        if (not registered or registered["controlling_witness_coordinates"] != supplied
+                or registered["controlling_witness_latin_text"] != latin
+                or not verify_composite_aas_witness(supplied, latin, ROOT / "data/editions/book6_1983_aas.pdf")):
+            return None, "official_erratum_composite_witness_mismatch"
+        return supplied, "original_and_official_erratum_composite_verified_in_locked_pdf"
     source_url = supplied.get("source_url") or roster.get("latin_url")
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
     clause_hash = supplied.get("clause_text_sha256")
@@ -749,6 +758,11 @@ def has_exact_source_coordinates(witness: dict | None) -> bool:
     if isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int):
         return witness["start"] < witness["end"]
     slices = witness.get("slices")
+    if witness.get("coordinate") == "official_erratum_composite":
+        return (isinstance(slices, list) and len(slices) == 2 and all(
+            isinstance(item.get("page_zero_based"), int) and isinstance(item.get("start"), int)
+            and isinstance(item.get("end"), int) and item["start"] < item["end"]
+            and re.fullmatch(r"[0-9a-f]{64}", str(item.get("clause_text_sha256", ""))) for item in slices))
     return (witness.get("coordinate") == "normalized_registered_block_text_slices" and
             witness.get("join_rule") == "single_ASCII_space_between_registered_slices" and
             isinstance(slices, list) and bool(slices) and all(
@@ -809,6 +823,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         # bytes without resolving the discrepancy in the original web page.
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
+    if witness and witness.get("coordinate") == "official_erratum_composite":
+        issues.append("official_erratum_applicability_review_pending")
     if witness and witness.get("editorial_correction"):
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
@@ -854,7 +870,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
             "independent_transcription_review_pending": True,
         }} if row.get("source_correction_id") else {}),
         "source_span": ({key: witness[key] for key in
-            ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
+            ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule", "replacement_from", "replacement_to")
             if key in witness} if has_exact_source_coordinates(witness) else None),
         "translation_span": ({key: row["translation_witness"][key] for key in
             ("coordinate", "start", "end", "containing_canon_span")

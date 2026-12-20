@@ -407,6 +407,52 @@
         "end": 1185,
         "clause_text_sha256": "368268a335b76f4375282def9029a8c495cabce63707f350ea3b5054dc54f48d"
       }
+    },
+    {
+      "id": "WEB-688-P2",
+      "canon": "688",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "indultum discendi",
+      "editorial_reading": "indultum discedendi",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed p. 127 (PDF page index 157) and 22 Sep 1983 errata appendix printed p. 323 (PDF page index 353)",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "status": "vatican_aas_ocr_original_and_official_erratum_composite_agent_collated_raw_html_preserved",
+      "review_limit": "Rendered PDF p157 reads discedendi. The rendered official September 1983 appendix p353 supplies the missing commas, already present in the pinned web Latin. The composite keeps that official punctuation and normalizes print-only punctuation spacing; it is constructed from two exact locked source slices. Pinned English reflects subsequent wording. Physical print transcription, individual effective scope and qualified canonical interpretation remain pending.",
+      "controlling_witness_latin_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii; in institutis autem iuris dioecesani et in monasteriis, de quibus in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
+      "controlling_witness_coordinates": {
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "clause_text_sha256": "24b62ad63c6062cff75e56f48e6549b71d63d09e6c71ac0aea30504acfe862d9",
+        "replacement_from": "monasteriis de quibus in can. 615",
+        "replacement_to": "monasteriis, de quibus in can. 615,",
+        "slices": [
+          {
+            "role": "original_clause",
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 157,
+            "page_text_sha256": "8cf3a6155e214a08e01c42e61f8f18d8809d02052de6f6ba6f8870d1ee37585d",
+            "start": 791,
+            "end": 1140,
+            "clause_text_sha256": "43bbbdf4703a74acc14ece6f299883901a2171f809130490c8b06bd654ece5fc",
+            "text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii ; in institutis autem iuris dioecesani et in monasteriis de quibus in can. 615 indultum, ut valeat, confirmari debet ab Episcopo domus assignationis."
+          },
+          {
+            "role": "published_erratum",
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 353,
+            "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+            "start": 468,
+            "end": 532,
+            "clause_text_sha256": "1d0a562920a5464073c81b1efa37a1b866a0fd078d42fbc07803cd708c1735e9",
+            "text": "       688,  i 2        »    monasteriis, de quibus in can. 615,"
+          }
+        ]
+      }
     }
   ],
   "official_errata_witnesses": [

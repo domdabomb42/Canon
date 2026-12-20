@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from source_parser import candidates, normalize, select
 from ingest import apply_recorded_source_correction, corrective_clause_metadata, parse_canons
 from subdivisions import split_clauses
+from aas_erratum_witness import verify_composite_aas_witness
 
 
 class SourceParserTests(unittest.TestCase):
@@ -44,6 +45,23 @@ class SourceParserTests(unittest.TestCase):
                 self.assertEqual(metadata["raw_latin_text"], raw_clauses[correction["provision"]]["text"])
                 self.assertEqual(metadata["controlling_latin_text"], correction["controlling_witness_latin_text"])
                 self.assertEqual(metadata["controlling_source_witness"], correction["controlling_witness_coordinates"])
+
+    def test_composite_erratum_verifies_two_exact_witnesses_without_contiguous_span(self):
+        registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        composite = [row for row in registry if (row.get("controlling_witness_coordinates") or {}).get("coordinate")
+                     == "official_erratum_composite"]
+        self.assertIn("WEB-688-P2", {row["id"] for row in composite})
+        for row in composite:
+            coordinates = row["controlling_witness_coordinates"]
+            corrected = row["controlling_witness_latin_text"]
+            pdf_path = ROOT / "data/editions/book6_1983_aas.pdf"
+            self.assertTrue(verify_composite_aas_witness(coordinates, corrected, pdf_path))
+            self.assertNotEqual(coordinates["slices"][0]["text"], corrected)
+            self.assertNotIn("start", coordinates)
+            self.assertFalse(verify_composite_aas_witness(coordinates, coordinates["slices"][0]["text"], pdf_path))
+            altered = json.loads(json.dumps(coordinates))
+            altered["slices"][1]["start"] += 1
+            self.assertFalse(verify_composite_aas_witness(altered, corrected, pdf_path))
 
     def test_canon_1685_uses_the_revised_process_heading_translation(self):
         sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))

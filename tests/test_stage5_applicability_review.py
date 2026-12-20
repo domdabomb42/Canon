@@ -257,13 +257,25 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 }
                 reviewed = assess_clause(row, roster[canon - 1], 2)
                 self.assertEqual(reviewed["stable_id"], original["stable_id"])
-                self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+                composite = correction["controlling_witness_coordinates"]["coordinate"] == "official_erratum_composite"
+                self.assertEqual(reviewed["source_witness_status"],
+                    "original_and_official_erratum_composite_verified_in_locked_pdf" if composite
+                    else "exact_clause_span_verified_in_locked_pdf")
                 self.assertEqual(reviewed["source"]["source_text_sha256"], correction["controlling_witness_coordinates"]["clause_text_sha256"])
                 raw_provenance = reviewed["editorial_source_correction"]["raw_web_provenance"]
                 self.assertEqual(raw_provenance["raw_web_witness"], original["source_witness"])
                 self.assertEqual(raw_provenance["raw_web_latin_sha256"], hashlib.sha256(original["latin_text"].encode()).hexdigest())
                 self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
                 self.assertFalse(reviewed["fully_integrated"])
+                if composite:
+                    self.assertIn("official_erratum_applicability_review_pending", reviewed["unresolved_applicability"])
+                    self.assertEqual(len(reviewed["source_span"]["slices"]), 2)
+                    self.assertNotIn("start", reviewed["source_span"])
+                    changed = {**row, "controlling_source_witness": {**row["controlling_source_witness"],
+                               "replacement_to": "unverified wording"}}
+                    rejected = assess_clause(changed, roster[canon - 1], 2)
+                    self.assertFalse(rejected["mechanically_assessed"])
+                    self.assertEqual(rejected["source_witness_status"], "official_erratum_composite_witness_mismatch")
 
     def test_official_erratum_preserves_corrected_archive_witness_and_original_print(self):
         registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
