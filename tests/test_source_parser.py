@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -36,7 +37,9 @@ class SourceParserTests(unittest.TestCase):
                 original = witness["text"]
                 source_span = dict(witness["source_span"])
                 self.assertIn(correction["observed"], original)
-                self.assertIn(correction["editorial_reading"], correction["controlling_witness_latin_text"])
+                normalize_spacing = lambda text: re.sub(r" +(?=[;:,])", "", text)
+                self.assertIn(normalize_spacing(correction["editorial_reading"]),
+                              normalize_spacing(correction["controlling_witness_latin_text"]))
                 apply_recorded_source_correction(identifier, witness)
                 self.assertEqual(witness["raw_selected_text"], original)
                 self.assertEqual(witness["source_span"], source_span)

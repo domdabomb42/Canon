@@ -1,6 +1,7 @@
 """Regression checks for the resumable Stage 5 evidence inventory."""
 import json
 import hashlib
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -221,7 +222,12 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
                 self.assertFalse(reviewed["independent_legal_review"])
                 self.assertFalse(reviewed["fully_integrated"])
-                uncorrected = row["latin_text"].replace(correction["editorial_reading"], correction["observed"])
+                # Rendered AAS spacing before punctuation is preserved in the
+                # actual source span, even when the web correction is spelled
+                # without that print spacing.
+                pattern = re.sub(r"(\\ )?([;:,])", lambda match: r"\s*" + match[2],
+                                 re.escape(correction["editorial_reading"]))
+                uncorrected = re.sub(pattern, lambda _: correction["observed"], row["latin_text"], count=1)
                 self.assertNotEqual(uncorrected, row["latin_text"])
                 mismatched = assess_clause({**row, "latin_text": uncorrected}, roster[canon - 1], 1)
                 self.assertFalse(mismatched["mechanically_assessed"])
