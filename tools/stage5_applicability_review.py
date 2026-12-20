@@ -404,15 +404,33 @@ def exact_historical_pdf_witness(row: dict, latin: str) -> tuple[dict | None, st
     raw_hash = hashlib.sha256(raw_clause.encode("utf-8")).hexdigest()
     if raw_hash != supplied.get("ocr_clause_fragment_sha256"):
         return None, "historical_pdf_ocr_fragment_hash_mismatch"
-    from book6_1983_witnesses import VISUALLY_CORRECTED_TEXT, normalize_fragment
-    expected = normalize_fragment(raw_clause)
-    correction = VISUALLY_CORRECTED_TEXT.get((int(row["canon"]), str(row.get("clause") or row.get("id"))))
+    import book6_1983_witnesses as historical
+    expected = historical.normalize_fragment(raw_clause)
+    correction_key = (int(row["canon"]), str(row.get("clause") or row.get("id")))
+    editorial_correction = getattr(historical, "EDITORIALLY_NORMALIZED_TEXT", {}).get(correction_key)
+    if supplied.get("editorial_correction") and not editorial_correction:
+        return None, "historical_pdf_editorial_correction_provenance_mismatch"
+    correction = editorial_correction or historical.VISUALLY_CORRECTED_TEXT.get(correction_key)
     if correction:
         old_hash, old, new = correction
         if hashlib.sha256(expected.encode("utf-8")).hexdigest() != old_hash or expected.count(old) != 1:
-            return None, "historical_pdf_visual_correction_anchor_mismatch"
+            return None, ("historical_pdf_editorial_correction_anchor_mismatch" if editorial_correction
+                          else "historical_pdf_visual_correction_anchor_mismatch")
+        if editorial_correction:
+            provenance = supplied.get("editorial_correction") or {}
+            corroboration = historical.EDITORIAL_CORROBORATION[correction_key]
+            if (supplied.get("visual_correction") is not None or
+                    provenance.get("ocr_normalized_clause_sha256") != old_hash or
+                    provenance.get("replacement_from") != old or
+                    provenance.get("replacement_to") != new or
+                    any(provenance.get(key) != value for key, value in corroboration.items()) or
+                    provenance.get("original_print_verified") is not False or
+                    provenance.get("independent_review_pending") is not True):
+                return None, "historical_pdf_editorial_correction_provenance_mismatch"
         expected = expected.replace(old, new)
     expected_hash = hashlib.sha256(expected.encode("utf-8")).hexdigest()
+    if editorial_correction and expected_hash != historical.EDITORIALLY_NORMALIZED_HASHES[correction_key]:
+        return None, "historical_pdf_editorial_correction_anchor_mismatch"
     if (expected != latin or expected_hash != supplied.get("normalized_clause_sha256") or
             expected_hash != supplied.get("clause_text_sha256")):
         return None, "historical_pdf_normalized_clause_mismatch"
@@ -429,6 +447,7 @@ def exact_historical_pdf_witness(row: dict, latin: str) -> tuple[dict | None, st
     return ({**supplied, "coordinate": "concatenated_PyMuPDF_page_text",
              "start": start, "end": end, "source_url": source_url,
              "source_sha256": source_hash, "clause_text_sha256": expected_hash},
+            "editorially_normalized_clause_derived_from_locked_pdf_ocr" if editorial_correction else
             "exact_clause_span_verified_in_locked_pdf_ocr")
 
 
@@ -723,15 +742,24 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         # Preserve the pinned HTML witness while screening the independently
         # identified corrective PDF passage. The ordinary exact-witness checks
         # below must validate the alternate text against its own coordinates.
+        original_witness = row.get("source_witness") or {}
+        controlling_witness = row.get("controlling_source_witness") or {}
+        raw_provenance = dict(row.get("source_provenance") or {})
+        if original_witness and original_witness != controlling_witness:
+            raw_provenance["raw_web_witness"] = original_witness
+        anomaly = row.get("source_anomaly") or {}
+        raw_latin = row.get("raw_latin_text")
+        if raw_latin is None and isinstance(anomaly, dict):
+            raw_latin = anomaly.get("archive_latin_text")
+        if raw_latin is None and original_witness != controlling_witness:
+            raw_latin = row.get("latin_text")
+        if isinstance(raw_latin, str):
+            raw_provenance["raw_web_latin_sha256"] = hashlib.sha256(raw_latin.encode("utf-8")).hexdigest()
         row = {
             **row,
-            "source_provenance": {
-                **(row.get("source_provenance") or {}),
-                "raw_web_witness": row.get("source_witness"),
-                "raw_web_latin_sha256": hashlib.sha256((row.get("latin_text") or "").encode("utf-8")).hexdigest(),
-            },
+            "source_provenance": raw_provenance,
             "latin_text": row.get("controlling_latin_text"),
-            "source_witness": row.get("controlling_source_witness") or {},
+            "source_witness": controlling_witness,
         }
     latin = row.get("latin_text") if isinstance(row.get("latin_text"), str) else ""
     english = row.get("english_text") or ""
@@ -754,6 +782,9 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     if row.get("source_correction_id"):
         # A separate documentary witness may verify the corrected clause
         # bytes without resolving the discrepancy in the original web page.
+        issues.append("source_transcription_review_pending")
+        issues.append("source_witness_conflict_review_pending")
+    if witness and witness.get("editorial_correction"):
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
@@ -781,6 +812,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
+        **({"historical_editorial_source_correction": witness["editorial_correction"]}
+           if witness and witness.get("editorial_correction") else {}),
         **({"editorial_source_correction": {
             "correction_id": row["source_correction_id"],
             "raw_web_provenance": row.get("source_provenance"),
@@ -1089,6 +1122,7 @@ def main() -> None:
             theorem_by_short.setdefault(declaration["name"].rsplit(".", 1)[-1], []).append(declaration)
         seen = set()
         historical_source_corrections = []
+        historical_editorial_corrections = []
         for record in state["records"]:
             for provision in record["provisions"]:
                 stable = provision["stable_id"]
@@ -1109,6 +1143,21 @@ def main() -> None:
                             provision["latin_excerpt_sha256"] != new_text_hash):
                         provision["source"] = new_source
                         provision["latin_excerpt_sha256"] = new_text_hash
+                    if (row.get("source_witness") or {}).get("editorial_correction"):
+                        reassessed = assess_clause(row, roster[record["canon"] - 1], record["book"])
+                        for field in ("source", "source_witness_status", "source_span", "source_span_present",
+                                      "latin_excerpt_sha256", "mechanically_assessed",
+                                      "historical_editorial_source_correction"):
+                            if field in reassessed:
+                                provision[field] = reassessed[field]
+                        provision["unresolved_applicability"] = sorted(set(
+                            provision.get("unresolved_applicability", []) + reassessed["unresolved_applicability"]))
+                        historical_editorial_corrections.append({
+                            "stable_id": stable,
+                            "source_witness_status": reassessed["source_witness_status"],
+                            "editorial_correction": (row["source_witness"]["editorial_correction"]),
+                            "independent_review_pending": True,
+                        })
                 status = row.get("mathematical_formalization")
                 provision["stage4_module"] = row.get("lean_module")
                 modules = row.get("mapping_modules") or []
@@ -1144,6 +1193,7 @@ def main() -> None:
                              if r["prior_latin_excerpt_sha256"] != r["corrected_latin_excerpt_sha256"]]
         state["book6_historical_OCR_corrections"] = list({r["stable_id"]: r for r in
             prior_corrections + historical_source_corrections}.values())
+        state["book6_historical_editorial_corrections"] = historical_editorial_corrections
         state["books"] = summarize(state["records"])
         for checkpoint in state["checkpoints"]:
             group = state["records"][checkpoint["start"] - 1:checkpoint["end"]]
