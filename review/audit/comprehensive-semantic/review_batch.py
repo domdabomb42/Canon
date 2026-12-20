@@ -7,6 +7,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from unresolved_fields import validate_new
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
@@ -38,7 +40,8 @@ def main():
     records = [json.loads(line) for line in git("show", f"{commit}:{folder}/assessments.jsonl").decode("utf-8-sig").splitlines() if line.strip()]
     if [row["stable_id"] for row in records] != worker["provision_ids"][:end]:
         raise ValueError("The committed receipt sequence is not the expected exact worker prefix")
-    for row in records[start:end]:
+    for ordinal, row in enumerate(records[start:end], start + 1):
+        validate_new(row, args.worker, ordinal)
         if row["initial_severity"] not in GRADES or row["final_severity"] not in GRADES:
             raise ValueError(f"Invalid grade in {row['stable_id']}")
         status = row.get("verification_status", row.get("compile_status"))
