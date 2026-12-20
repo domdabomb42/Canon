@@ -24,8 +24,8 @@ structure JuridicPurposeCase where
   workKind : String → WorkKind → Prop
   workMode : String → WorkMode → Prop
   trulyUseful : String → Prop
-  foreseenMeans : JuridicPersonId → String → Prop
-  meansEfficientFor : JuridicPersonId → String → String → Prop
+  possessesMeans : JuridicPersonId → String → Prop
+  meansForeseenSufficientFor : JuridicPersonId → String → String → Prop
   allCircumstancesConsidered : JuridicPersonId → Prop
 
 def Canon114PurposeQualified (c : JuridicPurposeCase) : Prop :=
@@ -33,11 +33,11 @@ def Canon114PurposeQualified (c : JuridicPurposeCase) : Prop :=
     c.transcendsIndividualPurposes c.entity.identity c.purpose
 
 inductive Canon114PurposeKind (c : JuridicPurposeCase) : Prop where
-  | piety (mode : WorkMode) :
-      c.workKind c.purpose .piety → c.workMode c.purpose mode →
+  | piety :
+      c.workKind c.purpose .piety →
       Canon114PurposeKind c
-  | apostolate (mode : WorkMode) :
-      c.workKind c.purpose .apostolate → c.workMode c.purpose mode →
+  | apostolate :
+      c.workKind c.purpose .apostolate →
       Canon114PurposeKind c
   | charity (mode : WorkMode) :
       c.workKind c.purpose .charity → c.workMode c.purpose mode →
@@ -46,16 +46,21 @@ inductive Canon114PurposeKind (c : JuridicPurposeCase) : Prop where
 structure FormationCase where
   purpose : JuridicPurposeCase
   grant : JuridicPersonPublicity.PersonalityGrantCase
-  sameEntity : purpose.entity.identity = grant.mission.entity.identity
-  grantRoute : JuridicPersonPublicity.GrantedPersonalityByCanon116p2
-    grant grant.mission.entity.publicity
+  sameEntity : purpose.entity = grant.mission.entity
+
+/-- Constitution ground under this clause; other constitutive canons
+and approvals must be assessed independently. -/
+def ConstitutionGroundByCanon114p1 (c : FormationCase) : Prop :=
+  Canon114PurposeQualified c.purpose ∧ Canon114PurposeKind c.purpose ∧
+  JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c.grant
+    c.grant.mission.entity.publicity
 
 def HasForeseenEfficientMeans (c : JuridicPurposeCase) : Prop :=
-  ∃ means, c.foreseenMeans c.entity.identity means ∧
-    c.meansEfficientFor c.entity.identity means c.purpose
+  ∃ means, c.possessesMeans c.entity.identity means ∧
+    c.meansForeseenSufficientFor c.entity.identity means c.purpose
 
 /-- P.3 is a limit on competent conferral, not a claim that these facts
-alone grant personality. The c.116 route remains explicit in the case. -/
+alone grant personality. The c.116 route is an independent condition. -/
 inductive ConferableByCanon114p3 (c : FormationCase) : Prop where
   | suitable :
       Canon114PurposeQualified c.purpose →
@@ -64,6 +69,14 @@ inductive ConferableByCanon114p3 (c : FormationCase) : Prop where
       c.purpose.allCircumstancesConsidered c.purpose.entity.identity →
       HasForeseenEfficientMeans c.purpose →
       ConferableByCanon114p3 c
+
+def ActualCompetentConferralByCanon114p3 (c : FormationCase) : Prop :=
+  ∃ decree, c.grant.specialDecree decree c.grant.mission.entity.identity ∧
+    c.grant.expresslyGrants decree c.grant.mission.entity.identity ∧
+    JuridicPersonPublicity.CompetentIssuerForEntity c.grant decree
+
+def ConferralCompliantByCanon114p3 (c : FormationCase) : Prop :=
+  ActualCompetentConferralByCanon114p3 c → ConferableByCanon114p3 c
 
 theorem charitable_spiritual_or_temporal_purpose_is_named_canon114_kind
     (c : JuridicPurposeCase) (mode : WorkMode)

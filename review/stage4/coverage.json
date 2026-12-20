@@ -4397,8 +4397,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
-      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
+      "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_singular_obligor",
       "lean_module": "CanonLaw.Stage4.RescriptForumAndCrossReference",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -4423,8 +4423,8 @@
           "end": 11806,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
-        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+        "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_singular_obligor"
       },
       "source_correction_id": "WEB-74-MAIN",
       "latin_text": "Quamvis gratia oretenus sibi concessa quis in foro interno uti possit, tenetur illam pro foro externo probare, quoties id legitime ab eo petatur.",
@@ -4829,8 +4829,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
-      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
+      "alignment_status": "latin_archive_spelling_and_agreement_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_competent_authority_acceptance",
       "lean_module": "CanonLaw.Stage4.PrivilegeCessation",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -4854,8 +4854,8 @@
           "end": 13478,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
-        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+        "alignment_status": "latin_archive_spelling_and_agreement_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_competent_authority_acceptance"
       },
       "source_correction_id": "WEB-80-P1",
       "latin_text": "Nullum privilegium per renuntiationem cessat, nisi haec a competenti auctoritate fuerit acceptata.",
@@ -6269,7 +6269,10 @@
         "CanonLaw.Stage4.ResidenceReckoning.classifiedHome",
         "CanonLaw.Stage4.ResidenceReckoning.acquired_parish_home_is_parochial",
         "CanonLaw.Stage4.ResidenceReckoning.acquired_diocesan_home_is_diocesan",
-        "CanonLaw.Stage4.ResidenceReckoning.PersonsAndDomicile.parochial_home_is_diocesan"
+        "CanonLaw.Stage4.PersonsAndDomicile.parochial_home_is_diocesan",
+        "CanonLaw.Stage4.ResidenceReckoning.classifiedExistingHome",
+        "CanonLaw.Stage4.ResidenceReckoning.existing_parish_home_classified_without_new_acquisition",
+        "CanonLaw.Stage4.ResidenceReckoning.diocesan_only_home_classified_without_parish"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -6347,13 +6350,21 @@
       "lean_module": "CanonLaw.Stage4.OriginAndSpousalHomeReadings",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousesHomeCase",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.Canon104CommonHomeDuty",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.Canon104MayHaveSeparateHomes",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.ActuallyCommonHome",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.separation_relaxes_common_home_duty",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.just_cause_relaxes_common_home_duty",
-        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.common_home_duty_does_not_create_a_factual_home"
+        "CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase",
+        "CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty",
+        "CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes",
+        "CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome",
+        "CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104",
+        "CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104",
+        "CanonLaw.Stage4.DomicileDerivation.separation_relaxes_common_home_duty",
+        "CanonLaw.Stage4.DomicileDerivation.just_cause_relaxes_common_home_duty",
+        "CanonLaw.Stage4.DomicileDerivation.common_home_duty_does_not_create_a_factual_home",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.SpousalHomeReadingCase",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeReading",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeByCanon104",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.CommonHomeDutySatisfiedByCanon104",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.legitimate_separation_does_not_require_shared_factual_home",
+        "CanonLaw.Stage4.OriginAndSpousalHomeReadings.same_kind_common_home_is_common_on_either_kind_reading"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -6382,8 +6393,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.DomicileDerivation",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -6414,8 +6425,46 @@
           "end": 4229,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-105-P1",
+      "latin_text": "Minor necessario retinet domicilium et quasi-domicilium illius, cuius potestati subicitur. Infantia egressus potest etiam quasi-domicilium proprium acquirere; atque legitime ad normam iuris civilis emancipatus, etiam proprium domicilium.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 45,
+        "page_text_sha256": "d18848e76ca10848a2e5085b39b20abfe557820ec0fa544bf85b8b5d36c3d89e",
+        "start": 939,
+        "end": 1176,
+        "clause_text_sha256": "dbe5e893c750f375be851447a2ea8cb6f5be4518d82efbda3d34ab0518a6c944"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-105-P1",
+        "archive_latin_text": "Minor necessario retinet domicilium et quasi-domicilium ilius, cuius potestati subicitur. Infantia egressus potest etiam quasi-domicilium proprium acquirere; atque legitime ad normam iuris civilis emancipatus, etiam proprium domicilium.",
+        "archive_observed": "ilius",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 28417,
+          "end": 28832,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "illius",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 15, PDF page index 45",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Minor necessario retinet domicilium et quasi-domicilium illius, cuius potestati subicitur. Infantia egressus potest etiam quasi-domicilium proprium acquirere; atque legitime ad normam iuris civilis emancipatus, etiam proprium domicilium.",
+        "corroboration": [],
+        "review_limit": "Rendered Vatican AAS OCR-retypeset p. 45 (printed p. 15) reads illius, corroborated by the pinned English reference to the person whose authority governs the minor. The spelling correction preserves raw archive and leaves physical print and applicability pending. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -6551,6 +6600,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.transientResidence",
         "CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientResidence",
+        "CanonLaw.Stage4.DomicileDerivation.ProperOrdinaryByCanon107.transientDiocesanResidence",
+        "CanonLaw.Stage4.DomicileDerivation.transient_diocesan_residence_yields_local_ordinary",
         "CanonLaw.Stage4.DomicileDerivation.transient_current_residence_yields_local_pastor_and_ordinary"
       ],
       "source_provenance": {
@@ -6585,6 +6636,7 @@
       "lean_module": "CanonLaw.Stage4.DomicileDerivation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.DomicileDerivation.NoParochialHomeAnywhere",
         "CanonLaw.Stage4.DomicileDerivation.ProperPastorByCanon107.diocesanOnlyResidence",
         "CanonLaw.Stage4.DomicileDerivation.diocesan_only_home_uses_actual_parish_for_pastor"
       ],
@@ -6729,7 +6781,8 @@
         "CanonLaw.Stage4.KinshipEffects.AffinityCase",
         "CanonLaw.Stage4.KinshipEffects.AffinityByCanon109",
         "CanonLaw.Stage4.KinshipEffects.unconsummated_valid_marriage_keeps_affinity_route",
-        "CanonLaw.Stage4.KinshipEffects.no_valid_marriage_no_canon109_affinity"
+        "CanonLaw.Stage4.KinshipEffects.no_valid_marriage_no_canon109_affinity",
+        "CanonLaw.Stage4.KinshipEffects.canon109_affinity_is_symmetric"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -6842,7 +6895,8 @@
         "CanonLaw.Stage4.BaptismalAscription.BaptismalAscriptionCase",
         "CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p1",
         "CanonLaw.Stage4.BaptismalAscription.both_latin_parents_ascribe_baptized_child_to_latin_church",
-        "CanonLaw.Stage4.BaptismalAscription.absent_parental_agreement_selects_fathers_church"
+        "CanonLaw.Stage4.BaptismalAscription.absent_parental_agreement_selects_fathers_church",
+        "CanonLaw.Stage4.BaptismalAscription.canon111p1_requires_both_catholic_parents"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -6880,7 +6934,8 @@
         "CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p2",
         "CanonLaw.Stage4.BaptismalAscription.sole_catholic_father_ascribes_child_to_fathers_church",
         "CanonLaw.Stage4.BaptismalAscription.sole_catholic_mother_ascribes_child_to_mothers_church",
-        "CanonLaw.Stage4.BaptismalAscription.neither_catholic_parent_has_no_canon111p2_route"
+        "CanonLaw.Stage4.BaptismalAscription.neither_catholic_parent_has_no_canon111p2_route",
+        "CanonLaw.Stage4.BaptismalAscription.canon111p2_sole_parent_excludes_canon111p1"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -6916,6 +6971,9 @@
       "lean_declarations": [
         "CanonLaw.Stage4.BaptismalAscription.AdolescentBaptismChoiceCase",
         "CanonLaw.Stage4.BaptismalAscription.AscribedByCanon111p3Latin",
+        "CanonLaw.Stage4.BaptismalAscription.BaptismChoicePermittedByCanon111p3",
+        "CanonLaw.Stage4.BaptismalAscription.canon111p3_candidate_can_choose_latin_before_baptism",
+        "CanonLaw.Stage4.BaptismalAscription.canon111p3_ascription_requires_received_baptism_and_free_choice",
         "CanonLaw.Stage4.BaptismalAscription.fourteenth_birthday_allows_identified_choice",
         "CanonLaw.Stage4.BaptismalAscription.thirteen_completed_years_do_not_meet_choice_route"
       ],
@@ -6985,6 +7043,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.apostolicPermission",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.ApostolicPermissionRoute",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.apostolic_permission_identifies_person_and_target_church"
       ],
       "source_provenance": {
@@ -7020,6 +7079,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.spouseDeclaration",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.SpouseDeclarationRoute",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnToLatinAfterMarriageByCanon112n2",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_during_marriage_supplies_transfer_route",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.spouse_declaration_must_target_spouses_church"
@@ -7058,6 +7118,9 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.childOfTransferredParent",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferByCanon112p1.mixedMarriageChild",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.UnderFourteenAtGround",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferredParentChildRoute",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.MixedMarriageChildRoute",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.MayReturnAtFourteenByCanon112n3",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.child_of_transferred_parent_supplies_transfer_route",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
@@ -7098,6 +7161,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ChurchAscriptionTransfer.practice_alone_does_not_supply_transfer_route",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.practice_without_any_legal_ground_does_not_have_effect",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"
       ],
       "source_provenance": {
@@ -7133,9 +7197,16 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationCase",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferDeclarationEvidence",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.ReturnGroundByCanon112",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.TransferGroundByCanon112",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.DeclarationGroundByCanon112",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.OrdinaryDeclarationFormByCanon112p3",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.ApplicableRescriptByCanon112p3",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.EffectByCanon112p3Latin",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterDutyByCanon112p3Latin",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.BaptismRegisterCompliantByCanon112p3Latin",
+        "CanonLaw.Stage4.ChurchAscriptionTransfer.one_witness_does_not_meet_ordinary_declaration_form",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.ordinary_declared_transfer_takes_effect_at_declaration",
         "CanonLaw.Stage4.ChurchAscriptionTransfer.unrecorded_effective_transfer_violates_register_duty"
       ],
@@ -7205,6 +7276,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.JuridicSubjectStatus.ChurchSubjectModel",
+        "CanonLaw.Stage4.JuridicSubjectStatus.CanonicalJuridicSubjectByCanon113p2",
         "CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectRightByCanon113p2",
         "CanonLaw.Stage4.JuridicSubjectStatus.JuridicSubjectObligationByCanon113p2",
         "CanonLaw.Stage4.JuridicSubjectStatus.unrelated_physical_subject_right_does_not_establish_juridic_right"
@@ -7244,6 +7316,7 @@
         "CanonLaw.Stage4.JuridicPersonPurpose.JuridicPurposeCase",
         "CanonLaw.Stage4.JuridicPersonPurpose.Canon114PurposeQualified",
         "CanonLaw.Stage4.JuridicPersonPurpose.FormationCase",
+        "CanonLaw.Stage4.JuridicPersonPurpose.ConstitutionGroundByCanon114p1",
         "CanonLaw.Stage4.JuridicPersonPurpose.mission_compatible_but_merely_individual_purpose_is_insufficient"
       ],
       "source_provenance": {
@@ -7317,6 +7390,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.JuridicPersonPurpose.HasForeseenEfficientMeans",
         "CanonLaw.Stage4.JuridicPersonPurpose.ConferableByCanon114p3",
+        "CanonLaw.Stage4.JuridicPersonPurpose.ActualCompetentConferralByCanon114p3",
+        "CanonLaw.Stage4.JuridicPersonPurpose.ConferralCompliantByCanon114p3",
         "CanonLaw.Stage4.JuridicPersonPurpose.no_foreseen_efficient_means_blocks_canon114_conferral",
         "CanonLaw.Stage4.JuridicPersonPurpose.useful_purpose_and_efficient_means_pass_canon114_limit"
       ],
@@ -7352,7 +7427,7 @@
       "lean_module": "CanonLaw.Stage4.JuridicAggregates",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.JuridicAggregates.JuridicPersons.AggregateKind",
+        "CanonLaw.Stage4.JuridicPersons.AggregateKind",
         "CanonLaw.Stage4.JuridicAggregates.juridic_entity_is_persons_or_things"
       ],
       "source_provenance": {
@@ -7391,6 +7466,7 @@
         "CanonLaw.Stage4.JuridicAggregates.ConstitutablePersonsAggregateByCanon115p2",
         "CanonLaw.Stage4.JuridicAggregates.CollegialByCanon115p2",
         "CanonLaw.Stage4.JuridicAggregates.NoncollegialByCanon115p2",
+        "CanonLaw.Stage4.JuridicAggregates.CollegialDecisionByCanon115p2",
         "CanonLaw.Stage4.JuridicAggregates.persons_aggregate_with_two_members_cannot_be_constituted",
         "CanonLaw.Stage4.JuridicAggregates.collegial_decision_has_actual_member_participation",
         "CanonLaw.Stage4.JuridicAggregates.unequal_decision_weights_do_not_alter_collegial_classification"
@@ -7468,6 +7544,7 @@
         "CanonLaw.Stage4.JuridicPersonPublicity.PublicMissionCase",
         "CanonLaw.Stage4.JuridicPersonPublicity.QualifiesAsPublicByCanon116p1",
         "CanonLaw.Stage4.JuridicPersonPublicity.ClassifiedByCanon116p1",
+        "CanonLaw.Stage4.JuridicPersonPublicity.MissionCategoryByCanon116p1",
         "CanonLaw.Stage4.JuridicPersonPublicity.public_juridic_person_requires_public_mission",
         "CanonLaw.Stage4.JuridicPersonPublicity.complete_review_without_public_mission_classifies_private"
       ],
@@ -7505,6 +7582,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.JuridicPersonPublicity.PersonalityGrantCase",
         "CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2",
+        "CanonLaw.Stage4.JuridicPersonPublicity.CompetentIssuerForEntity",
         "CanonLaw.Stage4.JuridicPersonPublicity.private_personality_requires_express_special_decree",
         "CanonLaw.Stage4.JuridicPersonPublicity.public_personality_can_be_granted_by_law"
       ],
@@ -7587,6 +7665,7 @@
         "CanonLaw.Stage4.SubjectAndRepresentation.public_statute_representative",
         "CanonLaw.Stage4.SubjectAndRepresentation.private_representation_requires_statute",
         "CanonLaw.Stage4.SubjectAndRepresentation.private_statute_authorizes_act",
+        "CanonLaw.Stage4.SubjectAndRepresentation.competent_representative_acting_in_name",
         "CanonLaw.Stage4.SubjectAndRepresentation.private_universal_recognition_alone_insufficient"
       ],
       "source_provenance": {
@@ -7655,8 +7734,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.CollegialVoting",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -7685,8 +7764,46 @@
           "end": 11179,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-119-MAINI1",
+      "latin_text": "si agatur de electionibus, id vim habet iuris, quod, praesente quidem maiore parte eorum qui convocari debent, placuerit parti absolute maiori eorum qui sunt praesentes; post duo inefficacia scrutinia, suffragatio fiat super duobus candidatis qui maiorem suffragiorum partem obtinuerint, vel, si sunt plures, super duobus aetate senioribus; post tertium scrutinium, si paritas maneat, ille electus habeatur qui senior sit aetate;",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 47,
+        "page_text_sha256": "03c0ef329ece33660da676263ccfedf62cab2d277c478819d9e818046997893d",
+        "start": 1922,
+        "end": 2351,
+        "clause_text_sha256": "c4111d1f2c16bffe8f36df8937822e0b2c4efc7d7f36ae639d1658bd0e9893fa"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-119-MAINI1",
+        "archive_latin_text": "si agatur de electionibus, id vim habet iuris, quod, praesente quidem maiore parte eorum qui convocari debent, placuerit parti absolute maiori eorum qui sunt praesentes; post duo inefficacia scrutinia, suffragatio fiat super duobus candidatis qui maiorem suffra giorumpartem obtinuerint, vel, si sunt plures, super duobus aetate senioribus; post tertium scrutinium, si paritas maneat, ille electus habeatur qui senior sit aetate;",
+        "archive_observed": "suffra giorumpartem",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 34259,
+          "end": 35120,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "suffragiorum partem",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 17, PDF page index 47",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "si agatur de electionibus, id vim habet iuris, quod, praesente quidem maiore parte eorum qui convocari debent, placuerit parti absolute maiori eorum qui sunt praesentes; post duo inefficacia scrutinia, suffragatio fiat super duobus candidatis qui maiorem suffragiorum partem obtinuerint, vel, si sunt plures, super duobus aetate senioribus; post tertium scrutinium, si paritas maneat, ille electus habeatur qui senior sit aetate;",
+        "corroboration": [],
+        "review_limit": "Rendered Vatican AAS OCR-retypeset page 47 (printed page 17) clearly reads suffragiorum partem across the printed line break; the pinned English confirms comparative vote count. Physical original and individual legal applicability remain pending. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -7707,6 +7824,7 @@
         "CanonLaw.Stage4.CollegialVoting.OtherAffairCase",
         "CanonLaw.Stage4.CollegialVoting.TwoEqualBallots",
         "CanonLaw.Stage4.CollegialVoting.DecisionByCanon119n2",
+        "CanonLaw.Stage4.CollegialVoting.MayBreakTieByCanon119n2",
         "CanonLaw.Stage4.CollegialVoting.majority_of_present_with_quorum_approves_affair",
         "CanonLaw.Stage4.CollegialVoting.two_equal_ballots_allow_chair_to_break_tie",
         "CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_canon119_affair_decision"
@@ -7808,6 +7926,44 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "source_correction_id": "WEB-120-P1",
+      "latin_text": "Persona iuridica natura sua perpetua est ; extinguitur tamen si a competenti auctoritate legitime supprimatur aut per centum annorum spatium agere desierit; persona iuridica privata insuper extinguitur, si ipsa consociatio ad normam statutorum dissolvatur, aut si, de iudicio auctoritatis competentis, ipsa fundatio ad normam statutorum esse desierit.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 48,
+        "page_text_sha256": "61fa0d1ea02e4b44894acd4bfb70c11f24859b0b84cd319f32d28e07980a4a0b",
+        "start": 257,
+        "end": 608,
+        "clause_text_sha256": "daa38542746017b3c32a936131c776a494ffb0e753c660ea903dcd58cdfff3f3"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-120-P1",
+        "archive_latin_text": "Personae iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimantur aut per centum annorum spatium agere desierit; persona iuridica privata insuper extinguitur, si ipsa consociatio ad normam statutorum dissolvatur, aut si, de iudicio auctoritatis competentis, ipsa fundatio ad normam statutorum esse desierit.",
+        "archive_observed": "Personae iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimantur",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 35120,
+          "end": 35681,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "Persona iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimatur",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 18, PDF page index 48",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Persona iuridica natura sua perpetua est ; extinguitur tamen si a competenti auctoritate legitime supprimatur aut per centum annorum spatium agere desierit; persona iuridica privata insuper extinguitur, si ipsa consociatio ad normam statutorum dissolvatur, aut si, de iudicio auctoritatis competentis, ipsa fundatio ad normam statutorum esse desierit.",
+        "corroboration": [],
+        "review_limit": "Rendered Vatican AAS OCR-retypeset page 48 (printed page 18) reads singular Persona iuridica and supprimatur. Pinned English singular corroborates both grammatical corrections. Raw web wording, print spacing and independent original-print/applicability limits are preserved. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -14545,24 +14701,37 @@
         "BaptismalAscriptionCase",
         "AscribedByCanon111p1",
         "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents",
         "SoleCatholicParentCase",
         "AscribedByCanon111p2",
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
         "AdolescentBaptismChoiceCase",
         "AscribedByCanon111p3Latin",
+        "BaptismChoicePermittedByCanon111p3",
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice"
       ],
       "proved_theorem_declarations": [
         "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents",
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice"
       ],
       "substantive_theorem_declarations": [
         "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents",
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice"
       ],
       "blocker": null
@@ -14611,13 +14780,16 @@
       "lean_declarations": [
         "BaptismalAscriptionCase",
         "AscribedByCanon111p1",
-        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription"
+        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents"
       ],
       "proved_theorem_declarations": [
-        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription"
+        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents"
       ],
       "substantive_theorem_declarations": [
-        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription"
+        "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
+        "canon111p1_requires_both_catholic_parents"
       ],
       "blocker": null
     },
@@ -14667,16 +14839,19 @@
         "AscribedByCanon111p2",
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
         "neither_catholic_parent_has_no_canon111p2_route"
       ],
       "proved_theorem_declarations": [
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
         "neither_catholic_parent_has_no_canon111p2_route"
       ],
       "substantive_theorem_declarations": [
         "sole_catholic_father_ascribes_child_to_fathers_church",
         "sole_catholic_mother_ascribes_child_to_mothers_church",
+        "canon111p2_sole_parent_excludes_canon111p1",
         "neither_catholic_parent_has_no_canon111p2_route"
       ],
       "blocker": null
@@ -14725,14 +14900,21 @@
       "lean_declarations": [
         "AdolescentBaptismChoiceCase",
         "AscribedByCanon111p3Latin",
+        "BaptismChoicePermittedByCanon111p3",
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice",
         "thirteen_completed_years_do_not_meet_choice_route"
       ],
       "proved_theorem_declarations": [
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice",
         "thirteen_completed_years_do_not_meet_choice_route"
       ],
       "substantive_theorem_declarations": [
+        "canon111p3_candidate_can_choose_latin_before_baptism",
+        "canon111p3_ascription_requires_received_baptism_and_free_choice",
         "fourteenth_birthday_allows_identified_choice",
         "thirteen_completed_years_do_not_meet_choice_route"
       ],
@@ -14818,15 +15000,30 @@
         "TransferByCanon112p1",
         "IdentifiedRouteByCanon112p1",
         "canon112p1_transfer_iff_identified_route",
+        "ApostolicPermissionRoute",
         "apostolic_permission_identifies_person_and_target_church",
+        "SpouseDeclarationRoute",
+        "MayReturnToLatinAfterMarriageByCanon112n2",
         "spouse_declaration_during_marriage_supplies_transfer_route",
+        "UnderFourteenAtGround",
+        "TransferredParentChildRoute",
+        "MixedMarriageChildRoute",
+        "MayReturnAtFourteenByCanon112n3",
         "child_of_transferred_parent_supplies_transfer_route",
         "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
         "TransferDeclarationCase",
+        "TransferDeclarationEvidence",
+        "ReturnGroundByCanon112",
+        "TransferGroundByCanon112",
+        "DeclarationGroundByCanon112",
         "OrdinaryDeclarationFormByCanon112p3",
+        "ApplicableRescriptByCanon112p3",
         "EffectByCanon112p3Latin",
         "BaptismRegisterDutyByCanon112p3Latin",
+        "BaptismRegisterCompliantByCanon112p3Latin",
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],
@@ -14837,6 +15034,8 @@
         "child_of_transferred_parent_supplies_transfer_route",
         "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],
@@ -14847,6 +15046,8 @@
         "child_of_transferred_parent_supplies_transfer_route",
         "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],
@@ -14951,6 +15152,7 @@
       "lean_declarations": [
         "ChurchTransferCase",
         "TransferByCanon112p1",
+        "ApostolicPermissionRoute",
         "apostolic_permission_identifies_person_and_target_church"
       ],
       "proved_theorem_declarations": [
@@ -15005,6 +15207,8 @@
       "lean_declarations": [
         "ChurchTransferCase",
         "TransferByCanon112p1",
+        "SpouseDeclarationRoute",
+        "MayReturnToLatinAfterMarriageByCanon112n2",
         "spouse_declaration_during_marriage_supplies_transfer_route",
         "spouse_declaration_must_target_spouses_church"
       ],
@@ -15062,6 +15266,10 @@
       "lean_declarations": [
         "ChurchTransferCase",
         "TransferByCanon112p1",
+        "UnderFourteenAtGround",
+        "TransferredParentChildRoute",
+        "MixedMarriageChildRoute",
+        "MayReturnAtFourteenByCanon112n3",
         "child_of_transferred_parent_supplies_transfer_route",
         "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
         "child_under_fourteen_cannot_use_fourteen_year_return_route",
@@ -15129,14 +15337,17 @@
         "ChurchTransferCase",
         "TransferByCanon112p1",
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
         "mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"
       ],
       "proved_theorem_declarations": [
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
         "mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"
       ],
       "substantive_theorem_declarations": [
         "practice_alone_does_not_supply_transfer_route",
+        "practice_without_any_legal_ground_does_not_have_effect",
         "mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"
       ],
       "blocker": null
@@ -15184,17 +15395,26 @@
       "lean_module": "CanonLaw/Stage4/ChurchAscriptionTransfer.lean",
       "lean_declarations": [
         "TransferDeclarationCase",
+        "TransferDeclarationEvidence",
+        "ReturnGroundByCanon112",
+        "TransferGroundByCanon112",
+        "DeclarationGroundByCanon112",
         "OrdinaryDeclarationFormByCanon112p3",
+        "ApplicableRescriptByCanon112p3",
         "EffectByCanon112p3Latin",
         "BaptismRegisterDutyByCanon112p3Latin",
+        "BaptismRegisterCompliantByCanon112p3Latin",
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],
       "proved_theorem_declarations": [
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],
       "substantive_theorem_declarations": [
+        "one_witness_does_not_meet_ordinary_declaration_form",
         "ordinary_declared_transfer_takes_effect_at_declaration",
         "unrecorded_effective_transfer_violates_register_duty"
       ],

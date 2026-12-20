@@ -146,6 +146,32 @@ theorem acquired_diocesan_home_is_diocesan (w : ResidenceWorld)
       QuasiDomicileAcquired w p (.diocese diocese) t) :
     classifiedHome w p (.diocese diocese) t .diocesan := ⟨h, trivial⟩
 
+/-- Existing homes may be retained, derivative, or otherwise established.
+Classification does not require that acquisition occur at the assessment instant. -/
+def classifiedExistingHome (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
+    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
+    (scope : PlaceScope) (t : Instant) : Prop :=
+  w.scopeRecognizedAt scope t ∧
+    match scope with
+    | .parish parish => PersonsAndDomicile.parochialHome f p parish t
+    | .diocese diocese => PersonsAndDomicile.diocesanHome map f p diocese t
+
+theorem existing_parish_home_classified_without_new_acquisition
+    (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
+    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
+    (parish : TerritoryId) (t : Instant)
+    (recognized : w.scopeRecognizedAt (.parish parish) t)
+    (home : PersonsAndDomicile.parochialHome f p parish t) :
+    classifiedExistingHome w f map p (.parish parish) t := ⟨recognized, home⟩
+
+theorem diocesan_only_home_classified_without_parish
+    (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
+    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
+    (diocese : TerritoryId) (t : Instant)
+    (recognized : w.scopeRecognizedAt (.diocese diocese) t)
+    (home : PersonsAndDomicile.diocesanOnlyHome map f p diocese t) :
+    classifiedExistingHome w f map p (.diocese diocese) t := ⟨recognized, home.1⟩
+
 /-- An acquired residence can be consumed by legacy home classifications.
 The carrier is explicitly derived from this world's acquisition relation. -/
 def derivedPlaceFacts (w : ResidenceWorld) : PersonsAndDomicile.PlaceFacts where
@@ -182,7 +208,9 @@ theorem five_year_parish_episode_yields_proper_pastor_and_ordinary
     (elapsed : e.completedYears w 5)
     (m : DomicileDerivation.PastoralTerritoryModel)
     (sameFacts : m.facts = derivedPlaceFacts w)
-    (within : m.map.parishOf parish diocese) :
+    (within : m.map.parishOf parish diocese)
+    (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish e.ending)
+    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese e.ending) :
     DomicileDerivation.ProperPastorByCanon107 m e.person e.ending
       (m.pastorOf parish) ∧
     DomicileDerivation.ProperOrdinaryByCanon107 m e.person e.ending
@@ -193,6 +221,6 @@ theorem five_year_parish_episode_yields_proper_pastor_and_ordinary
     rw [sameFacts]
     exact Or.inl ⟨.parish parish, rfl, acquired⟩
   exact DomicileDerivation.parochial_home_yields_pastor_and_ordinary
-    m e.person parish diocese e.ending within home
+    m e.person parish diocese e.ending within home pastor ordinary
 
 end CanonLaw.Stage4.ResidenceReckoning

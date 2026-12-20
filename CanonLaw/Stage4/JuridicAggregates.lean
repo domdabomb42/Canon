@@ -22,6 +22,8 @@ structure PersonsAggregateCase where
   distinctMembers : memberList.Nodup
   membershipCoherent : ∀ p, entity.members p ↔ p ∈ memberList
   countCoherent : entity.hasAtLeastThreeMembers ↔ 3 ≤ memberList.length
+  membersDetermineActionThroughDecisions : Prop
+  governanceAccordingToLawAndStatutes : Prop
   decisionParticipation : PhysicalPersonId → ActId → Prop
   decisionWeight : PhysicalPersonId → Nat
   determinesAggregateAction : ActId → Prop
@@ -33,16 +35,19 @@ def ConstitutablePersonsAggregateByCanon115p2
     (c : PersonsAggregateCase) : Prop :=
   3 ≤ c.memberList.length
 
-def CollegialByCanon115p2 (c : PersonsAggregateCase)
+def CollegialByCanon115p2 (c : PersonsAggregateCase) : Prop :=
+  c.membersDetermineActionThroughDecisions ∧ c.governanceAccordingToLawAndStatutes
+
+def CollegialDecisionByCanon115p2 (c : PersonsAggregateCase)
     (decision : ActId) : Prop :=
-  c.memberParticipationDetermines decision ∧
+  CollegialByCanon115p2 c ∧ c.memberParticipationDetermines decision ∧
     c.determinesAggregateAction decision ∧
     c.accordingToLawAndStatutes decision ∧
     ∃ p, c.entity.members p ∧ c.decisionParticipation p decision
 
 def NoncollegialByCanon115p2 (c : PersonsAggregateCase) : Prop :=
   c.collegialAssessmentComplete ∧
-    ∀ decision, ¬ CollegialByCanon115p2 c decision
+    ¬ CollegialByCanon115p2 c
 
 theorem persons_aggregate_with_two_members_cannot_be_constituted
     (c : PersonsAggregateCase)
@@ -59,16 +64,16 @@ theorem three_distinct_members_meet_canon115_minimum
 
 theorem collegial_decision_has_actual_member_participation
     (c : PersonsAggregateCase) (decision : ActId)
-    (collegial : CollegialByCanon115p2 c decision) :
+    (collegial : CollegialDecisionByCanon115p2 c decision) :
     ∃ p, p ∈ c.memberList ∧ c.decisionParticipation p decision := by
-  rcases collegial.2.2.2 with ⟨p, member, participates⟩
+  rcases collegial.2.2.2.2 with ⟨p, member, participates⟩
   exact ⟨p, (c.membershipCoherent p).mp member, participates⟩
 
 theorem unequal_decision_weights_do_not_alter_collegial_classification
-    (c : PersonsAggregateCase) (decision : ActId)
+    (c : PersonsAggregateCase)
     (weights : PhysicalPersonId → Nat)
-    (collegial : CollegialByCanon115p2 c decision) :
-    CollegialByCanon115p2 { c with decisionWeight := weights } decision := by
+    (collegial : CollegialByCanon115p2 c) :
+    CollegialByCanon115p2 { c with decisionWeight := weights } := by
   exact collegial
 
 inductive AssetKind where | spiritual | material deriving DecidableEq
@@ -78,30 +83,39 @@ structure ThingsAggregateCase where
   thingsKind : entity.kind = .things
   assets : List (String × AssetKind)
   nonemptyAssets : assets ≠ []
+  assetOf : JuridicPersonId → String → AssetKind → Prop
+  actualAssets : ∀ asset ∈ assets, assetOf entity.identity asset.1 asset.2
   physicalDirectors : List PhysicalPersonId
+  distinctPhysicalDirectors : physicalDirectors.Nodup
   directingCollege : Option JuridicPersonId
+  isCollege : JuridicPersonId → Prop
   directAccordingToLawAndStatutes : SubjectId → JuridicPersonId → Prop
   collegeDirectsAccordingToLawAndStatutes : JuridicPersonId → JuridicPersonId → Prop
 
 inductive DirectedFoundationByCanon115p3
     (c : ThingsAggregateCase) : Prop where
-  | persons (director : PhysicalPersonId) :
-      director ∈ c.physicalDirectors →
-      c.directAccordingToLawAndStatutes (.physical director)
-        c.entity.identity →
+  | persons :
+      c.physicalDirectors ≠ [] →
+      (∀ director ∈ c.physicalDirectors,
+        c.directAccordingToLawAndStatutes (.physical director) c.entity.identity) →
       DirectedFoundationByCanon115p3 c
   | college (college : JuridicPersonId) :
       c.directingCollege = some college →
+      c.isCollege college →
       c.collegeDirectsAccordingToLawAndStatutes college c.entity.identity →
       DirectedFoundationByCanon115p3 c
 
 theorem identified_person_can_direct_things_aggregate
     (c : ThingsAggregateCase) (director : PhysicalPersonId)
-    (listed : director ∈ c.physicalDirectors)
+    (listed : c.physicalDirectors = [director])
     (lawful : c.directAccordingToLawAndStatutes (.physical director)
       c.entity.identity) :
     DirectedFoundationByCanon115p3 c :=
-  .persons director listed lawful
+  .persons (by rw [listed]; simp) (by
+    intro p member
+    rw [listed] at member
+    have same : p = director := by simpa using member
+    simpa [same] using lawful)
 
 theorem no_director_or_college_blocks_canon115_direction
     (c : ThingsAggregateCase)
@@ -110,7 +124,7 @@ theorem no_director_or_college_blocks_canon115_direction
     ¬ DirectedFoundationByCanon115p3 c := by
   intro directed
   cases directed with
-  | persons _ listed _ => rw [nonePersons] at listed; cases listed
-  | college _ selected _ => rw [noCollege] at selected; cases selected
+  | persons nonempty _ => exact nonempty nonePersons
+  | college _ selected _ _ => rw [noCollege] at selected; cases selected
 
 end CanonLaw.Stage4.JuridicAggregates

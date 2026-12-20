@@ -489,35 +489,46 @@ DECLARATIONS = {
                     "repeated_former_law_requires_relevant_tradition_in_assessment"],
     (111, "p1"): ["BaptismalAscriptionCase", "AscribedByCanon111p1",
                     "both_latin_parents_ascribe_baptized_child_to_latin_church",
-                    "absent_parental_agreement_selects_fathers_church"],
+                    "absent_parental_agreement_selects_fathers_church",
+                    "canon111p1_requires_both_catholic_parents"],
     (111, "p2"): ["SoleCatholicParentCase", "AscribedByCanon111p2",
                     "sole_catholic_father_ascribes_child_to_fathers_church",
                     "sole_catholic_mother_ascribes_child_to_mothers_church",
-                    "neither_catholic_parent_has_no_canon111p2_route"],
+                    "neither_catholic_parent_has_no_canon111p2_route",
+                    "canon111p2_sole_parent_excludes_canon111p1"],
     (111, "p3"): ["AdolescentBaptismChoiceCase",
                     "AscribedByCanon111p3Latin",
+                    "BaptismChoicePermittedByCanon111p3",
+                    "canon111p3_candidate_can_choose_latin_before_baptism",
+                    "canon111p3_ascription_requires_received_baptism_and_free_choice",
                     "fourteenth_birthday_allows_identified_choice",
                     "thirteen_completed_years_do_not_meet_choice_route"],
     (112, "p1"): ["ChurchTransferCase", "TransferByCanon112p1",
                     "IdentifiedRouteByCanon112p1",
                     "canon112p1_transfer_iff_identified_route"],
-    (112, "p1i1"): ["TransferByCanon112p1.apostolicPermission",
+    (112, "p1i1"): ["TransferByCanon112p1.apostolicPermission", "ApostolicPermissionRoute",
                        "apostolic_permission_identifies_person_and_target_church"],
-    (112, "p1i2"): ["TransferByCanon112p1.spouseDeclaration",
+    (112, "p1i2"): ["TransferByCanon112p1.spouseDeclaration", "SpouseDeclarationRoute",
                        "MayReturnToLatinAfterMarriageByCanon112n2",
                        "spouse_declaration_during_marriage_supplies_transfer_route",
                        "spouse_declaration_must_target_spouses_church"],
     (112, "p1i3"): ["TransferByCanon112p1.childOfTransferredParent",
-                       "TransferByCanon112p1.mixedMarriageChild",
+                       "TransferByCanon112p1.mixedMarriageChild", "UnderFourteenAtGround",
+                       "TransferredParentChildRoute", "MixedMarriageChildRoute",
                        "MayReturnAtFourteenByCanon112n3",
                        "child_of_transferred_parent_supplies_transfer_route",
                        "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
                        "child_under_fourteen_cannot_use_fourteen_year_return_route"],
-    (112, "p2"): ["practice_alone_does_not_supply_transfer_route"],
-    (112, "p3"): ["TransferDeclarationCase",
+    (112, "p2"): ["practice_alone_does_not_supply_transfer_route",
+                    "practice_without_any_legal_ground_does_not_have_effect"],
+    (112, "p3"): ["TransferDeclarationCase", "TransferDeclarationEvidence",
+                    "ReturnGroundByCanon112", "TransferGroundByCanon112",
+                    "DeclarationGroundByCanon112",
                     "OrdinaryDeclarationFormByCanon112p3",
-                    "EffectByCanon112p3Latin",
+                    "ApplicableRescriptByCanon112p3", "EffectByCanon112p3Latin",
                     "BaptismRegisterDutyByCanon112p3Latin",
+                    "BaptismRegisterCompliantByCanon112p3Latin",
+                    "one_witness_does_not_meet_ordinary_declaration_form",
                     "ordinary_declared_transfer_takes_effect_at_declaration",
                     "unrecorded_effective_transfer_violates_register_duty"],
     (138, "main"): ["ExecutiveInterpretationCase", "ReadingWidth",
@@ -852,7 +863,8 @@ DECLARATIONS = {
     (113, "p1"): ["ChurchIdentityModel", "MoralPersonByCanon113p1",
                     "church_and_see_have_separately_identified_moral_personality",
                     "c113_moral_personality_requires_identified_ordinance"],
-    (113, "p2"): ["ChurchSubjectModel", "JuridicSubjectRightByCanon113p2",
+    (113, "p2"): ["ChurchSubjectModel", "CanonicalJuridicSubjectByCanon113p2",
+                    "JuridicSubjectRightByCanon113p2",
                     "JuridicSubjectObligationByCanon113p2",
                     "unrelated_physical_subject_right_does_not_establish_juridic_right"],
     (149, "p1"): ["QualitySource", "SuitabilityCase",
@@ -887,7 +899,7 @@ DECLARATIONS = {
                       "exactly_half_present_is_not_canon119_quorum",
                       "identified_contrary_rule_blocks_canon119_default"],
     (119, "maini2"): ["AffairBallot", "OtherAffairCase",
-                        "TwoEqualBallots", "DecisionByCanon119n2",
+                        "TwoEqualBallots", "DecisionByCanon119n2", "MayBreakTieByCanon119n2",
                         "majority_of_present_with_quorum_approves_affair",
                         "two_equal_ballots_allow_chair_to_break_tie",
                         "no_quorum_blocks_canon119_affair_decision"],
@@ -906,11 +918,12 @@ DECLARATIONS = {
                      "MayExerciseAggregateRightByCanon120p2",
                      "surviving_member_can_exercise_each_existing_aggregate_right",
                      "statutory_cessation_blocks_survivor_route"],
-    (115, "p1"): ["JuridicPersons.AggregateKind",
+    (115, "p1"): ["CanonLaw.Stage4.JuridicPersons.AggregateKind",
                      "juridic_entity_is_persons_or_things"],
     (115, "p2"): ["PersonsAggregateCase",
                      "ConstitutablePersonsAggregateByCanon115p2",
                      "CollegialByCanon115p2", "NoncollegialByCanon115p2",
+                     "CollegialDecisionByCanon115p2",
                      "persons_aggregate_with_two_members_cannot_be_constituted",
                      "collegial_decision_has_actual_member_participation",
                      "unequal_decision_weights_do_not_alter_collegial_classification"],
@@ -919,12 +932,13 @@ DECLARATIONS = {
                      "identified_person_can_direct_things_aggregate",
                      "no_director_or_college_blocks_canon115_direction"],
     (114, "p1"): ["JuridicPurposeCase", "Canon114PurposeQualified",
-                     "FormationCase",
+                     "FormationCase", "ConstitutionGroundByCanon114p1",
                      "mission_compatible_but_merely_individual_purpose_is_insufficient"],
     (114, "p2"): ["WorkKind", "WorkMode", "Canon114PurposeKind",
                      "charitable_spiritual_or_temporal_purpose_is_named_canon114_kind"],
     (114, "p3"): ["HasForeseenEfficientMeans",
                      "ConferableByCanon114p3",
+                     "ActualCompetentConferralByCanon114p3", "ConferralCompliantByCanon114p3",
                      "no_foreseen_efficient_means_blocks_canon114_conferral",
                      "useful_purpose_and_efficient_means_pass_canon114_limit"],
     (117, "main"): ["AcquisitionCase", "CompetentlyApprovedStatutes",
@@ -933,11 +947,11 @@ DECLARATIONS = {
                      "incompetent_approval_alone_does_not_satisfy_canon117",
                      "personality_grant_with_approved_statutes_passes_both_gates"],
     (116, "p1"): ["PublicMissionCase", "QualifiesAsPublicByCanon116p1",
-                     "ClassifiedByCanon116p1",
+                     "ClassifiedByCanon116p1", "MissionCategoryByCanon116p1",
                      "public_juridic_person_requires_public_mission",
                      "complete_review_without_public_mission_classifies_private"],
     (116, "p2"): ["PersonalityGrantCase",
-                     "GrantedPersonalityByCanon116p2",
+                     "GrantedPersonalityByCanon116p2", "CompetentIssuerForEntity",
                      "private_personality_requires_express_special_decree",
                      "public_personality_can_be_granted_by_law"],
     (94, "p1"): ["StatuteTopic", "ProperStatutesCase",
@@ -1312,7 +1326,8 @@ DECLARATIONS = {
                     "validated_blood_relation_is_symmetric"],
     (109, "p1"): ["AffinityCase", "AffinityByCanon109",
                     "unconsummated_valid_marriage_keeps_affinity_route",
-                    "no_valid_marriage_no_canon109_affinity"],
+                    "no_valid_marriage_no_canon109_affinity",
+                    "canon109_affinity_is_symmetric"],
     (109, "p2"): ["validated_wifes_line_transfers_its_degree_to_husband",
                     "valid_marriage_transfers_wifes_blood_degree_to_husband",
                     "valid_marriage_transfers_husbands_blood_degree_to_wife",
@@ -1359,8 +1374,10 @@ DECLARATIONS = {
                     "parochial_home_yields_pastor_and_ordinary"],
     (107, "p2"): ["ProperPastorByCanon107.transientResidence",
                     "ProperOrdinaryByCanon107.transientResidence",
+                    "ProperOrdinaryByCanon107.transientDiocesanResidence",
+                    "transient_diocesan_residence_yields_local_ordinary",
                     "transient_current_residence_yields_local_pastor_and_ordinary"],
-    (107, "p3"): ["ProperPastorByCanon107.diocesanOnlyResidence",
+    (107, "p3"): ["NoParochialHomeAnywhere", "ProperPastorByCanon107.diocesanOnlyResidence",
                     "diocesan_only_home_uses_actual_parish_for_pastor"],
     (103, "main"): ["ReligiousHouseModel",
                       "Canon103Domicile", "Canon103QuasiDomicile",
@@ -1372,11 +1389,19 @@ DECLARATIONS = {
                       "institute_member_has_house_domicile",
                       "society_member_has_house_domicile",
                       "residence_in_house_with_three_month_ground_gives_quasi_domicile"],
-    (104, "main"): ["SpousesHomeCase", "Canon104CommonHomeDuty",
-                      "Canon104MayHaveSeparateHomes", "ActuallyCommonHome",
-                      "separation_relaxes_common_home_duty",
-                      "just_cause_relaxes_common_home_duty",
-                      "common_home_duty_does_not_create_a_factual_home"],
+    (104, "main"): ["CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase",
+                      "CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty",
+                      "CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes",
+                      "CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome",
+                      "CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104",
+                      "CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104",
+                      "CanonLaw.Stage4.DomicileDerivation.separation_relaxes_common_home_duty",
+                      "CanonLaw.Stage4.DomicileDerivation.just_cause_relaxes_common_home_duty",
+                      "CanonLaw.Stage4.DomicileDerivation.common_home_duty_does_not_create_a_factual_home",
+                      "SpousalHomeReadingCase", "CommonHomeReading", "CommonHomeByCanon104",
+                      "CommonHomeDutySatisfiedByCanon104",
+                      "legitimate_separation_does_not_require_shared_factual_home",
+                      "same_kind_common_home_is_common_on_either_kind_reading"],
     (84, "main"): ["PrivilegeAbuseCase", "WarnedPrivilegeAbuseCase", "DeservesDeprivationByCanon84",
                     "WarnedGraveAbuseByCanon84",
                      "DutyToDepriveByCanon84", "DutyToNotifyApostolicSeeByCanon84",
@@ -1538,6 +1563,7 @@ DECLARATIONS = {
         "public_universal_law_representative",
         "public_particular_law_representative", "public_statute_representative",
         "private_representation_requires_statute", "private_statute_authorizes_act",
+        "competent_representative_acting_in_name",
         "private_universal_recognition_alone_insufficient",
     ],
     (119, "maini3"): [
@@ -1653,7 +1679,9 @@ DECLARATIONS = {
         "PlaceScope", "HomeScopeClass", "classifiedHome",
         "acquired_parish_home_is_parochial",
         "acquired_diocesan_home_is_diocesan",
-        "PersonsAndDomicile.parochial_home_is_diocesan",
+        "CanonLaw.Stage4.PersonsAndDomicile.parochial_home_is_diocesan",
+        "classifiedExistingHome", "existing_parish_home_classified_without_new_acquisition",
+        "diocesan_only_home_classified_without_parish",
     ],
     (203, "p1"): [
         "countInitialDay", "countedCalendarDays", "initial_day_excluded_by_default",
@@ -2144,7 +2172,9 @@ def main() -> None:
                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                if key == (74, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (65, "p1") else "english_permission_scope_requires_review"
                 if key == (59, "p2") else "english_person_extinction_scope_requires_review"
                 if key == (78, "p2") else clause.get("alignment_status"),
@@ -2155,7 +2185,9 @@ def main() -> None:
                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
+                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "english_matches_aas_ocr_singular_obligor"
+                if key == (74, "main") else "english_matches_aas_ocr_competent_authority_acceptance"
+                if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                 if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
                 if key == (78, "p2") else clause.get("english_language_status"),
@@ -2186,7 +2218,9 @@ def main() -> None:
                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                    if key == (74, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                    if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (65, "p1") else "english_permission_scope_requires_review"
                     if key == (59, "p2") else "english_person_extinction_scope_requires_review"
                     if key == (78, "p2") else clause.get("alignment_status"),
@@ -2197,7 +2231,9 @@ def main() -> None:
                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
+                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "english_matches_aas_ocr_singular_obligor"
+                    if key == (74, "main") else "english_matches_aas_ocr_competent_authority_acceptance"
+                    if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                     if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
                     if key == (78, "p2") else clause.get("english_language_status"),

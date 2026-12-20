@@ -12,15 +12,18 @@ open CanonLaw.Ontology
 structure AcquisitionCase where
   grant : JuridicPersonPublicity.PersonalityGrantCase
   statutes : Statutes.ProperStatutesCase
-  sameEntity : grant.mission.entity.identity = statutes.entity.identity
+  sameEntity : grant.mission.entity = statutes.entity
+  assessedAt : Instant
   intendsPersonality : JuridicPersonId → Prop
   approvedBy : ActId → ActId → SubjectId → Prop
-  competentApprover : SubjectId → JuridicPersonId → Prop
+  approvalAt : ActId → Option Instant
+  competentApprover : SubjectId → JuridicPersonId → Instant → Prop
 
 def CompetentlyApprovedStatutes (c : AcquisitionCase) : Prop :=
-  ∃ approval authority,
+  ∃ approval authority time,
     c.approvedBy approval c.statutes.ordinance authority ∧
-    c.competentApprover authority c.statutes.entity.identity
+    c.approvalAt approval = some time ∧ time.tick ≤ c.assessedAt.tick ∧
+    c.competentApprover authority c.statutes.entity.identity time
 
 inductive MayAcquirePersonalityUnderCanons116And117
     (c : AcquisitionCase) : Prop where
@@ -41,12 +44,12 @@ theorem unapproved_statutes_block_personality_acquisition
 
 theorem incompetent_approval_alone_does_not_satisfy_canon117
     (c : AcquisitionCase)
-    (noCompetentApprover : ∀ authority,
-      ¬ c.competentApprover authority c.statutes.entity.identity) :
+    (noCompetentApprover : ∀ authority time,
+      ¬ c.competentApprover authority c.statutes.entity.identity time) :
     ¬ CompetentlyApprovedStatutes c := by
   intro approved
-  rcases approved with ⟨_, authority, _, competent⟩
-  exact noCompetentApprover authority competent
+  rcases approved with ⟨_, authority, time, _, _, _, competent⟩
+  exact noCompetentApprover authority time competent
 
 theorem personality_grant_with_approved_statutes_passes_both_gates
     (c : AcquisitionCase)

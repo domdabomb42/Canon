@@ -90,67 +90,83 @@ theorem canon11_express_rule_can_include_six_year_old (c : EcclesiasticalLawCase
   refine ⟨ecclesiastical, member, reason, 6, age, ?_⟩
   simpa [Canon11AgeCondition, express] using acceptsSix
 
-/-- Canon 118 distinguishes public sources of competence (universal law,
-particular law, statutes) from private competence (statutes only). An actual
-act in the juridic person's name additionally needs its identified actor. -/
+/-- Canon 118 distinguishes competence to represent, including the
+scope of the envisaged act, from actual exercise in the entity's name. -/
 structure RepresentationCase where
   entity : CanonLaw.Stage4.JuridicPersons.Entity
   actor : SubjectId
   act : ActId
   facts : FactualModel
-  universalLawCompetence : JuridicPersonId → SubjectId → Prop
-  particularLawCompetence : JuridicPersonId → SubjectId → Prop
-  statuteCompetence : JuridicPersonId → SubjectId → Prop
+  hasJuridicPersonality : JuridicPersonId → Prop
+  recognizedPublicity : JuridicPersonId → CanonLaw.Stage4.JuridicPersons.Publicity → Prop
+  universalLawCompetence : JuridicPersonId → SubjectId → ActId → Prop
+  particularLawCompetence : JuridicPersonId → SubjectId → ActId → Prop
+  statuteCompetence : JuridicPersonId → SubjectId → ActId → Prop
+  actsInNameOf : ActId → SubjectId → JuridicPersonId → Prop
 
 def Canon118Representative (c : RepresentationCase) : Prop :=
+  c.hasJuridicPersonality c.entity.identity ∧
+  c.recognizedPublicity c.entity.identity c.entity.publicity ∧
   match c.entity.publicity with
   | .publicEntity =>
-      c.universalLawCompetence c.entity.identity c.actor ∨
-      c.particularLawCompetence c.entity.identity c.actor ∨
-      c.statuteCompetence c.entity.identity c.actor
-  | .privateEntity => c.statuteCompetence c.entity.identity c.actor
+      c.universalLawCompetence c.entity.identity c.actor c.act ∨
+      c.particularLawCompetence c.entity.identity c.actor c.act ∨
+      c.statuteCompetence c.entity.identity c.actor c.act
+  | .privateEntity => c.statuteCompetence c.entity.identity c.actor c.act
 
 def Canon118ActsInName (c : RepresentationCase) : Prop :=
-  c.facts.participant c.act c.actor .actor ∧ Canon118Representative c
+  c.facts.participant c.act c.actor .actor ∧
+  c.actsInNameOf c.act c.actor c.entity.identity ∧ Canon118Representative c
 
 theorem public_universal_law_representative (c : RepresentationCase)
     (hPublic : c.entity.publicity = .publicEntity)
-    (recognized : c.universalLawCompetence c.entity.identity c.actor)
-    (participates : c.facts.participant c.act c.actor .actor) :
-    Canon118ActsInName c := by
-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
+    (personality : c.hasJuridicPersonality c.entity.identity)
+    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+    (recognized : c.universalLawCompetence c.entity.identity c.actor c.act) :
+    Canon118Representative c := by
+  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
 
 theorem public_particular_law_representative (c : RepresentationCase)
     (hPublic : c.entity.publicity = .publicEntity)
-    (recognized : c.particularLawCompetence c.entity.identity c.actor)
-    (participates : c.facts.participant c.act c.actor .actor) :
-    Canon118ActsInName c := by
-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
+    (personality : c.hasJuridicPersonality c.entity.identity)
+    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+    (recognized : c.particularLawCompetence c.entity.identity c.actor c.act) :
+    Canon118Representative c := by
+  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
 
 theorem public_statute_representative (c : RepresentationCase)
     (hPublic : c.entity.publicity = .publicEntity)
-    (recognized : c.statuteCompetence c.entity.identity c.actor)
-    (participates : c.facts.participant c.act c.actor .actor) :
-    Canon118ActsInName c := by
-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
+    (personality : c.hasJuridicPersonality c.entity.identity)
+    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+    (recognized : c.statuteCompetence c.entity.identity c.actor c.act) :
+    Canon118Representative c := by
+  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
 
 theorem private_representation_requires_statute (c : RepresentationCase)
     (hPrivate : c.entity.publicity = .privateEntity)
     (h : Canon118ActsInName c) :
-    c.statuteCompetence c.entity.identity c.actor := by
-  simpa [Canon118ActsInName, Canon118Representative, hPrivate] using h.2
+    c.statuteCompetence c.entity.identity c.actor c.act := by
+  simpa [hPrivate] using h.2.2.2.2
 
 theorem private_statute_authorizes_act (c : RepresentationCase)
     (hPrivate : c.entity.publicity = .privateEntity)
-    (statute : c.statuteCompetence c.entity.identity c.actor)
-    (participates : c.facts.participant c.act c.actor .actor) :
-    Canon118ActsInName c := by
-  exact ⟨participates, by simpa [Canon118Representative, hPrivate] using statute⟩
+    (personality : c.hasJuridicPersonality c.entity.identity)
+    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
+    (statute : c.statuteCompetence c.entity.identity c.actor c.act) :
+    Canon118Representative c := by
+  exact ⟨personality, publicity, by simpa [hPrivate] using statute⟩
+
+theorem competent_representative_acting_in_name (c : RepresentationCase)
+    (authority : Canon118Representative c)
+    (participates : c.facts.participant c.act c.actor .actor)
+    (inName : c.actsInNameOf c.act c.actor c.entity.identity) :
+    Canon118ActsInName c :=
+  ⟨participates, inName, authority⟩
 
 theorem private_universal_recognition_alone_insufficient (c : RepresentationCase)
     (hPrivate : c.entity.publicity = .privateEntity)
-    (_universal : c.universalLawCompetence c.entity.identity c.actor)
-    (noStatute : ¬ c.statuteCompetence c.entity.identity c.actor) :
+    (_universal : c.universalLawCompetence c.entity.identity c.actor c.act)
+    (noStatute : ¬ c.statuteCompetence c.entity.identity c.actor c.act) :
     ¬ Canon118ActsInName c := by
   intro act
   exact noStatute (private_representation_requires_statute c hPrivate act)

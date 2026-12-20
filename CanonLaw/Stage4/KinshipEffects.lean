@@ -100,6 +100,25 @@ inductive AffinityByCanon109 (c : AffinityCase)
       c.validMarriage c.husband c.wife →
       BloodRelatedAtDegree c.genealogy c.husband relative kind degree →
       AffinityByCanon109 c p relative kind degree
+  | relationToHusband : relative = c.husband →
+      c.validMarriage c.husband c.wife →
+      BloodRelatedAtDegree c.genealogy c.wife p kind degree →
+      AffinityByCanon109 c p relative kind degree
+  | relationToWife : relative = c.wife →
+      c.validMarriage c.husband c.wife →
+      BloodRelatedAtDegree c.genealogy c.husband p kind degree →
+      AffinityByCanon109 c p relative kind degree
+
+theorem canon109_affinity_is_symmetric
+    (c : AffinityCase) (p relative : PhysicalPersonId)
+    (kind : LineKind) (degree : Nat)
+    (affinity : AffinityByCanon109 c p relative kind degree) :
+    AffinityByCanon109 c relative p kind degree := by
+  cases affinity with
+  | husbandsAffinity eq marriage blood => exact .relationToHusband eq marriage blood
+  | wifesAffinity eq marriage blood => exact .relationToWife eq marriage blood
+  | relationToHusband eq marriage blood => exact .husbandsAffinity eq marriage blood
+  | relationToWife eq marriage blood => exact .wifesAffinity eq marriage blood
 
 theorem valid_marriage_transfers_wifes_blood_degree_to_husband
     (c : AffinityCase) (relative : PhysicalPersonId)
@@ -148,6 +167,8 @@ theorem no_valid_marriage_no_canon109_affinity
   cases affinity with
   | husbandsAffinity _ marriage _ => exact invalid marriage
   | wifesAffinity _ marriage _ => exact invalid marriage
+  | relationToHusband _ marriage _ => exact invalid marriage
+  | relationToWife _ marriage _ => exact invalid marriage
 
 theorem affinity_preserves_validated_degree
     (c : AffinityCase) (p relative : PhysicalPersonId)
@@ -158,6 +179,10 @@ theorem affinity_preserves_validated_degree
   | husbandsAffinity _ _ blood =>
     exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
   | wifesAffinity _ _ blood =>
+    exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
+  | relationToHusband _ _ blood =>
+    exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
+  | relationToWife _ _ blood =>
     exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
 
 end CanonLaw.Stage4.KinshipEffects
