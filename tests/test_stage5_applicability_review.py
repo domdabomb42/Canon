@@ -323,6 +323,25 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             self.assertFalse(rejected["official_erratum_span_verified"])
             self.assertIn("official_erratum_witness_verification_pending", rejected["unresolved_applicability"])
 
+    def test_canon_127_erratum_changes_only_the_published_comma(self):
+        registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
+        erratum = next(row for row in registry["official_errata_witnesses"]
+                       if row["id"] == "AAS-1983-ERRATUM-127-P2I2")
+        coverage = json.loads((ROOT / "review/stage4/coverage.json").read_text(encoding="utf-8"))["provisions"]
+        proof_row = next(row for row in coverage if row["canon"] == 127 and row["clause"] == "p2i2")
+        raw = next(row for row in self.inventory[126]["clauses"] if row["id"] == "p2i2")
+        row = {**raw, **proof_row}
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        self.assertEqual(row["official_erratum_witness"], erratum)
+        self.assertIn("accedendi ad", row["latin_text"])
+        self.assertNotIn("accedendi, ad", row["latin_text"])
+        reviewed = assess_clause(row, roster[126], 1)
+        self.assertTrue(reviewed["official_erratum_span_verified"])
+        changed_erratum = {**erratum, "erratum": {**erratum["erratum"], "start": 570}}
+        rejected = assess_clause({**row, "official_erratum_witness": changed_erratum}, roster[126], 1)
+        self.assertFalse(rejected["official_erratum_span_verified"])
+        self.assertFalse(rejected["fully_integrated"])
+
     def test_canon_672_translation_crossreference_is_preserved_and_flagged(self):
         coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))

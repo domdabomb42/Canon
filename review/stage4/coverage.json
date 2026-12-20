@@ -8676,6 +8676,37 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-127-P2I2",
+        "canon": 127,
+        "provision": "p2i2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 49,
+          "page_text_sha256": "406a63c9abb78dd18b190381d0aee5f8ef9a7313ac4a7bb77d00dfc086f4cdb9",
+          "start": 1694,
+          "end": 1974,
+          "clause_text_sha256": "297800afe563c7e5e4cea73486f488cf28347e853fa583df77ab4302a870a338",
+          "text": "si consilium exigatur, invalidus est actus Superioris easdem personas non audientis ; Superior, licet nulla obligatione teneatur accedendi, ad earundem votum, etsi concors, tamen sine praevalenti ratione, suo iudicio aestimanda, ab earundem voto, praesertim concordi, ne discedat."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 569,
+          "end": 581,
+          "clause_text_sha256": "0d0e9fd56bb67f1c7bd9c866914c8e9d174c4b60e1ff2a2c483a37814958d9ab",
+          "text": "accedendi ad"
+        },
+        "original_reading": "accedendi, ad",
+        "corrected_reading": "accedendi ad",
+        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "The appendix page visually associates the corrected reading with canon 127 section 2 number 2; raw PDF extraction order alone loses that row association. The pinned Vatican HTML already has the corrected punctuation. Physical-original transcription, individual applicability, and qualified legal interpretation remain pending."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null

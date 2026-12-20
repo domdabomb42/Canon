@@ -527,7 +527,10 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str) -
     old, new = record["original_reading"], record["corrected_reading"]
     if original["text"].count(old) != 1 or new not in erratum["text"] or record.get("current_law_certified") is not False:
         return False
-    if normalize_source_text(original["text"].replace(old, new, 1)) != normalize_source_text(latin):
+    # The AAS typesetting can leave a space before punctuation that the
+    # pinned web edition collapses. Exact source slices remain checked below.
+    punctuation = lambda text: re.sub(r" +(?=[;:,])", "", normalize_source_text(text))
+    if punctuation(original["text"].replace(old, new, 1)) != punctuation(latin):
         return False
     for coordinates in (original, erratum):
         witness = {**coordinates, "source_url": record["source_url"], "source_sha256": record["source_sha256"]}
