@@ -8,6 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from unresolved_fields import validate_new
+from unresolved_policy import evaluate, load_reviews, load_triage
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = HERE / "final-verification"
@@ -23,12 +26,15 @@ def require_integrated_inventory():
     assignments = load(HERE / "assignments.json")
     universe = {row["stable_id"] for row in inventory["provisions"]}
     confirmed = []
+    classified_receipts = []
     for worker in assignments["workers"]:
         folder = HERE / f"worker-{worker['worker']}"
         receipts = [json.loads(line) for line in (folder / "assessments.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         if [row["stable_id"] for row in receipts] != worker["provision_ids"]:
             raise ValueError(f"Worker {worker['worker']} is missing or has duplicated primary receipts")
-        for row in receipts:
+        for ordinal, row in enumerate(receipts, 1):
+            classified_receipts.append({"worker": worker["worker"], **row})
+            validate_new(row, worker["worker"], ordinal)
             status = row.get("verification_status", row.get("compile_status"))
             if str(status).lower() not in {"passed", "pass", "verified", "success", "compiled"}:
                 raise ValueError(f"Individual compile evidence missing for {row['stable_id']}")
@@ -45,6 +51,15 @@ def require_integrated_inventory():
         raise ValueError("Primary assessments do not exactly cover the frozen inventory")
     if len(integrated) != len(set(integrated)) or set(integrated) != universe:
         raise ValueError("Integrated verified batches do not exactly cover the frozen inventory")
+    triage, triage_errors = load_triage(HERE)
+    reviews, review_errors = load_reviews(HERE)
+    _, policy_failures = evaluate(classified_receipts, set(integrated), triage, reviews)
+    if triage_errors or review_errors or policy_failures:
+        examples = (triage_errors + review_errors + [json.dumps(row) for row in policy_failures])[:5]
+        raise ValueError(f"Unresolved policy completion gate failed: "
+                         f"{len(triage_errors) + len(review_errors)} journal errors, "
+                         f"{len(policy_failures)} open or unclassified findings; "
+                         f"examples: {examples}")
     return len(universe)
 
 

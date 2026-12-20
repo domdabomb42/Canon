@@ -7,6 +7,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from unresolved_fields import validate_new
+from unresolved_policy import evaluate, load_reviews, load_triage
+
 HERE = Path(__file__).resolve().parent
 GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
 
@@ -48,6 +51,7 @@ def main():
                     raise ValueError("invalid severity")
                 if type(row["corrected"]) is not bool:
                     raise ValueError("corrected must be Boolean")
+                validate_new(row, number, len(rows) + 1)
                 rows.append(row)
             except (ValueError, KeyError, IndexError) as exc:
                 errors.append(f"worker {number}, line {line_number}: {exc}")
@@ -83,6 +87,11 @@ def main():
     findings = [row for row in receipts if row["initial_severity"] != "PASS" or row["final_severity"] != "PASS"]
     integrated_file = HERE / "integration-ledger.json"
     integrated = load(integrated_file) if integrated_file.exists() else []
+    integrated_ids = {identity for batch in integrated if batch["status"] == "integrated_and_verified"
+                      for identity in batch["batch_receipt_ids"]}
+    triage, triage_errors = load_triage(HERE)
+    reviews, review_errors = load_reviews(HERE)
+    policy_counts, policy_failures = evaluate(receipts, integrated_ids, triage, reviews)
     repaired = [row for row in receipts if row["corrected"]]
     repair_kinds = Counter(row.get("repair_kind") or "pending_classification" for row in repaired)
     repair_types = {}
@@ -125,9 +134,13 @@ def main():
         "residual_nonpass_grades": dict(Counter(row["final_severity"] for row in residual)),
         "integrated_batches": integrated,
         "integrated_provisions": sum(batch["count"] for batch in integrated if batch["status"] == "integrated_and_verified"),
+        "unresolved_policy_counts": policy_counts,
+        "unresolved_policy_failures": policy_failures,
+        "unresolved_policy_errors": triage_errors,
+        "unresolved_policy_review_errors": review_errors,
         "receipt_errors": errors,
         "full_verification_complete": False,
-        "limits": "Worker receipts are provisional until reviewed, built and integrated. Unresolved grades remain unresolved. Rates include startup and interruptions.",
+        "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions.",
     }
     save(HERE / "summary.json", summary)
     save(HERE / "unresolved.json", residual)
@@ -146,6 +159,8 @@ def main():
         f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
         f"Reported primary repair kinds by receipt: {dict(repair_kinds)}. Distinct repair IDs, including related repair references: {dict(distinct_kind_counts)}. Distinct substantive-model repair IDs with explicit type: {len(semantic_ids)}.",
         f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
+        f"Integrated provisions with final PASS or independently reviewed closure and no open issues: {policy_counts.get('integrated_semantically_verified_provisions', 0)}. Corrected and reverified within that scope: {policy_counts.get('integrated_corrected_reverified_provisions', 0)}.",
+        f"Unresolved policy issue counts: {policy_counts}. Unclassified or otherwise blocked records: {len(policy_failures)}; journal errors: {len(triage_errors) + len(review_errors)}.",
         f"Explicitly structured translation discrepancies: {len(translation_discrepancies)}. Further differences are documented in individual receipt comparisons.",
         f"Initial grades: {summary['initial_severities']}. Final grades: {summary['final_severities']}.",
         "", "| Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |",
