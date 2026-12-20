@@ -1,0 +1,84 @@
+"""Inspect a worker's committed batch and produce a conflict-checkable code patch."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("worker", type=int, choices=(1, 2, 3))
+    parser.add_argument("commit")
+    args = parser.parse_args()
+    assignment_file = json.loads((HERE / "assignments.json").read_text(encoding="utf-8"))
+    worker = assignment_file["workers"][args.worker - 1]
+    commit = git("rev-parse", args.commit).decode().strip()
+    subprocess.run(["git", "merge-base", "--is-ancestor", commit, worker["branch"]], cwd=ROOT, check=True)
+    ledger_path = HERE / "integration-ledger.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else []
+    previous = [entry for entry in ledger if entry["worker"] == args.worker]
+    parent = previous[-1]["worker_commit"] if previous else assignment_file["baseline_commit"]
+    start = previous[-1]["end_exclusive"] if previous else 0
+    end = min(start + assignment_file["batch_size"], worker["count"])
+    actual_parent = git("rev-parse", commit + "^").decode().strip()
+    if actual_parent != parent:
+        raise ValueError(f"Expected the next batch commit directly after {parent}; found {actual_parent}")
+    folder = f"review/audit/comprehensive-semantic/worker-{args.worker}"
+    records = [json.loads(line) for line in git("show", f"{commit}:{folder}/assessments.jsonl").decode("utf-8-sig").splitlines() if line.strip()]
+    if [row["stable_id"] for row in records] != worker["provision_ids"][:end]:
+        raise ValueError("The committed receipt sequence is not the expected exact worker prefix")
+    for row in records[start:end]:
+        if row["initial_severity"] not in GRADES or row["final_severity"] not in GRADES:
+            raise ValueError(f"Invalid grade in {row['stable_id']}")
+        status = row.get("verification_status", row.get("compile_status"))
+        if str(status).lower() not in {"passed", "pass", "verified", "success", "compiled"}:
+            raise ValueError(f"Missing individual compile result for {row['stable_id']}")
+    checkpoint = json.loads(git("show", f"{commit}:{folder}/checkpoint.json").decode("utf-8-sig"))
+    if checkpoint["completed"] != end:
+        raise ValueError("Committed checkpoint count disagrees with the batch prefix")
+
+    paths = git("diff", "--name-only", "-z", parent, commit).decode("utf-8").strip("\0").split("\0")
+    production_paths = []
+    for path in paths:
+        if not path:
+            continue
+        if path.startswith(folder + "/"):
+            # Worker evidence stays in the branch and in the mirrored receipt
+            # directory. Include its Lean regression fixtures in code review.
+            if path.endswith(".lean") and not path.endswith(("-proof-inspection.lean", "-source-link-check.lean")):
+                production_paths.append(path)
+            continue
+        owner = assignment_file["mapped_module_owners"].get(path)
+        if owner is not None and owner != args.worker:
+            raise ValueError(f"Uncoordinated module change by worker {args.worker}: {path}")
+        production_paths.append(path)
+    patch_dir = HERE / "integration" / f"worker-{args.worker}-batch-{start // 50 + 1:03}"
+    patch_dir.mkdir(parents=True, exist_ok=True)
+    patch = patch_dir / "code.patch"
+    data = git("diff", "--binary", parent, commit, "--", *production_paths) if production_paths else b""
+    patch.write_bytes(data)
+    result = {
+        "worker": args.worker, "worker_commit": commit, "parent": parent,
+        "start_inclusive": start, "end_exclusive": end, "count": end - start,
+        "paths_changed": paths, "code_and_regression_paths": production_paths,
+        "patch_sha256": hashlib.sha256(data).hexdigest(),
+        "batch_receipt_ids": worker["provision_ids"][start:end],
+        "status": "awaiting coordinator semantic review and integration",
+    }
+    (patch_dir / "review.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

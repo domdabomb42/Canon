@@ -1,0 +1,133 @@
+"""Consolidate actual sequential worker receipts without inferring semantic grades."""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+GRADES = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def save(path: Path, value):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    inventory = load(HERE / "inventory.json")
+    assignments = load(HERE / "assignments.json")
+    ids = [row["stable_id"] for row in inventory["provisions"]]
+    assigned = [sid for worker in assignments["workers"] for sid in worker["provision_ids"]]
+    if len(ids) != len(set(ids)) or len(assigned) != len(set(assigned)) or set(ids) != set(assigned):
+        raise ValueError("Inventory and worker assignments do not form an exact partition")
+    baseline = load(HERE / "baseline.json")
+    elapsed_hours = max((now - datetime.fromisoformat(baseline["frozen_at_utc"])).total_seconds() / 3600, 1 / 3600)
+    workers, receipts, pending, errors = [], [], [], []
+    for assignment in assignments["workers"]:
+        number = assignment["worker"]
+        folder = HERE / f"worker-{number}"
+        checkpoint = load(folder / "checkpoint.json")
+        rows = []
+        for line_number, line in enumerate((folder / "assessments.jsonl").read_text(encoding="utf-8-sig").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+                if row["stable_id"] != assignment["provision_ids"][len(rows)]:
+                    raise ValueError("receipt is not the next assigned provision")
+                if row["initial_severity"] not in GRADES or row["final_severity"] not in GRADES:
+                    raise ValueError("invalid severity")
+                if type(row["corrected"]) is not bool:
+                    raise ValueError("corrected must be Boolean")
+                rows.append(row)
+            except (ValueError, KeyError, IndexError) as exc:
+                errors.append(f"worker {number}, line {line_number}: {exc}")
+                break
+        recorded = len(rows)
+        verified = []
+        for row in rows:
+            status = row.get("verification_status", row.get("compile_status", "missing"))
+            if str(status).lower() not in {"passed", "pass", "verified", "success", "compiled"}:
+                break
+            verified.append(row)
+        count = len(verified)
+        pending.extend({"worker": number, **row} for row in rows[count:])
+        if checkpoint.get("completed") != recorded:
+            errors.append(f"worker {number}: checkpoint count {checkpoint.get('completed')} differs from receipt count {recorded}")
+        remaining = assignment["count"] - count
+        rate = count / elapsed_hours
+        workers.append({
+            "worker": number, "assigned": assignment["count"], "recorded": recorded,
+            "individually_compile_verified": count,
+            "remaining": remaining, "next_id": assignment["provision_ids"][count] if remaining else None,
+            "initial_severities": dict(Counter(row["initial_severity"] for row in verified)),
+            "final_severities": dict(Counter(row["final_severity"] for row in verified)),
+            "corrections_reported": sum(row["corrected"] for row in verified),
+            "unresolved": sum(row["final_severity"] == "UNRESOLVED" for row in verified),
+            "verified_batches": checkpoint.get("verified_batches", []),
+            "provisional_rate_per_hour": round(rate, 2),
+            "estimated_remaining_hours": round(remaining / rate, 2) if rate else None,
+        })
+        receipts.extend({"worker": number, **row} for row in verified)
+    unresolved = [row for row in receipts if row["final_severity"] == "UNRESOLVED"]
+    findings = [row for row in receipts if row["initial_severity"] != "PASS" or row["final_severity"] != "PASS"]
+    integrated_file = HERE / "integration-ledger.json"
+    integrated = load(integrated_file) if integrated_file.exists() else []
+    repaired = [row for row in receipts if row["corrected"]]
+    repair_ids = {row["repair_id"] for row in repaired if row.get("repair_id")}
+    summary = {
+        "updated_at_utc": now.isoformat(), "baseline_commit": inventory["baseline_commit"],
+        "inventory_total": len(ids), "primary_receipts_recorded": len(receipts) + len(pending),
+        "individually_compile_verified_receipts": len(receipts), "pending_receipts": len(pending),
+        "remaining": len(ids) - len(receipts), "workers": workers,
+        "initial_severities": dict(Counter(row["initial_severity"] for row in receipts)),
+        "final_severities": dict(Counter(row["final_severity"] for row in receipts)),
+        "corrections_reported_by_workers": sum(row["corrected"] for row in receipts),
+        "distinct_reported_repair_ids": len(repair_ids),
+        "corrected_receipts_without_repair_id": sum(not row.get("repair_id") for row in repaired),
+        "unresolved_receipts": len(unresolved), "integrated_batches": integrated,
+        "integrated_provisions": sum(batch["count"] for batch in integrated if batch["status"] == "integrated_and_verified"),
+        "receipt_errors": errors,
+        "full_verification_complete": False,
+        "limits": "Worker receipts are provisional until reviewed, built and integrated. Unresolved grades remain unresolved. Rates include startup and interruptions.",
+    }
+    save(HERE / "summary.json", summary)
+    save(HERE / "unresolved.json", unresolved)
+    with (HERE / "findings.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["worker", "stable_id", "initial_severity", "final_severity", "corrected", "evidence"])
+        writer.writeheader()
+        for row in findings:
+            writer.writerow({**{key: row[key] for key in writer.fieldnames if key in row and key != "evidence"},
+                             "evidence": json.dumps(row, ensure_ascii=False)})
+    lines = [
+        "# Comprehensive Stage 4 semantic audit progress", "",
+        f"Updated {now.isoformat()}. Baseline commit `{inventory['baseline_commit']}`.", "",
+        f"**{len(receipts)}/{len(ids)} primary assessments with individual compile evidence recorded.** {len(ids)-len(receipts)} remaining, including {len(pending)} pending receipts.",
+        f"Worker-reported corrected provision receipts: {summary['corrections_reported_by_workers']}. Unresolved: {len(unresolved)}.",
+        f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
+        f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
+        f"Initial grades: {summary['initial_severities']}. Final grades: {summary['final_severities']}.",
+        "", "| Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for w in workers:
+        eta = w["estimated_remaining_hours"] if w["estimated_remaining_hours"] is not None else "Unavailable"
+        lines.append(f"| {w['worker']} | {w['assigned']} | {w['individually_compile_verified']} | {w['corrections_reported']} | {w['unresolved']} | {len(w['verified_batches'])} | {w['provisional_rate_per_hour']} | {eta} |")
+    lines += ["", summary["limits"], "", "Final integration, downstream rebuild, 30 scenarios and independent 390-item audit remain pending."]
+    if errors:
+        lines += ["", "Receipt consistency checks requiring attention", ""] + [f"- {error}" for error in errors]
+    (HERE / "progress.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Compile-verified receipts {len(receipts)}/{len(ids)}; pending {len(pending)}; errors: {len(errors)}")
+
+
+if __name__ == "__main__":
+    main()

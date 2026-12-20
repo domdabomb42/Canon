@@ -1,0 +1,627 @@
+[
+  {
+    "id": "COMPREHENSIVE-support-1",
+    "family": "support",
+    "canons": [
+      222,
+      1260,
+      1262
+    ],
+    "question": "Does this case satisfy the three specified features of the c.1262 support route (faithful person, requested contribution, conference norms observed)?",
+    "source_reading": "The duty of the faithful under c.222 \u00a71 and the Church's right under c.1260 are distinct from the specified manner of support in c.1262. The latter concerns requested contributions in accordance with conference norms.",
+    "facts": {
+      "faithful": true,
+      "appeal_requested": true,
+      "conference_norms_observed": true,
+      "church_need": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-support-2",
+    "family": "support",
+    "canons": [
+      222,
+      1260,
+      1262
+    ],
+    "question": "Does this case satisfy the three specified features of the c.1262 support route (faithful person, requested contribution, conference norms observed)?",
+    "source_reading": "The duty of the faithful under c.222 \u00a71 and the Church's right under c.1260 are distinct from the specified manner of support in c.1262. The latter concerns requested contributions in accordance with conference norms.",
+    "facts": {
+      "faithful": false,
+      "appeal_requested": true,
+      "conference_norms_observed": true,
+      "church_need": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-support-3",
+    "family": "support",
+    "canons": [
+      222,
+      1260,
+      1262
+    ],
+    "question": "Does this case satisfy the three specified features of the c.1262 support route (faithful person, requested contribution, conference norms observed)?",
+    "source_reading": "The duty of the faithful under c.222 \u00a71 and the Church's right under c.1260 are distinct from the specified manner of support in c.1262. The latter concerns requested contributions in accordance with conference norms.",
+    "facts": {
+      "faithful": true,
+      "appeal_requested": false,
+      "conference_norms_observed": true,
+      "church_need": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-support-4",
+    "family": "support",
+    "canons": [
+      222,
+      1260,
+      1262
+    ],
+    "question": "Does this case satisfy the three specified features of the c.1262 support route (faithful person, requested contribution, conference norms observed)?",
+    "source_reading": "The duty of the faithful under c.222 \u00a71 and the Church's right under c.1260 are distinct from the specified manner of support in c.1262. The latter concerns requested contributions in accordance with conference norms.",
+    "facts": {
+      "faithful": true,
+      "appeal_requested": true,
+      "conference_norms_observed": false,
+      "church_need": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-support-5",
+    "family": "support",
+    "canons": [
+      222,
+      1260,
+      1262
+    ],
+    "question": "Does this case satisfy the three specified features of the c.1262 support route (faithful person, requested contribution, conference norms observed)?",
+    "source_reading": "The duty of the faithful under c.222 \u00a71 and the Church's right under c.1260 are distinct from the specified manner of support in c.1262. The latter concerns requested contributions in accordance with conference norms.",
+    "facts": {
+      "faithful": true,
+      "appeal_requested": true,
+      "conference_norms_observed": true,
+      "church_need": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-finance-1",
+    "family": "finance",
+    "canons": [
+      494,
+      1276,
+      1278,
+      1279
+    ],
+    "question": "Has the given optional c.1278 delegated function been placed within the finance officer's assigned functions?",
+    "source_reading": "C.1278 permits a diocesan bishop to entrust the c.1276 \u00a71 and c.1279 \u00a72 functions to the finance officer in addition to the ordinary c.494 \u00a7\u00a73\u20134 functions. Holding office alone supplies neither optional entrustment.",
+    "facts": {
+      "finance_officer": true,
+      "diocesan_bishop_entrusted": true,
+      "is_1276_1": true,
+      "is_1279_2": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-finance-2",
+    "family": "finance",
+    "canons": [
+      494,
+      1276,
+      1278,
+      1279
+    ],
+    "question": "Has the given optional c.1278 delegated function been placed within the finance officer's assigned functions?",
+    "source_reading": "C.1278 permits a diocesan bishop to entrust the c.1276 \u00a71 and c.1279 \u00a72 functions to the finance officer in addition to the ordinary c.494 \u00a7\u00a73\u20134 functions. Holding office alone supplies neither optional entrustment.",
+    "facts": {
+      "finance_officer": true,
+      "diocesan_bishop_entrusted": true,
+      "is_1276_1": false,
+      "is_1279_2": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-finance-3",
+    "family": "finance",
+    "canons": [
+      494,
+      1276,
+      1278,
+      1279
+    ],
+    "question": "Has the given optional c.1278 delegated function been placed within the finance officer's assigned functions?",
+    "source_reading": "C.1278 permits a diocesan bishop to entrust the c.1276 \u00a71 and c.1279 \u00a72 functions to the finance officer in addition to the ordinary c.494 \u00a7\u00a73\u20134 functions. Holding office alone supplies neither optional entrustment.",
+    "facts": {
+      "finance_officer": true,
+      "diocesan_bishop_entrusted": false,
+      "is_1276_1": true,
+      "is_1279_2": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-finance-4",
+    "family": "finance",
+    "canons": [
+      494,
+      1276,
+      1278,
+      1279
+    ],
+    "question": "Has the given optional c.1278 delegated function been placed within the finance officer's assigned functions?",
+    "source_reading": "C.1278 permits a diocesan bishop to entrust the c.1276 \u00a71 and c.1279 \u00a72 functions to the finance officer in addition to the ordinary c.494 \u00a7\u00a73\u20134 functions. Holding office alone supplies neither optional entrustment.",
+    "facts": {
+      "finance_officer": false,
+      "diocesan_bishop_entrusted": true,
+      "is_1276_1": true,
+      "is_1279_2": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-finance-5",
+    "family": "finance",
+    "canons": [
+      494,
+      1276,
+      1278,
+      1279
+    ],
+    "question": "Has the given optional c.1278 delegated function been placed within the finance officer's assigned functions?",
+    "source_reading": "C.1278 permits a diocesan bishop to entrust the c.1276 \u00a71 and c.1279 \u00a72 functions to the finance officer in addition to the ordinary c.494 \u00a7\u00a73\u20134 functions. Holding office alone supplies neither optional entrustment.",
+    "facts": {
+      "finance_officer": true,
+      "diocesan_bishop_entrusted": true,
+      "is_1276_1": false,
+      "is_1279_2": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-pious_trust-1",
+    "family": "pious_trust",
+    "canons": [
+      1301,
+      1302
+    ],
+    "question": "Is the c.1302 \u00a72 ordinary's duty to demand safeguarding of the trust goods triggered?",
+    "source_reading": "For property held in trust for pious purposes, the ordinary must demand safe placement and must oversee execution under c.1301. Trust safeguarding is distinct from the actual completed placement of goods and the prior notification by the trustee.",
+    "facts": {
+      "goods_held_in_pious_trust": true,
+      "competent_ordinary": true,
+      "goods_already_safe": false,
+      "trustee_notified": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-pious_trust-2",
+    "family": "pious_trust",
+    "canons": [
+      1301,
+      1302
+    ],
+    "question": "Is the c.1302 \u00a72 ordinary's duty to demand safeguarding of the trust goods triggered?",
+    "source_reading": "For property held in trust for pious purposes, the ordinary must demand safe placement and must oversee execution under c.1301. Trust safeguarding is distinct from the actual completed placement of goods and the prior notification by the trustee.",
+    "facts": {
+      "goods_held_in_pious_trust": true,
+      "competent_ordinary": true,
+      "goods_already_safe": true,
+      "trustee_notified": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-pious_trust-3",
+    "family": "pious_trust",
+    "canons": [
+      1301,
+      1302
+    ],
+    "question": "Is the c.1302 \u00a72 ordinary's duty to demand safeguarding of the trust goods triggered?",
+    "source_reading": "For property held in trust for pious purposes, the ordinary must demand safe placement and must oversee execution under c.1301. Trust safeguarding is distinct from the actual completed placement of goods and the prior notification by the trustee.",
+    "facts": {
+      "goods_held_in_pious_trust": true,
+      "competent_ordinary": true,
+      "goods_already_safe": false,
+      "trustee_notified": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-pious_trust-4",
+    "family": "pious_trust",
+    "canons": [
+      1301,
+      1302
+    ],
+    "question": "Is the c.1302 \u00a72 ordinary's duty to demand safeguarding of the trust goods triggered?",
+    "source_reading": "For property held in trust for pious purposes, the ordinary must demand safe placement and must oversee execution under c.1301. Trust safeguarding is distinct from the actual completed placement of goods and the prior notification by the trustee.",
+    "facts": {
+      "goods_held_in_pious_trust": false,
+      "competent_ordinary": true,
+      "goods_already_safe": false,
+      "trustee_notified": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-pious_trust-5",
+    "family": "pious_trust",
+    "canons": [
+      1301,
+      1302
+    ],
+    "question": "Is the c.1302 \u00a72 ordinary's duty to demand safeguarding of the trust goods triggered?",
+    "source_reading": "For property held in trust for pious purposes, the ordinary must demand safe placement and must oversee execution under c.1301. Trust safeguarding is distinct from the actual completed placement of goods and the prior notification by the trustee.",
+    "facts": {
+      "goods_held_in_pious_trust": true,
+      "competent_ordinary": false,
+      "goods_already_safe": false,
+      "trustee_notified": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-school_teaching-1",
+    "family": "school_teaching",
+    "canons": [
+      804,
+      805
+    ],
+    "question": "Are the express c.804 \u00a72 qualities present for a school religion teacher?",
+    "source_reading": "The local ordinary is to ensure sound doctrine, Christian-life witness, and pedagogical skill of designated teachers of religion in any school, including non-Catholic schools. C.805 separately gives appointment/approval authority and a conditioned removal right.",
+    "facts": {
+      "correct_doctrine": true,
+      "christian_life_witness": true,
+      "pedagogical_skill": true,
+      "catholic_school": true,
+      "already_approved": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-school_teaching-2",
+    "family": "school_teaching",
+    "canons": [
+      804,
+      805
+    ],
+    "question": "Are the express c.804 \u00a72 qualities present for a school religion teacher?",
+    "source_reading": "The local ordinary is to ensure sound doctrine, Christian-life witness, and pedagogical skill of designated teachers of religion in any school, including non-Catholic schools. C.805 separately gives appointment/approval authority and a conditioned removal right.",
+    "facts": {
+      "correct_doctrine": true,
+      "christian_life_witness": true,
+      "pedagogical_skill": true,
+      "catholic_school": false,
+      "already_approved": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-school_teaching-3",
+    "family": "school_teaching",
+    "canons": [
+      804,
+      805
+    ],
+    "question": "Are the express c.804 \u00a72 qualities present for a school religion teacher?",
+    "source_reading": "The local ordinary is to ensure sound doctrine, Christian-life witness, and pedagogical skill of designated teachers of religion in any school, including non-Catholic schools. C.805 separately gives appointment/approval authority and a conditioned removal right.",
+    "facts": {
+      "correct_doctrine": false,
+      "christian_life_witness": true,
+      "pedagogical_skill": true,
+      "catholic_school": true,
+      "already_approved": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-school_teaching-4",
+    "family": "school_teaching",
+    "canons": [
+      804,
+      805
+    ],
+    "question": "Are the express c.804 \u00a72 qualities present for a school religion teacher?",
+    "source_reading": "The local ordinary is to ensure sound doctrine, Christian-life witness, and pedagogical skill of designated teachers of religion in any school, including non-Catholic schools. C.805 separately gives appointment/approval authority and a conditioned removal right.",
+    "facts": {
+      "correct_doctrine": true,
+      "christian_life_witness": false,
+      "pedagogical_skill": true,
+      "catholic_school": false,
+      "already_approved": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-school_teaching-5",
+    "family": "school_teaching",
+    "canons": [
+      804,
+      805
+    ],
+    "question": "Are the express c.804 \u00a72 qualities present for a school religion teacher?",
+    "source_reading": "The local ordinary is to ensure sound doctrine, Christian-life witness, and pedagogical skill of designated teachers of religion in any school, including non-Catholic schools. C.805 separately gives appointment/approval authority and a conditioned removal right.",
+    "facts": {
+      "correct_doctrine": true,
+      "christian_life_witness": true,
+      "pedagogical_skill": false,
+      "catholic_school": true,
+      "already_approved": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-university_mandate-1",
+    "family": "university_mandate",
+    "canons": [
+      810,
+      812
+    ],
+    "question": "Is the c.812 mandate requirement triggered by these teaching facts?",
+    "source_reading": "Teaching theology in any higher-education institution requires a mandate from the competent ecclesiastical authority. C.810's qualification and supervision duties for Catholic universities do not limit c.812 to Catholic universities.",
+    "facts": {
+      "teaches_theology": true,
+      "higher_education_institution": true,
+      "catholic_university": true,
+      "has_mandate": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-university_mandate-2",
+    "family": "university_mandate",
+    "canons": [
+      810,
+      812
+    ],
+    "question": "Is the c.812 mandate requirement triggered by these teaching facts?",
+    "source_reading": "Teaching theology in any higher-education institution requires a mandate from the competent ecclesiastical authority. C.810's qualification and supervision duties for Catholic universities do not limit c.812 to Catholic universities.",
+    "facts": {
+      "teaches_theology": true,
+      "higher_education_institution": true,
+      "catholic_university": false,
+      "has_mandate": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-university_mandate-3",
+    "family": "university_mandate",
+    "canons": [
+      810,
+      812
+    ],
+    "question": "Is the c.812 mandate requirement triggered by these teaching facts?",
+    "source_reading": "Teaching theology in any higher-education institution requires a mandate from the competent ecclesiastical authority. C.810's qualification and supervision duties for Catholic universities do not limit c.812 to Catholic universities.",
+    "facts": {
+      "teaches_theology": true,
+      "higher_education_institution": true,
+      "catholic_university": true,
+      "has_mandate": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-university_mandate-4",
+    "family": "university_mandate",
+    "canons": [
+      810,
+      812
+    ],
+    "question": "Is the c.812 mandate requirement triggered by these teaching facts?",
+    "source_reading": "Teaching theology in any higher-education institution requires a mandate from the competent ecclesiastical authority. C.810's qualification and supervision duties for Catholic universities do not limit c.812 to Catholic universities.",
+    "facts": {
+      "teaches_theology": false,
+      "higher_education_institution": true,
+      "catholic_university": true,
+      "has_mandate": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-university_mandate-5",
+    "family": "university_mandate",
+    "canons": [
+      810,
+      812
+    ],
+    "question": "Is the c.812 mandate requirement triggered by these teaching facts?",
+    "source_reading": "Teaching theology in any higher-education institution requires a mandate from the competent ecclesiastical authority. C.810's qualification and supervision duties for Catholic universities do not limit c.812 to Catholic universities.",
+    "facts": {
+      "teaches_theology": true,
+      "higher_education_institution": false,
+      "catholic_university": false,
+      "has_mandate": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-confirmation_notice-1",
+    "family": "confirmation_notice",
+    "canons": [
+      535,
+      895,
+      896
+    ],
+    "question": "Is the minister's c.896 duty to notify the pastor of the place of confirmation triggered?",
+    "source_reading": "If the local pastor was absent when confirmation was conferred, the minister must inform him promptly, personally or through another. C.895 also imposes the distinct notice to the pastor of the place of baptism for the c.535 \u00a72 register notation.",
+    "facts": {
+      "confirmation_conferred": true,
+      "local_pastor_present": false,
+      "baptism_pastor_notified": false,
+      "notice_already_sent": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-confirmation_notice-2",
+    "family": "confirmation_notice",
+    "canons": [
+      535,
+      895,
+      896
+    ],
+    "question": "Is the minister's c.896 duty to notify the pastor of the place of confirmation triggered?",
+    "source_reading": "If the local pastor was absent when confirmation was conferred, the minister must inform him promptly, personally or through another. C.895 also imposes the distinct notice to the pastor of the place of baptism for the c.535 \u00a72 register notation.",
+    "facts": {
+      "confirmation_conferred": true,
+      "local_pastor_present": false,
+      "baptism_pastor_notified": true,
+      "notice_already_sent": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-confirmation_notice-3",
+    "family": "confirmation_notice",
+    "canons": [
+      535,
+      895,
+      896
+    ],
+    "question": "Is the minister's c.896 duty to notify the pastor of the place of confirmation triggered?",
+    "source_reading": "If the local pastor was absent when confirmation was conferred, the minister must inform him promptly, personally or through another. C.895 also imposes the distinct notice to the pastor of the place of baptism for the c.535 \u00a72 register notation.",
+    "facts": {
+      "confirmation_conferred": true,
+      "local_pastor_present": false,
+      "baptism_pastor_notified": false,
+      "notice_already_sent": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-confirmation_notice-4",
+    "family": "confirmation_notice",
+    "canons": [
+      535,
+      895,
+      896
+    ],
+    "question": "Is the minister's c.896 duty to notify the pastor of the place of confirmation triggered?",
+    "source_reading": "If the local pastor was absent when confirmation was conferred, the minister must inform him promptly, personally or through another. C.895 also imposes the distinct notice to the pastor of the place of baptism for the c.535 \u00a72 register notation.",
+    "facts": {
+      "confirmation_conferred": true,
+      "local_pastor_present": true,
+      "baptism_pastor_notified": false,
+      "notice_already_sent": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "COMPREHENSIVE-confirmation_notice-5",
+    "family": "confirmation_notice",
+    "canons": [
+      535,
+      895,
+      896
+    ],
+    "question": "Is the minister's c.896 duty to notify the pastor of the place of confirmation triggered?",
+    "source_reading": "If the local pastor was absent when confirmation was conferred, the minister must inform him promptly, personally or through another. C.895 also imposes the distinct notice to the pastor of the place of baptism for the c.535 \u00a72 register notation.",
+    "facts": {
+      "confirmation_conferred": false,
+      "local_pastor_present": false,
+      "baptism_pastor_notified": false,
+      "notice_already_sent": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed synthetically for the stated source witness",
+    "same_object_and_event": true,
+    "qualified_canonical_review": false
+  }
+]

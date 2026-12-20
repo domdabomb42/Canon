@@ -1,0 +1,577 @@
+[
+  {
+    "id": "BRIDGE-bishop_support-1",
+    "family": "bishop_support",
+    "canons": [
+      1261,
+      222
+    ],
+    "question": "Do both the bishop's admonition duty and the faithful person's Church-support duty arise in this pastoral context?",
+    "source_reading": "C.1261 \u00a72 imposes admonition and urging on the diocesan bishop. C.222 \u00a71 imposes the support obligation on the faithful; the latter is independent of actual admonition or resources for poor assistance.",
+    "facts": {
+      "diocesan_bishop": true,
+      "faithful": true,
+      "own_resources": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-bishop_support-2",
+    "family": "bishop_support",
+    "canons": [
+      1261,
+      222
+    ],
+    "question": "Do both the bishop's admonition duty and the faithful person's Church-support duty arise in this pastoral context?",
+    "source_reading": "C.1261 \u00a72 imposes admonition and urging on the diocesan bishop. C.222 \u00a71 imposes the support obligation on the faithful; the latter is independent of actual admonition or resources for poor assistance.",
+    "facts": {
+      "diocesan_bishop": true,
+      "faithful": true,
+      "own_resources": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-bishop_support-3",
+    "family": "bishop_support",
+    "canons": [
+      1261,
+      222
+    ],
+    "question": "Do both the bishop's admonition duty and the faithful person's Church-support duty arise in this pastoral context?",
+    "source_reading": "C.1261 \u00a72 imposes admonition and urging on the diocesan bishop. C.222 \u00a71 imposes the support obligation on the faithful; the latter is independent of actual admonition or resources for poor assistance.",
+    "facts": {
+      "diocesan_bishop": false,
+      "faithful": true,
+      "own_resources": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-bishop_support-4",
+    "family": "bishop_support",
+    "canons": [
+      1261,
+      222
+    ],
+    "question": "Do both the bishop's admonition duty and the faithful person's Church-support duty arise in this pastoral context?",
+    "source_reading": "C.1261 \u00a72 imposes admonition and urging on the diocesan bishop. C.222 \u00a71 imposes the support obligation on the faithful; the latter is independent of actual admonition or resources for poor assistance.",
+    "facts": {
+      "diocesan_bishop": true,
+      "faithful": false,
+      "own_resources": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-bishop_support-5",
+    "family": "bishop_support",
+    "canons": [
+      1261,
+      222
+    ],
+    "question": "Do both the bishop's admonition duty and the faithful person's Church-support duty arise in this pastoral context?",
+    "source_reading": "C.1261 \u00a72 imposes admonition and urging on the diocesan bishop. C.222 \u00a71 imposes the support obligation on the faithful; the latter is independent of actual admonition or resources for poor assistance.",
+    "facts": {
+      "diocesan_bishop": false,
+      "faithful": false,
+      "own_resources": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-finance_delegation-1",
+    "family": "finance_delegation",
+    "canons": [
+      1278,
+      1276,
+      1279
+    ],
+    "question": "Are both the specified c.1278 appointment delegation and underlying c.1279 \u00a72 appointment-duty condition present?",
+    "source_reading": "The diocesan bishop may entrust the named appointment function to the finance officer; the underlying appointment duty concerns a subject public juridic person lacking its own administrators.",
+    "facts": {
+      "diocesan_bishop": true,
+      "finance_officer": true,
+      "appointment_entrusted": true,
+      "subject_public_person": true,
+      "no_own_administrators": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-finance_delegation-2",
+    "family": "finance_delegation",
+    "canons": [
+      1278,
+      1276,
+      1279
+    ],
+    "question": "Are both the specified c.1278 appointment delegation and underlying c.1279 \u00a72 appointment-duty condition present?",
+    "source_reading": "The diocesan bishop may entrust the named appointment function to the finance officer; the underlying appointment duty concerns a subject public juridic person lacking its own administrators.",
+    "facts": {
+      "diocesan_bishop": true,
+      "finance_officer": true,
+      "appointment_entrusted": true,
+      "subject_public_person": true,
+      "no_own_administrators": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-finance_delegation-3",
+    "family": "finance_delegation",
+    "canons": [
+      1278,
+      1276,
+      1279
+    ],
+    "question": "Are both the specified c.1278 appointment delegation and underlying c.1279 \u00a72 appointment-duty condition present?",
+    "source_reading": "The diocesan bishop may entrust the named appointment function to the finance officer; the underlying appointment duty concerns a subject public juridic person lacking its own administrators.",
+    "facts": {
+      "diocesan_bishop": true,
+      "finance_officer": true,
+      "appointment_entrusted": true,
+      "subject_public_person": false,
+      "no_own_administrators": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-finance_delegation-4",
+    "family": "finance_delegation",
+    "canons": [
+      1278,
+      1276,
+      1279
+    ],
+    "question": "Are both the specified c.1278 appointment delegation and underlying c.1279 \u00a72 appointment-duty condition present?",
+    "source_reading": "The diocesan bishop may entrust the named appointment function to the finance officer; the underlying appointment duty concerns a subject public juridic person lacking its own administrators.",
+    "facts": {
+      "diocesan_bishop": true,
+      "finance_officer": true,
+      "appointment_entrusted": false,
+      "subject_public_person": true,
+      "no_own_administrators": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-finance_delegation-5",
+    "family": "finance_delegation",
+    "canons": [
+      1278,
+      1276,
+      1279
+    ],
+    "question": "Are both the specified c.1278 appointment delegation and underlying c.1279 \u00a72 appointment-duty condition present?",
+    "source_reading": "The diocesan bishop may entrust the named appointment function to the finance officer; the underlying appointment duty concerns a subject public juridic person lacking its own administrators.",
+    "facts": {
+      "diocesan_bishop": false,
+      "finance_officer": true,
+      "appointment_entrusted": true,
+      "subject_public_person": true,
+      "no_own_administrators": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-trust_execution-1",
+    "family": "trust_execution",
+    "canons": [
+      1302,
+      1301
+    ],
+    "question": "Are the ordinary's safeguarding and execution-oversight duties triggered for the identified pious trust?",
+    "source_reading": "C.1302 \u00a72 assigns both duties; c.1301 \u00a72 provides the oversight norm. An ordinary lacking competence over that trust has neither duty on that basis. A nontrust disposition may have other c.1301 duties, outside this particular route.",
+    "facts": {
+      "competent_ordinary": true,
+      "pious_trust": true,
+      "already_safeguarded": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-trust_execution-2",
+    "family": "trust_execution",
+    "canons": [
+      1302,
+      1301
+    ],
+    "question": "Are the ordinary's safeguarding and execution-oversight duties triggered for the identified pious trust?",
+    "source_reading": "C.1302 \u00a72 assigns both duties; c.1301 \u00a72 provides the oversight norm. An ordinary lacking competence over that trust has neither duty on that basis. A nontrust disposition may have other c.1301 duties, outside this particular route.",
+    "facts": {
+      "competent_ordinary": true,
+      "pious_trust": true,
+      "already_safeguarded": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-trust_execution-3",
+    "family": "trust_execution",
+    "canons": [
+      1302,
+      1301
+    ],
+    "question": "Are the ordinary's safeguarding and execution-oversight duties triggered for the identified pious trust?",
+    "source_reading": "C.1302 \u00a72 assigns both duties; c.1301 \u00a72 provides the oversight norm. An ordinary lacking competence over that trust has neither duty on that basis. A nontrust disposition may have other c.1301 duties, outside this particular route.",
+    "facts": {
+      "competent_ordinary": false,
+      "pious_trust": true,
+      "already_safeguarded": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-trust_execution-4",
+    "family": "trust_execution",
+    "canons": [
+      1302,
+      1301
+    ],
+    "question": "Are the ordinary's safeguarding and execution-oversight duties triggered for the identified pious trust?",
+    "source_reading": "C.1302 \u00a72 assigns both duties; c.1301 \u00a72 provides the oversight norm. An ordinary lacking competence over that trust has neither duty on that basis. A nontrust disposition may have other c.1301 duties, outside this particular route.",
+    "facts": {
+      "competent_ordinary": true,
+      "pious_trust": false,
+      "already_safeguarded": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-trust_execution-5",
+    "family": "trust_execution",
+    "canons": [
+      1302,
+      1301
+    ],
+    "question": "Are the ordinary's safeguarding and execution-oversight duties triggered for the identified pious trust?",
+    "source_reading": "C.1302 \u00a72 assigns both duties; c.1301 \u00a72 provides the oversight norm. An ordinary lacking competence over that trust has neither duty on that basis. A nontrust disposition may have other c.1301 duties, outside this particular route.",
+    "facts": {
+      "competent_ordinary": false,
+      "pious_trust": true,
+      "already_safeguarded": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-lay_preaching-1",
+    "family": "lay_preaching",
+    "canons": [
+      766,
+      767
+    ],
+    "question": "Is the narrow lay preaching permission route available on the specified facts?",
+    "source_reading": "C.766 allows lay preaching in a church or oratory when necessity or advantage supports permission under conference prescripts. C.767 \u00a71 reserves the homily to priest or deacon. Assume the stated permission concerns this event and is otherwise adequate.",
+    "facts": {
+      "lay_person": true,
+      "church_or_oratory": true,
+      "necessity_or_advantage": true,
+      "conference_norms": true,
+      "permission": true,
+      "homily": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-lay_preaching-2",
+    "family": "lay_preaching",
+    "canons": [
+      766,
+      767
+    ],
+    "question": "Is the narrow lay preaching permission route available on the specified facts?",
+    "source_reading": "C.766 allows lay preaching in a church or oratory when necessity or advantage supports permission under conference prescripts. C.767 \u00a71 reserves the homily to priest or deacon. Assume the stated permission concerns this event and is otherwise adequate.",
+    "facts": {
+      "lay_person": true,
+      "church_or_oratory": true,
+      "necessity_or_advantage": true,
+      "conference_norms": true,
+      "permission": true,
+      "homily": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-lay_preaching-3",
+    "family": "lay_preaching",
+    "canons": [
+      766,
+      767
+    ],
+    "question": "Is the narrow lay preaching permission route available on the specified facts?",
+    "source_reading": "C.766 allows lay preaching in a church or oratory when necessity or advantage supports permission under conference prescripts. C.767 \u00a71 reserves the homily to priest or deacon. Assume the stated permission concerns this event and is otherwise adequate.",
+    "facts": {
+      "lay_person": true,
+      "church_or_oratory": true,
+      "necessity_or_advantage": false,
+      "conference_norms": true,
+      "permission": true,
+      "homily": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-lay_preaching-4",
+    "family": "lay_preaching",
+    "canons": [
+      766,
+      767
+    ],
+    "question": "Is the narrow lay preaching permission route available on the specified facts?",
+    "source_reading": "C.766 allows lay preaching in a church or oratory when necessity or advantage supports permission under conference prescripts. C.767 \u00a71 reserves the homily to priest or deacon. Assume the stated permission concerns this event and is otherwise adequate.",
+    "facts": {
+      "lay_person": true,
+      "church_or_oratory": true,
+      "necessity_or_advantage": true,
+      "conference_norms": false,
+      "permission": true,
+      "homily": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-lay_preaching-5",
+    "family": "lay_preaching",
+    "canons": [
+      766,
+      767
+    ],
+    "question": "Is the narrow lay preaching permission route available on the specified facts?",
+    "source_reading": "C.766 allows lay preaching in a church or oratory when necessity or advantage supports permission under conference prescripts. C.767 \u00a71 reserves the homily to priest or deacon. Assume the stated permission concerns this event and is otherwise adequate.",
+    "facts": {
+      "lay_person": true,
+      "church_or_oratory": true,
+      "necessity_or_advantage": true,
+      "conference_norms": true,
+      "permission": false,
+      "homily": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-extended_mandate-1",
+    "family": "extended_mandate",
+    "canons": [
+      818,
+      812
+    ],
+    "question": "Is the c.812 theology mandate obligation triggered specifically on the facts of the c.818 extension route?",
+    "source_reading": "C.818 extends the named norms to ecclesiastical universities and faculties; c.812 requires the mandate for teaching theological disciplines. Holding a mandate fulfills a duty without removing its normative trigger. Other institutes can be within c.812 independently of c.818.",
+    "facts": {
+      "ecclesiastical_university_or_faculty": true,
+      "teaches_theology": true,
+      "has_mandate": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-extended_mandate-2",
+    "family": "extended_mandate",
+    "canons": [
+      818,
+      812
+    ],
+    "question": "Is the c.812 theology mandate obligation triggered specifically on the facts of the c.818 extension route?",
+    "source_reading": "C.818 extends the named norms to ecclesiastical universities and faculties; c.812 requires the mandate for teaching theological disciplines. Holding a mandate fulfills a duty without removing its normative trigger. Other institutes can be within c.812 independently of c.818.",
+    "facts": {
+      "ecclesiastical_university_or_faculty": true,
+      "teaches_theology": true,
+      "has_mandate": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-extended_mandate-3",
+    "family": "extended_mandate",
+    "canons": [
+      818,
+      812
+    ],
+    "question": "Is the c.812 theology mandate obligation triggered specifically on the facts of the c.818 extension route?",
+    "source_reading": "C.818 extends the named norms to ecclesiastical universities and faculties; c.812 requires the mandate for teaching theological disciplines. Holding a mandate fulfills a duty without removing its normative trigger. Other institutes can be within c.812 independently of c.818.",
+    "facts": {
+      "ecclesiastical_university_or_faculty": true,
+      "teaches_theology": false,
+      "has_mandate": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-extended_mandate-4",
+    "family": "extended_mandate",
+    "canons": [
+      818,
+      812
+    ],
+    "question": "Is the c.812 theology mandate obligation triggered specifically on the facts of the c.818 extension route?",
+    "source_reading": "C.818 extends the named norms to ecclesiastical universities and faculties; c.812 requires the mandate for teaching theological disciplines. Holding a mandate fulfills a duty without removing its normative trigger. Other institutes can be within c.812 independently of c.818.",
+    "facts": {
+      "ecclesiastical_university_or_faculty": false,
+      "teaches_theology": true,
+      "has_mandate": false
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-extended_mandate-5",
+    "family": "extended_mandate",
+    "canons": [
+      818,
+      812
+    ],
+    "question": "Is the c.812 theology mandate obligation triggered specifically on the facts of the c.818 extension route?",
+    "source_reading": "C.818 extends the named norms to ecclesiastical universities and faculties; c.812 requires the mandate for teaching theological disciplines. Holding a mandate fulfills a duty without removing its normative trigger. Other institutes can be within c.812 independently of c.818.",
+    "facts": {
+      "ecclesiastical_university_or_faculty": false,
+      "teaches_theology": false,
+      "has_mandate": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-confirmation_record-1",
+    "family": "confirmation_record",
+    "canons": [
+      895,
+      535
+    ],
+    "question": "Do the notice and baptism-register entry obligations arise for this identified conferral and baptism parish?",
+    "source_reading": "C.895 requires the pastor to notify the baptism pastor of the conferral so the notation is made under c.535 \u00a72. Confirmation recording in a separate register and present availability of a baptism register concern performance. Their absence does not by itself cancel the duties.",
+    "facts": {
+      "confirmation_conferred": true,
+      "confirmation_recorded": true,
+      "baptism_parish_identified": true,
+      "baptism_register_available": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-confirmation_record-2",
+    "family": "confirmation_record",
+    "canons": [
+      895,
+      535
+    ],
+    "question": "Do the notice and baptism-register entry obligations arise for this identified conferral and baptism parish?",
+    "source_reading": "C.895 requires the pastor to notify the baptism pastor of the conferral so the notation is made under c.535 \u00a72. Confirmation recording in a separate register and present availability of a baptism register concern performance. Their absence does not by itself cancel the duties.",
+    "facts": {
+      "confirmation_conferred": true,
+      "confirmation_recorded": false,
+      "baptism_parish_identified": true,
+      "baptism_register_available": true
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-confirmation_record-3",
+    "family": "confirmation_record",
+    "canons": [
+      895,
+      535
+    ],
+    "question": "Do the notice and baptism-register entry obligations arise for this identified conferral and baptism parish?",
+    "source_reading": "C.895 requires the pastor to notify the baptism pastor of the conferral so the notation is made under c.535 \u00a72. Confirmation recording in a separate register and present availability of a baptism register concern performance. Their absence does not by itself cancel the duties.",
+    "facts": {
+      "confirmation_conferred": true,
+      "confirmation_recorded": true,
+      "baptism_parish_identified": true,
+      "baptism_register_available": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-confirmation_record-4",
+    "family": "confirmation_record",
+    "canons": [
+      895,
+      535
+    ],
+    "question": "Do the notice and baptism-register entry obligations arise for this identified conferral and baptism parish?",
+    "source_reading": "C.895 requires the pastor to notify the baptism pastor of the conferral so the notation is made under c.535 \u00a72. Confirmation recording in a separate register and present availability of a baptism register concern performance. Their absence does not by itself cancel the duties.",
+    "facts": {
+      "confirmation_conferred": false,
+      "confirmation_recorded": false,
+      "baptism_parish_identified": true,
+      "baptism_register_available": true
+    },
+    "expected": false,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  },
+  {
+    "id": "BRIDGE-confirmation_record-5",
+    "family": "confirmation_record",
+    "canons": [
+      895,
+      535
+    ],
+    "question": "Do the notice and baptism-register entry obligations arise for this identified conferral and baptism parish?",
+    "source_reading": "C.895 requires the pastor to notify the baptism pastor of the conferral so the notation is made under c.535 \u00a72. Confirmation recording in a separate register and present availability of a baptism register concern performance. Their absence does not by itself cancel the duties.",
+    "facts": {
+      "confirmation_conferred": true,
+      "confirmation_recorded": false,
+      "baptism_parish_identified": true,
+      "baptism_register_available": false
+    },
+    "expected": true,
+    "source_version_applicability": "assumed for this synthetic same-object scenario",
+    "qualified_canonical_review": false
+  }
+]
