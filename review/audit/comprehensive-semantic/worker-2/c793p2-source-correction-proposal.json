@@ -1,0 +1,26 @@
+{
+  "id": "WEB-793-P2",
+  "canon": "793",
+  "provision": "p2",
+  "language": "latin",
+  "observed": "Parentibus ius et etiam iis fruendi auxiliis a societate civili praestandis, quibus in catholica educatione filiorum procuranda indigeant.",
+  "editorial_reading": "Parentibus ius est etiam iis fruendi auxiliis a societate civili praestandis, quibus in catholica educatione filiorum procuranda indigeant.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p144",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+  "controlling_witness_latin_text": "Parentibus ius est etiam iis fruendi auxiliis a societate civili praestandis, quibus in catholica educatione filiorum procuranda indigeant.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 174,
+    "page_text_sha256": "96b30eafb2b157c8abf055577067a48d55fed25b0b198ca48c42d9f5f8dc8f54",
+    "start": 1921,
+    "end": 2060,
+    "clause_text_sha256": "73b54e737ed521ff428dc0d7480672fb699ae4eac3664b9720e6732ab1d0c2d6"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Rendered p144 confirms ius est etiam, archive has ius et etiam. EN confirms right. No c793 entry in 1983 appendix; applicability unapproved."
+}

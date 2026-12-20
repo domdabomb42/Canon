@@ -1,0 +1,108 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-790-P2",
+      "canon": 790,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 174,
+        "page_text_sha256": "96b30eafb2b157c8abf055577067a48d55fed25b0b198ca48c42d9f5f8dc8f54",
+        "start": 892,
+        "end": 1049,
+        "clause_text_sha256": "38dbc31f4c0e341f65099cc31f25bd249d0b93c2f97dfd6781cfd32e85cbb087",
+        "text": "Praescriptis ab Episcopo dioecesano de quibus in § 1, n. I o editis, subsunt omnes missionarii, etiam religiosi eorumque auxiliares in eius dicione degentes."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1559,
+        "end": 1605,
+        "clause_text_sha256": "e4da2193769c7140e9b83c8dc9656b50ccd545c36f4e57f9a19f29db0e4c2ec1",
+        "text": "  ))    790, § 2           ))     in § 1, n. 1"
+      },
+      "composed_latin_text": "Praescriptis ab Episcopo dioecesano de quibus in § 1, n. 1 editis, subsunt omnes missionarii, etiam religiosi eorumque auxiliares in eius dicione degentes.",
+      "composed_sha256": "9822850a0874deb15ae2d34db188d7afec152b0aeb4bf8e5bf4a963723c30308",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 16408,
+        "end": 16563,
+        "clause_text_sha256": "9822850a0874deb15ae2d34db188d7afec152b0aeb4bf8e5bf4a963723c30308",
+        "containing_canon_span": {
+          "start": 16079,
+          "end": 16564
+        }
+      },
+      "pinned_archive_latin": "Praescriptis ab Episcopo dioecesano de quibus in § 1, n. 1 editis, subsunt omnes missionarii, etiam religiosi eorumque auxiliares in eius dicione degentes.",
+      "composition_note": "Archive exactly agrees with official erratum. No source text correction proposed. ",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Exact source slices and publication correction verified; individual applicability remains unapproved.",
+      "original_reading": "in § 1, n. I o",
+      "corrected_reading": "in § 1, n. 1"
+    },
+    {
+      "id": "AAS-1983-ERRATUM-804-P2",
+      "canon": 804,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 176,
+        "page_text_sha256": "1d9da7fd08a4e1af01cd765d9590ecfcf99c35ceada9062d36e0cdae2baae38a",
+        "start": 1417,
+        "end": 1623,
+        "clause_text_sha256": "9157b22a8c57dd58532784b56277078ce45e72a0f4168d69d585f3afe1069cfd",
+        "text": "Loci Ordinarius sollicitus sit ut qui ad religionis institutionem in scholis, etiam non catholicis, deputentur magistri, recta doctrina, vitae christianae testimonio atque arte paedagogica sint praestantes."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1606,
+        "end": 1667,
+        "clause_text_sha256": "14bbb117a27f83e525a1045e50c6909eeefd506aeea85791487144665a1d46e2",
+        "text": " »    804, § 2        »       sit, ut qui  ... magistri recta"
+      },
+      "composed_latin_text": "Loci Ordinarius sollicitus sit, ut qui ad religionis institutionem in scholis, etiam non catholicis, deputentur magistri recta doctrina, vitae christianae testimonio atque arte paedagogica sint praestantes.",
+      "composed_sha256": "4559e61976253c3d523a17c1525897455c29d1fee95682951cdf5d9610399355",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+        "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+        "coordinate": "normalized_page_text",
+        "start": 21034,
+        "end": 21240,
+        "clause_text_sha256": "4559e61976253c3d523a17c1525897455c29d1fee95682951cdf5d9610399355",
+        "containing_canon_span": {
+          "start": 20694,
+          "end": 21241
+        }
+      },
+      "pinned_archive_latin": "Loci Ordinarius sollicitus sit, ut qui ad religionis institutionem in scholis, etiam non catholicis, deputentur magistri recta doctrina, vitae christianae testimonio atque arte paedagogica sint praestantes.",
+      "composition_note": "Archive exactly agrees with official erratum. No source text correction proposed. Two explicitly ellipsis-separated punctuation edits, original and raw appendix exact. Archive already agrees.",
+      "status": "official_erratum_source_proposal",
+      "current_law_certified": false,
+      "review_limit": "Exact source slices and publication correction verified; individual applicability remains unapproved.",
+      "replacements": [
+        {
+          "original_reading": "sit ut qui",
+          "corrected_reading": "sit, ut qui"
+        },
+        {
+          "original_reading": "magistri, recta",
+          "corrected_reading": "magistri recta"
+        }
+      ]
+    }
+  ]
+}

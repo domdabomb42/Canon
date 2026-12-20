@@ -1,0 +1,57 @@
+[
+  {
+    "id": "WEB-787-P1",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "3367580c53e8567d2c9ce44e420dde3f66a18ff0e63c2e3d91f255b8ec9574a8"
+  },
+  {
+    "id": "WEB-793-P1",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "aec030bc535ba9ae57bffd0351ad1f4868872d202dc8de85c9d170d924045f2e"
+  },
+  {
+    "id": "WEB-793-P2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "73b54e737ed521ff428dc0d7480672fb699ae4eac3664b9720e6732ab1d0c2d6"
+  },
+  {
+    "id": "WEB-797-MAIN",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "a20b9c2bbf83b374e2e80045278f02b571c57ac00a43bab989b58774135388e8"
+  },
+  {
+    "id": "WEB-806-P1",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "3169bdd6265fa30420d9c3c59e81a592ffaad465ce0aeda218c00ab670e5176d"
+  },
+  {
+    "id": "WEB-811-P2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "18d6f784dfdf1423a4aefc66d6f38190c9e19614038523cf3960c2f208d56919"
+  },
+  {
+    "id": "WEB-813-MAIN",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "e5f27d5a4ab6296392dedab9405548fd5bceac1998740af051e70f237fb20e2b"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-790-P2",
+    "role": "original",
+    "sha256": "38dbc31f4c0e341f65099cc31f25bd249d0b93c2f97dfd6781cfd32e85cbb087"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-790-P2",
+    "role": "erratum",
+    "sha256": "e4da2193769c7140e9b83c8dc9656b50ccd545c36f4e57f9a19f29db0e4c2ec1"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-804-P2",
+    "role": "original",
+    "sha256": "9157b22a8c57dd58532784b56277078ce45e72a0f4168d69d585f3afe1069cfd"
+  },
+  {
+    "id": "AAS-1983-ERRATUM-804-P2",
+    "role": "erratum",
+    "sha256": "14bbb117a27f83e525a1045e50c6909eeefd506aeea85791487144665a1d46e2"
+  }
+]

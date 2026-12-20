@@ -1,0 +1,58 @@
+[
+  {
+    "canon": 803,
+    "clause": "p3",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 176,
+    "page_text_sha256": "1d9da7fd08a4e1af01cd765d9590ecfcf99c35ceada9062d36e0cdae2baae38a",
+    "start": 948,
+    "end": 1075,
+    "original_text": "Nullar schola, etsi reapse catholica, nomen scholae catholicae gerat, nisi de consensu competentis auctoritatis ecclesiasticae.",
+    "clause_text_sha256": "c7e510a6c5cf072a2ea973400d76eba729f3aebfeca585565765df1fd4c1e1e6",
+    "archive_text": "Nulla schola, etsi reapse catholica, nomen scholae catholicae gerat, nisi de consensu competentis auctoritatis ecclesiasticae.",
+    "archive_source": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+      "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+      "coordinate": "normalized_page_text",
+      "start": 20567,
+      "end": 20693,
+      "clause_text_sha256": "845546f8e9f3d1ff747114aa17d6a9a3adf1e413cef645575ba682997263e079",
+      "containing_canon_span": {
+        "start": 20201,
+        "end": 20694
+      }
+    },
+    "difference": "Printed AAS typographical mark confirmed in rendered page; archive grammatical reading agrees with English; no AAS erratum identified, no archive replacement proposed. Distinction retained."
+  },
+  {
+    "canon": 810,
+    "clause": "p1",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 177,
+    "page_text_sha256": "cd7c826520d11aa24a513d34baca7d6a75a1a1f34c751beb12b641022bf15d9f",
+    "start": 760,
+    "end": 1086,
+    "original_text": "Auctoritati iuxta statuta competenti officium *est providendi ut in universitatibus catholicis nominentur docentes qui, praeterquam idoneitate scientifica et paedagogica, doctrinae integritate et vitae probitate praestent utque, deficientibus his requisitis, servato modo procedendi in statutis definito, a munere removeantur.",
+    "clause_text_sha256": "efb016de522c9856c43eb2ee95d4cb32a6743304a49c6a6669060771526d4740",
+    "archive_text": "Auctoritati iuxta statuta competenti officium est providendi ut in universitatibus catholicis nominentur docentes qui praeterquam idoneitate scientifica et paedagogica, doctrinae integritate et vitae probitate praestent utque, deficientibus his requisitis, servato modo procedendi in statutis definito, a munere removeantur.",
+    "archive_source": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+      "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
+      "coordinate": "normalized_page_text",
+      "start": 22878,
+      "end": 23202,
+      "clause_text_sha256": "f9b959c7377b71b71f3972ce8cb5bcfa98d9e9b30bbe5f07c804e008073972d4",
+      "containing_canon_span": {
+        "start": 22862,
+        "end": 23390
+      }
+    },
+    "difference": "Printed AAS typographical mark confirmed in rendered page; archive grammatical reading agrees with English; no AAS erratum identified, no archive replacement proposed. Distinction retained."
+  }
+]

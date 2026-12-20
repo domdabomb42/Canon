@@ -1,0 +1,26 @@
+{
+  "id": "WEB-813-MAIN",
+  "canon": "813",
+  "provision": "main",
+  "language": "latin",
+  "observed": "Episcopus dioecesanus impensam habeat curam pastoralem studentium, etiam per paroeciae erectione, vel saltem per sacerdotes ad hoc stabiliter deputatos, et provideat ut apud universitates, etiam catholicas, centra habeantur universitaria catholica, quae iuventuti adiutorio sint, praesertim spirituali.",
+  "editorial_reading": "Episcopus dioecesanus impensam habeat curam pastoralem studentium, etiam per paroeciae erectionem, vel saltem per sacerdotes ad hoc stabiliter deputatos, et provideat ut apud universitates, etiam non catholicas, centra habeantur universitaria catholica, quae iuventuti adiutorio sint, praesertim spirituali.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p147",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+  "controlling_witness_latin_text": "Episcopus dioecesanus impensam habeat curam pastoralem studentium, etiam per paroeciae erectionem, vel saltem per sacerdotes ad hoc stabiliter deputatos, et provideat ut apud universitates, etiam non catholicas, centra habeantur universitaria catholica, quae iuventuti adiutorio sint, praesertim spirituali.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 177,
+    "page_text_sha256": "cd7c826520d11aa24a513d34baca7d6a75a1a1f34c751beb12b641022bf15d9f",
+    "start": 1836,
+    "end": 2143,
+    "clause_text_sha256": "e5f27d5a4ab6296392dedab9405548fd5bceac1998740af051e70f237fb20e2b"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS per paroeciae erectionem and etiam non catholicas; pinned web erectione and etiam catholicas, omission materially changes explicit coverage of non-Catholic universities. English even non-Catholic ones corroborates. Individual applicability unapproved."
+}

@@ -1,0 +1,23 @@
+{
+  "canon": 804,
+  "clause": "p2",
+  "original_page_index": 176,
+  "original_page_sha256": "1d9da7fd08a4e1af01cd765d9590ecfcf99c35ceada9062d36e0cdae2baae38a",
+  "original_span": [
+    1417,
+    1623
+  ],
+  "original_text": "Loci Ordinarius sollicitus sit ut qui ad religionis institutionem in scholis, etiam non catholicis, deputentur magistri, recta doctrina, vitae christianae testimonio atque arte paedagogica sint praestantes.",
+  "original_sha256": "9157b22a8c57dd58532784b56277078ce45e72a0f4168d69d585f3afe1069cfd",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1606,
+    1667
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": " »    804, § 2        »       sit, ut qui  ... magistri recta",
+  "erratum_sha256": "14bbb117a27f83e525a1045e50c6909eeefd506aeea85791487144665a1d46e2",
+  "composed": "Loci Ordinarius sollicitus sit, ut qui ad religionis institutionem in scholis, etiam non catholicis, deputentur magistri recta doctrina, vitae christianae testimonio atque arte paedagogica sint praestantes.",
+  "composed_sha256": "4559e61976253c3d523a17c1525897455c29d1fee95682951cdf5d9610399355",
+  "composition_note": "Two explicitly ellipsis-separated punctuation edits, original and raw appendix exact. Archive already agrees."
+}

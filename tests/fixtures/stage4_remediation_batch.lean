@@ -123,23 +123,26 @@ example (r : ReligiousApostolateRelations) (bishop : r.diocesanBishop)
   canon683p1_eligible_work_is_within_bishops_visitation_faculty r bishop occasion eligible
 
 example (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
-    (scope : (r.school /\ r.religionCourse) \/ r.religiousInstructionThroughSocialMedia) :
-    r.ecclesiasticalAuthoritySupervisesContent /\ r.episcopalConferenceIssuesGeneralNorms /\
-      r.diocesanBishopOrganizesAndOversees :=
-  canon804p1_religious_instruction_under_ecclesial_control_and_norms r rule scope
+    (catholic : r.catholicReligiousInstructionOrEducation)
+    (scope : (r.school /\ r.deliveredInThisSchool) \/ r.deliveredThroughInstrumentOfSocialCommunication) :
+    r.subjectToChurchAuthority /\ r.conferenceCompetentAndChargedToIssueGeneralNorms /\
+      r.diocesanBishopCompetentAndChargedToRegulate /\ r.diocesanBishopCompetentAndChargedToOversee :=
+  canon804p1_religious_instruction_under_ecclesial_control_and_norms r rule catholic scope
 
 example (r : ReligiousInstructionCase) (rule : ReligionTeacherExcellenceByCanon804p2 r)
-    (nonCatholic : r.schoolIsNonCatholic) (school : r.school)
-    (designated : r.teacherDesignatedForReligionInstruction) :
-    r.ordinaryEnsuresTeacherExcellence /\ r.teacherHasCorrectDoctrine /\
-      r.teacherWitnessesChristianLife /\ r.teacherHasPedagogicalSkill :=
-  canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r rule school designated
+    (_nonCatholic : r.schoolIsNonCatholic) (school : r.school) (ordinary : r.localOrdinary)
+    (designated : r.teacherDesignatedForCatholicReligionInstruction) :
+    r.ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine /\
+      r.ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness /\
+      r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill :=
+  canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r rule ordinary school designated
 
 example (r : ReligiousInstructionCase) (rule : LocalOrdinaryTeacherCompetenceByCanon805 r)
-    (teacher : r.teacherOfReligionInOrdinaryDiocese) :
-    r.ordinaryHasRightToAppointOrApproveReligionTeacher /\
-      (r.religionOrMoralsRequireTeacherRemoval -> r.ordinaryHasRightToRemoveOrRequireRemoval) :=
-  canon805_local_ordinary_has_appointment_and_removal_competence r rule teacher
+    (ordinary : r.localOrdinary) (teacher : r.teacherOfReligionInOrdinaryDiocese) :
+    r.ordinaryHasAppointmentCompetenceForReligionTeacher /\ r.ordinaryHasApprovalCompetenceForReligionTeacher /\
+      ((r.reasonOfReligionRequiresTeacherRemoval \/ r.reasonOfMoralsRequiresTeacherRemoval) ->
+        r.ordinaryHasRemovalCompetenceForReligionTeacher /\ r.ordinaryHasCompetenceToRequireRemovalOfReligionTeacher) :=
+  canon805_local_ordinary_has_appointment_and_removal_competence r rule ordinary teacher
 
 example (c : ConfirmationDiscipline) (h : OutsideDioceseConfirmationByCanon886p2 c)
     (outside : c.bishopAdministersConfirmationOutsideOwnDiocese) :

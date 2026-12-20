@@ -1,0 +1,26 @@
+{
+  "id": "WEB-806-P1",
+  "canon": "806",
+  "provision": "p1",
+  "language": "latin",
+  "observed": "Episcopo dioeces ano competit ius invigilandi et invisendi scholas catholicas in suo territorio sitas, eas etiam quae ab institutorum religiosorum sodalibus conditae sint aut dirigantur; eidem item competit praescripta edere quae ad generalem attinent ordinationem scholarum catholicarum: quae praescripta valent de scholis quoque quae ab iisdem sodalibus diriguntur, salva quidem eorundem quoad internum earum scholarum moderamen autonomia.",
+  "editorial_reading": "Episcopo dioecesano competit ius invigilandi et invisendi scholas catholicas in suo territorio sitas, eas etiam quae ab institutorum religiosorum sodalibus conditae sint aut dirigantur ; eidem item competit praescripta edere quae ad generalem attinent ordinationem scholarum catholicarum : quae praescripta valent de scholis quoque quae ab iisdem sodalibus diriguntur, salva quidem eorundem quoad internum earum scholarum moderamen autonomia.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p146",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+  "controlling_witness_latin_text": "Episcopo dioecesano competit ius invigilandi et invisendi scholas catholicas in suo territorio sitas, eas etiam quae ab institutorum religiosorum sodalibus conditae sint aut dirigantur ; eidem item competit praescripta edere quae ad generalem attinent ordinationem scholarum catholicarum : quae praescripta valent de scholis quoque quae ab iisdem sodalibus diriguntur, salva quidem eorundem quoad internum earum scholarum moderamen autonomia.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 176,
+    "page_text_sha256": "1d9da7fd08a4e1af01cd765d9590ecfcf99c35ceada9062d36e0cdae2baae38a",
+    "start": 1826,
+    "end": 2268,
+    "clause_text_sha256": "3169bdd6265fa30420d9c3c59e81a592ffaad465ce0aeda218c00ab670e5176d"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS dioecesano; electronic archive dioeces ano. EN confirms diocesan bishop. Individual applicability unapproved."
+}

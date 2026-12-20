@@ -1,0 +1,26 @@
+{
+  "id": "WEB-787-P1",
+  "canon": "787",
+  "provision": "p1",
+  "language": "latin",
+  "observed": "Missionarii, vita ac verbi testimonio, dialogum sincerum cum non credentibus in Christum instituant, ut ipsis, ratione eorundem ingenio et culturae aptata, aperiantur viae quibus ad evangelicum nuntium cognoscendum adduci valeant.",
+  "editorial_reading": "Missionarii, vitae ac verbi testimonio, dialogum sincerum cum non credentibus in Christum instituant, ut ipsis, ratione eorundem ingenio et culturae aptata, aperiantur viae quibus ad evangelicum nuntium cognoscendum adduci valeant.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p143",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann781-792_en.html",
+  "controlling_witness_latin_text": "Missionarii, vitae ac verbi testimonio, dialogum sincerum cum non credentibus in Christum instituant, ut ipsis, ratione eorundem ingenio et culturae aptata, aperiantur viae quibus ad evangelicum nuntium cognoscendum adduci valeant.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 173,
+    "page_text_sha256": "95d7e2f09e955cf5fdcdfbc65fbced784d37003b54d75e4377538bc97212be60",
+    "start": 1736,
+    "end": 1967,
+    "clause_text_sha256": "3367580c53e8567d2c9ce44e420dde3f66a18ff0e63c2e3d91f255b8ec9574a8"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Rendered p143 confirms vitae ac verbi testimonio; archive vita. English witness 'life and word' agrees with meaning. Individual applicability unapproved."
+}

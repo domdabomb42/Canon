@@ -1,0 +1,26 @@
+{
+  "id": "WEB-797-MAIN",
+  "canon": "797",
+  "provision": "main",
+  "language": "latin",
+  "observed": "Parentes in scholis eligendis vera libertate gaudeant oportet; quare christifideles solliciti esse debent ut societas civiis hanc libertatem parentibus agnoscat atque, servata iustitia distributiva, etiam subsidiis tueatur.",
+  "editorial_reading": "Parentes in scholis eligendis vera libertate gaudeant oportet ; quare christifideles solliciti esse debent ut societas civilis hanc libertatem parentibus agnoscat atque, servata iustitia distributiva, etiam subsidiis tueatur.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p145",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+  "controlling_witness_latin_text": "Parentes in scholis eligendis vera libertate gaudeant oportet ; quare christifideles solliciti esse debent ut societas civilis hanc libertatem parentibus agnoscat atque, servata iustitia distributiva, etiam subsidiis tueatur.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 175,
+    "page_text_sha256": "a5e084edf0be24c1c111a9201aadbf74f9731c895145a69c2902f9be09ff554a",
+    "start": 1214,
+    "end": 1439,
+    "clause_text_sha256": "a20b9c2bbf83b374e2e80045278f02b571c57ac00a43bab989b58774135388e8"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "AAS text civilis; electronic archive civiis. English civil society corroborates. Individual applicability unapproved."
+}

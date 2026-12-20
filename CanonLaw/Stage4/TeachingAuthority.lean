@@ -849,32 +849,53 @@ theorem broadcast_doctrinal_participation_requires_conference_norm
     b.conferenceHasEstablishedRequirements ∧ b.participantMeetsConferenceRequirements :=
   h ⟨participant, program, subject⟩
 
-structure MissionGovernance where
-  churchMissionaryByNature : Prop
-  evangelizationFundamentalDuty : Prop
-  supremeDirectionByApostolicSee : Prop
-  supremeCoordinationOfMissionaryInitiatives : Prop
-  particularChurchParticipates : Prop
-  diocesanBishopCoordinates : Prop
-  missionaryInstituteAgreements : Prop
-  dedicatedToChurchServiceByConsecration : Prop
-  consecratedMembers : Prop
-  missionaryActionUndertakenInInstituteSpecificManner : Prop
-  missionVocationsPromoted : Prop
-  diocesanPriestForMissionWorks : Prop
-  trainedLayCatechists : Prop
-  catechistSchoolOrMissionaryFormation : Prop
-  annualMissionDay : Prop
-  missionOfferingTransferredToApostolicSee : Prop
-  bishopsSupportMissionChurches : Prop
-  bishopSponsorshipOfMissionaryWork : Prop
-  allMissionariesBoundByDiocesanMissionNorms : Prop
-  conferenceMissionInstitute : Prop
-  missionaryFromMissionTerritory : Prop
-  instituteProvidesMissionPreparation : Prop
+structure DiocesanMissionJurisdictionCase where
+  diocesanBishop : Prop
+  territoryOfMission : Prop
 
-def DiocesanMissionGovernance (x : MissionGovernance) : Prop :=
-  x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements
+def MissionTerritoryDiocesanBishopScope (x : DiocesanMissionJurisdictionCase) : Prop :=
+  x.diocesanBishop ∧ x.territoryOfMission
+
+theorem canon790p1_applies_to_diocesan_bishop_of_mission_territory
+    (x : DiocesanMissionJurisdictionCase) :
+    MissionTerritoryDiocesanBishopScope x ↔ x.diocesanBishop ∧ x.territoryOfMission := Iff.rfl
+
+structure DiocesanMissionWorkCase where
+  jurisdiction : DiocesanMissionJurisdictionCase
+  undertaking : Type
+  missionaryInitiativeInTerritory : undertaking → Prop
+  missionaryWorkInTerritory : undertaking → Prop
+  bishopChargedToPromote : undertaking → Prop
+  bishopChargedToDirect : undertaking → Prop
+  bishopChargedToCoordinate : undertaking → Prop
+
+def DiocesanMissionWorkByCanon790p1i1 (x : DiocesanMissionWorkCase) : Prop :=
+  MissionTerritoryDiocesanBishopScope x.jurisdiction →
+    ∀ undertaking, (x.missionaryInitiativeInTerritory undertaking ∨ x.missionaryWorkInTerritory undertaking) →
+      x.bishopChargedToPromote undertaking ∧ x.bishopChargedToDirect undertaking ∧
+      x.bishopChargedToCoordinate undertaking
+
+theorem canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking
+    (x : DiocesanMissionWorkCase) (rule : DiocesanMissionWorkByCanon790p1i1 x)
+    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
+    (undertaking : x.undertaking)
+    (mission : x.missionaryInitiativeInTerritory undertaking ∨ x.missionaryWorkInTerritory undertaking) :
+    x.bishopChargedToPromote undertaking ∧ x.bishopChargedToDirect undertaking ∧
+      x.bishopChargedToCoordinate undertaking :=
+  rule scope undertaking mission
+
+structure DiocesanMissionAgreementCase where
+  jurisdiction : DiocesanMissionJurisdictionCase
+  institute : Type
+  instituteDedicatedToMissionaryWorkInScope : institute → Prop
+  bishopChargedToEnsureDueAgreementsWithModerators : institute → Prop
+  bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission : institute → Prop
+
+def DiocesanMissionGovernance (x : DiocesanMissionAgreementCase) : Prop :=
+  MissionTerritoryDiocesanBishopScope x.jurisdiction →
+    ∀ institute, x.instituteDedicatedToMissionaryWorkInScope institute →
+      x.bishopChargedToEnsureDueAgreementsWithModerators institute ∧
+      x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission institute
 
 structure MissionCatechistFormationCase where
   missionCatechistInScope : Prop
@@ -933,9 +954,90 @@ def ConsecratedMissionService (x : ConsecratedMissionCase) : Prop :=
     x.obligatedToPerformMissionaryActionInSpecialManner ∧
     x.obligatedToPerformMissionaryActionInMannerProperToInstitute
 
-def MissionPromotionInEachDiocese (x : MissionGovernance) : Prop :=
-  x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks ∧
-  x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
+structure DiocesanMissionCooperationContext where
+  diocese : Type
+  isDiocese : diocese → Prop
+  missionaryCooperationIsToBeFostered : diocese → Prop
+
+def MissionaryCooperationPurposeByCanon791 (x : DiocesanMissionCooperationContext) : Prop :=
+  ∀ diocese, x.isDiocese diocese → x.missionaryCooperationIsToBeFostered diocese
+
+theorem canon791_every_diocese_has_missionary_cooperation_purpose
+    (x : DiocesanMissionCooperationContext) (rule : MissionaryCooperationPurposeByCanon791 x)
+    (diocese : x.diocese) (scope : x.isDiocese diocese) :
+    x.missionaryCooperationIsToBeFostered diocese := rule diocese scope
+
+structure DiocesanMissionVocationCase where
+  context : DiocesanMissionCooperationContext
+  missionaryVocationsToBePromoted : context.diocese → Prop
+
+def MissionVocationsByCanon791i1 (x : DiocesanMissionVocationCase) : Prop :=
+  ∀ d, x.context.isDiocese d → x.missionaryVocationsToBePromoted d
+
+theorem canon791i1_each_diocese_promotes_mission_vocations
+    (x : DiocesanMissionVocationCase) (rule : MissionVocationsByCanon791i1 x)
+    (d : x.context.diocese) (scope : x.context.isDiocese d) :
+    x.missionaryVocationsToBePromoted d := rule d scope
+
+structure DiocesanMissionPriestCase where
+  context : DiocesanMissionCooperationContext
+  person : Type
+  dioceseChargedToDesignatePriestForMissionPromotion : context.diocese → Prop
+  actuallyDesignatedForMissionPromotion : context.diocese → person → Prop
+  priest : person → Prop
+  designatedToPromoteMissionEndeavorsEffectively : context.diocese → person → Prop
+  especiallyDesignatedToPromotePontificalMissionaryWorks : context.diocese → person → Prop
+
+def MissionPromotionPriestByCanon791i2 (x : DiocesanMissionPriestCase) : Prop :=
+  ∀ d, x.context.isDiocese d →
+    x.dioceseChargedToDesignatePriestForMissionPromotion d ∧
+    (∀ p, x.actuallyDesignatedForMissionPromotion d p →
+      x.priest p ∧ x.designatedToPromoteMissionEndeavorsEffectively d p ∧
+      x.especiallyDesignatedToPromotePontificalMissionaryWorks d p)
+
+theorem canon791i2_designated_priest_promotes_missions_effectively_with_special_priority
+    (x : DiocesanMissionPriestCase) (rule : MissionPromotionPriestByCanon791i2 x)
+    (d : x.context.diocese) (scope : x.context.isDiocese d)
+    (p : x.person) (designated : x.actuallyDesignatedForMissionPromotion d p) :
+    x.priest p ∧ x.designatedToPromoteMissionEndeavorsEffectively d p ∧
+      x.especiallyDesignatedToPromotePontificalMissionaryWorks d p := (rule d scope).2 p designated
+
+structure DiocesanMissionDayCase where
+  context : DiocesanMissionCooperationContext
+  year : Type
+  annualPeriodInScope : context.diocese → year → Prop
+  missionDayToBeCelebrated : context.diocese → year → Prop
+
+def AnnualMissionDayByCanon791i3 (x : DiocesanMissionDayCase) : Prop :=
+  ∀ d, x.context.isDiocese d → ∀ y, x.annualPeriodInScope d y → x.missionDayToBeCelebrated d y
+
+theorem canon791i3_each_diocese_each_year_has_mission_day_duty
+    (x : DiocesanMissionDayCase) (rule : AnnualMissionDayByCanon791i3 x)
+    (d : x.context.diocese) (scope : x.context.isDiocese d)
+    (y : x.year) (period : x.annualPeriodInScope d y) : x.missionDayToBeCelebrated d y :=
+  rule d scope y period
+
+structure AnnualMissionOfferingCase where
+  dayContext : DiocesanMissionDayCase
+  offering : Type
+  suitableAnnualMissionOfferingToBePaid : dayContext.context.diocese → dayContext.year → Prop
+  annualMissionOfferingToBeSentToHolySee : dayContext.context.diocese → dayContext.year → Prop
+  actuallyPaidAsAnnualMissionOffering : dayContext.context.diocese → dayContext.year → offering → Prop
+  amountSuitableForMissionOffering : offering → Prop
+  actualOfferingRequiredToBeTransmittedToHolySee : offering → Prop
+
+def AnnualMissionOfferingByCanon791i4 (x : AnnualMissionOfferingCase) : Prop :=
+  ∀ d, x.dayContext.context.isDiocese d → ∀ y, x.dayContext.annualPeriodInScope d y →
+    x.suitableAnnualMissionOfferingToBePaid d y ∧ x.annualMissionOfferingToBeSentToHolySee d y ∧
+    (∀ o, x.actuallyPaidAsAnnualMissionOffering d y o →
+      x.amountSuitableForMissionOffering o ∧ x.actualOfferingRequiredToBeTransmittedToHolySee o)
+
+theorem canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see
+    (x : AnnualMissionOfferingCase) (rule : AnnualMissionOfferingByCanon791i4 x)
+    (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
+    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y) :
+    x.suitableAnnualMissionOfferingToBePaid d y ∧ x.annualMissionOfferingToBeSentToHolySee d y :=
+  ⟨(rule d scope y period).1, (rule d scope y period).2.1⟩
 
 structure BishopMissionSolicitudeCase where
   individualBishop : Prop
@@ -970,21 +1072,56 @@ theorem canon782p2_bishop_initiates_fosters_sustains_mission_in_own_church
       x.boundToSustainMissionaryEndeavorsIn church :=
   (rule bishop).2.2.2 church own
 
-def MissionariesObserveDiocesanNorms (x : MissionGovernance) : Prop :=
-  x.allMissionariesBoundByDiocesanMissionNorms
+structure DiocesanMissionPrescriptCase where
+  jurisdiction : DiocesanMissionJurisdictionCase
+  person : Type
+  prescript : Type
+  livesInBishopJurisdiction : person → Prop
+  missionary : person → Prop
+  religiousMissionary : person → Prop
+  assistantOfMissionary : person → Prop
+  prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 : prescript → Prop
+  subjectToPrescript : person → prescript → Prop
+
+def MissionariesObserveDiocesanNorms (x : DiocesanMissionPrescriptCase) : Prop :=
+  MissionTerritoryDiocesanBishopScope x.jurisdiction →
+    ∀ person, x.livesInBishopJurisdiction person →
+      (x.missionary person ∨ x.religiousMissionary person ∨ x.assistantOfMissionary person) →
+      ∀ prescript, x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 prescript →
+        x.subjectToPrescript person prescript
 
 theorem mission_norms_bind_all_missionaries_in_scope
-    (x : MissionGovernance) (h : MissionariesObserveDiocesanNorms x) :
-    x.allMissionariesBoundByDiocesanMissionNorms := h
+    (x : DiocesanMissionPrescriptCase) (rule : MissionariesObserveDiocesanNorms x)
+    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
+    (person : x.person) (resident : x.livesInBishopJurisdiction person)
+    (missionary : x.missionary person ∨ x.religiousMissionary person ∨ x.assistantOfMissionary person)
+    (prescript : x.prescript) (issued : x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 prescript) :
+    x.subjectToPrescript person prescript :=
+  rule scope person resident missionary prescript issued
 
-def ConferenceMissionInstitute (x : MissionGovernance) : Prop := x.conferenceMissionInstitute
+structure ConferenceMissionReceptionCase where
+  conferenceOfBishops : Prop
+  chargedToEstablishWorksForMissionLandArrivals : Prop
+  chargedToPromoteWorksForMissionLandArrivals : Prop
+  person : Type
+  arrivesFromMissionLandsIntoConferenceTerritory : person → Prop
+  comesForWork : person → Prop
+  comesForStudy : person → Prop
+  worksAimedAtFraternalReception : person → Prop
+  worksAimedAtAdequatePastoralCare : person → Prop
 
-def ConferenceMissionInstituteProvision (x : MissionGovernance) : Prop :=
-  x.conferenceMissionInstitute ∧ x.missionaryFromMissionTerritory ∧
-  x.instituteProvidesMissionPreparation
+def ConferenceMissionReceptionByCanon792 (x : ConferenceMissionReceptionCase) : Prop :=
+  x.conferenceOfBishops →
+    x.chargedToEstablishWorksForMissionLandArrivals ∧ x.chargedToPromoteWorksForMissionLandArrivals ∧
+    (∀ p, x.arrivesFromMissionLandsIntoConferenceTerritory p → (x.comesForWork p ∨ x.comesForStudy p) →
+      x.worksAimedAtFraternalReception p ∧ x.worksAimedAtAdequatePastoralCare p)
 
-def DiocesanMissionCooperation (x : MissionGovernance) : Prop :=
-  x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
+theorem canon792_works_receive_workers_or_students_from_mission_lands
+    (x : ConferenceMissionReceptionCase) (rule : ConferenceMissionReceptionByCanon792 x)
+    (conference : x.conferenceOfBishops) (p : x.person)
+    (arrival : x.arrivesFromMissionLandsIntoConferenceTerritory p) (purpose : x.comesForWork p ∨ x.comesForStudy p) :
+    x.worksAimedAtFraternalReception p ∧ x.worksAimedAtAdequatePastoralCare p :=
+  (rule conference).2.2 p arrival purpose
 
 structure MissionResponsibilityCase where
   wholeChurchMissionaryByNature : Prop
@@ -1036,9 +1173,13 @@ theorem canon782p1_pope_and_college_have_supreme_mission_direction_and_coordinat
     x.collegeOfBishopsHasSupremeDirection undertaking ∧ x.collegeOfBishopsHasSupremeCoordination undertaking :=
   rule undertaking scope
 
-theorem diocesan_mission_authority_coordinates_and_agrees_with_institutes
-    (x : MissionGovernance) (h : DiocesanMissionGovernance x) :
-    x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements := h
+theorem canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations
+    (x : DiocesanMissionAgreementCase) (rule : DiocesanMissionGovernance x)
+    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
+    (institute : x.institute) (mission : x.instituteDedicatedToMissionaryWorkInScope institute) :
+    x.bishopChargedToEnsureDueAgreementsWithModerators institute ∧
+      x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission institute :=
+  rule scope institute mission
 
 theorem mission_catechist_requires_formation
     (x : MissionCatechistFormationCase) (rule : MissionCatechistFormation x)
@@ -1057,56 +1198,80 @@ theorem canon783_consecrated_members_serve_church_and_mission_in_institute_speci
     x.obligatedToPerformMissionaryActionInMannerProperToInstitute :=
   rule member
 
-theorem diocesan_mission_promotion_includes_annual_day_and_offering
-    (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
-    x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee := ⟨h.2.2.1, h.2.2.2⟩
-
-theorem diocesan_mission_promotion_includes_vocations_and_assigned_priest
-    (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
-    x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks := ⟨h.1, h.2.1⟩
-
-theorem conference_mission_institute_serves_mission_territory_personnel
-    (x : MissionGovernance) (h : ConferenceMissionInstituteProvision x) :
-    x.missionaryFromMissionTerritory ∧ x.instituteProvidesMissionPreparation := ⟨h.2.1, h.2.2⟩
-
 theorem mission_offering_is_not_satisfied_by_annual_day_alone
-    (x : MissionGovernance) (_day : x.annualMissionDay)
-    (noTransfer : ¬ x.missionOfferingTransferredToApostolicSee) :
-    ¬ DiocesanMissionCooperation x := by
-  intro h
-  exact noTransfer h.2
+    (x : AnnualMissionOfferingCase) (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
+    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y)
+    (_day : x.dayContext.missionDayToBeCelebrated d y)
+    (noTransmissionDuty : ¬ x.annualMissionOfferingToBeSentToHolySee d y) :
+    ¬ AnnualMissionOfferingByCanon791i4 x :=
+  fun rule => noTransmissionDuty (rule d scope y period).2.1
 
-structure CatechumenateCase where
-  voluntaryDesireForChristianInitiation : Prop
-  precatechumenateCompleted : Prop
-  instructionInSalvationMystery : Prop
-  apprenticeshipInChristianLife : Prop
-  ritesAndStagesFollowConferenceStatutes : Prop
-  postBaptismNeophyteFormation : Prop
-  neophyteDeeperKnowledgeOfGospel : Prop
-  baptismalDutiesPracticed : Prop
+structure NeophyteFormationCase where
+  neophyte : Prop
+  toReceiveAppropriateFormation : Prop
+  formationAimsAtDeeperKnowledgeOfGospelTruth : Prop
+  formationAimsAtFulfillmentOfBaptismalDuties : Prop
+  toBeImbuedWithSincereLoveForChrist : Prop
+  toBeImbuedWithSincereLoveForHisChurch : Prop
 
-def CatechumenateFormation (x : CatechumenateCase) : Prop :=
-  x.voluntaryDesireForChristianInitiation ∧ x.precatechumenateCompleted ∧
-  x.instructionInSalvationMystery ∧ x.apprenticeshipInChristianLife ∧
-  x.ritesAndStagesFollowConferenceStatutes
-
-def NeophyteFormation (x : CatechumenateCase) : Prop :=
-  x.postBaptismNeophyteFormation ∧ x.neophyteDeeperKnowledgeOfGospel ∧
-  x.baptismalDutiesPracticed
+def NeophyteFormation (x : NeophyteFormationCase) : Prop :=
+  x.neophyte →
+    x.toReceiveAppropriateFormation ∧ x.formationAimsAtDeeperKnowledgeOfGospelTruth ∧
+    x.formationAimsAtFulfillmentOfBaptismalDuties ∧ x.toBeImbuedWithSincereLoveForChrist ∧
+    x.toBeImbuedWithSincereLoveForHisChurch
 
 theorem neophyte_formation_includes_deeper_knowledge_and_baptismal_duties
-    (x : CatechumenateCase) (h : NeophyteFormation x) :
-    x.neophyteDeeperKnowledgeOfGospel ∧ x.baptismalDutiesPracticed := ⟨h.2.1, h.2.2⟩
+    (x : NeophyteFormationCase) (rule : NeophyteFormation x) (neophyte : x.neophyte) :
+    x.formationAimsAtDeeperKnowledgeOfGospelTruth ∧ x.formationAimsAtFulfillmentOfBaptismalDuties ∧
+      x.toBeImbuedWithSincereLoveForChrist ∧ x.toBeImbuedWithSincereLoveForHisChurch :=
+  (rule neophyte).2
 
-theorem catechumenate_model_requires_voluntary_intent_and_prior_stage
-    (x : CatechumenateCase) (h : CatechumenateFormation x) :
-    x.voluntaryDesireForChristianInitiation ∧ x.precatechumenateCompleted :=
-  ⟨h.1, h.2.1⟩
+structure CatechumenInstructionCase where
+  catechumen : Prop
+  toReceiveInstructionInChristianLife : Prop
+  toReceiveApprenticeshipInChristianLife : Prop
+  toBeSuitablyInitiatedIntoMysteryOfSalvation : Prop
+  toBeIntroducedToLifeOfFaith : Prop
+  toBeIntroducedToLifeOfLiturgy : Prop
+  toBeIntroducedToLifeOfCharityOfPeopleOfGod : Prop
+  toBeIntroducedToLifeOfApostolate : Prop
+
+def CatechumenFormationByCanon788p2 (x : CatechumenInstructionCase) : Prop :=
+  x.catechumen →
+    x.toReceiveInstructionInChristianLife ∧ x.toReceiveApprenticeshipInChristianLife ∧
+    x.toBeSuitablyInitiatedIntoMysteryOfSalvation ∧ x.toBeIntroducedToLifeOfFaith ∧
+    x.toBeIntroducedToLifeOfLiturgy ∧ x.toBeIntroducedToLifeOfCharityOfPeopleOfGod ∧
+    x.toBeIntroducedToLifeOfApostolate
+
+theorem canon788p2_catechumen_formation_means_and_five_goals
+    (x : CatechumenInstructionCase) (rule : CatechumenFormationByCanon788p2 x)
+    (catechumen : x.catechumen) :
+    x.toReceiveInstructionInChristianLife ∧ x.toReceiveApprenticeshipInChristianLife ∧
+    x.toBeSuitablyInitiatedIntoMysteryOfSalvation ∧ x.toBeIntroducedToLifeOfFaith ∧
+    x.toBeIntroducedToLifeOfLiturgy ∧ x.toBeIntroducedToLifeOfCharityOfPeopleOfGod ∧
+    x.toBeIntroducedToLifeOfApostolate :=
+  rule catechumen
+
+structure CatechumenateStatuteCase where
+  conferenceOfBishops : Prop
+  conferenceCompetentAndChargedToIssueCatechumenateStatutes : Prop
+  statutesActuallyIssuedByConference : Prop
+  issuedStatutesOrderCatechumenate : Prop
+  issuedStatutesDetermineRequirementsOfCatechumens : Prop
+  issuedStatutesDefinePrerogativesRecognizedForCatechumens : Prop
+
+def CatechumenateStatutesByCanon788p3 (x : CatechumenateStatuteCase) : Prop :=
+  (x.conferenceOfBishops → x.conferenceCompetentAndChargedToIssueCatechumenateStatutes) ∧
+  (x.statutesActuallyIssuedByConference →
+    x.conferenceOfBishops ∧ x.issuedStatutesOrderCatechumenate ∧
+    x.issuedStatutesDetermineRequirementsOfCatechumens ∧ x.issuedStatutesDefinePrerogativesRecognizedForCatechumens)
 
 theorem catechumenate_stages_are_ordered_by_conference_statutes
-    (x : CatechumenateCase) (h : CatechumenateFormation x) :
-    x.ritesAndStagesFollowConferenceStatutes := h.2.2.2.2
+    (x : CatechumenateStatuteCase) (rule : CatechumenateStatutesByCanon788p3 x)
+    (issued : x.statutesActuallyIssuedByConference) :
+    x.issuedStatutesOrderCatechumenate ∧ x.issuedStatutesDetermineRequirementsOfCatechumens ∧
+      x.issuedStatutesDefinePrerogativesRecognizedForCatechumens :=
+  (rule.2 issued).2
 
 structure ReligiousPreachingCase where
   religiousSuperior : Prop
@@ -1130,26 +1295,60 @@ theorem canon778_superiors_ensure_diligent_catechesis_in_each_entrusted_work
       x.otherWorkEntrustedToSuperiorInAnyManner work) :
     x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work := rule superior work scope
 
-structure MissionDialogue where
+structure MissionFaithInstructionCase where
   missionary : Prop
-  sincereDialogueWithNonbelievers : Prop
-  recipientReadyForGospel : Prop
-  faithTruthsExplained : Prop
-  explanationAdaptedToPersonAndCulture : Prop
+  recipient : Type
+  missionaryJudgesPreparedToReceiveGospel : recipient → Prop
+  missionaryBoundToTeachTruthsOfFaith : recipient → Prop
+  instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest : recipient → Prop
+  freelyRequestsReceptionOfBaptism : recipient → Prop
+  actuallyAdmittedUnderMissionaryInstructionPath : recipient → Prop
 
-def MissionDialogueAndInstruction (m : MissionDialogue) : Prop :=
-  m.missionary ∧ m.sincereDialogueWithNonbelievers ∧
-  (m.recipientReadyForGospel →
-    (m.faithTruthsExplained ∧ m.explanationAdaptedToPersonAndCulture))
+def MissionDialogueAndInstruction (m : MissionFaithInstructionCase) : Prop :=
+  m.missionary → ∀ recipient,
+    (m.missionaryJudgesPreparedToReceiveGospel recipient →
+      m.missionaryBoundToTeachTruthsOfFaith recipient ∧
+      m.instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest recipient) ∧
+    (m.actuallyAdmittedUnderMissionaryInstructionPath recipient → m.freelyRequestsReceptionOfBaptism recipient)
 
-theorem mission_instruction_is_conditioned_on_readiness_and_adaptation
-    (m : MissionDialogue) (h : MissionDialogueAndInstruction m)
-    (ready : m.recipientReadyForGospel) :
-    m.faithTruthsExplained ∧ m.explanationAdaptedToPersonAndCulture := h.2.2 ready
+theorem canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal
+    (m : MissionFaithInstructionCase) (rule : MissionDialogueAndInstruction m)
+    (missionary : m.missionary) (recipient : m.recipient)
+    (ready : m.missionaryJudgesPreparedToReceiveGospel recipient) :
+    m.missionaryBoundToTeachTruthsOfFaith recipient ∧
+      m.instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest recipient :=
+  (rule missionary recipient).1 ready
+
+theorem canon787p2_actual_admission_under_path_requires_free_request
+    (m : MissionFaithInstructionCase) (rule : MissionDialogueAndInstruction m)
+    (missionary : m.missionary) (recipient : m.recipient)
+    (admitted : m.actuallyAdmittedUnderMissionaryInstructionPath recipient) :
+    m.freelyRequestsReceptionOfBaptism recipient := (rule missionary recipient).2 admitted
+
+structure MissionDialogueCase where
+  missionary : Prop
+  recipient : Type
+  doesNotBelieveInChrist : recipient → Prop
+  boundToInitiateSincereDialogue : recipient → Prop
+  dialogueThroughWitnessOfLife : recipient → Prop
+  dialogueThroughWitnessOfWord : recipient → Prop
+  dialogueAdaptedToTemperament : recipient → Prop
+  dialogueAdaptedToCulture : recipient → Prop
+  dialogueAimsToOpenPathsToKnowledgeOfGospel : recipient → Prop
+
+def MissionDialogueByCanon787p1 (m : MissionDialogueCase) : Prop :=
+  m.missionary → ∀ recipient, m.doesNotBelieveInChrist recipient →
+    m.boundToInitiateSincereDialogue recipient ∧ m.dialogueThroughWitnessOfLife recipient ∧
+    m.dialogueThroughWitnessOfWord recipient ∧ m.dialogueAdaptedToTemperament recipient ∧
+    m.dialogueAdaptedToCulture recipient ∧ m.dialogueAimsToOpenPathsToKnowledgeOfGospel recipient
 
 theorem missioner_initiates_sincere_dialogue
-    (m : MissionDialogue) (h : MissionDialogueAndInstruction m) :
-    m.missionary ∧ m.sincereDialogueWithNonbelievers := ⟨h.1, h.2.1⟩
+    (m : MissionDialogueCase) (rule : MissionDialogueByCanon787p1 m)
+    (missionary : m.missionary) (recipient : m.recipient) (nonbeliever : m.doesNotBelieveInChrist recipient) :
+    m.boundToInitiateSincereDialogue recipient ∧ m.dialogueThroughWitnessOfLife recipient ∧
+      m.dialogueThroughWitnessOfWord recipient ∧ m.dialogueAdaptedToTemperament recipient ∧
+      m.dialogueAdaptedToCulture recipient ∧ m.dialogueAimsToOpenPathsToKnowledgeOfGospel recipient :=
+  rule missionary recipient nonbeliever
 
 def DoctrinalInstrumentScopeByCanon754 (x : TeachingObligation) : Prop :=
   (x.instrumentIsConstitution ∨ x.instrumentIsDecree) ∧
@@ -1394,21 +1593,6 @@ theorem no_church_faculty_from_unlicensed_nonbishop
   · exact noGeneral exercise.1
   · exact noLayAdmission lay
 
-structure MissionCase where
-  actor : TeachingOffice
-  commissionedMissionary : Prop
-  competentMissionAuthority : Prop
-  sent : Prop
-  territoryNotYetEvangelizedOrChurchNotRooted : Prop
-  churchImplantedAmongPeopleOrGroup : Prop
-  dialogueRespectful : Prop
-  candidateFreelyReceivesGospel : Prop
-  precatechumenateCompleted : Prop
-  catechumenateNormsSetByConference : Prop
-  neophyteContinuedFormation : Prop
-  bishopCoordinates : Prop
-  annualMissionSupport : Prop
-
 structure MissionarySendingCase where
   nativeToMissionTerritory : Bool
   secularCleric : Prop
@@ -1449,21 +1633,44 @@ def MissionaryActionImplantsChurch (x : MissionImplantationCase) : Prop :=
     (¬ YoungChurchEstablishmentEndpoint x group →
       x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished group)
 
-def AdmissionToCatechumenate (x : MissionCase) : Prop :=
-  x.candidateFreelyReceivesGospel ∧ x.precatechumenateCompleted
+structure CatechumenateAdmissionCase where
+  manifestedWillToEmbraceFaithInChrist : Prop
+  precatechumenatePeriodCompleted : Prop
+  boundToAdmitThroughLiturgicalCeremony : Prop
+  actuallyAdmittedToCatechumenate : Prop
+  admissionThroughLiturgicalCeremony : Prop
+  nameToBeWrittenInDesignatedBook : Prop
+
+def AdmissionToCatechumenate (x : CatechumenateAdmissionCase) : Prop :=
+  x.manifestedWillToEmbraceFaithInChrist ∧ x.precatechumenatePeriodCompleted
+
+def CatechumenateAdmissionProcedureByCanon788p1 (x : CatechumenateAdmissionCase) : Prop :=
+  (AdmissionToCatechumenate x → x.boundToAdmitThroughLiturgicalCeremony) ∧
+  (x.actuallyAdmittedToCatechumenate →
+    AdmissionToCatechumenate x ∧ x.admissionThroughLiturgicalCeremony ∧ x.nameToBeWrittenInDesignatedBook)
+
+theorem canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty
+    (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
+    (intent : x.manifestedWillToEmbraceFaithInChrist) (completed : x.precatechumenatePeriodCompleted) :
+    x.boundToAdmitThroughLiturgicalCeremony := rule.1 ⟨intent, completed⟩
+
+theorem canon788p1_actual_admission_entails_ceremony_and_register_duty
+    (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
+    (admitted : x.actuallyAdmittedToCatechumenate) :
+    AdmissionToCatechumenate x ∧ x.admissionThroughLiturgicalCeremony ∧ x.nameToBeWrittenInDesignatedBook :=
+  rule.2 admitted
 
 theorem missionary_status_requires_competent_sending
     (x : MissionarySendingCase) (h : ProperlySentMissionary x) :
     x.sentByCompetentEcclesiasticalAuthority ∧ x.sentToCarryOutMissionaryWork := h
 
-theorem catechumenate_entry_preserves_free_reception
-    (x : MissionCase) (h : AdmissionToCatechumenate x) : x.candidateFreelyReceivesGospel := h.1
+theorem catechumenate_entry_requires_manifested_intent
+    (x : CatechumenateAdmissionCase) (h : AdmissionToCatechumenate x) :
+    x.manifestedWillToEmbraceFaithInChrist := h.1
 
 theorem no_admission_before_precatechumenate
-    (x : MissionCase) (incomplete : ¬ x.precatechumenateCompleted) :
-    ¬ AdmissionToCatechumenate x := by
-  intro h
-  exact incomplete h.2
+    (x : CatechumenateAdmissionCase) (incomplete : ¬ x.precatechumenatePeriodCompleted) :
+    ¬ AdmissionToCatechumenate x := fun h => incomplete h.2
 
 theorem mission_action_requires_unrooted_context_and_planting
     (x : MissionImplantationCase) (rule : MissionaryActionImplantsChurch x) (group : x.peopleOrGroup)

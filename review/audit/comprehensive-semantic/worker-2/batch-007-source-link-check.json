@@ -1,0 +1,480 @@
+{
+  "batch": 7,
+  "coverage_rows": 156,
+  "assessed_rows": 50,
+  "source_link_mappings": 121,
+  "alternate_source_rows_verified": 7,
+  "primary_checks": [
+    {
+      "stable_id": "CIC:787:p1@archive-9184880a33a2",
+      "declarations": [
+        "MissionDialogueByCanon787p1",
+        "missioner_initiates_sincere_dialogue"
+      ],
+      "source_correction_id": "WEB-787-P1",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:787:p2@archive-9184880a33a2",
+      "declarations": [
+        "MissionDialogueAndInstruction",
+        "canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal",
+        "canon787p2_actual_admission_under_path_requires_free_request"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:788:p1@archive-9184880a33a2",
+      "declarations": [
+        "AdmissionToCatechumenate",
+        "CatechumenateAdmissionProcedureByCanon788p1",
+        "canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty",
+        "canon788p1_actual_admission_entails_ceremony_and_register_duty",
+        "catechumenate_entry_requires_manifested_intent",
+        "no_admission_before_precatechumenate"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:788:p2@archive-9184880a33a2",
+      "declarations": [
+        "CatechumenFormationByCanon788p2",
+        "canon788p2_catechumen_formation_means_and_five_goals"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:788:p3@archive-9184880a33a2",
+      "declarations": [
+        "CatechumenateStatutesByCanon788p3",
+        "catechumenate_stages_are_ordered_by_conference_statutes"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:789:main@archive-9184880a33a2",
+      "declarations": [
+        "NeophyteFormation",
+        "neophyte_formation_includes_deeper_knowledge_and_baptismal_duties"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:790:p1@archive-9184880a33a2",
+      "declarations": [
+        "MissionTerritoryDiocesanBishopScope",
+        "canon790p1_applies_to_diocesan_bishop_of_mission_territory"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:790:p1i1@archive-9184880a33a2",
+      "declarations": [
+        "DiocesanMissionWorkByCanon790p1i1",
+        "canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:790:p1i2@archive-9184880a33a2",
+      "declarations": [
+        "DiocesanMissionGovernance",
+        "canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:790:p2@archive-9184880a33a2",
+      "declarations": [
+        "MissionariesObserveDiocesanNorms",
+        "mission_norms_bind_all_missionaries_in_scope"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:791:main@archive-9184880a33a2",
+      "declarations": [
+        "MissionaryCooperationPurposeByCanon791",
+        "canon791_every_diocese_has_missionary_cooperation_purpose"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:791:maini1@archive-9184880a33a2",
+      "declarations": [
+        "MissionVocationsByCanon791i1",
+        "canon791i1_each_diocese_promotes_mission_vocations"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:791:maini2@archive-9184880a33a2",
+      "declarations": [
+        "MissionPromotionPriestByCanon791i2",
+        "canon791i2_designated_priest_promotes_missions_effectively_with_special_priority"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:791:maini3@archive-9184880a33a2",
+      "declarations": [
+        "AnnualMissionDayByCanon791i3",
+        "canon791i3_each_diocese_each_year_has_mission_day_duty"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:791:maini4@archive-9184880a33a2",
+      "declarations": [
+        "AnnualMissionOfferingByCanon791i4",
+        "canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see",
+        "mission_offering_is_not_satisfied_by_annual_day_alone"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:792:main@archive-9184880a33a2",
+      "declarations": [
+        "ConferenceMissionReceptionByCanon792",
+        "canon792_works_receive_workers_or_students_from_mission_lands"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:793:p1@archive-9184880a33a2",
+      "declarations": [
+        "ParentEducationRightAndDuty",
+        "canon793p1_parent_or_substitute_has_education_right_and_duty",
+        "canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice"
+      ],
+      "source_correction_id": "WEB-793-P1",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:793:p2@archive-9184880a33a2",
+      "declarations": [
+        "ParentalCivilAssistanceByCanon793p2",
+        "canon793p2_parent_has_right_to_needed_civil_assistance"
+      ],
+      "source_correction_id": "WEB-793-P2",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:794:p1@archive-9184880a33a2",
+      "declarations": [
+        "EcclesialEducationMission",
+        "canon794p1_church_has_special_education_right_and_duty",
+        "canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:794:p2@archive-9184880a33a2",
+      "declarations": [
+        "PastoralCatholicEducationByCanon794p2",
+        "ecclesial_pastors_must_ensure_access_to_catholic_education"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:795:main@archive-9184880a33a2",
+      "declarations": [
+        "IntegralEducationByCanon795",
+        "canon795_education_has_integral_final_and_common_good_aims",
+        "canon795_each_child_or_youth_has_six_development_aims"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:796:p1@archive-9184880a33a2",
+      "declarations": [
+        "SchoolAidByCanon796",
+        "school_is_formalized_as_aid_to_parental_education"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:796:p2@archive-9184880a33a2",
+      "declarations": [
+        "SchoolParentCooperationByCanon796p2",
+        "canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing",
+        "canon796p2_establish_and_esteem_parent_associations_or_meetings"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:797:main@archive-9184880a33a2",
+      "declarations": [
+        "ParentalEducationGuarantee",
+        "parent_school_choice_is_an_express_education_guarantee",
+        "canon797_faithful_seek_civil_recognition_support_and_distributive_justice"
+      ],
+      "source_correction_id": "WEB-797-MAIN",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:798:main@archive-9184880a33a2",
+      "declarations": [
+        "ParentPlacementByCanon798",
+        "canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty",
+        "canon798_inability_triggers_due_catholic_education_outside_school",
+        "canon798_ability_without_placement_duty_fails_model"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:799:main@archive-9184880a33a2",
+      "declarations": [
+        "CivilEducationProtection",
+        "canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:800:p1@archive-9184880a33a2",
+      "declarations": [
+        "ChurchEstablishesSchools",
+        "canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:800:p2@archive-9184880a33a2",
+      "declarations": [
+        "CatholicSchoolSupportByFaithful",
+        "catholic_school_support_is_a_faithful_responsibility"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:801:main@archive-9184880a33a2",
+      "declarations": [
+        "ReligiousInstituteEducation",
+        "religious_institute_education_mission_is_retained",
+        "canon801_institute_school_establishment_requires_diocesan_bishop_consent"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:802:p1@archive-9184880a33a2",
+      "declarations": [
+        "ChristianSchoolGapByCanon802p1",
+        "diocesan_gap_response_includes_christian_school"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:802:p2@archive-9184880a33a2",
+      "declarations": [
+        "DiocesanSchoolGapResponse",
+        "diocesan_gap_response_includes_vocational_education"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:803:p1@archive-9184880a33a2",
+      "declarations": [
+        "CatholicSchoolStatus",
+        "canon803p1_catholic_school_status_has_three_alternative_routes"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:803:p2@archive-9184880a33a2",
+      "declarations": [
+        "CatholicSchoolFormationByCanon803p2",
+        "canon803p2_catholic_school_formation_and_teacher_qualities"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:803:p3@archive-9184880a33a2",
+      "declarations": [
+        "CatholicSchoolTitleByCanon803p3",
+        "catholic_title_requires_competent_consent",
+        "catholic_school_without_title_consent_is_not_modeled_as_named_catholic"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:804:p1@archive-9184880a33a2",
+      "declarations": [
+        "ReligiousInstructionAuthorityByCanon804p1",
+        "canon804p1_religious_instruction_under_ecclesial_control_and_norms"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:804:p2@archive-9184880a33a2",
+      "declarations": [
+        "ReligionTeacherExcellenceByCanon804p2",
+        "canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:805:main@archive-9184880a33a2",
+      "declarations": [
+        "LocalOrdinaryTeacherCompetenceByCanon805",
+        "canon805_local_ordinary_has_appointment_and_removal_competence"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:806:p1@archive-9184880a33a2",
+      "declarations": [
+        "DiocesanSchoolSupervisionByCanon806p1",
+        "canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence",
+        "canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy"
+      ],
+      "source_correction_id": "WEB-806-P1",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:806:p2@archive-9184880a33a2",
+      "declarations": [
+        "CatholicSchoolAcademicQualityByCanon806p2",
+        "canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:807:main@archive-9184880a33a2",
+      "declarations": [
+        "EcclesialHigherEducationByCanon807",
+        "ecclesial_university_right_has_church_mission_purpose"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:808:main@archive-9184880a33a2",
+      "declarations": [
+        "CatholicUniversityTitle",
+        "catholic_university_name_needs_consent"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:809:main@archive-9184880a33a2",
+      "declarations": [
+        "ConferenceCatholicUniversityProvision",
+        "conference_promotes_catholic_universities",
+        "canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:810:p1@archive-9184880a33a2",
+      "declarations": [
+        "CatholicUniversityTeacherQualified",
+        "CatholicUniversityGovernance",
+        "catholic_university_governance_requires_qualified_teachers_and_authority",
+        "canon810p1_current_deficiency_requires_removal_observing_statutes",
+        "canon810p1_actual_deficiency_removal_observes_statutory_procedure"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:810:p2@archive-9184880a33a2",
+      "declarations": [
+        "BishopSupervisesCatholicUniversity",
+        "canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:811:p1@archive-9184880a33a2",
+      "declarations": [
+        "HigherTheologicalFormation",
+        "canon811p1_theology_unit_provision_includes_classes_for_lay_students"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:811:p2@archive-9184880a33a2",
+      "declarations": [
+        "TheologyLecturesInCatholicUniversity",
+        "theology_lectures_are_provided_in_catholic_universities"
+      ],
+      "source_correction_id": "WEB-811-P2",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:812:main@archive-9184880a33a2",
+      "declarations": [
+        "TheologyTeacherMandate",
+        "theology_teaching_without_mandate_fails"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:813:main@archive-9184880a33a2",
+      "declarations": [
+        "StudentPastoralCare",
+        "ecclesial_student_pastoral_care_is_explicitly_modeled",
+        "canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually"
+      ],
+      "source_correction_id": "WEB-813-MAIN",
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:814:main@archive-9184880a33a2",
+      "declarations": [
+        "OtherHigherInstituteUniversityPrescriptsByCanon814",
+        "canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    },
+    {
+      "stable_id": "CIC:815:main@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalUniversityPurpose",
+        "ecclesiastical_higher_institute_has_both_named_purposes"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified"
+    }
+  ]
+}

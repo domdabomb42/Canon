@@ -27,7 +27,16 @@ def save(path, value):
     temporary.replace(path)
 
 
-ROWS = [r for r in load(MAIN / REL / "inventory.json")["provisions"] if r["worker"] == 2]
+manifest_path = MAIN / REL / "assignments-v2.json"
+manifest = load(manifest_path)
+assert manifest["generation"] == "six-worker-v2-20261220"
+assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33"
+inventory_path = MAIN / REL / "inventory.json"
+assert hashlib.sha256(inventory_path.read_bytes()).hexdigest() == manifest["inventory_sha256"]
+inventory = {r["stable_id"]: r for r in load(inventory_path)["provisions"]}
+assignment = next(w for w in manifest["workers"] if w["worker"] == 2)
+ROWS = [inventory[stable_id] for stable_id in assignment["provision_ids"]]
+assert len(ROWS) == assignment["count"] == 796
 SOURCES = {s["url"]: s for s in load(ROOT / "data/processed/sources.json")}
 
 def witness(row, source_field, text_field):
@@ -72,7 +81,8 @@ def main():
     allowed = {"PASS", "MINOR", "MAJOR", "CRITICAL", "UNRESOLVED"}
     assert record["initial_severity"] in allowed and record["final_severity"] in allowed
     if record["final_severity"] == "UNRESOLVED":
-        assert record["unresolved_reason"]
+        for field in ("unresolved_reason", "specific_reason", "supporting_evidence", "attempted_repairs", "recommended_resolution"):
+            assert record.get(field), f"Missing unresolved field: {field}"
     if record["corrected"]:
         record.setdefault("repair_id", f"W2-c{row['canon']}-{row['clause']}")
     record.update(canon=row["canon"], clause=row["clause"], book=row["book"], worker=2,
@@ -90,7 +100,8 @@ def main():
     checkpoint = load(HERE / "checkpoint.json") if (HERE / "checkpoint.json").exists() else load(MIRROR / "checkpoint.json")
     done = len(assessments)
     checkpoint.update(completed=done, next_id=ROWS[done]["stable_id"] if done < len(ROWS) else None,
-                      updated_at=record["timestamp"], assigned=len(ROWS))
+                      updated_at=record["timestamp"], assigned=len(ROWS),
+                      assignment_generation=manifest["generation"])
     save(HERE / "checkpoint.json", checkpoint)
     initial = Counter(r["initial_severity"] for r in assessments)
     final = Counter(r["final_severity"] for r in assessments)

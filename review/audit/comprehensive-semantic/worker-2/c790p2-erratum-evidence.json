@@ -1,0 +1,22 @@
+{
+  "canon": 790,
+  "clause": "p2",
+  "original_page_index": 174,
+  "original_page_sha256": "96b30eafb2b157c8abf055577067a48d55fed25b0b198ca48c42d9f5f8dc8f54",
+  "original_span": [
+    892,
+    1049
+  ],
+  "original_text": "Praescriptis ab Episcopo dioecesano de quibus in § 1, n. I o editis, subsunt omnes missionarii, etiam religiosi eorumque auxiliares in eius dicione degentes.",
+  "original_sha256": "38dbc31f4c0e341f65099cc31f25bd249d0b93c2f97dfd6781cfd32e85cbb087",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1559,
+    1605
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": "  ))    790, § 2           ))     in § 1, n. 1",
+  "erratum_sha256": "e4da2193769c7140e9b83c8dc9656b50ccd545c36f4e57f9a19f29db0e4c2ec1",
+  "composed": "Praescriptis ab Episcopo dioecesano de quibus in § 1, n. 1 editis, subsunt omnes missionarii, etiam religiosi eorumque auxiliares in eius dicione degentes.",
+  "composed_sha256": "9822850a0874deb15ae2d34db188d7afec152b0aeb4bf8e5bf4a963723c30308"
+}
