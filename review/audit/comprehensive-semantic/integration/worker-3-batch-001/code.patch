@@ -1,0 +1,2008 @@
+diff --git a/CanonLaw/Stage4/PenalLaw.lean b/CanonLaw/Stage4/PenalLaw.lean
+index 1906b56..fa39183 100644
+--- a/CanonLaw/Stage4/PenalLaw.lean
++++ b/CanonLaw/Stage4/PenalLaw.lean
+@@ -233,23 +233,40 @@ law from the bounded acts available to an inferior legislator. -/
+ inductive LowerPenalLegislativeActByCanon1315p2 where
+   | penalizeSuperiorLawWithinCompetence
+   | addPenaltyToUniversalLaw
+-  | determineUniversalIndeterminateOrFacultativePenalty
++  | determineUniversalIndeterminatePenalty
++  | makeUniversalFacultativePenaltyObligatory
+   deriving DecidableEq, Repr
+ 
+ structure LowerPenalLegislatorByCanon1315p2 where
+   act : LowerPenalLegislativeActByCanon1315p2
++  isLowerLegislator : Bool
++  canon1317TakenIntoAccount : Bool
+   territorialAndPersonalCompetenceRespected : Bool
+-  superiorLawHasPenaltyForOffense : Bool
++  superiorAuthorityIssuedLaw : Bool
++  proposedPenaltyCongruent : Bool
+   universalLawHasPenaltyForOffense : Bool
+-  universalPenaltyIsIndeterminateOrFacultative : Bool
++  universalPenaltyIndeterminate : Bool
++  universalPenaltyFacultative : Bool
+ 
++-- The heading supplies the actor and the explicit c.1317 consultation
++-- requirement for every item. Its legal judgment remains a supplied input.
+ def LowerLegislatorActAllowedByCanon1315p2 (c : LowerPenalLegislatorByCanon1315p2) : Prop :=
+-  match c.act with
+-  | .penalizeSuperiorLawWithinCompetence =>
+-      c.territorialAndPersonalCompetenceRespected = true /\ c.superiorLawHasPenaltyForOffense = true
+-  | .addPenaltyToUniversalLaw => c.universalLawHasPenaltyForOffense = true
+-  | .determineUniversalIndeterminateOrFacultativePenalty =>
+-      c.universalPenaltyIsIndeterminateOrFacultative = true
++  c.isLowerLegislator = true ∧ c.canon1317TakenIntoAccount = true ∧
++    match c.act with
++    | .penalizeSuperiorLawWithinCompetence =>
++        c.territorialAndPersonalCompetenceRespected = true ∧
++          c.superiorAuthorityIssuedLaw = true ∧ c.proposedPenaltyCongruent = true
++    | .addPenaltyToUniversalLaw => c.universalLawHasPenaltyForOffense = true
++    | .determineUniversalIndeterminatePenalty =>
++        c.universalLawHasPenaltyForOffense = true ∧ c.universalPenaltyIndeterminate = true
++    | .makeUniversalFacultativePenaltyObligatory =>
++        c.universalLawHasPenaltyForOffense = true ∧ c.universalPenaltyFacultative = true
++
++theorem canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration
++    (c : LowerPenalLegislatorByCanon1315p2)
++    (allowed : LowerLegislatorActAllowedByCanon1315p2 c) :
++    c.isLowerLegislator = true ∧ c.canon1317TakenIntoAccount = true :=
++  ⟨allowed.1, allowed.2.1⟩
+ 
+ theorem canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence
+     (c : LowerPenalLegislatorByCanon1315p2)
+@@ -259,6 +276,13 @@ theorem canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_
+     False := by
+   cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
+ 
++theorem canon1315p2i1_power_to_reinforce_superior_law_requires_congruent_penalty
++    (c : LowerPenalLegislatorByCanon1315p2)
++    (act : c.act = .penalizeSuperiorLawWithinCompetence)
++    (allowed : LowerLegislatorActAllowedByCanon1315p2 c) :
++    c.superiorAuthorityIssuedLaw = true ∧ c.proposedPenaltyCongruent = true := by
++  cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
++
+ theorem canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense
+     (c : LowerPenalLegislatorByCanon1315p2)
+     (act : c.act = .addPenaltyToUniversalLaw)
+@@ -276,12 +300,26 @@ theorem canon1315p2i2_no_universal_penalty_no_lower_added_penalty
+ 
+ theorem canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate
+     (c : LowerPenalLegislatorByCanon1315p2)
+-    (act : c.act = .determineUniversalIndeterminateOrFacultativePenalty)
+-    (alreadyDeterminate : c.universalPenaltyIsIndeterminateOrFacultative = false)
++    (act : c.act = .determineUniversalIndeterminatePenalty)
++    (alreadyDeterminate : c.universalPenaltyIndeterminate = false)
+     (allowed : LowerLegislatorActAllowedByCanon1315p2 c) :
+     False := by
+   cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
+ 
++theorem canon1315p2i3_make_obligatory_requires_facultative_universal_penalty
++    (c : LowerPenalLegislatorByCanon1315p2)
++    (act : c.act = .makeUniversalFacultativePenaltyObligatory)
++    (allowed : LowerLegislatorActAllowedByCanon1315p2 c) :
++    c.universalLawHasPenaltyForOffense = true ∧ c.universalPenaltyFacultative = true := by
++  cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
++
++theorem canon1315p2i3_determination_requires_indeterminate_universal_penalty
++    (c : LowerPenalLegislatorByCanon1315p2)
++    (act : c.act = .determineUniversalIndeterminatePenalty)
++    (allowed : LowerLegislatorActAllowedByCanon1315p2 c) :
++    c.universalLawHasPenaltyForOffense = true ∧ c.universalPenaltyIndeterminate = true := by
++  cases hAct : c.act <;> simp_all [LowerLegislatorActAllowedByCanon1315p2]
++
+ inductive InnocencePresumptionStatus where
+   | presumedInnocent
+   | presumptionRebuttedByProof
+@@ -342,37 +380,57 @@ theorem canon1314_ordinary_mode_waits_for_imposition
+ 
+ structure PenaltyDisposition where
+   mode : PenaltyMode
+-  expressTextForAutomaticPenalty : Prop
+-  offenseConditionsEstablished : Prop
+-  automaticPenaltyIncurred : Prop
++  expressAutomaticLawText : Prop
++  expressAutomaticPreceptText : Prop
++  -- All applicable offense conditions, including any exemption or
++  -- mitigation relevant to incurrence, are supplied legal/factual inputs.
++  offenseConditionsMet : Prop
+   penaltyImposedByCompetentAuthority : Prop
+   penaltyFormallyDeclared : Prop
+   penaltyRemitted : Prop
+ 
++def ExpressAutomaticTextByCanon1314 (p : PenaltyDisposition) : Prop :=
++  p.expressAutomaticLawText ∨ p.expressAutomaticPreceptText
++
+ def AutomaticPenaltyRouteByCanon1314 (p : PenaltyDisposition) : Prop :=
+-  p.mode = .lataeSententiae /\ p.expressTextForAutomaticPenalty /\
+-    p.offenseConditionsEstablished /\ p.automaticPenaltyIncurred
++  p.mode = .lataeSententiae ∧ ExpressAutomaticTextByCanon1314 p ∧
++    p.offenseConditionsMet
+ 
+ def ImposedPenaltyRouteByCanon1314 (p : PenaltyDisposition) : Prop :=
+-  p.mode = .ferendaeSententiae /\ p.offenseConditionsEstablished /\
+-    p.penaltyImposedByCompetentAuthority
++  p.mode = .ferendaeSententiae ∧ ¬ ExpressAutomaticTextByCanon1314 p ∧
++    p.offenseConditionsMet ∧ p.penaltyImposedByCompetentAuthority
+ 
++-- Historical incurrence from the supplied conditions. Declaration and
++-- subsequent remission remain separate events, not premises of incurrence.
+ def PenaltyIncurredByCanon1314 (p : PenaltyDisposition) : Prop :=
+-  AutomaticPenaltyRouteByCanon1314 p \/ ImposedPenaltyRouteByCanon1314 p
++  AutomaticPenaltyRouteByCanon1314 p ∨ ImposedPenaltyRouteByCanon1314 p
+ 
+ def automaticallyIncurredUndeclaredPenalty : PenaltyDisposition where
+   mode := .lataeSententiae
+-  expressTextForAutomaticPenalty := True
+-  offenseConditionsEstablished := True
+-  automaticPenaltyIncurred := True
++  expressAutomaticLawText := True
++  expressAutomaticPreceptText := False
++  offenseConditionsMet := True
+   penaltyImposedByCompetentAuthority := False
+   penaltyFormallyDeclared := False
+   penaltyRemitted := False
+ 
+ theorem canon1314_automatic_incurrence_and_later_declaration_are_distinct :
+-    PenaltyIncurredByCanon1314 automaticallyIncurredUndeclaredPenalty /\
++    PenaltyIncurredByCanon1314 automaticallyIncurredUndeclaredPenalty ∧
+       Not automaticallyIncurredUndeclaredPenalty.penaltyFormallyDeclared := by
+-  exact ⟨Or.inl ⟨rfl, True.intro, True.intro, True.intro⟩, id⟩
++  exact ⟨Or.inl ⟨rfl, Or.inl True.intro, True.intro⟩, id⟩
++
++theorem canon1314_express_law_or_precept_and_offense_gives_automatic_incurrence
++    (p : PenaltyDisposition) (mode : p.mode = .lataeSententiae)
++    (express : ExpressAutomaticTextByCanon1314 p)
++    (offense : p.offenseConditionsMet) :
++    PenaltyIncurredByCanon1314 p :=
++  Or.inl ⟨mode, express, offense⟩
++
++theorem canon1314_express_automatic_text_cannot_use_ordinary_route
++    (p : PenaltyDisposition) (express : ExpressAutomaticTextByCanon1314 p) :
++    ¬ ImposedPenaltyRouteByCanon1314 p := by
++  intro route
++  exact route.2.1 express
+ 
+ /-! The original c.1314 says "plerumque" and places the express-text test
+ after its description of automatic incurrence. These historical rules share
+@@ -393,41 +451,120 @@ theorem canon1314_1983_without_express_text_ordinary_imposed_mode_applies
+ theorem canon1314_1983_imposed_mode_requires_imposition
+     (p : PenaltyDisposition)
+     (route : ImposedPenaltyRouteByCanon1314 p) :
+-    p.penaltyImposedByCompetentAuthority := route.2.2
++    p.penaltyImposedByCompetentAuthority := route.2.2.2
++
++theorem canon1314_1983_automatic_incurrence_from_offense_and_express_text
++    (p : PenaltyDisposition) (mode : p.mode = .lataeSententiae)
++    (express : ExpressAutomaticTextByCanon1314 p)
++    (offense : p.offenseConditionsMet) :
++    PenaltyIncurredByCanon1314 p :=
++  Or.inl ⟨mode, express, offense⟩
++
++theorem canon1314_1983_missing_imposition_blocks_ordinary_incurrence
++    (p : PenaltyDisposition) (mode : p.mode = .ferendaeSententiae)
++    (notImposed : ¬ p.penaltyImposedByCompetentAuthority) :
++    ¬ PenaltyIncurredByCanon1314 p := by
++  intro incurred
++  rcases incurred with automatic | imposed
++  · exact PenaltyMode.noConfusion (mode.symm.trans automatic.1)
++  · exact notImposed imposed.2.2.2
+ 
+ /-! C.1313 lex mitior: the selection rule is parameterized by a reviewed
+ favorability comparison. The kernel does not decide which law is more
+ favorable in a concrete penal case. -/
++inductive LexMitiorFavorability where
++  | earlierMoreFavorable
++  | laterMoreFavorable
++  | equallyFavorable
++  | unreviewed
++  deriving DecidableEq, Repr
++
+ structure LexMitiorAssessment where
+   earlierLaw : VersionId
+   laterLaw : VersionId
+-  offensePrecedesChange : Prop
+-  laterLawMoreFavorableToAccused : Bool
+-  laterLawAbolishesOffenseOrPenalty : Bool
+-
+-def ApplicablePenalLawByCanon1313p1 (c : LexMitiorAssessment) : VersionId :=
+-  if c.laterLawMoreFavorableToAccused then c.laterLaw else c.earlierLaw
++  offensePrecedesChange : Bool
++  favorability : LexMitiorFavorability
++
++-- This is the strict-choice rule for a change after the offense, not a
++-- legislative-applicability decision for other temporal situations.
++def ApplicablePenalLawByCanon1313p1 (c : LexMitiorAssessment) : Option VersionId :=
++  if c.offensePrecedesChange then
++    match c.favorability with
++    | .earlierMoreFavorable => some c.earlierLaw
++    | .laterMoreFavorable => some c.laterLaw
++    | .equallyFavorable => none
++    | .unreviewed => none
++  else none
+ 
+ theorem canon1313p1_selects_later_law_when_reviewed_as_more_favorable
+-    (c : LexMitiorAssessment) (afterOffense : c.offensePrecedesChange)
+-    (favorable : c.laterLawMoreFavorableToAccused = true) :
+-    c.offensePrecedesChange /\ ApplicablePenalLawByCanon1313p1 c = c.laterLaw := by
+-  constructor
+-  · exact afterOffense
+-  · simp [ApplicablePenalLawByCanon1313p1, favorable]
++    (c : LexMitiorAssessment) (afterOffense : c.offensePrecedesChange = true)
++    (favorable : c.favorability = .laterMoreFavorable) :
++    ApplicablePenalLawByCanon1313p1 c = some c.laterLaw := by
++  simp [ApplicablePenalLawByCanon1313p1, afterOffense, favorable]
+ 
+-theorem canon1313p1_does_not_select_later_law_without_favorability_finding
+-    (c : LexMitiorAssessment) (notFavorable : c.laterLawMoreFavorableToAccused = false) :
+-    ApplicablePenalLawByCanon1313p1 c = c.earlierLaw := by
+-  simp [ApplicablePenalLawByCanon1313p1, notFavorable]
+-
+-def PenaltyContinuesAfterChangeByCanon1313p2 (c : LexMitiorAssessment) : Bool :=
+-  !c.laterLawAbolishesOffenseOrPenalty
++theorem canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable
++    (c : LexMitiorAssessment) (afterOffense : c.offensePrecedesChange = true)
++    (favorable : c.favorability = .earlierMoreFavorable) :
++    ApplicablePenalLawByCanon1313p1 c = some c.earlierLaw := by
++  simp [ApplicablePenalLawByCanon1313p1, afterOffense, favorable]
+ 
+-theorem canon1313p2_abolition_ends_penalty_continuation
+-    (c : LexMitiorAssessment) (abolished : c.laterLawAbolishesOffenseOrPenalty = true) :
+-    PenaltyContinuesAfterChangeByCanon1313p2 c = false := by
+-  simp [PenaltyContinuesAfterChangeByCanon1313p2, abolished]
++theorem canon1313p1_does_not_select_later_law_without_favorability_finding
++    (c : LexMitiorAssessment) (unreviewed : c.favorability = .unreviewed) :
++    ApplicablePenalLawByCanon1313p1 c = none := by
++  simp [ApplicablePenalLawByCanon1313p1, unreviewed]
++
++theorem canon1313p1_equal_favorability_has_no_strict_choice
++    (c : LexMitiorAssessment) (equal : c.favorability = .equallyFavorable) :
++    ApplicablePenalLawByCanon1313p1 c = none := by
++  simp [ApplicablePenalLawByCanon1313p1, equal]
++
++theorem canon1313p1_no_change_after_offense_has_no_selection
++    (c : LexMitiorAssessment) (notAfterOffense : c.offensePrecedesChange = false) :
++    ApplicablePenalLawByCanon1313p1 c = none := by
++  simp [ApplicablePenalLawByCanon1313p1, notAfterOffense]
++
++-- Effective and assessment instants are supplied on the same ordered
++-- timeline. This identifies the cessation ground from the later law only.
++structure Canon1313p2AbolitionCase where
++  laterLawAbolishesPriorLaw : Bool
++  laterLawAbolishesPenalty : Bool
++  laterLawEffectiveAt : Nat
++  assessedAt : Nat
++
++def PenaltyCessationGroundByCanon1313p2 (c : Canon1313p2AbolitionCase) : Prop :=
++  (c.laterLawAbolishesPriorLaw = true ∨ c.laterLawAbolishesPenalty = true) ∧
++    c.laterLawEffectiveAt ≤ c.assessedAt
++
++theorem canon1313p2_abolition_of_law_gives_cessation_at_effective_instant
++    (c : Canon1313p2AbolitionCase)
++    (abolished : c.laterLawAbolishesPriorLaw = true)
++    (effective : c.laterLawEffectiveAt = c.assessedAt) :
++    PenaltyCessationGroundByCanon1313p2 c :=
++  ⟨Or.inl abolished, Nat.le_of_eq effective⟩
++
++theorem canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant
++    (c : Canon1313p2AbolitionCase)
++    (abolished : c.laterLawAbolishesPenalty = true)
++    (effective : c.laterLawEffectiveAt = c.assessedAt) :
++    PenaltyCessationGroundByCanon1313p2 c :=
++  ⟨Or.inr abolished, Nat.le_of_eq effective⟩
++
++theorem canon1313p2_before_effective_instant_no_cessation_ground_from_change
++    (c : Canon1313p2AbolitionCase)
++    (before : c.assessedAt < c.laterLawEffectiveAt) :
++    ¬ PenaltyCessationGroundByCanon1313p2 c := by
++  intro ground
++  exact (Nat.not_le_of_gt before) ground.2
++
++theorem canon1313p2_without_either_abolition_no_cessation_ground_from_change
++    (c : Canon1313p2AbolitionCase)
++    (lawRemains : c.laterLawAbolishesPriorLaw = false)
++    (penaltyRemains : c.laterLawAbolishesPenalty = false) :
++    ¬ PenaltyCessationGroundByCanon1313p2 c := by
++  intro ground
++  rcases ground.1 with law | penalty
++  · exact Bool.noConfusion (lawRemains.symm.trans law)
++  · exact Bool.noConfusion (penaltyRemains.symm.trans penalty)
+ 
+ /-! C.1323: the age exemption uses completed years (the person has not
+ completed the sixteenth year). Other exemption grounds and qualifications are
+@@ -1772,19 +1909,27 @@ structure HabitualCapacityByCanon1322 where
+   habituallyLacksUseOfReason : Bool
+   appearedSaneAtViolation : Bool
+ 
+-def CapableOfDelictByCanon1322 (c : HabitualCapacityByCanon1322) : Prop :=
+-  c.habituallyLacksUseOfReason = false
++-- Habitual lack of reason is a sufficient ground of delictual incapacity.
++-- Its absence does not establish capacity or overall punishability.
++def HabitualIncapacityGroundByCanon1322 (c : HabitualCapacityByCanon1322) : Prop :=
++  c.habituallyLacksUseOfReason = true
+ 
+-def PunishableAfterCapacityReviewByCanon1322 (c : HabitualCapacityByCanon1322)
+-    (assessment : OffenseAssessment) : Prop :=
+-  CapableOfDelictByCanon1322 c /\ PunishableByCanon1321p2 assessment
++def PassesHabitualCapacityGateByCanon1322 (c : HabitualCapacityByCanon1322) : Prop :=
++  ¬ HabitualIncapacityGroundByCanon1322 c
+ 
+-theorem canon1322_habitual_lack_of_reason_excludes_delictual_punishability
+-    (c : HabitualCapacityByCanon1322) (assessment : OffenseAssessment)
++theorem canon1322_habitual_lack_of_reason_establishes_incapacity_ground
++    (c : HabitualCapacityByCanon1322)
+     (habitualLack : c.habituallyLacksUseOfReason = true) :
+-    Not (PunishableAfterCapacityReviewByCanon1322 c assessment) := by
+-  intro punishable
+-  exact Bool.noConfusion (habitualLack.symm.trans punishable.1)
++    HabitualIncapacityGroundByCanon1322 c :=
++  habitualLack
++
++theorem canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity
++    (c : HabitualCapacityByCanon1322)
++    (habitualLack : c.habituallyLacksUseOfReason = true)
++    (_appearedSane : c.appearedSaneAtViolation = true) :
++    ¬ PassesHabitualCapacityGateByCanon1322 c := by
++  intro passes
++  exact passes habitualLack
+ 
+ /-! C.1325 prevents gross, supine, or affected ignorance from being counted
+ when assessing the exemptions and mitigations in cc.1323-1324. -/
+@@ -3837,34 +3982,47 @@ theorem canon1329p2_1983_unsuitable_automatic_penalty_has_imposed_fallback
+ 
+ /-! C.1318 constrains the creation of automatic penalties and censures.
+ Whether a concrete offense meets the legal threshold remains a reviewed input. -/
+-structure AutomaticPenaltyLegislationByCanon1318 where
+-  offenseParticularlyMalicious : Bool
+-  offenseMayCauseGraveScandal : Bool
++-- The revised text concerns exceptional intentional offenses and retains a
++-- separate restriction for all censures, especially excommunication.
++structure Canon1318RevisedLegislationCase where
++  isAutomaticPenalty : Bool
++  offenseSingular : Bool
++  offenseIntentional : Bool
++  greaterScandalPossible : Bool
+   ferendaePenaltyCannotEffectivelyPunish : Bool
+   penaltyIsCensure : Bool
+   censureCreatedWithMaximumModeration : Bool
+   offenseOfSpecialGravity : Bool
+ 
+-def LataePenaltyCreationPermittedByCanon1318 (c : AutomaticPenaltyLegislationByCanon1318) : Prop :=
+-  c.offenseParticularlyMalicious = true /\
+-    (c.offenseMayCauseGraveScandal = true \/ c.ferendaePenaltyCannotEffectivelyPunish = true)
++def PassesRevisedCanon1318AutomaticFilter (c : Canon1318RevisedLegislationCase) : Prop :=
++  c.isAutomaticPenalty = false ∨
++    (c.offenseSingular = true ∧ c.offenseIntentional = true ∧
++      (c.greaterScandalPossible = true ∨ c.ferendaePenaltyCannotEffectivelyPunish = true))
+ 
+-def CensureCreationPermittedByCanon1318 (c : AutomaticPenaltyLegislationByCanon1318) : Prop :=
+-  c.penaltyIsCensure = false \/
+-    (c.censureCreatedWithMaximumModeration = true /\ c.offenseOfSpecialGravity = true)
++def PassesRevisedCanon1318CensureFilter (c : Canon1318RevisedLegislationCase) : Prop :=
++  c.penaltyIsCensure = false ∨
++    (c.censureCreatedWithMaximumModeration = true ∧ c.offenseOfSpecialGravity = true)
+ 
+-theorem canon1318_automatic_penalty_requires_particularly_malicious_offense
+-    (c : AutomaticPenaltyLegislationByCanon1318)
+-    (notMalicious : c.offenseParticularlyMalicious = false) :
+-    Not (LataePenaltyCreationPermittedByCanon1318 c) := by
+-  intro permitted
+-  exact Bool.noConfusion (notMalicious.symm.trans permitted.1)
++-- These are local necessary restrictions on the proposed law, not a
++-- general sufficient permission to enact penalties.
++def PassesRevisedCanon1318Filters (c : Canon1318RevisedLegislationCase) : Prop :=
++  PassesRevisedCanon1318AutomaticFilter c ∧ PassesRevisedCanon1318CensureFilter c
++
++theorem canon1318_automatic_penalty_requires_singular_intentional_offense
++    (c : Canon1318RevisedLegislationCase)
++    (automatic : c.isAutomaticPenalty = true)
++    (passes : PassesRevisedCanon1318Filters c) :
++    c.offenseSingular = true ∧ c.offenseIntentional = true ∧
++      (c.greaterScandalPossible = true ∨ c.ferendaePenaltyCannotEffectivelyPunish = true) := by
++  rcases passes.1 with ordinary | exceptional
++  · exact False.elim (Bool.noConfusion (automatic.symm.trans ordinary))
++  · exact exceptional
+ 
+ theorem canon1318_censure_requires_maximum_moderation_and_special_gravity
+-    (c : AutomaticPenaltyLegislationByCanon1318) (isCensure : c.penaltyIsCensure = true)
+-    (permitted : CensureCreationPermittedByCanon1318 c) :
+-    c.censureCreatedWithMaximumModeration = true /\ c.offenseOfSpecialGravity = true := by
+-  rcases permitted with notCensure | qualifications
++    (c : Canon1318RevisedLegislationCase) (isCensure : c.penaltyIsCensure = true)
++    (passes : PassesRevisedCanon1318Filters c) :
++    c.censureCreatedWithMaximumModeration = true ∧ c.offenseOfSpecialGravity = true := by
++  rcases passes.2 with notCensure | qualifications
+   · exact False.elim (Bool.noConfusion (isCensure.symm.trans notCensure))
+   · exact qualifications
+ 
+@@ -3994,25 +4152,42 @@ theorem canon1317_1983_particular_law_cannot_establish_clerical_dismissal
+ excludes perpetual expiatory penalties; §2 retains the constraints of cc.1317-1318. -/
+ structure PenalPreceptByCanon1319 where
+   authorityCanImposeExternalForumPrecepts : Bool
++  preceptConformsToCanons48Through58 : Bool
+   penaltyIsDeterminate : Bool
+   penaltyIsPerpetualExpiatory : Bool
+-  satisfiesCanon1317Necessity : Bool
+-  lataePenaltyWouldMeetCanon1318Threshold : Bool
++  matterMaturelyConsidered : Bool
++  -- These are the supplied c.1317 and c.1318 classifications for the
++  -- same proposed penalty and issuer. They do not assert validated law.
++  proposedLegislation : PenalLegislationByCanon1317
++  proposedPenalty : Canon1318RevisedLegislationCase
+ 
+ def PenalPreceptAllowedByCanon1319p1 (c : PenalPreceptByCanon1319) : Prop :=
+-  c.authorityCanImposeExternalForumPrecepts = true /\ c.penaltyIsDeterminate = true /\
+-    c.penaltyIsPerpetualExpiatory = false
++  c.authorityCanImposeExternalForumPrecepts = true ∧ c.penaltyIsDeterminate = true ∧
++    c.penaltyIsPerpetualExpiatory = false ∧ c.preceptConformsToCanons48Through58 = true
++
++-- The explicit revised cross-reference is recorded separately from the
++-- supplied legal judgment that a proposed precept conforms to those norms.
++def PreceptGovernanceReferenceByCanon1319p1 (canon : Nat) : Prop :=
++  48 ≤ canon ∧ canon ≤ 58
++
++theorem canon1319p1_revised_precept_requires_canons48_through58_conformity
++    (c : PenalPreceptByCanon1319) (allowed : PenalPreceptAllowedByCanon1319p1 c) :
++    c.preceptConformsToCanons48Through58 = true :=
++  allowed.2.2.2
+ 
++-- Explicit source-reference conditions on a proposed precept, not a
++-- comprehensive judgment of its validity or canonical applicability.
+ def PenalPreceptAllowedByCanon1319p2 (c : PenalPreceptByCanon1319) : Prop :=
+-  PenalPreceptAllowedByCanon1319p1 c /\ c.satisfiesCanon1317Necessity = true /\
+-    c.lataePenaltyWouldMeetCanon1318Threshold = true
++  PenalPreceptAllowedByCanon1319p1 c ∧ c.matterMaturelyConsidered = true ∧
++    PenalLegislationPermittedByCanon1317 c.proposedLegislation ∧
++    PassesRevisedCanon1318Filters c.proposedPenalty
+ 
+ theorem canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept
+     (c : PenalPreceptByCanon1319)
+     (perpetual : c.penaltyIsPerpetualExpiatory = true) :
+     Not (PenalPreceptAllowedByCanon1319p1 c) := by
+   intro allowed
+-  exact Bool.noConfusion (perpetual.symm.trans allowed.2.2)
++  exact Bool.noConfusion (perpetual.symm.trans allowed.2.2.1)
+ 
+ theorem canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept
+     (c : PenalPreceptByCanon1319)
+@@ -4028,25 +4203,34 @@ theorem canon1319p1_lack_of_precept_competence_blocks_penal_precept
+   intro allowed
+   exact Bool.noConfusion (noCompetence.symm.trans allowed.1)
+ 
+-theorem canon1319p2_precept_retains_necessity_and_latae_thresholds
++theorem canon1319p2_precept_requires_canon1317_and_canon1318_filters
+     (c : PenalPreceptByCanon1319)
+     (allowed : PenalPreceptAllowedByCanon1319p2 c) :
+-    c.satisfiesCanon1317Necessity = true /\ c.lataePenaltyWouldMeetCanon1318Threshold = true :=
+-  ⟨allowed.2.1, allowed.2.2⟩
++    c.matterMaturelyConsidered = true ∧
++    PenalLegislationPermittedByCanon1317 c.proposedLegislation ∧
++      PassesRevisedCanon1318Filters c.proposedPenalty :=
++  allowed.2
+ 
+ theorem canon1319p2_absent_canon1317_necessity_blocks_penal_precept
+     (c : PenalPreceptByCanon1319)
+-    (notNecessary : c.satisfiesCanon1317Necessity = false) :
+-    Not (PenalPreceptAllowedByCanon1319p2 c) := by
++    (notNecessary : c.proposedLegislation.necessaryForEcclesiasticalDiscipline = false) :
++    ¬ PenalPreceptAllowedByCanon1319p2 c := by
+   intro allowed
+-  exact Bool.noConfusion (notNecessary.symm.trans allowed.2.1)
++  exact Bool.noConfusion (notNecessary.symm.trans allowed.2.2.1.1)
+ 
+-theorem canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty
++theorem canon1319p2_failed_canon1318_filter_blocks_penal_precept
+     (c : PenalPreceptByCanon1319)
+-    (belowThreshold : c.lataePenaltyWouldMeetCanon1318Threshold = false) :
+-    Not (PenalPreceptAllowedByCanon1319p2 c) := by
++    (fails : ¬ PassesRevisedCanon1318Filters c.proposedPenalty) :
++    ¬ PenalPreceptAllowedByCanon1319p2 c := by
+   intro allowed
+-  exact Bool.noConfusion (belowThreshold.symm.trans allowed.2.2)
++  exact fails allowed.2.2.2
++
++theorem canon1319p2_unconsidered_matter_fails_precept_conditions
++    (c : PenalPreceptByCanon1319)
++    (unconsidered : c.matterMaturelyConsidered = false) :
++    ¬ PenalPreceptAllowedByCanon1319p2 c := by
++  intro allowed
++  exact Bool.noConfusion (unconsidered.symm.trans allowed.2.1)
+ 
+ /-! Original c.1319 §1 permits only determined, nonperpetual penalties by a
+ precept within external-forum governance competence. Section 2 adds mature
+@@ -4141,34 +4325,81 @@ inductive PenalMeasurePurposeByCanon1312p3 where
+   | increasePenalty
+   deriving DecidableEq, Repr
+ 
+-def PurposeOfPenalRemedyByCanon1312p3 : PenalMeasurePurposeByCanon1312p3 :=
++-- The words "praesertim" and "potius" identify emphasized purposes.
++-- These constants do not prohibit secondary purposes of a measure.
++def PurposeEmphasizedForPenalRemedyByCanon1312p3 : PenalMeasurePurposeByCanon1312p3 :=
+   .preventOffenses
+ 
+-def PenanceMayServeByCanon1312p3 (purpose : PenalMeasurePurposeByCanon1312p3) : Prop :=
++def PurposeEmphasizedForPenanceByCanon1312p3 (purpose : PenalMeasurePurposeByCanon1312p3) : Prop :=
+   purpose = .substituteForPenalty \/ purpose = .increasePenalty
+ 
+-theorem canon1312p3_penal_remedies_are_classified_for_prevention
+-    : PurposeOfPenalRemedyByCanon1312p3 = .preventOffenses := rfl
++theorem canon1312p3_prevention_is_emphasized_for_penal_remedies
++    : PurposeEmphasizedForPenalRemedyByCanon1312p3 = .preventOffenses := rfl
++
++theorem canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes
++    : Not (PurposeEmphasizedForPenanceByCanon1312p3 PurposeEmphasizedForPenalRemedyByCanon1312p3) := by
++  simp [PurposeEmphasizedForPenanceByCanon1312p3, PurposeEmphasizedForPenalRemedyByCanon1312p3]
+ 
+-theorem canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase
+-    : Not (PenanceMayServeByCanon1312p3 PurposeOfPenalRemedyByCanon1312p3) := by
+-  simp [PenanceMayServeByCanon1312p3, PurposeOfPenalRemedyByCanon1312p3]
++-- The revised paragraph additionally names these two canon references.
++def RemedyAndPenanceReferenceByCanon1312p3 (canon : Nat) : Prop :=
++  canon = 1339 ∨ canon = 1340
++
++theorem canon1312p3_remedy_and_penance_references :
++    RemedyAndPenanceReferenceByCanon1312p3 1339 ∧
++      RemedyAndPenanceReferenceByCanon1312p3 1340 := by
++  simp [RemedyAndPenanceReferenceByCanon1312p3]
+ 
+ structure OtherExpiatoryPenaltyByCanon1312p2 where
+   constitutedByLaw : Bool
++  targetIsChristianFaithful : Bool
+   deprivesSpiritualOrTemporalGood : Bool
+   consistentWithSupernaturalPurpose : Bool
+ 
+-def OtherExpiatoryPenaltyPermittedByCanon1312p2 (c : OtherExpiatoryPenaltyByCanon1312p2) : Prop :=
+-  c.constitutedByLaw = true /\ c.deprivesSpiritualOrTemporalGood = true /\
++-- The proposal's source-relative conditions precede exercise of the legislative
++-- power. Authority, competence and law-in-force are separate considerations.
++def OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2
++    (c : OtherExpiatoryPenaltyByCanon1312p2) : Prop :=
++  c.targetIsChristianFaithful = true ∧ c.deprivesSpiritualOrTemporalGood = true ∧
+     c.consistentWithSupernaturalPurpose = true
+ 
++-- This separate operative-law gate additionally requires actual constitution.
++def OtherExpiatoryPenaltyPermittedByCanon1312p2 (c : OtherExpiatoryPenaltyByCanon1312p2) : Prop :=
++  c.constitutedByLaw = true ∧
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2 c
++
+ theorem canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility
+     (c : OtherExpiatoryPenaltyByCanon1312p2)
+     (incompatible : c.consistentWithSupernaturalPurpose = false) :
+     Not (OtherExpiatoryPenaltyPermittedByCanon1312p2 c) := by
+   intro allowed
+-  exact Bool.noConfusion (incompatible.symm.trans allowed.2.2)
++  exact Bool.noConfusion (incompatible.symm.trans allowed.2.2.2)
++
++theorem canon1312p2_constitution_conditions_do_not_require_prior_enactment
++    (c : OtherExpiatoryPenaltyByCanon1312p2)
++    (notYetConstituted : c.constitutedByLaw = false)
++    (faithful : c.targetIsChristianFaithful = true)
++    (deprivation : c.deprivesSpiritualOrTemporalGood = true)
++    (purpose : c.consistentWithSupernaturalPurpose = true) :
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2 c ∧
++      ¬ OtherExpiatoryPenaltyPermittedByCanon1312p2 c := by
++  refine ⟨⟨faithful, deprivation, purpose⟩, ?_⟩
++  intro operative
++  exact Bool.noConfusion (notYetConstituted.symm.trans operative.1)
++
++theorem canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment
++    (c : OtherExpiatoryPenaltyByCanon1312p2)
++    (faithful : c.targetIsChristianFaithful = true)
++    (deprivation : c.deprivesSpiritualOrTemporalGood = true)
++    (purpose : c.consistentWithSupernaturalPurpose = true) :
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2 c :=
++  ⟨faithful, deprivation, purpose⟩
++
++theorem canon1312p2_1983_nonfaithful_target_outside_constitution_conditions
++    (c : OtherExpiatoryPenaltyByCanon1312p2)
++    (notFaithful : c.targetIsChristianFaithful = false) :
++    ¬ OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2 c := by
++  intro eligible
++  exact Bool.noConfusion (notFaithful.symm.trans eligible.1)
+ 
+ /-! C.1337 §2 conditions the penalty of residence in a place or territory on
+ the consent of that place's Ordinary, except for the specified penitential
+@@ -6434,9 +6665,10 @@ theorem canon1315p1_revised_unsuitable_penalty_is_not_authorized_here
+   cases allowed with
+   | withFittingPenalty _ _ fitting => exact notFitting fitting
+ 
+-/-! Original c.1315 §1 also names the legislator's own laws and laws of a
+-superior ecclesiastical authority. The printed AAS page contains a superscript
+-editorial marker after "ecclesiasticam"; it has no branch in this model. -/
++/-! Original c.1315 §1 names divine law and ecclesiastical laws of a
++superior authority as targets of reinforcement by a legislator's own laws.
++The general power to enact penal law is separate. The printed AAS page contains
++a superscript editorial marker after "ecclesiasticam"; it has no modeled effect. -/
+ inductive OriginalCanon1315NormKind where
+   | ownLaw | divineLaw | superiorEcclesiasticalLaw
+   deriving DecidableEq
+@@ -6444,6 +6676,7 @@ inductive OriginalCanon1315NormKind where
+ structure OriginalCanon1315p1Case where
+   hasLegislativePower : Bool
+   proposedNorm : OriginalCanon1315NormKind
++  proposedOwnLawRoute : Bool
+   penaltyCongruent : Bool
+   withinTerritorialOrPersonalCompetence : Bool
+ 
+@@ -6455,7 +6688,8 @@ def MayEnactOriginalPenalLawByCanon1315p1
+ def MayReinforceOriginalNormByCanon1315p1
+     (c : OriginalCanon1315p1Case) : Prop :=
+   MayEnactOriginalPenalLawByCanon1315p1 c ∧
+-    c.penaltyCongruent = true
++    c.proposedOwnLawRoute = true ∧ c.penaltyCongruent = true ∧
++    (c.proposedNorm = .divineLaw ∨ c.proposedNorm = .superiorEcclesiasticalLaw)
+ 
+ theorem canon1315p1_1983_legislator_may_enact_within_competence
+     (c : OriginalCanon1315p1Case)
+@@ -6464,14 +6698,25 @@ theorem canon1315p1_1983_legislator_may_enact_within_competence
+     MayEnactOriginalPenalLawByCanon1315p1 c := ⟨power, competence⟩
+ 
+ theorem canon1315p1_1983_each_named_norm_can_receive_congruent_penalty
+-    (kind : OriginalCanon1315NormKind)
+     (c : OriginalCanon1315p1Case)
+-    (named : c.proposedNorm = kind)
++    (named : c.proposedNorm = .divineLaw ∨ c.proposedNorm = .superiorEcclesiasticalLaw)
+     (power : c.hasLegislativePower = true)
+     (competence : c.withinTerritorialOrPersonalCompetence = true)
++    (ownLawRoute : c.proposedOwnLawRoute = true)
+     (congruent : c.penaltyCongruent = true) :
+-    MayReinforceOriginalNormByCanon1315p1 c := by
+-  cases kind <;> exact ⟨⟨power, competence⟩, congruent⟩
++    MayReinforceOriginalNormByCanon1315p1 c :=
++  ⟨⟨power, competence⟩, ownLawRoute, congruent, named⟩
++
++-- This is about the named second-clause targets, not a prohibition of
++-- legislating one's own penal laws under the separate general power.
++theorem canon1315p1_1983_own_law_is_not_a_named_reinforcement_target
++    (c : OriginalCanon1315p1Case)
++    (ownNorm : c.proposedNorm = .ownLaw) :
++    ¬ MayReinforceOriginalNormByCanon1315p1 c := by
++  intro allowed
++  rcases allowed.2.2.2 with divine | superior
++  · exact OriginalCanon1315NormKind.noConfusion (ownNorm.symm.trans divine)
++  · exact OriginalCanon1315NormKind.noConfusion (ownNorm.symm.trans superior)
+ 
+ theorem canon1315p1_1983_no_competence_blocks_this_penal_power
+     (c : OriginalCanon1315p1Case)
+@@ -7114,9 +7359,25 @@ theorem canon1312p1_penance_and_remedy_are_not_principal_penalty_classes :
+ theorem canon1312p1i1_censures_are_the_medicinal_penalty_class :
+     PrincipalClassOfSanctionByCanon1312p1 .censure = some .medicinalCensure := rfl
+ 
++-- The revised item explicitly references the three censure canons.
++def CensureReferenceByCanon1312p1i1 (canon : Nat) : Prop :=
++  canon = 1331 ∨ canon = 1332 ∨ canon = 1333
++
++theorem canon1312p1i1_censure_references :
++    CensureReferenceByCanon1312p1i1 1331 ∧
++      CensureReferenceByCanon1312p1i1 1332 ∧
++      CensureReferenceByCanon1312p1i1 1333 := by
++  simp [CensureReferenceByCanon1312p1i1]
++
+ theorem canon1312p1i2_expiatory_penalties_are_the_other_principal_class :
+     PrincipalClassOfSanctionByCanon1312p1 .expiatory = some .expiatoryPenalty := rfl
+ 
++def ExpiatoryReferenceByCanon1312p1i2 (canon : Nat) : Prop :=
++  canon = 1336
++
++theorem canon1312p1i2_expiatory_reference :
++    ExpiatoryReferenceByCanon1312p1i2 1336 := rfl
++
+ /-! The original c.1312 has the same two principal classes and cites
+ cc.1331–1333 and c.1336. The historical witness theorems keep these source
+ references explicit and leave the two other measures outside that pair. -/
+@@ -7154,17 +7415,18 @@ theorem canon1312p1i2_1983_expiatory_class_and_reference :
+ theorem canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose
+     (c : OtherExpiatoryPenaltyByCanon1312p2)
+     (law : c.constitutedByLaw = true)
++    (faithful : c.targetIsChristianFaithful = true)
+     (deprivation : c.deprivesSpiritualOrTemporalGood = true)
+     (purpose : c.consistentWithSupernaturalPurpose = true) :
+     OtherExpiatoryPenaltyPermittedByCanon1312p2 c :=
+-  ⟨law, deprivation, purpose⟩
+-
+-theorem canon1312p3_1983_remedy_and_penance_purposes_separate :
+-    PurposeOfPenalRemedyByCanon1312p3 = .preventOffenses ∧
+-      PenanceMayServeByCanon1312p3 .substituteForPenalty ∧
+-      PenanceMayServeByCanon1312p3 .increasePenalty ∧
+-      ¬ PenanceMayServeByCanon1312p3 .preventOffenses := by
+-  simp [PurposeOfPenalRemedyByCanon1312p3, PenanceMayServeByCanon1312p3]
++  ⟨law, faithful, deprivation, purpose⟩
++
++theorem canon1312p3_1983_remedy_and_penance_emphasized_purposes :
++    PurposeEmphasizedForPenalRemedyByCanon1312p3 = .preventOffenses ∧
++      PurposeEmphasizedForPenanceByCanon1312p3 .substituteForPenalty ∧
++      PurposeEmphasizedForPenanceByCanon1312p3 .increasePenalty ∧
++      ¬ PurposeEmphasizedForPenanceByCanon1312p3 .preventOffenses := by
++  simp [PurposeEmphasizedForPenalRemedyByCanon1312p3, PurposeEmphasizedForPenanceByCanon1312p3]
+ 
+ def ProhibitedActByCanon1331p1
+     (c : ExcommunicationDispositionByCanon1331) (_act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
+diff --git a/review/audit/comprehensive-semantic/worker-3/Batch001.lean b/review/audit/comprehensive-semantic/worker-3/Batch001.lean
+new file mode 100644
+index 0000000..6ebe397
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-3/Batch001.lean
+@@ -0,0 +1,532 @@
++import CanonLaw.Stage4.PenalLaw
++
++namespace ComprehensiveSemantic.Worker3
++open CanonLaw.Stage4.PenalLaw
++
++-- The original right concerns Christian faithful who have committed offenses.
++example : OriginalPenalCoercionRightByCanon1311 ⟨true, true⟩ :=
++  .forFaithfulOffender rfl rfl
++example : ¬ OriginalPenalCoercionRightByCanon1311 ⟨true, false⟩ :=
++  canon1311_1983_no_offense_blocks_this_penal_coercion_right _ rfl
++example : ¬ OriginalPenalCoercionRightByCanon1311 ⟨false, true⟩ :=
++  canon1311_1983_nonfaithful_actor_is_outside_this_right _ rfl
++
++-- c.1311 §1 (2021): offender and faithful status are both essential.
++example : ChurchMayCoerceByPenalSanctionByCanon1311p1 ⟨true, true⟩ := by
++  simp [ChurchMayCoerceByPenalSanctionByCanon1311p1]
++example : ¬ ChurchMayCoerceByPenalSanctionByCanon1311p1 ⟨false, true⟩ := by
++  simp [ChurchMayCoerceByPenalSanctionByCanon1311p1]
++example : ¬ ChurchMayCoerceByPenalSanctionByCanon1311p1 ⟨true, false⟩ := by
++  simp [ChurchMayCoerceByPenalSanctionByCanon1311p1]
++
++-- c.1311 §2: no necessity does not impose a penalty requirement.
++example (c : Canon1311p2Charge) (h : ¬ c.penaltyNecessary) :
++    ¬ RequiredByCanon1311p2 c .applyNecessaryPenalty := by
++  intro req
++  cases req with
++  | applyNecessaryPenalty _ necessary => exact h necessary
++example (c : Canon1311p2Charge) (h : c.leadsChurch) (n : c.penaltyNecessary) :
++    RequiredByCanon1311p2 c .applyNecessaryPenalty :=
++  .applyNecessaryPenalty h n
++example (r : Canon1311p2Response) (h : ¬ r.canonicalEquity) :
++    ¬ Canon1311p2PenaltyObserved r := by
++  intro observed
++  exact h observed.2.2.1
++
++-- c.1312 §1 (1983): principal classes and separate measures.
++example : OriginalSanctionClassByCanon1312 .censure = some .medicinalCensure ∧
++    OriginalSanctionClassByCanon1312 .expiatory = some .expiatoryPenalty ∧
++    OriginalSanctionClassByCanon1312 .penalRemedy = none ∧
++    OriginalSanctionClassByCanon1312 .penance = none := by decide
++
++-- c.1312 §1 (2021): distinguish the two classes from other measures.
++example : PrincipalClassOfSanctionByCanon1312p1 .censure = some .medicinalCensure ∧
++    PrincipalClassOfSanctionByCanon1312p1 .expiatory = some .expiatoryPenalty ∧
++    PrincipalClassOfSanctionByCanon1312p1 .penalRemedy = none ∧
++    PrincipalClassOfSanctionByCanon1312p1 .penance = none := by decide
++
++-- c.1312 §1 item 1 (1983): exact reference endpoints.
++example : OriginalCensureReferenceByCanon1312 1331 ∧
++    OriginalCensureReferenceByCanon1312 1332 ∧
++    OriginalCensureReferenceByCanon1312 1333 ∧
++    ¬ OriginalCensureReferenceByCanon1312 1330 ∧
++    ¬ OriginalCensureReferenceByCanon1312 1334 := by
++  simp [OriginalCensureReferenceByCanon1312]
++
++-- c.1312 §1 item 1 (2021): revised explicit reference endpoints.
++example : PrincipalClassOfSanctionByCanon1312p1 .censure = some .medicinalCensure := rfl
++example : CensureReferenceByCanon1312p1i1 1331 ∧
++    CensureReferenceByCanon1312p1i1 1332 ∧
++    CensureReferenceByCanon1312p1i1 1333 ∧
++    ¬ CensureReferenceByCanon1312p1i1 1330 ∧
++    ¬ CensureReferenceByCanon1312p1i1 1334 := by
++  simp [CensureReferenceByCanon1312p1i1]
++
++-- c.1312 §1 item 2 (1983): exact explicit citation.
++example : OriginalSanctionClassByCanon1312 .expiatory = some .expiatoryPenalty := rfl
++example : OriginalExpiatoryReferenceByCanon1312 1336 ∧
++    ¬ OriginalExpiatoryReferenceByCanon1312 1335 ∧
++    ¬ OriginalExpiatoryReferenceByCanon1312 1337 := by
++  simp [OriginalExpiatoryReferenceByCanon1312]
++
++-- c.1312 §1 item 2 (2021): revised explicit reference.
++example : PrincipalClassOfSanctionByCanon1312p1 .expiatory = some .expiatoryPenalty := rfl
++example : ExpiatoryReferenceByCanon1312p1i2 1336 ∧
++    ¬ ExpiatoryReferenceByCanon1312p1i2 1335 ∧
++    ¬ ExpiatoryReferenceByCanon1312p1i2 1337 := by
++  simp [ExpiatoryReferenceByCanon1312p1i2]
++
++-- c.1312 §2 (1983): prospective conditions and operative gate differ.
++example : OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2
++    ⟨false, true, true, true⟩ := by
++  simp [OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++example : ¬ OtherExpiatoryPenaltyPermittedByCanon1312p2
++    ⟨false, true, true, true⟩ := by
++  simp [OtherExpiatoryPenaltyPermittedByCanon1312p2]
++example : ¬ OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2
++    ⟨true, false, true, true⟩ := by
++  simp [OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++example : ¬ OtherExpiatoryPenaltyPermittedByCanon1312p2
++    ⟨true, false, true, true⟩ := by
++  simp [OtherExpiatoryPenaltyPermittedByCanon1312p2,
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++example : ¬ OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2
++    ⟨false, true, true, false⟩ := by
++  simp [OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++
++-- c.1312 §2 (2021): positive candidate with no law, operative case and missing condition.
++example : OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2
++    ⟨false, true, true, true⟩ ∧
++    ¬ OtherExpiatoryPenaltyPermittedByCanon1312p2 ⟨false, true, true, true⟩ :=
++  canon1312p2_constitution_conditions_do_not_require_prior_enactment _ rfl rfl rfl rfl
++example : OtherExpiatoryPenaltyPermittedByCanon1312p2 ⟨true, true, true, true⟩ := by
++  simp [OtherExpiatoryPenaltyPermittedByCanon1312p2,
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++example : ¬ OtherExpiatoryPenaltyPermittedByCanon1312p2 ⟨true, true, false, true⟩ := by
++  simp [OtherExpiatoryPenaltyPermittedByCanon1312p2,
++    OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2]
++
++-- c.1312 §3 (1983): compare the emphasized purposes, without a permission predicate.
++example : PurposeEmphasizedForPenalRemedyByCanon1312p3 = .preventOffenses ∧
++    PurposeEmphasizedForPenanceByCanon1312p3 .substituteForPenalty ∧
++    PurposeEmphasizedForPenanceByCanon1312p3 .increasePenalty ∧
++    ¬ PurposeEmphasizedForPenanceByCanon1312p3 .preventOffenses := by
++  simp [PurposeEmphasizedForPenalRemedyByCanon1312p3,
++    PurposeEmphasizedForPenanceByCanon1312p3]
++
++-- c.1312 §3 (2021): emphasis and revised explicit citations.
++example : PurposeEmphasizedForPenalRemedyByCanon1312p3 = .preventOffenses := rfl
++example : PurposeEmphasizedForPenanceByCanon1312p3 .substituteForPenalty ∧
++    PurposeEmphasizedForPenanceByCanon1312p3 .increasePenalty := by
++  simp [PurposeEmphasizedForPenanceByCanon1312p3]
++example : RemedyAndPenanceReferenceByCanon1312p3 1339 ∧
++    RemedyAndPenanceReferenceByCanon1312p3 1340 ∧
++    ¬ RemedyAndPenanceReferenceByCanon1312p3 1338 ∧
++    ¬ RemedyAndPenanceReferenceByCanon1312p3 1341 := by
++  simp [RemedyAndPenanceReferenceByCanon1312p3]
++
++-- c.1313 §1 (1983): temporal and comparison boundaries, arbitrary version IDs.
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .earlierMoreFavorable⟩ = some a := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .laterMoreFavorable⟩ = some b := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .equallyFavorable⟩ = none := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .unreviewed⟩ = none := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, false, .laterMoreFavorable⟩ = none := rfl
++
++-- c.1313 §1 (2021): strict comparison only after change following commission.
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .laterMoreFavorable⟩ = some b := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .earlierMoreFavorable⟩ = some a := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, false, .earlierMoreFavorable⟩ = none := rfl
++example (a b : CanonLaw.Ontology.VersionId) :
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .unreviewed⟩ = none ∧
++    ApplicablePenalLawByCanon1313p1 ⟨a, b, true, .equallyFavorable⟩ = none :=
++  ⟨rfl, rfl⟩
++
++-- c.1313 §2 (1983): each abolition route works at the effective instant.
++example : PenaltyCessationGroundByCanon1313p2 ⟨true, false, 10, 10⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : PenaltyCessationGroundByCanon1313p2 ⟨false, true, 10, 10⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : ¬ PenaltyCessationGroundByCanon1313p2 ⟨true, true, 10, 9⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : ¬ PenaltyCessationGroundByCanon1313p2 ⟨false, false, 10, 11⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++
++-- c.1313 §2 (2021): separate repeal routes at/after effective instant.
++example : PenaltyCessationGroundByCanon1313p2 ⟨true, false, 7, 7⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : PenaltyCessationGroundByCanon1313p2 ⟨false, true, 7, 8⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : ¬ PenaltyCessationGroundByCanon1313p2 ⟨false, true, 7, 6⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++example : ¬ PenaltyCessationGroundByCanon1313p2 ⟨false, false, 7, 7⟩ := by
++  simp [PenaltyCessationGroundByCanon1313p2]
++
++-- c.1314 (1983): automatic route does not require a declared or assumed incurrence.
++example : PenaltyIncurredByCanon1314
++    ⟨.lataeSententiae, False, True, True, False, False, False⟩ :=
++  Or.inl ⟨rfl, Or.inr True.intro, True.intro⟩
++example : ¬ PenaltyIncurredByCanon1314
++    ⟨.ferendaeSententiae, False, False, True, False, False, False⟩ := by
++  intro h
++  rcases h with auto | imposed
++  · cases auto.1
++  · exact imposed.2.2.2
++example : ¬ AutomaticPenaltyRouteByCanon1314
++    ⟨.lataeSententiae, False, False, True, False, False, False⟩ := by
++  intro h
++  exact h.2.1.elim id id
++example : ¬ AutomaticPenaltyRouteByCanon1314
++    ⟨.lataeSententiae, True, False, False, False, False, False⟩ := by
++  intro h
++  exact h.2.2
++
++-- c.1314 (2021): express law or precept is enough text, when offense conditions hold.
++example : PenaltyIncurredByCanon1314
++    ⟨.lataeSententiae, True, False, True, False, False, False⟩ :=
++  Or.inl ⟨rfl, Or.inl True.intro, True.intro⟩
++example : PenaltyIncurredByCanon1314
++    ⟨.lataeSententiae, False, True, True, False, False, False⟩ :=
++  Or.inl ⟨rfl, Or.inr True.intro, True.intro⟩
++example : ¬ ImposedPenaltyRouteByCanon1314
++    ⟨.ferendaeSententiae, True, False, True, True, False, False⟩ := by
++  intro route
++  exact route.2.1 (Or.inl True.intro)
++example : PenaltyIncurredByCanon1314
++    ⟨.ferendaeSententiae, False, False, True, True, False, False⟩ :=
++  Or.inr ⟨rfl, by intro h; exact h.elim id id, True.intro, True.intro⟩
++
++-- c.1315 §1 (1983): own laws are a route, not a named second-clause target.
++example : MayEnactOriginalPenalLawByCanon1315p1 ⟨true, .ownLaw, true, true, true⟩ := by
++  simp [MayEnactOriginalPenalLawByCanon1315p1]
++example : ¬ MayReinforceOriginalNormByCanon1315p1 ⟨true, .ownLaw, true, true, true⟩ := by
++  simp [MayReinforceOriginalNormByCanon1315p1]
++example : MayReinforceOriginalNormByCanon1315p1 ⟨true, .divineLaw, true, true, true⟩ := by
++  simp [MayReinforceOriginalNormByCanon1315p1, MayEnactOriginalPenalLawByCanon1315p1]
++example : MayReinforceOriginalNormByCanon1315p1 ⟨true, .superiorEcclesiasticalLaw, true, true, true⟩ := by
++  simp [MayReinforceOriginalNormByCanon1315p1, MayEnactOriginalPenalLawByCanon1315p1]
++example : ¬ MayReinforceOriginalNormByCanon1315p1 ⟨true, .divineLaw, false, true, true⟩ := by
++  simp [MayReinforceOriginalNormByCanon1315p1]
++
++-- c.1315 §1 (2021): the local proposed divine-law route, no enacted act.
++example : MayAttachPenaltyToDivineLawByCanon1315p1 ⟨True, True, True⟩ :=
++  .withFittingPenalty True.intro True.intro True.intro
++example : ¬ MayAttachPenaltyToDivineLawByCanon1315p1 ⟨True, False, True⟩ := by
++  intro h
++  cases h with
++  | withFittingPenalty _ divine _ => exact divine
++example : ¬ MayAttachPenaltyToDivineLawByCanon1315p1 ⟨True, True, False⟩ := by
++  intro h
++  cases h with
++  | withFittingPenalty _ _ fitting => exact fitting
++
++-- c.1315 §2 (1983): delegated specification choice is not completed determination.
++example : LawSelectedModeByCanon1315
++    ⟨.original1983, .leftToPrudentJudge, False, True, True, False, True⟩ :=
++  ⟨.originalJudicial, True.intro⟩
++example : ¬ PenaltyDeterminedByCanon1315
++    ⟨.original1983, .leftToPrudentJudge, False, True, True, False, True⟩ := by
++  intro h
++  exact h.2.2.1
++example : PenaltyDeterminedByCanon1315
++    ⟨.original1983, .fixedByLaw, True, False, False, False, False⟩ := True.intro
++
++-- c.1315 §2 heading (2021): each branch retains the stated common gates.
++example (c : LowerPenalLegislatorByCanon1315p2)
++    (noConsideration : c.canon1317TakenIntoAccount = false) :
++    ¬ LowerLegislatorActAllowedByCanon1315p2 c := by
++  simp [LowerLegislatorActAllowedByCanon1315p2, noConsideration]
++example (c : LowerPenalLegislatorByCanon1315p2)
++    (notLower : c.isLowerLegislator = false) :
++    ¬ LowerLegislatorActAllowedByCanon1315p2 c := by
++  simp [LowerLegislatorActAllowedByCanon1315p2, notLower]
++
++-- c.1315 §2 item 1 (2021): reinforce higher-issued law, not only penalized law.
++example : LowerLegislatorActAllowedByCanon1315p2
++    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, true, false, false, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : ¬ LowerLegislatorActAllowedByCanon1315p2
++    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, true, false, false, false, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : ¬ LowerLegislatorActAllowedByCanon1315p2
++    ⟨.penalizeSuperiorLawWithinCompetence, true, true, true, false, true, false, false, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : ¬ LowerLegislatorActAllowedByCanon1315p2
++    ⟨.penalizeSuperiorLawWithinCompetence, true, true, false, true, true, false, false, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++
++-- c.1315 §2 item 2 (2021): existing universal-law penalty for the offense.
++example (c : LowerPenalLegislatorByCanon1315p2)
++    (act : c.act = .addPenaltyToUniversalLaw)
++    (actor : c.isLowerLegislator = true)
++    (considered : c.canon1317TakenIntoAccount = true)
++    (existing : c.universalLawHasPenaltyForOffense = true) :
++    LowerLegislatorActAllowedByCanon1315p2 c := by
++  simp [LowerLegislatorActAllowedByCanon1315p2, act, actor, considered, existing]
++example (c : LowerPenalLegislatorByCanon1315p2)
++    (act : c.act = .addPenaltyToUniversalLaw)
++    (absent : c.universalLawHasPenaltyForOffense = false) :
++    ¬ LowerLegislatorActAllowedByCanon1315p2 c := by
++  simp [LowerLegislatorActAllowedByCanon1315p2, act, absent]
++
++-- c.1315 §2 item 3 (2021): both distinct modification routes.
++example : LowerLegislatorActAllowedByCanon1315p2
++    ⟨.determineUniversalIndeterminatePenalty, true, true, true, false, false, true, true, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : LowerLegislatorActAllowedByCanon1315p2
++    ⟨.makeUniversalFacultativePenaltyObligatory, true, true, true, false, false, true, false, true⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : ¬ LowerLegislatorActAllowedByCanon1315p2
++    ⟨.makeUniversalFacultativePenaltyObligatory, true, true, true, false, false, false, false, true⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++example : ¬ LowerLegislatorActAllowedByCanon1315p2
++    ⟨.determineUniversalIndeterminatePenalty, true, true, true, false, false, true, false, false⟩ := by
++  simp [LowerLegislatorActAllowedByCanon1315p2]
++
++-- c.1315 §3 (1983): gravest necessity distinguishes addition from replacement.
++example : ¬ MayAddPenaltyByOriginalCanon1315p3
++    ⟨true, true, true, true, false, false, true, false, true⟩ := by
++  simp [MayAddPenaltyByOriginalCanon1315p3]
++example : MayAddPenaltyByOriginalCanon1315p3
++    ⟨true, true, true, true, true, false, false, false, false⟩ := by
++  simp [MayAddPenaltyByOriginalCanon1315p3]
++example : MayReplacePenaltyByOriginalCanon1315p3
++    ⟨true, true, true, false, false, false, true, false, true⟩ := by
++  simp [MayReplacePenaltyByOriginalCanon1315p3]
++example : ¬ MayReplacePenaltyByOriginalCanon1315p3
++    ⟨true, true, true, false, true, false, false, true, true⟩ := by
++  simp [MayReplacePenaltyByOriginalCanon1315p3]
++
++-- c.1315 §3 (2021): both routes, prudence separate from actual determination.
++example : LawSelectedModeByCanon1315
++    ⟨.revised2021, .leftToPrudentJudge, False, True, True, False, True⟩ :=
++  ⟨.revisedJudicial, True.intro⟩
++example : ¬ PenaltyDeterminedByCanon1315
++    ⟨.revised2021, .leftToPrudentJudge, False, True, True, True, False⟩ := by
++  intro h
++  exact h.2.2.2
++example : PenaltyDeterminedByCanon1315
++    ⟨.revised2021, .leftToPrudentJudge, False, True, True, True, True⟩ :=
++  ⟨True.intro, True.intro, True.intro, True.intro⟩
++example : PenaltyDeterminedByCanon1315
++    ⟨.revised2021, .fixedByLaw, True, False, False, False, False⟩ := True.intro
++
++-- c.1316 (1983): feasible planned local laws versus missing plan.
++example : UniformityCareRequiredByCanon1316 ⟨.original1983, True, True, True, True⟩ :=
++  .original rfl True.intro True.intro True.intro True.intro
++example : ¬ UniformityCareRequiredByCanon1316 ⟨.original1983, True, True, True, False⟩ := by
++  intro req
++  exact canon1316_original_requires_planned_penal_legislation _ rfl req
++
++-- c.1316 (2021): no original planned-legislation prerequisite.
++example : UniformityCareRequiredByCanon1316 ⟨.revised2021, True, True, True, False⟩ :=
++  .revised rfl True.intro True.intro True.intro
++example : ¬ UniformityCareRequiredByCanon1316 ⟨.revised2021, True, True, False, True⟩ :=
++  canon1316_impossibility_blocks_this_uniformity_duty _ id
++
++-- c.1317 (1983): particular-law bar cannot be displaced by necessity.
++example : OriginalPenaltyLegislationPermittedByCanon1317 ⟨true, true, false⟩ :=
++  .necessaryWithoutForbiddenDismissal rfl (Or.inr rfl)
++example : ¬ OriginalPenaltyLegislationPermittedByCanon1317 ⟨true, true, true⟩ :=
++  canon1317_1983_particular_law_cannot_establish_clerical_dismissal _ rfl rfl
++example : ¬ OriginalPenaltyLegislationPermittedByCanon1317 ⟨false, false, false⟩ :=
++  canon1317_1983_unnecessary_penalty_cannot_be_established _ rfl
++
++-- c.1317 (2021): actor bar and independent necessity.
++example : ¬ PenalLegislationPermittedByCanon1317 ⟨true, true, true⟩ := by
++  simp [PenalLegislationPermittedByCanon1317]
++example : PenalLegislationPermittedByCanon1317 ⟨true, true, false⟩ := by
++  simp [PenalLegislationPermittedByCanon1317]
++example : ¬ PenalLegislationPermittedByCanon1317 ⟨false, false, false⟩ := by
++  simp [PenalLegislationPermittedByCanon1317]
++
++-- c.1318 (1983): alternative grounds, cumulative censure filter.
++example : PassesOriginalCanon1318Filters ⟨true, true, true, false, false, false, false⟩ := by
++  simp [PassesOriginalCanon1318Filters, PassesOriginalCanon1318AutomaticFilter, PassesOriginalCanon1318CensureFilter]
++example : PassesOriginalCanon1318Filters ⟨true, true, false, true, false, false, false⟩ := by
++  simp [PassesOriginalCanon1318Filters, PassesOriginalCanon1318AutomaticFilter, PassesOriginalCanon1318CensureFilter]
++example : ¬ PassesOriginalCanon1318Filters ⟨true, true, true, false, true, false, true⟩ := by
++  simp [PassesOriginalCanon1318Filters, PassesOriginalCanon1318AutomaticFilter, PassesOriginalCanon1318CensureFilter]
++example : ¬ PassesOriginalCanon1318Filters ⟨true, true, false, false, false, true, true⟩ := by
++  simp [PassesOriginalCanon1318Filters, PassesOriginalCanon1318AutomaticFilter, PassesOriginalCanon1318CensureFilter]
++
++-- c.1318 (2021): exceptional intentional offense and cumulative censure restriction.
++example : PassesRevisedCanon1318Filters
++    ⟨true, true, true, false, true, false, false, false⟩ := by
++  simp [PassesRevisedCanon1318Filters, PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
++example : ¬ PassesRevisedCanon1318Filters
++    ⟨true, false, true, true, true, false, true, true⟩ := by
++  simp [PassesRevisedCanon1318Filters, PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
++example : ¬ PassesRevisedCanon1318Filters
++    ⟨true, true, true, true, false, true, true, false⟩ := by
++  simp [PassesRevisedCanon1318Filters, PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
++example : PassesRevisedCanon1318Filters
++    ⟨true, true, true, true, false, true, true, true⟩ := by
++  simp [PassesRevisedCanon1318Filters, PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
++
++-- c.1319 §1 (1983): all three authority/penalty gates for proposed threat.
++example (c : Canon1319OriginalPreceptCase)
++    (competence : c.externalForumPreceptCompetence = true)
++    (determinate : c.penaltyDeterminate = true)
++    (notPerpetual : c.penaltyPerpetualExpiatory = false) :
++    OriginalPreceptThreatPermittedByCanon1319p1 c :=
++  ⟨competence, determinate, notPerpetual⟩
++example (c : Canon1319OriginalPreceptCase)
++    (outside : c.externalForumPreceptCompetence = false) :
++    ¬ OriginalPreceptThreatPermittedByCanon1319p1 c := by
++  simp [OriginalPreceptThreatPermittedByCanon1319p1, outside]
++
++-- c.1319 §1 (2021): explicit conformity and inclusive cited range.
++example (c : PenalPreceptByCanon1319)
++    (nonconforming : c.preceptConformsToCanons48Through58 = false) :
++    ¬ PenalPreceptAllowedByCanon1319p1 c := by
++  simp [PenalPreceptAllowedByCanon1319p1, nonconforming]
++example : PreceptGovernanceReferenceByCanon1319p1 48 ∧
++    PreceptGovernanceReferenceByCanon1319p1 58 ∧
++    ¬ PreceptGovernanceReferenceByCanon1319p1 47 ∧
++    ¬ PreceptGovernanceReferenceByCanon1319p1 59 := by
++  simp [PreceptGovernanceReferenceByCanon1319p1]
++
++-- c.1319 §2 (1983): mature consideration necessary and particular-law restriction retained.
++example (c : Canon1319OriginalPreceptCase) (notConsidered : c.matureConsideration = false) :
++    ¬ OriginalPreceptIssueConditionsByCanon1319p2 c := by
++  simp [OriginalPreceptIssueConditionsByCanon1319p2, notConsidered]
++example (c : Canon1319OriginalPreceptCase) (h : OriginalPreceptIssueConditionsByCanon1319p2 c) :
++    PassesOriginalCanon1318Filters c.proposedPenalty := h.2.2.2.2
++
++-- c.1319 §2 (2021): mature consideration required, referenced local filters conditional.
++example : PenalPreceptAllowedByCanon1319p2
++    ⟨true, true, true, false, true, ⟨true, true, false⟩,
++      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
++  simp [PenalPreceptAllowedByCanon1319p2, PenalPreceptAllowedByCanon1319p1,
++    PenalLegislationPermittedByCanon1317, PassesRevisedCanon1318Filters,
++    PassesRevisedCanon1318AutomaticFilter, PassesRevisedCanon1318CensureFilter]
++example : ¬ PenalPreceptAllowedByCanon1319p2
++    ⟨true, true, true, false, false, ⟨true, true, false⟩,
++      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
++  simp [PenalPreceptAllowedByCanon1319p2]
++example : ¬ PenalPreceptAllowedByCanon1319p2
++    ⟨true, true, true, false, true, ⟨true, true, true⟩,
++      ⟨false, false, false, false, false, false, false, false⟩⟩ := by
++  simp [PenalPreceptAllowedByCanon1319p2, PenalLegislationPermittedByCanon1317]
++example : ¬ PenalPreceptAllowedByCanon1319p2
++    ⟨true, true, true, false, true, ⟨true, true, false⟩,
++      ⟨false, false, false, false, false, true, false, true⟩⟩ := by
++  simp [PenalPreceptAllowedByCanon1319p2, PassesRevisedCanon1318Filters,
++    PassesRevisedCanon1318CensureFilter]
++
++-- c.1320 (1983): this matter's subjection, no actual sanction premise.
++example : LocalOrdinaryMayImposePenaltyByCanon1320 ⟨true⟩ := rfl
++example : ¬ LocalOrdinaryMayImposePenaltyByCanon1320 ⟨false⟩ := by
++  simp [LocalOrdinaryMayImposePenaltyByCanon1320]
++
++-- c.1320 (2021): authority follows matter-specific subjection only.
++example (c : ReligiousPenalCompetenceByCanon1320)
++    (subject : c.religiousPersonSubjectToLocalOrdinaryInThisMatter = true) :
++    LocalOrdinaryMayImposePenaltyByCanon1320 c := subject
++example (c : ReligiousPenalCompetenceByCanon1320)
++    (notSubject : c.religiousPersonSubjectToLocalOrdinaryInThisMatter = false) :
++    ¬ LocalOrdinaryMayImposePenaltyByCanon1320 c :=
++  canon1320_no_subjection_no_local_ordinary_penal_competence c notSubject
++
++-- c.1321 §1 (1983): no proof/grave imputability blocks the modeled local gate.
++example (c : OffenseAssessment) (noProof : ¬ c.evidenceEstablishesExternalViolation) :
++    ¬ PunishableByOriginalCanon1321p1 c := by
++  intro h
++  exact noProof h.1.2.2
++example (c : OffenseAssessment) (noGrave : ¬ c.graveImputabilityEstablished) :
++    ¬ PunishableByOriginalCanon1321p1 c := by
++  intro h
++  exact noGrave h.2.1
++
++-- c.1321 §1 (2021): proof threshold changes presumption, not penalty.
++example : InnocenceStatusByCanon1321p1 false = .presumedInnocent := rfl
++example : InnocenceStatusByCanon1321p1 true = .presumptionRebuttedByProof := rfl
++
++-- c.1321 §2 (1983): distinct deliberate and special omission routes.
++example : BoundByOriginalCanon1321p2 ⟨true, true, false, false⟩ := by
++  simp [BoundByOriginalCanon1321p2, BoundByPenaltyByCanon1321p3]
++example : ¬ BoundByOriginalCanon1321p2 ⟨true, false, true, false⟩ := by
++  simp [BoundByOriginalCanon1321p2, BoundByPenaltyByCanon1321p3]
++example : BoundByOriginalCanon1321p2 ⟨true, false, true, true⟩ := by
++  simp [BoundByOriginalCanon1321p2, BoundByPenaltyByCanon1321p3]
++example : ¬ BoundByOriginalCanon1321p2 ⟨false, true, false, false⟩ := by
++  simp [BoundByOriginalCanon1321p2, BoundByPenaltyByCanon1321p3]
++
++-- c.1321 §2 (2021): external violation alone cannot establish local threshold.
++example (c : OffenseAssessment) (noProof : ¬ c.evidenceEstablishesExternalViolation) :
++    ¬ PunishableByCanon1321p2 c := by
++  intro h
++  exact noProof h.1.2.2
++example (c : OffenseAssessment) (noGrave : ¬ c.graveImputabilityEstablished) :
++    ¬ PunishableByCanon1321p2 c := by
++  intro h
++  exact noGrave h.2.1
++
++-- c.1321 §3 (1983): presumption requires established violation, can be rebutted.
++example (c : OffenseAssessment) (v : ExternalViolationEstablishedByCanon1321 c)
++    (noContrary : ¬ c.contraryEvidenceRebuttingImputability) :
++    OriginalCanon1321p3Presumption c := ⟨v, noContrary⟩
++example (c : OffenseAssessment) (contrary : c.contraryEvidenceRebuttingImputability) :
++    ¬ OriginalCanon1321p3Presumption c := by
++  intro h
++  exact h.2 contrary
++example (c : OffenseAssessment) (notViolation : ¬ ExternalViolationEstablishedByCanon1321 c) :
++    ¬ OriginalCanon1321p3Presumption c := by
++  intro h
++  exact notViolation h.1
++
++-- c.1321 §3 (2021): special exception does not create liability alone.
++example : ¬ BoundByPenaltyByCanon1321p3 ⟨true, false, false, true⟩ := by
++  simp [BoundByPenaltyByCanon1321p3]
++example : BoundByPenaltyByCanon1321p3 ⟨true, true, false, false⟩ := by
++  simp [BoundByPenaltyByCanon1321p3]
++example : BoundByPenaltyByCanon1321p3 ⟨true, false, true, true⟩ := by
++  simp [BoundByPenaltyByCanon1321p3]
++example : ¬ BoundByPenaltyByCanon1321p3 ⟨true, false, true, false⟩ := by
++  simp [BoundByPenaltyByCanon1321p3]
++
++-- c.1321 §4 (2021): status boundary independent of actual guilt.
++example : ImputabilityStatusByCanon1321p4 false false = .notPresumed := rfl
++example : ImputabilityStatusByCanon1321p4 true true = .presumptionRebutted := rfl
++example : ImputabilityStatusByCanon1321p4 true false = .presumedFromExternalViolation := rfl
++example (c : OffenseAssessment) (contrary : c.contraryEvidenceRebuttingImputability) :
++    ¬ ImputabilityPresumedByCanon1321p4 c := by
++  intro h
++  exact h.2 contrary
++
++-- c.1322 (1983): apparent sanity cannot negate habitual lack of reason.
++example : HabitualIncapacityGroundByCanon1322 ⟨true, true⟩ := rfl
++example : HabitualIncapacityGroundByCanon1322 ⟨true, false⟩ := rfl
++example : ¬ PassesHabitualCapacityGateByCanon1322 ⟨true, true⟩ := by
++  simp [PassesHabitualCapacityGateByCanon1322, HabitualIncapacityGroundByCanon1322]
++example : PassesHabitualCapacityGateByCanon1322 ⟨false, true⟩ := by
++  simp [PassesHabitualCapacityGateByCanon1322, HabitualIncapacityGroundByCanon1322]
++
++-- c.1322 (2021): both appearances preserve the ground, absence only passes this gate.
++example : HabitualIncapacityGroundByCanon1322 ⟨true, true⟩ := rfl
++example : ¬ PassesHabitualCapacityGateByCanon1322 ⟨true, false⟩ := by
++  simp [PassesHabitualCapacityGateByCanon1322, HabitualIncapacityGroundByCanon1322]
++example : PassesHabitualCapacityGateByCanon1322 ⟨false, false⟩ := by
++  simp [PassesHabitualCapacityGateByCanon1322, HabitualIncapacityGroundByCanon1322]
++
++-- c.1323 heading (1983): any individual ground is enough to exclude local gate.
++example (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
++    (age : ExemptFromPenaltyByCanon1323 g.age) :
++    ¬ PunishableAfterOriginalCanon1323Review a g := by
++  intro h
++  exact h.2 (Or.inl age)
++example (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
++    (ignorance : IgnoranceExemptionByCanon1323i2 g.ignorance) :
++    ¬ PunishableAfterOriginalCanon1323Review a g := by
++  intro h
++  exact h.2 (Or.inr (Or.inl ignorance))
++
++end ComprehensiveSemantic.Worker3
+diff --git a/review/stage4/book6-coverage.json b/review/stage4/book6-coverage.json
+index 17aa461..96a4e75 100644
+--- a/review/stage4/book6-coverage.json
++++ b/review/stage4/book6-coverage.json
+@@ -42,12 +42,12 @@
+     "historical_direct_version_specific_witnesses": 190,
+     "historical_agent_visually_collated_witnesses": 195,
+     "source_linked_clause_models": 462,
+-    "substantive_mapped_theorems": 573,
++    "substantive_mapped_theorems": 585,
+     "assumed_rule_mapped_theorems": 0,
+     "assumed_consequence_mapped_theorems": 0,
+     "external_judgment_premise_theorems": 4,
+     "coverage_rate": 1.0,
+-    "penal_law_theorem_declarations": 736
++    "penal_law_theorem_declarations": 760
+   },
+   "source_certification": {
+     "pinned_hashes_and_available_spans_verified": true,
+@@ -415,16 +415,23 @@
+       "lean_declarations": [
+         "OtherExpiatoryPenaltyByCanon1312p2",
+         "OtherExpiatoryPenaltyPermittedByCanon1312p2",
++        "OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2",
+         "canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+-        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++        "canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment",
++        "canon1312p2_1983_nonfaithful_target_outside_constitution_conditions"
+       ],
+       "proved_theorem_declarations": [
+         "canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+-        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++        "canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment",
++        "canon1312p2_1983_nonfaithful_target_outside_constitution_conditions"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+-        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++        "canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment",
++        "canon1312p2_1983_nonfaithful_target_outside_constitution_conditions"
+       ],
+       "blocker": null,
+       "historical_direct_proof": {
+@@ -435,7 +442,9 @@
+         "law_in_force_certified": false,
+         "selected_substantive_theorems": [
+           "canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+-          "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++          "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++          "canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment",
++          "canon1312p2_1983_nonfaithful_target_outside_constitution_conditions"
+         ]
+       }
+     },
+@@ -479,14 +488,15 @@
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+         "PenalMeasurePurposeByCanon1312p3",
+-        "PenanceMayServeByCanon1312p3",
+-        "canon1312p3_1983_remedy_and_penance_purposes_separate"
++        "PurposeEmphasizedForPenalRemedyByCanon1312p3",
++        "PurposeEmphasizedForPenanceByCanon1312p3",
++        "canon1312p3_1983_remedy_and_penance_emphasized_purposes"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1312p3_1983_remedy_and_penance_purposes_separate"
++        "canon1312p3_1983_remedy_and_penance_emphasized_purposes"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1312p3_1983_remedy_and_penance_purposes_separate"
++        "canon1312p3_1983_remedy_and_penance_emphasized_purposes"
+       ],
+       "blocker": null,
+       "historical_direct_proof": {
+@@ -496,7 +506,7 @@
+         "contextual_legal_review_complete": false,
+         "law_in_force_certified": false,
+         "selected_substantive_theorems": [
+-          "canon1312p3_1983_remedy_and_penance_purposes_separate"
++          "canon1312p3_1983_remedy_and_penance_emphasized_purposes"
+         ]
+       }
+     },
+@@ -539,18 +549,28 @@
+       "source_linked_clause_model": true,
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
++        "LexMitiorFavorability",
+         "LexMitiorAssessment",
+         "ApplicablePenalLawByCanon1313p1",
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "proved_theorem_declarations": [
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "blocker": null,
+       "historical_proof_reuse": {
+@@ -560,7 +580,10 @@
+         "law_in_force_certified": false,
+         "selected_substantive_theorems": [
+           "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-          "canon1313p1_does_not_select_later_law_without_favorability_finding"
++          "canon1313p1_does_not_select_later_law_without_favorability_finding",
++          "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++          "canon1313p1_equal_favorability_has_no_strict_choice",
++          "canon1313p1_no_change_after_offense_has_no_selection"
+         ]
+       }
+     },
+@@ -603,14 +626,24 @@
+       "source_linked_clause_model": true,
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+-        "PenaltyContinuesAfterChangeByCanon1313p2",
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "Canon1313p2AbolitionCase",
++        "PenaltyCessationGroundByCanon1313p2",
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "blocker": null,
+       "historical_proof_reuse": {
+@@ -619,7 +652,10 @@
+         "contextual_legal_review_complete": false,
+         "law_in_force_certified": false,
+         "selected_substantive_theorems": [
+-          "canon1313p2_abolition_ends_penalty_continuation"
++          "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++          "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++          "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++          "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+         ]
+       }
+     },
+@@ -664,19 +700,29 @@
+       "lean_declarations": [
+         "OriginalPenaltyModeByCanon1314",
+         "PenaltyDisposition",
++        "ExpressAutomaticTextByCanon1314",
++        "AutomaticPenaltyRouteByCanon1314",
++        "ImposedPenaltyRouteByCanon1314",
++        "PenaltyIncurredByCanon1314",
+         "canon1314_1983_express_text_selects_automatic_mode",
+         "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+-        "canon1314_1983_imposed_mode_requires_imposition"
++        "canon1314_1983_imposed_mode_requires_imposition",
++        "canon1314_1983_automatic_incurrence_from_offense_and_express_text",
++        "canon1314_1983_missing_imposition_blocks_ordinary_incurrence"
+       ],
+       "proved_theorem_declarations": [
+         "canon1314_1983_express_text_selects_automatic_mode",
+         "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+-        "canon1314_1983_imposed_mode_requires_imposition"
++        "canon1314_1983_imposed_mode_requires_imposition",
++        "canon1314_1983_automatic_incurrence_from_offense_and_express_text",
++        "canon1314_1983_missing_imposition_blocks_ordinary_incurrence"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1314_1983_express_text_selects_automatic_mode",
+         "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+-        "canon1314_1983_imposed_mode_requires_imposition"
++        "canon1314_1983_imposed_mode_requires_imposition",
++        "canon1314_1983_automatic_incurrence_from_offense_and_express_text",
++        "canon1314_1983_missing_imposition_blocks_ordinary_incurrence"
+       ],
+       "blocker": null,
+       "historical_direct_proof": {
+@@ -688,7 +734,9 @@
+         "selected_substantive_theorems": [
+           "canon1314_1983_express_text_selects_automatic_mode",
+           "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+-          "canon1314_1983_imposed_mode_requires_imposition"
++          "canon1314_1983_imposed_mode_requires_imposition",
++          "canon1314_1983_automatic_incurrence_from_offense_and_express_text",
++          "canon1314_1983_missing_imposition_blocks_ordinary_incurrence"
+         ]
+       }
+     },
+@@ -737,16 +785,19 @@
+         "MayReinforceOriginalNormByCanon1315p1",
+         "canon1315p1_1983_legislator_may_enact_within_competence",
+         "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
++        "canon1315p1_1983_own_law_is_not_a_named_reinforcement_target",
+         "canon1315p1_1983_no_competence_blocks_this_penal_power"
+       ],
+       "proved_theorem_declarations": [
+         "canon1315p1_1983_legislator_may_enact_within_competence",
+         "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
++        "canon1315p1_1983_own_law_is_not_a_named_reinforcement_target",
+         "canon1315p1_1983_no_competence_blocks_this_penal_power"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1315p1_1983_legislator_may_enact_within_competence",
+         "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
++        "canon1315p1_1983_own_law_is_not_a_named_reinforcement_target",
+         "canon1315p1_1983_no_competence_blocks_this_penal_power"
+       ],
+       "blocker": null,
+@@ -759,6 +810,7 @@
+         "selected_substantive_theorems": [
+           "canon1315p1_1983_legislator_may_enact_within_competence",
+           "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
++          "canon1315p1_1983_own_law_is_not_a_named_reinforcement_target",
+           "canon1315p1_1983_no_competence_blocks_this_penal_power"
+         ]
+       }
+@@ -1557,15 +1609,18 @@
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+         "HabitualCapacityByCanon1322",
+-        "CapableOfDelictByCanon1322",
+-        "PunishableAfterCapacityReviewByCanon1322",
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "HabitualIncapacityGroundByCanon1322",
++        "PassesHabitualCapacityGateByCanon1322",
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "blocker": null,
+       "historical_proof_reuse": {
+@@ -1574,7 +1629,8 @@
+         "contextual_legal_review_complete": false,
+         "law_in_force_certified": false,
+         "selected_substantive_theorems": [
+-          "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++          "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++          "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+         ]
+       }
+     },
+@@ -13154,10 +13210,13 @@
+         "CensureKind",
+         "PrincipalPenalClassByCanon1312p1",
+         "PrincipalClassOfSanctionByCanon1312p1",
+-        "canon1312p1i1_censures_are_the_medicinal_penalty_class"
++        "canon1312p1i1_censures_are_the_medicinal_penalty_class",
++        "CensureReferenceByCanon1312p1i1",
++        "canon1312p1i1_censure_references"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1312p1i1_censures_are_the_medicinal_penalty_class"
++        "canon1312p1i1_censures_are_the_medicinal_penalty_class",
++        "canon1312p1i1_censure_references"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1312p1i1_censures_are_the_medicinal_penalty_class"
+@@ -13221,10 +13280,13 @@
+         "SanctionKind",
+         "PrincipalPenalClassByCanon1312p1",
+         "PrincipalClassOfSanctionByCanon1312p1",
+-        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
++        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class",
++        "ExpiatoryReferenceByCanon1312p1i2",
++        "canon1312p1i2_expiatory_reference"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
++        "canon1312p1i2_expiatory_penalties_are_the_other_principal_class",
++        "canon1312p1i2_expiatory_reference"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1312p1i2_expiatory_penalties_are_the_other_principal_class"
+@@ -13287,10 +13349,13 @@
+       "lean_declarations": [
+         "OtherExpiatoryPenaltyByCanon1312p2",
+         "OtherExpiatoryPenaltyPermittedByCanon1312p2",
+-        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++        "OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2",
++        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++        "canon1312p2_constitution_conditions_do_not_require_prior_enactment"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
++        "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++        "canon1312p2_constitution_conditions_do_not_require_prior_enactment"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"
+@@ -13352,15 +13417,18 @@
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+         "PenalMeasurePurposeByCanon1312p3",
+-        "PurposeOfPenalRemedyByCanon1312p3",
+-        "PenanceMayServeByCanon1312p3",
+-        "canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase"
++        "PurposeEmphasizedForPenalRemedyByCanon1312p3",
++        "PurposeEmphasizedForPenanceByCanon1312p3",
++        "canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes",
++        "RemedyAndPenanceReferenceByCanon1312p3",
++        "canon1312p3_remedy_and_penance_references"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase"
++        "canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes",
++        "canon1312p3_remedy_and_penance_references"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase"
++        "canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes"
+       ],
+       "assumed_rule_theorem_declarations": [],
+       "assumed_consequence_theorem_declarations": [],
+@@ -13418,18 +13486,28 @@
+       "source_linked_clause_model": true,
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
++        "LexMitiorFavorability",
+         "LexMitiorAssessment",
+         "ApplicablePenalLawByCanon1313p1",
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "proved_theorem_declarations": [
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-        "canon1313p1_does_not_select_later_law_without_favorability_finding"
++        "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++        "canon1313p1_does_not_select_later_law_without_favorability_finding",
++        "canon1313p1_equal_favorability_has_no_strict_choice",
++        "canon1313p1_no_change_after_offense_has_no_selection"
+       ],
+       "assumed_rule_theorem_declarations": [],
+       "assumed_consequence_theorem_declarations": [],
+@@ -13487,14 +13565,24 @@
+       "source_linked_clause_model": true,
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+-        "PenaltyContinuesAfterChangeByCanon1313p2",
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "Canon1313p2AbolitionCase",
++        "PenaltyCessationGroundByCanon1313p2",
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1313p2_abolition_ends_penalty_continuation"
++        "canon1313p2_abolition_of_law_gives_cessation_at_effective_instant",
++        "canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant",
++        "canon1313p2_before_effective_instant_no_cessation_ground_from_change",
++        "canon1313p2_without_either_abolition_no_cessation_ground_from_change"
+       ],
+       "assumed_rule_theorem_declarations": [],
+       "assumed_consequence_theorem_declarations": [],
+@@ -13555,18 +13643,23 @@
+         "PenaltyMode",
+         "PenaltyModeByCanon1314",
+         "PenaltyDisposition",
++        "ExpressAutomaticTextByCanon1314",
+         "AutomaticPenaltyRouteByCanon1314",
+         "ImposedPenaltyRouteByCanon1314",
+         "PenaltyIncurredByCanon1314",
+         "automaticallyIncurredUndeclaredPenalty",
+         "canon1314_automatic_mode_requires_express_text",
+         "canon1314_ordinary_mode_waits_for_imposition",
+-        "canon1314_automatic_incurrence_and_later_declaration_are_distinct"
++        "canon1314_automatic_incurrence_and_later_declaration_are_distinct",
++        "canon1314_express_law_or_precept_and_offense_gives_automatic_incurrence",
++        "canon1314_express_automatic_text_cannot_use_ordinary_route"
+       ],
+       "proved_theorem_declarations": [
+         "canon1314_automatic_mode_requires_express_text",
+         "canon1314_ordinary_mode_waits_for_imposition",
+-        "canon1314_automatic_incurrence_and_later_declaration_are_distinct"
++        "canon1314_automatic_incurrence_and_later_declaration_are_distinct",
++        "canon1314_express_law_or_precept_and_offense_gives_automatic_incurrence",
++        "canon1314_express_automatic_text_cannot_use_ordinary_route"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1314_automatic_mode_requires_express_text",
+@@ -13704,16 +13797,22 @@
+         "LowerPenalLegislativeActByCanon1315p2",
+         "LowerPenalLegislatorByCanon1315p2",
+         "LowerLegislatorActAllowedByCanon1315p2",
++        "canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration",
+         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+         "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+         "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
+-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
++        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
++        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
++        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+       ],
+       "proved_theorem_declarations": [
++        "canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration",
+         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+         "canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense",
+         "canon1315p2i2_no_universal_penalty_no_lower_added_penalty",
+-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
++        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
++        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
++        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
+@@ -13779,10 +13878,12 @@
+         "LowerPenalLegislativeActByCanon1315p2",
+         "LowerPenalLegislatorByCanon1315p2",
+         "LowerLegislatorActAllowedByCanon1315p2",
+-        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence"
++        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
++        "canon1315p2i1_power_to_reinforce_superior_law_requires_congruent_penalty"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence"
++        "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence",
++        "canon1315p2i1_power_to_reinforce_superior_law_requires_congruent_penalty"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence"
+@@ -13913,10 +14014,14 @@
+       "lean_declarations": [
+         "LowerPenalLegislatorByCanon1315p2",
+         "LowerLegislatorActAllowedByCanon1315p2",
+-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
++        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
++        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
++        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
++        "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate",
++        "canon1315p2i3_make_obligatory_requires_facultative_universal_penalty",
++        "canon1315p2i3_determination_requires_indeterminate_universal_penalty"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate"
+@@ -14198,18 +14303,19 @@
+       "source_linked_clause_model": true,
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+-        "AutomaticPenaltyLegislationByCanon1318",
+-        "LataePenaltyCreationPermittedByCanon1318",
+-        "CensureCreationPermittedByCanon1318",
+-        "canon1318_automatic_penalty_requires_particularly_malicious_offense",
++        "Canon1318RevisedLegislationCase",
++        "PassesRevisedCanon1318AutomaticFilter",
++        "PassesRevisedCanon1318CensureFilter",
++        "PassesRevisedCanon1318Filters",
++        "canon1318_automatic_penalty_requires_singular_intentional_offense",
+         "canon1318_censure_requires_maximum_moderation_and_special_gravity"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1318_automatic_penalty_requires_particularly_malicious_offense",
++        "canon1318_automatic_penalty_requires_singular_intentional_offense",
+         "canon1318_censure_requires_maximum_moderation_and_special_gravity"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1318_automatic_penalty_requires_particularly_malicious_offense",
++        "canon1318_automatic_penalty_requires_singular_intentional_offense",
+         "canon1318_censure_requires_maximum_moderation_and_special_gravity"
+       ],
+       "assumed_rule_theorem_declarations": [],
+@@ -14270,11 +14376,14 @@
+       "lean_declarations": [
+         "PenalPreceptByCanon1319",
+         "PenalPreceptAllowedByCanon1319p1",
++        "PreceptGovernanceReferenceByCanon1319p1",
++        "canon1319p1_revised_precept_requires_canons48_through58_conformity",
+         "canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept",
+         "canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept",
+         "canon1319p1_lack_of_precept_competence_blocks_penal_precept"
+       ],
+       "proved_theorem_declarations": [
++        "canon1319p1_revised_precept_requires_canons48_through58_conformity",
+         "canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept",
+         "canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept",
+         "canon1319p1_lack_of_precept_competence_blocks_penal_precept"
+@@ -14342,18 +14451,20 @@
+       "lean_declarations": [
+         "PenalPreceptByCanon1319",
+         "PenalPreceptAllowedByCanon1319p2",
+-        "canon1319p2_precept_retains_necessity_and_latae_thresholds",
++        "canon1319p2_precept_requires_canon1317_and_canon1318_filters",
+         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+-        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
++        "canon1319p2_failed_canon1318_filter_blocks_penal_precept",
++        "canon1319p2_unconsidered_matter_fails_precept_conditions"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1319p2_precept_retains_necessity_and_latae_thresholds",
++        "canon1319p2_precept_requires_canon1317_and_canon1318_filters",
+         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+-        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
++        "canon1319p2_failed_canon1318_filter_blocks_penal_precept",
++        "canon1319p2_unconsidered_matter_fails_precept_conditions"
+       ],
+       "substantive_theorem_declarations": [
+         "canon1319p2_absent_canon1317_necessity_blocks_penal_precept",
+-        "canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty"
++        "canon1319p2_failed_canon1318_filter_blocks_penal_precept"
+       ],
+       "assumed_rule_theorem_declarations": [],
+       "assumed_consequence_theorem_declarations": [],
+@@ -14754,15 +14865,18 @@
+       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+       "lean_declarations": [
+         "HabitualCapacityByCanon1322",
+-        "CapableOfDelictByCanon1322",
+-        "PunishableAfterCapacityReviewByCanon1322",
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "HabitualIncapacityGroundByCanon1322",
++        "PassesHabitualCapacityGateByCanon1322",
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "proved_theorem_declarations": [
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "substantive_theorem_declarations": [
+-        "canon1322_habitual_lack_of_reason_excludes_delictual_punishability"
++        "canon1322_habitual_lack_of_reason_establishes_incapacity_ground",
++        "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"
+       ],
+       "assumed_rule_theorem_declarations": [],
+       "assumed_consequence_theorem_declarations": [],
+diff --git a/review/stage4/book6-progress.md b/review/stage4/book6-progress.md
+index b10436d..6443a38 100644
+--- a/review/stage4/book6-progress.md
++++ b/review/stage4/book6-progress.md
+@@ -20,7 +20,7 @@ Updated: 2026-12-19
+ - Original 1983 clauses with a reused local theorem: 11/201. Each reused model is guarded by exact whole-canon Latin equality with the registered 2021 witness and by an explicit theorem allowlist; independent source and contextual canonical review remain pending.
+ - Revised clauses with an exact clause-level reuse: 6. These are guarded by equality of the exact Latin clause and its hash, plus the visually collated original clause and a theorem allowlist; neighboring text and legal applicability are not inferred.
+ - Original 1983 clauses with a direct version-specific theorem mapping: 190/201. This route requires the pinned original clause hash, agent visual collation, and an explicit substantive theorem list; independent review remains pending.
+-- Substantive mapped theorem declarations: 573.
++- Substantive mapped theorem declarations: 585.
+ - Mapped theorem declarations with a supplied rule hypothesis, excluded from substantive credit: 0.
+ - Mapped theorem declarations that depend on a supplied norm or response, excluded from completion credit: 0.
+ - Historical theorem routes with explicit but externally unverified gravity/severity judgments: 4. These inputs are theorem premises; Lean does not establish the canonical classification or case facts.
+diff --git a/tools/stage4_book6_coverage.py b/tools/stage4_book6_coverage.py
+index 97db456..b535225 100644
+--- a/tools/stage4_book6_coverage.py
++++ b/tools/stage4_book6_coverage.py
+@@ -109,6 +109,7 @@ _HISTORICAL_DIRECT_BATCHES = {
+          "MayEnactOriginalPenalLawByCanon1315p1", "MayReinforceOriginalNormByCanon1315p1"],
+         ["canon1315p1_1983_legislator_may_enact_within_competence",
+          "canon1315p1_1983_each_named_norm_can_receive_congruent_penalty",
++         "canon1315p1_1983_own_law_is_not_a_named_reinforcement_target",
+          "canon1315p1_1983_no_competence_blocks_this_penal_power"]),
+     (1315, "p3"): ("91a74eca6c1ce66eb65aec9c9aa9700ebe3fcb27deb1ac5958d1d0ed62d55efc",
+         ["OriginalCanon1315p3Case", "MayAddPenaltyByOriginalCanon1315p3",
+@@ -127,17 +128,23 @@ _HISTORICAL_DIRECT_BATCHES = {
+         ["OriginalSanctionClassByCanon1312", "OriginalExpiatoryReferenceByCanon1312"],
+         ["canon1312p1i2_1983_expiatory_class_and_reference"]),
+     (1312, "p2"): ("8214d892901863c57fcdc810fdf5a6fab23b0507d2ae75e8d3be7a90fbdb2e70",
+-        ["OtherExpiatoryPenaltyByCanon1312p2", "OtherExpiatoryPenaltyPermittedByCanon1312p2"],
++        ["OtherExpiatoryPenaltyByCanon1312p2", "OtherExpiatoryPenaltyPermittedByCanon1312p2",
++         "OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2"],
+         ["canon1312p2_1983_other_expiatory_penalty_requires_law_deprivation_and_purpose",
+-         "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility"]),
++         "canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility",
++         "canon1312p2_1983_law_may_consider_eligible_other_penalty_before_enactment",
++         "canon1312p2_1983_nonfaithful_target_outside_constitution_conditions"]),
+     (1312, "p3"): ("a042ac9395a5146f4793469f34ce9691fb8e6c846f9e3a96746f9561d7fc0c99",
+-        ["PenalMeasurePurposeByCanon1312p3", "PenanceMayServeByCanon1312p3"],
+-        ["canon1312p3_1983_remedy_and_penance_purposes_separate"]),
++        ["PenalMeasurePurposeByCanon1312p3", "PurposeEmphasizedForPenalRemedyByCanon1312p3", "PurposeEmphasizedForPenanceByCanon1312p3"],
++        ["canon1312p3_1983_remedy_and_penance_emphasized_purposes"]),
+     (1314, "main"): ("7d44ac69ae2204a5d0ef2c17f65af394c2ddeaf2280ebb4c030f50472fb2e0ab",
+-        ["OriginalPenaltyModeByCanon1314", "PenaltyDisposition"],
++        ["OriginalPenaltyModeByCanon1314", "PenaltyDisposition", "ExpressAutomaticTextByCanon1314",
++         "AutomaticPenaltyRouteByCanon1314", "ImposedPenaltyRouteByCanon1314", "PenaltyIncurredByCanon1314"],
+         ["canon1314_1983_express_text_selects_automatic_mode",
+          "canon1314_1983_without_express_text_ordinary_imposed_mode_applies",
+-         "canon1314_1983_imposed_mode_requires_imposition"]),
++         "canon1314_1983_imposed_mode_requires_imposition",
++         "canon1314_1983_automatic_incurrence_from_offense_and_express_text",
++         "canon1314_1983_missing_imposition_blocks_ordinary_incurrence"]),
+     (1319, "p1"): ("6913e8e38c5f449722c75a66d9f83bf384cf79c4cb114c1906c726d967102fed",
+         ["Canon1319OriginalPreceptCase", "OriginalPreceptThreatPermittedByCanon1319p1"],
+         ["canon1319p1_1983_competent_determinate_nonperpetual_precept_route",
+@@ -737,10 +744,13 @@ REVISED_DIRECT_SOURCE_GUARDS.update({
+ # This is mathematical witness reuse, not law-in-force or contextual review.
+ HISTORICAL_REUSE_THEOREMS: dict[tuple[int, str], list[str]] = {
+     (1313, "p1"): ["canon1313p1_selects_later_law_when_reviewed_as_more_favorable",
+-                     "canon1313p1_does_not_select_later_law_without_favorability_finding"],
+-    (1313, "p2"): ["canon1313p2_abolition_ends_penalty_continuation"],
++                     "canon1313p1_does_not_select_later_law_without_favorability_finding",
++                     "canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable",
++                     "canon1313p1_equal_favorability_has_no_strict_choice",
++                     "canon1313p1_no_change_after_offense_has_no_selection"],
++    (1313, "p2"): ['canon1313p2_abolition_of_law_gives_cessation_at_effective_instant', 'canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant', 'canon1313p2_before_effective_instant_no_cessation_ground_from_change', 'canon1313p2_without_either_abolition_no_cessation_ground_from_change'],
+     (1320, "main"): ["canon1320_no_subjection_no_local_ordinary_penal_competence"],
+-    (1322, "main"): ["canon1322_habitual_lack_of_reason_excludes_delictual_punishability"],
++    (1322, "main"): ["canon1322_habitual_lack_of_reason_establishes_incapacity_ground", "canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity"],
+     (1328, "p1"): ["canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception",
+                     "canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection"],
+     (1328, "p2"): ["canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route",
+@@ -780,22 +790,22 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
+                    'canon1311p2_necessary_penalty_response_requires_law_equity_and_ends',
+                    'canon1311p2_unlawful_penalty_response_cannot_conform'],
+     (1312, 'p1'): ['SanctionKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1_medicinal_and_expiatory_classes_are_distinct', 'canon1312p1_penance_and_remedy_are_not_principal_penalty_classes'],
+-    (1312, 'p1i1'): ['CensureKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i1_censures_are_the_medicinal_penalty_class'],
+-    (1312, 'p1i2'): ['SanctionKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i2_expiatory_penalties_are_the_other_principal_class'],
+-    (1312, 'p2'): ['OtherExpiatoryPenaltyByCanon1312p2', 'OtherExpiatoryPenaltyPermittedByCanon1312p2', 'canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility'],
+-    (1312, 'p3'): ['PenalMeasurePurposeByCanon1312p3', 'PurposeOfPenalRemedyByCanon1312p3', 'PenanceMayServeByCanon1312p3', 'canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase'],
+-    (1313, 'p1'): ['LexMitiorAssessment', 'ApplicablePenalLawByCanon1313p1', 'canon1313p1_selects_later_law_when_reviewed_as_more_favorable', 'canon1313p1_does_not_select_later_law_without_favorability_finding'],
+-    (1313, 'p2'): ['PenaltyContinuesAfterChangeByCanon1313p2', 'canon1313p2_abolition_ends_penalty_continuation'],
+-    (1314, 'main'): ['PenaltyMode', 'PenaltyModeByCanon1314', 'PenaltyDisposition', 'AutomaticPenaltyRouteByCanon1314', 'ImposedPenaltyRouteByCanon1314', 'PenaltyIncurredByCanon1314', 'automaticallyIncurredUndeclaredPenalty', 'canon1314_automatic_mode_requires_express_text', 'canon1314_ordinary_mode_waits_for_imposition', 'canon1314_automatic_incurrence_and_later_declaration_are_distinct'],
++    (1312, 'p1i1'): ['CensureKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i1_censures_are_the_medicinal_penalty_class', 'CensureReferenceByCanon1312p1i1', 'canon1312p1i1_censure_references'],
++    (1312, 'p1i2'): ['SanctionKind', 'PrincipalPenalClassByCanon1312p1', 'PrincipalClassOfSanctionByCanon1312p1', 'canon1312p1i2_expiatory_penalties_are_the_other_principal_class', 'ExpiatoryReferenceByCanon1312p1i2', 'canon1312p1i2_expiatory_reference'],
++    (1312, 'p2'): ['OtherExpiatoryPenaltyByCanon1312p2', 'OtherExpiatoryPenaltyPermittedByCanon1312p2', 'OtherExpiatoryPenaltySatisfiesConstitutionConditionsByCanon1312p2', 'canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility', 'canon1312p2_constitution_conditions_do_not_require_prior_enactment'],
++    (1312, 'p3'): ['PenalMeasurePurposeByCanon1312p3', 'PurposeEmphasizedForPenalRemedyByCanon1312p3', 'PurposeEmphasizedForPenanceByCanon1312p3', 'canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes', 'RemedyAndPenanceReferenceByCanon1312p3', 'canon1312p3_remedy_and_penance_references'],
++    (1313, 'p1'): ['LexMitiorFavorability', 'LexMitiorAssessment', 'ApplicablePenalLawByCanon1313p1', 'canon1313p1_selects_later_law_when_reviewed_as_more_favorable', 'canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable', 'canon1313p1_does_not_select_later_law_without_favorability_finding', 'canon1313p1_equal_favorability_has_no_strict_choice', 'canon1313p1_no_change_after_offense_has_no_selection'],
++    (1313, 'p2'): ['Canon1313p2AbolitionCase', 'PenaltyCessationGroundByCanon1313p2', 'canon1313p2_abolition_of_law_gives_cessation_at_effective_instant', 'canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant', 'canon1313p2_before_effective_instant_no_cessation_ground_from_change', 'canon1313p2_without_either_abolition_no_cessation_ground_from_change'],
++    (1314, 'main'): ['PenaltyMode', 'PenaltyModeByCanon1314', 'PenaltyDisposition', 'ExpressAutomaticTextByCanon1314', 'AutomaticPenaltyRouteByCanon1314', 'ImposedPenaltyRouteByCanon1314', 'PenaltyIncurredByCanon1314', 'automaticallyIncurredUndeclaredPenalty', 'canon1314_automatic_mode_requires_express_text', 'canon1314_ordinary_mode_waits_for_imposition', 'canon1314_automatic_incurrence_and_later_declaration_are_distinct', 'canon1314_express_law_or_precept_and_offense_gives_automatic_incurrence', 'canon1314_express_automatic_text_cannot_use_ordinary_route'],
+     (1315, 'p1'): ['Canon1315p1RevisedDivineLawCase',
+                    'MayAttachPenaltyToDivineLawByCanon1315p1',
+                    'canon1315p1_revised_penal_legislator_may_reinforce_divine_law',
+                    'canon1315p1_revised_no_power_blocks_this_penal_legislation',
+                    'canon1315p1_revised_unsuitable_penalty_is_not_authorized_here'],
+-    (1315, 'p2'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence', 'canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense', 'canon1315p2i2_no_universal_penalty_no_lower_added_penalty', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate'],
+-    (1315, 'p2i1'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence'],
++    (1315, 'p2'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2_all_items_require_lower_legislator_and_canon1317_consideration', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence', 'canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense', 'canon1315p2i2_no_universal_penalty_no_lower_added_penalty', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate', 'canon1315p2i3_make_obligatory_requires_facultative_universal_penalty', 'canon1315p2i3_determination_requires_indeterminate_universal_penalty'],
++    (1315, 'p2i1'): ['LowerPenalLegislativeActByCanon1315p2', 'LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i1_inferior_legislator_cannot_exceed_territorial_or_personal_competence', 'canon1315p2i1_power_to_reinforce_superior_law_requires_congruent_penalty'],
+     (1315, 'p2i2'): ['LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i2_lower_legislator_adds_penalty_only_to_universal_offense', 'canon1315p2i2_no_universal_penalty_no_lower_added_penalty'],
+-    (1315, 'p2i3'): ['LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate'],
++    (1315, 'p2i3'): ['LowerPenalLegislatorByCanon1315p2', 'LowerLegislatorActAllowedByCanon1315p2', 'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate', 'canon1315p2i3_make_obligatory_requires_facultative_universal_penalty', 'canon1315p2i3_determination_requires_indeterminate_universal_penalty'],
+     (1315, 'p3'): CANON1315_DETERMINATION_MODEL +
+                    ['canon1315p3_2021_law_has_both_specification_choices'],
+     (1316, 'main'): ['Canon1316TextVersion', 'Canon1316UniformityCase',
+@@ -803,15 +813,15 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
+                      'canon1316_revised_bishop_with_possible_local_uniformity_has_duty',
+                      'canon1316_impossibility_blocks_this_uniformity_duty'],
+     (1317, 'main'): ['PenalLegislationByCanon1317', 'PenalLegislationPermittedByCanon1317', 'canon1317_inferior_legislator_cannot_establish_clerical_dismissal'],
+-    (1318, 'main'): ['AutomaticPenaltyLegislationByCanon1318', 'LataePenaltyCreationPermittedByCanon1318', 'CensureCreationPermittedByCanon1318', 'canon1318_automatic_penalty_requires_particularly_malicious_offense', 'canon1318_censure_requires_maximum_moderation_and_special_gravity'],
+-    (1319, 'p1'): ['PenalPreceptByCanon1319', 'PenalPreceptAllowedByCanon1319p1', 'canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept', 'canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept', 'canon1319p1_lack_of_precept_competence_blocks_penal_precept'],
+-    (1319, 'p2'): ['PenalPreceptByCanon1319', 'PenalPreceptAllowedByCanon1319p2', 'canon1319p2_precept_retains_necessity_and_latae_thresholds', 'canon1319p2_absent_canon1317_necessity_blocks_penal_precept', 'canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty'],
++    (1318, 'main'): ['Canon1318RevisedLegislationCase', 'PassesRevisedCanon1318AutomaticFilter', 'PassesRevisedCanon1318CensureFilter', 'PassesRevisedCanon1318Filters', 'canon1318_automatic_penalty_requires_singular_intentional_offense', 'canon1318_censure_requires_maximum_moderation_and_special_gravity'],
++    (1319, 'p1'): ['PenalPreceptByCanon1319', 'PenalPreceptAllowedByCanon1319p1', 'PreceptGovernanceReferenceByCanon1319p1', 'canon1319p1_revised_precept_requires_canons48_through58_conformity', 'canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept', 'canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept', 'canon1319p1_lack_of_precept_competence_blocks_penal_precept'],
++    (1319, 'p2'): ['PenalPreceptByCanon1319', 'PenalPreceptAllowedByCanon1319p2', 'canon1319p2_precept_requires_canon1317_and_canon1318_filters', 'canon1319p2_absent_canon1317_necessity_blocks_penal_precept', 'canon1319p2_failed_canon1318_filter_blocks_penal_precept', 'canon1319p2_unconsidered_matter_fails_precept_conditions'],
+     (1320, 'main'): ['ReligiousPenalCompetenceByCanon1320', 'LocalOrdinaryMayImposePenaltyByCanon1320', 'canon1320_no_subjection_no_local_ordinary_penal_competence'],
+     (1321, 'p1'): ['InnocencePresumptionStatus', 'InnocenceStatusByCanon1321p1', 'canon1321p1_innocence_remains_presumed_without_contrary_proof', 'canon1321p1_proof_rebutting_presumption_changes_only_presumption_status'],
+     (1321, 'p2'): ['OffenseAssessment', 'ExternalViolationEstablishedByCanon1321', 'GraveImputabilityByCanon1321', 'PunishableByCanon1321p2', 'canon1321p2_punishment_requires_proved_external_violation_and_grave_imputability', 'canon1321p2_occurrence_alone_does_not_establish_punishability'],
+     (1321, 'p3'): ['PenaltyLiabilityByCanon1321p3', 'BoundByPenaltyByCanon1321p3', 'canon1321p3_deliberate_violation_is_bound_by_prescribed_penalty', 'canon1321p3_due_diligence_omission_without_explicit_exception_is_not_punished'],
+     (1321, 'p4'): ['ImputabilityStatus', 'ImputabilityStatusByCanon1321p4', 'ImputabilityPresumedByCanon1321p4', 'canon1321p4_external_violation_supports_only_rebuttable_imputability_presumption', 'canon1321p4_external_violation_presumption_is_rebuttable'],
+-    (1322, 'main'): ['HabitualCapacityByCanon1322', 'CapableOfDelictByCanon1322', 'PunishableAfterCapacityReviewByCanon1322', 'canon1322_habitual_lack_of_reason_excludes_delictual_punishability'],
++    (1322, 'main'): ['HabitualCapacityByCanon1322', 'HabitualIncapacityGroundByCanon1322', 'PassesHabitualCapacityGateByCanon1322', 'canon1322_habitual_lack_of_reason_establishes_incapacity_ground', 'canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity'],
+     (1323, 'main'): ['Canon1323ExemptionGrounds', 'AnyExemptionGroundByCanon1323', 'PunishableAfterCanon1323Review', 'canon1323_any_established_exemption_excludes_c1321_punishability'],
+     (1323, 'maini1'): ['AgeExemptionByCanon1323', 'UnderSixteenByCanon1323', 'ExemptFromPenaltyByCanon1323', 'canon1323maini1_under_sixteen_is_exempt_from_penalty', 'canon1323maini1_sixteen_year_boundary'],
+     (1323, 'maini2'): ['InculpableIgnoranceByCanon1323i2', 'IgnoranceExemptionByCanon1323i2', 'canon1323i2_inadvertence_or_error_without_fault_exempts', 'canon1323i2_faulty_ignorance_does_not_meet_the_exemption'],
+@@ -1282,10 +1292,16 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
+     'canon1312p1i1_censures_are_the_medicinal_penalty_class',
+     'canon1312p1i2_expiatory_penalties_are_the_other_principal_class',
+     'canon1312p2_other_expiatory_penalty_needs_law_and_supernatural_compatibility',
+-    'canon1312p3_preventive_penal_remedy_is_not_the_penitential_substitute_or_increase',
++    'canon1312p3_emphasized_remedy_purpose_differs_from_emphasized_penance_purposes',
+     'canon1313p1_does_not_select_later_law_without_favorability_finding',
++    'canon1313p1_selects_earlier_law_when_reviewed_as_more_favorable',
++    'canon1313p1_equal_favorability_has_no_strict_choice',
++    'canon1313p1_no_change_after_offense_has_no_selection',
+     'canon1313p1_selects_later_law_when_reviewed_as_more_favorable',
+-    'canon1313p2_abolition_ends_penalty_continuation',
++    'canon1313p2_abolition_of_law_gives_cessation_at_effective_instant',
++    'canon1313p2_abolition_of_penalty_gives_cessation_at_effective_instant',
++    'canon1313p2_before_effective_instant_no_cessation_ground_from_change',
++    'canon1313p2_without_either_abolition_no_cessation_ground_from_change',
+     'canon1314_automatic_incurrence_and_later_declaration_are_distinct',
+     'canon1314_automatic_mode_requires_express_text',
+     'canon1314_ordinary_mode_waits_for_imposition',
+@@ -1294,7 +1310,7 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
+     'canon1315p2i3_cannot_determine_universal_penalty_that_is_already_determinate',
+     'canon1316_possible_local_uniformity_is_to_be_promoted',
+     'canon1317_inferior_legislator_cannot_establish_clerical_dismissal',
+-    'canon1318_automatic_penalty_requires_particularly_malicious_offense',
++    'canon1318_automatic_penalty_requires_singular_intentional_offense',
+     'canon1318_censure_requires_maximum_moderation_and_special_gravity',
+     'canon1319p1_lack_of_precept_competence_blocks_penal_precept',
+     'canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept',
+@@ -1305,9 +1321,10 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
+     'canon1321p2_occurrence_alone_does_not_establish_punishability',
+     'canon1321p3_due_diligence_omission_without_explicit_exception_is_not_punished',
+     'canon1321p4_external_violation_presumption_is_rebuttable',
+-    'canon1322_habitual_lack_of_reason_excludes_delictual_punishability',
++    'canon1322_habitual_lack_of_reason_establishes_incapacity_ground',
++    'canon1322_appearance_of_sanity_does_not_defeat_habitual_incapacity',
+     'canon1319p2_absent_canon1317_necessity_blocks_penal_precept',
+-    'canon1319p2_failed_canon1318_threshold_blocks_automatic_precept_penalty',
++    'canon1319p2_failed_canon1318_filter_blocks_penal_precept',
+     'canon1315p3_neither_law_nor_judicial_determination_leaves_penalty_unfixed',
+     'canon1340p1_external_penances_have_three_distinct_forms',
+     'canon1340p1_every_named_work_is_in_external_penance_catalogue',

@@ -1,0 +1,36 @@
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:386:5: warning: Variable name `target` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _target
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:387:5: warning: Variable name `grave` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _grave
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:393:5: warning: Variable name `grave` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _grave
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:394:5: warning: Variable name `unjust` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _unjust
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:415:5: warning: Variable name `fault` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fault
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch002.lean:439:5: warning: Variable name `faultless` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _faultless
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

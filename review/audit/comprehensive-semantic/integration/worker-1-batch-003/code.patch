@@ -1,0 +1,3306 @@
+diff --git a/CanonLaw/Stage4/AdministrativeActs.lean b/CanonLaw/Stage4/AdministrativeActs.lean
+index 362fdb9..6337583 100644
+--- a/CanonLaw/Stage4/AdministrativeActs.lean
++++ b/CanonLaw/Stage4/AdministrativeActs.lean
+@@ -518,10 +518,14 @@ structure ContraryLawRescriptCase where
+   contraryLaw : WitnessId
+   lawContraryToRescript : WitnessId → ActId → Prop
+   lawExpresslyRevokes : WitnessId → ActId → Prop
++  lawOperativeAt : WitnessId → Instant → Prop
++  revocationTime : Instant
+ 
+ def RevokedByContraryLawUnderCanon73 (c : ContraryLawRescriptCase) : Prop :=
+   c.lawContraryToRescript c.contraryLaw c.rescript.identity ∧
+-    c.lawExpresslyRevokes c.contraryLaw c.rescript.identity
++    c.lawExpresslyRevokes c.contraryLaw c.rescript.identity ∧
++    c.lawOperativeAt c.contraryLaw c.revocationTime ∧
++    c.rescript.issuedAt.tick ≤ c.revocationTime.tick
+ 
+ theorem contrary_law_without_express_clause_does_not_revoke_rescript
+     (c : ContraryLawRescriptCase)
+@@ -529,13 +533,16 @@ theorem contrary_law_without_express_clause_does_not_revoke_rescript
+     (notExpress : ¬ c.lawExpresslyRevokes c.contraryLaw c.rescript.identity) :
+     ¬ RevokedByContraryLawUnderCanon73 c := by
+   intro revoked
+-  exact notExpress revoked.2
++  exact notExpress revoked.2.1
+ 
+ theorem express_contrary_law_can_revoke_rescript
+     (c : ContraryLawRescriptCase)
+     (contrary : c.lawContraryToRescript c.contraryLaw c.rescript.identity)
+-    (express : c.lawExpresslyRevokes c.contraryLaw c.rescript.identity) :
+-    RevokedByContraryLawUnderCanon73 c := ⟨contrary, express⟩
++    (express : c.lawExpresslyRevokes c.contraryLaw c.rescript.identity)
++    (operative : c.lawOperativeAt c.contraryLaw c.revocationTime)
++    (afterIssue : c.rescript.issuedAt.tick ≤ c.revocationTime.tick) :
++    RevokedByContraryLawUnderCanon73 c :=
++  ⟨contrary, express, operative, afterIssue⟩
+ 
+ /-- C.78 §1 concerns a presumption, not objective perpetuity. A report of
+ finite duration and an accepted contrary proof are separate. -/
+@@ -553,64 +560,78 @@ structure PrivilegeDurationFinding where
+   foundAt : Instant
+ 
+ structure PrivilegeDurationEvidence where
++  isPrivilege : ActId → Prop
++  assessedAt : Instant
+   reported : PrivilegeDurationReport → Prop
+   accepted : PrivilegeDurationFinding → Prop
+ 
+ def ContraryDurationProved (e : PrivilegeDurationEvidence)
+     (privilege : ActId) : Prop :=
+-  ∃ finding, e.accepted finding ∧ finding.content.privilege = privilege
++  ∃ finding, e.accepted finding ∧ finding.content.privilege = privilege ∧
++    finding.foundAt.tick ≤ e.assessedAt.tick
+ 
+ def PresumedPerpetualByCanon78p1 (e : PrivilegeDurationEvidence)
+     (privilege : ActId) : Prop :=
+-  ¬ ContraryDurationProved e privilege
++  e.isPrivilege privilege ∧ ¬ ContraryDurationProved e privilege
+ 
+ theorem no_accepted_contrary_finding_presumes_perpetuity
+     (e : PrivilegeDurationEvidence) (privilege : ActId)
++    (privilegeKind : e.isPrivilege privilege)
+     (none : ∀ finding, ¬ e.accepted finding) :
+     PresumedPerpetualByCanon78p1 e privilege := by
++  refine ⟨privilegeKind, ?_⟩
+   intro contrary
+-  rcases contrary with ⟨finding, accepted, _⟩
++  rcases contrary with ⟨finding, accepted, _, _⟩
+   exact none finding accepted
+ 
+ theorem accepted_contrary_finding_defeats_presumption
+     (e : PrivilegeDurationEvidence) (privilege : ActId)
+     (finding : PrivilegeDurationFinding) (accepted : e.accepted finding)
+-    (same : finding.content.privilege = privilege) :
++    (same : finding.content.privilege = privilege)
++    (beforeAssessment : finding.foundAt.tick ≤ e.assessedAt.tick) :
+     ¬ PresumedPerpetualByCanon78p1 e privilege := by
+   intro presumed
+-  exact presumed ⟨finding, accepted, same⟩
++  exact presumed.2 ⟨finding, accepted, same, beforeAssessment⟩
+ 
+ theorem reports_without_accepted_findings_do_not_defeat_presumption
+-    (privilege : ActId) (reports : PrivilegeDurationReport → Prop) :
+-    ∃ e : PrivilegeDurationEvidence,
+-      e.reported = reports ∧ PresumedPerpetualByCanon78p1 e privilege := by
+-  let e : PrivilegeDurationEvidence := ⟨reports, fun _ => False⟩
+-  exact ⟨e, rfl, no_accepted_contrary_finding_presumes_perpetuity e privilege
+-    (fun _ accepted => accepted)⟩
+-
+-/-- C.78 §2 extinguishes an identified personal privilege with the death
+-of the person it follows. The death event is checked in a coherent model. -/
++    (e : PrivilegeDurationEvidence) (privilege : ActId)
++    (privilegeKind : e.isPrivilege privilege)
++    (noAccepted : ¬ ContraryDurationProved e privilege) :
++    PresumedPerpetualByCanon78p1 e privilege :=
++  ⟨privilegeKind, noAccepted⟩
++
++/-- C.78 §2 speaks of extinction of the person whom the privilege follows.
++A physical person's death and juridic person's extinction are distinct
++factual routes; their canonical predicates are supplied. -/
+ structure PersonalPrivilegeCase where
+   facts : CoherentFacts
+   grant : ActId
+-  person : PhysicalPersonId
++  person : SubjectId
+   grantedAt : Instant
+-  followsPerson : ActId → PhysicalPersonId → Prop
+-  deathEvent : EventId
+-  deathAt : Instant
++  privilegeGrantedAt : ActId → Instant → Prop
++  actualGrant : privilegeGrantedAt grant grantedAt
++  followsPerson : ActId → SubjectId → Prop
++  extinctionEvent : EventId
++  extinctionAt : Instant
+   deathOf : EventId → PhysicalPersonId → Prop
+-  deathOccurred : facts.facts.eventOccurred deathEvent deathAt
+-  grantBeforeDeath : grantedAt.tick ≤ deathAt.tick
++  juridicExtinctionOf : EventId → JuridicPersonId → Prop
++  extinctionOccurred : facts.facts.eventOccurred extinctionEvent extinctionAt
++  grantBeforeExtinction : grantedAt.tick ≤ extinctionAt.tick
++
++def PrivilegeHolderExtinguished (c : PersonalPrivilegeCase) : Prop :=
++  match c.person with
++  | .physical person => c.deathOf c.extinctionEvent person
++  | .juridic person => c.juridicExtinctionOf c.extinctionEvent person
+ 
+ inductive ExtinguishedByCanon78p2 (c : PersonalPrivilegeCase) : Prop where
+-  | death : c.followsPerson c.grant c.person →
+-      c.deathOf c.deathEvent c.person → ExtinguishedByCanon78p2 c
++  | personExtinguished : c.followsPerson c.grant c.person →
++      PrivilegeHolderExtinguished c → ExtinguishedByCanon78p2 c
+ 
+-theorem personal_privilege_ends_at_holder_death (c : PersonalPrivilegeCase)
++theorem personal_privilege_ends_at_holder_extinction (c : PersonalPrivilegeCase)
+     (personal : c.followsPerson c.grant c.person)
+-    (death : c.deathOf c.deathEvent c.person) :
++    (extinct : PrivilegeHolderExtinguished c) :
+     ExtinguishedByCanon78p2 c :=
+-  ExtinguishedByCanon78p2.death personal death
++  ExtinguishedByCanon78p2.personExtinguished personal extinct
+ 
+ theorem nonpersonal_privilege_not_ended_by_this_route
+     (c : PersonalPrivilegeCase)
+@@ -618,15 +639,15 @@ theorem nonpersonal_privilege_not_ended_by_this_route
+     ¬ ExtinguishedByCanon78p2 c := by
+   intro ended
+   cases ended with
+-  | death personal _ => exact notPersonal personal
++  | personExtinguished personal _ => exact notPersonal personal
+ 
+-theorem death_of_other_person_does_not_end_this_privilege
++theorem another_persons_extinction_does_not_end_this_privilege
+     (c : PersonalPrivilegeCase)
+-    (notHolderDeath : ¬ c.deathOf c.deathEvent c.person) :
++    (notHolderExtinction : ¬ PrivilegeHolderExtinguished c) :
+     ¬ ExtinguishedByCanon78p2 c := by
+   intro ended
+   cases ended with
+-  | death _ holderDeath => exact notHolderDeath holderDeath
++  | personExtinguished _ holderExtinct => exact notHolderExtinction holderExtinct
+ 
+ /-- C.81's exception names an express pleasure clause or an equivalent
+ expression. Such a clause removes the c.81 protection; it does not by itself
+@@ -636,32 +657,34 @@ inductive PleasureClause where
+   | equivalent : WitnessId → PleasureClause
+ 
+ structure PrivilegeIssuerExpiryCase where
+-  privilege : ActId
++  privilege : SingularAct
++  isPrivilege : ActId → Prop
++  establishedPrivilege : isPrivilege privilege.identity
+   grantor : SubjectId
++  sameGrantor : grantor = privilege.issuer
+   facts : CoherentFacts
+   authorityExpiryEvent : EventId
+   expiredAt : Instant
+-  authorityEnded : SubjectId → EventId → Prop
++  authorityEnded : SubjectId → ActId → EventId → Prop
+   occurred : facts.facts.eventOccurred authorityExpiryEvent expiredAt
+-  ended : authorityEnded grantor authorityExpiryEvent
+-  pleasureClause : Option PleasureClause
++  ended : authorityEnded grantor privilege.identity authorityExpiryEvent
++  grantBeforeExpiry : privilege.issuedAt.tick ≤ expiredAt.tick
++  containsPleasureClause : ActId → PleasureClause → Prop
+ 
+ def ProtectedFromIssuerExpiryByCanon81 (c : PrivilegeIssuerExpiryCase) : Prop :=
+-  c.pleasureClause = none
++  ∀ clause, ¬ c.containsPleasureClause c.privilege.identity clause
+ 
+ theorem ordinary_issuer_expiry_does_not_extinguish_privilege
+     (c : PrivilegeIssuerExpiryCase)
+-    (noClause : c.pleasureClause = none) :
++    (noClause : ∀ clause, ¬ c.containsPleasureClause c.privilege.identity clause) :
+     ProtectedFromIssuerExpiryByCanon81 c := noClause
+ 
+ theorem express_pleasure_clause_removes_canon81_protection
+     (c : PrivilegeIssuerExpiryCase) (clause : PleasureClause)
+-    (express : c.pleasureClause = some clause) :
++    (express : c.containsPleasureClause c.privilege.identity clause) :
+     ¬ ProtectedFromIssuerExpiryByCanon81 c := by
+   intro hProtected
+-  unfold ProtectedFromIssuerExpiryByCanon81 at hProtected
+-  rw [express] at hProtected
+-  cases hProtected
++  exact hProtected clause express
+ 
+ /-- C.69's open presentation period applies only when the rescript does not
+ specify one. The proposed presentation must follow the act's issue; fraud
+@@ -672,33 +695,40 @@ structure RescriptPresentationCase where
+   executor : SubjectId
+   designatedExecutor : ActId → SubjectId → Prop
+   designated : designatedExecutor act.identity executor
+-  specifiedDeadline : Option Instant
+-  fraud : Prop
+-  malice : Prop
++  executorRequired : act.executorRequired = true
++  presentationTimeSpecified : ActId → Prop
++  fraudAt : ActId → SubjectId → Instant → Prop
++  maliceAt : ActId → SubjectId → Instant → Prop
+ 
+ def MayPresentAtByCanon69 (c : RescriptPresentationCase)
+     (t : Instant) : Prop :=
+-  c.specifiedDeadline = none ∧ c.act.issuedAt.tick ≤ t.tick ∧
+-  ¬ c.fraud ∧ ¬ c.malice
++  ¬ c.presentationTimeSpecified c.act.identity ∧
++  c.act.issuedAt.tick ≤ t.tick ∧
++  ¬ c.fraudAt c.act.identity c.executor t ∧
++  ¬ c.maliceAt c.act.identity c.executor t
+ 
+ theorem open_rescript_presentation_has_no_elapsed_time_limit
+     (c : RescriptPresentationCase)
+-    (openTime : c.specifiedDeadline = none)
+-    (honest : ¬ c.fraud) (withoutMalice : ¬ c.malice)
+-    (t : Instant) (afterIssue : c.act.issuedAt.tick ≤ t.tick) :
++    (openTime : ¬ c.presentationTimeSpecified c.act.identity)
++    (t : Instant)
++    (honest : ¬ c.fraudAt c.act.identity c.executor t)
++    (withoutMalice : ¬ c.maliceAt c.act.identity c.executor t)
++    (afterIssue : c.act.issuedAt.tick ≤ t.tick) :
+     MayPresentAtByCanon69 c t :=
+   ⟨openTime, afterIssue, honest, withoutMalice⟩
+ 
+ theorem fraud_blocks_open_presentation (c : RescriptPresentationCase)
+-    (fraud : c.fraud) (t : Instant) :
++    (t : Instant) (fraud : c.fraudAt c.act.identity c.executor t) :
+     ¬ MayPresentAtByCanon69 c t := by
+   intro permitted
+   exact permitted.2.2.1 fraud
+ 
+ theorem later_presentation_remains_permitted (c : RescriptPresentationCase)
+-    (t : Instant) (elapsed : Nat) (permitted : MayPresentAtByCanon69 c t) :
++    (t : Instant) (elapsed : Nat) (permitted : MayPresentAtByCanon69 c t)
++    (honestLater : ¬ c.fraudAt c.act.identity c.executor ⟨t.tick + elapsed⟩)
++    (withoutMaliceLater : ¬ c.maliceAt c.act.identity c.executor ⟨t.tick + elapsed⟩) :
+     MayPresentAtByCanon69 c ⟨t.tick + elapsed⟩ := by
+-  refine ⟨permitted.1, ?_, permitted.2.2.1, permitted.2.2.2⟩
++  refine ⟨permitted.1, ?_, honestLater, withoutMaliceLater⟩
+   exact Nat.le_trans permitted.2.1 (Nat.le_add_right _ _)
+ 
+ /-- C.70 entrusts the choice to an identified executor. The decision must
+@@ -712,13 +742,17 @@ structure EntrustedFavorCase where
+   executor : SubjectId
+   entrusted : ActId → SubjectId → Prop
+   entrustedHere : entrusted act.identity executor
++  executorRequired : act.executorRequired = true
+   assessment : ActId
+   assessmentBy : ActId → SubjectId → Prop
+   assessmentOf : ActId → ActId → Prop
+   prudentInConscience : ActId → Prop
+   decision : FavorDecision
+   decisionOf : ActId → ActId → FavorDecision → Prop
+-  actualDecision : decisionOf assessment act.identity decision
++
++/-- The faculty of decision exists before the executor exercises it. -/
++def DiscretionToGrantOrDenyByCanon70 (c : EntrustedFavorCase) : Prop :=
++  c.entrusted c.act.identity c.executor
+ 
+ def AuthorizedDecisionByCanon70 (c : EntrustedFavorCase) : Prop :=
+   c.assessmentBy c.assessment c.executor ∧
+@@ -729,9 +763,14 @@ def AuthorizedDecisionByCanon70 (c : EntrustedFavorCase) : Prop :=
+ theorem prudent_executor_can_grant_or_deny (c : EntrustedFavorCase)
+     (byExecutor : c.assessmentBy c.assessment c.executor)
+     (aboutRescript : c.assessmentOf c.assessment c.act.identity)
+-    (prudent : c.prudentInConscience c.assessment) :
++    (prudent : c.prudentInConscience c.assessment)
++    (actualDecision : c.decisionOf c.assessment c.act.identity c.decision) :
+     AuthorizedDecisionByCanon70 c :=
+-  ⟨byExecutor, aboutRescript, prudent, c.actualDecision⟩
++  ⟨byExecutor, aboutRescript, prudent, actualDecision⟩
++
++theorem entrusting_concession_confers_discretion_before_decision
++    (c : EntrustedFavorCase) : DiscretionToGrantOrDenyByCanon70 c :=
++  c.entrustedHere
+ 
+ theorem other_executors_assessment_does_not_authorize_decision
+     (c : EntrustedFavorCase)
+diff --git a/CanonLaw/Stage4/AdministrativeInterpretation.lean b/CanonLaw/Stage4/AdministrativeInterpretation.lean
+index 6bdbdbd..b717446 100644
+--- a/CanonLaw/Stage4/AdministrativeInterpretation.lean
++++ b/CanonLaw/Stage4/AdministrativeInterpretation.lean
+@@ -104,22 +104,32 @@ structure PrivilegeInterpretationCase where
+   base : InterpretationCase
+   privilege : ActId
+   identifiesPrivilege : base.act = privilege
+-  beneficiary : SubjectId
+-  favorObtained : ActId → SubjectId → CaseId → Prop
++  beneficiaries : List SubjectId
++  beneficiariesNonempty : beneficiaries ≠ []
++  actualBeneficiary : ActId → SubjectId → Prop
++  beneficiaryRosterComplete : ∀ person,
++    person ∈ beneficiaries ↔ actualBeneficiary privilege person
++  confersRealFavorUnderReading : InterpretationCase → SubjectId → Prop
+ 
+ def PrivilegeReadingByCanon77 (c : PrivilegeInterpretationCase) : Prop :=
+   ReadingByCanon36p1 c.base ∧
+-  c.favorObtained c.privilege c.beneficiary c.base.matter
++  ∀ person, person ∈ c.beneficiaries →
++    c.confersRealFavorUnderReading c.base person
+ 
+ theorem strict_doubt_without_favor_cannot_interpret_privilege
+-    (c : PrivilegeInterpretationCase)
+-    (noFavor : ¬ c.favorObtained c.privilege c.beneficiary c.base.matter) :
++    (c : PrivilegeInterpretationCase) (person : SubjectId)
++    (beneficiary : c.actualBeneficiary c.privilege person)
++    (noFavor : ¬ c.confersRealFavorUnderReading c.base person) :
+     ¬ PrivilegeReadingByCanon77 c :=
+-  fun reading => noFavor reading.2
++  fun reading => noFavor (reading.2 person ((c.beneficiaryRosterComplete person).2 beneficiary))
+ 
+ structure DispensationInterpretationCase where
+   dispensation : InterpretationCase
++  isDispensation : ActId → Prop
++  identifiedDispensation : isDispensation dispensation.act
+   powerGrant : InterpretationCase
++  grantsDispensingPower : ActId → Prop
++  identifiedDispensingPower : grantsDispensingPower powerGrant.act
+   grantForParticularCase : ActId → CaseId → Prop
+   identifiedGrant : grantForParticularCase powerGrant.act powerGrant.matter
+ 
+@@ -128,6 +138,13 @@ inductive StrictByCanon92 (c : DispensationInterpretationCase) :
+   | dispensation : StrictByCanon92 c c.dispensation.act c.dispensation.matter
+   | particularPower : StrictByCanon92 c c.powerGrant.act c.powerGrant.matter
+ 
++/-- C.92 identifies the strict width. The lexical requirements of c.36 §1
++are still required for the proposed interpretation. -/
++def ReadingByCanon92 (c : DispensationInterpretationCase)
++    (reading : InterpretationCase) : Prop :=
++  (reading = c.dispensation ∨ reading = c.powerGrant) ∧
++  WordsAllow reading ∧ reading.proposedWidth = some .strict
++
+ theorem particular_dispensation_power_is_strict_even_without_doubt
+     (c : DispensationInterpretationCase)
+     (_noDoubt : ¬ c.powerGrant.inDoubt c.powerGrant.act c.powerGrant.matter) :
+diff --git a/CanonLaw/Stage4/AdministrativeRevocation.lean b/CanonLaw/Stage4/AdministrativeRevocation.lean
+index e3a5d7d..aa6e0db 100644
+--- a/CanonLaw/Stage4/AdministrativeRevocation.lean
++++ b/CanonLaw/Stage4/AdministrativeRevocation.lean
+@@ -77,7 +77,7 @@ theorem revocation_cannot_take_effect_before_issuance
+ structure PrivilegeRevocationCase where
+   privilege : CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase
+   revocation : RevocationCase
+-  sameGrant : revocation.original.identity = privilege.act.identity
++  sameGrant : revocation.original = privilege.act
+ 
+ def CeasedByRevocationUnderCanon79 (c : PrivilegeRevocationCase)
+     (t : Instant) : Prop :=
+diff --git a/CanonLaw/Stage4/AssemblyRules.lean b/CanonLaw/Stage4/AssemblyRules.lean
+index 79f8f98..76a3a47 100644
+--- a/CanonLaw/Stage4/AssemblyRules.lean
++++ b/CanonLaw/Stage4/AssemblyRules.lean
+@@ -27,58 +27,74 @@ structure OrderRule where
+   topic : OrderTopic
+   requiredConduct : SubjectId → Prop
+ 
+-structure AssemblyCase where
+-  facts : CoherentFacts
++structure AssemblyRuleContext where
+   assembly : Assembly
++  ecclesiasticalAuthorityConvoked : EventId → SubjectId → Prop
++  faithfulFreelyConvoked : EventId → SubjectId → Prop
++  isCelebration : EventId → Prop
++  kindEstablished :
++    match assembly.kind with
++    | .ecclesiasticalMeeting => ecclesiasticalAuthorityConvoked assembly.event assembly.convener
++    | .faithfulMeeting => faithfulFreelyConvoked assembly.event assembly.convener
++    | .otherCelebration => isCelebration assembly.event
++  adoptedRule : OrderRule → Prop
++  definesTopic : OrderRule → OrderTopic → Prop
++
++def IsRuleOfOrderByCanon95p1 (c : AssemblyRuleContext) (rule : OrderRule) : Prop :=
++  c.adoptedRule rule ∧ rule.assembly = c.assembly.event ∧
++  c.definesTopic rule rule.topic
++
++structure AssemblyCase extends AssemblyRuleContext where
++  facts : CoherentFacts
+   instant : Instant
+   occurred : facts.facts.eventOccurred assembly.event instant
+   participates : SubjectId → EventId → Prop
+-  adoptedRule : OrderRule → Prop
+ 
+ def Canon95Binds (c : AssemblyCase) (rule : OrderRule)
+     (person : SubjectId) : Prop :=
+-  c.adoptedRule rule ∧ rule.assembly = c.assembly.event ∧
++  IsRuleOfOrderByCanon95p1 c.toAssemblyRuleContext rule ∧
+     c.participates person c.assembly.event
+ 
+ def Canon95Observed (c : AssemblyCase) (rule : OrderRule)
+     (person : SubjectId) : Prop :=
+-  Canon95Binds c rule person → rule.requiredConduct person
++  Canon95Binds c rule person ∧ rule.requiredConduct person
++
++def Canon95Violation (c : AssemblyCase) (rule : OrderRule)
++    (person : SubjectId) : Prop :=
++  Canon95Binds c rule person ∧ ¬ rule.requiredConduct person
+ 
+ theorem canon95_participant_bound (c : AssemblyCase) (rule : OrderRule)
+     (person : SubjectId) (adopted : c.adoptedRule rule)
+     (same : rule.assembly = c.assembly.event)
++    (content : c.definesTopic rule rule.topic)
+     (attends : c.participates person c.assembly.event) :
+-    Canon95Binds c rule person := ⟨adopted, same, attends⟩
++    Canon95Binds c rule person := ⟨⟨adopted, same, content⟩, attends⟩
+ 
+ theorem canon95_wrong_assembly_does_not_bind (c : AssemblyCase)
+     (rule : OrderRule) (person : SubjectId)
+     (other : rule.assembly ≠ c.assembly.event) :
+     ¬ Canon95Binds c rule person := by
+   intro binds
+-  exact other binds.2.1
++  exact other binds.1.2.1
+ 
+ theorem canon95_nonparticipant_not_bound (c : AssemblyCase)
+     (rule : OrderRule) (person : SubjectId)
+     (absent : ¬ c.participates person c.assembly.event) :
+     ¬ Canon95Binds c rule person := by
+   intro binds
+-  exact absent binds.2.2
++  exact absent binds.2
+ 
+-theorem canon95_violation_requires_bound_participant (c : AssemblyCase)
+-    (rule : OrderRule) (person : SubjectId)
+-    (binds : Canon95Binds c rule person)
+-    (contraryConduct : ¬ rule.requiredConduct person) :
+-    ¬ Canon95Observed c rule person := by
+-  intro observed
+-  unfold Canon95Observed at observed
+-  exact contraryConduct (observed binds)
++theorem canon95_violation_requires_bound_participant
++    (c : AssemblyCase) (rule : OrderRule) (person : SubjectId)
++    (violation : Canon95Violation c rule person) :
++    Canon95Binds c rule person :=
++  violation.1
+ 
+ theorem canon95_observance_for_bound_person (c : AssemblyCase)
+     (rule : OrderRule) (person : SubjectId)
++    (bound : Canon95Binds c rule person)
+     (conduct : rule.requiredConduct person) :
+-    Canon95Observed c rule person := by
+-  unfold Canon95Observed
+-  intro _
+-  exact conduct
++    Canon95Observed c rule person :=
++  ⟨bound, conduct⟩
+ 
+ end CanonLaw.Stage4.AssemblyRules
+diff --git a/CanonLaw/Stage4/BaptismalPersonhood.lean b/CanonLaw/Stage4/BaptismalPersonhood.lean
+index f3de840..e42aacc 100644
+--- a/CanonLaw/Stage4/BaptismalPersonhood.lean
++++ b/CanonLaw/Stage4/BaptismalPersonhood.lean
+@@ -8,6 +8,9 @@ namespace CanonLaw.Stage4.BaptismalPersonhood
+ 
+ open CanonLaw.Ontology
+ 
++inductive EntitlementKind where | right | duty
++  deriving DecidableEq
++
+ structure BaptismalPersonCase where
+   facts : CoherentFacts
+   person : PhysicalPersonId
+@@ -15,7 +18,11 @@ structure BaptismalPersonCase where
+   baptismOccurred : eventCoherent facts baptism
+   baptizes : EventId → PhysicalPersonId → Prop
+   identifiedBaptism : baptizes baptism.id person
++  recognizedBaptism : EventId → PhysicalPersonId → Prop
++  baptismRecognized : recognizedBaptism baptism.id person
+   church : InstitutionId
++  isChurchOfChrist : InstitutionId → Prop
++  identifiedChurch : isChurchOfChrist church
+   assessedAt : Instant
+   afterBaptism : baptism.occurredAt.tick ≤ assessedAt.tick
+   inCommunion : PhysicalPersonId → InstitutionId → Instant → Prop
+@@ -23,41 +30,43 @@ structure BaptismalPersonCase where
+   hasCondition : facts.facts.hasStatus person condition assessedAt
+   dutyProperTo : StatusKind → String → Prop
+   rightProperTo : StatusKind → String → Prop
+-  sanction : Option ActId
+   legitimatelyIssued : ActId → Prop
+-  blocksDutyOrRight : ActId → PhysicalPersonId → String → Prop
++  sanctionOperativeAt : ActId → Instant → Prop
++  blocksDutyOrRight : ActId → PhysicalPersonId → EntitlementKind → String → Instant → Prop
+ 
+ def IncorporatedByCanon96 (c : BaptismalPersonCase) : Prop :=
+   eventCoherent c.facts c.baptism ∧
+   c.baptizes c.baptism.id c.person ∧
++  c.recognizedBaptism c.baptism.id c.person ∧
++  c.isChurchOfChrist c.church ∧
+   c.baptism.occurredAt.tick ≤ c.assessedAt.tick
+ 
+ def ConstitutedPersonByCanon96 (c : BaptismalPersonCase) : Prop :=
+   IncorporatedByCanon96 c
+ 
+ def LawfulSanctionBlocks (c : BaptismalPersonCase)
+-    (entitlement : String) : Prop :=
+-  ∃ act, c.sanction = some act ∧
+-    c.legitimatelyIssued act ∧
+-    c.blocksDutyOrRight act c.person entitlement
++    (kind : EntitlementKind) (entitlement : String) : Prop :=
++  ∃ act, c.legitimatelyIssued act ∧
++    c.sanctionOperativeAt act c.assessedAt ∧
++    c.blocksDutyOrRight act c.person kind entitlement c.assessedAt
+ 
+ def HasProperRightByCanon96 (c : BaptismalPersonCase)
+     (right : String) : Prop :=
+   ConstitutedPersonByCanon96 c ∧
+   c.inCommunion c.person c.church c.assessedAt ∧
+   c.rightProperTo c.condition right ∧
+-  ¬ LawfulSanctionBlocks c right
++  ¬ LawfulSanctionBlocks c .right right
+ 
+ def BearsProperDutyByCanon96 (c : BaptismalPersonCase)
+     (duty : String) : Prop :=
+   ConstitutedPersonByCanon96 c ∧
+   c.inCommunion c.person c.church c.assessedAt ∧
+   c.dutyProperTo c.condition duty ∧
+-  ¬ LawfulSanctionBlocks c duty
++  ¬ LawfulSanctionBlocks c .duty duty
+ 
+ theorem coherent_baptism_constitutes_person
+     (c : BaptismalPersonCase) : ConstitutedPersonByCanon96 c :=
+-  ⟨c.baptismOccurred, c.identifiedBaptism, c.afterBaptism⟩
++  ⟨c.baptismOccurred, c.identifiedBaptism, c.baptismRecognized, c.identifiedChurch, c.afterBaptism⟩
+ 
+ theorem absent_communion_blocks_this_right_route_without_erasing_person
+     (c : BaptismalPersonCase) (right : String)
+@@ -69,7 +78,7 @@ theorem absent_communion_blocks_this_right_route_without_erasing_person
+ 
+ theorem sanctioned_right_is_blocked_but_other_rights_are_not_inferred_blocked
+     (c : BaptismalPersonCase) (right : String)
+-    (blocked : LawfulSanctionBlocks c right) :
++    (blocked : LawfulSanctionBlocks c .right right) :
+     ¬ HasProperRightByCanon96 c right :=
+   fun entitlement => entitlement.2.2.2 blocked
+ 
+diff --git a/CanonLaw/Stage4/DispensationAuthorityAndLimits.lean b/CanonLaw/Stage4/DispensationAuthorityAndLimits.lean
+index 5dbc95c..429f7d5 100644
+--- a/CanonLaw/Stage4/DispensationAuthorityAndLimits.lean
++++ b/CanonLaw/Stage4/DispensationAuthorityAndLimits.lean
+@@ -12,6 +12,8 @@ open CanonLaw.Stage4.AdministrativeActs
+ structure DispensationMatter where
+   law : VersionId
+   particularCase : String
++  isParticularCase : String → Prop
++  identifiedParticular : isParticularCase particularCase
+   proposedAct : SingularAct
+   merelyEcclesiastical : VersionId → Prop
+   relaxesLawInCase : ActId → VersionId → String → Prop
+@@ -20,27 +22,32 @@ structure DispensationMatter where
+ structure GrantingAuthorityModel where
+   matter : DispensationMatter
+   executivePowerHeld : SubjectId → Instant → Prop
+-  withinCompetence : SubjectId → VersionId → String → Prop
+-  powerGrantedByLawExplicitly : WitnessId → SubjectId → VersionId → Prop
+-  powerGrantedByLawImplicitly : WitnessId → SubjectId → VersionId → Prop
+-  legitimateDelegation : SubjectId → SubjectId → VersionId → Instant → Prop
++  withinCompetence : SubjectId → VersionId → String → Instant → Prop
++  powerGrantedByLawExplicitly : WitnessId → SubjectId → VersionId → String → Prop
++  powerGrantedByLawImplicitly : WitnessId → SubjectId → VersionId → String → Prop
++  grantLawOperativeAt : WitnessId → Instant → Prop
++  legitimateDelegation : SubjectId → SubjectId → VersionId → String → Instant → Prop
+ 
+ inductive Canon85GrantingGround (m : GrantingAuthorityModel) : Prop where
+   | executive :
+       m.executivePowerHeld m.matter.proposedAct.issuer
+         m.matter.proposedAct.issuedAt →
+       m.withinCompetence m.matter.proposedAct.issuer
+-        m.matter.law m.matter.particularCase →
++        m.matter.law m.matter.particularCase m.matter.proposedAct.issuedAt →
+       Canon85GrantingGround m
+   | explicitLaw (witness : WitnessId) :
+       m.powerGrantedByLawExplicitly witness m.matter.proposedAct.issuer
+-        m.matter.law → Canon85GrantingGround m
++        m.matter.law m.matter.particularCase →
++      m.grantLawOperativeAt witness m.matter.proposedAct.issuedAt →
++      Canon85GrantingGround m
+   | implicitLaw (witness : WitnessId) :
+       m.powerGrantedByLawImplicitly witness m.matter.proposedAct.issuer
+-        m.matter.law → Canon85GrantingGround m
++        m.matter.law m.matter.particularCase →
++      m.grantLawOperativeAt witness m.matter.proposedAct.issuedAt →
++      Canon85GrantingGround m
+   | delegation (grantor : SubjectId) :
+       m.legitimateDelegation grantor m.matter.proposedAct.issuer
+-        m.matter.law m.matter.proposedAct.issuedAt →
++        m.matter.law m.matter.particularCase m.matter.proposedAct.issuedAt →
+       Canon85GrantingGround m
+ 
+ def GrantableUnderCanon85 (m : GrantingAuthorityModel) : Prop :=
+@@ -53,7 +60,7 @@ theorem executive_power_within_competence_grants_canon85_route
+     (power : m.executivePowerHeld m.matter.proposedAct.issuer
+       m.matter.proposedAct.issuedAt)
+     (competent : m.withinCompetence m.matter.proposedAct.issuer
+-      m.matter.law m.matter.particularCase) :
++      m.matter.law m.matter.particularCase m.matter.proposedAct.issuedAt) :
+     GrantableUnderCanon85 m :=
+   ⟨ecclesiastical, .executive power competent⟩
+ 
+@@ -61,7 +68,7 @@ theorem legitimate_delegation_grants_separate_canon85_route
+     (m : GrantingAuthorityModel) (grantor : SubjectId)
+     (ecclesiastical : m.matter.merelyEcclesiastical m.matter.law)
+     (delegated : m.legitimateDelegation grantor m.matter.proposedAct.issuer
+-      m.matter.law m.matter.proposedAct.issuedAt) :
++      m.matter.law m.matter.particularCase m.matter.proposedAct.issuedAt) :
+     GrantableUnderCanon85 m :=
+   ⟨ecclesiastical, .delegation grantor delegated⟩
+ 
+@@ -79,40 +86,40 @@ inductive ConstitutiveTarget where
+ 
+ structure ConstitutiveLimitCase where
+   authority : GrantingAuthorityModel
+-  essentiallyConstitutes : VersionId → ConstitutiveTarget → Prop
+-  proposedRelaxationTouches : ActId → ConstitutiveTarget → Prop
++  essentiallyConstitutes : VersionId → ConstitutiveTarget → String → Prop
++  proposedRelaxationTouches : ActId → ConstitutiveTarget → String → Prop
+ 
+ /-- The barred extent is the overlap between an essential constitutive
+ provision and the content the proposed dispensation would relax. -/
+ def BarredExtentByCanon86 (c : ConstitutiveLimitCase) : Prop :=
+-  ∃ target,
+-    c.essentiallyConstitutes c.authority.matter.law target ∧
+-    c.proposedRelaxationTouches c.authority.matter.proposedAct.identity target
++  ∃ target content,
++    c.essentiallyConstitutes c.authority.matter.law target content ∧
++    c.proposedRelaxationTouches c.authority.matter.proposedAct.identity target content
+ 
+ def GrantableUnderCanons85And86 (c : ConstitutiveLimitCase) : Prop :=
+   GrantableUnderCanon85 c.authority ∧ ¬ BarredExtentByCanon86 c
+ 
+ theorem executive_competence_cannot_override_constitutive_limit
+-    (c : ConstitutiveLimitCase) (target : ConstitutiveTarget)
++    (c : ConstitutiveLimitCase) (target : ConstitutiveTarget) (content : String)
+     (_power : GrantableUnderCanon85 c.authority)
+-    (essential : c.essentiallyConstitutes c.authority.matter.law target)
++    (essential : c.essentiallyConstitutes c.authority.matter.law target content)
+     (touched : c.proposedRelaxationTouches
+-      c.authority.matter.proposedAct.identity target) :
++      c.authority.matter.proposedAct.identity target content) :
+     ¬ GrantableUnderCanons85And86 c := by
+   intro grantable
+-  exact grantable.2 ⟨target, essential, touched⟩
++  exact grantable.2 ⟨target, content, essential, touched⟩
+ 
+ theorem nonconstitutive_extent_preserves_canon85_authority_route
+     (c : ConstitutiveLimitCase)
+     (power : GrantableUnderCanon85 c.authority)
+-    (noEssentialOverlap : ∀ target,
+-      ¬ (c.essentiallyConstitutes c.authority.matter.law target ∧
++    (noEssentialOverlap : ∀ target content,
++      ¬ (c.essentiallyConstitutes c.authority.matter.law target content ∧
+         c.proposedRelaxationTouches
+-          c.authority.matter.proposedAct.identity target)) :
++          c.authority.matter.proposedAct.identity target content)) :
+     GrantableUnderCanons85And86 c := by
+   refine ⟨power, ?_⟩
+   intro barred
+-  rcases barred with ⟨target, essential, touched⟩
+-  exact noEssentialOverlap target ⟨essential, touched⟩
++  rcases barred with ⟨target, content, essential, touched⟩
++  exact noEssentialOverlap target content ⟨essential, touched⟩
+ 
+ end CanonLaw.Stage4.DispensationAuthorityAndLimits
+diff --git a/CanonLaw/Stage4/DispensationCause.lean b/CanonLaw/Stage4/DispensationCause.lean
+index 1f41de9..6f5aedd 100644
+--- a/CanonLaw/Stage4/DispensationCause.lean
++++ b/CanonLaw/Stage4/DispensationCause.lean
+@@ -14,44 +14,51 @@ inductive CauseAssessment where
+ 
+ structure CauseCase where
+   matter : DispensationAuthorityAndLimits.DispensationMatter
+-  assessment : ActId → CauseAssessment
+-  consideredCircumstances : ActId → Prop
+-  consideredLawGravity : ActId → VersionId → Prop
++  ecclesiasticalLaw : matter.merelyEcclesiastical matter.law
++  assessment : ActId → Instant → CauseAssessment
++  consideredCircumstances : ActId → Instant → Prop
++  consideredLawGravity : ActId → VersionId → Instant → Prop
+   sufficientRequiresConsideration :
+-    assessment matter.proposedAct.identity = .sufficient →
+-      consideredCircumstances matter.proposedAct.identity ∧
+-        consideredLawGravity matter.proposedAct.identity matter.law
+-  issuerIsLegislatorOrSuperior : SubjectId → VersionId → Prop
++    assessment matter.proposedAct.identity matter.proposedAct.issuedAt = .sufficient →
++      consideredCircumstances matter.proposedAct.identity matter.proposedAct.issuedAt ∧
++        consideredLawGravity matter.proposedAct.identity matter.law matter.proposedAct.issuedAt
++  doubtRequiresConsideration :
++    assessment matter.proposedAct.identity matter.proposedAct.issuedAt = .doubtOfSufficiency →
++      consideredCircumstances matter.proposedAct.identity matter.proposedAct.issuedAt ∧
++        consideredLawGravity matter.proposedAct.identity matter.law matter.proposedAct.issuedAt
++  issuerIsLegislatorOrSuperior : SubjectId → VersionId → Instant → Prop
+ 
+ def JustReasonableCauseAssessed (c : CauseCase) : Prop :=
+-  c.assessment c.matter.proposedAct.identity = .sufficient ∧
+-    c.consideredCircumstances c.matter.proposedAct.identity ∧
+-    c.consideredLawGravity c.matter.proposedAct.identity c.matter.law
++  c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .sufficient ∧
++    c.consideredCircumstances c.matter.proposedAct.identity c.matter.proposedAct.issuedAt ∧
++    c.consideredLawGravity c.matter.proposedAct.identity c.matter.law c.matter.proposedAct.issuedAt
+ 
+ /-- The explicit insufficient-cause branch of §1. A separate assessment
+ of law gravity and circumstances is required for a positive cause judgment. -/
+ inductive IllicitForInsufficientCauseByCanon90p1 (c : CauseCase) : Prop where
+   | insufficient :
+-      c.assessment c.matter.proposedAct.identity = .insufficient →
++      c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .insufficient →
+       IllicitForInsufficientCauseByCanon90p1 c
+ 
+ inductive InvalidForInsufficientCauseByCanon90p1 (c : CauseCase) : Prop where
+   | ordinaryIssuer :
+-      c.assessment c.matter.proposedAct.identity = .insufficient →
++      c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .insufficient →
+       ¬ c.issuerIsLegislatorOrSuperior
+-        c.matter.proposedAct.issuer c.matter.law →
++        c.matter.proposedAct.issuer c.matter.law c.matter.proposedAct.issuedAt →
+       InvalidForInsufficientCauseByCanon90p1 c
+ 
++/-- This is the c.90 cause-specific route, not a judgment about granting
++authority or independent invalidity or illicitness grounds. -/
+ inductive ValidAndLicitUnderDoubtByCanon90p2 (c : CauseCase) : Prop where
+   | establishedDoubt :
+-      c.assessment c.matter.proposedAct.identity = .doubtOfSufficiency →
++      c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .doubtOfSufficiency →
+       ValidAndLicitUnderDoubtByCanon90p2 c
+ 
+ theorem insufficient_cause_by_other_issuer_is_illicit_and_invalid
+     (c : CauseCase)
+-    (insufficient : c.assessment c.matter.proposedAct.identity = .insufficient)
++    (insufficient : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .insufficient)
+     (otherIssuer : ¬ c.issuerIsLegislatorOrSuperior
+-      c.matter.proposedAct.issuer c.matter.law) :
++      c.matter.proposedAct.issuer c.matter.law c.matter.proposedAct.issuedAt) :
+     IllicitForInsufficientCauseByCanon90p1 c ∧
+       InvalidForInsufficientCauseByCanon90p1 c :=
+   ⟨.insufficient insufficient, .ordinaryIssuer insufficient otherIssuer⟩
+@@ -59,7 +66,7 @@ theorem insufficient_cause_by_other_issuer_is_illicit_and_invalid
+ theorem legislator_exception_removes_this_invalidity_route_only
+     (c : CauseCase)
+     (legislator : c.issuerIsLegislatorOrSuperior
+-      c.matter.proposedAct.issuer c.matter.law) :
++      c.matter.proposedAct.issuer c.matter.law c.matter.proposedAct.issuedAt) :
+     ¬ InvalidForInsufficientCauseByCanon90p1 c := by
+   intro invalid
+   cases invalid with
+@@ -67,14 +74,14 @@ theorem legislator_exception_removes_this_invalidity_route_only
+ 
+ theorem adjudicated_doubt_gives_valid_and_licit_canon90_route
+     (c : CauseCase)
+-    (doubt : c.assessment c.matter.proposedAct.identity =
++    (doubt : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt =
+       .doubtOfSufficiency) :
+     ValidAndLicitUnderDoubtByCanon90p2 c :=
+   .establishedDoubt doubt
+ 
+ theorem unknown_cause_does_not_create_insufficient_cause_finding
+     (c : CauseCase)
+-    (unknown : c.assessment c.matter.proposedAct.identity = .unknown) :
++    (unknown : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .unknown) :
+     ¬ IllicitForInsufficientCauseByCanon90p1 c ∧
+       ¬ ValidAndLicitUnderDoubtByCanon90p2 c := by
+   constructor
+@@ -88,13 +95,13 @@ theorem unknown_cause_does_not_create_insufficient_cause_finding
+ theorem sufficient_cause_requires_both_contextual_considerations
+     (c : CauseCase)
+     (assessed : JustReasonableCauseAssessed c) :
+-    c.consideredCircumstances c.matter.proposedAct.identity ∧
+-      c.consideredLawGravity c.matter.proposedAct.identity c.matter.law :=
++    c.consideredCircumstances c.matter.proposedAct.identity c.matter.proposedAct.issuedAt ∧
++      c.consideredLawGravity c.matter.proposedAct.identity c.matter.law c.matter.proposedAct.issuedAt :=
+   ⟨assessed.2.1, assessed.2.2⟩
+ 
+ theorem sufficient_status_in_coherent_assessment_includes_context
+     (c : CauseCase)
+-    (sufficient : c.assessment c.matter.proposedAct.identity = .sufficient) :
++    (sufficient : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .sufficient) :
+     JustReasonableCauseAssessed c := by
+   exact ⟨sufficient, (c.sufficientRequiresConsideration sufficient).1,
+     (c.sufficientRequiresConsideration sufficient).2⟩
+diff --git a/CanonLaw/Stage4/DispensationClericalGuard.lean b/CanonLaw/Stage4/DispensationClericalGuard.lean
+index bf7a978..2db1b43 100644
+--- a/CanonLaw/Stage4/DispensationClericalGuard.lean
++++ b/CanonLaw/Stage4/DispensationClericalGuard.lean
+@@ -18,7 +18,8 @@ structure ClericalDispensationCase where
+   ministerialRole : PhysicalPersonId → MinisterialRole → Instant → Prop
+   ordainedRoleCoherent : ∀ p role t,
+     ministerialRole p role t → facts.ordainedAt p t
+-  expressGrant : WitnessId → PhysicalPersonId → VersionId → Prop
++  expressGrant : WitnessId → PhysicalPersonId → VersionId → String → Prop
++  expressGrantOperativeAt : WitnessId → Instant → Prop
+ 
+ def HasCanon89Role (c : ClericalDispensationCase) : Prop :=
+   ∃ role, c.ministerialRole c.person role
+@@ -26,6 +27,8 @@ def HasCanon89Role (c : ClericalDispensationCase) : Prop :=
+ 
+ def ExpressDispensingGrant (c : ClericalDispensationCase) : Prop :=
+   ∃ witness, c.expressGrant witness c.person c.authority.matter.law
++    c.authority.matter.particularCase ∧
++    c.expressGrantOperativeAt witness c.authority.matter.proposedAct.issuedAt
+ 
+ /-- An express grant is a necessary additional gate for the specified roles.
+ It does not bypass the c.85 authority and merely ecclesiastical-law tests. -/
+diff --git a/CanonLaw/Stage4/DispensationCompetence.lean b/CanonLaw/Stage4/DispensationCompetence.lean
+index 7810f96..897edca 100644
+--- a/CanonLaw/Stage4/DispensationCompetence.lean
++++ b/CanonLaw/Stage4/DispensationCompetence.lean
+@@ -18,11 +18,16 @@ structure DispensationCompetenceCase where
+   authority : GrantingAuthorityModel
+   territory : TerritoryId
+   faithful : SubjectId
++  sameBeneficiary : faithful = authority.matter.proposedAct.beneficiary
+   faithfulAt : SubjectId → Instant → Prop
+   origin : DisciplinaryLawOrigin
++  lawOrigin : VersionId → DisciplinaryLawOrigin → Prop
++  originMatches : lawOrigin authority.matter.law origin
+   diocesanBishopOf : SubjectId → TerritoryId → Instant → Prop
+   localOrdinaryOf : SubjectId → TerritoryId → Instant → Prop
+   ordinaryAt : SubjectId → Instant → Prop
++  subjectOf : SubjectId → SubjectId → Instant → Prop
++  actuallyPresentIn : SubjectId → TerritoryId → Instant → Prop
+   lawIssuedForTerritory : VersionId → TerritoryId → Prop
+   lawIssuedForSubject : VersionId → SubjectId → Prop
+   disciplinary : VersionId → Prop
+@@ -30,16 +35,20 @@ structure DispensationCompetenceCase where
+   penal : VersionId → Prop
+   reservedToApostolicSee : VersionId → Prop
+   reservedToOtherAuthority : VersionId → Prop
+-  contributesToSpiritualGood : SubjectId → SubjectId → ActId → Prop
+-  contributesToGoodOfFaithful : SubjectId → SubjectId → ActId → Prop
+-  difficultRecourseToHolySee : ActId → Prop
+-  graveHarmInDelay : ActId → Prop
+-  holySeeCustomarilyGrantsInCircumstances : VersionId → ActId → Prop
++  judgesContributesToSpiritualGood : SubjectId → SubjectId → ActId → Prop
++  judgesContributesToGoodOfFaithful : SubjectId → SubjectId → ActId → Prop
++  difficultRecourseToHolySee : ActId → Instant → Prop
++  graveHarmInDelay : ActId → Instant → Prop
++  holySeeCustomarilyGrantsInCircumstances : VersionId → ActId → Instant → Prop
+   canon291LimitSatisfied : ActId → Prop
+ 
+ def ScopeOfCanon87p1 (c : DispensationCompetenceCase) : Prop :=
+-  c.lawIssuedForTerritory c.authority.matter.law c.territory ∨
+-    c.lawIssuedForSubject c.authority.matter.law c.faithful
++  let actor := c.authority.matter.proposedAct.issuer
++  let atTime := c.authority.matter.proposedAct.issuedAt
++  (c.lawIssuedForTerritory c.authority.matter.law c.territory ∧
++    (c.subjectOf c.faithful actor atTime ∨ c.actuallyPresentIn c.faithful c.territory atTime)) ∨
++  (c.lawIssuedForSubject c.authority.matter.law c.faithful ∧
++    c.subjectOf c.faithful actor atTime)
+ 
+ def SubjectMatterOfCanon87 (c : DispensationCompetenceCase) : Prop :=
+   (c.origin = .universal ∨ c.origin = .supremeParticular) ∧
+@@ -55,7 +64,7 @@ def BishopRouteByCanon87p1 (c : DispensationCompetenceCase) : Prop :=
+   ScopeOfCanon87p1 c ∧ SubjectMatterOfCanon87 c ∧
+   ¬ c.reservedToApostolicSee c.authority.matter.law ∧
+   ¬ c.reservedToOtherAuthority c.authority.matter.law ∧
+-  c.contributesToSpiritualGood c.authority.matter.proposedAct.issuer
++  c.judgesContributesToSpiritualGood c.authority.matter.proposedAct.issuer
+     c.faithful c.authority.matter.proposedAct.identity
+ 
+ def EmergencyOrdinaryRouteByCanon87p2
+@@ -66,10 +75,12 @@ def EmergencyOrdinaryRouteByCanon87p2
+     c.authority.matter.proposedAct.issuedAt ∧
+   ScopeOfCanon87p1 c ∧ SubjectMatterOfCanon87 c ∧
+   ¬ c.reservedToOtherAuthority c.authority.matter.law ∧
+-  c.difficultRecourseToHolySee c.authority.matter.proposedAct.identity ∧
+-  c.graveHarmInDelay c.authority.matter.proposedAct.identity ∧
++  c.difficultRecourseToHolySee c.authority.matter.proposedAct.identity
++    c.authority.matter.proposedAct.issuedAt ∧
++  c.graveHarmInDelay c.authority.matter.proposedAct.identity
++    c.authority.matter.proposedAct.issuedAt ∧
+   c.holySeeCustomarilyGrantsInCircumstances c.authority.matter.law
+-    c.authority.matter.proposedAct.identity ∧
++    c.authority.matter.proposedAct.identity c.authority.matter.proposedAct.issuedAt ∧
+   c.canon291LimitSatisfied c.authority.matter.proposedAct.identity
+ 
+ theorem apostolic_reservation_blocks_bishop_default
+@@ -89,7 +100,8 @@ theorem apostolic_reservation_does_not_bar_emergency_route
+ 
+ theorem no_grave_harm_blocks_emergency_route
+     (c : DispensationCompetenceCase)
+-    (noHarm : ¬ c.graveHarmInDelay c.authority.matter.proposedAct.identity) :
++    (noHarm : ¬ c.graveHarmInDelay c.authority.matter.proposedAct.identity
++      c.authority.matter.proposedAct.issuedAt) :
+     ¬ EmergencyOrdinaryRouteByCanon87p2 c := by
+   intro route
+   exact noHarm route.2.2.2.2.2.2.2.1
+@@ -100,10 +112,12 @@ def LocalOrdinaryRouteByCanon88 (c : DispensationCompetenceCase) : Prop :=
+   c.localOrdinaryOf c.authority.matter.proposedAct.issuer c.territory
+     c.authority.matter.proposedAct.issuedAt ∧
+   c.lawIssuedForTerritory c.authority.matter.law c.territory ∧
++  (c.subjectOf c.faithful c.authority.matter.proposedAct.issuer c.authority.matter.proposedAct.issuedAt ∨
++    c.actuallyPresentIn c.faithful c.territory c.authority.matter.proposedAct.issuedAt) ∧
+   (c.origin = .diocesan ∨
+     ((c.origin = .plenaryCouncil ∨ c.origin = .provincialCouncil ∨
+         c.origin = .bishopsConference) ∧
+-      c.contributesToGoodOfFaithful c.authority.matter.proposedAct.issuer
++      c.judgesContributesToGoodOfFaithful c.authority.matter.proposedAct.issuer
+         c.faithful c.authority.matter.proposedAct.identity))
+ 
+ theorem diocesan_law_does_not_need_council_good_judgment
+@@ -113,17 +127,19 @@ theorem diocesan_law_does_not_need_council_good_judgment
+     (ordinary : c.localOrdinaryOf c.authority.matter.proposedAct.issuer
+       c.territory c.authority.matter.proposedAct.issuedAt)
+     (scope : c.lawIssuedForTerritory c.authority.matter.law c.territory)
++    (subjectOrPresent : c.subjectOf c.faithful c.authority.matter.proposedAct.issuer c.authority.matter.proposedAct.issuedAt ∨
++      c.actuallyPresentIn c.faithful c.territory c.authority.matter.proposedAct.issuedAt)
+     (origin : c.origin = .diocesan) :
+     LocalOrdinaryRouteByCanon88 c :=
+-  ⟨base, faithful, ordinary, scope, Or.inl origin⟩
++  ⟨base, faithful, ordinary, scope, subjectOrPresent, Or.inl origin⟩
+ 
+ theorem council_law_requires_good_judgment
+     (c : DispensationCompetenceCase)
+     (route : LocalOrdinaryRouteByCanon88 c)
+     (notDiocesan : c.origin ≠ .diocesan) :
+-    c.contributesToGoodOfFaithful c.authority.matter.proposedAct.issuer
++    c.judgesContributesToGoodOfFaithful c.authority.matter.proposedAct.issuer
+       c.faithful c.authority.matter.proposedAct.identity := by
+-  rcases route.2.2.2.2 with diocesan | ⟨_, good⟩
++  rcases route.2.2.2.2.2 with diocesan | ⟨_, good⟩
+   · exact False.elim (notDiocesan diocesan)
+   · exact good
+ 
+diff --git a/CanonLaw/Stage4/DispensationTerritory.lean b/CanonLaw/Stage4/DispensationTerritory.lean
+index 2fc6ac0..b0cb84f 100644
+--- a/CanonLaw/Stage4/DispensationTerritory.lean
++++ b/CanonLaw/Stage4/DispensationTerritory.lean
+@@ -1,4 +1,4 @@
+-import CanonLaw.Stage4.AdministrativeActs
++import CanonLaw.Stage4.DispensationAuthorityAndLimits
+ 
+ /-! C.91, local witness in
+ `data/processed/reconciled-candidate-inventory.json`. This concerns the
+@@ -8,57 +8,58 @@ unknown or unsurveyed witness. -/
+ namespace CanonLaw.Stage4.DispensationTerritory
+ 
+ open CanonLaw.Ontology
+-open CanonLaw.Stage4.AdministrativeActs
++open CanonLaw.Stage4.DispensationAuthorityAndLimits
+ 
+ structure TerritorialDispensationCase where
+-  dispensation : DispensationCase
++  dispensation : GrantingAuthorityModel
+   holder : SubjectId
+-  holderIsIssuer : holder = dispensation.act.issuer
++  holderIsIssuer : holder = dispensation.matter.proposedAct.issuer
+   recipient : SubjectId
+-  recipientIsBeneficiary : recipient = dispensation.act.beneficiary
++  recipientIsBeneficiary : recipient = dispensation.matter.proposedAct.beneficiary
+   holderTerritory : TerritoryId
++  territoryOfHolder : SubjectId → TerritoryId → Instant → Prop
++  identifiedTerritory : territoryOfHolder holder holderTerritory dispensation.matter.proposedAct.issuedAt
+   locationAt : SubjectId → Instant → TerritoryId → Prop
+-  subjectOf : SubjectId → SubjectId → Prop
++  subjectOf : SubjectId → SubjectId → Instant → Prop
+   traveler : SubjectId → Instant → Prop
+-  selectedContrary : Option WitnessId
+-  expresslyProhibitsTravelerDispensation : WitnessId → SubjectId → TerritoryId → Prop
++  expresslyProhibitsTravelerDispensation : WitnessId → SubjectId → TerritoryId → VersionId → SubjectId → Instant → Prop
+   contrarySurveyComplete : Prop
+ 
+ def HasEstablishedExpressContrary (c : TerritorialDispensationCase) : Prop :=
+-  ∃ witness, c.selectedContrary = some witness ∧
+-    c.expresslyProhibitsTravelerDispensation witness c.holder c.holderTerritory
++  ∃ witness, c.expresslyProhibitsTravelerDispensation witness c.holder c.holderTerritory
++    c.dispensation.matter.law c.recipient c.dispensation.matter.proposedAct.issuedAt
+ 
+ inductive MayExerciseDispensingPowerByCanon91
+     (c : TerritorialDispensationCase) : Prop where
+   | subject :
+-      authorityGround c.dispensation →
+-      c.subjectOf c.holder c.recipient →
++      GrantableUnderCanon85 c.dispensation →
++      c.subjectOf c.holder c.recipient c.dispensation.matter.proposedAct.issuedAt →
+       MayExerciseDispensingPowerByCanon91 c
+   | travelerPresent :
+-      authorityGround c.dispensation →
+-      c.traveler c.recipient c.dispensation.act.issuedAt →
+-      c.locationAt c.recipient c.dispensation.act.issuedAt
++      GrantableUnderCanon85 c.dispensation →
++      c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt →
++      c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
+         c.holderTerritory →
+       c.contrarySurveyComplete →
+       ¬ HasEstablishedExpressContrary c →
+       MayExerciseDispensingPowerByCanon91 c
+   | self :
+-      authorityGround c.dispensation →
++      GrantableUnderCanon85 c.dispensation →
+       c.recipient = c.holder →
+       MayExerciseDispensingPowerByCanon91 c
+ 
+ theorem power_over_subject_independent_of_both_locations
+     (c : TerritorialDispensationCase)
+-    (power : authorityGround c.dispensation)
+-    (subject : c.subjectOf c.holder c.recipient) :
++    (power : GrantableUnderCanon85 c.dispensation)
++    (subject : c.subjectOf c.holder c.recipient c.dispensation.matter.proposedAct.issuedAt) :
+     MayExerciseDispensingPowerByCanon91 c :=
+   .subject power subject
+ 
+ theorem present_traveler_requires_completed_contrary_survey
+     (c : TerritorialDispensationCase)
+-    (power : authorityGround c.dispensation)
+-    (traveler : c.traveler c.recipient c.dispensation.act.issuedAt)
+-    (present : c.locationAt c.recipient c.dispensation.act.issuedAt
++    (power : GrantableUnderCanon85 c.dispensation)
++    (traveler : c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt)
++    (present : c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
+       c.holderTerritory)
+     (survey : c.contrarySurveyComplete)
+     (noContrary : ¬ HasEstablishedExpressContrary c) :
+@@ -67,14 +68,14 @@ theorem present_traveler_requires_completed_contrary_survey
+ 
+ theorem self_dispensation_uses_existing_power
+     (c : TerritorialDispensationCase)
+-    (power : authorityGround c.dispensation)
++    (power : GrantableUnderCanon85 c.dispensation)
+     (self : c.recipient = c.holder) :
+     MayExerciseDispensingPowerByCanon91 c :=
+   .self power self
+ 
+ theorem absence_of_power_blocks_all_canon91_routes
+     (c : TerritorialDispensationCase)
+-    (noPower : ¬ authorityGround c.dispensation) :
++    (noPower : ¬ GrantableUnderCanon85 c.dispensation) :
+     ¬ MayExerciseDispensingPowerByCanon91 c := by
+   intro route
+   cases route with
+@@ -85,9 +86,9 @@ theorem absence_of_power_blocks_all_canon91_routes
+ theorem identified_contrary_blocks_traveler_route
+     (c : TerritorialDispensationCase)
+     (contrary : HasEstablishedExpressContrary c) :
+-    ¬ (authorityGround c.dispensation ∧
+-      c.traveler c.recipient c.dispensation.act.issuedAt ∧
+-      c.locationAt c.recipient c.dispensation.act.issuedAt
++    ¬ (GrantableUnderCanon85 c.dispensation ∧
++      c.traveler c.recipient c.dispensation.matter.proposedAct.issuedAt ∧
++      c.locationAt c.recipient c.dispensation.matter.proposedAct.issuedAt
+         c.holderTerritory ∧ c.contrarySurveyComplete ∧
+       ¬ HasEstablishedExpressContrary c) := by
+   intro route
+diff --git a/CanonLaw/Stage4/DomicileDerivation.lean b/CanonLaw/Stage4/DomicileDerivation.lean
+index 105f64e..0087f1e 100644
+--- a/CanonLaw/Stage4/DomicileDerivation.lean
++++ b/CanonLaw/Stage4/DomicileDerivation.lean
+@@ -217,7 +217,7 @@ theorem common_home_duty_does_not_create_a_factual_home
+       Canon104CommonHomeDuty c ∧ ¬ ActuallyCommonHome c := by
+   let facts : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
+     fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False,
+-    fun _ _ _ => False, fun _ _ _ => False⟩
++    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
+   let c : SpousesHomeCase := ⟨facts, p, q, different,
+     fun a b => a = p ∧ b = q, ⟨rfl, rfl⟩, t, False, False⟩
+   refine ⟨c, by simp [Canon104CommonHomeDuty, c], ?_⟩
+diff --git a/CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean b/CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean
+index deadb8b..3b769f8 100644
+--- a/CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean
++++ b/CanonLaw/Stage4/OriginAndSpousalHomeReadings.lean
+@@ -26,9 +26,10 @@ structure ParentalOriginCase where
+   birthOccurred : eventCoherent facts birth
+   bornTo : EventId → PhysicalPersonId → Prop
+   identifiedChild : bornTo birth.id child
+-  parentOf : PhysicalPersonId → PhysicalPersonId → Prop
+-  fatherIsParent : parentOf father child
+-  motherIsParent : parentOf mother child
++  fatherOf : PhysicalPersonId → PhysicalPersonId → Prop
++  motherOf : PhysicalPersonId → PhysicalPersonId → Prop
++  fatherIsParent : fatherOf father child
++  motherIsParent : motherOf mother child
+   priority : ParentPriority
+ 
+ def CommonDomicile (c : ParentalOriginCase)
+@@ -44,7 +45,8 @@ def CommonQuasiDomicile (c : ParentalOriginCase)
+ def MaternalHome (c : ParentalOriginCase)
+     (place : TerritoryId) : Prop :=
+   c.homes.domicile c.mother place c.birth.occurredAt ∨
+-  c.homes.quasiDomicile c.mother place c.birth.occurredAt
++  ((∀ other, ¬ c.homes.domicile c.mother other c.birth.occurredAt) ∧
++    c.homes.quasiDomicile c.mother place c.birth.occurredAt)
+ 
+ def DivergentParentalDomiciles (c : ParentalOriginCase) : Prop :=
+   ∃ fatherPlace motherPlace,
+@@ -90,62 +92,83 @@ inductive SpecialOriginPriority where
+   | transientFirst | abandonedFirst | bothRoutes
+   deriving DecidableEq
+ 
+-structure SpecialOriginCase where
++structure TransientBirthEvidence where
+   parental : ParentalOriginCase
+   birthPlace : TerritoryId
+   bornIn : EventId → TerritoryId → Prop
+   identifiedBirthPlace : bornIn parental.birth.id birthPlace
++  fatherTransient : transientAt parental.homes parental.father parental.birth.occurredAt
++  motherTransient : transientAt parental.homes parental.mother parental.birth.occurredAt
++
++structure AbandonedFindingEvidence where
++  facts : CoherentFacts
++  child : PhysicalPersonId
+   discovery : Event
+-  discoveryOccurred : eventCoherent parental.facts discovery
++  discoveryOccurred : eventCoherent facts discovery
+   foundPlace : TerritoryId
+   foundIn : EventId → PhysicalPersonId → TerritoryId → Prop
+-  identifiedFinding : foundIn discovery.id parental.child foundPlace
++  identifiedFinding : foundIn discovery.id child foundPlace
++
++/-- Neither parentage nor place of birth must be known for the abandoned-child
++route, and discovery is not required for the child-of-transients route. -/
++structure SpecialOriginCase where
++  child : PhysicalPersonId
++  facts : CoherentFacts
++  childOfTransients : PhysicalPersonId → Prop
+   abandoned : PhysicalPersonId → Prop
++  acceptsBirthEvidence : TransientBirthEvidence → Prop
++  acceptsFindingEvidence : AbandonedFindingEvidence → Prop
+   priority : SpecialOriginPriority
+ 
+ def ChildOfTransients (c : SpecialOriginCase) : Prop :=
+-  transientAt c.parental.homes c.parental.father
+-    c.parental.birth.occurredAt ∧
+-  transientAt c.parental.homes c.parental.mother
+-    c.parental.birth.occurredAt
++  c.childOfTransients c.child
+ 
+ inductive OriginByCanon101p2 (c : SpecialOriginCase) :
+     TerritoryId → Prop where
+-  | transients : ChildOfTransients c →
+-      (¬ c.abandoned c.parental.child ∨
++  | transients (b : TransientBirthEvidence) : ChildOfTransients c →
++      c.acceptsBirthEvidence b →
++      b.parental.child = c.child → b.parental.facts = c.facts →
++      (¬ c.abandoned c.child ∨
+         c.priority = .transientFirst ∨ c.priority = .bothRoutes) →
+-      OriginByCanon101p2 c c.birthPlace
+-  | abandoned : c.abandoned c.parental.child →
++      OriginByCanon101p2 c b.birthPlace
++  | abandoned (f : AbandonedFindingEvidence) : c.abandoned c.child →
++      c.acceptsFindingEvidence f →
++      f.child = c.child → f.facts = c.facts →
+       (¬ ChildOfTransients c ∨
+         c.priority = .abandonedFirst ∨ c.priority = .bothRoutes) →
+-      OriginByCanon101p2 c c.foundPlace
++      OriginByCanon101p2 c f.foundPlace
+ 
+ theorem overlapping_special_routes_can_retain_both_places
+     (c : SpecialOriginCase)
+-    (transient : ChildOfTransients c)
+-    (abandoned : c.abandoned c.parental.child)
++    (b : TransientBirthEvidence) (f : AbandonedFindingEvidence)
++    (transient : ChildOfTransients c) (abandoned : c.abandoned c.child)
++    (birthAccepted : c.acceptsBirthEvidence b) (findingAccepted : c.acceptsFindingEvidence f)
++    (sameChildBirth : b.parental.child = c.child) (sameFactsBirth : b.parental.facts = c.facts)
++    (sameChildFinding : f.child = c.child) (sameFactsFinding : f.facts = c.facts)
+     (both : c.priority = .bothRoutes) :
+-    OriginByCanon101p2 c c.birthPlace ∧
+-      OriginByCanon101p2 c c.foundPlace :=
+-  ⟨.transients transient (Or.inr (Or.inr both)),
+-    .abandoned abandoned (Or.inr (Or.inr both))⟩
++    OriginByCanon101p2 c b.birthPlace ∧
++      OriginByCanon101p2 c f.foundPlace :=
++  ⟨.transients b transient birthAccepted sameChildBirth sameFactsBirth (Or.inr (Or.inr both)),
++    .abandoned f abandoned findingAccepted sameChildFinding sameFactsFinding (Or.inr (Or.inr both))⟩
+ 
+ inductive OriginByCanon101 (c : SpecialOriginCase) :
+     TerritoryId → Prop where
+-  | ordinary (place : TerritoryId) :
++  | ordinary (place : TerritoryId) (parental : ParentalOriginCase) :
++      parental.child = c.child → parental.facts = c.facts →
+       ¬ ChildOfTransients c →
+-      ¬ c.abandoned c.parental.child →
+-      OriginByCanon101p1 c.parental place →
+-      OriginByCanon101 c place
++      ¬ c.abandoned c.child →
++      OriginByCanon101p1 parental place → OriginByCanon101 c place
+   | special (place : TerritoryId) :
+       OriginByCanon101p2 c place → OriginByCanon101 c place
+ 
+ theorem abandoned_child_uses_identified_special_route
+-    (c : SpecialOriginCase)
+-    (abandoned : c.abandoned c.parental.child)
+-    (notTransient : ¬ ChildOfTransients c) :
+-    OriginByCanon101 c c.foundPlace :=
+-  .special c.foundPlace (.abandoned abandoned (Or.inl notTransient))
++    (c : SpecialOriginCase) (f : AbandonedFindingEvidence)
++    (abandoned : c.abandoned c.child)
++    (accepted : c.acceptsFindingEvidence f)
++    (sameChild : f.child = c.child) (sameFacts : f.facts = c.facts)
++    (route : ¬ ChildOfTransients c ∨ c.priority = .abandonedFirst ∨ c.priority = .bothRoutes) :
++    OriginByCanon101 c f.foundPlace :=
++  .special f.foundPlace (.abandoned f abandoned accepted sameChild sameFacts route)
+ 
+ inductive CommonHomeReading where | sameKind | eitherKind
+   deriving DecidableEq
+diff --git a/CanonLaw/Stage4/PersonsAndDomicile.lean b/CanonLaw/Stage4/PersonsAndDomicile.lean
+index 73684fa..3052eda 100644
+--- a/CanonLaw/Stage4/PersonsAndDomicile.lean
++++ b/CanonLaw/Stage4/PersonsAndDomicile.lean
+@@ -28,6 +28,7 @@ structure PlaceFacts where
+   intendsThreeMonths : PhysicalPersonId → TerritoryId → Instant → Prop
+   completedFiveYears : PhysicalPersonId → TerritoryId → Instant → Prop
+   completedThreeMonths : PhysicalPersonId → TerritoryId → Instant → Prop
++  presentAt : PhysicalPersonId → TerritoryId → Instant → Prop
+ 
+ def domicileAcquisitionGround (f : PlaceFacts) (p : PhysicalPersonId)
+     (place : TerritoryId) (t : Instant) : Prop :=
+@@ -52,19 +53,19 @@ every place where either kind of home is held. `current` is the supplied
+ actual location; it is not the sustained residence used for c.102. -/
+ def travelerAt (f : PlaceFacts) (p : PhysicalPersonId) (current : TerritoryId)
+     (t : Instant) : Prop :=
+-  ¬ f.domicile p current t ∧ ¬ f.quasiDomicile p current t ∧
++  f.presentAt p current t ∧ ¬ f.domicile p current t ∧ ¬ f.quasiDomicile p current t ∧
+   (∃ home, f.domicile p home t ∨ f.quasiDomicile p home t)
+ 
+ theorem traveler_retains_home (f : PlaceFacts) (p : PhysicalPersonId)
+     (current : TerritoryId) (t : Instant) (h : travelerAt f p current t) :
+     ∃ home, residentAt f p home t ∨ temporaryResidentAt f p home t := by
+-  exact h.2.2
++  exact h.2.2.2
+ 
+ theorem traveler_not_transient (f : PlaceFacts) (p : PhysicalPersonId)
+     (current : TerritoryId) (t : Instant) (h : travelerAt f p current t) :
+     ¬ transientAt f p t := by
+   intro ht
+-  rcases h.2.2 with ⟨home, hd | hq⟩
++  rcases h.2.2.2 with ⟨home, hd | hq⟩
+   · exact (ht home).1 hd
+   · exact (ht home).2 hq
+ 
+@@ -72,7 +73,7 @@ theorem traveler_not_resident_at_current (f : PlaceFacts)
+     (p : PhysicalPersonId) (current : TerritoryId) (t : Instant)
+     (h : travelerAt f p current t) :
+     ¬ residentAt f p current t ∧ ¬ temporaryResidentAt f p current t :=
+-  ⟨h.1, h.2.1⟩
++  ⟨h.2.1, h.2.2.1⟩
+ 
+ theorem no_local_home_with_no_retained_home_is_not_travel
+     (f : PlaceFacts) (p : PhysicalPersonId) (current : TerritoryId)
+@@ -91,13 +92,13 @@ theorem traveler_and_transient_cases_are_satisfiable
+   · let f : PlaceFacts := ⟨fun _ place _ => place = home,
+       fun _ _ _ => False, fun _ _ _ => True,
+       fun _ _ _ => False, fun _ _ _ => False,
+-      fun _ _ _ => False, fun _ _ _ => False⟩
++      fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
+     refine ⟨f, p, current, t, ?_⟩
+-    exact ⟨distinct, (fun impossible => impossible),
++    exact ⟨trivial, distinct, (fun impossible => impossible),
+       home, Or.inl rfl⟩
+   · let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
+       fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
+-      fun _ _ _ => False, fun _ _ _ => False⟩
++      fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
+     exact ⟨f, p, t, fun _ =>
+       ⟨(fun impossible => impossible), (fun impossible => impossible)⟩⟩
+ 
+@@ -147,7 +148,7 @@ theorem acquisition_model_short_stay_boundary :
+       ¬ temporaryResidentAt m.facts p place t := by
+   let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
+     fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
+-    fun _ _ _ => False, fun _ _ _ => False⟩
++    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
+   let m : AcquisitionModel := ⟨f,
+     by intro p place t h; simp [domicileAcquisitionGround, f] at h,
+     by intro p place t h; simp [quasiAcquisitionGround, f] at h⟩
+@@ -227,7 +228,7 @@ theorem residence_alone_not_acquisition :
+       f.resides p place t ∧ ¬ domicileAcquisitionGround f p place t := by
+   let f : PlaceFacts := ⟨fun _ _ _ => False, fun _ _ _ => False,
+     fun _ _ _ => True, fun _ _ _ => False, fun _ _ _ => False,
+-    fun _ _ _ => False, fun _ _ _ => False⟩
++    fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => True⟩
+   exact ⟨f, ⟨"p"⟩, ⟨"place"⟩, ⟨0⟩, trivial, by simp [domicileAcquisitionGround, f]⟩
+ 
+ /-- Departure requires a separately supplied intent and respects derivative
+diff --git a/CanonLaw/Stage4/PrivilegeCessation.lean b/CanonLaw/Stage4/PrivilegeCessation.lean
+index 748aa54..7006ab8 100644
+--- a/CanonLaw/Stage4/PrivilegeCessation.lean
++++ b/CanonLaw/Stage4/PrivilegeCessation.lean
+@@ -26,8 +26,8 @@ structure PrivilegeCase where
+   grantedOnlyToIndividual : Prop
+   grantedToJuridic : Prop
+   grantedForDignity : Prop
+-  individualGrantCoherent : ∀ p, beneficiary = .individual p →
+-    grantedOnlyToIndividual
++  soleGrantExcludesOtherKinds : grantedOnlyToIndividual →
++    ¬ grantedToJuridic ∧ ¬ grantedForDignity
+   juridicGrantCoherent : ∀ p, beneficiary = .juridic p →
+     grantedToJuridic
+   dignityGrantCoherent :
+@@ -38,39 +38,56 @@ structure PrivilegeCase where
+   renouncer : SubjectId
+   renunciationOf : ActId → ActId → Prop
+   renunciationActor : ActId → SubjectId → Prop
+-  authorityAccepted : ActId → Prop
++  renouncedAt : Instant
++  renunciationOccurredAt : ActId → Instant → Prop
++  acceptedBy : ActId → SubjectId → Instant → Prop
++  authorityCompetentToAccept : SubjectId → ActId → Instant → Prop
+ 
+ def ActualRenunciation (c : PrivilegeCase) : Prop :=
+   c.renunciationOf c.renunciationAct c.act.identity ∧
+-  c.renunciationActor c.renunciationAct c.renouncer
++  c.renunciationActor c.renunciationAct c.renouncer ∧
++  c.renunciationOccurredAt c.renunciationAct c.renouncedAt ∧
++  c.act.issuedAt.tick ≤ c.renouncedAt.tick
++
++def MayRenounceDignityGrantAsJuridicPerson (c : PrivilegeCase) : Prop :=
++  c.grantedToJuridic ∧
++    (∃ p, c.act.beneficiary = .juridic p ∧ c.renouncer = .juridic p) ∧
++    ¬ c.harmsChurchOrOthers
+ 
+ def MayRenounceUnderCanon80 (c : PrivilegeCase) : Prop :=
+   match c.beneficiary with
+   | .individual p => c.renouncer = .physical p ∧ c.grantedOnlyToIndividual
+   | .juridic p => c.renouncer = .juridic p ∧
+       ¬ c.harmsChurchOrOthers
+-  | .dignityOfPlace _ => False
+-  | .dignityOfThing _ => False
++  | .dignityOfPlace _ => MayRenounceDignityGrantAsJuridicPerson c
++  | .dignityOfThing _ => MayRenounceDignityGrantAsJuridicPerson c
++
++def CompetentAcceptanceOfRenunciation (c : PrivilegeCase) : Prop :=
++  ∃ authority time,
++    c.acceptedBy c.renunciationAct authority time ∧
++    c.authorityCompetentToAccept authority c.act.identity time ∧
++    c.renouncedAt.tick ≤ time.tick
+ 
+ /-- A purported renunciation lacks the c.80 cessation route until competent
+ acceptance. Authorization to renounce is separate from acceptance. -/
+ def CeasedByCanon80Renunciation (c : PrivilegeCase) : Prop :=
+   ActualRenunciation c ∧ MayRenounceUnderCanon80 c ∧
+-  c.authorityAccepted c.renunciationAct
++  CompetentAcceptanceOfRenunciation c
+ 
+ theorem unaccepted_renunciation_does_not_end_privilege (c : PrivilegeCase)
+-    (unaccepted : ¬ c.authorityAccepted c.renunciationAct) :
++    (unaccepted : ¬ CompetentAcceptanceOfRenunciation c) :
+     ¬ CeasedByCanon80Renunciation c := by
+   intro cessation
+   exact unaccepted cessation.2.2
+ 
+ theorem individual_may_renounce_individual_grant (c : PrivilegeCase)
+     (p : PhysicalPersonId) (individual : c.beneficiary = .individual p)
+-    (actor : c.renouncer = .physical p) :
++    (actor : c.renouncer = .physical p)
++    (soleBenefit : c.grantedOnlyToIndividual) :
+     MayRenounceUnderCanon80 c := by
+   unfold MayRenounceUnderCanon80
+   rw [individual]
+-  exact ⟨actor, c.individualGrantCoherent p individual⟩
++  exact ⟨actor, soleBenefit⟩
+ 
+ theorem individual_cannot_renounce_juridic_grant (c : PrivilegeCase)
+     (p : JuridicPersonId) (individual : PhysicalPersonId)
+@@ -92,6 +109,33 @@ theorem harmful_juridic_renunciation_is_not_permitted (c : PrivilegeCase)
+   intro permitted
+   exact permitted.2 harm
+ 
++theorem individual_cannot_renounce_dignity_grant
++    (c : PrivilegeCase) (p : PhysicalPersonId)
++    (individual : c.renouncer = .physical p)
++    (dignity : c.grantedForDignity) :
++    ¬ MayRenounceUnderCanon80 c := by
++  unfold MayRenounceUnderCanon80
++  split
++  · intro allowed
++    exact (c.soleGrantExcludesOtherKinds allowed.2).2 dignity
++  · intro allowed
++    rw [individual] at allowed
++    cases allowed.1
++  · intro allowed
++    rcases allowed.2.1 with ⟨j, _, renouncer⟩
++    rw [individual] at renouncer
++    cases renouncer
++  · intro allowed
++    rcases allowed.2.1 with ⟨j, _, renouncer⟩
++    rw [individual] at renouncer
++    cases renouncer
++
++theorem dignity_grant_to_juridic_person_requires_no_harm
++    (c : PrivilegeCase)
++    (harm : c.harmsChurchOrOthers) :
++    ¬ MayRenounceDignityGrantAsJuridicPerson c :=
++  fun permitted => permitted.2.2 harm
++
+ /-- C.82 separates use history from prescription. In particular non-use
+ does not itself establish the external legal fact of prescription. -/
+ structure PrivilegeUseCase where
+@@ -126,25 +170,37 @@ theorem contrary_use_without_prescription_does_not_end_privilege
+ identified privilege. No general delegated-power calculus is assumed. -/
+ structure PrivilegeTermCase where
+   privilege : PrivilegeCase
+-  elapsedTerm : Prop
+-  casesUsed : Nat
+-  caseLimit : Option Nat
++  assessedAt : Instant
++  termEndsAt : ActId → Instant → Prop
++  casesUsed : List ActId
++  usedCasesDistinct : casesUsed.Nodup
++  completedCaseOf : ActId → ActId → Instant → Prop
++  completeCases : ∀ used, used ∈ casesUsed ↔
++    completedCaseOf used privilege.act.identity assessedAt
++  specifiedCaseLimit : ActId → Nat → Prop
+   canon142p2Protects : ActId → Prop
+ 
++def ElapsedPrivilegeTerm (c : PrivilegeTermCase) : Prop :=
++  ∃ endpoint, c.termEndsAt c.privilege.act.identity endpoint ∧
++    c.privilege.act.issuedAt.tick ≤ endpoint.tick ∧
++    endpoint.tick ≤ c.assessedAt.tick
++
+ def TermOrCaseExhausted (c : PrivilegeTermCase) : Prop :=
+-  c.elapsedTerm ∨ ∃ limit, c.caseLimit = some limit ∧ limit ≤ c.casesUsed
++  ElapsedPrivilegeTerm c ∨ ∃ limit,
++    c.specifiedCaseLimit c.privilege.act.identity limit ∧
++      limit ≤ c.casesUsed.length
+ 
+ def CeasedByCanon83p1 (c : PrivilegeTermCase) : Prop :=
+   TermOrCaseExhausted c ∧ ¬ c.canon142p2Protects c.privilege.act.identity
+ 
+ theorem term_expiry_ends_unprotected_privilege (c : PrivilegeTermCase)
+-    (elapsed : c.elapsedTerm)
++    (elapsed : ElapsedPrivilegeTerm c)
+     (noException : ¬ c.canon142p2Protects c.privilege.act.identity) :
+     CeasedByCanon83p1 c := ⟨Or.inl elapsed, noException⟩
+ 
+ theorem exact_case_limit_ends_unprotected_privilege (c : PrivilegeTermCase)
+-    (limit : Nat) (specified : c.caseLimit = some limit)
+-    (used : limit ≤ c.casesUsed)
++    (limit : Nat) (specified : c.specifiedCaseLimit c.privilege.act.identity limit)
++    (used : limit ≤ c.casesUsed.length)
+     (noException : ¬ c.canon142p2Protects c.privilege.act.identity) :
+     CeasedByCanon83p1 c :=
+   ⟨Or.inr ⟨limit, specified, used⟩, noException⟩
+@@ -161,95 +217,120 @@ circumstances. Actual change without that judgment does not trigger this
+ route. The harmful and illicit outcomes remain alternatives. -/
+ structure ChangedCircumstancesCase where
+   privilege : PrivilegeCase
++  facts : CoherentFacts
++  changeEvent : EventId
++  changedAt : Instant
++  changeOccurred : facts.facts.eventOccurred changeEvent changedAt
++  changeAfterGrant : privilege.act.issuedAt.tick < changedAt.tick
++  changesCircumstancesOf : EventId → ActId → Prop
+   authority : SubjectId
+-  competent : SubjectId → ActId → Prop
+-  changed : Prop
+-  judgedHarmful : SubjectId → ActId → Prop
+-  judgedIllicitUse : SubjectId → ActId → Prop
++  judgment : ActId
++  judgedAt : Instant
++  judgmentAfterChange : changedAt.tick ≤ judgedAt.tick
++  competent : SubjectId → ActId → Instant → Prop
++  actualJudgmentBy : ActId → SubjectId → Instant → Prop
++  judgedHarmfulBecauseOfChange : ActId → ActId → EventId → Prop
++  judgedIllicitUseBecauseOfChange : ActId → ActId → EventId → Prop
+ 
+ def CeasedByCanon83p2 (c : ChangedCircumstancesCase) : Prop :=
+-  c.changed ∧ c.competent c.authority c.privilege.act.identity ∧
+-  (c.judgedHarmful c.authority c.privilege.act.identity ∨
+-    c.judgedIllicitUse c.authority c.privilege.act.identity)
++  c.changesCircumstancesOf c.changeEvent c.privilege.act.identity ∧
++  c.competent c.authority c.privilege.act.identity c.judgedAt ∧
++  c.actualJudgmentBy c.judgment c.authority c.judgedAt ∧
++  (c.judgedHarmfulBecauseOfChange c.judgment c.privilege.act.identity c.changeEvent ∨
++    c.judgedIllicitUseBecauseOfChange c.judgment c.privilege.act.identity c.changeEvent)
+ 
+ theorem change_without_competent_judgment_does_not_end_privilege
+     (c : ChangedCircumstancesCase)
+-    (noCompetence : ¬ c.competent c.authority c.privilege.act.identity) :
++    (noCompetence : ¬ c.competent c.authority c.privilege.act.identity c.judgedAt) :
+     ¬ CeasedByCanon83p2 c := by
+   intro ceased
+   exact noCompetence ceased.2.1
+ 
+ theorem harmful_competent_judgment_ends_privilege
+-    (c : ChangedCircumstancesCase) (changed : c.changed)
+-    (competent : c.competent c.authority c.privilege.act.identity)
+-    (harmful : c.judgedHarmful c.authority c.privilege.act.identity) :
+-    CeasedByCanon83p2 c := ⟨changed, competent, Or.inl harmful⟩
+-
+-/-- C.84 distinguishes deserving deprivation from an ordinary's duty after
+-an unsuccessful warning. The warning is attached to the same privilege and
+-precedes the subsequent grave abuse. -/
++    (c : ChangedCircumstancesCase)
++    (changed : c.changesCircumstancesOf c.changeEvent c.privilege.act.identity)
++    (competent : c.competent c.authority c.privilege.act.identity c.judgedAt)
++    (judgment : c.actualJudgmentBy c.judgment c.authority c.judgedAt)
++    (harmful : c.judgedHarmfulBecauseOfChange c.judgment c.privilege.act.identity c.changeEvent) :
++    CeasedByCanon83p2 c := ⟨changed, competent, judgment, Or.inl harmful⟩
++
++/-- C.84's first sentence concerns actual abuse, without requiring warning
++or severity. The subsequent duties are attached to the warned grave case. -/
+ structure PrivilegeAbuseCase where
+   privilege : PrivilegeCase
+   facts : CoherentFacts
+   holder : SubjectId
+   holderOf : ActId → SubjectId → Prop
+   actualHolder : holderOf privilege.act.identity holder
++  abuse : Event
++  abuseOccurred : eventCoherent facts abuse
++  abuseOf : EventId → ActId → SubjectId → Prop
++  abuseRelevant : abuseOf abuse.id privilege.act.identity holder
++  abuseAfterGrant : privilege.act.issuedAt.tick ≤ abuse.occurredAt.tick
++  abuseGrave : EventId → Prop
++
++structure WarnedPrivilegeAbuseCase where
++  case : PrivilegeAbuseCase
+   ordinary : SubjectId
+   apostolicSee : SubjectId
++  isApostolicSee : SubjectId → Prop
++  identifiedSee : isApostolicSee apostolicSee
+   distinctAuthorities : ordinary ≠ apostolicSee
+-  isOrdinaryFor : SubjectId → SubjectId → Prop
+-  competentOrdinary : isOrdinaryFor ordinary holder
++  isOrdinaryFor : SubjectId → SubjectId → Instant → Prop
++  competentOrdinary : isOrdinaryFor ordinary case.holder case.abuse.occurredAt
+   warning : Event
+-  warningOccurred : eventCoherent facts warning
++  warningOccurred : eventCoherent case.facts warning
+   warningOf : EventId → ActId → SubjectId → Prop
+-  warningRelevant : warningOf warning.id privilege.act.identity holder
+-  abuse : Event
+-  abuseOccurred : eventCoherent facts abuse
+-  abuseOf : EventId → ActId → SubjectId → Prop
+-  abuseRelevant : abuseOf abuse.id privilege.act.identity holder
+-  warningBeforeAbuse : warning.occurredAt.tick < abuse.occurredAt.tick
++  warningRelevant : warningOf warning.id case.privilege.act.identity case.holder
++  warningAfterGrant : case.privilege.act.issuedAt.tick ≤ warning.occurredAt.tick
++  warningBeforeAbuse : warning.occurredAt.tick < case.abuse.occurredAt.tick
+   warningInVain : EventId → EventId → Prop
+-  unsuccessful : warningInVain warning.id abuse.id
+-  abuseGrave : EventId → Prop
++  unsuccessful : warningInVain warning.id case.abuse.id
+ 
+-def PrivilegeAbuseCase.grantorWasOrdinary (c : PrivilegeAbuseCase) : Prop :=
+-  c.privilege.act.issuer = c.ordinary
++def WarnedPrivilegeAbuseCase.grantorWasOrdinary (c : WarnedPrivilegeAbuseCase) : Prop :=
++  c.case.privilege.act.issuer = c.ordinary
+ 
+-def PrivilegeAbuseCase.grantedByApostolicSee (c : PrivilegeAbuseCase) : Prop :=
+-  c.privilege.act.issuer = c.apostolicSee
++def WarnedPrivilegeAbuseCase.grantedByApostolicSee (c : WarnedPrivilegeAbuseCase) : Prop :=
++  c.case.privilege.act.issuer = c.apostolicSee
+ 
+ def DeservesDeprivationByCanon84 (c : PrivilegeAbuseCase) : Prop :=
+-  eventCoherent c.facts c.abuse
++  eventCoherent c.facts c.abuse ∧ c.abuseOf c.abuse.id c.privilege.act.identity c.holder
++
++def WarnedGraveAbuseByCanon84 (c : WarnedPrivilegeAbuseCase) : Prop :=
++  DeservesDeprivationByCanon84 c.case ∧ c.case.abuseGrave c.case.abuse.id ∧
++  c.warningInVain c.warning.id c.case.abuse.id
+ 
+-def DutyToDepriveByCanon84 (c : PrivilegeAbuseCase) : Prop :=
+-  eventCoherent c.facts c.abuse ∧ c.abuseGrave c.abuse.id ∧
+-  c.warningInVain c.warning.id c.abuse.id ∧ c.grantorWasOrdinary
++def DutyToDepriveByCanon84 (c : WarnedPrivilegeAbuseCase) : Prop :=
++  WarnedGraveAbuseByCanon84 c ∧ c.grantorWasOrdinary
+ 
+-def DutyToNotifyApostolicSeeByCanon84 (c : PrivilegeAbuseCase) : Prop :=
+-  eventCoherent c.facts c.abuse ∧ c.grantedByApostolicSee
++/-- At least the warned grave-abuse case requires notification in place of
++an ordinary's own-grant deprivation route for an Apostolic See grant. -/
++def DutyToNotifyApostolicSeeByCanon84 (c : WarnedPrivilegeAbuseCase) : Prop :=
++  WarnedGraveAbuseByCanon84 c ∧ c.grantedByApostolicSee
+ 
+ theorem warned_grave_abuse_of_own_grant_requires_deprivation
+-    (c : PrivilegeAbuseCase)
+-    (grave : c.abuseGrave c.abuse.id)
++    (c : WarnedPrivilegeAbuseCase)
++    (grave : c.case.abuseGrave c.case.abuse.id)
+     (ownGrant : c.grantorWasOrdinary) :
+     DutyToDepriveByCanon84 c :=
+-  ⟨c.abuseOccurred, grave, c.unsuccessful, ownGrant⟩
++  ⟨⟨⟨c.case.abuseOccurred, c.case.abuseRelevant⟩, grave, c.unsuccessful⟩, ownGrant⟩
+ 
+ theorem apostolic_grant_requires_notification_not_own_grant_route
+-    (c : PrivilegeAbuseCase)
++    (c : WarnedPrivilegeAbuseCase)
++    (grave : c.case.abuseGrave c.case.abuse.id)
+     (apostolic : c.grantedByApostolicSee) :
+     DutyToNotifyApostolicSeeByCanon84 c ∧
+       ¬ DutyToDepriveByCanon84 c := by
+-  refine ⟨⟨c.abuseOccurred, apostolic⟩, ?_⟩
++  refine ⟨⟨⟨⟨c.case.abuseOccurred, c.case.abuseRelevant⟩, grave, c.unsuccessful⟩, apostolic⟩, ?_⟩
+   intro deprivation
+-  exact c.distinctAuthorities (deprivation.2.2.2.symm.trans apostolic)
++  exact c.distinctAuthorities (deprivation.2.symm.trans apostolic)
+ 
+ theorem nongrave_abuse_can_deserve_but_not_trigger_canon84_deprivation
+-    (c : PrivilegeAbuseCase)
+-    (notGrave : ¬ c.abuseGrave c.abuse.id) :
+-    DeservesDeprivationByCanon84 c ∧ ¬ DutyToDepriveByCanon84 c := by
+-  refine ⟨c.abuseOccurred, ?_⟩
++    (c : WarnedPrivilegeAbuseCase)
++    (notGrave : ¬ c.case.abuseGrave c.case.abuse.id) :
++    DeservesDeprivationByCanon84 c.case ∧ ¬ DutyToDepriveByCanon84 c := by
++  refine ⟨⟨c.case.abuseOccurred, c.case.abuseRelevant⟩, ?_⟩
+   intro duty
+-  exact notGrave duty.2.1
++  exact notGrave duty.1.2.1
+ 
+ end CanonLaw.Stage4.PrivilegeCessation
+diff --git a/CanonLaw/Stage4/PrivilegeDestruction.lean b/CanonLaw/Stage4/PrivilegeDestruction.lean
+index c501a9f..e1a35a5 100644
+--- a/CanonLaw/Stage4/PrivilegeDestruction.lean
++++ b/CanonLaw/Stage4/PrivilegeDestruction.lean
+@@ -23,20 +23,24 @@ structure DestructionCase where
+   facts : CoherentFacts
+   destructionEvent : EventId
+   destructionTime : Instant
++  grantBeforeDestruction : privilege.act.issuedAt.tick ≤ destructionTime.tick
++  privilegeInForceBeforeDestruction : ActId → Instant → Prop
+   eventOccurred : facts.facts.eventOccurred destructionEvent destructionTime
+   completelyDestroyed : EventId → RealTarget → Prop
+ 
+ inductive CeasedByCompleteDestructionByCanon78p3
+     (c : DestructionCase) : Prop where
+   | complete :
++      c.privilegeInForceBeforeDestruction c.privilege.act.identity c.destructionTime →
+       c.completelyDestroyed c.destructionEvent c.target →
+       CeasedByCompleteDestructionByCanon78p3 c
+ 
+ theorem complete_destruction_ends_identified_real_privilege
+     (c : DestructionCase)
++    (inForce : c.privilegeInForceBeforeDestruction c.privilege.act.identity c.destructionTime)
+     (complete : c.completelyDestroyed c.destructionEvent c.target) :
+     CeasedByCompleteDestructionByCanon78p3 c :=
+-  .complete complete
++  .complete inForce complete
+ 
+ theorem partial_destruction_does_not_meet_canon78p3_route
+     (c : DestructionCase)
+@@ -44,7 +48,7 @@ theorem partial_destruction_does_not_meet_canon78p3_route
+     ¬ CeasedByCompleteDestructionByCanon78p3 c := by
+   intro ceased
+   cases ceased with
+-  | complete h => exact notComplete h
++  | complete _ h => exact notComplete h
+ 
+ structure LocalRestorationCase where
+   destruction : DestructionCase
+@@ -58,6 +62,7 @@ structure LocalRestorationCase where
+     calendar.ordinalDay date < calendar.ordinalDay
+       (TimeComputation.defaultFinalEndpoint calendar.model date (.years 50)).date
+   restorationEvent : EventId
++  distinctRestoration : restorationEvent ≠ destruction.destructionEvent
+   restorationTime : Instant
+   restorationOccurred : destruction.facts.facts.eventOccurred
+     restorationEvent restorationTime
+diff --git a/CanonLaw/Stage4/PrivilegeGrantAndPossession.lean b/CanonLaw/Stage4/PrivilegeGrantAndPossession.lean
+index affb7c7..96b3794 100644
+--- a/CanonLaw/Stage4/PrivilegeGrantAndPossession.lean
++++ b/CanonLaw/Stage4/PrivilegeGrantAndPossession.lean
+@@ -15,36 +15,44 @@ structure PrivilegeGrantCase where
+   particularAct : ActId → Prop
+   isFavor : ActId → Prop
+   benefits : ActId → SubjectId → Prop
+-  beneficiary : SubjectId
+-  identifiedBenefit : benefits act.identity beneficiary
++  beneficiaries : List SubjectId
++  beneficiariesDistinct : beneficiaries.Nodup
++  primaryIncluded : act.beneficiary ∈ beneficiaries
++  identifiedBenefits : ∀ person, person ∈ beneficiaries ↔ benefits act.identity person
+   legislator : SubjectId → Prop
++  legislatorCompetentFor : SubjectId → ActId → Instant → Prop
+   executivePower : SubjectId → Instant → Prop
+   legislatorGrantedPrivilegePower : SubjectId → SubjectId → Prop
++  delegatedPrivilegeScope : SubjectId → SubjectId → ActId → Instant → Prop
+ 
+ def Canon76PrivilegeContent (c : PrivilegeGrantCase) : Prop :=
+   c.particularAct c.act.identity ∧ c.isFavor c.act.identity ∧
+-    c.benefits c.act.identity c.beneficiary
++    (∀ person, person ∈ c.beneficiaries ↔ c.benefits c.act.identity person)
+ 
+ inductive AuthorizedPrivilegeGrantByCanon76p1
+     (c : PrivilegeGrantCase) : Prop where
+   | legislator :
+       Canon76PrivilegeContent c →
+       c.legislator c.act.issuer →
++      c.legislatorCompetentFor c.act.issuer c.act.identity c.act.issuedAt →
+       AuthorizedPrivilegeGrantByCanon76p1 c
+   | delegatedExecutive (lawgiver : SubjectId) :
+       Canon76PrivilegeContent c →
+       c.legislator lawgiver →
++      c.legislatorCompetentFor lawgiver c.act.identity c.act.issuedAt →
+       c.executivePower c.act.issuer c.act.issuedAt →
+       c.legislatorGrantedPrivilegePower lawgiver c.act.issuer →
++      c.delegatedPrivilegeScope lawgiver c.act.issuer c.act.identity c.act.issuedAt →
+       AuthorizedPrivilegeGrantByCanon76p1 c
+ 
+ theorem legislator_can_grant_identified_particular_favor
+     (c : PrivilegeGrantCase)
+     (particular : c.particularAct c.act.identity)
+     (favor : c.isFavor c.act.identity)
+-    (legislator : c.legislator c.act.issuer) :
++    (legislator : c.legislator c.act.issuer)
++    (competent : c.legislatorCompetentFor c.act.issuer c.act.identity c.act.issuedAt) :
+     AuthorizedPrivilegeGrantByCanon76p1 c :=
+-  .legislator ⟨particular, favor, c.identifiedBenefit⟩ legislator
++  .legislator ⟨particular, favor, c.identifiedBenefits⟩ legislator competent
+ 
+ theorem executive_power_alone_does_not_supply_privilege_grant_route
+     (c : PrivilegeGrantCase)
+@@ -54,8 +62,8 @@ theorem executive_power_alone_does_not_supply_privilege_grant_route
+     ¬ AuthorizedPrivilegeGrantByCanon76p1 c := by
+   intro route
+   cases route with
+-  | legislator _ issuerLawgiver => exact notLegislator issuerLawgiver
+-  | delegatedExecutive lawgiver _ _ _ grant =>
++  | legislator _ issuerLawgiver _ => exact notLegislator issuerLawgiver
++  | delegatedExecutive lawgiver _ _ _ _ grant _ =>
+       exact noLegislatorGrant lawgiver grant
+ 
+ structure PrivilegePossessionCase where
+diff --git a/CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean b/CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean
+index c43b22a..56da576 100644
+--- a/CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean
++++ b/CanonLaw/Stage4/RescriptDefinitionAndPresentation.lean
+@@ -127,9 +127,14 @@ structure ApostolicRescriptPresentationCase where
+   timing : RescriptTimingCase
+   apostolicSee : SubjectId
+   apostolicIssuer : timing.rescript.issuer = apostolicSee
+-  beneficiaryOrdinary : SubjectId
++  isApostolicSee : SubjectId → Prop
++  identifiedSee : isApostolicSee apostolicSee
++  obtainer : SubjectId
++  obtainedBy : ActId → SubjectId → Prop
++  identifiedObtainer : obtainedBy timing.rescript.identity obtainer
++  obtainerOrdinary : SubjectId
+   ordinaryOf : SubjectId → SubjectId → Prop
+-  identifiedOrdinary : ordinaryOf timing.rescript.beneficiary beneficiaryOrdinary
++  identifiedOrdinary : ordinaryOf obtainer obtainerOrdinary
+   letterPrescribesPresentation : ActId → Prop
+   concernsPublicMatter : ActId → Prop
+   conditionsNeedVerification : ActId → Prop
+@@ -141,13 +146,13 @@ inductive PresentationDutyByCanon68
+       (c.letterPrescribesPresentation c.timing.rescript.identity ∨
+        c.concernsPublicMatter c.timing.rescript.identity ∨
+        c.conditionsNeedVerification c.timing.rescript.identity) →
+-      PresentationDutyByCanon68 c c.beneficiaryOrdinary
++      PresentationDutyByCanon68 c c.obtainerOrdinary
+ 
+-theorem public_matter_triggers_presentation_to_beneficiary_ordinary
++theorem public_matter_triggers_presentation_to_obtainer_ordinary
+     (c : ApostolicRescriptPresentationCase)
+     (noExecutor : c.timing.executor = none)
+     (publicMatter : c.concernsPublicMatter c.timing.rescript.identity) :
+-    PresentationDutyByCanon68 c c.beneficiaryOrdinary :=
++    PresentationDutyByCanon68 c c.obtainerOrdinary :=
+   .required noExecutor (Or.inr (Or.inl publicMatter))
+ 
+ theorem no_listed_presentation_trigger_no_canon68_duty
+@@ -155,7 +160,7 @@ theorem no_listed_presentation_trigger_no_canon68_duty
+     (noLetter : ¬ c.letterPrescribesPresentation c.timing.rescript.identity)
+     (notPublic : ¬ c.concernsPublicMatter c.timing.rescript.identity)
+     (noVerification : ¬ c.conditionsNeedVerification c.timing.rescript.identity) :
+-    ¬ PresentationDutyByCanon68 c c.beneficiaryOrdinary := by
++    ¬ PresentationDutyByCanon68 c c.obtainerOrdinary := by
+   intro duty
+   cases duty with
+   | required _ grounds =>
+diff --git a/CanonLaw/Stage4/RescriptExtensions.lean b/CanonLaw/Stage4/RescriptExtensions.lean
+index 2d1996c..a427d1b 100644
+--- a/CanonLaw/Stage4/RescriptExtensions.lean
++++ b/CanonLaw/Stage4/RescriptExtensions.lean
+@@ -23,24 +23,22 @@ structure ExtensionCase where
+   bishopOffice : OfficeId
+   diocesanBishopOffice : OfficeId → Prop
+   bishopOfficeKind : diocesanBishopOffice bishopOffice
+-  extension : Act
+-  extensionEvent : Event
+-  extensionCoherent : actCoherent facts extension
+-  eventCoherentHere : eventCoherent facts extensionEvent
+-  extensionEventMatches : extension.event = extensionEvent.id
+-  bishopHeldOffice : facts.facts.officeHeld bishop bishopOffice
+-    extensionEvent.occurredAt
+-  bishopActor : facts.facts.participant extension.id (.physical bishop) .actor
++  proposedExtension : ActId
++  proposedAt : Instant
++  bishopHeldOffice : facts.facts.officeHeld bishop bishopOffice proposedAt
++  competentBishopForRescript : PhysicalPersonId → ActId → Prop
+   extendsRescript : ActId → ActId → Prop
+-  linked : extendsRescript extension.id rescript.identity
+-  afterExpiry : expiredAt.tick ≤ extensionEvent.occurredAt.tick
++  linked : extendsRescript proposedExtension rescript.identity
++  afterExpiry : expiredAt.tick ≤ proposedAt.tick
+   justCause : Prop
+   priorExtensions : List ActId
+-  priorExtensionOf : ActId → ActId → Prop
++  priorExtensionOf : ActId → ActId → Instant → Prop
+   rosterComplete : ∀ act, act ∈ priorExtensions ↔
+-    priorExtensionOf act rescript.identity
++    priorExtensionOf act rescript.identity proposedAt
+   calendar : CalendarCorrespondence
+   dateOf : Instant → CalendarDate
++  dateMonotone : ∀ a b, a.tick ≤ b.tick →
++    calendar.ordinalDay (dateOf a) ≤ calendar.ordinalDay (dateOf b)
+   expiryDate : CalendarDate
+   expiryDateMatches : dateOf expiredAt = expiryDate
+   extensionEndsOn : CalendarDate
+@@ -50,8 +48,9 @@ def ThreeMonthLimit (c : ExtensionCase) : CalendarDate :=
+ 
+ inductive MayExtendByCanon72 (c : ExtensionCase) : Prop where
+   | oneTime : c.priorExtensions = [] →
++      c.competentBishopForRescript c.bishop c.rescript.identity →
+       c.justCause →
+-      c.calendar.ordinalDay c.expiryDate ≤
++      c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
+         c.calendar.ordinalDay c.extensionEndsOn →
+       c.calendar.ordinalDay c.extensionEndsOn ≤
+         c.calendar.ordinalDay (ThreeMonthLimit c) →
+@@ -59,13 +58,15 @@ inductive MayExtendByCanon72 (c : ExtensionCase) : Prop where
+ 
+ theorem first_justified_extension_within_three_months_permitted
+     (c : ExtensionCase)
+-    (first : c.priorExtensions = []) (cause : c.justCause)
+-    (afterExpiry : c.calendar.ordinalDay c.expiryDate ≤
++    (first : c.priorExtensions = [])
++    (competent : c.competentBishopForRescript c.bishop c.rescript.identity)
++    (cause : c.justCause)
++    (afterExpiry : c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
+       c.calendar.ordinalDay c.extensionEndsOn)
+     (within : c.calendar.ordinalDay c.extensionEndsOn ≤
+       c.calendar.ordinalDay (ThreeMonthLimit c)) :
+     MayExtendByCanon72 c :=
+-  .oneTime first cause afterExpiry within
++  .oneTime first competent cause afterExpiry within
+ 
+ theorem second_extension_is_not_permitted_by_canon72
+     (c : ExtensionCase) (prior : ActId)
+@@ -73,7 +74,7 @@ theorem second_extension_is_not_permitted_by_canon72
+     ¬ MayExtendByCanon72 c := by
+   intro permitted
+   cases permitted with
+-  | oneTime none _ _ _ =>
++  | oneTime none _ _ _ _ =>
+     rw [none] at existsPrior
+     cases existsPrior
+ 
+@@ -84,16 +85,18 @@ theorem beyond_three_month_endpoint_is_not_permitted
+     ¬ MayExtendByCanon72 c := by
+   intro permitted
+   cases permitted with
+-  | oneTime _ _ _ within => exact (Nat.not_le_of_gt late) within
++  | oneTime _ _ _ _ within => exact (Nat.not_le_of_gt late) within
+ 
+ theorem exactly_three_month_endpoint_is_within_limit
+     (c : ExtensionCase)
+-    (first : c.priorExtensions = []) (cause : c.justCause)
+-    (startBeforeLimit : c.calendar.ordinalDay c.expiryDate ≤
++    (first : c.priorExtensions = [])
++    (competent : c.competentBishopForRescript c.bishop c.rescript.identity)
++    (cause : c.justCause)
++    (startBeforeLimit : c.calendar.ordinalDay (c.dateOf c.proposedAt) ≤
+       c.calendar.ordinalDay (ThreeMonthLimit c))
+     (exact : c.extensionEndsOn = ThreeMonthLimit c) :
+     MayExtendByCanon72 c := by
+-  refine MayExtendByCanon72.oneTime first cause ?_ ?_
++  refine MayExtendByCanon72.oneTime first competent cause ?_ ?_
+   · rw [exact]
+     exact startBeforeLimit
+   · rw [exact]
+diff --git a/CanonLaw/Stage4/RescriptForumAndCrossReference.lean b/CanonLaw/Stage4/RescriptForumAndCrossReference.lean
+index 8d11fe6..ec716be 100644
+--- a/CanonLaw/Stage4/RescriptForumAndCrossReference.lean
++++ b/CanonLaw/Stage4/RescriptForumAndCrossReference.lean
+@@ -15,34 +15,36 @@ structure OralFavorCase where
+   grantor : SubjectId
+   grantedOrally : ActId → SubjectId → SubjectId → Prop
+   establishedGrant : grantedOrally favor grantor beneficiary
+-  proofRequestedBy : SubjectId → ActId → Prop
+-  legitimateRequest : SubjectId → ActId → Prop
++  proofRequestedBy : ActId → SubjectId → SubjectId → ActId → Governance.Forum → Prop
++  legitimateRequest : ActId → Prop
+ 
+ def MayUseInInternalForumByCanon74 (c : OralFavorCase) : Prop :=
+   c.grantedOrally c.favor c.grantor c.beneficiary
+ 
+ def ExternalProofDutyByCanon74 (c : OralFavorCase) : Prop :=
+-  ∃ requester, c.proofRequestedBy requester c.favor ∧
+-    c.legitimateRequest requester c.favor
++  ∃ request requester,
++    c.proofRequestedBy request requester c.beneficiary c.favor .external ∧
++    c.legitimateRequest request
+ 
+ theorem oral_grant_can_be_used_in_internal_forum (c : OralFavorCase) :
+     MayUseInInternalForumByCanon74 c := c.establishedGrant
+ 
+ theorem legitimate_request_triggers_external_proof_duty
+-    (c : OralFavorCase) (requester : SubjectId)
+-    (requested : c.proofRequestedBy requester c.favor)
+-    (legitimate : c.legitimateRequest requester c.favor) :
++    (c : OralFavorCase) (request : ActId) (requester : SubjectId)
++    (requested : c.proofRequestedBy request requester c.beneficiary c.favor .external)
++    (legitimate : c.legitimateRequest request) :
+     ExternalProofDutyByCanon74 c :=
+-  ⟨requester, requested, legitimate⟩
++  ⟨request, requester, requested, legitimate⟩
+ 
+ theorem illegitimate_requests_alone_do_not_trigger_canon74_duty
+     (c : OralFavorCase)
+-    (noneLegitimate : ∀ requester,
+-      ¬ c.legitimateRequest requester c.favor) :
++    (noneLegitimate : ∀ request requester,
++      c.proofRequestedBy request requester c.beneficiary c.favor .external →
++      ¬ c.legitimateRequest request) :
+     ¬ ExternalProofDutyByCanon74 c := by
+   intro duty
+-  rcases duty with ⟨requester, _, legitimate⟩
+-  exact noneLegitimate requester legitimate
++  rcases duty with ⟨request, requester, requested, legitimate⟩
++  exact noneLegitimate request requester requested legitimate
+ 
+ inductive AdditionalNormFamily where | privilege | dispensation
+ 
+@@ -59,6 +61,17 @@ inductive AdditionalNormAppliesByCanon75 (c : RescriptContentCase) :
+   | dispensation : c.containsDispensation c.rescript.identity →
+       AdditionalNormAppliesByCanon75 c .dispensation
+ 
++/-- Chapter IV contains cc.76-84 (privileges) and Chapter V cc.85-93
++(dispensations). The ranges identify additional prescripts to observe;
++they do not assert that every individual condition is met. -/
++def CanonNumberInAdditionalNormFamily : AdditionalNormFamily → Nat → Prop
++  | .privilege, n => 76 ≤ n ∧ n ≤ 84
++  | .dispensation, n => 85 ≤ n ∧ n ≤ 93
++
++def AdditionalCanonAppliesByCanon75 (c : RescriptContentCase) (n : Nat) : Prop :=
++  ∃ family, AdditionalNormAppliesByCanon75 c family ∧
++    CanonNumberInAdditionalNormFamily family n
++
+ theorem combined_rescript_uses_both_norm_families
+     (c : RescriptContentCase)
+     (privilege : c.containsPrivilege c.rescript.identity)
+diff --git a/CanonLaw/Stage4/ResidenceReckoning.lean b/CanonLaw/Stage4/ResidenceReckoning.lean
+index 1e95c9f..6ca8312 100644
+--- a/CanonLaw/Stage4/ResidenceReckoning.lean
++++ b/CanonLaw/Stage4/ResidenceReckoning.lean
+@@ -32,7 +32,9 @@ structure ResidenceWorld where
+     calendar.ordinalDay date <
+       calendar.ordinalDay
+         (TimeComputation.defaultFinalEndpoint calendar.model date (.years n)).date
++  scopeRecognizedAt : PlaceScope → Instant → Prop
+   resides : PhysicalPersonId → TerritoryId → Instant → Prop
++  presentAt : PhysicalPersonId → TerritoryId → Instant → Prop
+   intendsPermanentUnlessCalled : PhysicalPersonId → TerritoryId → Instant → Prop
+   intendsAtLeastThreeMonthsUnlessCalled : PhysicalPersonId → TerritoryId → Instant → Prop
+ 
+@@ -42,6 +44,8 @@ structure ResidenceEpisode (w : ResidenceWorld) where
+   beginning : Instant
+   ending : Instant
+   ordered : beginning.tick ≤ ending.tick
++  recognizedThroughout : ∀ t, beginning.tick ≤ t.tick → t.tick ≤ ending.tick →
++    w.scopeRecognizedAt scope t
+   throughout : ∀ t, beginning.tick ≤ t.tick → t.tick ≤ ending.tick →
+     w.resides person scope.territory t
+ 
+@@ -64,6 +68,7 @@ episode's residence fact cannot be replaced by an elapsed-date assertion. -/
+ inductive DomicileAcquired (w : ResidenceWorld) :
+     PhysicalPersonId → PlaceScope → Instant → Prop where
+   | intention (p : PhysicalPersonId) (scope : PlaceScope) (t : Instant) :
++      w.scopeRecognizedAt scope t →
+       w.resides p scope.territory t →
+       w.intendsPermanentUnlessCalled p scope.territory t →
+       DomicileAcquired w p scope t
+@@ -73,6 +78,7 @@ inductive DomicileAcquired (w : ResidenceWorld) :
+ inductive QuasiDomicileAcquired (w : ResidenceWorld) :
+     PhysicalPersonId → PlaceScope → Instant → Prop where
+   | intention (p : PhysicalPersonId) (scope : PlaceScope) (t : Instant) :
++      w.scopeRecognizedAt scope t →
+       w.resides p scope.territory t →
+       w.intendsAtLeastThreeMonthsUnlessCalled p scope.territory t →
+       QuasiDomicileAcquired w p scope t
+@@ -109,11 +115,11 @@ theorem elapsed_date_without_continuous_residence_is_insufficient
+   constructor
+   · intro h
+     cases h with
+-    | intention _ _ _ residence _ => exact absent residence
++    | intention _ _ _ _ residence _ => exact absent residence
+     | fiveYears e _ => exact absent (e.throughout e.ending e.ordered (Nat.le_refl _))
+   · intro h
+     cases h with
+-    | intention _ _ _ residence _ => exact absent residence
++    | intention _ _ _ _ residence _ => exact absent residence
+     | threeMonths e _ => exact absent (e.throughout e.ending e.ordered (Nat.le_refl _))
+ 
+ /-- C.102 §3: location classifies a home already acquired. A parish home
+@@ -147,6 +153,7 @@ def derivedPlaceFacts (w : ResidenceWorld) : PersonsAndDomicile.PlaceFacts where
+   quasiDomicile p place t := ∃ scope, scope.territory = place ∧
+     QuasiDomicileAcquired w p scope t
+   resides := w.resides
++  presentAt := w.presentAt
+   intendsPermanent := w.intendsPermanentUnlessCalled
+   intendsThreeMonths := w.intendsAtLeastThreeMonthsUnlessCalled
+   completedFiveYears p place t := ∃ e : ResidenceEpisode w,
+diff --git a/CanonLaw/Stage4/RightsAdapters.lean b/CanonLaw/Stage4/RightsAdapters.lean
+index ca25730..8384f64 100644
+--- a/CanonLaw/Stage4/RightsAdapters.lean
++++ b/CanonLaw/Stage4/RightsAdapters.lean
+@@ -113,10 +113,11 @@ structure CivilCase where
+   civilJurisdiction : PhysicalPersonId → MatterId → JurisdictionId → Prop
+   canonicalOtherwise : PhysicalPersonId → MatterId → JurisdictionId → GuardianTopic → Prop
+   diocesanOffice : OfficeId → JurisdictionId → Prop
+-  bishopCompetence : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
++  bishopCompetence : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
+   particularCase : PhysicalPersonId → MatterId → JurisdictionId → Prop
+-  justCause : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
++  justCause : PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
+   decisionContent : ActId → PhysicalPersonId → PhysicalPersonId → PhysicalPersonId → MatterId → JurisdictionId → Prop
++  decisionStillApplicable : ActId → PhysicalPersonId → MatterId → JurisdictionId → Instant → Prop
+ 
+ /-- Establish a decision to provide another guardian, not appointment validity.
+     Officeholding, office type, jurisdiction-specific competence, just cause,
+@@ -128,15 +129,16 @@ structure BishopDecision (c : CivilCase) (p : PhysicalPersonId) (m : MatterId)
+   office : OfficeId
+   act : Act
+   event : Event
+-  heldOffice : c.rights.reasonCase.ageCase.model.facts.officeHeld bishop office c.rights.reasonCase.ageCase.instant
++  heldOffice : c.rights.reasonCase.ageCase.model.facts.officeHeld bishop office event.occurredAt
+   officeKind : c.diocesanOffice office j
+-  competent : c.bishopCompetence bishop p m j
++  competent : c.bishopCompetence bishop p m j event.occurredAt
+   particular : c.particularCase p m j
+-  cause : c.justCause bishop p m j
++  cause : c.justCause bishop p m j event.occurredAt
+   coherentAct : actCoherent c.rights.reasonCase.ageCase.model act
+   coherentEvent : eventCoherent c.rights.reasonCase.ageCase.model event
+   actEvent : act.event = event.id
+-  sameTime : event.occurredAt = c.rights.reasonCase.ageCase.instant
++  byAssessment : event.occurredAt.tick ≤ c.rights.reasonCase.ageCase.instant.tick
++  stillApplicable : c.decisionStillApplicable act.id p m j c.rights.reasonCase.ageCase.instant
+   actor : c.rights.reasonCase.ageCase.model.facts.participant act.id (.physical bishop) .actor
+   content : c.decisionContent act.id bishop p otherGuardian m j
+ 
+diff --git a/CanonLaw/Stage4/Statutes.lean b/CanonLaw/Stage4/Statutes.lean
+index b1495f6..3de7509 100644
+--- a/CanonLaw/Stage4/Statutes.lean
++++ b/CanonLaw/Stage4/Statutes.lean
+@@ -18,19 +18,19 @@ structure ProperStatutesCase where
+   ordinance : ActId
+   establishedAccordingToLaw : ActId → JuridicPersonId → Prop
+   lawfulEstablishment : establishedAccordingToLaw ordinance entity.identity
+-  defines : ActId → StatuteTopic → Prop
+-  definesPurpose : defines ordinance .purpose
+-  definesConstitution : defines ordinance .constitution
+-  definesGovernment : defines ordinance .government
+-  definesOperation : defines ordinance .operation
+-  legitimateMember : PhysicalPersonId → JuridicPersonId → Prop
+-  memberCoherent : ∀ p,
+-    legitimateMember p entity.identity → entity.members p
++  defines : ActId → JuridicPersonId → StatuteTopic → Prop
++  definesPurpose : defines ordinance entity.identity .purpose
++  definesConstitution : defines ordinance entity.identity .constitution
++  definesGovernment : defines ordinance entity.identity .government
++  definesOperation : defines ordinance entity.identity .operation
++  legitimateMember : SubjectId → JuridicPersonId → Prop
++  physicalMemberCoherent : ∀ p,
++    legitimateMember (.physical p) entity.identity → entity.members p
+   directs : SubjectId → JuridicPersonId → Prop
+ 
+ def IsProperStatutesByCanon94p1 (c : ProperStatutesCase) : Prop :=
+   c.establishedAccordingToLaw c.ordinance c.entity.identity ∧
+-    (∀ topic, c.defines c.ordinance topic)
++    (∀ topic, c.defines c.ordinance c.entity.identity topic)
+ 
+ theorem four_required_topics_establish_statute_content
+     (c : ProperStatutesCase) : IsProperStatutesByCanon94p1 c := by
+@@ -44,20 +44,20 @@ theorem four_required_topics_establish_statute_content
+     | operation => exact c.definesOperation
+ 
+ inductive BoundByCanon94p2 (c : ProperStatutesCase) : SubjectId → Prop where
+-  | personAggregate (p : PhysicalPersonId) :
++  | personAggregate (p : SubjectId) :
+       c.entity.kind = .persons →
+       c.legitimateMember p c.entity.identity →
+-      BoundByCanon94p2 c (.physical p)
++      BoundByCanon94p2 c p
+   | thingAggregate (s : SubjectId) :
+       c.entity.kind = .things →
+       c.directs s c.entity.identity →
+       BoundByCanon94p2 c s
+ 
+ theorem legitimate_member_bound_by_persons_statutes
+-    (c : ProperStatutesCase) (p : PhysicalPersonId)
++    (c : ProperStatutesCase) (p : SubjectId)
+     (persons : c.entity.kind = .persons)
+     (member : c.legitimateMember p c.entity.identity) :
+-    BoundByCanon94p2 c (.physical p) :=
++    BoundByCanon94p2 c p :=
+   .personAggregate p persons member
+ 
+ theorem director_bound_by_things_statutes
+@@ -68,14 +68,14 @@ theorem director_bound_by_things_statutes
+   .thingAggregate s things director
+ 
+ theorem nonmember_cannot_be_bound_by_persons_route
+-    (c : ProperStatutesCase) (p : PhysicalPersonId)
++    (c : ProperStatutesCase) (p : SubjectId)
+     (persons : c.entity.kind = .persons)
+     (notMember : ¬ c.legitimateMember p c.entity.identity) :
+-    ¬ BoundByCanon94p2 c (.physical p) := by
++    ¬ BoundByCanon94p2 c p := by
+   intro bound
+   cases bound with
+-  | personAggregate _ _ member => exact notMember member
+-  | thingAggregate _ things director =>
++  | personAggregate _ member => exact notMember member
++  | thingAggregate things director =>
+       rw [persons] at things
+       cases things
+ 
+@@ -84,32 +84,39 @@ structure LegislativeStatutePrescript where
+   provision : VersionId
+   containedIn : VersionId → ActId → Prop
+   identifiedProvision : containedIn provision statutes.ordinance
++  facts : CoherentFacts
++  enactmentEvent : EventId
++  enactedAt : Instant
++  enactmentOccurred : facts.facts.eventOccurred enactmentEvent enactedAt
+   promulgationEvent : EventId
+   promulgatedAt : Instant
+-  facts : CoherentFacts
++  enactmentBeforePromulgation : enactedAt.tick ≤ promulgatedAt.tick
+   occurred : facts.facts.eventOccurred promulgationEvent promulgatedAt
+   promulgates : EventId → VersionId → Prop
+   identifiedPromulgation : promulgates promulgationEvent provision
+-  enactedByLegislativePower : VersionId → Prop
++  enactedByLegislativePower : EventId → VersionId → Prop
++  promulgatedByLegislativePower : EventId → VersionId → Prop
+ 
+ inductive GovernedAsLawByCanon94p3
+     (c : LegislativeStatutePrescript) : Prop where
+   | legislativePrescript :
+-      c.enactedByLegislativePower c.provision →
++      c.enactedByLegislativePower c.enactmentEvent c.provision →
++      c.promulgatedByLegislativePower c.promulgationEvent c.provision →
+       GovernedAsLawByCanon94p3 c
+ 
+ theorem promulgated_legislative_statute_prescript_uses_law_rules
+     (c : LegislativeStatutePrescript)
+-    (legislative : c.enactedByLegislativePower c.provision) :
++    (legislative : c.enactedByLegislativePower c.enactmentEvent c.provision)
++    (promulgated : c.promulgatedByLegislativePower c.promulgationEvent c.provision) :
+     GovernedAsLawByCanon94p3 c :=
+-  .legislativePrescript legislative
++  .legislativePrescript legislative promulgated
+ 
+ theorem nonlegislative_statute_has_no_canon94_lawlike_route
+     (c : LegislativeStatutePrescript)
+-    (notLegislative : ¬ c.enactedByLegislativePower c.provision) :
++    (notLegislative : ¬ c.enactedByLegislativePower c.enactmentEvent c.provision) :
+     ¬ GovernedAsLawByCanon94p3 c := by
+   intro lawlike
+   cases lawlike with
+-  | legislativePrescript legislative => exact notLegislative legislative
++  | legislativePrescript legislative _ => exact notLegislative legislative
+ 
+ end CanonLaw.Stage4.Statutes
+diff --git a/CanonLaw/Stage4/SuccessiveDispensationCessation.lean b/CanonLaw/Stage4/SuccessiveDispensationCessation.lean
+index 54970ee..9b72ae8 100644
+--- a/CanonLaw/Stage4/SuccessiveDispensationCessation.lean
++++ b/CanonLaw/Stage4/SuccessiveDispensationCessation.lean
+@@ -15,87 +15,145 @@ structure SuccessiveDispensationCase where
+   dispensation : ActId
+   beneficiary : SubjectId
+   issuer : SubjectId
++  grantedAt : Instant
+   assessedAt : Instant
++  dispensationGranted : ActId → SubjectId → SubjectId → Instant → Prop
++  actualGrant : dispensationGranted dispensation issuer beneficiary grantedAt
++  grantBeforeAssessment : grantedAt.tick ≤ assessedAt.tick
+   successive : ActId → Prop
+   motivatingCause : String
++  motivatingCauseOf : ActId → String → Prop
++  actualMotivatingCause : motivatingCauseOf dispensation motivatingCause
+   causeCeased : ActId → String → Instant → Prop
+   cessationCertain : ActId → String → Instant → Prop
+   cessationTotal : ActId → String → Instant → Prop
+   personalGrant : ActId → Prop
+-  deathEvent : EventId
+-  deathOccurred : EventId → PhysicalPersonId → Instant → Prop
++  personalExtinctionEvent : EventId
++  personalExtinctionAt : Instant
++  personExtinguished : EventId → SubjectId → Instant → Prop
+   revocation : ActId
++  revocationIssuer : SubjectId
++  revokedAt : Instant
+   revokes : ActId → ActId → Prop
+-  competentRevoker : ActId → ActId → Prop
++  competentRevoker : SubjectId → ActId → Instant → Prop
++  revocationIssuedBy : ActId → SubjectId → Instant → Prop
+   notifiedBeneficiary : ActId → SubjectId → Instant → Prop
+   renunciation : ActId
+-  renouncedBy : ActId → SubjectId → ActId → Prop
++  renouncedAt : Instant
++  renouncedBy : ActId → SubjectId → ActId → Instant → Prop
+   mayRenounce : SubjectId → ActId → Prop
+-  acceptedRenunciation : ActId → Prop
++  acceptedRenunciationBy : ActId → SubjectId → Instant → Prop
++  competentAcceptor : SubjectId → ActId → Instant → Prop
+   burdensOthers : ActId → Prop
+   legitimatelyPrescribed : ActId → Instant → Prop
+-  termEnd : Option Instant
+-  caseLimit : Option Nat
+-  casesUsed : Nat
++  termEnd : ActId → Instant → Prop
++  caseLimit : ActId → Nat → Prop
++  casesUsed : List ActId
++  usedCasesDistinct : casesUsed.Nodup
++  completedCaseOf : ActId → ActId → Instant → Prop
++  completeCases : ∀ used, used ∈ casesUsed ↔ completedCaseOf used dispensation assessedAt
+   canon142p2Protects : ActId → Prop
+-  changedCircumstances : ActId → Prop
+-  competentJudgment : SubjectId → ActId → Prop
+-  judgedHarmfulOrIllicit : SubjectId → ActId → Prop
++  changeEvent : EventId
++  changedAt : Instant
++  changedCircumstances : EventId → ActId → Instant → Prop
++  judgment : ActId
++  judgmentAuthority : SubjectId
++  judgedAt : Instant
++  competentJudgment : SubjectId → ActId → Instant → Prop
++  actualJudgment : ActId → SubjectId → Instant → Prop
++  judgedHarmfulOrIllicitBecauseOfChange : ActId → ActId → EventId → Prop
+   destructionEvent : EventId
++  destroyedAt : Instant
+   realTarget : CanonLaw.Stage4.PrivilegeDestruction.RealTarget
+   attachesTo : ActId → CanonLaw.Stage4.PrivilegeDestruction.RealTarget → Prop
+   completelyDestroyed : EventId →
+-    CanonLaw.Stage4.PrivilegeDestruction.RealTarget → Prop
+-  issuerPowerExpired : SubjectId → Instant → Prop
++    CanonLaw.Stage4.PrivilegeDestruction.RealTarget → Instant → Prop
++  inForceBeforeDestruction : ActId → Instant → Prop
++  issuerPowerExpired : SubjectId → ActId → Instant → Prop
+   expressExpiryClause : ActId → Prop
++  expiryClauseTerminates : ActId → Instant → Prop
+   deprivationAct : ActId
+-  competentlyDeprives : ActId → ActId → Prop
+-  holderGravelyAbused : SubjectId → ActId → Prop
++  deprivationAt : Instant
++  competentlyDeprives : ActId → ActId → Instant → Prop
++  graveAbuse : EventId
++  graveAbuseAt : Instant
++  holderGravelyAbused : EventId → SubjectId → ActId → Instant → Prop
+   warningAct : ActId
+-  warnedHolder : ActId → SubjectId → ActId → Prop
+-  warningInVain : ActId → ActId → Prop
++  warningAt : Instant
++  warnedHolder : ActId → SubjectId → ActId → Instant → Prop
++  warningInVain : ActId → EventId → Prop
+ 
+ inductive AnalogousPrivilegeCessationGround
+     (c : SuccessiveDispensationCase) : Prop where
+-  | personalDeath (person : PhysicalPersonId) :
+-      c.beneficiary = .physical person → c.personalGrant c.dispensation →
+-      c.deathOccurred c.deathEvent person c.assessedAt →
++  | personalExtinction :
++      c.personalGrant c.dispensation →
++      c.personExtinguished c.personalExtinctionEvent c.beneficiary c.personalExtinctionAt →
++      c.grantedAt.tick ≤ c.personalExtinctionAt.tick →
++      c.personalExtinctionAt.tick ≤ c.assessedAt.tick →
+       AnalogousPrivilegeCessationGround c
+-  | revocation : c.revokes c.revocation c.dispensation →
+-      c.competentRevoker c.revocation c.dispensation →
+-      c.notifiedBeneficiary c.revocation c.beneficiary c.assessedAt →
++  | revocation (noticeAt : Instant) :
++      c.revocation ≠ c.dispensation →
++      c.revokes c.revocation c.dispensation →
++      c.revocationIssuedBy c.revocation c.revocationIssuer c.revokedAt →
++      c.competentRevoker c.revocationIssuer c.dispensation c.revokedAt →
++      c.notifiedBeneficiary c.revocation c.beneficiary noticeAt →
++      c.grantedAt.tick ≤ c.revokedAt.tick →
++      c.revokedAt.tick ≤ noticeAt.tick →
++      noticeAt.tick ≤ c.assessedAt.tick →
+       AnalogousPrivilegeCessationGround c
+-  | renunciation :
+-      c.renouncedBy c.renunciation c.beneficiary c.dispensation →
++  | renunciation (authority : SubjectId) (acceptedAt : Instant) :
++      c.renouncedBy c.renunciation c.beneficiary c.dispensation c.renouncedAt →
+       c.mayRenounce c.beneficiary c.dispensation →
+-      c.acceptedRenunciation c.renunciation →
++      c.acceptedRenunciationBy c.renunciation authority acceptedAt →
++      c.competentAcceptor authority c.dispensation acceptedAt →
++      c.grantedAt.tick ≤ c.renouncedAt.tick →
++      c.renouncedAt.tick ≤ acceptedAt.tick →
++      acceptedAt.tick ≤ c.assessedAt.tick →
+       AnalogousPrivilegeCessationGround c
+   | prescription : c.burdensOthers c.dispensation →
+       c.legitimatelyPrescribed c.dispensation c.assessedAt →
+       AnalogousPrivilegeCessationGround c
+-  | termExpired (term : Instant) : c.termEnd = some term →
++  | termExpired (term : Instant) :
++      c.termEnd c.dispensation term →
++      c.grantedAt.tick ≤ term.tick →
+       term.tick ≤ c.assessedAt.tick →
+       ¬ c.canon142p2Protects c.dispensation →
+       AnalogousPrivilegeCessationGround c
+-  | casesExhausted (limit : Nat) : c.caseLimit = some limit →
+-      limit ≤ c.casesUsed →
++  | casesExhausted (limit : Nat) : c.caseLimit c.dispensation limit →
++      limit ≤ c.casesUsed.length →
+       ¬ c.canon142p2Protects c.dispensation →
+       AnalogousPrivilegeCessationGround c
+-  | changedCircumstances : c.changedCircumstances c.dispensation →
+-      c.competentJudgment c.issuer c.dispensation →
+-      c.judgedHarmfulOrIllicit c.issuer c.dispensation →
++  | changedCircumstances :
++      c.changedCircumstances c.changeEvent c.dispensation c.changedAt →
++      c.grantedAt.tick < c.changedAt.tick →
++      c.changedAt.tick ≤ c.judgedAt.tick →
++      c.judgedAt.tick ≤ c.assessedAt.tick →
++      c.competentJudgment c.judgmentAuthority c.dispensation c.judgedAt →
++      c.actualJudgment c.judgment c.judgmentAuthority c.judgedAt →
++      c.judgedHarmfulOrIllicitBecauseOfChange c.judgment c.dispensation c.changeEvent →
+       AnalogousPrivilegeCessationGround c
+   | destroyed : c.attachesTo c.dispensation c.realTarget →
+-      c.completelyDestroyed c.destructionEvent c.realTarget →
++      c.completelyDestroyed c.destructionEvent c.realTarget c.destroyedAt →
++      c.grantedAt.tick ≤ c.destroyedAt.tick →
++      c.destroyedAt.tick ≤ c.assessedAt.tick →
++      c.inForceBeforeDestruction c.dispensation c.destroyedAt →
+       AnalogousPrivilegeCessationGround c
+-  | issuerExpiryClause : c.issuerPowerExpired c.issuer c.assessedAt →
++  | issuerExpiryClause (expiryAt : Instant) :
++      c.issuerPowerExpired c.issuer c.dispensation expiryAt →
+       c.expressExpiryClause c.dispensation →
++      c.expiryClauseTerminates c.dispensation expiryAt →
++      c.grantedAt.tick ≤ expiryAt.tick →
++      expiryAt.tick ≤ c.assessedAt.tick →
+       AnalogousPrivilegeCessationGround c
+   | deprivation :
+-      c.holderGravelyAbused c.beneficiary c.dispensation →
+-      c.warnedHolder c.warningAct c.beneficiary c.dispensation →
+-      c.warningInVain c.warningAct c.deprivationAct →
+-      c.competentlyDeprives c.deprivationAct c.dispensation →
++      c.warnedHolder c.warningAct c.beneficiary c.dispensation c.warningAt →
++      c.holderGravelyAbused c.graveAbuse c.beneficiary c.dispensation c.graveAbuseAt →
++      c.warningInVain c.warningAct c.graveAbuse →
++      c.competentlyDeprives c.deprivationAct c.dispensation c.deprivationAt →
++      c.grantedAt.tick ≤ c.warningAt.tick →
++      c.warningAt.tick < c.graveAbuseAt.tick →
++      c.graveAbuseAt.tick ≤ c.deprivationAt.tick →
++      c.deprivationAt.tick ≤ c.assessedAt.tick →
+       AnalogousPrivilegeCessationGround c
+ 
+ def CertainTotalCauseCessation (c : SuccessiveDispensationCase) : Prop :=
+@@ -128,11 +186,12 @@ theorem non_successive_dispensation_has_no_canon93_cessation_route
+ 
+ theorem unnotified_revocation_does_not_supply_revocation_method
+     (c : SuccessiveDispensationCase)
+-    (notNotified : ¬ c.notifiedBeneficiary c.revocation
+-      c.beneficiary c.assessedAt) :
+-    ¬ (c.revokes c.revocation c.dispensation ∧
+-      c.competentRevoker c.revocation c.dispensation ∧
+-      c.notifiedBeneficiary c.revocation c.beneficiary c.assessedAt) :=
+-  fun route => notNotified route.2.2
++    (notNotified : ∀ t, ¬ c.notifiedBeneficiary c.revocation c.beneficiary t) :
++    ¬ (∃ t, c.revokes c.revocation c.dispensation ∧
++      c.competentRevoker c.revocationIssuer c.dispensation c.revokedAt ∧
++      c.notifiedBeneficiary c.revocation c.beneficiary t) := by
++  intro route
++  rcases route with ⟨t, _, _, notice⟩
++  exact notNotified t notice
+ 
+ end CanonLaw.Stage4.SuccessiveDispensationCessation
+diff --git a/CanonLaw/Stage4/TerritorialLawScope.lean b/CanonLaw/Stage4/TerritorialLawScope.lean
+index 129c3f6..ea6828c 100644
+--- a/CanonLaw/Stage4/TerritorialLawScope.lean
++++ b/CanonLaw/Stage4/TerritorialLawScope.lean
+@@ -21,6 +21,8 @@ structure TerritorialLawCase where
+   presentPlace : PhysicalPersonId → Instant → TerritoryId
+   actuallyPresent : presentPlace person time = place
+   home : PlaceFacts
++  presenceMatchesHomeFacts : ∀ p territory t,
++    home.presentAt p territory t ↔ presentPlace p t = territory
+   lawTerritory : TerritoryId
+   issuedFor : VersionId → PhysicalPersonId → Prop
+   inForceAt : VersionId → TerritoryId → Instant → Prop
+diff --git a/tests/fixtures/comprehensive_semantic_worker_1_batch_003.lean b/tests/fixtures/comprehensive_semantic_worker_1_batch_003.lean
+new file mode 100644
+index 0000000..e42fd63
+--- /dev/null
++++ b/tests/fixtures/comprehensive_semantic_worker_1_batch_003.lean
+@@ -0,0 +1,528 @@
++import CanonLaw.Stage4.AdministrativeActs
++import CanonLaw.Stage4.AdministrativeInterpretation
++import CanonLaw.Stage4.AdministrativeRevocation
++import CanonLaw.Stage4.AgeAdapters
++import CanonLaw.Stage4.AssemblyRules
++import CanonLaw.Stage4.BaptismalPersonhood
++import CanonLaw.Stage4.DispensationAuthorityAndLimits
++import CanonLaw.Stage4.DispensationCause
++import CanonLaw.Stage4.DispensationClericalGuard
++import CanonLaw.Stage4.DispensationCompetence
++import CanonLaw.Stage4.DispensationTerritory
++import CanonLaw.Stage4.OriginAndSpousalHomeReadings
++import CanonLaw.Stage4.PersonsAndDomicile
++import CanonLaw.Stage4.PrivilegeCessation
++import CanonLaw.Stage4.PrivilegeDestruction
++import CanonLaw.Stage4.PrivilegeGrantAndPossession
++import CanonLaw.Stage4.ReasonAdapters
++import CanonLaw.Stage4.RescriptDefinitionAndPresentation
++import CanonLaw.Stage4.RescriptExtensions
++import CanonLaw.Stage4.RescriptForumAndCrossReference
++import CanonLaw.Stage4.ResidenceReckoning
++import CanonLaw.Stage4.RightsAdapters
++import CanonLaw.Stage4.Statutes
++import CanonLaw.Stage4.SuccessiveDispensationCessation
++
++
++-- CIC:68:main@reconciled
++open CanonLaw.Stage4.RescriptDefinitionAndPresentation in
++theorem worker1_c68_correct_ordinary (c : ApostolicRescriptPresentationCase) (ordinary : CanonLaw.Ontology.SubjectId) (different : Ne ordinary c.obtainerOrdinary) : Not (PresentationDutyByCanon68 c ordinary) := by
++  intro duty
++  cases duty with
++  | required _ _ => exact different rfl
++#print axioms worker1_c68_correct_ordinary
++open CanonLaw.Stage4.RescriptDefinitionAndPresentation in
++theorem worker1_c68_distinct_beneficiary (c : ApostolicRescriptPresentationCase) (_distinct : Ne c.obtainer c.timing.rescript.beneficiary) (none : c.timing.executor = none) (publicMatter : c.concernsPublicMatter c.timing.rescript.identity) : PresentationDutyByCanon68 c c.obtainerOrdinary := public_matter_triggers_presentation_to_obtainer_ordinary c none publicMatter
++#print axioms worker1_c68_distinct_beneficiary
++
++-- CIC:69:main@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c69_later_fraud_blocks (c : RescriptPresentationCase) (t u : CanonLaw.Ontology.Instant) (_earlier : t.tick < u.tick) (_permitted : MayPresentAtByCanon69 c t) (fraud : c.fraudAt c.act.identity c.executor u) : Not (MayPresentAtByCanon69 c u) := fraud_blocks_open_presentation c u fraud
++#print axioms worker1_c69_later_fraud_blocks
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c69_specified_time_blocks (c : RescriptPresentationCase) (t : CanonLaw.Ontology.Instant) (specified : c.presentationTimeSpecified c.act.identity) : Not (MayPresentAtByCanon69 c t) := fun allowed => allowed.1 specified
++#print axioms worker1_c69_specified_time_blocks
++
++-- CIC:70:main@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c70_discretion_without_decision (c : EntrustedFavorCase) (notDecided : Not (c.decisionOf c.assessment c.act.identity c.decision)) : And (DiscretionToGrantOrDenyByCanon70 c) (Not (AuthorizedDecisionByCanon70 c)) := by
++  exact And.intro (entrusting_concession_confers_discretion_before_decision c) (fun decided => notDecided decided.2.2.2)
++#print axioms worker1_c70_discretion_without_decision
++
++-- CIC:71:main@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c71_independent_duty_blocks_default (c : BeneficiaryRescriptCase) (duty : OtherCanonicalDutyToUse c) : Not (Canon71NoUseDutyAbsentOtherSource c) := fun noDuty => noDuty.2.2 duty
++#print axioms worker1_c71_independent_duty_blocks_default
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c71_source_without_specific_duty (c : BeneficiaryRescriptCase) (isRescript : c.rescript.kind = .rescript) (sole : c.onlyForBeneficiary) (noneBinding : forall w, c.otherCanonicalSource w -> Not (c.sourceObligesUse w c.rescript.beneficiary c.rescript.identity)) : Canon71NoUseDutyAbsentOtherSource c := by
++  refine And.intro isRescript (And.intro sole ?_)
++  intro duty
++  cases duty with
++  | intro w found => exact noneBinding w found.1 found.2
++#print axioms worker1_c71_source_without_specific_duty
++
++-- CIC:72:main@reconciled
++open CanonLaw.Stage4.RescriptExtensions in
++theorem worker1_c72_extension_after_proposed_end (c : ExtensionCase) (earlyEnd : c.calendar.ordinalDay c.extensionEndsOn < c.calendar.ordinalDay (c.dateOf c.proposedAt)) : Not (MayExtendByCanon72 c) := by
++  intro permitted
++  cases permitted with
++  | oneTime _ _ _ after _ => exact Nat.not_lt_of_ge after earlyEnd
++#print axioms worker1_c72_extension_after_proposed_end
++open CanonLaw.Stage4.RescriptExtensions in
++theorem worker1_c72_unauthorized_bishop (c : ExtensionCase) (incompetent : Not (c.competentBishopForRescript c.bishop c.rescript.identity)) : Not (MayExtendByCanon72 c) := by
++  intro permitted
++  cases permitted with
++  | oneTime _ competent _ _ _ => exact incompetent competent
++#print axioms worker1_c72_unauthorized_bishop
++
++-- CIC:73:main@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c73_nonoperative_law (c : ContraryLawRescriptCase) (_express : c.lawExpresslyRevokes c.contraryLaw c.rescript.identity) (inoperative : Not (c.lawOperativeAt c.contraryLaw c.revocationTime)) : Not (RevokedByContraryLawUnderCanon73 c) := fun revoked => inoperative revoked.2.2.1
++#print axioms worker1_c73_nonoperative_law
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c73_prior_revocation (c : ContraryLawRescriptCase) (earlier : c.revocationTime.tick < c.rescript.issuedAt.tick) : Not (RevokedByContraryLawUnderCanon73 c) := fun revoked => Nat.not_lt_of_ge revoked.2.2.2 earlier
++#print axioms worker1_c73_prior_revocation
++
++-- CIC:74:main@reconciled
++open CanonLaw.Stage4.RescriptForumAndCrossReference in
++theorem worker1_c74_no_matching_external_request (c : OralFavorCase) (noRequest : forall request requester, Not (c.proofRequestedBy request requester c.beneficiary c.favor .external)) : Not (ExternalProofDutyByCanon74 c) := by
++  intro duty
++  cases duty with
++  | intro request record =>
++    cases record with
++    | intro requester findings => exact noRequest request requester findings.1
++#print axioms worker1_c74_no_matching_external_request
++open CanonLaw.Stage4.RescriptForumAndCrossReference in
++theorem worker1_c74_internal_use_without_external_request (c : OralFavorCase) (_none : Not (ExternalProofDutyByCanon74 c)) : MayUseInInternalForumByCanon74 c := oral_grant_can_be_used_in_internal_forum c
++#print axioms worker1_c74_internal_use_without_external_request
++
++-- CIC:75:main@reconciled
++open CanonLaw.Stage4.RescriptForumAndCrossReference in
++theorem worker1_c75_privilege_and_dispensation_boundary (c : RescriptContentCase) (hasPrivilege : c.containsPrivilege c.rescript.identity) (hasDispensation : c.containsDispensation c.rescript.identity) : And (AdditionalCanonAppliesByCanon75 c 84) (AdditionalCanonAppliesByCanon75 c 85) := by
++  constructor
++  exact Exists.intro .privilege (And.intro (.privilege hasPrivilege) (by unfold CanonNumberInAdditionalNormFamily; decide))
++  exact Exists.intro .dispensation (And.intro (.dispensation hasDispensation) (by unfold CanonNumberInAdditionalNormFamily; decide))
++#print axioms worker1_c75_privilege_and_dispensation_boundary
++open CanonLaw.Stage4.RescriptForumAndCrossReference in
++theorem worker1_c75_outside_following_chapters (c : RescriptContentCase) : Not (AdditionalCanonAppliesByCanon75 c 94) := by
++  intro h
++  cases h with
++  | intro family route =>
++    cases family <;> have outside := route.2.2 <;> omega
++#print axioms worker1_c75_outside_following_chapters
++
++-- CIC:76:p1@reconciled
++open CanonLaw.Stage4.PrivilegeGrantAndPossession in
++theorem worker1_c76p1_unscoped_grant_power (c : PrivilegeGrantCase) (notLegislator : Not (c.legislator c.act.issuer)) (outside : forall lawgiver, Not (c.delegatedPrivilegeScope lawgiver c.act.issuer c.act.identity c.act.issuedAt)) : Not (AuthorizedPrivilegeGrantByCanon76p1 c) := by
++  intro allowed
++  cases allowed with
++  | legislator _ issuer _ => exact notLegislator issuer
++  | delegatedExecutive lawgiver _ _ _ _ _ scope => exact outside lawgiver scope
++#print axioms worker1_c76p1_unscoped_grant_power
++open CanonLaw.Stage4.PrivilegeGrantAndPossession in
++theorem worker1_c76p1_recorded_primary_benefits (c : PrivilegeGrantCase) : c.benefits c.act.identity c.act.beneficiary := (c.identifiedBenefits c.act.beneficiary).1 c.primaryIncluded
++#print axioms worker1_c76p1_recorded_primary_benefits
++
++-- CIC:76:p2@reconciled
++open CanonLaw.Stage4.PrivilegeGrantAndPossession in
++theorem worker1_c76p2_exact_century (c : PrivilegePossessionCase) (exactDate : c.calendar.ordinalDay (CanonLaw.Stage4.TimeComputation.defaultFinalEndpoint c.calendar.model (c.dateAt c.beginning) (.years 100)).date = c.calendar.ordinalDay (c.dateAt c.assessment)) : PresumedPrivilegeGrantByCanon76p2 c := by
++  apply century_of_continuous_possession_induces_presumption
++  unfold CentenaryPossession
++  exact Nat.le_of_eq exactDate
++#print axioms worker1_c76p2_exact_century
++open CanonLaw.Stage4.PrivilegeGrantAndPossession in
++theorem worker1_c76p2_immemorial_independent_of_century (c : PrivilegePossessionCase) (_short : Not (CentenaryPossession c)) (immemorial : c.immemorialPossessionEstablished c.possessor c.privilegeClaim c.assessment) : PresumedPrivilegeGrantByCanon76p2 c := established_immemorial_possession_induces_presumption c immemorial
++#print axioms worker1_c76p2_immemorial_independent_of_century
++
++-- CIC:77:main@reconciled
++open CanonLaw.Stage4.AdministrativeInterpretation in
++theorem worker1_c77_unlisted_actual_beneficiary_has_no_favor (c : PrivilegeInterpretationCase) (person : CanonLaw.Ontology.SubjectId) (actual : c.actualBeneficiary c.privilege person) (noFavor : Not (c.confersRealFavorUnderReading c.base person)) : Not (PrivilegeReadingByCanon77 c) := strict_doubt_without_favor_cannot_interpret_privilege c person actual noFavor
++#print axioms worker1_c77_unlisted_actual_beneficiary_has_no_favor
++
++-- CIC:78:p1@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c78p1_no_privilege_no_presumption (e : PrivilegeDurationEvidence) (act : CanonLaw.Ontology.ActId) (notPrivilege : Not (e.isPrivilege act)) : Not (PresumedPerpetualByCanon78p1 e act) := fun presumed => notPrivilege presumed.1
++#print axioms worker1_c78p1_no_privilege_no_presumption
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c78p1_only_future_findings (e : PrivilegeDurationEvidence) (privilege : CanonLaw.Ontology.ActId) (actual : e.isPrivilege privilege) (future : forall f, e.accepted f -> f.content.privilege = privilege -> e.assessedAt.tick < f.foundAt.tick) : PresumedPerpetualByCanon78p1 e privilege := by
++  apply reports_without_accepted_findings_do_not_defeat_presumption e privilege actual
++  intro contrary
++  cases contrary with
++  | intro f h => exact Nat.not_lt_of_ge h.2.2 (future f h.1 h.2.1)
++#print axioms worker1_c78p1_only_future_findings
++
++-- CIC:78:p2@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c78p2_juridic_extinction (c : PersonalPrivilegeCase) (holder : CanonLaw.Ontology.JuridicPersonId) (same : c.person = .juridic holder) (personal : c.followsPerson c.grant c.person) (extinct : c.juridicExtinctionOf c.extinctionEvent holder) : ExtinguishedByCanon78p2 c := by
++  apply personal_privilege_ends_at_holder_extinction c personal
++  simpa [PrivilegeHolderExtinguished, same] using extinct
++#print axioms worker1_c78p2_juridic_extinction
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c78p2_other_physical_death_not_extinction (c : PersonalPrivilegeCase) (holder : CanonLaw.Ontology.PhysicalPersonId) (same : c.person = .physical holder) (notHolderDeath : Not (c.deathOf c.extinctionEvent holder)) : Not (ExtinguishedByCanon78p2 c) := by
++  apply another_persons_extinction_does_not_end_this_privilege c
++  simpa [PrivilegeHolderExtinguished, same] using notHolderDeath
++#print axioms worker1_c78p2_other_physical_death_not_extinction
++
++-- CIC:78:p3@reconciled
++open CanonLaw.Stage4.PrivilegeDestruction in
++theorem worker1_c78p3_already_ended_no_revival (c : LocalRestorationCase) (notInForce : Not (c.destruction.privilegeInForceBeforeDestruction c.destruction.privilege.act.identity c.destruction.destructionTime)) : Not (RevivesByCanon78p3 c) := by
++  intro revival
++  cases revival with
++  | timely ceased _ _ =>
++    cases ceased with
++    | complete inForce _ => exact notInForce inForce
++#print axioms worker1_c78p3_already_ended_no_revival
++open CanonLaw.Stage4.PrivilegeDestruction in
++theorem worker1_c78p3_distinct_events (c : LocalRestorationCase) (same : c.restorationEvent = c.destruction.destructionEvent) : False := c.distinctRestoration same
++#print axioms worker1_c78p3_distinct_events
++
++-- CIC:79:main@reconciled
++open CanonLaw.Stage4.AdministrativeRevocation in
++theorem worker1_c79_same_beneficiary (c : PrivilegeRevocationCase) : c.revocation.original.beneficiary = c.privilege.act.beneficiary := congrArg CanonLaw.Stage4.AdministrativeActs.SingularAct.beneficiary c.sameGrant
++#print axioms worker1_c79_same_beneficiary
++open CanonLaw.Stage4.AdministrativeRevocation in
++theorem worker1_c79_no_qualified_revocation (c : PrivilegeRevocationCase) (t : CanonLaw.Ontology.Instant) (none : Not (QualifiedRevocation c.revocation)) : Not (CeasedByRevocationUnderCanon79 c t) := fun cessation => none cessation.1
++#print axioms worker1_c79_no_qualified_revocation
++
++-- CIC:80:p1@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p1_incompetent_acceptance (c : PrivilegeCase) (noneCompetent : forall authority time, c.acceptedBy c.renunciationAct authority time -> Not (c.authorityCompetentToAccept authority c.act.identity time)) : Not (CeasedByCanon80Renunciation c) := by
++  intro ceased
++  rcases ceased.2.2 with ⟨authority, time, accepted, competent, _⟩
++  exact noneCompetent authority time accepted competent
++#print axioms worker1_c80p1_incompetent_acceptance
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p1_early_acceptance (c : PrivilegeCase) (allEarly : forall authority time, c.acceptedBy c.renunciationAct authority time -> time.tick < c.renouncedAt.tick) : Not (CeasedByCanon80Renunciation c) := by
++  intro ceased
++  rcases ceased.2.2 with ⟨authority, time, accepted, _, order⟩
++  exact Nat.not_lt_of_ge order (allEarly authority time accepted)
++#print axioms worker1_c80p1_early_acceptance
++
++-- CIC:80:p2@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p2_shared_benefit_blocks_renunciation (c : PrivilegeCase) (p : CanonLaw.Ontology.PhysicalPersonId) (individual : c.beneficiary = .individual p) (_same : c.renouncer = .physical p) (notSole : Not c.grantedOnlyToIndividual) : Not (MayRenounceUnderCanon80 c) := by
++  unfold MayRenounceUnderCanon80
++  rw [individual]
++  exact fun allowed => notSole allowed.2
++#print axioms worker1_c80p2_shared_benefit_blocks_renunciation
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p2_permission_without_renunciation (c : PrivilegeCase) (p : CanonLaw.Ontology.PhysicalPersonId) (individual : c.beneficiary = .individual p) (same : c.renouncer = .physical p) (sole : c.grantedOnlyToIndividual) (_notYet : Not (ActualRenunciation c)) : MayRenounceUnderCanon80 c := individual_may_renounce_individual_grant c p individual same sole
++#print axioms worker1_c80p2_permission_without_renunciation
++
++-- CIC:80:p3@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p3_individual_dignity_block (c : PrivilegeCase) (person : CanonLaw.Ontology.PhysicalPersonId) (individual : c.renouncer = .physical person) (dignity : c.grantedForDignity) : Not (MayRenounceUnderCanon80 c) := individual_cannot_renounce_dignity_grant c person individual dignity
++#print axioms worker1_c80p3_individual_dignity_block
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c80p3_juridic_dignity_harm_blocks (c : PrivilegeCase) (place : CanonLaw.Ontology.TerritoryId) (dignity : c.beneficiary = .dignityOfPlace place) (harm : c.harmsChurchOrOthers) : Not (MayRenounceUnderCanon80 c) := by
++  unfold MayRenounceUnderCanon80
++  rw [dignity]
++  exact dignity_grant_to_juridic_person_requires_no_harm c harm
++#print axioms worker1_c80p3_juridic_dignity_harm_blocks
++
++-- CIC:81:main@reconciled
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c81_unselected_clause_removes_protection (c : PrivilegeIssuerExpiryCase) (clause : PleasureClause) (present : c.containsPleasureClause c.privilege.identity clause) : Not (ProtectedFromIssuerExpiryByCanon81 c) := express_pleasure_clause_removes_canon81_protection c clause present
++#print axioms worker1_c81_unselected_clause_removes_protection
++open CanonLaw.Stage4.AdministrativeActs in
++theorem worker1_c81_wrong_grantor (c : PrivilegeIssuerExpiryCase) (different : Ne c.grantor c.privilege.issuer) : False := different c.sameGrantor
++#print axioms worker1_c81_wrong_grantor
++
++-- CIC:82:main@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c82_burdensome_nonuse_without_prescription (c : PrivilegeUseCase) (_burdensome : c.burdensOthers) (_nonuse : c.nonUse) (noPrescription : Not c.legitimatePrescription) : Not (CeasedByCanon82Use c) := fun ceased => noPrescription ceased.2
++#print axioms worker1_c82_burdensome_nonuse_without_prescription
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c82_unburdensome_contrary_use (c : PrivilegeUseCase) (unburdensome : Not c.burdensOthers) (_contrary : c.contraryUse) : Not (CeasedByCanon82Use c) := unburdensome_privilege_survives_nonuse c unburdensome
++#print axioms worker1_c82_unburdensome_contrary_use
++
++-- CIC:83:p1@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c83p1_future_term_does_not_expire (c : PrivilegeTermCase) (future : forall t, c.termEndsAt c.privilege.act.identity t -> c.assessedAt.tick < t.tick) : Not (ElapsedPrivilegeTerm c) := by
++  intro elapsed
++  cases elapsed with
++  | intro endpoint facts => exact Nat.not_lt_of_ge facts.2.2 (future endpoint facts.1)
++#print axioms worker1_c83p1_future_term_does_not_expire
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c83p1_no_unrelated_case_in_count (c : PrivilegeTermCase) (used : CanonLaw.Ontology.ActId) (unrelated : Not (c.completedCaseOf used c.privilege.act.identity c.assessedAt)) : Not (used ∈ c.casesUsed) := fun listed => unrelated ((c.completeCases used).1 listed)
++#print axioms worker1_c83p1_no_unrelated_case_in_count
++
++-- CIC:83:p2@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c83p2_no_actual_judgment (c : ChangedCircumstancesCase) (absent : Not (c.actualJudgmentBy c.judgment c.authority c.judgedAt)) : Not (CeasedByCanon83p2 c) := fun ceased => absent ceased.2.2.1
++#print axioms worker1_c83p2_no_actual_judgment
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c83p2_change_not_judged_causal (c : ChangedCircumstancesCase) (noHarm : Not (c.judgedHarmfulBecauseOfChange c.judgment c.privilege.act.identity c.changeEvent)) (noIllicit : Not (c.judgedIllicitUseBecauseOfChange c.judgment c.privilege.act.identity c.changeEvent)) : Not (CeasedByCanon83p2 c) := by
++  intro ceased
++  cases ceased.2.2.2 with
++  | inl harmful => exact noHarm harmful
++  | inr illicit => exact noIllicit illicit
++#print axioms worker1_c83p2_change_not_judged_causal
++
++-- CIC:84:main@reconciled
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c84_abuse_without_warning_context (c : PrivilegeAbuseCase) : DeservesDeprivationByCanon84 c := And.intro c.abuseOccurred c.abuseRelevant
++#print axioms worker1_c84_abuse_without_warning_context
++open CanonLaw.Stage4.PrivilegeCessation in
++theorem worker1_c84_grave_see_notification (c : WarnedPrivilegeAbuseCase) (grave : c.case.abuseGrave c.case.abuse.id) (granted : c.grantedByApostolicSee) : And (DutyToNotifyApostolicSeeByCanon84 c) (Not (DutyToDepriveByCanon84 c)) := apostolic_grant_requires_notification_not_own_grant_route c grave granted
++#print axioms worker1_c84_grave_see_notification
++
++-- CIC:85:main@reconciled
++open CanonLaw.Stage4.DispensationAuthorityAndLimits in
++theorem worker1_c85_no_operative_power_law (m : GrantingAuthorityModel) (noExecutive : Not (m.executivePowerHeld m.matter.proposedAct.issuer m.matter.proposedAct.issuedAt)) (noOperative : forall witness, Not (m.grantLawOperativeAt witness m.matter.proposedAct.issuedAt)) (noDelegation : forall grantor, Not (m.legitimateDelegation grantor m.matter.proposedAct.issuer m.matter.law m.matter.particularCase m.matter.proposedAct.issuedAt)) : Not (GrantableUnderCanon85 m) := by
++  intro grantable
++  cases grantable.2 with
++  | executive power _ => exact noExecutive power
++  | explicitLaw witness _ operative => exact noOperative witness operative
++  | implicitLaw witness _ operative => exact noOperative witness operative
++  | delegation grantor delegated => exact noDelegation grantor delegated
++#print axioms worker1_c85_no_operative_power_law
++
++-- CIC:86:main@reconciled
++open CanonLaw.Stage4.DispensationAuthorityAndLimits in
++theorem worker1_c86_no_overlap_despite_same_target (c : ConstitutiveLimitCase) (target : ConstitutiveTarget) (essential incidental : String) (_different : Ne essential incidental) (_essential : c.essentiallyConstitutes c.authority.matter.law target essential) (_touched : c.proposedRelaxationTouches c.authority.matter.proposedAct.identity target incidental) (noOverlap : forall t content, c.essentiallyConstitutes c.authority.matter.law t content -> Not (c.proposedRelaxationTouches c.authority.matter.proposedAct.identity t content)) : Not (BarredExtentByCanon86 c) := by
++  intro barred
++  cases barred with
++  | intro t h =>
++    cases h with
++    | intro content facts => exact noOverlap t content facts.1 facts.2
++#print axioms worker1_c86_no_overlap_despite_same_target
++
++-- CIC:87:p1@reconciled
++open CanonLaw.Stage4.DispensationCompetence in
++theorem worker1_c87p1_outside_subject_and_territory (c : DispensationCompetenceCase) (notSubject : Not (c.subjectOf c.faithful c.authority.matter.proposedAct.issuer c.authority.matter.proposedAct.issuedAt)) (notPresent : Not (c.actuallyPresentIn c.faithful c.territory c.authority.matter.proposedAct.issuedAt)) : Not (ScopeOfCanon87p1 c) := by
++  unfold ScopeOfCanon87p1
++  intro withinScope
++  cases withinScope with
++  | inl territorial =>
++    cases territorial.2 with
++    | inl subject => exact notSubject subject
++    | inr present => exact notPresent present
++  | inr subject => exact notSubject subject.2
++#print axioms worker1_c87p1_outside_subject_and_territory
++open CanonLaw.Stage4.DispensationCompetence in
++theorem worker1_c87p1_wrong_beneficiary (c : DispensationCompetenceCase) (different : Ne c.faithful c.authority.matter.proposedAct.beneficiary) : False := different c.sameBeneficiary
++#print axioms worker1_c87p1_wrong_beneficiary
++
++-- CIC:87:p2@reconciled
++open CanonLaw.Stage4.DispensationCompetence in
++theorem worker1_c87p2_past_difficulty_not_simultaneous (c : DispensationCompetenceCase) (past : CanonLaw.Ontology.Instant) (_earlier : past.tick < c.authority.matter.proposedAct.issuedAt.tick) (_difficultBefore : c.difficultRecourseToHolySee c.authority.matter.proposedAct.identity past) (easyNow : Not (c.difficultRecourseToHolySee c.authority.matter.proposedAct.identity c.authority.matter.proposedAct.issuedAt)) : Not (EmergencyOrdinaryRouteByCanon87p2 c) := by
++  intro route
++  exact easyNow route.2.2.2.2.2.2.1
++#print axioms worker1_c87p2_past_difficulty_not_simultaneous
++
++-- CIC:88:main@reconciled
++open CanonLaw.Stage4.DispensationCompetence in
++theorem worker1_c88_outside_local_jurisdiction (c : DispensationCompetenceCase) (notSubject : Not (c.subjectOf c.faithful c.authority.matter.proposedAct.issuer c.authority.matter.proposedAct.issuedAt)) (notPresent : Not (c.actuallyPresentIn c.faithful c.territory c.authority.matter.proposedAct.issuedAt)) : Not (LocalOrdinaryRouteByCanon88 c) := by
++  intro route
++  cases route.2.2.2.2.1 with
++  | inl subject => exact notSubject subject
++  | inr present => exact notPresent present
++#print axioms worker1_c88_outside_local_jurisdiction
++
++-- CIC:89:main@reconciled
++open CanonLaw.Stage4.DispensationClericalGuard in
++theorem worker1_c89_expired_grants_do_not_suffice (c : ClericalDispensationCase) (role : HasCanon89Role c) (inoperative : forall w, Not (c.expressGrantOperativeAt w c.authority.matter.proposedAct.issuedAt)) : Not (GrantableWithCanon89Guard c) := by
++  apply minister_without_express_grant_cannot_pass_canon89_guard c role
++  intro express
++  cases express with
++  | intro w grant => exact inoperative w grant.2
++#print axioms worker1_c89_expired_grants_do_not_suffice
++
++-- CIC:90:p1@reconciled
++open CanonLaw.Stage4.DispensationCause in
++theorem worker1_c90p1_past_legislator_does_not_exempt (c : CauseCase) (previous : CanonLaw.Ontology.Instant) (_earlier : previous.tick < c.matter.proposedAct.issuedAt.tick) (_wasLegislator : c.issuerIsLegislatorOrSuperior c.matter.proposedAct.issuer c.matter.law previous) (insufficient : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .insufficient) (notNow : Not (c.issuerIsLegislatorOrSuperior c.matter.proposedAct.issuer c.matter.law c.matter.proposedAct.issuedAt)) : And (IllicitForInsufficientCauseByCanon90p1 c) (InvalidForInsufficientCauseByCanon90p1 c) := insufficient_cause_by_other_issuer_is_illicit_and_invalid c insufficient notNow
++#print axioms worker1_c90p1_past_legislator_does_not_exempt
++
++-- CIC:90:p2@reconciled
++open CanonLaw.Stage4.DispensationCause in
++theorem worker1_c90p2_unexamined_doubt_no_route (c : CauseCase) (notConsidered : Not (c.consideredCircumstances c.matter.proposedAct.identity c.matter.proposedAct.issuedAt)) : Not (ValidAndLicitUnderDoubtByCanon90p2 c) := by
++  intro accepted
++  cases accepted with
++  | establishedDoubt doubt => exact notConsidered (c.doubtRequiresConsideration doubt).1
++#print axioms worker1_c90p2_unexamined_doubt_no_route
++open CanonLaw.Stage4.DispensationCause in
++theorem worker1_c90p2_scope_ecclesiastical (c : CauseCase) : c.matter.merelyEcclesiastical c.matter.law := c.ecclesiasticalLaw
++#print axioms worker1_c90p2_scope_ecclesiastical
++
++-- CIC:91:main@reconciled
++open CanonLaw.Stage4.DispensationTerritory in
++theorem worker1_c91_known_contrary_without_selection (c : TerritorialDispensationCase) (w : CanonLaw.Ontology.WitnessId) (known : c.expresslyProhibitsTravelerDispensation w c.holder c.holderTerritory c.dispensation.matter.law c.recipient c.dispensation.matter.proposedAct.issuedAt) : HasEstablishedExpressContrary c := Exists.intro w known
++#print axioms worker1_c91_known_contrary_without_selection
++open CanonLaw.Stage4.DispensationTerritory in
++theorem worker1_c91_absent_power_blocks (c : TerritorialDispensationCase) (absent : Not (CanonLaw.Stage4.DispensationAuthorityAndLimits.GrantableUnderCanon85 c.dispensation)) : Not (MayExerciseDispensingPowerByCanon91 c) := absence_of_power_blocks_all_canon91_routes c absent
++#print axioms worker1_c91_absent_power_blocks
++
++-- CIC:92:main@reconciled
++open CanonLaw.Stage4.AdministrativeInterpretation in
++theorem worker1_c92_broad_not_valid_reading (c : DispensationInterpretationCase) (reading : InterpretationCase) (broad : reading.proposedWidth = some .broad) : Not (ReadingByCanon92 c reading) := by
++  intro accepted
++  have width := accepted.2.2
++  rw [broad] at width
++  cases width
++#print axioms worker1_c92_broad_not_valid_reading
++open CanonLaw.Stage4.AdministrativeInterpretation in
++theorem worker1_c92_lexical_bar (c : DispensationInterpretationCase) (reading : InterpretationCase) (notWords : Not (WordsAllow reading)) : Not (ReadingByCanon92 c reading) := fun accepted => notWords accepted.2.1
++#print axioms worker1_c92_lexical_bar
++
++-- CIC:93:main@reconciled
++open CanonLaw.Stage4.SuccessiveDispensationCessation in
++theorem worker1_c93_notice_earlier_than_assessment (c : SuccessiveDispensationCase) (noticeAt : CanonLaw.Ontology.Instant) (distinct : Ne c.revocation c.dispensation) (target : c.revokes c.revocation c.dispensation) (issued : c.revocationIssuedBy c.revocation c.revocationIssuer c.revokedAt) (competent : c.competentRevoker c.revocationIssuer c.dispensation c.revokedAt) (notice : c.notifiedBeneficiary c.revocation c.beneficiary noticeAt) (afterGrant : c.grantedAt.tick <= c.revokedAt.tick) (ordered : c.revokedAt.tick <= noticeAt.tick) (prior : noticeAt.tick < c.assessedAt.tick) : AnalogousPrivilegeCessationGround c := .revocation noticeAt distinct target issued competent notice afterGrant ordered (Nat.le_of_lt prior)
++#print axioms worker1_c93_notice_earlier_than_assessment
++open CanonLaw.Stage4.SuccessiveDispensationCessation in
++theorem worker1_c93_actual_motivating_cause (c : SuccessiveDispensationCase) : c.motivatingCauseOf c.dispensation c.motivatingCause := c.actualMotivatingCause
++#print axioms worker1_c93_actual_motivating_cause
++open CanonLaw.Stage4.SuccessiveDispensationCessation in
++theorem worker1_c93_not_successive (c : SuccessiveDispensationCase) (absent : Not (c.successive c.dispensation)) : Not (CeasedByCanon93 c) := non_successive_dispensation_has_no_canon93_cessation_route c absent
++#print axioms worker1_c93_not_successive
++
++-- CIC:94:p1@reconciled
++open CanonLaw.Stage4.Statutes in
++theorem worker1_c94p1_defines_this_entity (c : ProperStatutesCase) (topic : StatuteTopic) (proper : IsProperStatutesByCanon94p1 c) : c.defines c.ordinance c.entity.identity topic := proper.2 topic
++#print axioms worker1_c94p1_defines_this_entity
++
++-- CIC:94:p2@reconciled
++open CanonLaw.Stage4.Statutes in
++theorem worker1_c94p2_juridic_legitimate_member (c : ProperStatutesCase) (p : CanonLaw.Ontology.JuridicPersonId) (persons : c.entity.kind = .persons) (member : c.legitimateMember (.juridic p) c.entity.identity) : BoundByCanon94p2 c (.juridic p) := legitimate_member_bound_by_persons_statutes c (.juridic p) persons member
++#print axioms worker1_c94p2_juridic_legitimate_member
++open CanonLaw.Stage4.Statutes in
++theorem worker1_c94p2_things_nondirector (c : ProperStatutesCase) (p : CanonLaw.Ontology.SubjectId) (things : c.entity.kind = .things) (absent : Not (c.directs p c.entity.identity)) : Not (BoundByCanon94p2 c p) := by
++  intro bound
++  cases bound with
++  | personAggregate persons _ => rw [things] at persons; cases persons
++  | thingAggregate _ director => exact absent director
++#print axioms worker1_c94p2_things_nondirector
++
++-- CIC:94:p3@reconciled
++open CanonLaw.Stage4.Statutes in
++theorem worker1_c94p3_no_legislative_promulgation (c : LegislativeStatutePrescript) (_enacted : c.enactedByLegislativePower c.enactmentEvent c.provision) (notLegislativePromulgation : Not (c.promulgatedByLegislativePower c.promulgationEvent c.provision)) : Not (GovernedAsLawByCanon94p3 c) := by
++  intro route
++  cases route with
++  | legislativePrescript _ promulgated => exact notLegislativePromulgation promulgated
++#print axioms worker1_c94p3_no_legislative_promulgation
++
++-- CIC:95:p1@reconciled
++open CanonLaw.Stage4.AssemblyRules in
++theorem worker1_c95p1_missing_topic_content (c : AssemblyRuleContext) (r : OrderRule) (_adopted : c.adoptedRule r) (_same : r.assembly = c.assembly.event) (absent : Not (c.definesTopic r r.topic)) : Not (IsRuleOfOrderByCanon95p1 c r) := fun h => absent h.2.2
++#print axioms worker1_c95p1_missing_topic_content
++open CanonLaw.Stage4.AssemblyRules in
++theorem worker1_c95p1_prospective_rule_definition (c : AssemblyRuleContext) (r : OrderRule) (adopted : c.adoptedRule r) (same : r.assembly = c.assembly.event) (content : c.definesTopic r r.topic) : IsRuleOfOrderByCanon95p1 c r := And.intro adopted (And.intro same content)
++#print axioms worker1_c95p1_prospective_rule_definition
++
++-- CIC:95:p2@reconciled
++open CanonLaw.Stage4.AssemblyRules in
++theorem worker1_c95p2_nonparticipant_no_observance_or_violation (c : AssemblyCase) (r : OrderRule) (person : CanonLaw.Ontology.SubjectId) (absent : Not (c.participates person c.assembly.event)) : And (Not (Canon95Observed c r person)) (Not (Canon95Violation c r person)) := by
++  have noDuty := canon95_nonparticipant_not_bound c r person absent
++  exact And.intro (fun observed => noDuty observed.1) (fun violation => noDuty violation.1)
++#print axioms worker1_c95p2_nonparticipant_no_observance_or_violation
++open CanonLaw.Stage4.AssemblyRules in
++theorem worker1_c95p2_bound_without_conduct_not_observed (c : AssemblyCase) (r : OrderRule) (person : CanonLaw.Ontology.SubjectId) (binds : Canon95Binds c r person) (noConduct : Not (r.requiredConduct person)) : And (Canon95Violation c r person) (Not (Canon95Observed c r person)) := And.intro (And.intro binds noConduct) (fun observed => noConduct observed.2)
++#print axioms worker1_c95p2_bound_without_conduct_not_observed
++
++-- CIC:96:main@reconciled
++open CanonLaw.Stage4.BaptismalPersonhood in
++theorem worker1_c96_known_effective_sanction (c : BaptismalPersonCase) (act : CanonLaw.Ontology.ActId) (right : String) (lawful : c.legitimatelyIssued act) (operative : c.sanctionOperativeAt act c.assessedAt) (blocks : c.blocksDutyOrRight act c.person .right right c.assessedAt) : And (ConstitutedPersonByCanon96 c) (Not (HasProperRightByCanon96 c right)) := by
++  exact And.intro (coherent_baptism_constitutes_person c) (sanctioned_right_is_blocked_but_other_rights_are_not_inferred_blocked c right (Exists.intro act (And.intro lawful (And.intro operative blocks))))
++#print axioms worker1_c96_known_effective_sanction
++open CanonLaw.Stage4.BaptismalPersonhood in
++theorem worker1_c96_right_not_blocked_by_expired_sanctions (c : BaptismalPersonCase) (right : String) (expired : forall act, c.legitimatelyIssued act -> Not (c.sanctionOperativeAt act c.assessedAt)) : Not (LawfulSanctionBlocks c .right right) := by
++  intro blocked
++  cases blocked with
++  | intro act grounds => exact expired act grounds.1 grounds.2.1
++#print axioms worker1_c96_right_not_blocked_by_expired_sanctions
++
++-- CIC:97:p1@reconciled
++open CanonLaw.Stage4.Pilot97 in
++theorem worker1_c97p1_eighteen_inclusive (c : Case) (p : CanonLaw.Ontology.PhysicalPersonId) (age : validatedCompletedYears c p 18) : And (majorAge c p) (Not (minorAge c p)) := boundary_eighteen c p age
++#print axioms worker1_c97p1_eighteen_inclusive
++open CanonLaw.Stage4.Pilot97 in
++theorem worker1_c97p1_missing_neither (c : Case) (p : CanonLaw.Ontology.PhysicalPersonId) (missing : c.model.ageAt p c.instant = none) : And (Not (majorAge c p)) (Not (minorAge c p)) := by
++  have h := missing_age_no_classification c p missing
++  exact And.intro h.1 h.2.1
++#print axioms worker1_c97p1_missing_neither
++
++-- CIC:97:p2@reconciled
++open CanonLaw.Stage4 in
++theorem worker1_c97p2_infant_deemed (c : Pilot99.ReasonCase) (p : CanonLaw.Ontology.PhysicalPersonId) (age : Pilot97.validatedCompletedYears c.ageCase p 6) : And (Pilot99.deemedNonSelfResponsible c p) (Not (Pilot99.PresumedUseOfReason c p)) := by
++  have infant := Pilot97.boundary_six c.ageCase p age
++  exact And.intro (Pilot99.canon97_infant_deeming c p infant) (Pilot99.infant_not_presumed_by_age c p infant)
++#print axioms worker1_c97p2_infant_deemed
++open CanonLaw.Stage4 in
++theorem worker1_c97p2_seven_presumption (c : Pilot99.ReasonCase) (p : CanonLaw.Ontology.PhysicalPersonId) (age : Pilot97.validatedCompletedYears c.ageCase p 7) : And (Pilot99.PresumedUseOfReason c p) (Not (Pilot97.infantByAge c.ageCase p)) := Pilot99.seven_year_boundary_presumed c p age
++#print axioms worker1_c97p2_seven_presumption
++
++-- CIC:98:p1@reconciled
++open CanonLaw.Stage4.Pilot98 in
++theorem worker1_c98p1_major_holds_right (c : RightsCase) (p : CanonLaw.Ontology.PhysicalPersonId) (r : RightId) (major : CanonLaw.Stage4.Pilot97.majorAge c.reasonCase.ageCase p) (held : c.holdsRight p r c.reasonCase.ageCase.instant) : GeneralExercise c p r := canon98_major_own_right c p r major held
++#print axioms worker1_c98p1_major_holds_right
++open CanonLaw.Stage4.Pilot98 in
++theorem worker1_c98p1_major_no_right (c : RightsCase) (p : CanonLaw.Ontology.PhysicalPersonId) (r : RightId) (_major : CanonLaw.Stage4.Pilot97.majorAge c.reasonCase.ageCase p) (notHeld : Not (c.holdsRight p r c.reasonCase.ageCase.instant)) : Not (GeneralExercise c p r) := no_right_no_general_exercise c p r notHeld
++#print axioms worker1_c98p1_major_no_right
++
++-- CIC:98:p2@reconciled
++open CanonLaw.Stage4.Pilot98 in
++theorem worker1_c98p2_earlier_bishop_decision (c : CivilCase) (p : CanonLaw.Ontology.PhysicalPersonId) (m : MatterId) (j : CanonLaw.Ontology.JurisdictionId) (d : BishopDecision c p m j) (_earlier : d.event.occurredAt.tick < c.rights.reasonCase.ageCase.instant.tick) : Not (CivilAppointmentRequirement c p m j) := bishop_exception_blocks_appointment_default c p m j d
++#print axioms worker1_c98p2_earlier_bishop_decision
++open CanonLaw.Stage4.Pilot98 in
++theorem worker1_c98p2_decision_applicable (c : CivilCase) (p : CanonLaw.Ontology.PhysicalPersonId) (m : MatterId) (j : CanonLaw.Ontology.JurisdictionId) (d : BishopDecision c p m j) : c.decisionStillApplicable d.act.id p m j c.rights.reasonCase.ageCase.instant := d.stillApplicable
++#print axioms worker1_c98p2_decision_applicable
++
++-- CIC:99:main@reconciled
++open CanonLaw.Stage4.Pilot99 in
++theorem worker1_c99_both_legal_effects (c : ReasonCase) (p : CanonLaw.Ontology.PhysicalPersonId) (habitual : establishedHabitualLackOfReason c p) : And (deemedNonSelfResponsible c p) (legallyAssimilatedToInfant c p) := canon99_two_effects c p habitual
++#print axioms worker1_c99_both_legal_effects
++open CanonLaw.Stage4.Pilot99 in
++theorem worker1_c99_no_habitual_no_assimilation (c : ReasonCase) (p : CanonLaw.Ontology.PhysicalPersonId) (noHabitual : Not (establishedHabitualLackOfReason c p)) : Not (LegallyAssimilatedToInfant c p) := by
++  intro assimilated
++  cases assimilated with
++  | byHabitualLack habitual => exact noHabitual habitual
++#print axioms worker1_c99_no_habitual_no_assimilation
++
++-- CIC:100:main@reconciled
++open CanonLaw.Stage4.PersonsAndDomicile in
++theorem worker1_c100_arbitrary_place_not_travel (f : PlaceFacts) (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (absent : Not (f.presentAt p place t)) : Not (travelerAt f p place t) := fun traveler => absent traveler.1
++#print axioms worker1_c100_arbitrary_place_not_travel
++open CanonLaw.Stage4.PersonsAndDomicile in
++theorem worker1_c100_visit_without_residence (f : PlaceFacts) (p : CanonLaw.Ontology.PhysicalPersonId) (place home : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (present : f.presentAt p place t) (notDomicile : Not (f.domicile p place t)) (notQuasi : Not (f.quasiDomicile p place t)) (retained : f.domicile p home t) (_notResidence : Not (f.resides p place t)) : travelerAt f p place t := And.intro present (And.intro notDomicile (And.intro notQuasi (Exists.intro home (Or.inl retained))))
++#print axioms worker1_c100_visit_without_residence
++
++-- CIC:101:p1@reconciled
++open CanonLaw.Stage4.OriginAndSpousalHomeReadings in
++theorem worker1_c101p1_maternal_quasi_when_domicile_retained (c : ParentalOriginCase) (quasi domicile : CanonLaw.Ontology.TerritoryId) (_atQuasi : c.homes.quasiDomicile c.mother quasi c.birth.occurredAt) (retained : c.homes.domicile c.mother domicile c.birth.occurredAt) (notDomicile : Not (c.homes.domicile c.mother quasi c.birth.occurredAt)) : Not (MaternalHome c quasi) := by
++  intro route
++  cases route with
++  | inl direct => exact notDomicile direct
++  | inr fallback => exact fallback.1 domicile retained
++#print axioms worker1_c101p1_maternal_quasi_when_domicile_retained
++
++-- CIC:101:p2@reconciled
++open CanonLaw.Stage4.OriginAndSpousalHomeReadings in
++theorem worker1_c101p2_foundling_without_birth_evidence (c : SpecialOriginCase) (f : AbandonedFindingEvidence) (abandoned : c.abandoned c.child) (accepted : c.acceptsFindingEvidence f) (same : f.child = c.child) (sameFacts : f.facts = c.facts) (priority : c.priority = .abandonedFirst) (_noBirthEvidence : forall b, Not (c.acceptsBirthEvidence b)) : OriginByCanon101 c f.foundPlace := abandoned_child_uses_identified_special_route c f abandoned accepted same sameFacts (Or.inr (Or.inl priority))
++#print axioms worker1_c101p2_foundling_without_birth_evidence
++open CanonLaw.Stage4.OriginAndSpousalHomeReadings in
++theorem worker1_c101p2_transient_birth_without_discovery (c : SpecialOriginCase) (b : TransientBirthEvidence) (transient : ChildOfTransients c) (accepted : c.acceptsBirthEvidence b) (same : b.parental.child = c.child) (sameFacts : b.parental.facts = c.facts) (notAbandoned : Not (c.abandoned c.child)) (_noFinding : forall f, Not (c.acceptsFindingEvidence f)) : OriginByCanon101p2 c b.birthPlace := .transients b transient accepted same sameFacts (Or.inl notAbandoned)
++#print axioms worker1_c101p2_transient_birth_without_discovery
++
++-- CIC:102:p1@reconciled
++open CanonLaw.Stage4.ResidenceReckoning in
++theorem worker1_c102p1_unrecognized_scope (w : ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId) (scope : PlaceScope) (t : CanonLaw.Ontology.Instant) (notScope : Not (w.scopeRecognizedAt scope t)) : Not (DomicileAcquired w p scope t) := by
++  intro acquired
++  cases acquired with
++  | intention _ _ _ recognized _ _ => exact notScope recognized
++  | fiveYears episode _ => exact notScope (episode.recognizedThroughout episode.ending episode.ordered (Nat.le_refl _))
++#print axioms worker1_c102p1_unrecognized_scope
++open CanonLaw.Stage4.ResidenceReckoning in
++theorem worker1_c102p1_intention_requires_scope_and_residence (w : ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId) (scope : PlaceScope) (t : CanonLaw.Ontology.Instant) (recognized : w.scopeRecognizedAt scope t) (residence : w.resides p scope.territory t) (intent : w.intendsPermanentUnlessCalled p scope.territory t) : DomicileAcquired w p scope t := .intention p scope t recognized residence intent
++#print axioms worker1_c102p1_intention_requires_scope_and_residence
++
++-- CIC:102:p2@reconciled
++open CanonLaw.Stage4.ResidenceReckoning in
++theorem worker1_c102p2_unrecognized_scope (w : ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId) (scope : PlaceScope) (t : CanonLaw.Ontology.Instant) (notScope : Not (w.scopeRecognizedAt scope t)) : Not (QuasiDomicileAcquired w p scope t) := by
++  intro acquired
++  cases acquired with
++  | intention _ _ _ recognized _ _ => exact notScope recognized
++  | threeMonths episode _ => exact notScope (episode.recognizedThroughout episode.ending episode.ordered (Nat.le_refl _))
++#print axioms worker1_c102p2_unrecognized_scope
++open CanonLaw.Stage4.ResidenceReckoning in
++theorem worker1_c102p2_three_month_intention (w : ResidenceWorld) (p : CanonLaw.Ontology.PhysicalPersonId) (scope : PlaceScope) (t : CanonLaw.Ontology.Instant) (recognized : w.scopeRecognizedAt scope t) (residence : w.resides p scope.territory t) (intent : w.intendsAtLeastThreeMonthsUnlessCalled p scope.territory t) : QuasiDomicileAcquired w p scope t := .intention p scope t recognized residence intent
++#print axioms worker1_c102p2_three_month_intention
+diff --git a/tests/test_comprehensive_semantic_worker1_source_corrections.py b/tests/test_comprehensive_semantic_worker1_source_corrections.py
+index b76096e..f6c78bb 100644
+--- a/tests/test_comprehensive_semantic_worker1_source_corrections.py
++++ b/tests/test_comprehensive_semantic_worker1_source_corrections.py
+@@ -13,20 +13,41 @@ def test_controlling_witness_preserves_raw_archive_before_and_after_ingestion():
+     corrected = {
+         row["id"]: row
+         for row in corrections
+-        if row["id"] in {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1",
+-                         "WEB-63-P1", "WEB-63-P2", "WEB-65-P1"}
++        if 1 <= int(row["canon"]) <= 203 and row.get("language") == "latin"
++        and row.get("provision") and row.get("controlling_witness_coordinates")
++        and row.get("controlling_witness_latin_text")
+     }
+-    assert len(corrected) == 7
++    assert {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1",
++            "WEB-63-P1", "WEB-63-P2", "WEB-65-P1", "WEB-74-MAIN", "WEB-80-P1"} <= set(corrected)
++    locks = json.loads((ROOT / "data/source_lock.json").read_text(encoding="utf-8"))["sources"]
+     for ident, row in corrected.items():
+         raw_text = row["observed"]
+         corrected_text = row["controlling_witness_latin_text"]
++        raw_witness = {"source_url": row["web_source"], "start": 11, "end": 22}
++        raw_sha256 = locks[row["web_source"]]["sha256"]
+         for clause in (
+-            {"latin_text": raw_text},
+-            {"latin_text": corrected_text, "raw_latin_text": raw_text},
++            {"latin_text": raw_text, "source_witness": raw_witness},
++            {"latin_text": corrected_text, "raw_latin_text": raw_text,
++             "source_witness": row["controlling_witness_coordinates"],
++             "raw_source_witness": raw_witness},
+         ):
+-            metadata = controlling_witness_metadata(row, clause)
++            metadata = controlling_witness_metadata(row, clause, raw_sha256)
++            assert metadata["source_anomaly"]["archive_source_witness"] == raw_witness
++            assert metadata["source_anomaly"]["archive_source_sha256"] == raw_sha256
+             assert metadata["source_anomaly"]["archive_latin_text"] == raw_text
+             assert metadata["latin_text"] == corrected_text
+             assert metadata["source_correction_id"] == ident
+             assert metadata["source_witness"] == row["controlling_witness_coordinates"]
+             assert metadata["source_transcription_status"] == row["status"]
++
++def test_c79_official_erratum_preserves_archive_source_identity():
++    registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
++    erratum = next(row for row in registry["official_errata_witnesses"]
++                   if row["id"] == "AAS-1983-ERRATUM-79-MAIN")
++    coverage = json.loads((ROOT / "review/stage4/coverage.json").read_text(encoding="utf-8"))
++    row = next(row for row in coverage["provisions"]
++               if row["canon"] == 79 and row["clause"] == "main")
++    assert row["official_erratum_witness"] == erratum
++    assert row["source_provenance"]["latin_source_span"]
++    assert "source_correction_id" not in row
++    assert row["official_erratum_witness"]["corrected_reading"] == "firmo praescripto can. 81."
+diff --git a/tools/stage4_coverage.py b/tools/stage4_coverage.py
+index 89400cf..6e40b61 100644
+--- a/tools/stage4_coverage.py
++++ b/tools/stage4_coverage.py
+@@ -158,6 +158,8 @@ MODULES = {
+ }
+ 
+ CLAUSE_MODULES = {
++    (78, "p1"): "AdministrativeActs",
++    (78, "p2"): "AdministrativeActs",
+     (158, "p2"): "GroupPresentationElection",
+     (166, "p1"): "ElectionConvocation",
+     (166, "p2"): "ElectionConvocation",
+@@ -217,7 +219,8 @@ DECLARATIONS = {
+                      "AnalogousPrivilegeCessationGround",
+                      "CertainTotalCauseCessation", "CeasedByCanon93",
+                      "certain_total_loss_of_motivating_cause_ends_successive_dispensation",
+-                     "non_successive_dispensation_has_no_canon93_cessation_route"],
++                     "non_successive_dispensation_has_no_canon93_cessation_route",
++                     "unnotified_revocation_does_not_supply_revocation_method"],
+     (162, "main"): ["PresentationHistory",
+                       "NoTimelyPresentationByCanon162",
+                       "TwiceUnsuitableByCanon162",
+@@ -331,8 +334,8 @@ DECLARATIONS = {
+                      "MayCooperateByCanon129p2",
+                      "lay_cooperation_needs_legal_permission",
+                      "baptized_lay_member_with_permission_may_cooperate"],
+-    (96, "main"): ["BaptismalPersonCase", "IncorporatedByCanon96",
+-                     "ConstitutedPersonByCanon96", "HasProperRightByCanon96",
++    (96, "main"): ["EntitlementKind", "BaptismalPersonCase", "IncorporatedByCanon96",
++                     "ConstitutedPersonByCanon96", "LawfulSanctionBlocks", "HasProperRightByCanon96",
+                      "BearsProperDutyByCanon96",
+                      "absent_communion_blocks_this_right_route_without_erasing_person",
+                      "sanctioned_right_is_blocked_but_other_rights_are_not_inferred_blocked"],
+@@ -451,7 +454,7 @@ DECLARATIONS = {
+     (77, "main"): ["PrivilegeInterpretationCase",
+                      "PrivilegeReadingByCanon77",
+                      "strict_doubt_without_favor_cannot_interpret_privilege"],
+-    (92, "main"): ["DispensationInterpretationCase", "StrictByCanon92",
++    (92, "main"): ["DispensationInterpretationCase", "StrictByCanon92", "ReadingByCanon92",
+                      "particular_dispensation_power_is_strict_even_without_doubt"],
+     (5, "p1"): ["CustomTransitionCase", "HasExpressExceptionByCanon5p1", "TolerableContraryCustomByCanon5p1",
+                     "SuppressedByCanon5p1", "NoRevivalByCanon5p1",
+@@ -999,7 +1002,7 @@ DECLARATIONS = {
+                      "doubt_about_matter_blocks_canon66_protection_route"],
+     (68, "main"): ["ApostolicRescriptPresentationCase",
+                      "PresentationDutyByCanon68",
+-                     "public_matter_triggers_presentation_to_beneficiary_ordinary",
++                     "public_matter_triggers_presentation_to_obtainer_ordinary",
+                      "no_listed_presentation_trigger_no_canon68_duty"],
+     (2, "main"): ["LiturgicalLawCase", "ContinuesByCanon2",
+                    "prior_noncontrary_liturgical_law_retains_its_force",
+@@ -1144,6 +1147,7 @@ DECLARATIONS = {
+                     "illegitimate_requests_alone_do_not_trigger_canon74_duty"],
+     (75, "main"): ["AdditionalNormFamily", "RescriptContentCase",
+                     "AdditionalNormAppliesByCanon75",
++                    "CanonNumberInAdditionalNormFamily", "AdditionalCanonAppliesByCanon75",
+                     "combined_rescript_uses_both_norm_families",
+                     "no_dispensation_content_no_dispensation_norm_route"],
+     (47, "main"): ["RevocationCase", "QualifiedRevocation",
+@@ -1325,7 +1329,7 @@ DECLARATIONS = {
+                    "CivilAppointmentRequirement", "CivilAuthorityRequirement",
+                    "canon98_minor_authority", "divine_exemption_blocks",
+                    "canonical_exemption_blocks", "civil_appointment_default",
+-                   "civil_guardian_authority_default",
++                   "civil_guardian_authority_default", "BishopDecision", "bishopAppointmentException",
+                    "bishop_exception_blocks_appointment_default",
+                    "bishop_appointment_exception_does_not_cancel_civil_authority_rule",
+                    "authority_specific_canonical_override_blocks_civil_default"],
+@@ -1373,7 +1377,8 @@ DECLARATIONS = {
+                       "separation_relaxes_common_home_duty",
+                       "just_cause_relaxes_common_home_duty",
+                       "common_home_duty_does_not_create_a_factual_home"],
+-    (84, "main"): ["PrivilegeAbuseCase", "DeservesDeprivationByCanon84",
++    (84, "main"): ["PrivilegeAbuseCase", "WarnedPrivilegeAbuseCase", "DeservesDeprivationByCanon84",
++                    "WarnedGraveAbuseByCanon84",
+                      "DutyToDepriveByCanon84", "DutyToNotifyApostolicSeeByCanon84",
+                      "warned_grave_abuse_of_own_grant_requires_deprivation",
+                      "apostolic_grant_requires_notification_not_own_grant_route",
+@@ -1388,19 +1393,22 @@ DECLARATIONS = {
+                      "incompetent_issuer_does_not_meet_canon48"],
+     (49, "main"): ["PreceptCase", "DirectedConduct", "Canon49SingularPrecept",
+                      "lawful_precept_is_particular_decree", "precept_applies_only_to_recorded_addressees"],
+-    (80, "p1"): ["PrivilegeCase", "ActualRenunciation",
++    (80, "p1"): ["PrivilegeCase", "ActualRenunciation", "CompetentAcceptanceOfRenunciation",
+                     "CeasedByCanon80Renunciation",
+                     "unaccepted_renunciation_does_not_end_privilege"],
+     (80, "p2"): ["MayRenounceUnderCanon80",
+                     "individual_may_renounce_individual_grant"],
+     (80, "p3"): ["MayRenounceUnderCanon80",
+                     "individual_cannot_renounce_juridic_grant",
+-                    "harmful_juridic_renunciation_is_not_permitted"],
++                    "harmful_juridic_renunciation_is_not_permitted",
++                    "MayRenounceDignityGrantAsJuridicPerson",
++                    "individual_cannot_renounce_dignity_grant",
++                    "dignity_grant_to_juridic_person_requires_no_harm"],
+     (82, "main"): ["PrivilegeUseCase", "CeasedByCanon82Use",
+                        "unburdensome_privilege_survives_nonuse",
+                        "burdensome_privilege_lost_by_prescription",
+                        "contrary_use_without_prescription_does_not_end_privilege"],
+-    (83, "p1"): ["PrivilegeTermCase", "TermOrCaseExhausted",
++    (83, "p1"): ["PrivilegeTermCase", "ElapsedPrivilegeTerm", "TermOrCaseExhausted",
+                    "CeasedByCanon83p1", "term_expiry_ends_unprotected_privilege",
+                    "exact_case_limit_ends_unprotected_privilege",
+                    "canon142p2_exception_blocks_this_expiry_route"],
+@@ -1412,7 +1420,8 @@ DECLARATIONS = {
+                      "fraud_blocks_open_presentation",
+                      "later_presentation_remains_permitted"],
+     (70, "main"): ["EntrustedFavorCase", "FavorDecision",
+-                     "AuthorizedDecisionByCanon70",
++                     "DiscretionToGrantOrDenyByCanon70", "AuthorizedDecisionByCanon70",
++                    "entrusting_concession_confers_discretion_before_decision",
+                      "prudent_executor_can_grant_or_deny",
+                      "other_executors_assessment_does_not_authorize_decision"],
+     (7, "main"): [
+@@ -1499,10 +1508,10 @@ DECLARATIONS = {
+         "reports_without_accepted_findings_do_not_defeat_presumption",
+     ],
+     (78, "p2"): [
+-        "PersonalPrivilegeCase", "ExtinguishedByCanon78p2",
+-        "personal_privilege_ends_at_holder_death",
++        "PersonalPrivilegeCase", "PrivilegeHolderExtinguished", "ExtinguishedByCanon78p2",
++        "personal_privilege_ends_at_holder_extinction",
+         "nonpersonal_privilege_not_ended_by_this_route",
+-        "death_of_other_person_does_not_end_this_privilege",
++        "another_persons_extinction_does_not_end_this_privilege",
+     ],
+     (81, "main"): [
+         "PleasureClause", "PrivilegeIssuerExpiryCase",
+@@ -1511,12 +1520,14 @@ DECLARATIONS = {
+         "express_pleasure_clause_removes_canon81_protection",
+     ],
+     (95, "p1"): [
+-        "AssemblyKind", "OrderTopic", "Assembly", "OrderRule", "AssemblyCase",
+-        "Canon95Binds", "Canon95Observed",
++        "AssemblyKind", "OrderTopic", "Assembly", "OrderRule", "AssemblyRuleContext",
++        "IsRuleOfOrderByCanon95p1", "AssemblyCase",
++        "Canon95Binds", "Canon95Observed", "Canon95Violation",
+         "canon95_violation_requires_bound_participant",
+         "canon95_observance_for_bound_person",
+     ],
+     (95, "p2"): [
++        "Canon95Binds", "Canon95Observed", "Canon95Violation",
+         "canon95_participant_bound", "canon95_wrong_assembly_does_not_bind",
+         "canon95_nonparticipant_not_bound",
+         "canon95_violation_requires_bound_participant",
+@@ -1601,6 +1612,8 @@ DECLARATIONS = {
+     (97, "p2"): [
+         "infantByAge", "reasonPresumptionTriggered", "infant_implies_minor",
+         "infant_presumption_disjoint", "boundary_six", "boundary_seven",
++        "Pilot99.DeemedNonSelfResponsible", "Pilot99.deemedNonSelfResponsible",
++        "Pilot99.canon97_infant_deeming",
+         "Pilot99.PresumedUseOfReason", "Pilot99.canon97_reason_presumption",
+         "Pilot99.infant_not_presumed_by_age", "Pilot99.seven_year_boundary_presumed",
+     ],
+@@ -1610,7 +1623,7 @@ DECLARATIONS = {
+         "canon99_two_effects", "absence_of_findings_underdetermines",
+     ],
+     (100, "main"): [
+-        "residentAt", "temporaryResidentAt", "travelerAt", "transientAt",
++        "PlaceFacts", "residentAt", "temporaryResidentAt", "travelerAt", "transientAt",
+         "traveler_retains_home", "traveler_not_transient",
+         "traveler_not_resident_at_current", "no_local_home_with_no_retained_home_is_not_travel",
+         "traveler_and_transient_cases_are_satisfiable",
+@@ -1624,9 +1637,10 @@ DECLARATIONS = {
+         "five_year_parish_episode_yields_proper_pastor_and_ordinary",
+     ],
+     (101, "p2"): [
+-        "specialOriginPlace", "transient_child_origin_is_birthplace",
+-        "abandoned_child_origin_is_discovery_place",
+-        "overlapping_special_origin_routes",
++        "TransientBirthEvidence", "AbandonedFindingEvidence", "SpecialOriginCase",
++        "ChildOfTransients", "OriginByCanon101p2", "OriginByCanon101",
++        "overlapping_special_routes_can_retain_both_places",
++        "abandoned_child_uses_identified_special_route",
+     ],
+     (102, "p2"): [
+         "ResidenceEpisode.completedMonths", "QuasiDomicileAcquired",
+@@ -2013,10 +2027,16 @@ UNTOUCHED_CLAUSES = {
+ }
+ 
+ 
+-def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
++def controlling_witness_metadata(
++    correction: dict | None, clause: dict, raw_source_sha256: str | None = None
++) -> dict:
+     """Retain the archived Latin witness while exposing the collated AAS OCR text."""
+     if correction is None:
+         return {}
++    controlling = correction["controlling_witness_coordinates"]
++    raw_witness = clause.get("raw_source_witness")
++    if raw_witness is None and clause.get("source_witness") != controlling:
++        raw_witness = clause.get("source_witness")
+     return {
+         "source_correction_id": correction["id"],
+         "latin_text": correction["controlling_witness_latin_text"],
+@@ -2026,6 +2046,10 @@ def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
+             "correction_id": correction["id"],
+             "archive_latin_text": clause.get("raw_latin_text") or clause.get("latin_text"),
+             "archive_observed": correction["observed"],
++            "archive_source_url": correction["web_source"],
++            "archive_source_sha256": raw_source_sha256,
++            "archive_latin_source_span": clause.get("latin_source_span"),
++            "archive_source_witness": raw_witness,
+             "editorial_reading": correction["editorial_reading"],
+             "archive_text_retained": True,
+         },
+@@ -2044,17 +2068,60 @@ def controlling_witness_metadata(correction: dict | None, clause: dict) -> dict:
+ 
+ def main() -> None:
+     inventory = json.loads(SOURCE.read_text(encoding="utf-8"))["canons"]
+-    corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
++    correction_registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
++    corrections = correction_registry["corrections"]
++    errata_by_key = {
++        (int(erratum["canon"]), erratum["provision"]): erratum
++        for erratum in correction_registry.get("official_errata_witnesses", [])
++        if 1 <= int(erratum["canon"]) <= 203
++    }
++    source_lock = json.loads((ROOT / "data/source_lock.json").read_text(encoding="utf-8"))["sources"]
+     correction_by_key = {
+         (int(correction["canon"]), correction["provision"]): correction
+         for correction in corrections
+-        if correction["id"] in {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1", "WEB-63-P1", "WEB-63-P2", "WEB-65-P1"}
++        if 1 <= int(correction["canon"]) <= 203
++        and correction.get("language") == "latin"
++        and correction.get("provision")
++        and correction.get("controlling_witness_coordinates")
++        and correction.get("controlling_witness_latin_text")
++    }
++    translation_discrepancies = {
++        (10, "main"): {
++            "status": "english_substantive_wording_error",
++            "source_based_reading": "The person is declared incapable (inhabilis).",
++            "english_reading": "The person is effected.",
++            "qualification": "Exact English archive witness retained; disqualification meaning follows Latin.",
++            "controlling_witness": "Latin",
++        },
++        (12, "p3"): {
++            "status": "english_conjunction_scope_ambiguous",
++            "source_based_reading": "Domicile or quasi-domicile, together with actual residence.",
++            "english_reading": "Domicile or quasi-domicile and actual residence can be read with different conjunction scope.",
++            "qualification": "Qualified review of territorial law and conjunction scope pending.",
++            "controlling_witness": "Latin",
++        },
++        (59, "p2"): {
++            "status": "oral_permission_scope_review",
++            "source_based_reading": "Grants of permission and favors granted by word of mouth are separately named.",
++            "english_reading": "The English applies oral granting to permissions or favors.",
++            "qualification": "Qualified review of Latin grammar and scope of prescript extension pending.",
++            "controlling_witness": "Latin",
++        },
++        (78, "p2"): {
++            "status": "person_extinction_scope_review",
++            "source_based_reading": "The privilege extinguishes with the person whom it follows.",
++            "english_reading": "The privilege extinguishes with death of that person.",
++            "qualification": "Qualified review of application to juridic persons and c120 pending.",
++            "controlling_witness": "Latin",
++        },
+     }
+     provisions = []
+     for canon in inventory[:203]:
+         number = int(canon["id"])
+         for clause in canon["clauses"]:
+             key = (number, clause["id"])
++            correction = correction_by_key.get(key)
++            raw_sha256 = source_lock.get(correction["web_source"], {}).get("sha256") if correction else None
+             module = CLAUSE_MODULES.get(key, MODULES.get(number))
+             declarations = DECLARATIONS.get(key, [])
+             mathematical = (
+@@ -2077,9 +2144,10 @@ def main() -> None:
+                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+-                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
++                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (65, "p1") else "english_permission_scope_requires_review"
+-                if key == (59, "p2") else clause.get("alignment_status"),
++                if key == (59, "p2") else "english_person_extinction_scope_requires_review"
++                if key == (78, "p2") else clause.get("alignment_status"),
+                 "english_language_status": "earlier_wording_unusable_for_latin_p2"
+                 if key == (111, "p2") else "english_wording_unusable_for_disqualification"
+                 if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
+@@ -2087,9 +2155,10 @@ def main() -> None:
+                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+-                if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
++                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
+                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+-                if key == (59, "p2") else clause.get("english_language_status"),
++                if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
++                if key == (78, "p2") else clause.get("english_language_status"),
+                 "lean_module": f"CanonLaw.Stage4.{module}" if module else None,
+                 "supporting_lean_modules": ["CanonLaw.Stage4.ReasonAdapters"]
+                 if key == (97, "p2") else
+@@ -2117,9 +2186,10 @@ def main() -> None:
+                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+-                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "latin_archive_omission_confirmed_aas_ocr"
++                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (65, "p1") else "english_permission_scope_requires_review"
+-                    if key == (59, "p2") else clause.get("alignment_status"),
++                    if key == (59, "p2") else "english_person_extinction_scope_requires_review"
++                    if key == (78, "p2") else clause.get("alignment_status"),
+                     "english_language_status": "earlier_wording_unusable_for_latin_p2"
+                     if key == (111, "p2") else "english_wording_unusable_for_disqualification"
+                     if key == (10, "main") else "english_wording_ambiguous_for_conjunctive_subject_scope"
+@@ -2127,11 +2197,14 @@ def main() -> None:
+                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+-                    if key in {(58, "p1"), (63, "p1"), (63, "p2")} else "english_matches_aas_ocr_disclosure_transition"
++                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
+                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+-                    if key == (59, "p2") else clause.get("english_language_status"),
++                    if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
++                    if key == (78, "p2") else clause.get("english_language_status"),
+                 },
+-                **controlling_witness_metadata(correction_by_key.get(key), clause),
++                **controlling_witness_metadata(correction, clause, raw_sha256),
++                **({"official_erratum_witness": errata_by_key[key]} if key in errata_by_key else {}),
++                **({"translation_semantic_discrepancy": translation_discrepancies[key]} if key in translation_discrepancies else {}),
+                 "interpretive_blocker": INTERPRETIVE_BLOCKERS.get(key),
+                 "parameterized_interpretive_choice":
+                     PARAMETERIZED_INTERPRETIVE_CHOICES.get(key),

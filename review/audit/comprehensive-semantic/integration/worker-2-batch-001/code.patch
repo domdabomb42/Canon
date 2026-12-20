@@ -1,0 +1,2283 @@
+diff --git a/CanonLaw/Stage4/ReligiousFormationAndProfession.lean b/CanonLaw/Stage4/ReligiousFormationAndProfession.lean
+index f039da5..406413b 100644
+--- a/CanonLaw/Stage4/ReligiousFormationAndProfession.lean
++++ b/CanonLaw/Stage4/ReligiousFormationAndProfession.lean
+@@ -7,90 +7,230 @@ namespace CanonLaw.Stage4.ReligiousFormationAndProfession
+ 
+ structure NovitiateAdmission where
+   majorSuperiorAdmits : Prop
++  admissionActorIsMajorSuperior : Prop
++  properLawAdmissionAuthorityConditionsMet : Prop
+   properLawAdmissionNormObserved : Prop
+   candidateSuitable : Prop
+   candidateHealthAdequate : Prop
+   candidateCharacterSuitable : Prop
+   candidateMatureEnough : Prop
+-  ageAtLeastSeventeen : Prop
++  candidateMeetsRequiredAdmissionAge : Prop
++  superiorUsesVigilantCare : Prop
++  candidateHealthCharacterMaturityVerified : Prop
++  expertAssessmentNeeded : Prop
++  expertAssessmentUsed : Prop
++  canon220ProtectionObserved : Prop
++  completedAgeYears : Nat
+   marriageContinues : Prop
+   boundByOtherConsecratedBond : Prop
+   incorporatedInSocietyOfApostolicLife : Prop
+   transferExceptionUnderCanon684 : Prop
+-  forceOrGraveFearOrMalice : Prop
+-  materialFactConcealed : Prop
++  candidateInducedToEnterByForce : Prop
++  candidateInducedToEnterByGraveFear : Prop
++  candidateInducedToEnterByDolus : Prop
++  superiorInducedToReceiveByForce : Prop
++  superiorInducedToReceiveByGraveFear : Prop
++  superiorInducedToReceiveByDolus : Prop
++  candidateConcealedIncorporationInConsecratedLifeInstitute : Prop
++  candidateConcealedIncorporationInApostolicLifeSociety : Prop
+   extraProperLawImpediment : Prop
++  extraProperLawImpedimentAffectsValidity : Prop
+   secularCleric : Prop
+-  properOrdinaryConsulted : Prop
++  properOrdinaryConsultedBeforeAdmission : Prop
++  candidateBurdenedByDebt : Prop
++  candidateCanRepayDebt : Prop
+   freeAdmission : Prop
+   validlyAdmitted : Prop
+-  baptismAndConfirmationCertificatesPresented : Prop
+-  freedomFromPriorBondCertified : Prop
+-  priorSuperiorOrOrdinaryTestimonialPresented : Prop
+-  priorInstitutionOrSeminaryAdmission : Prop
++  baptismProofPresentedBeforeAdmission : Prop
++  confirmationProofPresentedBeforeAdmission : Prop
++  freeStatusProofPresentedBeforeAdmission : Prop
++  nonSecularCleric : Prop
++  priorOtherInstituteAdmission : Prop
++  priorApostolicSocietyAdmission : Prop
++  priorSeminaryAdmission : Prop
++  localOrdinaryTestimonialPresented : Prop
++  instituteMajorSuperiorTestimonialPresented : Prop
++  societyMajorSuperiorTestimonialPresented : Prop
++  seminaryRectorTestimonialPresented : Prop
+   properLawRequiresAdditionalSuitabilityDocumentation : Prop
+   additionalSuitabilityDocumentationPresented : Prop
+-  superiorRequestsConfidentialInformationAsNecessary : Prop
++  properLawRequiresAdditionalImpedimentFreedomDocumentation : Prop
++  additionalImpedimentFreedomDocumentationPresented : Prop
++  informationRequestActorIsSuperior : Prop
++  superiorJudgesAdditionalInformationNecessary : Prop
++  superiorRequestsAdditionalInformation : Prop
++
++-- The caller supplies completed years, with calendar reckoning separate.
++def NovitiateAdmission.ageAtLeastSeventeen (c : NovitiateAdmission) : Prop :=
++  17 ≤ c.completedAgeYears
++
++-- Both the candidate's entry and the superior's reception are addressed
++-- by canon 643 paragraph 1, item 4. Legal qualification of dolus and grave
++-- fear remains supplied evidence.
++def NovitiateAdmission.forceOrGraveFearOrMalice (c : NovitiateAdmission) : Prop :=
++  (c.candidateInducedToEnterByForce ∨ c.candidateInducedToEnterByGraveFear ∨
++    c.candidateInducedToEnterByDolus) ∨
++  (c.superiorInducedToReceiveByForce ∨ c.superiorInducedToReceiveByGraveFear ∨
++    c.superiorInducedToReceiveByDolus)
++
++-- Canon 643 paragraph 1, item 5 addresses concealed incorporation,
++-- not concealment of an unrelated material fact.
++def NovitiateAdmission.incorporationConcealed (c : NovitiateAdmission) : Prop :=
++  c.candidateConcealedIncorporationInConsecratedLifeInstitute ∨
++  c.candidateConcealedIncorporationInApostolicLifeSociety
+ 
+ def AdmissionAuthorityByCanon641 (c : NovitiateAdmission) : Prop :=
+-  c.majorSuperiorAdmits ∧ c.properLawAdmissionNormObserved
++  c.admissionActorIsMajorSuperior ∧ c.properLawAdmissionAuthorityConditionsMet
+ 
+ def AdmissionQualityByCanon642 (c : NovitiateAdmission) : Prop :=
+-  c.candidateSuitable ∧ c.candidateHealthAdequate ∧ c.candidateCharacterSuitable ∧ c.candidateMatureEnough
++  c.majorSuperiorAdmits →
++    c.candidateMeetsRequiredAdmissionAge ∧ c.candidateHealthAdequate ∧
++    c.candidateCharacterSuitable ∧ c.candidateMatureEnough ∧
++    c.superiorUsesVigilantCare ∧ c.candidateHealthCharacterMaturityVerified ∧
++    (c.expertAssessmentNeeded → c.expertAssessmentUsed) ∧ c.canon220ProtectionObserved
+ 
+ def InvalidAdmissionByCanon643p1 (c : NovitiateAdmission) : Prop :=
+   (¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
+     ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+       ¬ c.transferExceptionUnderCanon684) ∨
+-    c.forceOrGraveFearOrMalice ∨ c.materialFactConcealed ∨ c.extraProperLawImpediment) →
++    c.forceOrGraveFearOrMalice ∨ c.incorporationConcealed) →
+     ¬ c.validlyAdmitted
+ 
+ def Canon643BondImpedimentByCanon643p1i3 (c : NovitiateAdmission) : Prop :=
+   (c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+     ¬ c.transferExceptionUnderCanon684
+ 
++/-- Types of proper-law provision expressly contemplated by canon 643
++paragraph 2, classified independently from a decision to enact a norm. -/
++inductive ProperLawAdmissionProvisionKind
++  | additionalNonInvalidatingImpediment
++  | additionalInvalidatingImpediment
++  | attachedCondition
++  | unrelatedProvision
++
++/-- Authority under this paragraph concerns these three types of provision.
++Other sources of proper-law authority are outside this classification. -/
++def ProperLawAdmissionProvisionAuthorizedByCanon643p2
++    (kind : ProperLawAdmissionProvisionKind) : Prop :=
++  kind = .additionalNonInvalidatingImpediment ∨
++  kind = .additionalInvalidatingImpediment ∨ kind = .attachedCondition
++
++theorem canon643p2_proper_law_may_establish_impediments_or_conditions :
++    ProperLawAdmissionProvisionAuthorizedByCanon643p2 .additionalNonInvalidatingImpediment ∧
++    ProperLawAdmissionProvisionAuthorizedByCanon643p2 .additionalInvalidatingImpediment ∧
++    ProperLawAdmissionProvisionAuthorizedByCanon643p2 .attachedCondition :=
++  ⟨Or.inl rfl, Or.inr (Or.inl rfl), Or.inr (Or.inr rfl)⟩
++
++/-- The legal classification and applicability of a particular additional
++impediment are supplied by the caller; only an invalidating one triggers
++invalidity under this rule. -/
++def InvalidAdmissionFromProperLawByCanon643p2 (c : NovitiateAdmission) : Prop :=
++  (c.extraProperLawImpediment ∧ c.extraProperLawImpedimentAffectsValidity) →
++    ¬ c.validlyAdmitted
++
++theorem canon643p2_invalidating_proper_law_impediment_precludes_valid_admission
++    (c : NovitiateAdmission) (h : InvalidAdmissionFromProperLawByCanon643p2 c)
++    (impediment : c.extraProperLawImpediment)
++    (affectsValidity : c.extraProperLawImpedimentAffectsValidity) : ¬ c.validlyAdmitted :=
++  h ⟨impediment, affectsValidity⟩
++
+ def ClericConsultationByCanon644 (c : NovitiateAdmission) : Prop :=
+-  (c.secularCleric ∧ c.majorSuperiorAdmits) → c.properOrdinaryConsulted
++  (c.secularCleric ∧ c.majorSuperiorAdmits) → c.properOrdinaryConsultedBeforeAdmission
+ 
+-def ValidAdmissionConditionsByCanon645 (c : NovitiateAdmission) : Prop :=
+-  (c.freeAdmission ∧ c.properLawAdmissionNormObserved) → c.validlyAdmitted
++/-- A candidate burdened by debt who cannot repay it is not to be
++admitted. This prohibition is distinct from an invalidating impediment. -/
++def DebtAdmissionProhibitionByCanon644 (c : NovitiateAdmission) : Prop :=
++  c.majorSuperiorAdmits → (c.candidateBurdenedByDebt → c.candidateCanRepayDebt)
+ 
++theorem canon644_admission_of_indebted_candidate_requires_ability_to_repay
++    (c : NovitiateAdmission) (h : DebtAdmissionProhibitionByCanon644 c)
++    (admitted : c.majorSuperiorAdmits) (indebted : c.candidateBurdenedByDebt) :
++    c.candidateCanRepayDebt :=
++  h admitted indebted
++
++/-- Documentation is required before admission. This rule concerns the
++candidate's production of proof, without declaring validity. -/
+ def AdmissionDocumentsByCanon645p1 (c : NovitiateAdmission) : Prop :=
+-  c.baptismAndConfirmationCertificatesPresented ∧ c.freedomFromPriorBondCertified
++  c.majorSuperiorAdmits →
++    c.baptismProofPresentedBeforeAdmission ∧
++    c.confirmationProofPresentedBeforeAdmission ∧ c.freeStatusProofPresentedBeforeAdmission
+ 
+ def PriorAdmissionTestimonialByCanon645p2 (c : NovitiateAdmission) : Prop :=
+-  (c.secularCleric ∨ c.priorInstitutionOrSeminaryAdmission) → c.priorSuperiorOrOrdinaryTestimonialPresented
++  c.majorSuperiorAdmits →
++    ((c.secularCleric ∨ c.nonSecularCleric) → c.localOrdinaryTestimonialPresented) ∧
++    (c.priorOtherInstituteAdmission → c.instituteMajorSuperiorTestimonialPresented) ∧
++    (c.priorApostolicSocietyAdmission → c.societyMajorSuperiorTestimonialPresented) ∧
++    (c.priorSeminaryAdmission → c.seminaryRectorTestimonialPresented)
++
++inductive AdditionalAdmissionProofTopic
++  | requisiteSuitability
++  | freedomFromImpediments
++  | unrelated
++
++/-- Scope of the proper-law power under canon 645 paragraph 3. This gate
++classifies the proposed subject of proof independently of its enactment. -/
++def AdditionalProofAuthorizedByCanon645p3 (topic : AdditionalAdmissionProofTopic) : Prop :=
++  topic = .requisiteSuitability ∨ topic = .freedomFromImpediments
++
++theorem canon645p3_proper_law_may_require_proof_of_suitability_and_freedom_from_impediments :
++    AdditionalProofAuthorizedByCanon645p3 .requisiteSuitability ∧
++    AdditionalProofAuthorizedByCanon645p3 .freedomFromImpediments :=
++  ⟨Or.inl rfl, Or.inr rfl⟩
+ 
+ def AdditionalSuitabilityEvidenceByCanon645p3 (c : NovitiateAdmission) : Prop :=
+-  c.properLawRequiresAdditionalSuitabilityDocumentation → c.additionalSuitabilityDocumentationPresented
++  (c.properLawRequiresAdditionalSuitabilityDocumentation → c.additionalSuitabilityDocumentationPresented) ∧
++  (c.properLawRequiresAdditionalImpedimentFreedomDocumentation →
++    c.additionalImpedimentFreedomDocumentationPresented)
++
++inductive AdmissionInformationRequestMode
++  | ordinary
++  | confidential
+ 
+-def ConfidentialAdmissionInformationByCanon645p4 (c : NovitiateAdmission) : Prop :=
+-  c.superiorRequestsConfidentialInformationAsNecessary
++/-- The same authorization condition governs requests with or without
++secrecy. It does not require that a request actually be made. -/
++def ConfidentialAdmissionInformationByCanon645p4 (c : NovitiateAdmission)
++    (_mode : AdmissionInformationRequestMode) : Prop :=
++  c.informationRequestActorIsSuperior ∧ c.superiorJudgesAdditionalInformationNecessary
+ 
+ theorem canon645p1_candidate_presents_sacramental_and_free_status_certificates
+-    (c : NovitiateAdmission) (h : AdmissionDocumentsByCanon645p1 c) :
+-    c.baptismAndConfirmationCertificatesPresented ∧ c.freedomFromPriorBondCertified := h
++    (c : NovitiateAdmission) (h : AdmissionDocumentsByCanon645p1 c)
++    (admitted : c.majorSuperiorAdmits) :
++    c.baptismProofPresentedBeforeAdmission ∧
++    c.confirmationProofPresentedBeforeAdmission ∧ c.freeStatusProofPresentedBeforeAdmission :=
++  h admitted
+ 
+ theorem canon645p2_prior_admission_requires_ordinary_or_superior_testimonial
+     (c : NovitiateAdmission) (h : PriorAdmissionTestimonialByCanon645p2 c)
+-    (priorStatus : c.secularCleric ∨ c.priorInstitutionOrSeminaryAdmission) :
+-    c.priorSuperiorOrOrdinaryTestimonialPresented := h priorStatus
++    (admitted : c.majorSuperiorAdmits) :
++    ((c.secularCleric ∨ c.nonSecularCleric) → c.localOrdinaryTestimonialPresented) ∧
++    (c.priorOtherInstituteAdmission → c.instituteMajorSuperiorTestimonialPresented) ∧
++    (c.priorApostolicSocietyAdmission → c.societyMajorSuperiorTestimonialPresented) ∧
++    (c.priorSeminaryAdmission → c.seminaryRectorTestimonialPresented) :=
++  h admitted
+ 
+ theorem canon645p3_proper_law_may_require_additional_suitability_evidence
+     (c : NovitiateAdmission) (h : AdditionalSuitabilityEvidenceByCanon645p3 c)
+     (required : c.properLawRequiresAdditionalSuitabilityDocumentation) :
+-    c.additionalSuitabilityDocumentationPresented := h required
++    c.additionalSuitabilityDocumentationPresented := h.1 required
++
++theorem canon645p3_required_impediment_freedom_proof_must_be_provided
++    (c : NovitiateAdmission) (h : AdditionalSuitabilityEvidenceByCanon645p3 c)
++    (required : c.properLawRequiresAdditionalImpedimentFreedomDocumentation) :
++    c.additionalImpedimentFreedomDocumentationPresented := h.2 required
+ 
+ theorem canon645p4_superior_may_request_necessary_confidential_information
+-    (c : NovitiateAdmission) (h : ConfidentialAdmissionInformationByCanon645p4 c) :
+-    c.superiorRequestsConfidentialInformationAsNecessary := h
++    (c : NovitiateAdmission) (superior : c.informationRequestActorIsSuperior)
++    (necessary : c.superiorJudgesAdditionalInformationNecessary) :
++    ConfidentialAdmissionInformationByCanon645p4 c .ordinary ∧
++    ConfidentialAdmissionInformationByCanon645p4 c .confidential :=
++  ⟨⟨superior, necessary⟩, ⟨superior, necessary⟩⟩
+ 
+ theorem invalid_novitiate_impediment_precludes_valid_admission
+     (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
+     (impediment : ¬ c.ageAtLeastSeventeen ∨ c.marriageContinues ∨
+       ((c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife) ∧
+         ¬ c.transferExceptionUnderCanon684) ∨
+-      c.forceOrGraveFearOrMalice ∨ c.materialFactConcealed ∨ c.extraProperLawImpediment) :
++      c.forceOrGraveFearOrMalice ∨ c.incorporationConcealed) :
+     ¬ c.validlyAdmitted := h impediment
+ 
+ theorem canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
+@@ -102,64 +242,160 @@ theorem canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
+ 
+ theorem secular_cleric_admission_consults_proper_ordinary
+     (c : NovitiateAdmission) (h : ClericConsultationByCanon644 c)
+-    (cleric : c.secularCleric) (majorSuperiorAdmission : c.majorSuperiorAdmits) : c.properOrdinaryConsulted :=
++    (cleric : c.secularCleric) (majorSuperiorAdmission : c.majorSuperiorAdmits) : c.properOrdinaryConsultedBeforeAdmission :=
+   h ⟨cleric, majorSuperiorAdmission⟩
+ 
++inductive NovitiateHouseChangeKind
++  | erection
++  | transfer
++  | suppression
++
+ structure NovitiateValidity where
+-  designatedHouse : Prop
++  novitiateValid : Prop
++  novitiatePerformedInProperlyDesignatedHouse : Prop
+   validlyErectedByWrittenDecree : Prop
+-  validlyDesignated : Prop
+-  twelveMonthsInNovitiateCommunity : Prop
++  particularExceptionalCase : Prop
++  supremeModeratorGrantsAlternateHouseException : Prop
++  councilConsentsToAlternateHouseException : Prop
++  proposedAlternateHouseOfSameInstitute : Prop
++  approvedReligiousDirectsAlternateNovitiate : Prop
++  religiousActsInPlaceOfNoviceDirector : Prop
++  novitiatePerformedInAuthorizedAlternateHouse : Prop
++  creditedNovitiateCommunityMonths : Nat
++  canon647p3PreservedInCommunityTimeAssessment : Prop
+   additionalFormationTime : Prop
+-  totalDurationAtMostTwoYears : Prop
+-  absenceBeyondFifteenDays : Prop
+-  absenceBeyondThirtyDays : Prop
+-  absencePermittedByMajorSuperior : Prop
+-  validityUnaffected : Prop
++  totalDurationCompletedYears : Nat
++  totalDurationHasRemainderBeyondCompletedYears : Prop
++  assessedTotalAbsenceCompletedMonths : Nat
++  assessedTotalAbsenceHasRemainderBeyondCompletedMonths : Prop
++  assessedAbsenceDaysForMakeup : Nat
++  absenceAccountingPreservesCanon647p3 : Prop
++  absenceAccountingPreservesCanon648p2 : Prop
++  requiredAbsenceMadeUp : Prop
+   firstProfessionAnticipated : Prop
+-  anticipationAtMostFifteenDays : Prop
+-  majorSuperiorPermitsAnticipation : Prop
+-  novitiateHouseErectedByWrittenDecree : Prop
+-  supremeModeratorActsWithCouncilConsent : Prop
+-  houseTransferredOrSuppressedByWrittenDecree : Prop
+-  moderatorDesignatesTemporaryAlternateHouse : Prop
++  firstProfessionAnticipationDays : Nat
++  competentMajorSuperiorPermitsAnticipation : Prop
++  novitiateHouseChangeOccurs : NovitiateHouseChangeKind → Prop
++  houseChangeWrittenDecree : NovitiateHouseChangeKind → Prop
++  houseChangeDecreeBySupremeModerator : NovitiateHouseChangeKind → Prop
++  houseChangeCouncilConsent : NovitiateHouseChangeKind → Prop
++  temporaryStayGrantorIsMajorSuperior : Prop
++  temporaryStayConcernsNoviceGroup : Prop
++  temporaryStayPeriodSpecified : Prop
++  temporaryStayOtherHouseOfInstitute : Prop
++  temporaryStayHouseDesignatedByGrantor : Prop
+   noviceGroupTemporarilyLivesInAlternateHouse : Prop
++  apostolicExercisePlanProposedUnderConstitutions : Prop
++  proposedApostolicExercisePeriodCount : Nat
++  proposedApostolicExercisePeriodsForFormationCompletion : Prop
++  proposedApostolicExercisePeriodsOutsideCommunity : Prop
++  proposedApostolicExercisePeriodsAdditionalToCommunityRequirement : Prop
+   apostolicPracticePeriodSetByConstitutions : Prop
+   apostolicPracticeOutsideNovitiateCommunity : Prop
+-
++  apostolicPracticeAdditionalToCommunityRequirement : Prop
++
++/-- Conditions of the expressly stated alternate-house authorization.
++Classification of a particular exceptional case remains supplied evidence. -/
++def AlternateHouseAuthorizationByCanon647p2 (n : NovitiateValidity) : Prop :=
++  n.particularExceptionalCase ∧ n.supremeModeratorGrantsAlternateHouseException ∧
++  n.councilConsentsToAlternateHouseException ∧ n.proposedAlternateHouseOfSameInstitute ∧
++  n.approvedReligiousDirectsAlternateNovitiate ∧ n.religiousActsInPlaceOfNoviceDirector
++
++/-- Valid novitiate requires an ordinarily designated house or the
++authorized exceptional alternative. The condition is necessary, not a
++sufficient determination of validity. -/
+ def HouseDesignationByCanon647p2 (n : NovitiateValidity) : Prop :=
+-  n.validlyDesignated → n.designatedHouse
++  n.novitiateValid →
++    n.novitiatePerformedInProperlyDesignatedHouse ∨
++      (n.novitiatePerformedInAuthorizedAlternateHouse ∧ AlternateHouseAuthorizationByCanon647p2 n)
+ 
++/-- The caller supplies completed months credited to the novitiate
++community and evidence that canon 647 paragraph 3's authorized temporary
++group stays have been preserved in the accounting. -/
+ def MinimumNovitiateByCanon648p1 (n : NovitiateValidity) : Prop :=
+-  n.twelveMonthsInNovitiateCommunity
++  n.novitiateValid →
++    12 ≤ n.creditedNovitiateCommunityMonths ∧ n.canon647p3PreservedInCommunityTimeAssessment
++
++/-- Completed years and the existence of residual time are supplied by
++the applicable calendrical reckoning. Exactly two years is allowed; any
++time after two completed years is beyond the maximum. -/
++def NovitiateValidity.totalDurationAtMostTwoYears (n : NovitiateValidity) : Prop :=
++  n.totalDurationCompletedYears < 2 ∨
++    (n.totalDurationCompletedYears = 2 ∧ ¬ n.totalDurationHasRemainderBeyondCompletedYears)
+ 
+ def MaximumNovitiateByCanon648p3 (n : NovitiateValidity) : Prop :=
+   n.totalDurationAtMostTwoYears
+ 
++/-- Inputs are assessed for cumulative absence, continuous or interrupted,
++with the two expressly preserved provisions considered. No fixed number of
++days is substituted for a legal month. -/
++def AbsenceBeyondThreeMonthsByCanon649p1 (n : NovitiateValidity) : Prop :=
++  3 < n.assessedTotalAbsenceCompletedMonths ∨
++    (n.assessedTotalAbsenceCompletedMonths = 3 ∧
++      n.assessedTotalAbsenceHasRemainderBeyondCompletedMonths)
++
++def AbsenceNeedsMakeupByCanon649p1 (n : NovitiateValidity) : Prop :=
++  15 < n.assessedAbsenceDaysForMakeup
++
+ def NovitiateAbsenceByCanon649p1 (n : NovitiateValidity) : Prop :=
+-  (n.absenceBeyondFifteenDays ∧ ¬ n.absenceBeyondThirtyDays ∧ n.absencePermittedByMajorSuperior) →
+-    n.validityUnaffected
++  n.absenceAccountingPreservesCanon647p3 ∧ n.absenceAccountingPreservesCanon648p2 ∧
++  (AbsenceBeyondThreeMonthsByCanon649p1 n → ¬ n.novitiateValid) ∧
++  (AbsenceNeedsMakeupByCanon649p1 n → n.requiredAbsenceMadeUp)
++
++def FirstProfessionAnticipationAuthorizedByCanon649p2 (n : NovitiateValidity) : Prop :=
++  n.competentMajorSuperiorPermitsAnticipation ∧ n.firstProfessionAnticipationDays ≤ 15
+ 
+ def AnticipatedProfessionByCanon649p2 (n : NovitiateValidity) : Prop :=
+-  (n.firstProfessionAnticipated ∧ n.majorSuperiorPermitsAnticipation) → n.anticipationAtMostFifteenDays
++  n.firstProfessionAnticipated → FirstProfessionAnticipationAuthorizedByCanon649p2 n
+ 
++/-- Every actual erection, transfer or suppression requires its own
++written decree of the supreme moderator with council consent. -/
+ def NovitiateHouseDecreeByCanon647p1 (n : NovitiateValidity) : Prop :=
+-  n.supremeModeratorActsWithCouncilConsent →
+-    (n.novitiateHouseErectedByWrittenDecree ∧ n.houseTransferredOrSuppressedByWrittenDecree)
++  ∀ change : NovitiateHouseChangeKind, n.novitiateHouseChangeOccurs change →
++    n.houseChangeWrittenDecree change ∧ n.houseChangeDecreeBySupremeModerator change ∧
++      n.houseChangeCouncilConsent change
+ 
++/-- Conditions for the major superior's power to permit a specified
++temporary group stay in another house designated by that superior. -/
+ def TemporaryAlternateHouseByCanon647p3 (n : NovitiateValidity) : Prop :=
+-  n.noviceGroupTemporarilyLivesInAlternateHouse → n.moderatorDesignatesTemporaryAlternateHouse
++  n.temporaryStayGrantorIsMajorSuperior ∧ n.temporaryStayConcernsNoviceGroup ∧
++  n.temporaryStayPeriodSpecified ∧ n.temporaryStayOtherHouseOfInstitute ∧
++  n.temporaryStayHouseDesignatedByGrantor
+ 
++/-- Authorization for constitutions to prescribe a proposed apostolic
++exercise plan, without requiring its enactment. -/
+ def ApostolicPracticeByCanon648p2 (n : NovitiateValidity) : Prop :=
+-  n.apostolicPracticePeriodSetByConstitutions → n.apostolicPracticeOutsideNovitiateCommunity
++  n.apostolicExercisePlanProposedUnderConstitutions ∧
++  1 ≤ n.proposedApostolicExercisePeriodCount ∧
++  n.proposedApostolicExercisePeriodsForFormationCompletion ∧
++  n.proposedApostolicExercisePeriodsOutsideCommunity ∧
++  n.proposedApostolicExercisePeriodsAdditionalToCommunityRequirement
++
++/-- When the constitutions establish these periods, their location and
++additional character are preserved. -/
++def ApostolicPracticeLocationByCanon648p2 (n : NovitiateValidity) : Prop :=
++  n.apostolicPracticePeriodSetByConstitutions →
++    n.apostolicPracticeOutsideNovitiateCommunity ∧ n.apostolicPracticeAdditionalToCommunityRequirement
+ 
+ theorem valid_novitiate_requires_properly_designated_house
+     (n : NovitiateValidity) (h : HouseDesignationByCanon647p2 n)
+-    (valid : n.validlyDesignated) : n.designatedHouse := h valid
++    (valid : n.novitiateValid) :
++    n.novitiatePerformedInProperlyDesignatedHouse ∨
++      (n.novitiatePerformedInAuthorizedAlternateHouse ∧ AlternateHouseAuthorizationByCanon647p2 n) :=
++  h valid
++
++theorem canon647p2_exceptional_house_route_requires_grant_consent_and_approved_direction
++    (n : NovitiateValidity) (h : AlternateHouseAuthorizationByCanon647p2 n) :
++    n.supremeModeratorGrantsAlternateHouseException ∧
++    n.councilConsentsToAlternateHouseException ∧ n.approvedReligiousDirectsAlternateNovitiate ∧
++    n.religiousActsInPlaceOfNoviceDirector :=
++  ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+ 
+ theorem novitiate_period_has_twelve_month_minimum
+-    (n : NovitiateValidity) (h : MinimumNovitiateByCanon648p1 n) :
+-    n.twelveMonthsInNovitiateCommunity := h
++    (n : NovitiateValidity) (h : MinimumNovitiateByCanon648p1 n)
++    (valid : n.novitiateValid) :
++    12 ≤ n.creditedNovitiateCommunityMonths ∧ n.canon647p3PreservedInCommunityTimeAssessment :=
++  h valid
+ 
+ theorem novitiate_period_cannot_exceed_two_years
+     (n : NovitiateValidity) (h : MaximumNovitiateByCanon648p3 n) :
+@@ -167,247 +403,579 @@ theorem novitiate_period_cannot_exceed_two_years
+ 
+ theorem permitted_anticipated_first_profession_is_limited_to_fifteen_days
+     (n : NovitiateValidity) (h : AnticipatedProfessionByCanon649p2 n)
+-    (firstProfession : n.firstProfessionAnticipated) (permission : n.majorSuperiorPermitsAnticipation) :
+-    n.anticipationAtMostFifteenDays := h ⟨firstProfession, permission⟩
++    (firstProfession : n.firstProfessionAnticipated) :
++    n.competentMajorSuperiorPermitsAnticipation ∧ n.firstProfessionAnticipationDays ≤ 15 :=
++  h firstProfession
+ 
+ theorem canon647p1_novitiate_house_changes_use_written_decree_and_consent
+     (n : NovitiateValidity) (h : NovitiateHouseDecreeByCanon647p1 n)
+-    (consent : n.supremeModeratorActsWithCouncilConsent) :
+-    n.novitiateHouseErectedByWrittenDecree ∧ n.houseTransferredOrSuppressedByWrittenDecree := h consent
+-
+-theorem canon647p3_temporary_novice_group_uses_moderator_designated_house
+-    (n : NovitiateValidity) (h : TemporaryAlternateHouseByCanon647p3 n)
+-    (group : n.noviceGroupTemporarilyLivesInAlternateHouse) : n.moderatorDesignatesTemporaryAlternateHouse := h group
++    (change : NovitiateHouseChangeKind) (occurred : n.novitiateHouseChangeOccurs change) :
++    n.houseChangeWrittenDecree change ∧ n.houseChangeDecreeBySupremeModerator change ∧
++      n.houseChangeCouncilConsent change :=
++  h change occurred
++
++theorem canon647p3_major_superior_can_permit_specified_group_stay
++    (n : NovitiateValidity)
++    (major : n.temporaryStayGrantorIsMajorSuperior)
++    (group : n.temporaryStayConcernsNoviceGroup)
++    (period : n.temporaryStayPeriodSpecified)
++    (house : n.temporaryStayOtherHouseOfInstitute)
++    (designation : n.temporaryStayHouseDesignatedByGrantor) :
++    TemporaryAlternateHouseByCanon647p3 n :=
++  ⟨major, group, period, house, designation⟩
+ 
+ theorem canon648p2_constitutions_set_apostolic_exercise_period
+-    (n : NovitiateValidity) (h : ApostolicPracticeByCanon648p2 n)
+-    (period : n.apostolicPracticePeriodSetByConstitutions) : n.apostolicPracticeOutsideNovitiateCommunity := h period
++    (n : NovitiateValidity)
++    (constitution : n.apostolicExercisePlanProposedUnderConstitutions)
++    (positive : 1 ≤ n.proposedApostolicExercisePeriodCount)
++    (purpose : n.proposedApostolicExercisePeriodsForFormationCompletion)
++    (outside : n.proposedApostolicExercisePeriodsOutsideCommunity)
++    (additional : n.proposedApostolicExercisePeriodsAdditionalToCommunityRequirement) :
++    ApostolicPracticeByCanon648p2 n :=
++  ⟨constitution, positive, purpose, outside, additional⟩
++
++theorem canon648p2_established_practice_period_is_outside_and_additional
++    (n : NovitiateValidity) (h : ApostolicPracticeLocationByCanon648p2 n)
++    (period : n.apostolicPracticePeriodSetByConstitutions) :
++    n.apostolicPracticeOutsideNovitiateCommunity ∧ n.apostolicPracticeAdditionalToCommunityRequirement :=
++  h period
++
++theorem canon649p1_absence_over_three_months_renders_novitiate_invalid
++    (n : NovitiateValidity) (h : NovitiateAbsenceByCanon649p1 n)
++    (overThreeMonths : AbsenceBeyondThreeMonthsByCanon649p1 n) : ¬ n.novitiateValid :=
++  h.2.2.1 overThreeMonths
+ 
+-theorem permitted_absence_within_stated_limit_does_not_invalidate_novitiate
++theorem canon649p1_absence_over_fifteen_days_requires_makeup
+     (n : NovitiateValidity) (h : NovitiateAbsenceByCanon649p1 n)
+-    (overFifteen : n.absenceBeyondFifteenDays) (notOverThirty : ¬ n.absenceBeyondThirtyDays)
+-    (permitted : n.absencePermittedByMajorSuperior) : n.validityUnaffected :=
+-  h ⟨overFifteen, notOverThirty, permitted⟩
++    (overFifteenDays : AbsenceNeedsMakeupByCanon649p1 n) : n.requiredAbsenceMadeUp :=
++  h.2.2.2 overFifteenDays
++
++inductive NoviceSuitabilityAssessment
++  | suitable
++  | unsuitable
++  | doubtful
+ 
+ structure NoviceFormation where
++  novitiateBeginsLifeInInstitute : Prop
++  novitiateAimsAtUnderstandingInstituteSpecificDivineVocation : Prop
++  novitiateAimsAtExperiencingInstituteLife : Prop
++  novitiateAimsAtFormingMindAndHeartInInstituteSpirit : Prop
++  novitiateAimsAtTestingIntention : Prop
++  novitiateAimsAtTestingSuitability : Prop
+   directorGuidesNovices : Prop
+   formationAccordingToConstitutions : Prop
+-  governanceReservedToOneDirector : Prop
++  governanceReservedToDirectorRole : Prop
++  noviceGovernanceDirectorCount : Nat
++  noviceGovernanceUnderMajorSuperiorAuthority : Prop
+   directorPerpetualVows : Prop
+-  directorTenureAndAppointmentApproved : Prop
++  directorMemberOfSameInstitute : Prop
++  directorLegitimatelyDesignated : Prop
+   vocationTestedAndDiscerned : Prop
+-  virtuesAndPrayerFormation : Prop
++  directorDiscernsNoviceVocation : Prop
++  directorTestsNoviceVocation : Prop
++  directorGraduallyFormsNovicesForInstituteLifeOfPerfection : Prop
++  cooperatorParticipatesInVocationDiscernment : Prop
++  cooperatorParticipatesInVocationTesting : Prop
++  cooperatorParticipatesInGradualFormationForInstituteLife : Prop
+   noviceActivelyCollaborates : Prop
+   novitiateUsedSolelyForFormation : Prop
++  departureSubjectIsNovice : Prop
++  dismissalActorIsCompetentInstituteAuthority : Prop
+   noviceFreelyLeaves : Prop
+-  competentAuthorityMayDismiss : Prop
+-  suitableAtEnd : Prop
+-  temporaryProfessionGranted : Prop
++  noviceActuallyDismissed : Prop
++  novitiateCompleted : Prop
++  suitabilityAssessment : NoviceSuitabilityAssessment
++  temporaryProfessionAdmissionGranted : Prop
++  probationExtensionGranted : Prop
++  extensionGrantorIsMajorSuperior : Prop
++  extensionProperLawObserved : Prop
++  extensionCompletedMonths : Nat
++  extensionHasRemainderBeyondCompletedMonths : Prop
+   novicesFormedUnderDirector : Prop
+   formationMethodSetByProperLaw : Prop
+-  cooperatorAssistsDirector : Prop
+-  cooperatorSubordinateToDirector : Prop
+-  formationPersonnelPrepared : Prop
++  formationFollowsProperLawProgram : Prop
++  cooperatorNeeded : Prop
++  cooperatorAssignedToDirector : Prop
++  cooperatorSubordinateInNovitiateGovernance : Prop
++  cooperatorSubordinateInFormationProgram : Prop
++  formationPersonnelPlacedInCharge : Prop
++  formationPersonnelMembersOfInstitute : Prop
++  formationPersonnelCarefullyPrepared : Prop
+   formationPersonnelUnimpededByOtherDuties : Prop
+-  formationPersonnelStable : Prop
+-  noviceVirtueAndSalvationMysteryFormation : Prop
++  formationPersonnelCanServeFruitfully : Prop
++  formationPersonnelCanServeStably : Prop
++  novicesLedToCultivateHumanVirtues : Prop
++  novicesLedToCultivateChristianVirtues : Prop
++  novicesIntroducedToMorePerfectLifeThroughPrayer : Prop
++  novicesIntroducedToMorePerfectLifeThroughSelfDenial : Prop
++  novicesTaughtToContemplateMysteryOfSalvation : Prop
++  novicesTaughtToReadSacredScripture : Prop
++  novicesTaughtToMeditateOnSacredScripture : Prop
++  novicesPreparedForWorshipOfGodInSacredLiturgy : Prop
++  novicesLearnConsecratedLifeForGodAndHumanityInChristThroughEvangelicalCounsels : Prop
++  novicesTaughtInstituteCharacter : Prop
++  novicesTaughtInstituteSpirit : Prop
++  novicesTaughtInstitutePurpose : Prop
++  novicesTaughtInstituteDiscipline : Prop
++  novicesTaughtInstituteHistory : Prop
++  novicesTaughtInstituteLife : Prop
++  novicesFormedInLoveForChurch : Prop
++  novicesFormedInLoveForSacredPastors : Prop
++  noviceConsciousOfOwnFormationResponsibility : Prop
+   noviceActivelyCooperatesWithDirector : Prop
+-  instituteMembersSupportFormationByExampleAndPrayer : Prop
+-  formationPeriodUsedForFormation : Prop
+-  distractingStudiesOrDutiesExcluded : Prop
++  noviceCollaborationOrientedToFaithfulResponseToDivineVocation : Prop
++  formationSupportActorIsInstituteMember : Prop
++  memberTakesCareToSupportFormationThroughLifeExampleForTheirPart : Prop
++  memberTakesCareToSupportFormationThroughPrayerForTheirPart : Prop
++  withinCanon648p1NovitiatePeriod : Prop
++  novitiatePeriodDevotedExclusivelyToFormation : Prop
++  noviceOccupiedWithStudyNotDirectlyServingFormation : Prop
++  noviceOccupiedWithFunctionNotDirectlyServingFormation : Prop
++
++/-- Only directors with reserved governance count here; cooperators and
++the authorizing major superiors are not additional novice directors. -/
++def NoviceFormation.governanceReservedToOneDirector (n : NoviceFormation) : Prop :=
++  n.governanceReservedToDirectorRole ∧ n.noviceGovernanceDirectorCount = 1
+ 
+ def NoviceGovernanceByCanon650p2 (n : NoviceFormation) : Prop :=
+-  n.governanceReservedToOneDirector
++  n.governanceReservedToOneDirector ∧ n.noviceGovernanceUnderMajorSuperiorAuthority
+ 
+ def NoviceDirectorQualificationByCanon651p1 (n : NoviceFormation) : Prop :=
+-  n.directorPerpetualVows ∧ n.directorTenureAndAppointmentApproved
++  n.directorMemberOfSameInstitute ∧ n.directorPerpetualVows ∧ n.directorLegitimatelyDesignated
+ 
+ def NoviceFormationByCanon652p1 (n : NoviceFormation) : Prop :=
+-  n.vocationTestedAndDiscerned ∧ n.virtuesAndPrayerFormation
+-
++  n.directorDiscernsNoviceVocation ∧ n.directorTestsNoviceVocation ∧
++    n.directorGraduallyFormsNovicesForInstituteLifeOfPerfection ∧
++    (n.cooperatorAssignedToDirector →
++      n.cooperatorParticipatesInVocationDiscernment ∧ n.cooperatorParticipatesInVocationTesting ∧
++      n.cooperatorParticipatesInGradualFormationForInstituteLife)
++
++/-- The purposes of the novitiate are distinct from guaranteed individual
++formation outcomes. -/
+ def NoviceFormationPurposeByCanon646 (n : NoviceFormation) : Prop :=
+-  n.vocationTestedAndDiscerned ∧ n.formationAccordingToConstitutions
++  n.novitiateBeginsLifeInInstitute ∧
++  n.novitiateAimsAtUnderstandingInstituteSpecificDivineVocation ∧
++  n.novitiateAimsAtExperiencingInstituteLife ∧
++  n.novitiateAimsAtFormingMindAndHeartInInstituteSpirit ∧
++  n.novitiateAimsAtTestingIntention ∧ n.novitiateAimsAtTestingSuitability
+ 
+ def NoviceDirectionByCanon650p1 (n : NoviceFormation) : Prop :=
+-  n.novicesFormedUnderDirector ∧ n.formationMethodSetByProperLaw
++  n.novicesFormedUnderDirector ∧ n.formationMethodSetByProperLaw ∧
++      n.formationFollowsProperLawProgram
++
++def CooperatorAssignmentAuthorizedByCanon651p2 (n : NoviceFormation) : Prop :=
++  n.cooperatorNeeded ∧ n.cooperatorSubordinateInNovitiateGovernance ∧
++  n.cooperatorSubordinateInFormationProgram
+ 
+ def NoviceCooperatorsByCanon651p2 (n : NoviceFormation) : Prop :=
+-  n.cooperatorAssistsDirector ∧ n.cooperatorSubordinateToDirector
++  n.cooperatorAssignedToDirector → CooperatorAssignmentAuthorizedByCanon651p2 n
+ 
+ def NoviceFormationStaffByCanon651p3 (n : NoviceFormation) : Prop :=
+-  n.formationPersonnelPrepared ∧ n.formationPersonnelUnimpededByOtherDuties ∧ n.formationPersonnelStable
+-
+-def NoviceVirtueFormationByCanon652p2 (n : NoviceFormation) : Prop := n.noviceVirtueAndSalvationMysteryFormation
+-
+-def NoviceCollaborationByCanon652p3 (n : NoviceFormation) : Prop := n.noviceActivelyCooperatesWithDirector
++  n.formationPersonnelPlacedInCharge ∧ n.formationPersonnelMembersOfInstitute ∧
++  n.formationPersonnelCarefullyPrepared ∧ n.formationPersonnelUnimpededByOtherDuties ∧
++  n.formationPersonnelCanServeFruitfully ∧ n.formationPersonnelCanServeStably
++
++def NoviceVirtueFormationByCanon652p2 (n : NoviceFormation) : Prop :=
++  n.novicesLedToCultivateHumanVirtues ∧
++    n.novicesLedToCultivateChristianVirtues ∧
++    n.novicesIntroducedToMorePerfectLifeThroughPrayer ∧
++    n.novicesIntroducedToMorePerfectLifeThroughSelfDenial ∧
++    n.novicesTaughtToContemplateMysteryOfSalvation ∧
++    n.novicesTaughtToReadSacredScripture ∧
++    n.novicesTaughtToMeditateOnSacredScripture ∧
++    n.novicesPreparedForWorshipOfGodInSacredLiturgy ∧
++    n.novicesLearnConsecratedLifeForGodAndHumanityInChristThroughEvangelicalCounsels ∧
++    n.novicesTaughtInstituteCharacter ∧
++    n.novicesTaughtInstituteSpirit ∧
++    n.novicesTaughtInstitutePurpose ∧
++    n.novicesTaughtInstituteDiscipline ∧
++    n.novicesTaughtInstituteHistory ∧
++    n.novicesTaughtInstituteLife ∧
++    n.novicesFormedInLoveForChurch ∧
++    n.novicesFormedInLoveForSacredPastors
++
++def NoviceCollaborationByCanon652p3 (n : NoviceFormation) : Prop :=
++  n.noviceConsciousOfOwnFormationResponsibility ∧ n.noviceActivelyCooperatesWithDirector ∧
++  n.noviceCollaborationOrientedToFaithfulResponseToDivineVocation
+ 
+ def CommunityFormationSupportByCanon652p4 (n : NoviceFormation) : Prop :=
+-  n.instituteMembersSupportFormationByExampleAndPrayer
++  n.formationSupportActorIsInstituteMember →
++    n.memberTakesCareToSupportFormationThroughLifeExampleForTheirPart ∧
++    n.memberTakesCareToSupportFormationThroughPrayerForTheirPart
+ 
+ def FormationFocusByCanon652p5 (n : NoviceFormation) : Prop :=
+-  n.formationPeriodUsedForFormation ∧ n.distractingStudiesOrDutiesExcluded
++  n.withinCanon648p1NovitiatePeriod →
++    n.novitiatePeriodDevotedExclusivelyToFormation ∧
++    ¬ n.noviceOccupiedWithStudyNotDirectlyServingFormation ∧
++    ¬ n.noviceOccupiedWithFunctionNotDirectlyServingFormation
++
++/-- A doubtful judgment permits, but does not mandate, a bounded probation
++extension by the major superior according to proper law. -/
++def ProbationExtensionAuthorizedByCanon653p2 (n : NoviceFormation) : Prop :=
++  n.novitiateCompleted ∧ n.suitabilityAssessment = .doubtful ∧
++  n.extensionGrantorIsMajorSuperior ∧ n.extensionProperLawObserved ∧
++  (n.extensionCompletedMonths < 6 ∨
++    (n.extensionCompletedMonths = 6 ∧ ¬ n.extensionHasRemainderBeyondCompletedMonths))
+ 
+ def NoviceDispositionByCanon653p2 (n : NoviceFormation) : Prop :=
+-  n.suitableAtEnd → n.temporaryProfessionGranted
+-
+-def NoviceDepartureByCanon653p1 (n : NoviceFormation) : Prop :=
+-  n.noviceFreelyLeaves ∧ n.competentAuthorityMayDismiss
++  n.novitiateCompleted →
++    match n.suitabilityAssessment with
++    | .suitable => n.temporaryProfessionAdmissionGranted
++    | .unsuitable => n.noviceActuallyDismissed
++    | .doubtful => n.noviceActuallyDismissed ∨
++        (n.probationExtensionGranted ∧ ProbationExtensionAuthorizedByCanon653p2 n)
++
++inductive NoviceDepartureRoute
++  | voluntaryDeparture
++  | dismissal
++
++/-- The two permissions are independent and do not assert actual
++departure or dismissal. Other law governing particular cases is external. -/
++def NoviceDepartureByCanon653p1 (n : NoviceFormation) (route : NoviceDepartureRoute) : Prop :=
++  n.departureSubjectIsNovice ∧
++    match route with
++    | .voluntaryDeparture => True
++    | .dismissal => n.dismissalActorIsCompetentInstituteAuthority
+ 
+ theorem novice_governance_is_reserved_to_one_director
+     (n : NoviceFormation) (h : NoviceGovernanceByCanon650p2 n) :
+-    n.governanceReservedToOneDirector := h
++    n.governanceReservedToOneDirector ∧ n.noviceGovernanceUnderMajorSuperiorAuthority := h
+ 
+ theorem canon646_novitiate_discerns_vocation_and_institute_life
+     (n : NoviceFormation) (h : NoviceFormationPurposeByCanon646 n) :
+-    n.vocationTestedAndDiscerned ∧ n.formationAccordingToConstitutions := h
++    n.novitiateBeginsLifeInInstitute ∧
++    n.novitiateAimsAtUnderstandingInstituteSpecificDivineVocation ∧
++    n.novitiateAimsAtExperiencingInstituteLife ∧
++    n.novitiateAimsAtFormingMindAndHeartInInstituteSpirit ∧
++    n.novitiateAimsAtTestingIntention ∧ n.novitiateAimsAtTestingSuitability := h
+ 
+ theorem canon650p1_novices_are_formed_under_director_by_proper_law
+     (n : NoviceFormation) (h : NoviceDirectionByCanon650p1 n) :
+-    n.novicesFormedUnderDirector ∧ n.formationMethodSetByProperLaw := h
++    n.novicesFormedUnderDirector ∧ n.formationMethodSetByProperLaw ∧
++      n.formationFollowsProperLawProgram := h
+ 
+ theorem canon651p2_formation_cooperator_is_subordinate_to_director
+-    (n : NoviceFormation) (h : NoviceCooperatorsByCanon651p2 n) :
+-    n.cooperatorAssistsDirector ∧ n.cooperatorSubordinateToDirector := h
++    (n : NoviceFormation) (h : NoviceCooperatorsByCanon651p2 n)
++    (assigned : n.cooperatorAssignedToDirector) :
++    n.cooperatorNeeded ∧ n.cooperatorSubordinateInNovitiateGovernance ∧
++    n.cooperatorSubordinateInFormationProgram :=
++  h assigned
+ 
+ theorem canon651p3_formation_staff_are_prepared_stable_and_unimpeded
+     (n : NoviceFormation) (h : NoviceFormationStaffByCanon651p3 n) :
+-    n.formationPersonnelPrepared ∧ n.formationPersonnelUnimpededByOtherDuties ∧ n.formationPersonnelStable := h
++    n.formationPersonnelPlacedInCharge ∧ n.formationPersonnelMembersOfInstitute ∧
++  n.formationPersonnelCarefullyPrepared ∧ n.formationPersonnelUnimpededByOtherDuties ∧
++  n.formationPersonnelCanServeFruitfully ∧ n.formationPersonnelCanServeStably := h
+ 
+-theorem novice_director_is_perpetually_professed_and_approved
++theorem novice_director_is_member_perpetually_professed_and_legitimately_designated
+     (n : NoviceFormation) (h : NoviceDirectorQualificationByCanon651p1 n) :
+-    n.directorPerpetualVows ∧ n.directorTenureAndAppointmentApproved := h
++    n.directorMemberOfSameInstitute ∧ n.directorPerpetualVows ∧ n.directorLegitimatelyDesignated := h
+ 
+ theorem canon652p1_vocation_discernment_and_formation_are_directors_duty
+     (n : NoviceFormation) (h : NoviceFormationByCanon652p1 n) :
+-    n.vocationTestedAndDiscerned ∧ n.virtuesAndPrayerFormation := h
++    n.directorDiscernsNoviceVocation ∧ n.directorTestsNoviceVocation ∧
++    n.directorGraduallyFormsNovicesForInstituteLifeOfPerfection ∧
++    (n.cooperatorAssignedToDirector →
++      n.cooperatorParticipatesInVocationDiscernment ∧ n.cooperatorParticipatesInVocationTesting ∧
++      n.cooperatorParticipatesInGradualFormationForInstituteLife) := h
+ 
+ theorem canon652p2_novice_formation_develops_virtues_and_contemplation
+     (n : NoviceFormation) (h : NoviceVirtueFormationByCanon652p2 n) :
+-    n.noviceVirtueAndSalvationMysteryFormation := h
++    n.novicesLedToCultivateHumanVirtues ∧
++    n.novicesLedToCultivateChristianVirtues ∧
++    n.novicesIntroducedToMorePerfectLifeThroughPrayer ∧
++    n.novicesIntroducedToMorePerfectLifeThroughSelfDenial ∧
++    n.novicesTaughtToContemplateMysteryOfSalvation ∧
++    n.novicesTaughtToReadSacredScripture ∧
++    n.novicesTaughtToMeditateOnSacredScripture ∧
++    n.novicesPreparedForWorshipOfGodInSacredLiturgy ∧
++    n.novicesLearnConsecratedLifeForGodAndHumanityInChristThroughEvangelicalCounsels ∧
++    n.novicesTaughtInstituteCharacter ∧
++    n.novicesTaughtInstituteSpirit ∧
++    n.novicesTaughtInstitutePurpose ∧
++    n.novicesTaughtInstituteDiscipline ∧
++    n.novicesTaughtInstituteHistory ∧
++    n.novicesTaughtInstituteLife ∧
++    n.novicesFormedInLoveForChurch ∧
++    n.novicesFormedInLoveForSacredPastors := h
+ 
+ theorem canon652p3_novice_actively_cooperates_with_director
+     (n : NoviceFormation) (h : NoviceCollaborationByCanon652p3 n) :
+-    n.noviceActivelyCooperatesWithDirector := h
++    n.noviceConsciousOfOwnFormationResponsibility ∧ n.noviceActivelyCooperatesWithDirector ∧
++    n.noviceCollaborationOrientedToFaithfulResponseToDivineVocation := h
+ 
+ theorem canon652p4_institute_members_support_formation_by_example_and_prayer
+-    (n : NoviceFormation) (h : CommunityFormationSupportByCanon652p4 n) :
+-    n.instituteMembersSupportFormationByExampleAndPrayer := h
++    (n : NoviceFormation) (h : CommunityFormationSupportByCanon652p4 n)
++    (member : n.formationSupportActorIsInstituteMember) :
++    n.memberTakesCareToSupportFormationThroughLifeExampleForTheirPart ∧
++    n.memberTakesCareToSupportFormationThroughPrayerForTheirPart :=
++  h member
+ 
+ theorem canon652p5_novitiate_time_is_reserved_for_formation
+-    (n : NoviceFormation) (h : FormationFocusByCanon652p5 n) :
+-    n.formationPeriodUsedForFormation ∧ n.distractingStudiesOrDutiesExcluded := h
++    (n : NoviceFormation) (h : FormationFocusByCanon652p5 n)
++    (period : n.withinCanon648p1NovitiatePeriod) :
++    n.novitiatePeriodDevotedExclusivelyToFormation ∧
++    ¬ n.noviceOccupiedWithStudyNotDirectlyServingFormation ∧
++    ¬ n.noviceOccupiedWithFunctionNotDirectlyServingFormation :=
++  h period
+ 
+ theorem suitable_novice_is_admitted_to_temporary_profession
+     (n : NoviceFormation) (h : NoviceDispositionByCanon653p2 n)
+-    (suitable : n.suitableAtEnd) : n.temporaryProfessionGranted := h suitable
++    (endReached : n.novitiateCompleted)
++    (suitable : n.suitabilityAssessment = .suitable) :
++    n.temporaryProfessionAdmissionGranted := by
++  simpa [suitable] using h endReached
++
++theorem canon653p2_unsuitable_novice_at_end_is_dismissed
++    (n : NoviceFormation) (h : NoviceDispositionByCanon653p2 n)
++    (endReached : n.novitiateCompleted)
++    (unsuitable : n.suitabilityAssessment = .unsuitable) :
++    n.noviceActuallyDismissed := by
++  simpa [unsuitable] using h endReached
++
++theorem canon653p2_doubtful_novice_may_receive_authorized_extension
++    (n : NoviceFormation) (h : NoviceDispositionByCanon653p2 n)
++    (endReached : n.novitiateCompleted) (doubtful : n.suitabilityAssessment = .doubtful) :
++    n.noviceActuallyDismissed ∨
++      (n.probationExtensionGranted ∧ ProbationExtensionAuthorizedByCanon653p2 n) := by
++  simpa [doubtful] using h endReached
+ 
+ theorem canon653p1_novice_may_depart_and_competent_authority_may_dismiss
+-    (n : NoviceFormation) (h : NoviceDepartureByCanon653p1 n) :
+-    n.noviceFreelyLeaves ∧ n.competentAuthorityMayDismiss := h
++    (n : NoviceFormation) (novice : n.departureSubjectIsNovice) :
++    NoviceDepartureByCanon653p1 n .voluntaryDeparture ∧
++      (n.dismissalActorIsCompetentInstituteAuthority → NoviceDepartureByCanon653p1 n .dismissal) :=
++  ⟨⟨novice, trivial⟩, fun competent => ⟨novice, competent⟩⟩
+ 
+ structure ReligiousProfession where
+-  ageAtLeastEighteen : Prop
++  completedProfessionAgeYears : Nat
+   novitiateValidlyCompleted : Prop
+-  freeAdmissionByCompetentSuperior : Prop
+-  councilVoteObserved : Prop
+-  professionWithoutForceFearOrMalice : Prop
+-  legitimateSuperiorReceivesProfession : Prop
++  admissionFreelyGiven : Prop
++  admissionGivenByCompetentSuperior : Prop
++  admissionCouncilVoteBySuperiorsOwnCouncil : Prop
++  admissionCouncilVoteAccordingToLaw : Prop
++  professionExpressed : Prop
++  professionEmittedUnderForce : Prop
++  professionEmittedUnderGraveFear : Prop
++  professionEmittedUnderDolus : Prop
++  professionReceivedPersonallyByLegitimateSuperior : Prop
++  professionReceivedThroughAnotherOnBehalfOfLegitimateSuperior : Prop
+   temporaryProfessionValid : Prop
+-  temporaryPeriodAtLeastThreeYears : Prop
++  temporaryProfessionPeriodCompletedYears : Nat
++  temporaryProfessionPeriodHasResidualTime : Prop
+   properLawPeriodObserved : Prop
+   temporaryProfessionExpired : Prop
+-  freelyPetitionsRenewal : Prop
+-  suitableForRenewal : Prop
+-  perpetualProfession : Prop
+-  ageAtLeastTwentyOne : Prop
+-  previousTemporaryProfessionAtLeastThreeYears : Prop
+-  renewalRequestedFreely : Prop
+-  suitableForRenewalAfterExpiry : Prop
+-  renewalOrPerpetualProfessionGranted : Prop
+-  professionPeriodExtendedByCompetentSuperior : Prop
+-  totalTemporaryProfessionYearsAtMostNine : Prop
++  perpetualProfessionValid : Prop
++  perpetualProfessionAdditionalProperLawPrerequisitesMet : Prop
++  previousTemporaryProfessionCompletedYears : Nat
++  previousTemporaryProfessionWouldMeetThreeYearMinimumAtOrdinaryDate : Prop
++  continuedProfessionRequestedFreely : Prop
++  judgedSuitableForContinuedProfession : Prop
++  admittedToRenewalAfterExpiry : Prop
++  admittedToPerpetualProfessionAfterExpiry : Prop
++  religiousDepartedAfterExpiry : Prop
++  temporaryProfessionPeriodExtended : Prop
++  temporaryProfessionExtensionJudgedOpportune : Prop
++  temporaryProfessionExtensionGrantorCompetentSuperior : Prop
++  temporaryProfessionExtensionProperLawObserved : Prop
++  totalTemporaryVowsCompletedYears : Nat
++  totalTemporaryVowsHaveResidualTime : Prop
+   justCauseForAnticipatingPerpetualProfession : Prop
+-  perpetualProfessionAnticipatedAtMostThreeMonths : Prop
+-  publicVowsProfessed : Prop
+-  consecratedThroughChurchMinistry : Prop
++  perpetualProfessionActuallyAnticipated : Prop
++  perpetualProfessionAnticipationCompletedMonths : Nat
++  perpetualProfessionAnticipationHasResidualTime : Prop
++  religiousProfessionRecognized : Prop
++  publicVowAssumesObservanceOfChastityCounsel : Prop
++  publicVowAssumesObservanceOfPovertyCounsel : Prop
++  publicVowAssumesObservanceOfObedienceCounsel : Prop
++  consecratedToGodThroughChurchMinistry : Prop
+   incorporatedIntoInstitute : Prop
+-  professionRightsAndDutiesDefinedByLaw : Prop
++  incorporatedWithRightsDefinedByLaw : Prop
++  incorporatedWithDutiesDefinedByLaw : Prop
++
++def ReligiousProfession.freeAdmissionByCompetentSuperior (p : ReligiousProfession) : Prop :=
++  p.admissionFreelyGiven ∧ p.admissionGivenByCompetentSuperior
++
++/-- The source requires the competent superior's own council vote as
++prescribed by law; the exact legal type and sufficiency of the vote are
++not inferred here. -/
++def ReligiousProfession.councilVoteObserved (p : ReligiousProfession) : Prop :=
++  p.admissionCouncilVoteBySuperiorsOwnCouncil ∧ p.admissionCouncilVoteAccordingToLaw
++
++def ReligiousProfession.professionWithoutForceFearOrMalice (p : ReligiousProfession) : Prop :=
++  ¬ (p.professionEmittedUnderForce ∨ p.professionEmittedUnderGraveFear ∨
++    p.professionEmittedUnderDolus)
++
++def ReligiousProfession.legitimateSuperiorReceivesProfession (p : ReligiousProfession) : Prop :=
++  p.professionReceivedPersonallyByLegitimateSuperior ∨
++    p.professionReceivedThroughAnotherOnBehalfOfLegitimateSuperior
++
++def ReligiousProfession.ageAtLeastEighteen (p : ReligiousProfession) : Prop :=
++  18 ≤ p.completedProfessionAgeYears
+ 
++/-- The enumerated prerequisites are necessary for valid temporary
++profession; their satisfaction does not by itself establish validity. -/
+ def TemporaryProfessionValidityByCanon656 (p : ReligiousProfession) : Prop :=
+-  (p.ageAtLeastEighteen ∧ p.novitiateValidlyCompleted ∧ p.freeAdmissionByCompetentSuperior ∧
+-    p.councilVoteObserved ∧ p.professionWithoutForceFearOrMalice ∧
+-    p.legitimateSuperiorReceivesProfession) → p.temporaryProfessionValid
++  p.temporaryProfessionValid →
++    p.ageAtLeastEighteen ∧ p.novitiateValidlyCompleted ∧ p.freeAdmissionByCompetentSuperior ∧
++    p.councilVoteObserved ∧ p.professionExpressed ∧ p.professionWithoutForceFearOrMalice ∧
++    p.legitimateSuperiorReceivesProfession
+ 
+ def TemporaryProfessionDurationByCanon655 (p : ReligiousProfession) : Prop :=
+-  p.temporaryPeriodAtLeastThreeYears ∧ p.properLawPeriodObserved
+-
+-def RenewalByCanon657p1 (p : ReligiousProfession) : Prop :=
+-  (p.temporaryProfessionExpired ∧ p.freelyPetitionsRenewal ∧ p.suitableForRenewal) →
+-    p.temporaryProfessionValid
++  3 ≤ p.temporaryProfessionPeriodCompletedYears ∧
++  (p.temporaryProfessionPeriodCompletedYears < 6 ∨
++    (p.temporaryProfessionPeriodCompletedYears = 6 ∧ ¬ p.temporaryProfessionPeriodHasResidualTime)) ∧
++  p.properLawPeriodObserved
+ 
+ def RenewalByCanon657p1Exact (p : ReligiousProfession) : Prop :=
+-  (p.temporaryProfessionExpired ∧ p.renewalRequestedFreely ∧ p.suitableForRenewalAfterExpiry) →
+-    p.renewalOrPerpetualProfessionGranted
++  p.temporaryProfessionExpired →
++    ((p.continuedProfessionRequestedFreely ∧ p.judgedSuitableForContinuedProfession) →
++      p.admittedToRenewalAfterExpiry ∨ p.admittedToPerpetualProfessionAfterExpiry) ∧
++    (¬ (p.continuedProfessionRequestedFreely ∧ p.judgedSuitableForContinuedProfession) →
++      p.religiousDepartedAfterExpiry)
++
++def ReligiousProfession.totalTemporaryProfessionYearsAtMostNine (p : ReligiousProfession) : Prop :=
++  p.totalTemporaryVowsCompletedYears < 9 ∨
++  (p.totalTemporaryVowsCompletedYears = 9 ∧ ¬ p.totalTemporaryVowsHaveResidualTime)
++
++def ProfessionExtensionAuthorizedByCanon657p2 (p : ReligiousProfession) : Prop :=
++  p.temporaryProfessionExtensionJudgedOpportune ∧
++  p.temporaryProfessionExtensionGrantorCompetentSuperior ∧
++  p.temporaryProfessionExtensionProperLawObserved ∧ p.totalTemporaryProfessionYearsAtMostNine
+ 
+ def ProfessionExtensionByCanon657p2 (p : ReligiousProfession) : Prop :=
+-  p.professionPeriodExtendedByCompetentSuperior → p.totalTemporaryProfessionYearsAtMostNine
++  p.temporaryProfessionPeriodExtended → ProfessionExtensionAuthorizedByCanon657p2 p
+ 
+-def AnticipatedPerpetualProfessionByCanon657p3 (p : ReligiousProfession) : Prop :=
+-  p.justCauseForAnticipatingPerpetualProfession → p.perpetualProfessionAnticipatedAtMostThreeMonths
++def ReligiousProfession.perpetualProfessionAnticipatedAtMostThreeMonths (p : ReligiousProfession) : Prop :=
++  p.perpetualProfessionAnticipationCompletedMonths < 3 ∨
++    (p.perpetualProfessionAnticipationCompletedMonths = 3 ∧
++      ¬ p.perpetualProfessionAnticipationHasResidualTime)
+ 
+-def PerpetualProfessionByCanon658 (p : ReligiousProfession) : Prop :=
+-  (p.ageAtLeastTwentyOne ∧ p.previousTemporaryProfessionAtLeastThreeYears) → p.perpetualProfession
++def PerpetualProfessionAnticipationAuthorizedByCanon657p3 (p : ReligiousProfession) : Prop :=
++  p.justCauseForAnticipatingPerpetualProfession ∧
++    p.perpetualProfessionAnticipatedAtMostThreeMonths
+ 
++def AnticipatedPerpetualProfessionByCanon657p3 (p : ReligiousProfession) : Prop :=
++  p.perpetualProfessionActuallyAnticipated → PerpetualProfessionAnticipationAuthorizedByCanon657p3 p
++
++def ReligiousProfession.ageAtLeastTwentyOne (p : ReligiousProfession) : Prop :=
++  21 ≤ p.completedProfessionAgeYears
++
++def ReligiousProfession.previousTemporaryProfessionAtLeastThreeYears (p : ReligiousProfession) : Prop :=
++  3 ≤ p.previousTemporaryProfessionCompletedYears
++
++/-- The ordinary three-year prerequisite preserves the explicit canon 657
++paragraph 3 anticipation route. The caller supplies the assessment of the
++ordinary profession date and the duration of the same temporary profession
++period at that date. -/
++def PriorTemporaryProfessionRequirementByCanon658i2 (p : ReligiousProfession) : Prop :=
++  (p.previousTemporaryProfessionAtLeastThreeYears ∨
++    (p.perpetualProfessionActuallyAnticipated ∧
++      p.previousTemporaryProfessionWouldMeetThreeYearMinimumAtOrdinaryDate)) ∧
++  AnticipatedPerpetualProfessionByCanon657p3 p
++
++/-- The explicitly referenced numbered conditions of canon 656 are
++prerequisites for the same profession under review, as is proper law.
++The conclusion does not infer the overall validity of a profession. -/
++def PerpetualProfessionByCanon658 (p : ReligiousProfession) : Prop :=
++  p.perpetualProfessionValid →
++    p.freeAdmissionByCompetentSuperior ∧ p.councilVoteObserved ∧
++    p.professionExpressed ∧ p.professionWithoutForceFearOrMalice ∧
++    p.legitimateSuperiorReceivesProfession ∧
++    p.perpetualProfessionAdditionalProperLawPrerequisitesMet ∧
++    p.ageAtLeastTwentyOne ∧ PriorTemporaryProfessionRequirementByCanon658i2 p
++
++/-- The salvific and juridical effects of recognized religious profession.
++Determination that a particular profession is recognized remains external. -/
+ def ConsecrationAndIncorporationByCanon654 (p : ReligiousProfession) : Prop :=
+-  p.publicVowsProfessed ∧ p.consecratedThroughChurchMinistry ∧ p.incorporatedIntoInstitute ∧
+-    p.professionRightsAndDutiesDefinedByLaw
++  p.religiousProfessionRecognized →
++    p.publicVowAssumesObservanceOfChastityCounsel ∧
++    p.publicVowAssumesObservanceOfPovertyCounsel ∧
++    p.publicVowAssumesObservanceOfObedienceCounsel ∧
++    p.consecratedToGodThroughChurchMinistry ∧ p.incorporatedIntoInstitute ∧
++    p.incorporatedWithRightsDefinedByLaw ∧ p.incorporatedWithDutiesDefinedByLaw
+ 
+ theorem canon641_admission_to_novitiate_belongs_to_major_superior_under_proper_law
+     (c : NovitiateAdmission) (h : AdmissionAuthorityByCanon641 c) :
+-    And c.majorSuperiorAdmits c.properLawAdmissionNormObserved := h
++    c.admissionActorIsMajorSuperior ∧ c.properLawAdmissionAuthorityConditionsMet := h
+ 
+ theorem canon642_admission_requires_health_character_and_maturity_review
+-    (c : NovitiateAdmission) (h : AdmissionQualityByCanon642 c) :
+-    And c.candidateSuitable (And c.candidateHealthAdequate
+-      (And c.candidateCharacterSuitable c.candidateMatureEnough)) := h
++    (c : NovitiateAdmission) (h : AdmissionQualityByCanon642 c)
++    (admission : c.majorSuperiorAdmits) :
++    c.candidateMeetsRequiredAdmissionAge ∧ c.candidateHealthAdequate ∧
++    c.candidateCharacterSuitable ∧ c.candidateMatureEnough ∧
++    c.superiorUsesVigilantCare ∧ c.candidateHealthCharacterMaturityVerified ∧
++    (c.expertAssessmentNeeded → c.expertAssessmentUsed) ∧ c.canon220ProtectionObserved :=
++  h admission
+ 
+ theorem temporary_profession_validity_requires_all_statutory_conditions
+     (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
+-    (age : p.ageAtLeastEighteen) (novitiate : p.novitiateValidlyCompleted)
+-    (admission : p.freeAdmissionByCompetentSuperior) (vote : p.councilVoteObserved)
+-    (free : p.professionWithoutForceFearOrMalice) (received : p.legitimateSuperiorReceivesProfession) :
+-    p.temporaryProfessionValid := h ⟨age, novitiate, admission, vote, free, received⟩
++    (valid : p.temporaryProfessionValid) :
++    p.ageAtLeastEighteen ∧ p.novitiateValidlyCompleted ∧ p.freeAdmissionByCompetentSuperior ∧
++    p.councilVoteObserved ∧ p.professionExpressed ∧ p.professionWithoutForceFearOrMalice ∧
++    p.legitimateSuperiorReceivesProfession :=
++  h valid
+ 
+-theorem temporary_profession_observes_three_year_minimum_and_proper_law
++theorem temporary_profession_observes_three_to_six_year_range_and_proper_law
+     (p : ReligiousProfession) (h : TemporaryProfessionDurationByCanon655 p) :
+-    p.temporaryPeriodAtLeastThreeYears ∧ p.properLawPeriodObserved := h
++    3 ≤ p.temporaryProfessionPeriodCompletedYears ∧
++    (p.temporaryProfessionPeriodCompletedYears < 6 ∨
++      (p.temporaryProfessionPeriodCompletedYears = 6 ∧ ¬ p.temporaryProfessionPeriodHasResidualTime)) ∧
++    p.properLawPeriodObserved := h
+ 
+ theorem canon654_profession_consecrates_and_incorporates_with_legal_effects
+-    (p : ReligiousProfession) (h : ConsecrationAndIncorporationByCanon654 p) :
+-    p.publicVowsProfessed ∧ p.consecratedThroughChurchMinistry ∧ p.incorporatedIntoInstitute ∧
+-      p.professionRightsAndDutiesDefinedByLaw := h
++    (p : ReligiousProfession) (h : ConsecrationAndIncorporationByCanon654 p)
++    (profession : p.religiousProfessionRecognized) :
++    p.publicVowAssumesObservanceOfChastityCounsel ∧
++    p.publicVowAssumesObservanceOfPovertyCounsel ∧
++    p.publicVowAssumesObservanceOfObedienceCounsel ∧
++    p.consecratedToGodThroughChurchMinistry ∧ p.incorporatedIntoInstitute ∧
++    p.incorporatedWithRightsDefinedByLaw ∧ p.incorporatedWithDutiesDefinedByLaw :=
++  h profession
+ 
+ theorem perpetual_profession_requires_age_and_prior_temporary_profession
+     (p : ReligiousProfession) (h : PerpetualProfessionByCanon658 p)
+-    (age : p.ageAtLeastTwentyOne) (prior : p.previousTemporaryProfessionAtLeastThreeYears) :
+-    p.perpetualProfession := h ⟨age, prior⟩
++    (valid : p.perpetualProfessionValid) :
++    p.freeAdmissionByCompetentSuperior ∧ p.councilVoteObserved ∧
++    p.professionExpressed ∧ p.professionWithoutForceFearOrMalice ∧
++    p.legitimateSuperiorReceivesProfession ∧
++    p.perpetualProfessionAdditionalProperLawPrerequisitesMet ∧
++    p.ageAtLeastTwentyOne ∧ PriorTemporaryProfessionRequirementByCanon658i2 p :=
++  h valid
+ 
+ theorem canon657p1_renewal_requires_free_request_and_suitability
+     (p : ReligiousProfession) (h : RenewalByCanon657p1Exact p)
+-    (expired : p.temporaryProfessionExpired) (requested : p.renewalRequestedFreely)
+-    (suitable : p.suitableForRenewalAfterExpiry) : p.renewalOrPerpetualProfessionGranted :=
+-  h ⟨expired, requested, suitable⟩
++    (expired : p.temporaryProfessionExpired) (requested : p.continuedProfessionRequestedFreely)
++    (suitable : p.judgedSuitableForContinuedProfession) :
++    p.admittedToRenewalAfterExpiry ∨ p.admittedToPerpetualProfessionAfterExpiry :=
++  (h expired).1 ⟨requested, suitable⟩
++
++theorem canon657p1_departure_when_free_request_or_suitability_missing
++    (p : ReligiousProfession) (h : RenewalByCanon657p1Exact p)
++    (expired : p.temporaryProfessionExpired)
++    (missing : ¬ (p.continuedProfessionRequestedFreely ∧ p.judgedSuitableForContinuedProfession)) :
++    p.religiousDepartedAfterExpiry :=
++  (h expired).2 missing
+ 
+ theorem canon657p2_extension_cannot_exceed_nine_years_of_temporary_profession
+     (p : ReligiousProfession) (h : ProfessionExtensionByCanon657p2 p)
+-    (extended : p.professionPeriodExtendedByCompetentSuperior) : p.totalTemporaryProfessionYearsAtMostNine := h extended
++    (extended : p.temporaryProfessionPeriodExtended) :
++    p.temporaryProfessionExtensionJudgedOpportune ∧
++    p.temporaryProfessionExtensionGrantorCompetentSuperior ∧
++    p.temporaryProfessionExtensionProperLawObserved ∧ p.totalTemporaryProfessionYearsAtMostNine :=
++  h extended
+ 
+ theorem canon657p3_anticipated_perpetual_profession_is_limited_to_three_months
+     (p : ReligiousProfession) (h : AnticipatedPerpetualProfessionByCanon657p3 p)
+-    (cause : p.justCauseForAnticipatingPerpetualProfession) : p.perpetualProfessionAnticipatedAtMostThreeMonths := h cause
++    (anticipated : p.perpetualProfessionActuallyAnticipated) :
++    p.justCauseForAnticipatingPerpetualProfession ∧ p.perpetualProfessionAnticipatedAtMostThreeMonths :=
++  h anticipated
+ 
+ structure ContinuingFormation where
++  formationSubjectIsInstituteMember : Prop
++  formationSubjectAfterFirstProfession : Prop
+   formationContinuesAfterFirstProfession : Prop
++  formationAimsAtFullerLifeProperToInstitute : Prop
++  formationAimsAtMoreSuitableInstituteMission : Prop
+   properLawDefinesProgramAndDuration : Prop
+   formationSystematicAndAdapted : Prop
+   spiritualApostolicDoctrinalHuman : Prop
+@@ -417,6 +985,20 @@ structure ContinuingFormation where
+   formationContinuesThroughLife : Prop
+   superiorProvidesTimeAndAssistance : Prop
+ 
++/-- Applied to each member of each institute after first profession.
++The formation program must continue with both stated purposes. -/
++def ContinuingFormationByCanon659p1 (f : ContinuingFormation) : Prop :=
++  (f.formationSubjectIsInstituteMember ∧ f.formationSubjectAfterFirstProfession) →
++    f.formationContinuesAfterFirstProfession ∧ f.formationAimsAtFullerLifeProperToInstitute ∧
++    f.formationAimsAtMoreSuitableInstituteMission
++
++theorem canon659p1_all_members_continue_formation_after_first_profession
++    (f : ContinuingFormation) (h : ContinuingFormationByCanon659p1 f)
++    (member : f.formationSubjectIsInstituteMember) (afterFirst : f.formationSubjectAfterFirstProfession) :
++    f.formationContinuesAfterFirstProfession ∧ f.formationAimsAtFullerLifeProperToInstitute ∧
++    f.formationAimsAtMoreSuitableInstituteMission :=
++  h ⟨member, afterFirst⟩
++
+ def ContinuingFormationByCanon659 (f : ContinuingFormation) : Prop :=
+   f.formationContinuesAfterFirstProfession ∧ f.properLawDefinesProgramAndDuration
+ 
+diff --git a/review/audit/comprehensive-semantic/worker-2/Regression.lean b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+new file mode 100644
+index 0000000..71aad8d
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+@@ -0,0 +1,971 @@
++import CanonLaw.Stage4.ReligiousFormationAndProfession
++
++open CanonLaw.Stage4.ReligiousFormationAndProfession
++
++-- Canon 641 assigns a right independently of its exercise.
++example (c : NovitiateAdmission)
++    (major : c.admissionActorIsMajorSuperior)
++    (properLaw : c.properLawAdmissionAuthorityConditionsMet)
++    (_noAdmission : ¬ c.majorSuperiorAdmits) :
++    AdmissionAuthorityByCanon641 c := ⟨major, properLaw⟩
++
++example (c : NovitiateAdmission)
++    (_admission : c.majorSuperiorAdmits)
++    (noRight : ¬ c.properLawAdmissionAuthorityConditionsMet) :
++    ¬ AdmissionAuthorityByCanon641 c :=
++  fun h => noRight h.2
++
++example (c : NovitiateAdmission)
++    (notMajor : ¬ c.admissionActorIsMajorSuperior) :
++    ¬ AdmissionAuthorityByCanon641 c :=
++  fun h => notMajor h.1
++
++-- Canon 642 requires age as well as qualities and review.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (tooYoung : ¬ c.candidateMeetsRequiredAdmissionAge) :
++    ¬ AdmissionQualityByCanon642 c :=
++  fun h => tooYoung (h admitted).1
++
++-- Expert help is conditional on need.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (needed : c.expertAssessmentNeeded) (notUsed : ¬ c.expertAssessmentUsed) :
++    ¬ AdmissionQualityByCanon642 c :=
++  fun h => notUsed ((h admitted).2.2.2.2.2.2.1 needed)
++
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (privacyNotObserved : ¬ c.canon220ProtectionObserved) :
++    ¬ AdmissionQualityByCanon642 c :=
++  fun h => privacyNotObserved (h admitted).2.2.2.2.2.2.2
++
++example (c : NovitiateAdmission) (notAdmitted : ¬ c.majorSuperiorAdmits) :
++    AdmissionQualityByCanon642 c := fun h => False.elim (notAdmitted h)
++
++-- Canon 643 paragraph 1 concerns its enumerated impediments to validity.
++-- Other proper-law impediments belong to paragraph 2; they are not treated as
++-- invalidating by paragraph 1 alone.
++example (c : NovitiateAdmission)
++    (age : c.ageAtLeastSeventeen) (unmarried : ¬ c.marriageContinues)
++    (noBond : ¬ (c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife))
++    (noCoercion : ¬ c.forceOrGraveFearOrMalice)
++    (noConcealment : ¬ c.incorporationConcealed)
++    (_extraProperLawImpediment : c.extraProperLawImpediment) :
++    InvalidAdmissionByCanon643p1 c := by
++  intro h
++  rcases h with underage | married | bond | coercion | concealment
++  · exact False.elim (underage age)
++  · exact False.elim (unmarried married)
++  · exact False.elim (noBond bond.1)
++  · exact False.elim (noCoercion coercion)
++  · exact False.elim (noConcealment concealment)
++
++-- Canon 643 paragraph 1, item 1: 16 completed years is below the boundary.
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (age : c.completedAgeYears = 16) : ¬ c.validlyAdmitted := by
++  apply h
++  left
++  unfold NovitiateAdmission.ageAtLeastSeventeen
++  rw [age]
++  decide
++
++-- Exactly 17 completed years clears this specific impediment.
++example (c : NovitiateAdmission) (age : c.completedAgeYears = 17) :
++    c.ageAtLeastSeventeen := by
++  unfold NovitiateAdmission.ageAtLeastSeventeen
++  rw [age]
++  decide
++
++-- Canon 643 paragraph 1, item 2: an ongoing marriage suffices to invalidate.
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (married : c.marriageContinues) : ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inl married))
++
++-- Canon 643 paragraph 1, item 3: each present status suffices in the
++-- absence of a supplied Canon 684 exception.
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (bond : c.boundByOtherConsecratedBond) (notTransfer : ¬ c.transferExceptionUnderCanon684) :
++    ¬ c.validlyAdmitted :=
++  canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
++    c h (Or.inl bond) notTransfer
++
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (society : c.incorporatedInSocietyOfApostolicLife)
++    (notTransfer : ¬ c.transferExceptionUnderCanon684) :
++    ¬ c.validlyAdmitted :=
++  canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684
++    c h (Or.inr society) notTransfer
++
++example (c : NovitiateAdmission) (transfer : c.transferExceptionUnderCanon684) :
++    ¬ Canon643BondImpedimentByCanon643p1i3 c :=
++  fun h => h.2 transfer
++
++-- Canon 643 paragraph 1, item 4 separately covers influence on entry and
++-- influence on reception by the superior.
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (candidateForce : c.candidateInducedToEnterByForce) :
++    ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl (Or.inl candidateForce))))))
++
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (superiorFear : c.superiorInducedToReceiveByGraveFear)
++    (_noCandidateForce : ¬ c.candidateInducedToEnterByForce) :
++    ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inl superiorFear)))))))
++
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (superiorDolus : c.superiorInducedToReceiveByDolus) :
++    ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr superiorDolus)))))))
++
++-- Canon 643 paragraph 1, item 5: concealment must concern incorporation
++-- into an institute of consecrated life or a society of apostolic life.
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (concealed : c.candidateConcealedIncorporationInConsecratedLifeInstitute) :
++    ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl concealed)))))
++
++example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
++    (concealed : c.candidateConcealedIncorporationInApostolicLifeSociety) :
++    ¬ c.validlyAdmitted :=
++  h (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr concealed)))))
++
++example (c : NovitiateAdmission) (unrelatedFactConcealed : Prop)
++    (_concealed : unrelatedFactConcealed)
++    (noInstitute : ¬ c.candidateConcealedIncorporationInConsecratedLifeInstitute)
++    (noSociety : ¬ c.candidateConcealedIncorporationInApostolicLifeSociety) :
++    ¬ c.incorporationConcealed :=
++  fun h => h.elim noInstitute noSociety
++
++-- Canon 643 paragraph 2 conveys power, without requiring enactment.
++example :
++    ProperLawAdmissionProvisionAuthorizedByCanon643p2 .attachedCondition :=
++  Or.inr (Or.inr rfl)
++
++example :
++    ¬ ProperLawAdmissionProvisionAuthorizedByCanon643p2 .unrelatedProvision := by
++  intro h
++  rcases h with h | h | h <;> cases h
++
++example (c : NovitiateAdmission) (h : InvalidAdmissionFromProperLawByCanon643p2 c)
++    (impediment : c.extraProperLawImpediment)
++    (affectsValidity : c.extraProperLawImpedimentAffectsValidity) :
++    ¬ c.validlyAdmitted :=
++  h ⟨impediment, affectsValidity⟩
++
++-- A non-invalidating proper-law impediment does not trigger invalidity.
++example (c : NovitiateAdmission) (_impediment : c.extraProperLawImpediment)
++    (notInvalidating : ¬ c.extraProperLawImpedimentAffectsValidity) :
++    InvalidAdmissionFromProperLawByCanon643p2 c :=
++  fun h => False.elim (notInvalidating h.2)
++
++-- Canon 644 requires consultation before admitting a secular cleric.
++example (c : NovitiateAdmission) (cleric : c.secularCleric)
++    (admitted : c.majorSuperiorAdmits)
++    (notConsultedBefore : ¬ c.properOrdinaryConsultedBeforeAdmission) :
++    ¬ ClericConsultationByCanon644 c :=
++  fun h => notConsultedBefore (h ⟨cleric, admitted⟩)
++
++-- The independent debt rule prohibits admission of someone who cannot repay.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (indebted : c.candidateBurdenedByDebt)
++    (cannotRepay : ¬ c.candidateCanRepayDebt) :
++    ¬ DebtAdmissionProhibitionByCanon644 c :=
++  fun h => cannotRepay (h admitted indebted)
++
++-- The canon does not prohibit every candidate with debt.
++example (c : NovitiateAdmission) (canRepay : c.candidateCanRepayDebt) :
++    DebtAdmissionProhibitionByCanon644 c :=
++  fun _ _ => canRepay
++
++-- Canon 645 paragraph 1 requires each type of proof before admission.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (missingPriorConfirmationProof : ¬ c.confirmationProofPresentedBeforeAdmission) :
++    ¬ AdmissionDocumentsByCanon645p1 c :=
++  fun h => missingPriorConfirmationProof (h admitted).2.1
++
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (missingPriorFreeStatusProof : ¬ c.freeStatusProofPresentedBeforeAdmission) :
++    ¬ AdmissionDocumentsByCanon645p1 c :=
++  fun h => missingPriorFreeStatusProof (h admitted).2.2
++
++-- Production of proof and valid admission are distinct.
++example (c : NovitiateAdmission)
++    (documents : AdmissionDocumentsByCanon645p1 c)
++    (invalidityRule : InvalidAdmissionByCanon643p1 c)
++    (underage : ¬ c.ageAtLeastSeventeen) :
++    AdmissionDocumentsByCanon645p1 c ∧ ¬ c.validlyAdmitted :=
++  ⟨documents, invalidityRule (Or.inl underage)⟩
++
++-- Canon 645 paragraph 2 is not limited to secular clerics.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (cleric : c.nonSecularCleric) (missing : ¬ c.localOrdinaryTestimonialPresented) :
++    ¬ PriorAdmissionTestimonialByCanon645p2 c :=
++  fun h => missing ((h admitted).1 (Or.inr cleric))
++
++-- A testimony from the ordinary does not substitute for the seminary rector.
++example (c : NovitiateAdmission) (admitted : c.majorSuperiorAdmits)
++    (priorSeminary : c.priorSeminaryAdmission) (_ordinary : c.localOrdinaryTestimonialPresented)
++    (missingRector : ¬ c.seminaryRectorTestimonialPresented) :
++    ¬ PriorAdmissionTestimonialByCanon645p2 c :=
++  fun h => missingRector ((h admitted).2.2.2 priorSeminary)
++
++-- When two statuses apply, both respective testimonial gates remain.
++example (c : NovitiateAdmission) (h : PriorAdmissionTestimonialByCanon645p2 c)
++    (admitted : c.majorSuperiorAdmits) (institute : c.priorOtherInstituteAdmission)
++    (society : c.priorApostolicSocietyAdmission) :
++    c.instituteMajorSuperiorTestimonialPresented ∧ c.societyMajorSuperiorTestimonialPresented :=
++  ⟨(h admitted).2.1 institute, (h admitted).2.2.1 society⟩
++
++-- Canon 645 paragraph 3 permits proper-law requirements on both topics.
++example : AdditionalProofAuthorizedByCanon645p3 .freedomFromImpediments :=
++  Or.inr rfl
++
++-- Suitability evidence alone cannot satisfy a distinct enacted impediment-proof requirement.
++example (c : NovitiateAdmission)
++    (_suitabilityProof : c.additionalSuitabilityDocumentationPresented)
++    (required : c.properLawRequiresAdditionalImpedimentFreedomDocumentation)
++    (missing : ¬ c.additionalImpedimentFreedomDocumentationPresented) :
++    ¬ AdditionalSuitabilityEvidenceByCanon645p3 c :=
++  fun h => missing (h.2 required)
++
++-- If no additional requirement was enacted, production is not compelled by this model.
++example (c : NovitiateAdmission)
++    (noSuitabilityRequirement : ¬ c.properLawRequiresAdditionalSuitabilityDocumentation)
++    (noImpedimentRequirement : ¬ c.properLawRequiresAdditionalImpedimentFreedomDocumentation) :
++    AdditionalSuitabilityEvidenceByCanon645p3 c :=
++  ⟨fun h => False.elim (noSuitabilityRequirement h),
++    fun h => False.elim (noImpedimentRequirement h)⟩
++
++-- Canon 645 paragraph 4 is permission based on the superior's judgment,
++-- including both request modes; permission need not be exercised.
++example (c : NovitiateAdmission) (superior : c.informationRequestActorIsSuperior)
++    (necessary : c.superiorJudgesAdditionalInformationNecessary)
++    (_noRequest : ¬ c.superiorRequestsAdditionalInformation) :
++    ConfidentialAdmissionInformationByCanon645p4 c .ordinary ∧
++    ConfidentialAdmissionInformationByCanon645p4 c .confidential :=
++  canon645p4_superior_may_request_necessary_confidential_information c superior necessary
++
++example (c : NovitiateAdmission) (noJudgment : ¬ c.superiorJudgesAdditionalInformationNecessary) :
++    ¬ ConfidentialAdmissionInformationByCanon645p4 c .confidential :=
++  fun h => noJudgment h.2
++
++-- Canon 646 concerns the design and purposes of a novitiate.
++example (n : NoviceFormation)
++    (_discerned : n.vocationTestedAndDiscerned)
++    (_accordingToConstitutions : n.formationAccordingToConstitutions)
++    (noIntentionTestingAim : ¬ n.novitiateAimsAtTestingIntention) :
++    ¬ NoviceFormationPurposeByCanon646 n :=
++  fun h => noIntentionTestingAim h.2.2.2.2.1
++
++example (n : NoviceFormation)
++    (begins : n.novitiateBeginsLifeInInstitute)
++    (vocation : n.novitiateAimsAtUnderstandingInstituteSpecificDivineVocation)
++    (experience : n.novitiateAimsAtExperiencingInstituteLife)
++    (formation : n.novitiateAimsAtFormingMindAndHeartInInstituteSpirit)
++    (intention : n.novitiateAimsAtTestingIntention)
++    (suitable : n.novitiateAimsAtTestingSuitability)
++    (_notDiscernedYet : ¬ n.vocationTestedAndDiscerned) :
++    NoviceFormationPurposeByCanon646 n :=
++  ⟨begins, vocation, experience, formation, intention, suitable⟩
++
++-- Canon 647 paragraph 1: each change triggers requirements even where
++-- an officer acted without satisfying those requirements.
++example (n : NovitiateValidity) (transfer : n.novitiateHouseChangeOccurs .transfer)
++    (noConsent : ¬ n.houseChangeCouncilConsent .transfer) :
++    ¬ NovitiateHouseDecreeByCanon647p1 n :=
++  fun h => noConsent (h .transfer transfer).2.2
++
++example (n : NovitiateValidity) (suppression : n.novitiateHouseChangeOccurs .suppression)
++    (noWrittenDecree : ¬ n.houseChangeWrittenDecree .suppression) :
++    ¬ NovitiateHouseDecreeByCanon647p1 n :=
++  fun h => noWrittenDecree (h .suppression suppression).1
++
++-- An erection alone does not compel a subsequent transfer or suppression.
++example (n : NovitiateValidity)
++    (written : n.houseChangeWrittenDecree .erection)
++    (supreme : n.houseChangeDecreeBySupremeModerator .erection)
++    (consent : n.houseChangeCouncilConsent .erection)
++    (noTransfer : ¬ n.novitiateHouseChangeOccurs .transfer)
++    (noSuppression : ¬ n.novitiateHouseChangeOccurs .suppression) :
++    NovitiateHouseDecreeByCanon647p1 n := by
++  intro change occurred
++  cases change
++  · exact ⟨written, supreme, consent⟩
++  · exact False.elim (noTransfer occurred)
++  · exact False.elim (noSuppression occurred)
++
++-- Canon 647 paragraph 2: validity requires an authorized location.
++example (n : NovitiateValidity) (valid : n.novitiateValid)
++    (notOrdinary : ¬ n.novitiatePerformedInProperlyDesignatedHouse)
++    (noConsent : ¬ n.councilConsentsToAlternateHouseException) :
++    ¬ HouseDesignationByCanon647p2 n := by
++  intro h
++  rcases h valid with ordinary | alternate
++  · exact notOrdinary ordinary
++  · exact noConsent alternate.2.2.2.1
++
++-- A supplied authorized exceptional route clears the location requirement
++-- without proving the novitiate valid.
++example (n : NovitiateValidity)
++    (alternate : n.novitiatePerformedInAuthorizedAlternateHouse)
++    (authorized : AlternateHouseAuthorizationByCanon647p2 n)
++    (_notOrdinary : ¬ n.novitiatePerformedInProperlyDesignatedHouse) :
++    HouseDesignationByCanon647p2 n :=
++  fun _ => Or.inr ⟨alternate, authorized⟩
++
++example (n : NovitiateValidity) (notApproved : ¬ n.approvedReligiousDirectsAlternateNovitiate) :
++    ¬ AlternateHouseAuthorizationByCanon647p2 n :=
++  fun h => notApproved h.2.2.2.2.1
++
++-- Canon 647 paragraph 3 grants a distinct power to a major superior.
++example (n : NovitiateValidity)
++    (major : n.temporaryStayGrantorIsMajorSuperior)
++    (group : n.temporaryStayConcernsNoviceGroup)
++    (period : n.temporaryStayPeriodSpecified)
++    (house : n.temporaryStayOtherHouseOfInstitute)
++    (designation : n.temporaryStayHouseDesignatedByGrantor)
++    (_noStayYet : ¬ n.noviceGroupTemporarilyLivesInAlternateHouse) :
++    TemporaryAlternateHouseByCanon647p3 n :=
++  canon647p3_major_superior_can_permit_specified_group_stay n major group period house designation
++
++example (n : NovitiateValidity)
++    (noPeriodSpecified : ¬ n.temporaryStayPeriodSpecified) :
++    ¬ TemporaryAlternateHouseByCanon647p3 n :=
++  fun h => noPeriodSpecified h.2.2.1
++
++example (n : NovitiateValidity)
++    (outsideInstitute : ¬ n.temporaryStayOtherHouseOfInstitute) :
++    ¬ TemporaryAlternateHouseByCanon647p3 n :=
++  fun h => outsideInstitute h.2.2.2.1
++
++-- Canon 648 paragraph 1: 11 credited months cannot satisfy the validity gate.
++example (n : NovitiateValidity) (valid : n.novitiateValid)
++    (eleven : n.creditedNovitiateCommunityMonths = 11) :
++    ¬ MinimumNovitiateByCanon648p1 n := by
++  intro h
++  have months := (h valid).1
++  rw [eleven] at months
++  exact (by decide : ¬ (12 ≤ 11)) months
++
++-- Exactly 12 credited months and a preserved paragraph 3 fulfill this
++-- prerequisite; this says nothing about other validity conditions.
++example (n : NovitiateValidity) (twelve : n.creditedNovitiateCommunityMonths = 12)
++    (preserved : n.canon647p3PreservedInCommunityTimeAssessment) :
++    MinimumNovitiateByCanon648p1 n := by
++  intro _
++  constructor
++  · rw [twelve]
++    decide
++  · exact preserved
++
++example (n : NovitiateValidity) (valid : n.novitiateValid)
++    (notPreserved : ¬ n.canon647p3PreservedInCommunityTimeAssessment) :
++    ¬ MinimumNovitiateByCanon648p1 n :=
++  fun h => notPreserved (h valid).2
++
++-- Canon 648 paragraph 2 permits constitutions to set additional periods,
++-- but does not require that they actually do so.
++example (n : NovitiateValidity)
++    (constitution : n.apostolicExercisePlanProposedUnderConstitutions)
++    (count : n.proposedApostolicExercisePeriodCount = 2)
++    (purpose : n.proposedApostolicExercisePeriodsForFormationCompletion)
++    (outside : n.proposedApostolicExercisePeriodsOutsideCommunity)
++    (additional : n.proposedApostolicExercisePeriodsAdditionalToCommunityRequirement)
++    (_notEnacted : ¬ n.apostolicPracticePeriodSetByConstitutions) :
++    ApostolicPracticeByCanon648p2 n := by
++  apply canon648p2_constitutions_set_apostolic_exercise_period n constitution _ purpose outside additional
++  rw [count]
++  decide
++
++example (n : NovitiateValidity)
++    (zero : n.proposedApostolicExercisePeriodCount = 0) :
++    ¬ ApostolicPracticeByCanon648p2 n := by
++  intro h
++  have count := h.2.1
++  rw [zero] at count
++  exact (by decide : ¬ (1 ≤ 0)) count
++
++example (n : NovitiateValidity) (set : n.apostolicPracticePeriodSetByConstitutions)
++    (_outside : n.apostolicPracticeOutsideNovitiateCommunity)
++    (substitute : ¬ n.apostolicPracticeAdditionalToCommunityRequirement) :
++    ¬ ApostolicPracticeLocationByCanon648p2 n :=
++  fun h => substitute (h set).2
++
++-- Canon 648 paragraph 3 allows exactly two years, but no residual time.
++example (n : NovitiateValidity) (two : n.totalDurationCompletedYears = 2)
++    (noRemainder : ¬ n.totalDurationHasRemainderBeyondCompletedYears) :
++    MaximumNovitiateByCanon648p3 n :=
++  Or.inr ⟨two, noRemainder⟩
++
++example (n : NovitiateValidity) (two : n.totalDurationCompletedYears = 2)
++    (remainder : n.totalDurationHasRemainderBeyondCompletedYears) :
++    ¬ MaximumNovitiateByCanon648p3 n := by
++  intro h
++  rcases h with shorter | equal
++  · rw [two] at shorter
++    exact (by decide : ¬ (2 < 2)) shorter
++  · exact equal.2 remainder
++
++example (n : NovitiateValidity) (three : n.totalDurationCompletedYears = 3) :
++    ¬ MaximumNovitiateByCanon648p3 n := by
++  intro h
++  rcases h with shorter | equal
++  · rw [three] at shorter
++    exact (by decide : ¬ (3 < 2)) shorter
++  · have h := equal.1
++    rw [three] at h
++    exact (by decide : ¬ (3 = 2)) h
++
++-- Canon 649 paragraph 1 distinguishes the strict 3-month invalidity
++-- threshold from the strict 15-day makeup threshold.
++example (n : NovitiateValidity) (three : n.assessedTotalAbsenceCompletedMonths = 3)
++    (noRemainder : ¬ n.assessedTotalAbsenceHasRemainderBeyondCompletedMonths) :
++    ¬ AbsenceBeyondThreeMonthsByCanon649p1 n := by
++  intro h
++  rcases h with longer | residual
++  · rw [three] at longer
++    exact (by decide : ¬ (3 < 3)) longer
++  · exact noRemainder residual.2
++
++example (n : NovitiateValidity) (h : NovitiateAbsenceByCanon649p1 n)
++    (three : n.assessedTotalAbsenceCompletedMonths = 3)
++    (residual : n.assessedTotalAbsenceHasRemainderBeyondCompletedMonths) :
++    ¬ n.novitiateValid :=
++  canon649p1_absence_over_three_months_renders_novitiate_invalid n h (Or.inr ⟨three, residual⟩)
++
++example (n : NovitiateValidity) (fifteen : n.assessedAbsenceDaysForMakeup = 15) :
++    ¬ AbsenceNeedsMakeupByCanon649p1 n := by
++  unfold AbsenceNeedsMakeupByCanon649p1
++  rw [fifteen]
++  decide
++
++example (n : NovitiateValidity) (h : NovitiateAbsenceByCanon649p1 n)
++    (sixteen : n.assessedAbsenceDaysForMakeup = 16) : n.requiredAbsenceMadeUp := by
++  apply canon649p1_absence_over_fifteen_days_requires_makeup n h
++  unfold AbsenceNeedsMakeupByCanon649p1
++  rw [sixteen]
++  decide
++
++example (n : NovitiateValidity)
++    (notPreserved : ¬ n.absenceAccountingPreservesCanon648p2) :
++    ¬ NovitiateAbsenceByCanon649p1 n :=
++  fun h => notPreserved h.2.1
++
++-- Canon 649 paragraph 2: lack of competent permission blocks anticipation
++-- even when first profession has in fact been anticipated.
++example (n : NovitiateValidity) (anticipated : n.firstProfessionAnticipated)
++    (noPermission : ¬ n.competentMajorSuperiorPermitsAnticipation) :
++    ¬ AnticipatedProfessionByCanon649p2 n :=
++  fun h => noPermission (h anticipated).1
++
++example (n : NovitiateValidity) (permission : n.competentMajorSuperiorPermitsAnticipation)
++    (fifteen : n.firstProfessionAnticipationDays = 15)
++    (_notYetAnticipated : ¬ n.firstProfessionAnticipated) :
++    FirstProfessionAnticipationAuthorizedByCanon649p2 n := by
++  constructor
++  · exact permission
++  · rw [fifteen]
++    decide
++
++example (n : NovitiateValidity) (anticipated : n.firstProfessionAnticipated)
++    (sixteen : n.firstProfessionAnticipationDays = 16) :
++    ¬ AnticipatedProfessionByCanon649p2 n := by
++  intro h
++  have duration := (h anticipated).2
++  rw [sixteen] at duration
++  exact (by decide : ¬ (16 ≤ 15)) duration
++
++-- Canon 650 paragraph 1 demands both a program defined in proper law and
++-- formation following that program under the novice director.
++example (n : NoviceFormation)
++    (_director : n.novicesFormedUnderDirector) (_program : n.formationMethodSetByProperLaw)
++    (notFollowing : ¬ n.formationFollowsProperLawProgram) :
++    ¬ NoviceDirectionByCanon650p1 n :=
++  fun h => notFollowing h.2.2
++
++example (n : NoviceFormation) (director : n.novicesFormedUnderDirector)
++    (program : n.formationMethodSetByProperLaw) (follows : n.formationFollowsProperLawProgram) :
++    NoviceDirectionByCanon650p1 n :=
++  ⟨director, program, follows⟩
++
++-- Canon 650 paragraph 2: exactly one governing novice director,
++-- under the major superiors' authority.
++example (n : NoviceFormation) (two : n.noviceGovernanceDirectorCount = 2) :
++    ¬ NoviceGovernanceByCanon650p2 n := by
++  intro h
++  have count : n.noviceGovernanceDirectorCount = 1 := h.1.2
++  rw [two] at count
++  exact (by decide : ¬ (2 = 1)) count
++
++example (n : NoviceFormation)
++    (outsideAuthority : ¬ n.noviceGovernanceUnderMajorSuperiorAuthority) :
++    ¬ NoviceGovernanceByCanon650p2 n :=
++  fun h => outsideAuthority h.2
++
++example (n : NoviceFormation)
++    (reserved : n.governanceReservedToDirectorRole)
++    (one : n.noviceGovernanceDirectorCount = 1)
++    (authority : n.noviceGovernanceUnderMajorSuperiorAuthority) :
++    NoviceGovernanceByCanon650p2 n :=
++  ⟨⟨reserved, one⟩, authority⟩
++
++-- Canon 651 paragraph 1: an appropriately designated, perpetually
++-- professed outsider does not meet the membership requirement.
++example (n : NoviceFormation) (_professed : n.directorPerpetualVows)
++    (_designated : n.directorLegitimatelyDesignated)
++    (outside : ¬ n.directorMemberOfSameInstitute) :
++    ¬ NoviceDirectorQualificationByCanon651p1 n :=
++  fun h => outside h.1
++
++example (n : NoviceFormation) (member : n.directorMemberOfSameInstitute)
++    (vowed : n.directorPerpetualVows) (designated : n.directorLegitimatelyDesignated) :
++    NoviceDirectorQualificationByCanon651p1 n :=
++  ⟨member, vowed, designated⟩
++
++-- Canon 651 paragraph 2 permits assistants if necessary without imposing
++-- appointment; both specified scopes of subordination are retained.
++example (n : NoviceFormation) (needed : n.cooperatorNeeded)
++    (governance : n.cooperatorSubordinateInNovitiateGovernance)
++    (program : n.cooperatorSubordinateInFormationProgram)
++    (_notAssigned : ¬ n.cooperatorAssignedToDirector) :
++    CooperatorAssignmentAuthorizedByCanon651p2 n :=
++  ⟨needed, governance, program⟩
++
++example (n : NoviceFormation) (assigned : n.cooperatorAssignedToDirector)
++    (notNeeded : ¬ n.cooperatorNeeded) :
++    ¬ NoviceCooperatorsByCanon651p2 n :=
++  fun h => notNeeded (h assigned).1
++
++example (n : NoviceFormation) (assigned : n.cooperatorAssignedToDirector)
++    (_subordinateInGovernance : n.cooperatorSubordinateInNovitiateGovernance)
++    (notSubordinateInProgram : ¬ n.cooperatorSubordinateInFormationProgram) :
++    ¬ NoviceCooperatorsByCanon651p2 n :=
++  fun h => notSubordinateInProgram (h assigned).2.2
++
++-- Canon 651 paragraph 3 requires members capable of fruitful and stable
++-- service, rather than merely personnel with an established position.
++example (n : NoviceFormation) (noFruitfulService : ¬ n.formationPersonnelCanServeFruitfully) :
++    ¬ NoviceFormationStaffByCanon651p3 n :=
++  fun h => noFruitfulService h.2.2.2.2.1
++
++example (n : NoviceFormation) (outsiders : ¬ n.formationPersonnelMembersOfInstitute) :
++    ¬ NoviceFormationStaffByCanon651p3 n :=
++  fun h => outsiders h.2.1
++
++example (n : NoviceFormation) (notPlaced : ¬ n.formationPersonnelPlacedInCharge) :
++    ¬ NoviceFormationStaffByCanon651p3 n :=
++  fun h => notPlaced h.1
++
++-- Canon 652 paragraph 1 requires the director's formation activity
++-- and participation of assigned assistants.
++example (n : NoviceFormation)
++    (noFormation : ¬ n.directorGraduallyFormsNovicesForInstituteLifeOfPerfection) :
++    ¬ NoviceFormationByCanon652p1 n :=
++  fun h => noFormation h.2.2.1
++
++example (n : NoviceFormation) (assigned : n.cooperatorAssignedToDirector)
++    (noTesting : ¬ n.cooperatorParticipatesInVocationTesting) :
++    ¬ NoviceFormationByCanon652p1 n :=
++  fun h => noTesting ((h.2.2.2 assigned).2.1)
++
++example (n : NoviceFormation) (discern : n.directorDiscernsNoviceVocation)
++    (test : n.directorTestsNoviceVocation)
++    (form : n.directorGraduallyFormsNovicesForInstituteLifeOfPerfection)
++    (noAssistant : ¬ n.cooperatorAssignedToDirector) :
++    NoviceFormationByCanon652p1 n :=
++  ⟨discern, test, form, fun h => False.elim (noAssistant h)⟩
++
++-- Canon 652 paragraph 2 specifies several distinct formation topics.
++example (n : NoviceFormation)
++    (_virtues : n.novicesLedToCultivateHumanVirtues)
++    (_contemplation : n.novicesTaughtToContemplateMysteryOfSalvation)
++    (noScriptureMeditation : ¬ n.novicesTaughtToMeditateOnSacredScripture) :
++    ¬ NoviceVirtueFormationByCanon652p2 n := by
++  intro h
++  rcases h with ⟨_, _, _, _, _, _, meditation, _⟩
++  exact noScriptureMeditation meditation
++
++example (n : NoviceFormation) (noHistory : ¬ n.novicesTaughtInstituteHistory) :
++    ¬ NoviceVirtueFormationByCanon652p2 n := by
++  intro h
++  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, history, _⟩
++  exact noHistory history
++
++example (n : NoviceFormation) (noLoveOfPastors : ¬ n.novicesFormedInLoveForSacredPastors) :
++    ¬ NoviceVirtueFormationByCanon652p2 n := by
++  intro h
++  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, pastors⟩
++  exact noLoveOfPastors pastors
++
++-- Canon 652 paragraph 3 concerns active cooperation in conscious response.
++example (n : NoviceFormation) (_cooperation : n.noviceActivelyCooperatesWithDirector)
++    (noResponsibility : ¬ n.noviceConsciousOfOwnFormationResponsibility) :
++    ¬ NoviceCollaborationByCanon652p3 n :=
++  fun h => noResponsibility h.1
++
++example (n : NoviceFormation)
++    (noPurpose : ¬ n.noviceCollaborationOrientedToFaithfulResponseToDivineVocation) :
++    ¬ NoviceCollaborationByCanon652p3 n :=
++  fun h => noPurpose h.2.2
++
++-- Canon 652 paragraph 4 applies to institute members according to their
++-- part, with both example and prayer distinct.
++example (n : NoviceFormation) (member : n.formationSupportActorIsInstituteMember)
++    (_prayer : n.memberTakesCareToSupportFormationThroughPrayerForTheirPart)
++    (noExample : ¬ n.memberTakesCareToSupportFormationThroughLifeExampleForTheirPart) :
++    ¬ CommunityFormationSupportByCanon652p4 n :=
++  fun h => noExample (h member).1
++
++example (n : NoviceFormation) (member : n.formationSupportActorIsInstituteMember)
++    (_life : n.memberTakesCareToSupportFormationThroughLifeExampleForTheirPart)
++    (noPrayer : ¬ n.memberTakesCareToSupportFormationThroughPrayerForTheirPart) :
++    ¬ CommunityFormationSupportByCanon652p4 n :=
++  fun h => noPrayer (h member).2
++
++-- Canon 652 paragraph 5 excludes every study or function not directly
++-- serving formation within the specified community novitiate period.
++example (n : NoviceFormation) (period : n.withinCanon648p1NovitiatePeriod)
++    (unrelatedStudy : n.noviceOccupiedWithStudyNotDirectlyServingFormation) :
++    ¬ FormationFocusByCanon652p5 n :=
++  fun h => (h period).2.1 unrelatedStudy
++
++example (n : NoviceFormation) (period : n.withinCanon648p1NovitiatePeriod)
++    (unrelatedFunction : n.noviceOccupiedWithFunctionNotDirectlyServingFormation) :
++    ¬ FormationFocusByCanon652p5 n :=
++  fun h => (h period).2.2 unrelatedFunction
++
++example (n : NoviceFormation) (outside : ¬ n.withinCanon648p1NovitiatePeriod) :
++    FormationFocusByCanon652p5 n :=
++  fun h => False.elim (outside h)
++
++-- Canon 653 paragraph 1: the novice's free departure permission does
++-- not depend on actual departure or the authority's dismissal power.
++example (n : NoviceFormation) (novice : n.departureSubjectIsNovice)
++    (_noDeparture : ¬ n.noviceFreelyLeaves)
++    (_notCompetent : ¬ n.dismissalActorIsCompetentInstituteAuthority) :
++    NoviceDepartureByCanon653p1 n .voluntaryDeparture :=
++  (canon653p1_novice_may_depart_and_competent_authority_may_dismiss n novice).1
++
++example (n : NoviceFormation) (novice : n.departureSubjectIsNovice)
++    (competent : n.dismissalActorIsCompetentInstituteAuthority)
++    (_notActuallyDismissed : ¬ n.noviceActuallyDismissed) :
++    NoviceDepartureByCanon653p1 n .dismissal :=
++  (canon653p1_novice_may_depart_and_competent_authority_may_dismiss n novice).2 competent
++
++example (n : NoviceFormation) (notCompetent : ¬ n.dismissalActorIsCompetentInstituteAuthority) :
++    ¬ NoviceDepartureByCanon653p1 n .dismissal :=
++  fun h => notCompetent h.2
++
++-- Canon 653 paragraph 2 has three judgments at the end of novitiate.
++example (n : NoviceFormation) (h : NoviceDispositionByCanon653p2 n)
++    (ended : n.novitiateCompleted) (unsuitable : n.suitabilityAssessment = .unsuitable) :
++    n.noviceActuallyDismissed :=
++  canon653p2_unsuitable_novice_at_end_is_dismissed n h ended unsuitable
++
++example (n : NoviceFormation) (ended : n.novitiateCompleted)
++    (doubt : n.suitabilityAssessment = .doubtful)
++    (major : n.extensionGrantorIsMajorSuperior) (properLaw : n.extensionProperLawObserved)
++    (six : n.extensionCompletedMonths = 6)
++    (noRemainder : ¬ n.extensionHasRemainderBeyondCompletedMonths) :
++    ProbationExtensionAuthorizedByCanon653p2 n :=
++  ⟨ended, doubt, major, properLaw, Or.inr ⟨six, noRemainder⟩⟩
++
++example (n : NoviceFormation) (six : n.extensionCompletedMonths = 6)
++    (remainder : n.extensionHasRemainderBeyondCompletedMonths) :
++    ¬ ProbationExtensionAuthorizedByCanon653p2 n := by
++  intro h
++  rcases h.2.2.2.2 with shorter | exactSix
++  · rw [six] at shorter
++    exact (by decide : ¬ (6 < 6)) shorter
++  · exact exactSix.2 remainder
++
++example (n : NoviceFormation) (dismissed : n.noviceActuallyDismissed)
++    (doubt : n.suitabilityAssessment = .doubtful)
++    (_notExtended : ¬ n.probationExtensionGranted) :
++    NoviceDispositionByCanon653p2 n := by
++  intro _
++  rw [doubt]
++  exact Or.inl dismissed
++
++-- Canon 654: the three public-vow undertakings and resulting rights
++-- and duties are distinct effects of recognized religious profession.
++example (p : ReligiousProfession) (profession : p.religiousProfessionRecognized)
++    (noObedienceVow : ¬ p.publicVowAssumesObservanceOfObedienceCounsel) :
++    ¬ ConsecrationAndIncorporationByCanon654 p :=
++  fun h => noObedienceVow (h profession).2.2.1
++
++example (p : ReligiousProfession) (profession : p.religiousProfessionRecognized)
++    (noIncorporation : ¬ p.incorporatedIntoInstitute) :
++    ¬ ConsecrationAndIncorporationByCanon654 p :=
++  fun h => noIncorporation (h profession).2.2.2.2.1
++
++example (p : ReligiousProfession) (profession : p.religiousProfessionRecognized)
++    (noDuties : ¬ p.incorporatedWithDutiesDefinedByLaw) :
++    ¬ ConsecrationAndIncorporationByCanon654 p :=
++  fun h => noDuties (h profession).2.2.2.2.2.2
++
++-- Canon 655 specifies an inclusive three-to-six year range.
++example (p : ReligiousProfession) (two : p.temporaryProfessionPeriodCompletedYears = 2) :
++    ¬ TemporaryProfessionDurationByCanon655 p := by
++  intro h
++  have lower := h.1
++  rw [two] at lower
++  exact (by decide : ¬ (3 ≤ 2)) lower
++
++example (p : ReligiousProfession) (six : p.temporaryProfessionPeriodCompletedYears = 6)
++    (noResidual : ¬ p.temporaryProfessionPeriodHasResidualTime)
++    (proper : p.properLawPeriodObserved) :
++    TemporaryProfessionDurationByCanon655 p := by
++  constructor
++  · rw [six]
++    decide
++  · exact ⟨Or.inr ⟨six, noResidual⟩, proper⟩
++
++example (p : ReligiousProfession) (six : p.temporaryProfessionPeriodCompletedYears = 6)
++    (residual : p.temporaryProfessionPeriodHasResidualTime) :
++    ¬ TemporaryProfessionDurationByCanon655 p := by
++  intro h
++  rcases h.2.1 with shorter | exactSix
++  · rw [six] at shorter
++    exact (by decide : ¬ (6 < 6)) shorter
++  · exact exactSix.2 residual
++
++example (p : ReligiousProfession) (three : p.temporaryProfessionPeriodCompletedYears = 3)
++    (proper : p.properLawPeriodObserved) :
++    TemporaryProfessionDurationByCanon655 p := by
++  constructor
++  · rw [three]
++    decide
++  · constructor
++    · left
++      rw [three]
++      decide
++    · exact proper
++
++-- Canon 656 lists necessary prerequisites, not sufficient proof of validity.
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (noValidNovitiate : ¬ p.novitiateValidlyCompleted) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => noValidNovitiate (h valid).2.1
++
++example (p : ReligiousProfession) (notValid : ¬ p.temporaryProfessionValid)
++    (age : p.ageAtLeastEighteen) (novitiate : p.novitiateValidlyCompleted)
++    (admission : p.freeAdmissionByCompetentSuperior) (vote : p.councilVoteObserved)
++    (expressed : p.professionExpressed) (free : p.professionWithoutForceFearOrMalice)
++    (received : p.legitimateSuperiorReceivesProfession) :
++    TemporaryProfessionValidityByCanon656 p ∧
++    (p.ageAtLeastEighteen ∧ p.novitiateValidlyCompleted ∧ p.freeAdmissionByCompetentSuperior ∧
++      p.councilVoteObserved ∧ p.professionExpressed ∧ p.professionWithoutForceFearOrMalice ∧
++      p.legitimateSuperiorReceivesProfession) :=
++  ⟨fun valid => False.elim (notValid valid), ⟨age, novitiate, admission, vote, expressed, free, received⟩⟩
++
++-- Canon 656 item 1: below 18 completed years invalidates this profession.
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (seventeen : p.completedProfessionAgeYears = 17) :
++    ¬ p.temporaryProfessionValid := by
++  intro valid
++  have age : p.ageAtLeastEighteen := (h valid).1
++  unfold ReligiousProfession.ageAtLeastEighteen at age
++  rw [seventeen] at age
++  exact (by decide : ¬ (18 ≤ 17)) age
++
++example (p : ReligiousProfession) (eighteen : p.completedProfessionAgeYears = 18) :
++    p.ageAtLeastEighteen := by
++  unfold ReligiousProfession.ageAtLeastEighteen
++  rw [eighteen]
++  decide
++
++-- Canon 656 item 2 independently requires valid completion of novitiate.
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (valid : p.temporaryProfessionValid) :
++    p.novitiateValidlyCompleted :=
++  (temporary_profession_validity_requires_all_statutory_conditions p h valid).2.1
++
++-- Canon 656 item 3: admission must be free, by the competent superior,
++-- with the vote of that superior's own council under law.
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (notFree : ¬ p.admissionFreelyGiven) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => notFree (h valid).2.2.1.1
++
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (wrongCouncil : ¬ p.admissionCouncilVoteBySuperiorsOwnCouncil) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => wrongCouncil (h valid).2.2.2.1.1
++
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (unlawfulVote : ¬ p.admissionCouncilVoteAccordingToLaw) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => unlawfulVote (h valid).2.2.2.1.2
++
++-- Canon 656 item 4 independently requires expression and freedom from
++-- each of the three disqualifying causes.
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (notExpressed : ¬ p.professionExpressed) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => notExpressed (h valid).2.2.2.2.1
++
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (graveFear : p.professionEmittedUnderGraveFear) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => (h valid).2.2.2.2.2.1 (Or.inr (Or.inl graveFear))
++
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (dolus : p.professionEmittedUnderDolus) :
++    ¬ p.temporaryProfessionValid :=
++  fun valid => (h valid).2.2.2.2.2.1 (Or.inr (Or.inr dolus))
++
++-- Canon 656 item 5 admits personal and represented reception as distinct routes.
++example (p : ReligiousProfession) (represented : p.professionReceivedThroughAnotherOnBehalfOfLegitimateSuperior)
++    (_notPersonal : ¬ p.professionReceivedPersonallyByLegitimateSuperior) :
++    p.legitimateSuperiorReceivesProfession :=
++  Or.inr represented
++
++example (p : ReligiousProfession) (h : TemporaryProfessionValidityByCanon656 p)
++    (noPersonal : ¬ p.professionReceivedPersonallyByLegitimateSuperior)
++    (noRepresented : ¬ p.professionReceivedThroughAnotherOnBehalfOfLegitimateSuperior) :
++    ¬ p.temporaryProfessionValid := by
++  intro valid
++  have received := (h valid).2.2.2.2.2.2
++  exact received.elim noPersonal noRepresented
++
++-- Canon 657 paragraph 1: the departure branch is independent of whether
++-- the missing requirement is a free petition or a suitable judgment.
++example (p : ReligiousProfession) (h : RenewalByCanon657p1Exact p)
++    (expired : p.temporaryProfessionExpired)
++    (noPetition : ¬ p.continuedProfessionRequestedFreely) :
++    p.religiousDepartedAfterExpiry :=
++  canon657p1_departure_when_free_request_or_suitability_missing p h expired
++    (fun conditions => noPetition conditions.1)
++
++example (p : ReligiousProfession) (h : RenewalByCanon657p1Exact p)
++    (expired : p.temporaryProfessionExpired)
++    (unsuitable : ¬ p.judgedSuitableForContinuedProfession) :
++    p.religiousDepartedAfterExpiry :=
++  canon657p1_departure_when_free_request_or_suitability_missing p h expired
++    (fun conditions => unsuitable conditions.2)
++
++example (p : ReligiousProfession) (h : RenewalByCanon657p1Exact p)
++    (expired : p.temporaryProfessionExpired) (petition : p.continuedProfessionRequestedFreely)
++    (suitable : p.judgedSuitableForContinuedProfession)
++    (notRenewal : ¬ p.admittedToRenewalAfterExpiry) :
++    p.admittedToPerpetualProfessionAfterExpiry := by
++  rcases (h expired).1 ⟨petition, suitable⟩ with renewal | perpetual
++  · exact False.elim (notRenewal renewal)
++  · exact perpetual
++
++-- Canon 657 paragraph 2: extension permission is discretionary and
++-- bounded by the total period of temporary vows.
++example (p : ReligiousProfession)
++    (opportune : p.temporaryProfessionExtensionJudgedOpportune)
++    (competent : p.temporaryProfessionExtensionGrantorCompetentSuperior)
++    (properLaw : p.temporaryProfessionExtensionProperLawObserved)
++    (nine : p.totalTemporaryVowsCompletedYears = 9)
++    (noResidual : ¬ p.totalTemporaryVowsHaveResidualTime)
++    (_notYetExtended : ¬ p.temporaryProfessionPeriodExtended) :
++    ProfessionExtensionAuthorizedByCanon657p2 p :=
++  ⟨opportune, competent, properLaw, Or.inr ⟨nine, noResidual⟩⟩
++
++example (p : ReligiousProfession) (extended : p.temporaryProfessionPeriodExtended)
++    (notCompetent : ¬ p.temporaryProfessionExtensionGrantorCompetentSuperior) :
++    ¬ ProfessionExtensionByCanon657p2 p :=
++  fun h => notCompetent (h extended).2.1
++
++example (p : ReligiousProfession) (extended : p.temporaryProfessionPeriodExtended)
++    (nine : p.totalTemporaryVowsCompletedYears = 9) (residual : p.totalTemporaryVowsHaveResidualTime) :
++    ¬ ProfessionExtensionByCanon657p2 p := by
++  intro h
++  rcases (h extended).2.2.2 with shorter | exactNine
++  · rw [nine] at shorter
++    exact (by decide : ¬ (9 < 9)) shorter
++  · exact exactNine.2 residual
++
++-- Canon 657 paragraph 3: cause and three-month cap are joint conditions
++-- of anticipation authorization.
++example (p : ReligiousProfession) (anticipated : p.perpetualProfessionActuallyAnticipated)
++    (noCause : ¬ p.justCauseForAnticipatingPerpetualProfession) :
++    ¬ AnticipatedPerpetualProfessionByCanon657p3 p :=
++  fun h => noCause (h anticipated).1
++
++example (p : ReligiousProfession) (cause : p.justCauseForAnticipatingPerpetualProfession)
++    (three : p.perpetualProfessionAnticipationCompletedMonths = 3)
++    (noResidual : ¬ p.perpetualProfessionAnticipationHasResidualTime)
++    (_notYetAnticipated : ¬ p.perpetualProfessionActuallyAnticipated) :
++    PerpetualProfessionAnticipationAuthorizedByCanon657p3 p :=
++  ⟨cause, Or.inr ⟨three, noResidual⟩⟩
++
++example (p : ReligiousProfession) (three : p.perpetualProfessionAnticipationCompletedMonths = 3)
++    (residual : p.perpetualProfessionAnticipationHasResidualTime) :
++    ¬ PerpetualProfessionAnticipationAuthorizedByCanon657p3 p := by
++  intro h
++  rcases h.2 with shorter | exactThree
++  · rw [three] at shorter
++    exact (by decide : ¬ (3 < 3)) shorter
++  · exact exactThree.2 residual
++
++-- Canon 658 explicitly carries over canon 656 items 3, 4 and 5 as
++-- necessary conditions of valid perpetual profession.
++example (p : ReligiousProfession) (h : PerpetualProfessionByCanon658 p)
++    (notExpressed : ¬ p.professionExpressed) :
++    ¬ p.perpetualProfessionValid :=
++  fun valid => notExpressed (h valid).2.2.1
++
++example (p : ReligiousProfession) (h : PerpetualProfessionByCanon658 p)
++    (missingProperLaw : ¬ p.perpetualProfessionAdditionalProperLawPrerequisitesMet) :
++    ¬ p.perpetualProfessionValid :=
++  fun valid => missingProperLaw (h valid).2.2.2.2.2.1
++
++-- Canon 658 item 1: twenty completed years is below the stated age.
++example (p : ReligiousProfession) (h : PerpetualProfessionByCanon658 p)
++    (twenty : p.completedProfessionAgeYears = 20) :
++    ¬ p.perpetualProfessionValid := by
++  intro valid
++  have age : p.ageAtLeastTwentyOne := (h valid).2.2.2.2.2.2.1
++  unfold ReligiousProfession.ageAtLeastTwentyOne at age
++  rw [twenty] at age
++  exact (by decide : ¬ (21 ≤ 20)) age
++
++example (p : ReligiousProfession) (twentyOne : p.completedProfessionAgeYears = 21) :
++    p.ageAtLeastTwentyOne := by
++  unfold ReligiousProfession.ageAtLeastTwentyOne
++  rw [twentyOne]
++  decide
++
++-- Canon 658 item 2 preserves an actually authorized anticipation without
++-- allowing any anticipation to erase the prior-profession requirement.
++example (p : ReligiousProfession)
++    (_twoCompleted : p.previousTemporaryProfessionCompletedYears = 2)
++    (anticipated : p.perpetualProfessionActuallyAnticipated)
++    (ordinaryWouldMeetMinimum : p.previousTemporaryProfessionWouldMeetThreeYearMinimumAtOrdinaryDate)
++    (authorized : PerpetualProfessionAnticipationAuthorizedByCanon657p3 p) :
++    PriorTemporaryProfessionRequirementByCanon658i2 p :=
++  ⟨Or.inr ⟨anticipated, ordinaryWouldMeetMinimum⟩, fun _ => authorized⟩
++
++example (p : ReligiousProfession) (two : p.previousTemporaryProfessionCompletedYears = 2)
++    (notAnticipated : ¬ p.perpetualProfessionActuallyAnticipated) :
++    ¬ PriorTemporaryProfessionRequirementByCanon658i2 p := by
++  intro h
++  rcases h.1 with ordinary | alternate
++  · unfold ReligiousProfession.previousTemporaryProfessionAtLeastThreeYears at ordinary
++    rw [two] at ordinary
++    exact (by decide : ¬ (3 ≤ 2)) ordinary
++  · exact notAnticipated alternate.1
++
++example (p : ReligiousProfession) (anticipated : p.perpetualProfessionActuallyAnticipated)
++    (noCause : ¬ p.justCauseForAnticipatingPerpetualProfession) :
++    ¬ PriorTemporaryProfessionRequirementByCanon658i2 p :=
++  fun h => noCause (h.2 anticipated).1
++
++-- Canon 659 paragraph 1 applies to each member after first profession
++-- and expressly retains both purposes of continued formation.
++example (f : ContinuingFormation) (member : f.formationSubjectIsInstituteMember)
++    (afterFirst : f.formationSubjectAfterFirstProfession)
++    (_continued : f.formationContinuesAfterFirstProfession)
++    (noMissionAim : ¬ f.formationAimsAtMoreSuitableInstituteMission) :
++    ¬ ContinuingFormationByCanon659p1 f :=
++  fun h => noMissionAim (h ⟨member, afterFirst⟩).2.2
++
++example (f : ContinuingFormation) (member : f.formationSubjectIsInstituteMember)
++    (afterFirst : f.formationSubjectAfterFirstProfession)
++    (noContinuation : ¬ f.formationContinuesAfterFirstProfession) :
++    ¬ ContinuingFormationByCanon659p1 f :=
++  fun h => noContinuation (h ⟨member, afterFirst⟩).1
+diff --git a/tests/test_comprehensive_semantic_worker_2.py b/tests/test_comprehensive_semantic_worker_2.py
+new file mode 100644
+index 0000000..74225ed
+--- /dev/null
++++ b/tests/test_comprehensive_semantic_worker_2.py
+@@ -0,0 +1,23 @@
++import subprocess
++import unittest
++from pathlib import Path
++
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class ComprehensiveSemanticWorker2Tests(unittest.TestCase):
++    def test_clause_specific_regressions_compile(self):
++        fixture = ROOT / "review/audit/comprehensive-semantic/worker-2/Regression.lean"
++        result = subprocess.run(
++            ["lake", "env", "lean", "-j", "1", str(fixture)],
++            cwd=ROOT,
++            capture_output=True,
++            text=True,
++            encoding="utf-8",
++        )
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/stage4_book2_coverage.py b/tools/stage4_book2_coverage.py
+index 0c4eb3c..5b43985 100644
+--- a/tools/stage4_book2_coverage.py
++++ b/tools/stage4_book2_coverage.py
+@@ -733,25 +733,43 @@ DECLARATIONS = {
+                      "canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684"],
+     (643, "p1i4"): ["InvalidAdmissionByCanon643p1", "invalid_novitiate_impediment_precludes_valid_admission"],
+     (643, "p1i5"): ["InvalidAdmissionByCanon643p1", "invalid_novitiate_impediment_precludes_valid_admission"],
+-    (643, "p2"): ["InvalidAdmissionByCanon643p1", "invalid_novitiate_impediment_precludes_valid_admission"],
+-    (644, "main"): ["ClericConsultationByCanon644", "secular_cleric_admission_consults_proper_ordinary"],
++    (643, "p2"): ["ProperLawAdmissionProvisionAuthorizedByCanon643p2",
++      "canon643p2_proper_law_may_establish_impediments_or_conditions",
++      "InvalidAdmissionFromProperLawByCanon643p2",
++      "canon643p2_invalidating_proper_law_impediment_precludes_valid_admission"],
++    (644, "main"): ["ClericConsultationByCanon644",
++      "secular_cleric_admission_consults_proper_ordinary",
++      "DebtAdmissionProhibitionByCanon644",
++      "canon644_admission_of_indebted_candidate_requires_ability_to_repay"],
+     (645, "p1"): ["AdmissionDocumentsByCanon645p1", "canon645p1_candidate_presents_sacramental_and_free_status_certificates"],
+     (645, "p2"): ["PriorAdmissionTestimonialByCanon645p2", "canon645p2_prior_admission_requires_ordinary_or_superior_testimonial"],
+-    (645, "p3"): ["AdditionalSuitabilityEvidenceByCanon645p3", "canon645p3_proper_law_may_require_additional_suitability_evidence"],
++    (645, "p3"): ["AdditionalSuitabilityEvidenceByCanon645p3",
++      "canon645p3_proper_law_may_require_additional_suitability_evidence",
++      "AdditionalProofAuthorizedByCanon645p3",
++      "canon645p3_proper_law_may_require_proof_of_suitability_and_freedom_from_impediments",
++      "canon645p3_required_impediment_freedom_proof_must_be_provided"],
+     (645, "p4"): ["ConfidentialAdmissionInformationByCanon645p4", "canon645p4_superior_may_request_necessary_confidential_information"],
+     (646, "main"): ["NoviceFormationPurposeByCanon646", "canon646_novitiate_discerns_vocation_and_institute_life"],
+-    (647, "p2"): ["HouseDesignationByCanon647p2", "valid_novitiate_requires_properly_designated_house"],
++    (647, "p2"): ["HouseDesignationByCanon647p2", "valid_novitiate_requires_properly_designated_house",
++      "AlternateHouseAuthorizationByCanon647p2",
++      "canon647p2_exceptional_house_route_requires_grant_consent_and_approved_direction"],
+     (647, "p1"): ["NovitiateHouseDecreeByCanon647p1", "canon647p1_novitiate_house_changes_use_written_decree_and_consent"],
+-    (647, "p3"): ["TemporaryAlternateHouseByCanon647p3", "canon647p3_temporary_novice_group_uses_moderator_designated_house"],
++    (647, "p3"): ["TemporaryAlternateHouseByCanon647p3", "canon647p3_major_superior_can_permit_specified_group_stay"],
+     (648, "p1"): ["MinimumNovitiateByCanon648p1", "novitiate_period_has_twelve_month_minimum"],
+-    (648, "p2"): ["ApostolicPracticeByCanon648p2", "canon648p2_constitutions_set_apostolic_exercise_period"],
++    (648, "p2"): ["ApostolicPracticeByCanon648p2", "canon648p2_constitutions_set_apostolic_exercise_period",
++      "ApostolicPracticeLocationByCanon648p2", "canon648p2_established_practice_period_is_outside_and_additional"],
+     (648, "p3"): ["MaximumNovitiateByCanon648p3", "novitiate_period_cannot_exceed_two_years"],
+-    (649, "p1"): ["NovitiateAbsenceByCanon649p1", "permitted_absence_within_stated_limit_does_not_invalidate_novitiate"],
+-    (649, "p2"): ["AnticipatedProfessionByCanon649p2", "permitted_anticipated_first_profession_is_limited_to_fifteen_days"],
++    (649, "p1"): ["NovitiateAbsenceByCanon649p1", "AbsenceBeyondThreeMonthsByCanon649p1",
++      "AbsenceNeedsMakeupByCanon649p1", "canon649p1_absence_over_three_months_renders_novitiate_invalid",
++      "canon649p1_absence_over_fifteen_days_requires_makeup"],
++    (649, "p2"): ["AnticipatedProfessionByCanon649p2", "FirstProfessionAnticipationAuthorizedByCanon649p2",
++      "permitted_anticipated_first_profession_is_limited_to_fifteen_days"],
+     (650, "p2"): ["NoviceGovernanceByCanon650p2", "novice_governance_is_reserved_to_one_director"],
+     (650, "p1"): ["NoviceDirectionByCanon650p1", "canon650p1_novices_are_formed_under_director_by_proper_law"],
+-    (651, "p1"): ["NoviceDirectorQualificationByCanon651p1", "novice_director_is_perpetually_professed_and_approved"],
+-    (651, "p2"): ["NoviceCooperatorsByCanon651p2", "canon651p2_formation_cooperator_is_subordinate_to_director"],
++    (651, "p1"): ["NoviceDirectorQualificationByCanon651p1",
++      "novice_director_is_member_perpetually_professed_and_legitimately_designated"],
++    (651, "p2"): ["NoviceCooperatorsByCanon651p2", "CooperatorAssignmentAuthorizedByCanon651p2",
++      "canon651p2_formation_cooperator_is_subordinate_to_director"],
+     (651, "p3"): ["NoviceFormationStaffByCanon651p3", "canon651p3_formation_staff_are_prepared_stable_and_unimpeded"],
+     (652, "p1"): ["NoviceFormationByCanon652p1", "canon652p1_vocation_discernment_and_formation_are_directors_duty"],
+     (652, "p2"): ["NoviceVirtueFormationByCanon652p2", "canon652p2_novice_formation_develops_virtues_and_contemplation"],
+@@ -759,9 +777,11 @@ DECLARATIONS = {
+     (652, "p4"): ["CommunityFormationSupportByCanon652p4", "canon652p4_institute_members_support_formation_by_example_and_prayer"],
+     (652, "p5"): ["FormationFocusByCanon652p5", "canon652p5_novitiate_time_is_reserved_for_formation"],
+     (653, "p1"): ["NoviceDepartureByCanon653p1", "canon653p1_novice_may_depart_and_competent_authority_may_dismiss"],
+-    (653, "p2"): ["NoviceDispositionByCanon653p2", "suitable_novice_is_admitted_to_temporary_profession"],
++    (653, "p2"): ["NoviceDispositionByCanon653p2", "suitable_novice_is_admitted_to_temporary_profession",
++      "ProbationExtensionAuthorizedByCanon653p2", "canon653p2_unsuitable_novice_at_end_is_dismissed",
++      "canon653p2_doubtful_novice_may_receive_authorized_extension"],
+     (654, "main"): ["ConsecrationAndIncorporationByCanon654", "canon654_profession_consecrates_and_incorporates_with_legal_effects"],
+-    (655, "main"): ["TemporaryProfessionDurationByCanon655", "temporary_profession_observes_three_year_minimum_and_proper_law"],
++    (655, "main"): ["TemporaryProfessionDurationByCanon655", "temporary_profession_observes_three_to_six_year_range_and_proper_law"],
+     (656, "main"): ["TemporaryProfessionValidityByCanon656", "temporary_profession_validity_requires_all_statutory_conditions"],
+     (656, "maini1"): ["TemporaryProfessionValidityByCanon656", "temporary_profession_validity_requires_all_statutory_conditions"],
+     (656, "maini2"): ["TemporaryProfessionValidityByCanon656", "temporary_profession_validity_requires_all_statutory_conditions"],
+@@ -771,12 +791,16 @@ DECLARATIONS = {
+     (658, "maini1"): ["PerpetualProfessionByCanon658"],
+     (658, "maini2"): ["PerpetualProfessionByCanon658"],
+     (658, "main"): ["PerpetualProfessionByCanon658", "perpetual_profession_requires_age_and_prior_temporary_profession"],
+-    (657, "p1"): ["RenewalByCanon657p1Exact", "canon657p1_renewal_requires_free_request_and_suitability"],
+-    (657, "p2"): ["ProfessionExtensionByCanon657p2", "canon657p2_extension_cannot_exceed_nine_years_of_temporary_profession"],
+-    (657, "p3"): ["AnticipatedPerpetualProfessionByCanon657p3", "canon657p3_anticipated_perpetual_profession_is_limited_to_three_months"],
++    (657, "p1"): ["RenewalByCanon657p1Exact", "canon657p1_renewal_requires_free_request_and_suitability",
++      "canon657p1_departure_when_free_request_or_suitability_missing"],
++    (657, "p2"): ["ProfessionExtensionByCanon657p2", "ProfessionExtensionAuthorizedByCanon657p2",
++      "canon657p2_extension_cannot_exceed_nine_years_of_temporary_profession"],
++    (657, "p3"): ["AnticipatedPerpetualProfessionByCanon657p3", "PerpetualProfessionAnticipationAuthorizedByCanon657p3",
++      "canon657p3_anticipated_perpetual_profession_is_limited_to_three_months"],
+     (659, "p3"): ["OrdersFormationByCanon659p3", "canon659p3_order_candidates_follow_universal_and_institute_study_plan"],
+     (660, "p1"): ["SystematicFormationByCanon660p1", "canon660p1_formation_is_systematic_and_integral"],
+-    (659, "p1"): ["ContinuingFormationByCanon659", "religious_formation_continues_under_program_defined_by_proper_law"],
++    (659, "p1"): ["ContinuingFormationByCanon659p1",
++      "canon659p1_all_members_continue_formation_after_first_profession"],
+     (659, "p2"): ["ContinuingFormationByCanon659", "religious_formation_continues_under_program_defined_by_proper_law"],
+     (661, "main"): ["LifelongFormationByCanon661", "canon661_religious_continue_formation_with_superiors_assistance"],
+     (660, "p2"): ["FormationProtectionByCanon660p2", "formation_impeding_office_is_excluded_during_formation"],
+@@ -1165,7 +1189,8 @@ DECLARATIONS = {
+     (641, "main"): ["AdmissionAuthorityByCanon641", "canon641_admission_to_novitiate_belongs_to_major_superior_under_proper_law"],
+     (642, "main"): ["AdmissionQualityByCanon642", "canon642_admission_requires_health_character_and_maturity_review"],
+     (658, "maini1"): ["PerpetualProfessionByCanon658", "perpetual_profession_requires_age_and_prior_temporary_profession"],
+-    (658, "maini2"): ["PerpetualProfessionByCanon658", "perpetual_profession_requires_age_and_prior_temporary_profession"],
++    (658, "maini2"): ["PerpetualProfessionByCanon658", "PriorTemporaryProfessionRequirementByCanon658i2",
++      "perpetual_profession_requires_age_and_prior_temporary_profession"],
+ 
+     (378, "p1"): ["CandidateMinimumsByCanon378", "CandidateQualitiesByCanon378p1i1", "CandidateReputationByCanon378p1i2", "canon378p1_candidate_suitability_combines_episcopal_virtue_reputation_age_and_learning"],
+     (497, "main"): ["PresbyteralDesignationByCanon497", "canon497_presbyteral_council_uses_election_ex_officio_and_episcopal_appointment"],
