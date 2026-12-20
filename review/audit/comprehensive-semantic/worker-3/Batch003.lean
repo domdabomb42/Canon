@@ -940,78 +940,78 @@ example (c : SuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p
 
 -- c.1333 §1 item1 (1983): full and particular power-of-order scope.
 example (identity : Nat) : OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ .orderPowerActs identity :=
+    ⟨true, True, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs identity :=
   canon1333p1i1_1983_specified_order_acts_prohibited
-    ⟨true, True, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ identity rfl True.intro True.intro
+    ⟨true, True, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ identity rfl True.intro True.intro
 example : OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 1 :=
+    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 1 :=
   canon1333p1i1_1983_specified_order_acts_prohibited
-    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, false⟩⟩
+    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩
     1 rfl True.intro rfl
 example : ¬ OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 2 := by
+    ⟨true, True, ⟨.particularActs (fun identity => identity = 1), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 2 := by
   apply canon1333p1i1_1983_unselected_order_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 example : ¬ OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.notReviewed, .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 1 := by
+    ⟨true, True, ⟨.notReviewed, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 1 := by
   apply canon1333p1i1_1983_unselected_order_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 
 -- c.1333 §1 item1 (2021): all versus exact subset.
 example (identity : Nat) : SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ .orderPowerActs identity :=
+    ⟨True, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs identity :=
   canon1333p1_suspension_prohibits_specified_order_acts
-    ⟨True, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ identity True.intro True.intro
+    ⟨True, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ identity True.intro True.intro
 example : SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 3 :=
+    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 3 :=
   canon1333p1_suspension_prohibits_specified_order_acts
-    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, false⟩⟩ 3 True.intro rfl
+    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ 3 True.intro rfl
 example : ¬ SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 4 := by
+    ⟨True, ⟨.particularActs (fun identity => identity = 3), .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 4 := by
   apply canon1333p1i1_2021_unselected_order_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 example : ¬ SuspensionProhibitsByCanon1333p1
-    ⟨False, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 2 :=
+    ⟨False, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 2 :=
   canon1333p1_2021_no_current_suspension_no_local_prohibition
-    ⟨False, ⟨.allActs, .outsideSpecifiedScope, false⟩⟩ .orderPowerActs 2 (fun h => h)
+    ⟨False, ⟨.allActs, .outsideSpecifiedScope, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 2 (fun h => h)
 
 -- c.1333 §1 item2 (1983): separate governance scope and exact selection.
 example (identity : Nat) : OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, false⟩⟩ .governancePowerActs identity :=
+    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .governancePowerActs identity :=
   canon1333p1i2_1983_specified_governance_acts_prohibited
-    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, false⟩⟩ identity rfl True.intro True.intro
+    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ identity rfl True.intro True.intro
 example : OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), false⟩⟩
+    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩
     .governancePowerActs 2 :=
   canon1333p1i2_1983_specified_governance_acts_prohibited
-    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), false⟩⟩
+    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩
     2 rfl True.intro rfl
 example : ¬ OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), false⟩⟩
+    ⟨true, True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 2), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩
     .governancePowerActs 1 := by
   apply canon1333p1i2_1983_unselected_governance_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 example : ¬ OriginalSuspensionProhibitsByCanon1333p1
-    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, false⟩⟩ .orderPowerActs 2 := by
+    ⟨true, True, ⟨.outsideSpecifiedScope, .allActs, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .orderPowerActs 2 := by
   apply canon1333p1i1_1983_unselected_order_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 
 -- c.1333 §1 item2 (2021): all or some governance acts independent of order scope.
 example (identity : Nat) : SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.outsideSpecifiedScope, .allActs, false⟩⟩ .governancePowerActs identity :=
+    ⟨True, ⟨.outsideSpecifiedScope, .allActs, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .governancePowerActs identity :=
   canon1333p1_suspension_prohibits_specified_governance_acts
-    ⟨True, ⟨.outsideSpecifiedScope, .allActs, false⟩⟩ identity True.intro True.intro
+    ⟨True, ⟨.outsideSpecifiedScope, .allActs, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ identity True.intro True.intro
 example : SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), false⟩⟩ .governancePowerActs 7 :=
+    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .governancePowerActs 7 :=
   canon1333p1_suspension_prohibits_specified_governance_acts
-    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), false⟩⟩
+    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩
     7 True.intro rfl
 example : ¬ SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), false⟩⟩ .governancePowerActs 8 := by
+    ⟨True, ⟨.outsideSpecifiedScope, .particularActs (fun id => id = 7), .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .governancePowerActs 8 := by
   apply canon1333p1i2_2021_unselected_governance_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 example : ¬ SuspensionProhibitsByCanon1333p1
-    ⟨True, ⟨.allActs, .notReviewed, false⟩⟩ .governancePowerActs 7 := by
+    ⟨True, ⟨.allActs, .notReviewed, .outsideSpecifiedScope, .outsideSpecifiedScope⟩⟩ .governancePowerActs 7 := by
   apply canon1333p1i2_2021_unselected_governance_act_no_prohibition_under_this_scope
   simp [SuspensionActIncludedByCanon1333p1]
 

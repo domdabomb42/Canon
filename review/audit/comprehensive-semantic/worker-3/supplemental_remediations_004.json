@@ -1,0 +1,69 @@
+[
+  {
+    "repair_id": "c1311p2-charge-level-pastoral-duty-and-incident-level-penal-response",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Batch001 and Supplemental004"
+  },
+  {
+    "repair_id": "c1315-revised-qualified-cross-axis-eligibility-and-c1317-same-proposal",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1315:p2@CIC:1315:whole:pascite_gregem_dei_2021",
+      "CIC:1315:p2i1@CIC:1315:whole:pascite_gregem_dei_2021",
+      "CIC:1315:p2i2@CIC:1315:whole:pascite_gregem_dei_2021",
+      "CIC:1315:p2i3@CIC:1315:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Batch001 and Supplemental004"
+  },
+  {
+    "repair_id": "c1315p3-1983-qualified-cross-axis-replacement",
+    "kind": "substantive_model",
+    "stable_ids": [
+      "CIC:1315:p3@1983-aas-85cd71a9fcf1"
+    ],
+    "verified": "Batch001 and Supplemental004"
+  },
+  {
+    "repair_id": "c1316-per-feasible-matter-care",
+    "kind": "substantive_model",
+    "stable_ids": [
+      "CIC:1316:main@1983-aas-85cd71a9fcf1",
+      "CIC:1316:main@CIC:1316:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Batch001 and Supplemental004"
+  },
+  {
+    "repair_id": "c1319p2-matching-precept-issuer-penalty-reference-review",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1319:p2@1983-aas-85cd71a9fcf1",
+      "CIC:1319:p2@CIC:1319:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Batch001 and Supplemental004"
+  },
+  {
+    "repair_id": "c1335-same-actual-case-censure-exception-review",
+    "kind": "combined",
+    "stable_ids": [
+      "CIC:1331:p2i2@1983-aas-85cd71a9fcf1",
+      "CIC:1331:p2i2@CIC:1331:whole:pascite_gregem_dei_2021",
+      "CIC:1332:main@1983-aas-85cd71a9fcf1",
+      "CIC:1332:p1@CIC:1332:whole:pascite_gregem_dei_2021",
+      "CIC:1332:p3@CIC:1332:whole:pascite_gregem_dei_2021"
+    ],
+    "verified": "Supplemental004"
+  },
+  {
+    "repair_id": "c1323i4-c1326i3-c1327-1983-official-printed-edition-corroboration",
+    "kind": "source_provenance",
+    "stable_ids": [
+      "CIC:1323:maini4@1983-aas-85cd71a9fcf1",
+      "CIC:1326:p1i3@1983-aas-85cd71a9fcf1",
+      "CIC:1327:main@1983-aas-85cd71a9fcf1"
+    ],
+    "verified": "Exact LEV 1983 scan page/hash/crop checks and inventory tests; coordinator independently visually confirmed"
+  }
+]

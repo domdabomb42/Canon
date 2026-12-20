@@ -1,11 +1,12 @@
 {
   "worker": 3,
-  "completed": 150,
+  "completed": 200,
   "assigned": 1248,
-  "next_id": "CIC:1333:p1i3@1983-aas-85cd71a9fcf1",
+  "next_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
   "verified_batches": [
     1,
     2,
-    3
+    3,
+    4
   ]
 }
