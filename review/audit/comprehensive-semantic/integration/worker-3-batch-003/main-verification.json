@@ -1,0 +1,142 @@
+{
+  "worker_commit": "98fbd33d9e491d133fd347afcb1ace39ce76173b",
+  "books": [
+    6
+  ],
+  "steps": [
+    {
+      "name": "lake-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log_sha256": "58feba2c95c25c4202cb12e69f29405f8cda6677985e0a060b7dc043289c50b5",
+      "finished_utc": "2026-12-20T16:08:07.724964+00:00"
+    },
+    {
+      "name": "proof-audit",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/audit.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "232cff66bd33306b336583a2bc26e4b2b50fd07c570a171b3ea44e4ef1862d8b",
+      "finished_utc": "2026-12-20T16:09:05.819567+00:00"
+    },
+    {
+      "name": "regression-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-3/Batch001.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T16:09:10.874563+00:00"
+    },
+    {
+      "name": "regression-02",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-3/Batch002.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "81ef56bcbb19b57e539c4f0815a0c9b2a158c6c4862af3a5a8189dd5ec1d5588",
+      "finished_utc": "2026-12-20T16:09:15.950602+00:00"
+    },
+    {
+      "name": "regression-03",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-3/Batch003.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T16:09:21.393900+00:00"
+    },
+    {
+      "name": "historical-witnesses",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/book6_1983_witnesses.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c86d900b822a69c2e44d21c75d6e86bc23676dcdd897b004560e89072e9de2e0",
+      "finished_utc": "2026-12-20T16:09:22.077540+00:00"
+    },
+    {
+      "name": "book-6-coverage",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_book6_coverage.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "aa5de0ea4eba5ef5c61fb22ea0b64f630da46727f85b20a5638c8f9f67d3bf94",
+      "finished_utc": "2026-12-20T16:09:29.072813+00:00"
+    },
+    {
+      "name": "reconciliation",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/reconcile_stage4_witnesses.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T16:09:30.069639+00:00"
+    },
+    {
+      "name": "seven-book-assessment",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_seven_book_assessment.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T16:09:31.139171+00:00"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_source_parser.py",
+        "tests/test_stage4_book6_inventory.py",
+        "tests/test_stage4_book7_inventory.py",
+        "tests/test_stage4_declaration_provenance.py",
+        "tests/test_stage4_reconciliation.py",
+        "tests/test_stage4_source_omission_cases.py",
+        "tests/test_stage5_applicability_review.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "cd8524945f93bb2bc61dbfd99ee3545ef3b9ea4ed36c3980e27be1c061ab5641",
+      "finished_utc": "2026-12-20T16:10:07.466287+00:00"
+    }
+  ],
+  "passed": true
+}
