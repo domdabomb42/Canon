@@ -728,6 +728,32 @@
         "end": 497,
         "clause_text_sha256": "b63c1d2defa163d7abe9412784d7a345d9b1c544ca808992265cfb5a4a9a6acb"
       }
+    },
+    {
+      "id": "WEB-724-P2",
+      "canon": "724",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "divines et humanis pari gressu instituantur de",
+      "editorial_reading": "divinis et humanis pari gressu instituantur; de",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 133, PDF page index 163",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports both the adjective correction and sentence punctuation, and the pinned English corroborates simultaneous formation in divine and human matters. The PDF does not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation.",
+      "controlling_witness_latin_text": "Sodales in rebus divinis et humanis pari gressu instituantur; de continua vero eorum spirituali formatione seriam habeant curam instituti Moderatores.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 163,
+        "page_text_sha256": "398cbcfa40d55831255de3178775bbfee39ed1078f4625665517cbbb55b7beb7",
+        "start": 1988,
+        "end": 2138,
+        "clause_text_sha256": "4804c9555226afb502a398863bdd0daa4bfd508566833c04a2189f209549ff0c"
+      }
     }
   ],
   "official_errata_witnesses": [

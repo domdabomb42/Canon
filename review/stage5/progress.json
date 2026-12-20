@@ -101936,23 +101936,40 @@
           "provision": "p2",
           "stable_id": "CIC:724:p2@archive-be259afe3e25",
           "source": {
-            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
-            "latin_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
-            "source_text_sha256": "6aaa2340ba4e4d322b26f1a128446fc2b92f7375c4ee31fdd399eff38383eaba",
+            "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+            "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+            "source_text_sha256": "4804c9555226afb502a398863bdd0daa4bfd508566833c04a2189f209549ff0c",
             "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann710-730_en.html",
             "english_sha256": "d88c35aca419143b7e0f41ded7a2798160c30c10cd4f5ba7b73cafa7872d5aae",
             "english_text_sha256": "19514e6a8ee9241264314b482bcde3cddfdeb4085bfb7f11d6895c2fea7b4f2e",
             "version_track": "pinned_archive_page_witness"
           },
-          "source_witness_status": "exact_clause_span_and_hash_verified",
+          "source_witness_status": "exact_clause_span_verified_in_locked_pdf",
+          "editorial_source_correction": {
+            "correction_id": "WEB-724-P2",
+            "raw_web_provenance": {
+              "raw_web_witness": {
+                "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+                "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+                "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+                "coordinate": "normalized_page_text",
+                "start": 223041,
+                "end": 223190,
+                "clause_text_sha256": "6aaa2340ba4e4d322b26f1a128446fc2b92f7375c4ee31fdd399eff38383eaba",
+                "containing_canon_span": {
+                  "start": 222925,
+                  "end": 223191
+                }
+              },
+              "raw_web_latin_sha256": "6aaa2340ba4e4d322b26f1a128446fc2b92f7375c4ee31fdd399eff38383eaba"
+            },
+            "source_anomaly": null,
+            "independent_transcription_review_pending": true
+          },
           "source_span": {
-            "coordinate": "normalized_page_text",
-            "start": 223041,
-            "end": 223190,
-            "containing_canon_span": {
-              "start": 222925,
-              "end": 223191
-            }
+            "coordinate": "normalized_pdf_page_text",
+            "start": 1988,
+            "end": 2138
           },
           "translation_span": {
             "coordinate": "normalized_page_text",
@@ -101964,7 +101981,7 @@
             }
           },
           "legislative_version": null,
-          "latin_excerpt_sha256": "6aaa2340ba4e4d322b26f1a128446fc2b92f7375c4ee31fdd399eff38383eaba",
+          "latin_excerpt_sha256": "4804c9555226afb502a398863bdd0daa4bfd508566833c04a2189f209549ff0c",
           "latin_text_present": true,
           "english_witness_text_present": true,
           "english_text_present": true,
@@ -101987,7 +102004,9 @@
           "fully_integrated": false,
           "unresolved_applicability": [
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
           ]
         }
       ],
@@ -101998,6 +102017,8 @@
       "unresolved_applicability": [
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending",
         "temporal_requires_case_review"
       ],
       "individually_assessed": true

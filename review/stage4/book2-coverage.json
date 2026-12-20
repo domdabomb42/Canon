@@ -52980,7 +52980,20 @@
       "proved_theorem_declarations": [
         "canon724p2_institute_moderators_provide_integral_continuing_formation"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-724-P2",
+      "controlling_latin_text": "Sodales in rebus divinis et humanis pari gressu instituantur; de continua vero eorum spirituali formatione seriam habeant curam instituti Moderatores.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 163,
+        "page_text_sha256": "398cbcfa40d55831255de3178775bbfee39ed1078f4625665517cbbb55b7beb7",
+        "start": 1988,
+        "end": 2138,
+        "clause_text_sha256": "4804c9555226afb502a398863bdd0daa4bfd508566833c04a2189f209549ff0c"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:725:main@archive-be259afe3e25",
