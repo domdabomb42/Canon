@@ -51,9 +51,10 @@ example (c : OriginalSuspensionGovernanceValidityCaseByCanon1333p2)
     (cleric : c.targetIsCleric)
     (sourceCase : SuspensionValidityRestrictionCaseByCanon1333p2 c.facts)
     (sentence : c.facts.decisionKind = .condemnatorySentence ∨
-      c.facts.decisionKind = .declaratorySentence) :
+      c.facts.decisionKind = .declaratorySentence)
+    (thisPenalty : c.decisionImposesOrDeclaresThisSuspension) :
     OriginalCannotValidlyPlaceGovernanceActByCanon1333p2 c :=
-  canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence c cleric sourceCase sentence
+  canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence c cleric sourceCase sentence thisPenalty
 example (c : OriginalSuspensionGovernanceValidityCaseByCanon1333p2)
     (decree : c.facts.decisionKind = .declaratoryDecree) :
     ¬ OriginalCannotValidlyPlaceGovernanceActByCanon1333p2 c :=

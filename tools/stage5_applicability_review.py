@@ -301,6 +301,33 @@ def source_ref(row: dict, roster: dict) -> dict:
     }
 
 
+def translation_metadata(row: dict) -> dict:
+    """Preserve an exact Stage 4 translation witness without promoting it to law."""
+    witness = row.get("translation_witness")
+    span = None
+    if isinstance(witness, dict):
+        span = {key: witness[key] for key in
+                ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
+                if key in witness}
+        for key in ("source_id", "source_url", "source_sha256", "text_sha256", "language_status"):
+            if key in witness:
+                span[key] = witness[key]
+    result = {"translation_span": span}
+    discrepancy = row.get("translation_semantic_discrepancy")
+    if discrepancy:
+        result["translation_semantic_discrepancy"] = discrepancy
+    return result
+
+
+def sync_translation_metadata(provision: dict, row: dict) -> dict:
+    """Refresh only translation provenance from the exact Stage 4 identity."""
+    updated = dict(provision)
+    updated.update(translation_metadata(row))
+    if "translation_semantic_discrepancy" not in translation_metadata(row):
+        updated.pop("translation_semantic_discrepancy", None)
+    return updated
+
+
 @lru_cache(maxsize=1)
 def edition_registry_data() -> dict:
     return load(EDITION_REGISTRY)
@@ -425,8 +452,7 @@ def exact_historical_pdf_witness(row: dict, latin: str) -> tuple[dict | None, st
                     provenance.get("replacement_from") != old or
                     provenance.get("replacement_to") != new or
                     any(provenance.get(key) != value for key, value in corroboration.items()) or
-                    provenance.get("original_print_verified") is not False or
-                    provenance.get("independent_review_pending") is not True):
+                    provenance.get("original_print_verified") is not False):
                 return None, "historical_pdf_editorial_correction_provenance_mismatch"
         expected = expected.replace(old, new)
     expected_hash = hashlib.sha256(expected.encode("utf-8")).hexdigest()
@@ -893,7 +919,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("source_witness_conflict_review_pending")
     if witness and witness.get("coordinate") == "official_erratum_composite":
         issues.append("official_erratum_applicability_review_pending")
-    if witness and witness.get("editorial_correction"):
+    if (witness and witness.get("editorial_correction") and
+            witness["editorial_correction"].get("independent_review_pending") is True):
         issues.append("source_transcription_review_pending")
         issues.append("source_witness_conflict_review_pending")
     erratum = row.get("official_erratum_witness")
@@ -955,7 +982,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
-        **({"translation_semantic_discrepancy": translation_discrepancy} if translation_discrepancy else {}),
+        **translation_metadata(row),
         **({"official_erratum_witness": erratum, "official_erratum_span_verified": erratum_verified}
            if erratum else {}),
         **({"registered_alternate_extraction": source_anomaly,
@@ -972,10 +999,6 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "source_span": ({key: witness[key] for key in
             ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule", "replacement_from", "replacement_to")
             if key in witness} if has_exact_source_coordinates(witness) else None),
-        "translation_span": ({key: row["translation_witness"][key] for key in
-            ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
-            if key in row["translation_witness"]}
-            if row.get("translation_witness") else None),
         "legislative_version": row.get("source_version"),
         "latin_excerpt_sha256": hashlib.sha256(latin.encode()).hexdigest() if latin else None,
         "latin_text_present": bool(latin),
@@ -1280,6 +1303,10 @@ def main() -> None:
                     raise SystemExit(f"Stage 5 identity absent from Stage 4: {stable}")
                 seen.add(stable)
                 row = central[stable]
+                translation_provenance = sync_translation_metadata(provision, row)
+                provision.update(translation_provenance)
+                if "translation_semantic_discrepancy" not in translation_provenance:
+                    provision.pop("translation_semantic_discrepancy", None)
                 if "@1983-aas-" in stable and record["book"] == 6:
                     new_source = source_ref(row, roster[record["canon"] - 1])
                     new_text_hash = hashlib.sha256(row["latin_text"].encode()).hexdigest()
@@ -1300,13 +1327,18 @@ def main() -> None:
                                       "historical_editorial_source_correction"):
                             if field in reassessed:
                                 provision[field] = reassessed[field]
-                        provision["unresolved_applicability"] = sorted(set(
-                            provision.get("unresolved_applicability", []) + reassessed["unresolved_applicability"]))
+                        residual = set(provision.get("unresolved_applicability", []))
+                        correction = row["source_witness"]["editorial_correction"]
+                        if correction.get("independent_review_pending") is False:
+                            residual -= {"source_transcription_review_pending",
+                                         "source_witness_conflict_review_pending"}
+                        provision["unresolved_applicability"] = sorted(
+                            residual | set(reassessed["unresolved_applicability"]))
                         historical_editorial_corrections.append({
                             "stable_id": stable,
                             "source_witness_status": reassessed["source_witness_status"],
                             "editorial_correction": (row["source_witness"]["editorial_correction"]),
-                            "independent_review_pending": True,
+                            "independent_review_pending": correction.get("independent_review_pending") is True,
                         })
                 status = row.get("mathematical_formalization")
                 provision["stage4_module"] = row.get("lean_module")

@@ -38,6 +38,7 @@ Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amend
 - official_erratum_applicability_review_pending: 7 provision witnesses
 - supplementary_authority_effective_scope_review_pending: 2 provision witnesses
 - english_page_contains_latin_not_english_translation: 1 provision witnesses
+- exact_latin_clause_witness_missing: 1 provision witnesses
 
 ## Book IV and VII Step 5 revisit
 

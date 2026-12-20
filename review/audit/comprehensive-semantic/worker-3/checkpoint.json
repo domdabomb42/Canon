@@ -1,12 +1,13 @@
 {
   "worker": 3,
-  "completed": 227,
+  "completed": 250,
   "assigned": 1248,
-  "next_id": "CIC:1342:p2@1983-aas-85cd71a9fcf1",
+  "next_id": "CIC:1348:main@1983-aas-85cd71a9fcf1",
   "verified_batches": [
     1,
     2,
     3,
-    4
+    4,
+    5
   ]
 }

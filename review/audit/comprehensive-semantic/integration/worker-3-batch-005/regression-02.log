@@ -1,0 +1,12 @@
+review/audit/comprehensive-semantic/worker-3/Batch004.lean:102:5: warning: Variable name `specifiedGround` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _specifiedGround
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+review/audit/comprehensive-semantic/worker-3/Batch004.lean:115:5: warning: Variable name `specifiedGround` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _specifiedGround
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

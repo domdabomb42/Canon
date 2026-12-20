@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage5_applicability_review import (BOUNDARIES, assess_clause, book_of,
-    registered_version_rows, source_ref)
+    registered_version_rows, source_ref, sync_translation_metadata)
 
 
 class Stage5ApplicabilityReviewTests(unittest.TestCase):
@@ -376,6 +376,34 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertIn("translation_semantic_discrepancy_requires_review", reviewed["unresolved_applicability"])
         self.assertFalse(reviewed["fully_integrated"])
 
+    def test_stage4_translation_spans_sync_exact_slices_and_version_scope(self):
+        coverage = json.loads((ROOT / "review/stage4/book6-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        revised = next(row for row in coverage if row.get("stable_id") ==
+                       "CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021")
+        stale = {"translation_span": {}, "fully_integrated": False}
+        synced = sync_translation_metadata(stale, revised)
+        span = synced["translation_span"]
+        self.assertEqual(span["source_id"], "pascite_2021_en")
+        self.assertEqual(span["source_url"],
+                         "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf")
+        self.assertEqual(span["source_sha256"],
+                         "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583")
+        self.assertEqual(span["text_sha256"], revised["translation_witness"]["text_sha256"])
+        self.assertEqual([(s["paragraph_index"], s["start"], s["end"], s["text_sha256"])
+                          for s in span["slices"]], [
+            (8, 2572, 2753, "edb32f9253c55b6a0946ad6f06df70323ba0410d1b6eed8ec3e0594c55b5b6cb"),
+            (9, 0, 133, "785c572125ff21c321e2b96196c5201d1ec3a01ef0a4deba3bbe0f865786cd7e"),
+        ])
+        self.assertEqual(synced["translation_semantic_discrepancy"],
+                         revised["translation_semantic_discrepancy"])
+        original = next(row for row in coverage if row.get("stable_id") ==
+                        "CIC:1342:p3@1983-aas-85cd71a9fcf1")
+        boundary = sync_translation_metadata({**stale, "translation_semantic_discrepancy": {"stale": True}},
+                                             original)
+        self.assertIsNone(boundary["translation_span"])
+        self.assertNotIn("translation_semantic_discrepancy", boundary)
+
     def test_official_aas_errata_are_bound_to_exact_provision_sources(self):
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
         expected = [
@@ -447,8 +475,10 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 reviewed = assess_clause(original, roster[canon - 1], 6)
                 self.assertEqual(reviewed["source_witness_status"], "editorially_normalized_clause_derived_from_locked_pdf_ocr")
                 self.assertEqual(reviewed["historical_editorial_source_correction"], editorial)
-                self.assertIn("source_transcription_review_pending", reviewed["unresolved_applicability"])
-                self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                self.assertEqual("source_transcription_review_pending" in reviewed["unresolved_applicability"],
+                                 editorial["independent_review_pending"])
+                self.assertEqual("source_witness_conflict_review_pending" in reviewed["unresolved_applicability"],
+                                 editorial["independent_review_pending"])
                 self.assertFalse(reviewed["fully_integrated"])
                 wrong = {**original, "source_witness": {**original["source_witness"],
                          "editorial_correction": {**editorial, "replacement_to": "unverified"}}}

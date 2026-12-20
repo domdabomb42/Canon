@@ -1963,14 +1963,14 @@ structure IntegratedPenalAssessment where
 
 def ValidPenalJudgment (c : IntegratedPenalAssessment) : Prop :=
   c.procedureValid = true ∧ c.evidenceSufficient = true ∧
-    PunishableByCanon1321p2 c.bookVIOffense ∧ c.actualDecisionRecorded = true
+    AdjudicativePunishmentScreenByCanon1321p2 c.bookVIOffense ∧ c.actualDecisionRecorded = true
 
 theorem valid_penal_judgment_requires_book_vi_liability
     (c : IntegratedPenalAssessment) (h : ValidPenalJudgment c) :
-    PunishableByCanon1321p2 c.bookVIOffense := h.2.2.1
+    AdjudicativePunishmentScreenByCanon1321p2 c.bookVIOffense := h.2.2.1
 
 theorem penal_procedure_alone_cannot_create_book_vi_liability
-    (offense : OffenseAssessment) (notLiable : ¬ PunishableByCanon1321p2 offense) :
+    (offense : OffenseAssessment) (notLiable : ¬ AdjudicativePunishmentScreenByCanon1321p2 offense) :
     ∃ c : IntegratedPenalAssessment, c.procedureValid = true ∧
       ¬ ValidPenalJudgment c := by
   refine ⟨⟨offense, true, true, true⟩, rfl, ?_⟩

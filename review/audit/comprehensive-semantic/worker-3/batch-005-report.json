@@ -1,0 +1,133 @@
+{
+  "worker": 3,
+  "batch": 5,
+  "count": 50,
+  "first_id": "CIC:1337:p2@CIC:1337:whole:pascite_gregem_dei_2021",
+  "last_id": "CIC:1347:p2@CIC:1347:whole:pascite_gregem_dei_2021",
+  "initial_severity": {
+    "MAJOR": 50
+  },
+  "final_severity": {
+    "PASS": 49,
+    "UNRESOLVED": 1
+  },
+  "corrected_witnesses": 50,
+  "corrected_witness_primary_repair_kinds": {
+    "combined": 50
+  },
+  "repair_group_count": 45,
+  "new_repair_group_count": 44,
+  "repair_kinds": {
+    "c1337p2-same-location-consent-and-extradiocesan-designated-house": "combined",
+    "c1337p2-2021-bilingual-extraction-spaces": "source_provenance",
+    "c1338p1-1983-positive-outside-authority-exclusion-no-permission-converse": "combined",
+    "c1338p1-2021-listed-penalties-exclusion-no-permission-converse": "combined",
+    "c1338p1-2021-bilingual-extraction-spaces": "source_provenance",
+    "c1338p2-exact-order-prohibition-forms-and-deprivation-exclusions": "combined",
+    "c1338p3-1983-exact-referral-to-reviewed-c1335": "combined",
+    "c1338p3-2021-exact-p3-referral-to-reviewed-c1335p2": "combined",
+    "c1338p4-listed-prohibition-or-same-penalty-constitution-catalogue": "combined",
+    "c1338p5-nullity-exclusion-only-referenced-prohibitions": "combined",
+    "c1339p1-ordinary-actor-and-identified-investigated-suspicion": "combined",
+    "c1339p2-ordinary-correction-causal-subject-and-dual-adaptation": "combined",
+    "c1339p3-actual-remedy-record-duty-and-same-document-retention": "combined",
+    "c1339p4-mandatory-escalation-and-actual-precise-precept-fulfilment": "combined",
+    "c1339p5-gravity-based-vigilance-duty-and-identical-decree-measure": "combined",
+    "c1340p1-external-forum-work-actually-to-perform-overlapping-categories": "combined",
+    "c1340p2-direct-occult-transgression-public-penance-bar": "combined",
+    "c1340p3-ordinary-discretion-prudent-choice-and-no-actual-exercise": "combined",
+    "c1341-1983-only-when-ordinary-finding-of-joint-pastoral-insufficiency": "combined",
+    "c1341-2021-collective-end-insufficiency-duty-and-distinct-warning": "combined",
+    "c1342p1-1983-distinct-local-decree-routes-versus-procedure-gates": "combined",
+    "c1342p1-2021-decree-route-and-identified-c1720-c1608-review": "combined",
+    "c1342p1-2021-english-extraction-spaces": "source_provenance",
+    "c1342p2-exact-penalty-duration-own-instrument-direct-exclusion": "combined",
+    "c1342p3-matched-rule-and-decision-transfer-two-qualified-exceptions": "combined",
+    "c1342p3-1983-corroborated-editorial-alitfer-aliter": "source_provenance",
+    "c1342p3-2021-latin-precept-english-decree-scope-metadata": "source_provenance",
+    "c1343-1983-exact-penalty-choice-grant-and-case-specific-adjustment": "combined",
+    "c1343-2021-decision-duty-criteria-and-matched-c1326-conversion": "combined",
+    "c1343-2021-latin-contiguous-extraction-spaces": "source_provenance",
+    "c1344-main-judge-option-specific-conscience-prudence-and-mandatory-wording": "combined",
+    "c1344i1-1983-compared-future-opportunity-and-greater-evils": "combined",
+    "c1344i1-2021-future-opportunity-and-reviewed-urgent-exception": "combined",
+    "c1344i2-identified-reform-repair-or-sufficient-civil-punishment": "combined",
+    "c1344i2-2021-linked-reform-and-any-harm-repair-or-civil-ground": "combined",
+    "c1344i3-identified-expiatory-suspension-relapse-window-prior-prescription": "combined",
+    "c1345-1983-actual-source-ground-and-same-offender-reform-finding": "combined",
+    "c1345-2021-source-grounds-actual-case-n4-safeguard-joint-repair-duty": "combined",
+    "c1346-1983-actual-multiple-offense-ferendae-accumulation-and-equitable-discretion": "combined",
+    "c1346p1-2021-ordinary-per-actual-delict-distinct-allocation": "combined",
+    "c1346p2-2021-equitable-moderation-and-optional-same-offender-vigilance": "combined",
+    "c1347p1-same-offender-purpose-and-time-validity-requirement": "combined",
+    "c1347p1-2021-qualified-penal-precept-warning-witness": "substantive_model",
+    "c1347p2-same-delict-repentance-and-adequate-scandal-harm-repair": "combined",
+    "c1347p2-2021-english-extraction-space": "source_provenance"
+  },
+  "repair_group_kinds": {
+    "combined": 37,
+    "source_provenance": 7,
+    "substantive_model": 1
+  },
+  "supplemental_remediations": [
+    {
+      "repair_id": "c1333p2-effective-decision-event-c54-c1614",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1333:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1333:p2@CIC:1333:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Supplemental005, Batch004, Batch005 and affected module build"
+    },
+    {
+      "repair_id": "c1321-both-versions-substantive-fault-and-adjudicative-proof-separation",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "Supplemental005, Batch001, Batch005, 111 affected build jobs and 35 targeted pytest"
+    }
+  ],
+  "supplemental_interpretive_evidence_file": "supplemental_interpretive_evidence_005.jsonl",
+  "triage_provisions": 53,
+  "triage_issues": {
+    "CATEGORY_3:resolved": 32,
+    "CATEGORY_2:resolved": 8,
+    "CATEGORY_1:open": 16
+  },
+  "triage_coordinator_status": "For Batch005: two Category 2 source/translation findings resolved and independently verified; one Category 3 semantic verification gap resolved; one narrow Category 1 c1345 interaction accepted as unresolved uncertainty. No primary grade changed. Other worker triage remains independently reviewable.",
+  "builds": [
+    "lake build CanonLaw.Stage4.PenalLaw CanonLaw.BookVII.ProceduralRules CanonLaw.BookVII.Parallel.Agent2Supplement (113 jobs) passed"
+  ],
+  "regression": "Individual Batch005 compile checkpoints, all cumulative Batch001?005, Supplemental004/005 fixtures recompiled successfully.",
+  "inventory_regeneration": "python tools/book6_1983_witnesses.py; python tools/stage4_book6_coverage.py. 201 historical and 261 revised versioned source witnesses. All 462 structurally mapped, 7 revised Latin alternate collations, 5 revised English alternate extractions, 4 historical editorial readings corroborated by separate LEV 1983 edition. AAS physical original printing unverified. Structural mapping completeness alone does not establish canonical correctness.",
+  "pytest": [
+    {
+      "command": "python -m pytest -q tests/test_stage4_book6_inventory.py tests/test_stage4_source_omission_cases.py tests/test_stage4_book7_inventory.py",
+      "passed": 38
+    }
+  ],
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 5,
+    "count": 50,
+    "modules": [
+      "CanonLaw/BookVII/Parallel/Agent2Supplement.lean",
+      "CanonLaw/BookVII/ProceduralRules.lean",
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 2732,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 6066.143863,
+  "provisions_per_hour_observed": 29.07942903826249,
+  "remaining_hours_at_observed_rate": 34.31979351062358,
+  "limitations": "The batch retains one independently accepted Category 1 canonical interpretation uncertainty. The c1342 original physical AAS print remains unverified, while the normalized reading is corroborated by an exact separate 1983 LEV print and official Latin witness. No law-in-force certification or complete independent 390-item audit is claimed."
+}

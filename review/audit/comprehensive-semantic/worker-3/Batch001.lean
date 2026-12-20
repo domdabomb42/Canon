@@ -443,13 +443,13 @@ example (c : ReligiousPenalCompetenceByCanon1320)
     ¬ LocalOrdinaryMayImposePenaltyByCanon1320 c :=
   canon1320_no_subjection_no_local_ordinary_penal_competence c notSubject
 
--- c.1321 §1 (1983): no proof/grave imputability blocks the modeled local gate.
+-- c.1321 §1 (1983): proof blocks adjudication; absent grave imputability blocks substantive threshold.
 example (c : OffenseAssessment) (noProof : ¬ c.evidenceEstablishesExternalViolation) :
-    ¬ PunishableByOriginalCanon1321p1 c := by
+    ¬ AdjudicativePunishmentScreenByOriginalCanon1321p1 c := by
   intro h
-  exact noProof h.1.2.2
-example (c : OffenseAssessment) (noGrave : ¬ c.graveImputabilityEstablished) :
-    ¬ PunishableByOriginalCanon1321p1 c := by
+  exact noProof h.2
+example (c : OffenseAssessment) (noGrave : ¬ c.gravelyImputable) :
+    ¬ SubstantivePunishmentThresholdByOriginalCanon1321p1 c := by
   intro h
   exact noGrave h.2.1
 
@@ -467,13 +467,13 @@ example : BoundByOriginalCanon1321p2 ⟨true, false, true, true⟩ := by
 example : ¬ BoundByOriginalCanon1321p2 ⟨false, true, false, false⟩ := by
   simp [BoundByOriginalCanon1321p2, BoundByPenaltyByCanon1321p3]
 
--- c.1321 §2 (2021): external violation alone cannot establish local threshold.
+-- c.1321 §2 (2021): distinct adjudicative proof and substantive grave imputability.
 example (c : OffenseAssessment) (noProof : ¬ c.evidenceEstablishesExternalViolation) :
-    ¬ PunishableByCanon1321p2 c := by
+    ¬ AdjudicativePunishmentScreenByCanon1321p2 c := by
   intro h
-  exact noProof h.1.2.2
-example (c : OffenseAssessment) (noGrave : ¬ c.graveImputabilityEstablished) :
-    ¬ PunishableByCanon1321p2 c := by
+  exact noProof h.2
+example (c : OffenseAssessment) (noGrave : ¬ c.gravelyImputable) :
+    ¬ SubstantivePunishmentThresholdByCanon1321p2 c := by
   intro h
   exact noGrave h.2.1
 

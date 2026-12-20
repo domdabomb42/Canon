@@ -299,11 +299,12 @@ theorem canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty
     (p : CanonLaw.Stage4.PenalLaw.DecreePenaltyPrerequisitesByCanon1342)
     (canon1728Proceeding canon1342Proceeding : CanonLaw.Ontology.EventId)
     (sameProceeding : canon1728Proceeding = canon1342Proceeding)
+    (sameReviewProceeding : canon1342Proceeding = p.proceedingIdentity)
     (routeOK : selectedPenalRouteCompliesWithCanon1342 .extrajudicial p) :
-    canon1728Proceeding = canon1342Proceeding ∧
-      p.accusationAndEvidenceCommunicated = true ∧
-        p.defenseOpportunityProvided = true ∧ p.decreeIssuerHasMoralCertainty = true := by
-  exact ⟨sameProceeding, ⟨routeOK.2.1, routeOK.2.2.1, routeOK.2.2.2.1⟩⟩
+    canon1728Proceeding = p.proceedingIdentity ∧
+      CanonLaw.Stage4.PenalLaw.DecreeProcedureObservedByCanon1342p1 p ∧
+      p.decreeIssuerHasMoralCertainty = true := by
+  exact ⟨sameProceeding.trans sameReviewProceeding, routeOK.2.1, routeOK.2.2.1⟩
 
 theorem canon1728p1_nature_obstruction_blocks_residual_general_norm
     (title publicGood available : Bool) :

@@ -26,9 +26,6 @@ VISUALLY_CORRECTED_TEXT = {
     (1312, "p1"): (
         "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
         "I o", "1\u00b0"),
-    (1342, "p3"): (
-        "449fb27abee60d7fe3ca73a59343e244366ca1f3999e662ea6030f4b27aa4faf",
-        "alitfer", "aliter"),
     (1379, "main"): (
         "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
         "sacramen tum", "sacramentum"),
@@ -36,6 +33,10 @@ VISUALLY_CORRECTED_TEXT = {
 # OCR-retypeset AAS page 259 renders "maius"; independent historical
 # witnesses corroborate the editorial "malus". The original print is unverified.
 EDITORIALLY_NORMALIZED_TEXT = {
+    (1342, "p3"): (
+        "449fb27abee60d7fe3ca73a59343e244366ca1f3999e662ea6030f4b27aa4faf",
+        "alitfer", "aliter"),
+
     (1327, "main"): (
         "5f7adeb8d6da43d62839139352c2c58ea79b837d3067dc24c64cf940a325bb23",
         "atténuent", "attenuent"),
@@ -47,6 +48,7 @@ EDITORIALLY_NORMALIZED_TEXT = {
         "maius", "malus"),
 }
 EDITORIALLY_NORMALIZED_HASHES = {
+    (1342, "p3"): "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
     (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
     (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
@@ -76,6 +78,12 @@ LEV_PRINTED_EDITION = {
 }
 
 LEV_CLAUSE_PAGE_IMAGES = {
+    234: {
+        "printed_page": 234,
+        "leaf_number": 265,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n265.jpg",
+        "image_sha256": "324da25c57693175be62e41fd0a3fa0af9404bba158511475f4360ebdaf678f9",
+    },
     229: {
         "printed_page": 229,
         "leaf_number": 260,
@@ -93,6 +101,9 @@ LEV_CLAUSE_PAGE_IMAGES = {
 def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> dict:
     return {
         **LEV_PRINTED_EDITION,
+        # The coordinator independently checked the exact c. 1342 p. 3 page
+        # image. Other LEV correction witnesses still await that review.
+        "independent_review_pending": page != 234,
         "clause_page": {
             **LEV_CLAUSE_PAGE_IMAGES[page],
             "image_dimensions_px": [1500, 2300],
@@ -102,6 +113,20 @@ def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> d
     }
 
 EDITORIAL_CORROBORATION = {
+    (1342, "p3"): {
+        "correction_method": "corroborated_editorial_normalization",
+        "raw_observed_reading": "alitfer",
+        "normalized_reading": "aliter",
+        "printed_edition_corroboration": printed_edition_corroboration(234, [140, 495, 1380, 720], "aliter"),
+        "rendered_pdf_page_zero_based": 264,
+        "original_print_verified": False,
+        "independent_review_pending": False,
+        "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The pinned OCR-retypeset AAS PDF visibly reads alitfer, agreeing with extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 234 visibly reads aliter, independently collated by the coordinator from the exact image hash and crop recorded here. The revised authoritative Latin text also reads aliter. The normalized reading is independently corroborated; the original AAS physical print remains unverified, and the source distinction is preserved.",
+    },
     (1327, "main"): {
         "correction_method": "editorial_diacritic_normalization",
         "raw_observed_reading": "atténuent",
@@ -249,7 +274,6 @@ AGENT_VISUALLY_COLLATED = {
     (1341, "main"): "38332b5d4ae8a14ae5d4bb19171ebe5d4e832e408bf51351946279ebd9eca912",
     (1342, "p1"): "8d371734695ccda91b623988761579278d022715ea3f5316144dc10c2fdfe684",
     (1342, "p2"): "b42ed4fefd7987786d3f5e836d7c814c716c31911b9d13c82af6f6370d41171e",
-    (1342, "p3"): "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
     (1343, "main"): "eda3796ca122c2fdb15316c7849fad0619ca202265edda47969f945c998aaed1",
     (1344, "main"): "f82bec927a465706644a4e368d2ce0a797f0b4c181d4def4609321ea5b8de0d2",
     (1344, "maini1"): "48a3720ef47bb8ac2ef303fe6d4812c28f62fcab7589eeb8206dfbedc996b34d",
