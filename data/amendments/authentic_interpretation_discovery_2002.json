@@ -59,6 +59,20 @@
       "law_in_force_certified": false
     },
     {
+      "heading": "Cann. 346, § 1 e 402, § 1 ( cf. AAS, LXXXIII, 1991, 1093)",
+      "heading_sha256": "fdb9af2e969191777405800cd098dbcc4e96c2832962b4f3db19bb84d78ad53b",
+      "start": 6035,
+      "end": 6092,
+      "affected_cic_canons": [
+        346,
+        402
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS, LXXXIII, 1991, 1093",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
       "heading": "Cann. 434 e 452 (cf. AAS, LXXXI, 1989, 388)",
       "heading_sha256": "5e18786a15d14fe342afcfd291dd67ccb8d6e919ca0046ff917bfda733b3fc65",
       "start": 6746,
@@ -336,5 +350,415 @@
       "law_in_force_certified": false
     }
   ],
+  "current_dicastery_index": {
+    "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche.html",
+    "source_sha256": "64e19b452e1d94c7aa825d9dcf8c8230f89b59bdc9b440f2494b48ce8431a5d6",
+    "source_cache_path": "data/raw/instruments/dlt_authentic_interpretations_index.html",
+    "normalized_page_text_sha256": "57a077f87760aa7ad9c49970eddd62d0327a81609150b5327e37f7ae40d3d471",
+    "capture_date": "2026-12-20",
+    "interpretations": [
+      {
+        "heading": "Can. 87, §1",
+        "heading_sha256": "fbc21b90fd9dbf24efd1e453de452e6648343a7cd91660684a8fc74a700c44c6",
+        "start": 561,
+        "end": 572,
+        "affected_cic_canons": [
+          87
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 77 (1985) 771",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can-87par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 119, 1°",
+        "heading_sha256": "87856b7e785c79a0ee6c76aa67eeca9fdd5521b6ea8318e96d16f361ed6a5559",
+        "start": 591,
+        "end": 603,
+        "affected_cic_canons": [
+          119
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 82 (1990) 845",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can119-1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 127, §1",
+        "heading_sha256": "540e67874da4ff48d5cc41a4f42d651d7116c23efcd4eead4f9ded2664bf5311",
+        "start": 622,
+        "end": 634,
+        "affected_cic_canons": [
+          127
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 77 (1985) 771",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can127-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 230, §2",
+        "heading_sha256": "a5c200292908812630cd876f3f20b4000baa11aa5844d1bdd872f6479bd7297e",
+        "start": 653,
+        "end": 665,
+        "affected_cic_canons": [
+          230
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 86 (1994) 541-542",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can230-par2.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Cann. 346, §1 et 402, §1",
+        "heading_sha256": "9d103c51e8dde10bbc9d5c3b8f49d9423fa068af98863f0df9ce55cb822d32e7",
+        "start": 688,
+        "end": 712,
+        "affected_cic_canons": [
+          346,
+          402
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 83 (1991) 1093",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann-346-par1-et-402-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Cann. 434 et 452",
+        "heading_sha256": "f6766b83951faee6322bc73ac7f8792d4bb2889086bbd425a20a199cdd8c0ce4",
+        "start": 732,
+        "end": 748,
+        "affected_cic_canons": [
+          434,
+          452
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 81 (1989) 388",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann434-et-452.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 455, §1",
+        "heading_sha256": "a196cab01cf9f9d36304d36d812a894fce700ab66e14ee49d2cb21f1ff0acc54",
+        "start": 767,
+        "end": 779,
+        "affected_cic_canons": [
+          455
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 77 (1985) 771",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can455-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 502, §1",
+        "heading_sha256": "0f3a2eb2f3aed4dfe7ae5c312120a1daf8b17f642e5b941a18634d06e6bfaf98",
+        "start": 798,
+        "end": 810,
+        "affected_cic_canons": [
+          502
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 76 (1984) 746-747",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can502-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 509, §1",
+        "heading_sha256": "634d33b7eae59cdb633a82905ebbb70e8b8df9996050b6438df0d6864036925a",
+        "start": 833,
+        "end": 845,
+        "affected_cic_canons": [
+          509
+        ],
+        "assigned_worker": 1,
+        "aas_citation_as_indexed": "AAS 81 (1989) 991",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can509-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 684, §3",
+        "heading_sha256": "b9d129865f335aa7e5e4c8c4ab4b870c3758e6cc7d6726c1d1441f706fa6c5f5",
+        "start": 864,
+        "end": 876,
+        "affected_cic_canons": [
+          684
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 79 (1987) 1249",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can684-par3.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 700",
+        "heading_sha256": "fb3afd7e7532af002c42e0bd34ce7c3babe3e22ccdd96b39b39ba0b3b0f3420a",
+        "start": 896,
+        "end": 904,
+        "affected_cic_canons": [
+          700
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS, LXXVIII, 1986, 1323-1324",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can700.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Cann. 705-707",
+        "heading_sha256": "5102b8c96458ffc20643b39bdbd56618695d078e24c6f4405630be9ae3a522e8",
+        "start": 935,
+        "end": 948,
+        "affected_cic_canons": [
+          705,
+          706,
+          707
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS, LXXVIII, 1986, 1323-1324",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann705-707.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 767, §1",
+        "heading_sha256": "2a8ceed99713b8bc25a656d1b3481846f35112489a825813113734a2f2c1d18c",
+        "start": 979,
+        "end": 991,
+        "affected_cic_canons": [
+          767
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 79 (1987) 1249",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can767-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 830, §3",
+        "heading_sha256": "d5925096e149cdc0e6eb05767604571f1c6903217d05d57bc234b755f66c45d8",
+        "start": 1011,
+        "end": 1023,
+        "affected_cic_canons": [
+          830
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 79 (1987) 1249",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can830-par3.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 910, §2",
+        "heading_sha256": "ce88e6e7afe8443091c72687f0de168dd50a573225221f158e8e4936e2780730",
+        "start": 1043,
+        "end": 1055,
+        "affected_cic_canons": [
+          910
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 80 (1988) 1373",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can910-par2.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 917",
+        "heading_sha256": "207befde5e276c0a372690b6e0d173fe73465d713585f17e7c3367febe1181f9",
+        "start": 1075,
+        "end": 1083,
+        "affected_cic_canons": [
+          917
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 76 (1984) 746-747",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can917.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 951, §1",
+        "heading_sha256": "9aff31dc8b5c46b461d69233acd7dcc6983d74a5fb8fe92e5fa779da335fadbf",
+        "start": 1106,
+        "end": 1118,
+        "affected_cic_canons": [
+          951
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 79 (1987) 1132",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can951-par1.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 964, §2",
+        "heading_sha256": "e31a074d9a91e10bccc130763c1bb1f8100ef720ae758f19cf3797b67ea8e2a2",
+        "start": 1138,
+        "end": 1150,
+        "affected_cic_canons": [
+          964
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 90 (1998) 711",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can964-par2.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1103",
+        "heading_sha256": "b34338e7fd195fabbf70851c9669c49cd6c34878c366e16b233b661a1d4f3896",
+        "start": 1169,
+        "end": 1178,
+        "affected_cic_canons": [
+          1103
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 79 (1987) 1132",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1103.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1041 n. 4-5",
+        "heading_sha256": "7ff03ce32526ec0a01afdcfe4bc16723c5d4a8526ab208963737604fa2d44f8d",
+        "start": 1198,
+        "end": 1214,
+        "affected_cic_canons": [
+          1041
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 108 (2016) 707",
+        "entry_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/INTERPRETAZIONI%20AUTENTICHE/Interpretatio%20authentica%20ad%20can.%201041%2c%20nn.%204-5%20CIC.pdf",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1263",
+        "heading_sha256": "c6d056f7d1cdf4f38c1174618ee20d1840297a6902424881dc6d7cf7408d6f84",
+        "start": 1234,
+        "end": 1243,
+        "affected_cic_canons": [
+          1263
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 81 (1989) 991",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1263.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1367 CIC et 1442 CCEO",
+        "heading_sha256": "cb29fbb541811581960ef7bc867eb9d0b5a33cf8eca54609942f7af76735deab",
+        "start": 1262,
+        "end": 1288,
+        "affected_cic_canons": [
+          1367
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 91 (1999) 918",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1367-cic-et-1442-cceo.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1398",
+        "heading_sha256": "1c457f6009a2859c0ea5eebdf78cc69e1ea597677ffd79e4bce85a332a817549",
+        "start": 1307,
+        "end": 1316,
+        "affected_cic_canons": [
+          1398
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 80 (1988) 1818-1819",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1398.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Cann. 1522 et 1525",
+        "heading_sha256": "06fe5171409865879d4d5641b0179196b92e3773b1f75eca178ed0dfc1c695c3",
+        "start": 1341,
+        "end": 1359,
+        "affected_cic_canons": [
+          1522,
+          1525
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 78 (1986) 1324",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann1522-et-1525.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1673, 3°",
+        "heading_sha256": "3dcd50169d394d8483db04c495d79383292a0bbdced4b860b87ef0c4363f723e",
+        "start": 1379,
+        "end": 1392,
+        "affected_cic_canons": [
+          1673
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 78 (1986) 1323-1324",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1673-3.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1686",
+        "heading_sha256": "7d6ebdcb28fd72edac7afc59293273a84feab255225680b651d5405d51711e86",
+        "start": 1417,
+        "end": 1426,
+        "affected_cic_canons": [
+          1686
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 76 (1984) 746-747",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1686.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      },
+      {
+        "heading": "Can. 1737",
+        "heading_sha256": "dcb0d5f71778164b14cc0c9a6a8633e9e8e110352610c8e435a7a87549d90b38",
+        "start": 1449,
+        "end": 1458,
+        "affected_cic_canons": [
+          1737
+        ],
+        "assigned_worker": 3,
+        "aas_citation_as_indexed": "AAS 80 (1988) 1818",
+        "entry_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can1737.html",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      }
+    ],
+    "additional_since_2002_compilation": [
+      {
+        "heading": "Can. 1041 n. 4-5",
+        "heading_sha256": "7ff03ce32526ec0a01afdcfe4bc16723c5d4a8526ab208963737604fa2d44f8d",
+        "start": 1198,
+        "end": 1214,
+        "affected_cic_canons": [
+          1041
+        ],
+        "assigned_worker": 2,
+        "aas_citation_as_indexed": "AAS 108 (2016) 707",
+        "entry_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/INTERPRETAZIONI%20AUTENTICHE/Interpretatio%20authentica%20ad%20can.%201041%2c%20nn.%204-5%20CIC.pdf",
+        "status": "discovered_not_yet_individually_collated_or_applied",
+        "law_in_force_certified": false
+      }
+    ],
+    "scope": "Current Dicastery index as captured; each AAS response must still be individually collated",
+    "law_in_force_certified": false
+  },
   "legal_or_effective_date_conclusion": false
 }

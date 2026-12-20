@@ -18,8 +18,11 @@ URL = ("https://press.vatican.va/roman_curia/pontifical_councils/intrptxt/docume
        "rc_pc_intrptxt_doc_20020604_interpretationes-authenticae_lt.html")
 SOURCE_SHA256 = "1e7a0aaa2e36e4fc2bdfcb18032fcf09bac98269b9c75b3c2830ae2c0234264b"
 CACHE = ROOT / "data/raw/instruments/interpretationes_authenticae_compilation_2002.html"
+INDEX_URL = "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche.html"
+INDEX_SHA256 = "64e19b452e1d94c7aa825d9dcf8c8230f89b59bdc9b440f2494b48ce8431a5d6"
+INDEX_CACHE = ROOT / "data/raw/instruments/dlt_authentic_interpretations_index.html"
 OUTPUT = ROOT / "data/amendments/authentic_interpretation_discovery_2002.json"
-HEADING = re.compile(r"Can(?:n)?\.\s*[^()]{1,70}\(cf\. AAS,?\s*[^)]{1,80}\)")
+HEADING = re.compile(r"Can(?:n)?\.\s*[^()]{1,70}\(\s*cf\. AAS,?\s*[^)]{1,80}\)")
 
 
 def digest(value: str | bytes) -> str:
@@ -27,11 +30,12 @@ def digest(value: str | bytes) -> str:
 
 
 def cic_canons(heading: str) -> list[int]:
-    subject = heading.split("(cf.", 1)[0]
+    subject = re.split(r"\(\s*cf\.", heading, maxsplit=1)[0]
     if "CCEO" in subject:
         subject = subject.split("CCEO", 1)[0].split(" et ", 1)[0]
+    subject = re.sub(r"\u00a7\s*\d+", "", subject)
     numbers = [int(x) for x in re.findall(r"\d+", subject)]
-    if subject.startswith("Cann.") and " - " in subject:
+    if subject.startswith("Cann.") and re.search(r"\d+\s*-\s*\d+", subject):
         if len(numbers) != 2 or numbers[1] - numbers[0] > 20:
             raise ValueError(f"Unexpected canon range: {heading}")
         return list(range(numbers[0], numbers[1] + 1))
@@ -70,18 +74,74 @@ def main() -> None:
             "heading": match.group(), "heading_sha256": digest(match.group()),
             "start": match.start(), "end": match.end(),
             "affected_cic_canons": canons, "assigned_worker": workers[0],
-            "aas_citation_as_compiled": match.group().split("(cf. ", 1)[1].removesuffix(")"),
+            "aas_citation_as_compiled": re.search(r"\(\s*cf\.\s*(.*?)\)$", match.group()).group(1),
             "status": "discovered_not_yet_individually_collated_or_applied",
             "law_in_force_certified": False,
         })
-    if len(rows) != 25 or len({row["heading"] for row in rows}) != len(rows):
-        raise ValueError(f"Expected 25 unique direct interpretation headings; found {len(rows)}")
+    if len(rows) != 26 or len({row["heading"] for row in rows}) != len(rows):
+        raise ValueError(f"Expected 26 unique direct interpretation headings; found {len(rows)}")
+    if not INDEX_CACHE.is_file():
+        if not args.fetch:
+            raise SystemExit(f"Locked current-index bytes missing: {INDEX_CACHE}")
+        import requests
+        response = requests.get(INDEX_URL, timeout=45)
+        response.raise_for_status()
+        if digest(response.content) != INDEX_SHA256:
+            raise SystemExit("Dicastery current-index bytes changed; review before updating lock")
+        INDEX_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        INDEX_CACHE.write_bytes(response.content)
+    index_raw = INDEX_CACHE.read_bytes()
+    if digest(index_raw) != INDEX_SHA256:
+        raise SystemExit("Locked current authentic-interpretation index hash mismatch")
+    index_soup = BeautifulSoup(index_raw.decode("utf-8"), "html.parser")
+    index_page = " ".join(index_soup.get_text(" ", strip=True).split())
+    index_rows = []
+    for heading_tag in index_soup.find_all("h3"):
+        heading = " ".join(heading_tag.get_text(" ", strip=True).split())
+        if not re.match(r"^Can(?:n)?\.", heading):
+            continue
+        canons = cic_canons(heading)
+        workers = sorted({worker["worker"] for canon in canons for worker in assignment["workers"]
+                          if any(stable.startswith(f"CIC:{canon}:") for stable in worker["provision_ids"])})
+        if len(workers) != 1:
+            raise ValueError(f"Current index entry spans unexpected worker assignments: {heading}")
+        row_tag = heading_tag.find_parent("tr")
+        cells = row_tag.find_all("td") if row_tag else []
+        citation = " ".join(cells[2].get_text(" ", strip=True).split()) if len(cells) > 2 else ""
+        heading_start = index_page.find(heading)
+        if heading_start < 0:
+            raise ValueError(f"Current index heading absent from normalized full page: {heading}")
+        link = row_tag.find("a", href=True) if row_tag else None
+        index_rows.append({
+            "heading": heading, "heading_sha256": digest(heading),
+            "start": heading_start, "end": heading_start + len(heading),
+            "affected_cic_canons": canons, "assigned_worker": workers[0],
+            "aas_citation_as_indexed": citation,
+            "entry_url": link["href"] if link else None,
+            "status": "discovered_not_yet_individually_collated_or_applied",
+            "law_in_force_certified": False,
+        })
+    if len(index_rows) != 27 or len({row["heading"] for row in index_rows}) != len(index_rows):
+        raise ValueError(f"Expected 27 unique current-index headings; found {len(index_rows)}")
+    newer = [row for row in index_rows if 1041 in row["affected_cic_canons"]]
+    if len(newer) != 1 or newer[0]["aas_citation_as_indexed"] != "AAS 108 (2016) 707":
+        raise ValueError("Expected the current index's additional canon 1041 authentic interpretation")
     output = {
         "schema_version": 1, "source_url": URL, "source_sha256": SOURCE_SHA256,
         "source_cache_path": CACHE.relative_to(ROOT).as_posix(),
         "normalized_page_text_sha256": digest(page),
         "scope": "Direct AAS-cited headings in the official 2002 compilation; later interpretations require separate discovery",
         "interpretations": rows,
+        "current_dicastery_index": {
+            "source_url": INDEX_URL, "source_sha256": INDEX_SHA256,
+            "source_cache_path": INDEX_CACHE.relative_to(ROOT).as_posix(),
+            "normalized_page_text_sha256": digest(index_page),
+            "capture_date": "2026-12-20",
+            "interpretations": index_rows,
+            "additional_since_2002_compilation": newer,
+            "scope": "Current Dicastery index as captured; each AAS response must still be individually collated",
+            "law_in_force_certified": False,
+        },
         "legal_or_effective_date_conclusion": False,
     }
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

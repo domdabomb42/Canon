@@ -15261,27 +15261,59 @@
           "provision": "p1",
           "stable_id": "CIC:129:p1@reconciled",
           "source": {
-            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
-            "latin_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
-            "source_text_sha256": "c85cad2f8c8c9763ac5c7bfa1bd7ab6b85857a51c091ba528f5e167f6b5b18c7",
+            "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+            "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+            "source_text_sha256": "b63c1d2defa163d7abe9412784d7a345d9b1c544ca808992265cfb5a4a9a6acb",
             "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "reconciled_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "source_witness_status": "exact_clause_span_verified_in_locked_pdf",
+          "editorial_source_correction": {
+            "correction_id": "WEB-129-P1",
+            "raw_web_provenance": {
+              "inventory": "data/processed/reconciled-candidate-inventory.json",
+              "canon": "129",
+              "clause": "p1",
+              "latin_source_span": {
+                "start": 39801,
+                "end": 40104,
+                "coordinate": "normalized_page_text"
+              },
+              "english_source_span": {
+                "start": 167,
+                "end": 530,
+                "coordinate": "normalized_page_text"
+              },
+              "alignment_status": "unreviewed_same_id",
+              "english_language_status": "language_unverified"
+            },
+            "source_anomaly": {
+              "correction_id": "WEB-129-P1",
+              "archive_latin_text": "Potestatis regiminis, quae quidem ex divina institutione est in Ecclesia et etiam potestas iurisdictionis vocatur, ad normam praescriptorum iuris, habilis sunt qui ordine sacro sunt insigniti.",
+              "archive_observed": "habilis sunt",
+              "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+              "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+              "archive_latin_source_span": {
+                "start": 39801,
+                "end": 40104,
+                "coordinate": "normalized_page_text"
+              },
+              "archive_source_witness": null,
+              "editorial_reading": "habiles sunt",
+              "archive_text_retained": true
+            },
+            "independent_transcription_review_pending": true
+          },
           "source_span": {
-            "coordinate": "normalized_page_text",
-            "start": 39817,
-            "end": 40009,
-            "containing_canon_span": {
-              "start": 39801,
-              "end": 40104
-            }
+            "coordinate": "normalized_pdf_page_text",
+            "start": 305,
+            "end": 497
           },
           "translation_span": null,
           "legislative_version": null,
-          "latin_excerpt_sha256": "c85cad2f8c8c9763ac5c7bfa1bd7ab6b85857a51c091ba528f5e167f6b5b18c7",
+          "latin_excerpt_sha256": "b63c1d2defa163d7abe9412784d7a345d9b1c544ca808992265cfb5a4a9a6acb",
           "latin_text_present": true,
           "english_witness_text_present": true,
           "english_text_present": true,
@@ -15304,7 +15336,9 @@
           "fully_integrated": false,
           "unresolved_applicability": [
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
           ]
         },
         {
@@ -15365,7 +15399,9 @@
       "partial_provisions": 0,
       "unresolved_applicability": [
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
