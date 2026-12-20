@@ -726,46 +726,98 @@ example : Not (DefenseExemptionByCanon1323i5 ⟨true, false, true, false⟩) := 
 additional effects that require imposition or declaration. -/
 structure ExcommunicationDispositionByCanon1331 where
   mode : PenaltyMode
-  incurred : Prop
+  currentlyBoundByExcommunication : Prop
   imposed : Prop
   declared : Prop
 
 def ExcommunicatedByCanon1331p1 (c : ExcommunicationDispositionByCanon1331) : Prop :=
-  c.incurred
+  c.currentlyBoundByExcommunication
 
 def AdditionalEffectsByCanon1331p2 (c : ExcommunicationDispositionByCanon1331) : Prop :=
-  (c.mode = .ferendaeSententiae /\ c.imposed) \/
-    (c.mode = .lataeSententiae /\ c.declared)
+  ExcommunicatedByCanon1331p1 c ∧
+    ((c.mode = .ferendaeSententiae ∧ c.imposed) ∨
+      (c.mode = .lataeSententiae ∧ c.declared))
 
 theorem canon1331p2_additional_effects_require_imposition_or_declaration
     (c : ExcommunicationDispositionByCanon1331)
     (effects : AdditionalEffectsByCanon1331p2 c) :
-    (c.mode = .ferendaeSententiae /\ c.imposed) \/
-      (c.mode = .lataeSententiae /\ c.declared) := effects
+    (c.mode = .ferendaeSententiae ∧ c.imposed) ∨
+      (c.mode = .lataeSententiae ∧ c.declared) :=
+  effects.2
+
+theorem canon1331p2_2021_current_excommunication_and_paired_public_route
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c)
+    (route : (c.mode = .ferendaeSententiae ∧ c.imposed) ∨
+      (c.mode = .lataeSententiae ∧ c.declared)) :
+    AdditionalEffectsByCanon1331p2 c :=
+  ⟨bound, route⟩
+
+theorem canon1331p2_2021_no_current_excommunication_no_public_stage_effect
+    (c : ExcommunicationDispositionByCanon1331)
+    (notBound : ¬ ExcommunicatedByCanon1331p1 c) :
+    ¬ AdditionalEffectsByCanon1331p2 c := by
+  intro effects
+  exact notBound effects.1
 
 inductive ExcommunicationForbiddenActByCanon1331p1 : Type where
-  | celebrateSacraments
+  | celebrateEucharisticSacrifice
+  | celebrateOtherSacrament
   | receiveSacraments
-  | administerSacramentalsOrLiturgicalRites
-  | activeLiturgicalParticipation
-  | exerciseOfficeOrFunction
+  | administerSacramental
+  | celebrateOtherLiturgicalWorshipCeremony
+  | activeParticipationInPreviouslyListedCelebration
+  | exerciseEcclesiasticalOffice
+  | exerciseEcclesiasticalDuty
+  | exerciseEcclesiasticalMinistry
+  | exerciseEcclesiasticalFunction
   | performGovernanceAct
   deriving DecidableEq, Repr
 
+def ProhibitedActByCanon1331p1
+    (c : ExcommunicationDispositionByCanon1331) (_act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
+  ExcommunicatedByCanon1331p1 c
+
+structure GovernanceActCaseByCanon1331p2i2 where
+  disposition : ExcommunicationDispositionByCanon1331
+  actAtIssue : ExcommunicationForbiddenActByCanon1331p1
+  actAtIssueWasPerformed : Prop
+  actAtIssueIllicitUnderRevisedP1Item6 : Prop
+
 def GovernanceActInvalidByCanon1331p2i2
-    (c : ExcommunicationDispositionByCanon1331)
-    (act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
-  AdditionalEffectsByCanon1331p2 c /\
-    act = .performGovernanceAct
+    (c : GovernanceActCaseByCanon1331p2i2) : Prop :=
+  AdditionalEffectsByCanon1331p2 c.disposition ∧ c.actAtIssue = .performGovernanceAct ∧
+    c.actAtIssueWasPerformed ∧ c.actAtIssueIllicitUnderRevisedP1Item6
 
 theorem canon1331p2i2_governance_invalidity_requires_public_stage_and_governance_act
-    (c : ExcommunicationDispositionByCanon1331) (a : ExcommunicationForbiddenActByCanon1331p1)
-    (h : GovernanceActInvalidByCanon1331p2i2 c a) :
-    AdditionalEffectsByCanon1331p2 c /\ a = .performGovernanceAct := h
+    (c : GovernanceActCaseByCanon1331p2i2)
+    (h : GovernanceActInvalidByCanon1331p2i2 c) :
+    AdditionalEffectsByCanon1331p2 c.disposition ∧ c.actAtIssue = .performGovernanceAct :=
+  ⟨h.1, h.2.1⟩
+
+theorem canon1331p2i2_2021_actual_illicit_governance_act_invalid_under_public_stage
+    (c : GovernanceActCaseByCanon1331p2i2)
+    (stage : AdditionalEffectsByCanon1331p2 c.disposition)
+    (governance : c.actAtIssue = .performGovernanceAct)
+    (performed : c.actAtIssueWasPerformed)
+    (illicit : c.actAtIssueIllicitUnderRevisedP1Item6) :
+    GovernanceActInvalidByCanon1331p2i2 c :=
+  ⟨stage, governance, performed, illicit⟩
+
+theorem canon1331p2i2_2021_missing_actual_illicit_act_blocks_this_invalidity_ground
+    (c : GovernanceActCaseByCanon1331p2i2)
+    (missing : c.actAtIssue ≠ .performGovernanceAct ∨
+      ¬ c.actAtIssueWasPerformed ∨ ¬ c.actAtIssueIllicitUnderRevisedP1Item6) :
+    ¬ GovernanceActInvalidByCanon1331p2i2 c := by
+  intro invalid
+  rcases missing with otherAct | notPerformed | notIllicit
+  · exact otherAct invalid.2.1
+  · exact notPerformed invalid.2.2.1
+  · exact notIllicit invalid.2.2.2
 
 def UnannouncedLataeExcommunication : ExcommunicationDispositionByCanon1331 where
   mode := .lataeSententiae
-  incurred := True
+  currentlyBoundByExcommunication := True
   imposed := False
   declared := False
 
@@ -778,60 +830,147 @@ theorem canon1331_undeclared_automatic_excommunication_has_no_additional_effects
     simp [AdditionalEffectsByCanon1331p2, UnannouncedLataeExcommunication] at h
 
 theorem canon1331p2i2_undeclared_latae_does_not_trigger_invalidity
-    (a : ExcommunicationForbiddenActByCanon1331p1)
-    (notGovernance : Not (a = .performGovernanceAct)) :
-    Not (GovernanceActInvalidByCanon1331p2i2 UnannouncedLataeExcommunication a) := by
-  intro h
-  exact notGovernance h.2
+    (act : ExcommunicationForbiddenActByCanon1331p1)
+    (performed illicit : Prop) :
+    ¬ GovernanceActInvalidByCanon1331p2i2
+      ⟨UnannouncedLataeExcommunication, act, performed, illicit⟩ := by
+  intro invalid
+  exact canon1331_undeclared_automatic_excommunication_has_no_additional_effects.2 invalid.1
 
 /-! C.1331 §2's additional effects require the public stage stated in that
 paragraph. They address liturgical restraint, privileges, ecclesiastical
 remuneration, and eligibility for ecclesiastical titles. -/
+def ExcommunicationActUnderFirstFourItemsByCanon1331
+    (act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
+  match act with
+  | .celebrateEucharisticSacrifice | .celebrateOtherSacrament | .receiveSacraments
+  | .administerSacramental | .celebrateOtherLiturgicalWorshipCeremony
+  | .activeParticipationInPreviouslyListedCelebration => True
+  | _ => False
+
 structure ExcommunicationPublicEffectsByCanon1331p2 where
   disposition : ExcommunicationDispositionByCanon1331
-  attemptsLiturgicalActFrom1331p1n1to4 : Bool
-  graveCauseObstructsRestraint : Bool
+  proposedAct : ExcommunicationForbiddenActByCanon1331p1
+  wishesToPerformThisAct : Prop
+  graveCauseObstructsRequiredResponse : Prop
 
 def MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1
     (c : ExcommunicationPublicEffectsByCanon1331p2) : Prop :=
-  AdditionalEffectsByCanon1331p2 c.disposition /\
-    c.attemptsLiturgicalActFrom1331p1n1to4 = true /\
-    c.graveCauseObstructsRestraint = false
+  AdditionalEffectsByCanon1331p2 c.disposition ∧
+    ExcommunicationActUnderFirstFourItemsByCanon1331 c.proposedAct ∧
+    ProhibitedActByCanon1331p1 c.disposition c.proposedAct ∧
+    c.wishesToPerformThisAct ∧ ¬ c.graveCauseObstructsRequiredResponse
 
-def MayEnjoyPreviouslyGrantedPrivilegeByCanon1331p2
-    (c : ExcommunicationPublicEffectsByCanon1331p2) : Prop :=
-  Not (AdditionalEffectsByCanon1331p2 c.disposition)
+structure PriorPrivilegeCaseByCanon1331p2i3 where
+  disposition : ExcommunicationDispositionByCanon1331
+  privilegeAtIssuePreviouslyGranted : Prop
 
-def MayAcquireEcclesiasticalTitleRemunerationByCanon1331p2
-    (c : ExcommunicationPublicEffectsByCanon1331p2) : Prop :=
-  Not (AdditionalEffectsByCanon1331p2 c.disposition)
+def PreviouslyGrantedPrivilegeEnjoymentProhibitedByCanon1331p2i3
+    (c : PriorPrivilegeCaseByCanon1331p2i3) : Prop :=
+  AdditionalEffectsByCanon1331p2 c.disposition ∧ c.privilegeAtIssuePreviouslyGranted
 
-def MayAcquireEcclesiasticalOfficeOrRightByCanon1331p2
-    (c : ExcommunicationPublicEffectsByCanon1331p2) : Prop :=
-  Not (AdditionalEffectsByCanon1331p2 c.disposition)
+theorem canon1331p2i3_2021_previously_granted_privilege_enjoyment_prohibited
+    (c : PriorPrivilegeCaseByCanon1331p2i3)
+    (stage : AdditionalEffectsByCanon1331p2 c.disposition)
+    (priorGrant : c.privilegeAtIssuePreviouslyGranted) :
+    PreviouslyGrantedPrivilegeEnjoymentProhibitedByCanon1331p2i3 c :=
+  ⟨stage, priorGrant⟩
+
+theorem canon1331p2i3_2021_no_prior_grant_no_prohibition_under_this_item
+    (c : PriorPrivilegeCaseByCanon1331p2i3)
+    (notGranted : ¬ c.privilegeAtIssuePreviouslyGranted) :
+    ¬ PreviouslyGrantedPrivilegeEnjoymentProhibitedByCanon1331p2i3 c := by
+  intro prohibited
+  exact notGranted prohibited.2
+
+structure EcclesiasticalRemunerationCaseByCanon1331p2i4 where
+  disposition : ExcommunicationDispositionByCanon1331
+  remunerationAtIssueHeldInVirtueOfTitle : Prop
+  titleAtIssueMerelyEcclesiastical : Prop
+
+def RemunerationNotAcquiredByCanon1331p2i4
+    (c : EcclesiasticalRemunerationCaseByCanon1331p2i4) : Prop :=
+  AdditionalEffectsByCanon1331p2 c.disposition ∧
+    c.remunerationAtIssueHeldInVirtueOfTitle ∧ c.titleAtIssueMerelyEcclesiastical
+
+theorem canon1331p2i4_2021_title_based_remuneration_not_acquired
+    (c : EcclesiasticalRemunerationCaseByCanon1331p2i4)
+    (stage : AdditionalEffectsByCanon1331p2 c.disposition)
+    (titleBased : c.remunerationAtIssueHeldInVirtueOfTitle)
+    (merelyEcclesiastical : c.titleAtIssueMerelyEcclesiastical) :
+    RemunerationNotAcquiredByCanon1331p2i4 c :=
+  ⟨stage, titleBased, merelyEcclesiastical⟩
+
+theorem canon1331p2i4_2021_no_qualifying_title_no_nonacquisition_under_item
+    (c : EcclesiasticalRemunerationCaseByCanon1331p2i4)
+    (outside : ¬ c.remunerationAtIssueHeldInVirtueOfTitle ∨ ¬ c.titleAtIssueMerelyEcclesiastical) :
+    ¬ RemunerationNotAcquiredByCanon1331p2i4 c := by
+  intro nonacquisition
+  rcases outside with noTitleBasis | notMerelyEcclesiastical
+  · exact noTitleBasis nonacquisition.2.1
+  · exact notMerelyEcclesiastical nonacquisition.2.2
+
+inductive AcquisitionKindByCanon1331p2i5 where
+  | office
+  | duty
+  | ministry
+  | function
+  | right
+  | privilege
+  | honorificTitle
+  | unrelatedObject
+  deriving DecidableEq
+
+def AcquisitionKindListedByCanon1331p2i5 (kind : AcquisitionKindByCanon1331p2i5) : Prop :=
+  kind = .office ∨ kind = .duty ∨ kind = .ministry ∨ kind = .function ∨
+    kind = .right ∨ kind = .privilege ∨ kind = .honorificTitle
+
+def IneligibleForAcquisitionByCanon1331p2i5 (c : ExcommunicationDispositionByCanon1331)
+    (kind : AcquisitionKindByCanon1331p2i5) : Prop :=
+  AdditionalEffectsByCanon1331p2 c ∧ AcquisitionKindListedByCanon1331p2i5 kind
+
+theorem canon1331p2i5_2021_ineligible_for_each_listed_acquisition
+    (c : ExcommunicationDispositionByCanon1331) (kind : AcquisitionKindByCanon1331p2i5)
+    (stage : AdditionalEffectsByCanon1331p2 c)
+    (listed : AcquisitionKindListedByCanon1331p2i5 kind) :
+    IneligibleForAcquisitionByCanon1331p2i5 c kind :=
+  ⟨stage, listed⟩
+
+theorem canon1331p2i5_2021_unrelated_acquisition_outside_this_incapacity
+    (c : ExcommunicationDispositionByCanon1331) :
+    ¬ IneligibleForAcquisitionByCanon1331p2i5 c .unrelatedObject := by
+  simp [IneligibleForAcquisitionByCanon1331p2i5, AcquisitionKindListedByCanon1331p2i5]
+
+theorem canon1331p2i1_2021_wishes_to_contravene_first_four_items_requires_response
+    (c : ExcommunicationPublicEffectsByCanon1331p2)
+    (stage : AdditionalEffectsByCanon1331p2 c.disposition)
+    (listed : ExcommunicationActUnderFirstFourItemsByCanon1331 c.proposedAct)
+    (prohibited : ProhibitedActByCanon1331p1 c.disposition c.proposedAct)
+    (wishes : c.wishesToPerformThisAct)
+    (noGraveCause : ¬ c.graveCauseObstructsRequiredResponse) :
+    MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1 c :=
+  ⟨stage, listed, prohibited, wishes, noGraveCause⟩
 
 theorem canon1331p2i1_grave_cause_limits_liturgical_restraint_duty
     (c : ExcommunicationPublicEffectsByCanon1331p2)
-    (graveCause : c.graveCauseObstructsRestraint = true) :
-    Not (MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1 c) := by
+    (graveCause : c.graveCauseObstructsRequiredResponse) :
+    ¬ MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1 c := by
   intro mustStop
-  exact Bool.noConfusion (graveCause.symm.trans mustStop.2.2)
+  exact mustStop.2.2.2.2 graveCause
 
-theorem canon1331p2i3to5_public_stage_excludes_privilege_remuneration_and_eligibility
+theorem canon1331p2i1_2021_act_outside_first_four_items_no_response_duty
     (c : ExcommunicationPublicEffectsByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition) :
-    Not (MayEnjoyPreviouslyGrantedPrivilegeByCanon1331p2 c) /\
-      Not (MayAcquireEcclesiasticalTitleRemunerationByCanon1331p2 c) /\
-      Not (MayAcquireEcclesiasticalOfficeOrRightByCanon1331p2 c) := by
-  exact ⟨fun noEffect => noEffect publicStage,
-    ⟨fun noEffect => noEffect publicStage, fun noEffect => noEffect publicStage⟩⟩
+    (outside : ¬ ExcommunicationActUnderFirstFourItemsByCanon1331 c.proposedAct) :
+    ¬ MustBeRestrainedOrCeaseLiturgicalActByCanon1331p2i1 c := by
+  intro mustStop
+  exact outside mustStop.2.1
 
 /-! Original c.1331 §1 groups the first-stage prohibitions into three items.
 Section 2 adds five effects only when the excommunication is imposed or
 declared. The catalogue keeps invalidity distinct from a prohibition. -/
 inductive OriginalExcommunicationProhibitionByCanon1331p1 where
-  | ministerialLiturgicalParticipation
-  | celebrationOrReceptionOfSacramentsAndSacramentals
+  | ministerialParticipationInWorshipCelebration
+  | sacramentAndSacramentalCelebrationOrSacramentReception
   | ecclesiasticalOfficeMinistryFunctionOrGovernance
   deriving DecidableEq, Repr
 
@@ -846,88 +985,312 @@ theorem canon1331p1_1983_all_three_catalogue_groups_follow_excommunication
     (act : OriginalExcommunicationProhibitionByCanon1331p1) :
     OriginalExcommunicationProhibitsByCanon1331p1 c act := incurred
 
-theorem canon1331p1i1_1983_ministerial_liturgical_participation_prohibited
+theorem canon1331p1_1983_without_current_excommunication_no_catalogue_prohibition
     (c : ExcommunicationDispositionByCanon1331)
-    (incurred : ExcommunicatedByCanon1331p1 c) :
-    OriginalExcommunicationProhibitsByCanon1331p1 c
-      .ministerialLiturgicalParticipation := incurred
+    (act : OriginalExcommunicationProhibitionByCanon1331p1)
+    (notBound : Not (ExcommunicatedByCanon1331p1 c)) :
+    Not (OriginalExcommunicationProhibitsByCanon1331p1 c act) :=
+  notBound
+
+inductive OriginalWorshipCelebrationKindByCanon1331p1i1 where
+  | eucharisticSacrifice
+  | otherWorshipCeremony
+  | unrelatedActivity
+  deriving DecidableEq
+
+structure OriginalWorshipParticipationByCanon1331p1i1 where
+  celebration : OriginalWorshipCelebrationKindByCanon1331p1i1
+  ministerialParticipationInThisCelebration : Prop
+
+def OriginalMinisterialParticipationWithinSourceScopeByCanon1331p1i1
+    (participation : OriginalWorshipParticipationByCanon1331p1i1) : Prop :=
+  participation.ministerialParticipationInThisCelebration ∧
+    (participation.celebration = .eucharisticSacrifice ∨
+      participation.celebration = .otherWorshipCeremony)
+
+def OriginalMinisterialParticipationProhibitedByCanon1331p1i1
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : OriginalWorshipParticipationByCanon1331p1i1) : Prop :=
+  ExcommunicatedByCanon1331p1 c ∧
+    OriginalMinisterialParticipationWithinSourceScopeByCanon1331p1i1 participation
+
+theorem canon1331p1i1_1983_ministerial_participation_in_worship_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : OriginalWorshipParticipationByCanon1331p1i1)
+    (bound : ExcommunicatedByCanon1331p1 c)
+    (ministerial : participation.ministerialParticipationInThisCelebration)
+    (worship : participation.celebration = .eucharisticSacrifice ∨
+      participation.celebration = .otherWorshipCeremony) :
+    OriginalMinisterialParticipationProhibitedByCanon1331p1i1 c participation :=
+  ⟨bound, ministerial, worship⟩
+
+theorem canon1331p1i1_1983_nonministerial_participation_outside_this_prohibition
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : OriginalWorshipParticipationByCanon1331p1i1)
+    (nonMinisterial : ¬ participation.ministerialParticipationInThisCelebration) :
+    ¬ OriginalMinisterialParticipationProhibitedByCanon1331p1i1 c participation := by
+  intro prohibited
+  exact nonMinisterial prohibited.2.1
+
+inductive OriginalSacramentalActByCanon1331p1i2 where
+  | celebrateSacrament
+  | celebrateSacramental
+  | receiveSacrament
+  | receiveSacramental
+  deriving DecidableEq
+
+def OriginalSacramentalActWithinSourceScopeByCanon1331p1i2
+    (act : OriginalSacramentalActByCanon1331p1i2) : Prop :=
+  act = .celebrateSacrament ∨ act = .celebrateSacramental ∨ act = .receiveSacrament
+
+def OriginalSacramentalActProhibitedByCanon1331p1i2
+    (c : ExcommunicationDispositionByCanon1331)
+    (act : OriginalSacramentalActByCanon1331p1i2) : Prop :=
+  ExcommunicatedByCanon1331p1 c ∧ OriginalSacramentalActWithinSourceScopeByCanon1331p1i2 act
 
 theorem canon1331p1i2_1983_sacramental_celebration_and_reception_prohibited
     (c : ExcommunicationDispositionByCanon1331)
-    (incurred : ExcommunicatedByCanon1331p1 c) :
-    OriginalExcommunicationProhibitsByCanon1331p1 c
-      .celebrationOrReceptionOfSacramentsAndSacramentals := incurred
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    OriginalSacramentalActProhibitedByCanon1331p1i2 c .celebrateSacrament ∧
+      OriginalSacramentalActProhibitedByCanon1331p1i2 c .celebrateSacramental ∧
+      OriginalSacramentalActProhibitedByCanon1331p1i2 c .receiveSacrament :=
+  ⟨⟨bound, Or.inl rfl⟩, ⟨bound, Or.inr (Or.inl rfl)⟩, ⟨bound, Or.inr (Or.inr rfl)⟩⟩
+
+theorem canon1331p1i2_1983_receiving_sacramentals_outside_this_item
+    (c : ExcommunicationDispositionByCanon1331) :
+    ¬ OriginalSacramentalActProhibitedByCanon1331p1i2 c .receiveSacramental := by
+  simp [OriginalSacramentalActProhibitedByCanon1331p1i2, OriginalSacramentalActWithinSourceScopeByCanon1331p1i2]
+
+inductive OriginalOfficeOrGovernanceActByCanon1331p1i3 where
+  | exerciseEcclesiasticalOffice
+  | exerciseEcclesiasticalMinistry
+  | exerciseEcclesiasticalFunction
+  | performGovernanceAct
+  | unrelatedAct
+  deriving DecidableEq
+
+def OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3
+    (c : ExcommunicationDispositionByCanon1331)
+    (act : OriginalOfficeOrGovernanceActByCanon1331p1i3) : Prop :=
+  ExcommunicatedByCanon1331p1 c ∧
+    (act = .exerciseEcclesiasticalOffice ∨ act = .exerciseEcclesiasticalMinistry ∨
+      act = .exerciseEcclesiasticalFunction ∨ act = .performGovernanceAct)
 
 theorem canon1331p1i3_1983_office_ministry_and_governance_prohibited
     (c : ExcommunicationDispositionByCanon1331)
-    (incurred : ExcommunicatedByCanon1331p1 c) :
-    OriginalExcommunicationProhibitsByCanon1331p1 c
-      .ecclesiasticalOfficeMinistryFunctionOrGovernance := incurred
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3 c .exerciseEcclesiasticalOffice ∧
+      OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3 c .exerciseEcclesiasticalMinistry ∧
+      OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3 c .exerciseEcclesiasticalFunction ∧
+      OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3 c .performGovernanceAct :=
+  ⟨⟨bound, Or.inl rfl⟩, ⟨bound, Or.inr (Or.inl rfl)⟩,
+    ⟨bound, Or.inr (Or.inr (Or.inl rfl))⟩, ⟨bound, Or.inr (Or.inr (Or.inr rfl))⟩⟩
+
+theorem canon1331p1i3_1983_unrelated_act_outside_this_prohibition
+    (c : ExcommunicationDispositionByCanon1331) :
+    ¬ OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3 c .unrelatedAct := by
+  simp [OriginalOfficeOrGovernanceActProhibitedByCanon1331p1i3]
 
 inductive OriginalExcommunicationPublicEffectByCanon1331p2 where
   | liturgicalRestraintOrCessation
   | governanceActInvalid
   | previouslyGrantedPrivilegeForbidden
-  | ecclesiasticalDignityOfficeOrFunctionAcquisitionInvalid
-  | ecclesiasticalFruitsNotOwned
+  | ecclesiasticalDignityOfficeOrFunctionCannotValidlyAcquire
+  | ecclesiasticalFruitsNotAcquiredAsOwn
   deriving DecidableEq, Repr
+
+inductive OriginalChurchAcquisitionKindByCanon1331p2i4 where
+  | dignity
+  | office
+  | otherFunction
+  | unrelatedObject
+  deriving DecidableEq
+
+def OriginalChurchAcquisitionKindListedByCanon1331p2i4
+    (kind : OriginalChurchAcquisitionKindByCanon1331p2i4) : Prop :=
+  kind = .dignity ∨ kind = .office ∨ kind = .otherFunction
+
+inductive OriginalFruitSourceKindByCanon1331p2i5 where
+  | ecclesiasticalDignity
+  | ecclesiasticalOffice
+  | ecclesiasticalFunction
+  | pension
+  | unrelatedSource
+  deriving DecidableEq
+
+def OriginalFruitSourceQualifiesByCanon1331p2i5
+    (kind : OriginalFruitSourceKindByCanon1331p2i5)
+    (pensionHeldInChurch : Prop) : Prop :=
+  kind = .ecclesiasticalDignity ∨ kind = .ecclesiasticalOffice ∨
+    kind = .ecclesiasticalFunction ∨ (kind = .pension ∧ pensionHeldInChurch)
 
 structure OriginalExcommunicationPublicCaseByCanon1331p2 where
   disposition : ExcommunicationDispositionByCanon1331
-  attemptsFirstItemLiturgicalAct : Bool
-  graveCausePreventsRestraint : Bool
+  proposedMinisterialParticipation : OriginalWorshipParticipationByCanon1331p1i1
+  wishesToEngageInThisParticipation : Prop
+  graveCauseObstructsRequiredResponse : Prop
+  governanceActAtIssue : OriginalOfficeOrGovernanceActByCanon1331p1i3
+  actAtIssueWasPerformed : Prop
+  actAtIssueIllicitUnderOriginalP1Item3 : Prop
+  privilegeAtIssuePreviouslyGranted : Prop
+  acquisitionAtIssue : OriginalChurchAcquisitionKindByCanon1331p2i4
+  acquisitionAtIssueInChurch : Prop
+  fruitSourceAtIssue : OriginalFruitSourceKindByCanon1331p2i5
+  fruitAtIssueArisesFromThisSource : Prop
+  pensionAtIssueHeldByOffenderInChurch : Prop
+
+structure LiturgicalRestraintOrCessationResponseByCanon1331p2i1 where
+  offenderExcludedFromThisAct : Prop
+  liturgicalActionDiscontinued : Prop
+
+def LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1
+    (response : LiturgicalRestraintOrCessationResponseByCanon1331p2i1) : Prop :=
+  response.offenderExcludedFromThisAct ∨ response.liturgicalActionDiscontinued
+
+/-- The historical lead-in uses the imposed-or-declared disjunction without
+the explicit mode pairing of the revised text. Current binding status and
+legal imposition or declaration are externally reviewed facts. -/
+def OriginalAdditionalEffectsByCanon1331p2
+    (c : ExcommunicationDispositionByCanon1331) : Prop :=
+  ExcommunicatedByCanon1331p1 c ∧ (c.imposed ∨ c.declared)
+
+theorem canon1331p2_1983_current_excommunication_and_either_public_route
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c)
+    (either : c.imposed ∨ c.declared) :
+    OriginalAdditionalEffectsByCanon1331p2 c :=
+  ⟨bound, either⟩
+
+theorem canon1331p2_1983_no_current_excommunication_no_public_stage_effect
+    (c : ExcommunicationDispositionByCanon1331)
+    (notBound : ¬ ExcommunicatedByCanon1331p1 c) :
+    ¬ OriginalAdditionalEffectsByCanon1331p2 c := by
+  intro stage
+  exact notBound stage.1
 
 def OriginalPublicEffectTriggeredByCanon1331p2
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
     (effect : OriginalExcommunicationPublicEffectByCanon1331p2) : Prop :=
-  AdditionalEffectsByCanon1331p2 c.disposition ∧
+  OriginalAdditionalEffectsByCanon1331p2 c.disposition ∧
     match effect with
     | .liturgicalRestraintOrCessation =>
-        c.attemptsFirstItemLiturgicalAct = true ∧
-          c.graveCausePreventsRestraint = false
-    | .governanceActInvalid => True
-    | .previouslyGrantedPrivilegeForbidden => True
-    | .ecclesiasticalDignityOfficeOrFunctionAcquisitionInvalid => True
-    | .ecclesiasticalFruitsNotOwned => True
+        OriginalMinisterialParticipationProhibitedByCanon1331p1i1
+          c.disposition c.proposedMinisterialParticipation ∧
+          c.wishesToEngageInThisParticipation ∧ ¬ c.graveCauseObstructsRequiredResponse
+    | .governanceActInvalid =>
+        c.governanceActAtIssue = .performGovernanceAct ∧ c.actAtIssueWasPerformed ∧
+          c.actAtIssueIllicitUnderOriginalP1Item3
+    | .previouslyGrantedPrivilegeForbidden => c.privilegeAtIssuePreviouslyGranted
+    | .ecclesiasticalDignityOfficeOrFunctionCannotValidlyAcquire =>
+        c.acquisitionAtIssueInChurch ∧
+          OriginalChurchAcquisitionKindListedByCanon1331p2i4 c.acquisitionAtIssue
+    | .ecclesiasticalFruitsNotAcquiredAsOwn =>
+        c.fruitAtIssueArisesFromThisSource ∧
+          OriginalFruitSourceQualifiesByCanon1331p2i5
+            c.fruitSourceAtIssue c.pensionAtIssueHeldByOffenderInChurch
 
 theorem canon1331p2_1983_later_effects_require_imposition_or_declaration
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
     (effect : OriginalExcommunicationPublicEffectByCanon1331p2)
     (triggered : OriginalPublicEffectTriggeredByCanon1331p2 c effect) :
-    AdditionalEffectsByCanon1331p2 c.disposition := triggered.1
+    OriginalAdditionalEffectsByCanon1331p2 c.disposition := triggered.1
 
-theorem canon1331p2i1_1983_liturgical_restraint_requires_attempt_without_grave_cause
+theorem canon1331p2i1_1983_wishes_to_contravene_first_item_triggers_required_response
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition)
-    (attempt : c.attemptsFirstItemLiturgicalAct = true)
-    (noGraveCause : c.graveCausePreventsRestraint = false) :
+    (publicStage : OriginalAdditionalEffectsByCanon1331p2 c.disposition)
+    (contrary : OriginalMinisterialParticipationProhibitedByCanon1331p1i1
+      c.disposition c.proposedMinisterialParticipation)
+    (wishes : c.wishesToEngageInThisParticipation)
+    (noGraveCause : ¬ c.graveCauseObstructsRequiredResponse) :
     OriginalPublicEffectTriggeredByCanon1331p2 c .liturgicalRestraintOrCessation :=
-  ⟨publicStage, attempt, noGraveCause⟩
+  ⟨publicStage, contrary, wishes, noGraveCause⟩
+
+theorem canon1331p2i1_1983_grave_cause_blocks_this_response_duty
+    (c : OriginalExcommunicationPublicCaseByCanon1331p2)
+    (grave : c.graveCauseObstructsRequiredResponse) :
+    ¬ OriginalPublicEffectTriggeredByCanon1331p2 c .liturgicalRestraintOrCessation := by
+  intro triggered
+  exact triggered.2.2.2 grave
+
+theorem canon1331p2i1_either_exclusion_or_cessation_satisfies_response_alternative
+    (response : LiturgicalRestraintOrCessationResponseByCanon1331p2i1)
+    (performed : response.offenderExcludedFromThisAct ∨ response.liturgicalActionDiscontinued) :
+    LiturgicalRestraintOrCessationResponseSatisfiesAlternativeByCanon1331p2i1 response :=
+  performed
 
 theorem canon1331p2i2_1983_governance_invalidity_needs_public_stage
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition) :
+    (publicStage : OriginalAdditionalEffectsByCanon1331p2 c.disposition)
+    (governance : c.governanceActAtIssue = .performGovernanceAct)
+    (performed : c.actAtIssueWasPerformed)
+    (illicitUnderSource : c.actAtIssueIllicitUnderOriginalP1Item3) :
     OriginalPublicEffectTriggeredByCanon1331p2 c .governanceActInvalid :=
-  ⟨publicStage, True.intro⟩
+  ⟨publicStage, governance, performed, illicitUnderSource⟩
+
+theorem canon1331p2i2_1983_no_actual_illicit_governance_act_no_invalidity_ground
+    (c : OriginalExcommunicationPublicCaseByCanon1331p2)
+    (missing : c.governanceActAtIssue ≠ .performGovernanceAct ∨
+      ¬ c.actAtIssueWasPerformed ∨ ¬ c.actAtIssueIllicitUnderOriginalP1Item3) :
+    ¬ OriginalPublicEffectTriggeredByCanon1331p2 c .governanceActInvalid := by
+  intro triggered
+  rcases missing with notGovernance | notPerformed | notIllicit
+  · exact notGovernance triggered.2.1
+  · exact notPerformed triggered.2.2.1
+  · exact notIllicit triggered.2.2.2
 
 theorem canon1331p2i3_1983_previously_granted_privileges_forbidden
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition) :
+    (publicStage : OriginalAdditionalEffectsByCanon1331p2 c.disposition)
+    (previouslyGranted : c.privilegeAtIssuePreviouslyGranted) :
     OriginalPublicEffectTriggeredByCanon1331p2 c .previouslyGrantedPrivilegeForbidden :=
-  ⟨publicStage, True.intro⟩
+  ⟨publicStage, previouslyGranted⟩
 
-theorem canon1331p2i4_1983_ecclesiastical_acquisition_invalid
+theorem canon1331p2i3_1983_no_previous_grant_no_prohibition_under_this_item
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition) :
+    (notGranted : ¬ c.privilegeAtIssuePreviouslyGranted) :
+    ¬ OriginalPublicEffectTriggeredByCanon1331p2 c .previouslyGrantedPrivilegeForbidden := by
+  intro prohibited
+  exact notGranted prohibited.2
+
+theorem canon1331p2i4_1983_cannot_validly_acquire_listed_church_title
+    (c : OriginalExcommunicationPublicCaseByCanon1331p2)
+    (publicStage : OriginalAdditionalEffectsByCanon1331p2 c.disposition)
+    (inChurch : c.acquisitionAtIssueInChurch)
+    (listed : OriginalChurchAcquisitionKindListedByCanon1331p2i4 c.acquisitionAtIssue) :
     OriginalPublicEffectTriggeredByCanon1331p2 c
-      .ecclesiasticalDignityOfficeOrFunctionAcquisitionInvalid :=
-  ⟨publicStage, True.intro⟩
+      .ecclesiasticalDignityOfficeOrFunctionCannotValidlyAcquire :=
+  ⟨publicStage, inChurch, listed⟩
 
-theorem canon1331p2i5_1983_ecclesiastical_fruits_not_owned
+theorem canon1331p2i4_1983_outside_church_or_unlisted_acquisition_no_incapacity_under_item
     (c : OriginalExcommunicationPublicCaseByCanon1331p2)
-    (publicStage : AdditionalEffectsByCanon1331p2 c.disposition) :
-    OriginalPublicEffectTriggeredByCanon1331p2 c .ecclesiasticalFruitsNotOwned :=
-  ⟨publicStage, True.intro⟩
+    (outside : ¬ c.acquisitionAtIssueInChurch ∨
+      ¬ OriginalChurchAcquisitionKindListedByCanon1331p2i4 c.acquisitionAtIssue) :
+    ¬ OriginalPublicEffectTriggeredByCanon1331p2 c
+      .ecclesiasticalDignityOfficeOrFunctionCannotValidlyAcquire := by
+  intro effect
+  rcases outside with notChurch | notListed
+  · exact notChurch effect.2.1
+  · exact notListed effect.2.2
+
+theorem canon1331p2i5_1983_listed_source_fruits_not_acquired_as_own
+    (c : OriginalExcommunicationPublicCaseByCanon1331p2)
+    (publicStage : OriginalAdditionalEffectsByCanon1331p2 c.disposition)
+    (fruitRelation : c.fruitAtIssueArisesFromThisSource)
+    (source : OriginalFruitSourceQualifiesByCanon1331p2i5
+      c.fruitSourceAtIssue c.pensionAtIssueHeldByOffenderInChurch) :
+    OriginalPublicEffectTriggeredByCanon1331p2 c .ecclesiasticalFruitsNotAcquiredAsOwn :=
+  ⟨publicStage, fruitRelation, source⟩
+
+theorem canon1331p2i5_1983_unlinked_or_nonqualifying_source_no_nonacquisition_under_item
+    (c : OriginalExcommunicationPublicCaseByCanon1331p2)
+    (outside : ¬ c.fruitAtIssueArisesFromThisSource ∨
+      ¬ OriginalFruitSourceQualifiesByCanon1331p2i5
+        c.fruitSourceAtIssue c.pensionAtIssueHeldByOffenderInChurch) :
+    ¬ OriginalPublicEffectTriggeredByCanon1331p2 c .ecclesiasticalFruitsNotAcquiredAsOwn := by
+  intro effect
+  rcases outside with noRelation | noSource
+  · exact noRelation effect.2.1
+  · exact noSource effect.2.2
 
 /-! C.1347: a censure requires a prior warning and an adequate interval for
 repentance; departure from contumacy includes true repentance and adequate
@@ -1145,8 +1508,15 @@ structure AggravatingFactsByCanon1326p1 where
   penaltyEstablishedForCulpableOffense : Bool
   eventForeseen : Bool
   omittedAvoidancePrecautionsAnyDiligentPersonWouldTake : Bool
-  deliberatelySoughtMentalDisturbanceForOffenseOrExcuse : Bool
-  voluntarilyExcitedOrNourishedPassion : Bool
+  offendedInIntoxication : Bool
+  intoxicationDeliberatelySoughtToCommitOffense : Bool
+  intoxicationDeliberatelySoughtToExcuseOffense : Bool
+  offendedInOtherMentalDisturbance : Bool
+  otherDisturbanceDeliberatelySoughtToCommitOffense : Bool
+  otherDisturbanceDeliberatelySoughtToExcuseOffense : Bool
+  offendedBecauseOfPassion : Bool
+  thatPassionVoluntarilyExcited : Bool
+  thatPassionVoluntarilyNourished : Bool
 
 def AggravationContextByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : Prop :=
   c.judgeCompetentForPenalty ∧ c.delictEstablished ∧ c.prescribedPenaltyEstablished
@@ -1164,12 +1534,24 @@ def ForeseenCulpableOffenseGroundByCanon1326p1i3 (c : AggravatingFactsByCanon132
   c.penaltyEstablishedForCulpableOffense = true ∧ c.eventForeseen = true ∧
     c.omittedAvoidancePrecautionsAnyDiligentPersonWouldTake = true
 
+/-- Each mental-state qualification concerns the same state in which the
+offense was committed. The passion route concerns its cause. -/
+def DeliberateDisturbanceOrPassionGroundByCanon1326p1i4
+    (c : AggravatingFactsByCanon1326p1) : Prop :=
+  (c.offendedInIntoxication = true ∧
+    (c.intoxicationDeliberatelySoughtToCommitOffense = true ∨
+      c.intoxicationDeliberatelySoughtToExcuseOffense = true)) ∨
+  (c.offendedInOtherMentalDisturbance = true ∧
+    (c.otherDisturbanceDeliberatelySoughtToCommitOffense = true ∨
+      c.otherDisturbanceDeliberatelySoughtToExcuseOffense = true)) ∨
+  (c.offendedBecauseOfPassion = true ∧
+    (c.thatPassionVoluntarilyExcited = true ∨ c.thatPassionVoluntarilyNourished = true))
+
 def AggravatingCircumstanceByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : Prop :=
   PersistentOffendingGroundByCanon1326p1i1 c \/
     DignityOrAbuseGroundByCanon1326p1i2 c \/
     ForeseenCulpableOffenseGroundByCanon1326p1i3 c \/
-    c.deliberatelySoughtMentalDisturbanceForOffenseOrExcuse = true \/
-    c.voluntarilyExcitedOrNourishedPassion = true
+    DeliberateDisturbanceOrPassionGroundByCanon1326p1i4 c
 
 structure AggravatedPenaltySelectionByCanon1326p1 where
   facts : AggravatingFactsByCanon1326p1
@@ -1302,12 +1684,18 @@ theorem canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation
 theorem canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation
     (c : AggravatingFactsByCanon1326p1)
     (context : AggravationContextByCanon1326p1 c)
-    (fourth : c.deliberatelySoughtMentalDisturbanceForOffenseOrExcuse = true ∨
-      c.voluntarilyExcitedOrNourishedPassion = true) :
-    RevisedMustIncreasePenaltyByCanon1326p1 c := by
-  rcases fourth with disturbance | passion
-  · exact .fromListedGround context (Or.inr (Or.inr (Or.inr (Or.inl disturbance))))
-  · exact .fromListedGround context (Or.inr (Or.inr (Or.inr (Or.inr passion))))
+    (fourth : DeliberateDisturbanceOrPassionGroundByCanon1326p1i4 c) :
+    RevisedMustIncreasePenaltyByCanon1326p1 c :=
+  .fromListedGround context (Or.inr (Or.inr (Or.inr fourth)))
+
+theorem canon1326p1i4_2021_absent_offense_state_or_causal_passion_no_fourth_ground
+    (c : AggravatingFactsByCanon1326p1)
+    (noIntoxication : c.offendedInIntoxication = false)
+    (noOtherDisturbance : c.offendedInOtherMentalDisturbance = false)
+    (noPassionCause : c.offendedBecauseOfPassion = false) :
+    ¬ DeliberateDisturbanceOrPassionGroundByCanon1326p1i4 c := by
+  simp [DeliberateDisturbanceOrPassionGroundByCanon1326p1i4, noIntoxication,
+    noOtherDisturbance, noPassionCause]
 
 theorem canon1326p1_2021_unincreased_selection_fails_duty_compliance
     (c : AggravatedPenaltySelectionByCanon1326p1)
@@ -1316,50 +1704,110 @@ theorem canon1326p1_2021_unincreased_selection_fails_duty_compliance
   intro complies
   exact notIncreased complies.2
 
+inductive AdditionalMeasureByCanon1326p2 where
+  | addPenalty
+  | addPenance
+  deriving DecidableEq, Repr
+
 structure AggravatedPenaltyByCanon1326 where
-  listedCircumstanceEstablished : Prop
-  mode : PenaltyMode
-  penaltyFacultative : Bool
+  facts : AggravatingFactsByCanon1326p1
+  prescribedMode : PenaltyMode
+  prescribedPenaltyFacultative : Bool
+
+def RevisedAggravatedCaseByCanon1326 (c : AggravatedPenaltyByCanon1326) : Prop :=
+  c.facts.delictEstablished ∧ c.facts.prescribedPenaltyEstablished ∧
+    AggravatingCircumstanceByCanon1326p1 c.facts
 
 def AdditionalPenaltyOrPenancePermittedByCanon1326p2 (c : AggravatedPenaltyByCanon1326) : Prop :=
-  c.listedCircumstanceEstablished /\ c.mode = .lataeSententiae
+  RevisedAggravatedCaseByCanon1326 c ∧ c.prescribedMode = .lataeSententiae
+
+inductive RevisedAdditionalMeasurePermittedByCanon1326p2
+    (c : AggravatedPenaltyByCanon1326) : AdditionalMeasureByCanon1326p2 → Prop where
+  | penalty : AdditionalPenaltyOrPenancePermittedByCanon1326p2 c →
+      RevisedAdditionalMeasurePermittedByCanon1326p2 c .addPenalty
+  | penance : AdditionalPenaltyOrPenancePermittedByCanon1326p2 c →
+      RevisedAdditionalMeasurePermittedByCanon1326p2 c .addPenance
 
 def FacultativePenaltyBecomesMandatoryByCanon1326p3 (c : AggravatedPenaltyByCanon1326) : Prop :=
-  c.listedCircumstanceEstablished /\ c.penaltyFacultative = true
+  RevisedAggravatedCaseByCanon1326 c ∧ c.prescribedPenaltyFacultative = true
 
 theorem canon1326p2_listed_aggravation_allows_additional_penalty_or_penance
-    (c : AggravatedPenaltyByCanon1326) (aggravated : c.listedCircumstanceEstablished)
-    (automatic : c.mode = .lataeSententiae) :
-    AdditionalPenaltyOrPenancePermittedByCanon1326p2 c := ⟨aggravated, automatic⟩
+    (c : AggravatedPenaltyByCanon1326)
+    (offense : c.facts.delictEstablished)
+    (prescribed : c.facts.prescribedPenaltyEstablished)
+    (aggravated : AggravatingCircumstanceByCanon1326p1 c.facts)
+    (automatic : c.prescribedMode = .lataeSententiae) :
+    RevisedAdditionalMeasurePermittedByCanon1326p2 c .addPenalty ∧
+      RevisedAdditionalMeasurePermittedByCanon1326p2 c .addPenance :=
+  ⟨.penalty ⟨⟨offense, prescribed, aggravated⟩, automatic⟩,
+    .penance ⟨⟨offense, prescribed, aggravated⟩, automatic⟩⟩
 
 theorem canon1326p3_listed_aggravation_converts_facultative_penalty_to_mandatory
-    (c : AggravatedPenaltyByCanon1326) (aggravated : c.listedCircumstanceEstablished)
-    (facultative : c.penaltyFacultative = true) :
-    FacultativePenaltyBecomesMandatoryByCanon1326p3 c := ⟨aggravated, facultative⟩
+    (c : AggravatedPenaltyByCanon1326)
+    (sameCase : RevisedAggravatedCaseByCanon1326 c)
+    (facultative : c.prescribedPenaltyFacultative = true) :
+    FacultativePenaltyBecomesMandatoryByCanon1326p3 c := ⟨sameCase, facultative⟩
 
 theorem canon1326p2_nonautomatic_penalty_is_outside_this_additive_rule
-    (c : AggravatedPenaltyByCanon1326) (notAutomatic : Not (c.mode = .lataeSententiae)) :
-    Not (AdditionalPenaltyOrPenancePermittedByCanon1326p2 c) := by
+    (c : AggravatedPenaltyByCanon1326) (notAutomatic : ¬ (c.prescribedMode = .lataeSententiae)) :
+    ¬ AdditionalPenaltyOrPenancePermittedByCanon1326p2 c := by
   intro h
   exact notAutomatic h.2
 
+theorem canon1326p2_2021_no_prescribed_penalty_no_addition_rule
+    (c : AggravatedPenaltyByCanon1326) (noPenalty : ¬ c.facts.prescribedPenaltyEstablished) :
+    ¬ AdditionalPenaltyOrPenancePermittedByCanon1326p2 c := by
+  intro h
+  exact noPenalty h.1.2.1
+
 def OriginalAdditionalPenaltyOrPenanceByCanon1326p2
-    (c : AggravatingFactsByCanon1326p1) (mode : PenaltyMode) : Prop :=
-  OriginalAggravatingGroundByCanon1326p1 c ∧ mode = .lataeSententiae
+    (c : AggravatingFactsByCanon1326p1) (prescribedMode : PenaltyMode) : Prop :=
+  c.delictEstablished ∧ c.prescribedPenaltyEstablished ∧
+    OriginalAggravatingGroundByCanon1326p1 c ∧ prescribedMode = .lataeSententiae
+
+inductive OriginalAdditionalMeasurePermittedByCanon1326p2
+    (c : AggravatingFactsByCanon1326p1) (prescribedMode : PenaltyMode) :
+    AdditionalMeasureByCanon1326p2 → Prop where
+  | penalty : OriginalAdditionalPenaltyOrPenanceByCanon1326p2 c prescribedMode →
+      OriginalAdditionalMeasurePermittedByCanon1326p2 c prescribedMode .addPenalty
+  | penance : OriginalAdditionalPenaltyOrPenanceByCanon1326p2 c prescribedMode →
+      OriginalAdditionalMeasurePermittedByCanon1326p2 c prescribedMode .addPenance
 
 theorem canon1326p2_1983_automatic_penalty_with_original_ground_allows_addition
     (c : AggravatingFactsByCanon1326p1)
-    (mode : PenaltyMode)
+    (prescribedMode : PenaltyMode)
+    (offense : c.delictEstablished)
+    (prescribed : c.prescribedPenaltyEstablished)
     (ground : OriginalAggravatingGroundByCanon1326p1 c)
-    (automatic : mode = .lataeSententiae) :
-    OriginalAdditionalPenaltyOrPenanceByCanon1326p2 c mode :=
-  ⟨ground, automatic⟩
+    (automatic : prescribedMode = .lataeSententiae) :
+    OriginalAdditionalMeasurePermittedByCanon1326p2 c prescribedMode .addPenalty ∧
+      OriginalAdditionalMeasurePermittedByCanon1326p2 c prescribedMode .addPenance :=
+  ⟨.penalty ⟨offense, prescribed, ground, automatic⟩,
+    .penance ⟨offense, prescribed, ground, automatic⟩⟩
+
+theorem canon1326p2_1983_no_established_prescribed_penalty_no_addition_ground
+    (c : AggravatingFactsByCanon1326p1) (mode : PenaltyMode)
+    (noPenalty : ¬ c.prescribedPenaltyEstablished) :
+    ¬ OriginalAdditionalPenaltyOrPenanceByCanon1326p2 c mode := by
+  intro permitted
+  exact noPenalty permitted.2.1
 
 theorem canon1326p3_no_listed_aggravation_does_not_make_optional_penalty_mandatory
-    (c : AggravatedPenaltyByCanon1326) (noCircumstance : Not c.listedCircumstanceEstablished) :
+    (c : AggravatedPenaltyByCanon1326) (noCircumstance : ¬ AggravatingCircumstanceByCanon1326p1 c.facts) :
     Not (FacultativePenaltyBecomesMandatoryByCanon1326p3 c) := by
   intro h
-  exact noCircumstance h.1
+  exact noCircumstance h.1.2.2
+
+theorem canon1326p3_no_prescribed_penalty_no_facultative_conversion
+    (c : AggravatedPenaltyByCanon1326) (noPenalty : ¬ c.facts.prescribedPenaltyEstablished) :
+    ¬ FacultativePenaltyBecomesMandatoryByCanon1326p3 c := by
+  intro h
+  exact noPenalty h.1.2.1
+
+theorem canon1326p3_nonfacultative_penalty_no_conversion_under_this_rule
+    (c : AggravatedPenaltyByCanon1326) (notFacultative : c.prescribedPenaltyFacultative = false) :
+    ¬ FacultativePenaltyBecomesMandatoryByCanon1326p3 c := by
+  simp [FacultativePenaltyBecomesMandatoryByCanon1326p3, notFacultative]
 
 /-! C.1349 constrains selection where the penalty is indeterminate: measure
 against scandal and damage, require grave circumstances for a harsher penalty,
@@ -2822,28 +3270,61 @@ theorem canon1339p5_vigilance_can_be_decreed_even_after_penalty
 against the will of the actor; voluntary desistance and resulting harm remain
 separate outcome facts under §2. -/
 structure AttemptedOffenseByCanon1328 where
-  actsOrOmissionsDirectedToOffense : Bool
+  actDirectedToCommittingOffense : Bool
+  omissionDirectedToCommittingOffense : Bool
   offenseCompleted : Bool
   failureToCompleteWasAgainstActorWill : Bool
-  lawOrPreceptProvidesOtherwise : Bool
-  actsNaturallyLeadToExecution : Bool
-  actorVoluntarilyDesisted : Bool
-  scandalDamageOrDangerResulted : Bool
+  completedOffensePenaltyPrescribed : Bool
+  applicableLawProvidesOtherwiseForThisAttempt : Bool
+  applicablePreceptProvidesOtherwiseForThisAttempt : Bool
+  directedActNaturallyLeadsToExecution : Bool
+  directedOmissionNaturallyLeadsToExecution : Bool
+  spontaneouslyDesistedFromStartedExecution : Bool
+  scandalResultedFromThisAttempt : Bool
+  otherGraveDamageResultedFromThisAttempt : Bool
+  qualifyingDangerResultedFromThisAttempt : Bool
 
-def CompletedOffensePenaltyAppliesByCanon1328p1 (c : AttemptedOffenseByCanon1328) : Prop :=
-  c.actsOrOmissionsDirectedToOffense = true /\ c.offenseCompleted = true \/
-    c.lawOrPreceptProvidesOtherwise = true
+def ActOrOmissionDirectedToOffenseByCanon1328 (c : AttemptedOffenseByCanon1328) : Prop :=
+  c.actDirectedToCommittingOffense = true ∨ c.omissionDirectedToCommittingOffense = true
 
+/-- The positive proposition records the local exclusion from the penalty
+prescribed for consummation. The absence of this exclusion does not establish
+liability. Applicable contrary law and precept judgments are case facts. -/
 def FailedAttemptProtectedByCanon1328p1 (c : AttemptedOffenseByCanon1328) : Prop :=
-  c.actsOrOmissionsDirectedToOffense = true /\ c.offenseCompleted = false /\
-    c.failureToCompleteWasAgainstActorWill = true /\
-    c.lawOrPreceptProvidesOtherwise = false
+  ActOrOmissionDirectedToOffenseByCanon1328 c ∧ c.offenseCompleted = false ∧
+    c.failureToCompleteWasAgainstActorWill = true ∧ c.completedOffensePenaltyPrescribed = true ∧
+    c.applicableLawProvidesOtherwiseForThisAttempt = false ∧
+    c.applicablePreceptProvidesOtherwiseForThisAttempt = false
+
+def AttemptExecutionGroundByCanon1328p2 (c : AttemptedOffenseByCanon1328) : Prop :=
+  c.offenseCompleted = false ∧
+    ((c.actDirectedToCommittingOffense = true ∧ c.directedActNaturallyLeadsToExecution = true) ∨
+      (c.omissionDirectedToCommittingOffense = true ∧ c.directedOmissionNaturallyLeadsToExecution = true))
 
 def PenalRemedyOrPenancePossibleByCanon1328p2 (c : AttemptedOffenseByCanon1328) : Prop :=
-  c.actsNaturallyLeadToExecution = true /\ c.actorVoluntarilyDesisted = false
+  AttemptExecutionGroundByCanon1328p2 c ∧ c.spontaneouslyDesistedFromStartedExecution = false
+
+inductive AttemptResponseByCanon1328p2 where
+  | penalRemedy
+  | penance
+  deriving DecidableEq
+
+inductive AttemptResponsePermittedByCanon1328p2
+    (c : AttemptedOffenseByCanon1328) : AttemptResponseByCanon1328p2 → Prop where
+  | remedy : PenalRemedyOrPenancePossibleByCanon1328p2 c →
+      AttemptResponsePermittedByCanon1328p2 c .penalRemedy
+  | penance : PenalRemedyOrPenancePossibleByCanon1328p2 c →
+      AttemptResponsePermittedByCanon1328p2 c .penance
+
+/-- Gravity and the scope of qualifying danger are supplied source-relative
+classifications; the three factual routes are kept distinct. -/
+def ResultingHarmGroundByCanon1328p2 (c : AttemptedOffenseByCanon1328) : Prop :=
+  c.scandalResultedFromThisAttempt = true ∨ c.otherGraveDamageResultedFromThisAttempt = true ∨
+    c.qualifyingDangerResultedFromThisAttempt = true
 
 def LesserPenaltyPossibleOnHarmByCanon1328p2 (c : AttemptedOffenseByCanon1328) : Prop :=
-  c.actsNaturallyLeadToExecution = true /\ c.scandalDamageOrDangerResulted = true
+  AttemptExecutionGroundByCanon1328p2 c ∧ ResultingHarmGroundByCanon1328p2 c ∧
+    c.completedOffensePenaltyPrescribed = true
 
 structure LesserPenaltyChoiceByCanon1328p2 where
   facts : AttemptedOffenseByCanon1328
@@ -2857,57 +3338,77 @@ def LesserPenaltyChoicePermittedByCanon1328p2 (c : LesserPenaltyChoiceByCanon132
 
 theorem canon1328p1_uncompleted_attempt_not_penalized_as_completed_without_exception
     (c : AttemptedOffenseByCanon1328)
-    (directed : c.actsOrOmissionsDirectedToOffense = true)
+    (directed : ActOrOmissionDirectedToOffenseByCanon1328 c)
     (notCompleted : c.offenseCompleted = false)
     (againstWill : c.failureToCompleteWasAgainstActorWill = true)
-    (noException : c.lawOrPreceptProvidesOtherwise = false) :
-    FailedAttemptProtectedByCanon1328p1 c /\
-      Not (CompletedOffensePenaltyAppliesByCanon1328p1 c) := by
-  refine ⟨⟨directed, notCompleted, againstWill, noException⟩, ?_⟩
-  intro applies
-  rcases applies with ⟨_, completed⟩ | exception
-  · exact Bool.noConfusion (notCompleted.symm.trans completed)
-  · exact Bool.noConfusion (noException.symm.trans exception)
+    (prescribed : c.completedOffensePenaltyPrescribed = true)
+    (noLawException : c.applicableLawProvidesOtherwiseForThisAttempt = false)
+    (noPreceptException : c.applicablePreceptProvidesOtherwiseForThisAttempt = false) :
+    FailedAttemptProtectedByCanon1328p1 c :=
+  ⟨directed, notCompleted, againstWill, prescribed, noLawException, noPreceptException⟩
 
 theorem canon1328p1_voluntary_failure_does_not_meet_involuntary_attempt_protection
     (c : AttemptedOffenseByCanon1328)
     (voluntary : c.failureToCompleteWasAgainstActorWill = false) :
-    Not (FailedAttemptProtectedByCanon1328p1 c) := by
-  intro covered
-  exact Bool.noConfusion (voluntary.symm.trans covered.2.2.1)
+    ¬ FailedAttemptProtectedByCanon1328p1 c := by
+  simp [FailedAttemptProtectedByCanon1328p1, voluntary]
+
+theorem canon1328p1_applicable_contrary_law_or_precept_blocks_this_exclusion
+    (c : AttemptedOffenseByCanon1328)
+    (exception : c.applicableLawProvidesOtherwiseForThisAttempt = true ∨
+      c.applicablePreceptProvidesOtherwiseForThisAttempt = true) :
+    ¬ FailedAttemptProtectedByCanon1328p1 c := by
+  rcases exception with law | precept
+  · simp [FailedAttemptProtectedByCanon1328p1, law]
+  · simp [FailedAttemptProtectedByCanon1328p1, precept]
+
+theorem canon1328p2_attempt_permits_either_remedy_or_penance
+    (c : AttemptedOffenseByCanon1328)
+    (execution : AttemptExecutionGroundByCanon1328p2 c)
+    (notDesisted : c.spontaneouslyDesistedFromStartedExecution = false) :
+    AttemptResponsePermittedByCanon1328p2 c .penalRemedy ∧
+      AttemptResponsePermittedByCanon1328p2 c .penance :=
+  ⟨.remedy ⟨execution, notDesisted⟩, .penance ⟨execution, notDesisted⟩⟩
 
 theorem canon1328p2_voluntary_desistance_without_harm_blocks_this_penal_remedy_route
     (c : AttemptedOffenseByCanon1328)
-    (desisted : c.actorVoluntarilyDesisted = true)
-    (noHarm : c.scandalDamageOrDangerResulted = false) :
-    Not (PenalRemedyOrPenancePossibleByCanon1328p2 c) /\
-      Not (LesserPenaltyPossibleOnHarmByCanon1328p2 c) := by
+    (desisted : c.spontaneouslyDesistedFromStartedExecution = true)
+    (noHarm : ¬ ResultingHarmGroundByCanon1328p2 c) :
+    ¬ PenalRemedyOrPenancePossibleByCanon1328p2 c ∧
+      ¬ LesserPenaltyPossibleOnHarmByCanon1328p2 c := by
   constructor
-  · intro remedy
-    exact Bool.noConfusion (desisted.symm.trans remedy.2)
+  · simp [PenalRemedyOrPenancePossibleByCanon1328p2, desisted]
   · intro lesser
-    exact Bool.noConfusion (noHarm.symm.trans lesser.2)
+    exact noHarm lesser.2.1
 
-theorem canon1328p2_harm_after_desistance_allows_only_lesser_penalty_route
+theorem canon1328p2_harm_after_desistance_allows_lesser_route_and_blocks_remedy_or_penance
     (c : AttemptedOffenseByCanon1328)
-    (directed : c.actsNaturallyLeadToExecution = true)
-    (desisted : c.actorVoluntarilyDesisted = true)
-    (harm : c.scandalDamageOrDangerResulted = true) :
-    LesserPenaltyPossibleOnHarmByCanon1328p2 c /\
-      Not (PenalRemedyOrPenancePossibleByCanon1328p2 c) := by
-  refine ⟨⟨directed, harm⟩, ?_⟩
-  intro remedy
-  exact Bool.noConfusion (desisted.symm.trans remedy.2)
+    (directed : AttemptExecutionGroundByCanon1328p2 c)
+    (desisted : c.spontaneouslyDesistedFromStartedExecution = true)
+    (harm : ResultingHarmGroundByCanon1328p2 c)
+    (prescribed : c.completedOffensePenaltyPrescribed = true) :
+    LesserPenaltyPossibleOnHarmByCanon1328p2 c ∧
+      ¬ PenalRemedyOrPenancePossibleByCanon1328p2 c := by
+  refine ⟨⟨directed, harm, prescribed⟩, ?_⟩
+  simp [PenalRemedyOrPenancePossibleByCanon1328p2, desisted]
 
 theorem canon1328p2_harm_route_is_available_with_either_desistance_status
     (c : AttemptedOffenseByCanon1328)
-    (directed : c.actsNaturallyLeadToExecution = true)
-    (harm : c.scandalDamageOrDangerResulted = true) :
+    (directed : AttemptExecutionGroundByCanon1328p2 c)
+    (harm : ResultingHarmGroundByCanon1328p2 c)
+    (prescribed : c.completedOffensePenaltyPrescribed = true) :
     LesserPenaltyPossibleOnHarmByCanon1328p2
-      {c with actorVoluntarilyDesisted := true} /\
-    LesserPenaltyPossibleOnHarmByCanon1328p2
-      {c with actorVoluntarilyDesisted := false} :=
-  ⟨⟨directed, harm⟩, ⟨directed, harm⟩⟩
+      {c with spontaneouslyDesistedFromStartedExecution := true} ∧
+      LesserPenaltyPossibleOnHarmByCanon1328p2
+      {c with spontaneouslyDesistedFromStartedExecution := false} :=
+  ⟨⟨directed, harm, prescribed⟩, ⟨directed, harm, prescribed⟩⟩
+
+theorem canon1328p2_completed_offense_is_outside_attempt_response_routes
+    (c : AttemptedOffenseByCanon1328) (completed : c.offenseCompleted = true) :
+    ¬ PenalRemedyOrPenancePossibleByCanon1328p2 c ∧
+      ¬ LesserPenaltyPossibleOnHarmByCanon1328p2 c := by
+  simp [PenalRemedyOrPenancePossibleByCanon1328p2, LesserPenaltyPossibleOnHarmByCanon1328p2,
+    AttemptExecutionGroundByCanon1328p2, completed]
 
 theorem canon1328p2_non_lighter_penalty_is_outside_the_harm_route
     (c : LesserPenaltyChoiceByCanon1328p2)
@@ -2916,22 +3417,44 @@ theorem canon1328p2_non_lighter_penalty_is_outside_the_harm_route
   intro permitted
   exact Bool.noConfusion (notLighter.symm.trans permitted.2.2)
 
-/-! C.1330: an offense consisting in a declaration or other manifestation is
-not consummated when no one perceives the manifestation. -/
+/-! C.1330 establishes a local mandatory classification as unconsummated
+for an unperceived declaration or specified manifestation. Perception of the
+declaration or manifestation does not by itself establish consummation. -/
+inductive ManifestationPerceptionByCanon1330 where
+  | noOnePerceived
+  | someonePerceived
+  | notReviewed
+  deriving DecidableEq
+
 structure ManifestationOffenseByCanon1330 where
-  actConsistsInDeclarationOrManifestation : Bool
-  someonePerceivedTheManifestation : Bool
+  offenseConsistsInDeclaration : Bool
+  offenseConsistsInOtherManifestationOfWill : Bool
+  offenseConsistsInOtherManifestationOfDoctrine : Bool
+  offenseConsistsInOtherManifestationOfKnowledge : Bool
+  perceptionOfSameDeclarationOrManifestation : ManifestationPerceptionByCanon1330
 
-def OffenseConsummatedByCanon1330 (c : ManifestationOffenseByCanon1330) : Prop :=
-  c.actConsistsInDeclarationOrManifestation = true /\
-    c.someonePerceivedTheManifestation = true
+def ListedManifestationOffenseFormByCanon1330 (c : ManifestationOffenseByCanon1330) : Prop :=
+  c.offenseConsistsInDeclaration = true ∨ c.offenseConsistsInOtherManifestationOfWill = true ∨
+    c.offenseConsistsInOtherManifestationOfDoctrine = true ∨
+    c.offenseConsistsInOtherManifestationOfKnowledge = true
 
-theorem canon1330_unperceived_manifestation_is_not_consummated
+def MustDeemNonConsummatedByCanon1330 (c : ManifestationOffenseByCanon1330) : Prop :=
+  ListedManifestationOffenseFormByCanon1330 c ∧
+    c.perceptionOfSameDeclarationOrManifestation = .noOnePerceived
+
+theorem canon1330_unperceived_manifestation_must_be_deemed_not_consummated
     (c : ManifestationOffenseByCanon1330)
-    (noPerception : c.someonePerceivedTheManifestation = false) :
-    Not (OffenseConsummatedByCanon1330 c) := by
-  intro consummated
-  exact Bool.noConfusion (noPerception.symm.trans consummated.2)
+    (form : ListedManifestationOffenseFormByCanon1330 c)
+    (noPerception : c.perceptionOfSameDeclarationOrManifestation = .noOnePerceived) :
+    MustDeemNonConsummatedByCanon1330 c :=
+  ⟨form, noPerception⟩
+
+theorem canon1330_perceived_or_unreviewed_has_no_classification_under_this_rule
+    (c : ManifestationOffenseByCanon1330)
+    (notNoPerception : c.perceptionOfSameDeclarationOrManifestation ≠ .noOnePerceived) :
+    ¬ MustDeemNonConsummatedByCanon1330 c := by
+  intro required
+  exact notNoPerception required.2
 
 /-! C.1365's doctrinal classifications are review inputs; this module models
 only the stated relation among classification, pertinacity, admonition, and
@@ -4133,105 +4656,203 @@ imposed by authority from those who incur a latae sententiae penalty only
 when their cooperation was indispensable and the penalty can affect them. -/
 structure AccompliceAssessmentByCanon1329 where
   isAccomplice : Bool
+  participatesInOffense : Bool
   commonPlanToCommitOffense : Bool
   expresslyNamedInLawOrPrecept : Bool
+  principalPenaltyConstitutedForOffense : Bool
   principalPenaltyMode : PenaltyMode
+  offenseWasCommitted : Bool
+  accompliceNamedInLawOrPrecept : Bool
+  penaltyAttachedToOffense : Bool
+  attachedOffensePenaltyMode : PenaltyMode
   offenseWouldHaveOccurredWithoutAccomplice : Bool
   penaltyByNatureCanAffectAccomplice : Bool
 
-def FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1
+def FerendaeAccomplicePenaltyRequiredByCanon1329p1
     (c : AccompliceAssessmentByCanon1329) : Prop :=
-  c.commonPlanToCommitOffense = true /\ c.expresslyNamedInLawOrPrecept = false /\
+  c.participatesInOffense = true ∧ c.commonPlanToCommitOffense = true ∧
+    c.expresslyNamedInLawOrPrecept = false ∧ c.principalPenaltyConstitutedForOffense = true ∧
     c.principalPenaltyMode = .ferendaeSententiae
 
-def LataePenaltyAppliesToUnlistedAccompliceByCanon1329p2
+def UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2
     (c : AccompliceAssessmentByCanon1329) : Prop :=
-  c.isAccomplice = true /\ c.expresslyNamedInLawOrPrecept = false /\
-    c.principalPenaltyMode = .lataeSententiae /\
-    c.offenseWouldHaveOccurredWithoutAccomplice = false /\
+  c.isAccomplice = true ∧ c.participatesInOffense = true ∧ c.offenseWasCommitted = true ∧
+    c.accompliceNamedInLawOrPrecept = false ∧ c.penaltyAttachedToOffense = true ∧
+    c.attachedOffensePenaltyMode = .lataeSententiae
+
+def UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2
+    (c : AccompliceAssessmentByCanon1329) : Prop :=
+  UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c ∧
+    c.offenseWouldHaveOccurredWithoutAccomplice = false ∧
     c.penaltyByNatureCanAffectAccomplice = true
 
-theorem canon1329p1_no_common_plan_no_ferendae_accomplice_liability
+theorem canon1329p1_no_common_plan_no_ferendae_accomplice_duty_ground
     (c : AccompliceAssessmentByCanon1329) (noPlan : c.commonPlanToCommitOffense = false) :
-    Not (FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1 c) := by
+    Not (FerendaeAccomplicePenaltyRequiredByCanon1329p1 c) := by
   intro liable
-  exact Bool.noConfusion (noPlan.symm.trans liable.1)
+  exact Bool.noConfusion (noPlan.symm.trans liable.2.1)
 
-theorem canon1329p2_nonessential_cooperation_excludes_latae_liability
+theorem canon1329p2_nonessential_cooperation_excludes_this_automatic_ground
     (c : AccompliceAssessmentByCanon1329)
     (notEssential : c.offenseWouldHaveOccurredWithoutAccomplice = true) :
-    Not (LataePenaltyAppliesToUnlistedAccompliceByCanon1329p2 c) := by
-  intro liable
-  exact Bool.noConfusion (notEssential.symm.trans liable.2.2.2.1)
+    ¬ UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2 c := by
+  simp [UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2, notEssential]
 
-/-! Original c.1329 §1 allows the same or a no-graver ferendae penalty for
-an unlisted accomplice in a common plan. Section 2 has the indispensable
-cooperation route for an automatic penalty and a separate imposed-penalty
-fallback. Severity comparisons are reviewed inputs, not a sentencing scale. -/
-structure OriginalCanon1329Outcome where
+/-! Original c.1329 §1 specifies the normative subjection of actual
+unlisted participants in a common plan. Penalty selection is a separately
+reviewed comparison, including the identity of the principal penalty. -/
+inductive AccomplicePenaltySelectionByCanon1329p1 where
+  | samePrincipalPenalty
+  | otherPenaltyEqualGravity
+  | otherPenaltyLesserGravity
+  | otherPenaltyGreaterGravity
+  | comparisonNotEstablished
+  deriving DecidableEq
+
+def AccomplicePenaltySelectionWithinScopeByCanon1329p1
+    (selection : AccomplicePenaltySelectionByCanon1329p1) : Prop :=
+  selection = .samePrincipalPenalty ∨ selection = .otherPenaltyEqualGravity ∨
+    selection = .otherPenaltyLesserGravity
+
+structure AccompliceOutcomeByCanon1329p1 where
   facts : AccompliceAssessmentByCanon1329
-  principalSeverity : Nat
-  accompliceSeverity : Nat
+  reviewedSelection : AccomplicePenaltySelectionByCanon1329p1
+
+def FerendaeAccompliceSelectionCompliesByCanon1329p1
+    (c : AccompliceOutcomeByCanon1329p1) : Prop :=
+  FerendaeAccomplicePenaltyRequiredByCanon1329p1 c.facts ∧
+    AccomplicePenaltySelectionWithinScopeByCanon1329p1 c.reviewedSelection
+
+theorem canon1329p1_2021_established_case_requires_ferendae_penalty
+    (c : AccompliceAssessmentByCanon1329)
+    (participant : c.participatesInOffense = true)
+    (plan : c.commonPlanToCommitOffense = true)
+    (unlisted : c.expresslyNamedInLawOrPrecept = false)
+    (prescribed : c.principalPenaltyConstitutedForOffense = true)
+    (mode : c.principalPenaltyMode = .ferendaeSententiae) :
+    FerendaeAccomplicePenaltyRequiredByCanon1329p1 c :=
+  ⟨participant, plan, unlisted, prescribed, mode⟩
+
+theorem canon1329p1_2021_established_case_and_within_scope_selection_complies
+    (c : AccompliceOutcomeByCanon1329p1)
+    (required : FerendaeAccomplicePenaltyRequiredByCanon1329p1 c.facts)
+    (selection : AccomplicePenaltySelectionWithinScopeByCanon1329p1 c.reviewedSelection) :
+    FerendaeAccompliceSelectionCompliesByCanon1329p1 c :=
+  ⟨required, selection⟩
+
+theorem canon1329p1_2021_graver_selection_outside_route
+    (c : AccompliceOutcomeByCanon1329p1)
+    (graver : c.reviewedSelection = .otherPenaltyGreaterGravity) :
+    ¬ FerendaeAccompliceSelectionCompliesByCanon1329p1 c := by
+  simp [FerendaeAccompliceSelectionCompliesByCanon1329p1,
+    AccomplicePenaltySelectionWithinScopeByCanon1329p1, graver]
+
+abbrev OriginalCanon1329Outcome := AccompliceOutcomeByCanon1329p1
 
 def OriginalFerendaeAccomplicePenaltyByCanon1329p1
     (c : OriginalCanon1329Outcome) : Prop :=
-  FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1 c.facts ∧
-    c.accompliceSeverity ≤ c.principalSeverity
+  FerendaeAccompliceSelectionCompliesByCanon1329p1 c
+
+theorem canon1329p1_1983_established_case_requires_ferendae_penalty
+    (c : AccompliceAssessmentByCanon1329)
+    (participant : c.participatesInOffense = true)
+    (plan : c.commonPlanToCommitOffense = true)
+    (unlisted : c.expresslyNamedInLawOrPrecept = false)
+    (prescribed : c.principalPenaltyConstitutedForOffense = true)
+    (mode : c.principalPenaltyMode = .ferendaeSententiae) :
+    FerendaeAccomplicePenaltyRequiredByCanon1329p1 c :=
+  ⟨participant, plan, unlisted, prescribed, mode⟩
 
 theorem canon1329p1_1983_common_plan_permits_same_or_lesser_gravity
     (c : OriginalCanon1329Outcome)
-    (trigger : FerendaePenaltyAppliesToUnlistedAccompliceByCanon1329p1 c.facts)
-    (notGreater : c.accompliceSeverity ≤ c.principalSeverity) :
+    (trigger : FerendaeAccomplicePenaltyRequiredByCanon1329p1 c.facts)
+    (withinScope : AccomplicePenaltySelectionWithinScopeByCanon1329p1 c.reviewedSelection) :
     OriginalFerendaeAccomplicePenaltyByCanon1329p1 c :=
-  ⟨trigger, notGreater⟩
+  ⟨trigger, withinScope⟩
 
 theorem canon1329p1_1983_graver_accomplice_penalty_is_outside_this_route
     (c : OriginalCanon1329Outcome)
-    (graver : c.principalSeverity < c.accompliceSeverity) :
+    (graver : c.reviewedSelection = .otherPenaltyGreaterGravity) :
     ¬ OriginalFerendaeAccomplicePenaltyByCanon1329p1 c := by
-  intro allowed
-  have notGreater := allowed.2
-  omega
+  exact canon1329p1_2021_graver_selection_outside_route c graver
 
-def OriginalLataeAccomplicePenaltyByCanon1329p2
-    (c : AccompliceAssessmentByCanon1329) : Prop :=
-  LataePenaltyAppliesToUnlistedAccompliceByCanon1329p2 c
+theorem canon1329p1_1983_participation_and_constituted_principal_penalty_required
+    (c : AccompliceAssessmentByCanon1329)
+    (missingCase : c.participatesInOffense = false ∨ c.principalPenaltyConstitutedForOffense = false) :
+    ¬ FerendaeAccomplicePenaltyRequiredByCanon1329p1 c := by
+  rcases missingCase with noParticipation | noPenalty
+  · simp [FerendaeAccomplicePenaltyRequiredByCanon1329p1, noParticipation]
+  · simp [FerendaeAccomplicePenaltyRequiredByCanon1329p1, noPenalty]
 
-def OriginalFerendaeFallbackByCanon1329p2
+def FerendaeFallbackPermittedByCanon1329p2
     (c : AccompliceAssessmentByCanon1329) : Prop :=
-  c.isAccomplice = true ∧
-    c.expresslyNamedInLawOrPrecept = false ∧
-    c.principalPenaltyMode = .lataeSententiae ∧
+  UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c ∧
     (c.offenseWouldHaveOccurredWithoutAccomplice = true ∨
       c.penaltyByNatureCanAffectAccomplice = false)
 
+theorem canon1329p2_2021_indispensable_suitable_cooperator_has_automatic_incurrence_ground
+    (c : AccompliceAssessmentByCanon1329)
+    (sourceCase : UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c)
+    (indispensable : c.offenseWouldHaveOccurredWithoutAccomplice = false)
+    (suitable : c.penaltyByNatureCanAffectAccomplice = true) :
+    UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2 c :=
+  ⟨sourceCase, indispensable, suitable⟩
+
+theorem canon1329p2_2021_nonessential_or_unsuitable_cooperator_has_permissive_fallback
+    (c : AccompliceAssessmentByCanon1329)
+    (sourceCase : UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c)
+    (otherwise : c.offenseWouldHaveOccurredWithoutAccomplice = true ∨
+      c.penaltyByNatureCanAffectAccomplice = false) :
+    FerendaeFallbackPermittedByCanon1329p2 c :=
+  ⟨sourceCase, otherwise⟩
+
+theorem canon1329p2_2021_missing_committed_offense_blocks_both_local_routes
+    (c : AccompliceAssessmentByCanon1329) (notCommitted : c.offenseWasCommitted = false) :
+    ¬ UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2 c ∧
+      ¬ FerendaeFallbackPermittedByCanon1329p2 c := by
+  simp [UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2,
+    FerendaeFallbackPermittedByCanon1329p2,
+    UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2, notCommitted]
+
+def OriginalLataeAccomplicePenaltyByCanon1329p2
+    (c : AccompliceAssessmentByCanon1329) : Prop :=
+  UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2 c
+
+def OriginalFerendaeFallbackPermittedByCanon1329p2
+    (c : AccompliceAssessmentByCanon1329) : Prop :=
+  FerendaeFallbackPermittedByCanon1329p2 c
+
 theorem canon1329p2_1983_indispensable_suitable_cooperator_incurs_automatic_penalty
     (c : AccompliceAssessmentByCanon1329)
-    (accomplice : c.isAccomplice = true)
-    (unlisted : c.expresslyNamedInLawOrPrecept = false)
-    (automatic : c.principalPenaltyMode = .lataeSententiae)
+    (sourceCase : UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c)
     (indispensable : c.offenseWouldHaveOccurredWithoutAccomplice = false)
     (canAffect : c.penaltyByNatureCanAffectAccomplice = true) :
     OriginalLataeAccomplicePenaltyByCanon1329p2 c :=
-  ⟨accomplice, unlisted, automatic, indispensable, canAffect⟩
+  ⟨sourceCase, indispensable, canAffect⟩
 
 theorem canon1329p2_1983_nonessential_cooperator_has_imposed_fallback
     (c : AccompliceAssessmentByCanon1329)
-    (accomplice : c.isAccomplice = true)
-    (unlisted : c.expresslyNamedInLawOrPrecept = false)
-    (automatic : c.principalPenaltyMode = .lataeSententiae)
+    (sourceCase : UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c)
     (nonessential : c.offenseWouldHaveOccurredWithoutAccomplice = true) :
-    OriginalFerendaeFallbackByCanon1329p2 c :=
-  ⟨accomplice, unlisted, automatic, Or.inl nonessential⟩
+    OriginalFerendaeFallbackPermittedByCanon1329p2 c :=
+  ⟨sourceCase, Or.inl nonessential⟩
 
 theorem canon1329p2_1983_unsuitable_automatic_penalty_has_imposed_fallback
     (c : AccompliceAssessmentByCanon1329)
-    (accomplice : c.isAccomplice = true)
-    (unlisted : c.expresslyNamedInLawOrPrecept = false)
-    (automatic : c.principalPenaltyMode = .lataeSententiae)
+    (sourceCase : UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2 c)
     (unsuitable : c.penaltyByNatureCanAffectAccomplice = false) :
-    OriginalFerendaeFallbackByCanon1329p2 c :=
-  ⟨accomplice, unlisted, automatic, Or.inr unsuitable⟩
+    OriginalFerendaeFallbackPermittedByCanon1329p2 c :=
+  ⟨sourceCase, Or.inr unsuitable⟩
+
+theorem canon1329p2_1983_no_attached_penalty_no_incurrence_or_fallback
+    (c : AccompliceAssessmentByCanon1329)
+    (none : c.penaltyAttachedToOffense = false) :
+    ¬ OriginalLataeAccomplicePenaltyByCanon1329p2 c ∧
+      ¬ OriginalFerendaeFallbackPermittedByCanon1329p2 c := by
+  simp [OriginalLataeAccomplicePenaltyByCanon1329p2,
+    UnlistedAccompliceAutomaticIncurrenceGroundByCanon1329p2,
+    OriginalFerendaeFallbackPermittedByCanon1329p2, FerendaeFallbackPermittedByCanon1329p2,
+    UnlistedAccompliceAutomaticPenaltyCaseByCanon1329p2, none]
 
 /-! C.1318 constrains the creation of automatic penalties and censures.
 Whether a concrete offense meets the legal threshold remains a reviewed input. -/
@@ -5272,95 +5893,220 @@ structure ExpiatoryPenaltyDescriptorByCanon1336 where
 
 /-! C.1332 applies the first four c.1331 §1 prohibitions to an interdict,
 while c.1333 §3 states limits that remain outside a suspension's scope. -/
-inductive InterdictProhibitedActByCanon1332p1 where
-  | celebrateSacraments
-  | receiveSacraments
-  | administerSacramentalsOrLiturgicalRites
-  | activeLiturgicalParticipation
-  deriving DecidableEq, Repr
+abbrev InterdictProhibitedActByCanon1332p1 := ExcommunicationForbiddenActByCanon1331p1
+
+inductive InterdictScopeByCanon1332 where
+  | fullDefault
+  | limitedByLawOrPrecept
+  | notReviewed
+  deriving DecidableEq
+
+inductive LimitedInterdictTargetByCanon1332p2 where
+  | particularAction (identity : Nat) (kind : InterdictProhibitedActByCanon1332p1)
+  | otherIndividualRight (identity : Nat)
+  deriving DecidableEq
+
+def LimitedInterdictTargetWithinSourceScopeByCanon1332p2
+    (target : LimitedInterdictTargetByCanon1332p2) : Prop :=
+  match target with
+  | .particularAction _ kind => ExcommunicationActUnderFirstFourItemsByCanon1331 kind
+  | .otherIndividualRight _ => True
+
+inductive LimitedInterdictNormSourceByCanon1332p2 where
+  | law
+  | precept
+  deriving DecidableEq
+
+structure LimitedInterdictDefinitionByCanon1332p2 where
+  source : LimitedInterdictNormSourceByCanon1332p2
+  specifiedTarget : LimitedInterdictTargetByCanon1332p2 → Prop
+
+/-- Scope of the proposed norm only: particular listed actions or other
+individual rights. The supplied target identities and membership are legal
+and factual classifications, not an assertion of competent enactment. -/
+def LimitedInterdictScopeWithinSourceByCanon1332p2
+    (definition : LimitedInterdictDefinitionByCanon1332p2) : Prop :=
+  (∃ target, definition.specifiedTarget target) ∧
+    ∀ target, definition.specifiedTarget target →
+      LimitedInterdictTargetWithinSourceScopeByCanon1332p2 target
 
 structure InterdictCaseByCanon1332 where
-  interdictIncurredOrImposed : Bool
-  lawOrPreceptLimitsInterdictToSomeActsOrRights : Bool
-  lawOrPreceptSpecifiesThisActAsProhibited : Bool
+  currentlyBoundByInterdict : Prop
+  scope : InterdictScopeByCanon1332
+  limitedDefinition : Option LimitedInterdictDefinitionByCanon1332p2
 
+/-- The default rule is applicable to the referenced first four items in
+a reviewed unrestricted interdict. A limited interdict is treated separately
+by the law or precept that specifies its scope. -/
 def ProhibitedByInterdictByCanon1332p1
-    (c : InterdictCaseByCanon1332) (_act : InterdictProhibitedActByCanon1332p1) : Prop :=
-  c.interdictIncurredOrImposed = true
+    (c : InterdictCaseByCanon1332) (act : InterdictProhibitedActByCanon1332p1) : Prop :=
+  c.currentlyBoundByInterdict ∧ c.scope = .fullDefault ∧
+    ExcommunicationActUnderFirstFourItemsByCanon1331 act
 
 def ProhibitedUnderLimitedInterdictByCanon1332p2
-    (c : InterdictCaseByCanon1332) (_act : InterdictProhibitedActByCanon1332p1) : Prop :=
-  c.interdictIncurredOrImposed = true /\
-    (c.lawOrPreceptLimitsInterdictToSomeActsOrRights = false \/
-      c.lawOrPreceptSpecifiesThisActAsProhibited = true)
+    (c : InterdictCaseByCanon1332) (target : LimitedInterdictTargetByCanon1332p2) : Prop :=
+  c.currentlyBoundByInterdict ∧ c.scope = .limitedByLawOrPrecept ∧
+    ∃ definition, c.limitedDefinition = some definition ∧
+      LimitedInterdictScopeWithinSourceByCanon1332p2 definition ∧
+      definition.specifiedTarget target
 
 theorem canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions
     (c : InterdictCaseByCanon1332) (act : InterdictProhibitedActByCanon1332p1)
-    (interdict : c.interdictIncurredOrImposed = true) :
-    ProhibitedByInterdictByCanon1332p1 c act := interdict
+    (interdict : c.currentlyBoundByInterdict)
+    (fullScope : c.scope = .fullDefault)
+    (listed : ExcommunicationActUnderFirstFourItemsByCanon1331 act) :
+    ProhibitedByInterdictByCanon1332p1 c act :=
+  ⟨interdict, fullScope, listed⟩
 
-theorem canon1332p2_limited_interdict_requires_this_act_to_be_specified
+theorem canon1332p1_nondefault_scope_no_default_prohibition
     (c : InterdictCaseByCanon1332) (act : InterdictProhibitedActByCanon1332p1)
-    (limited : c.lawOrPreceptLimitsInterdictToSomeActsOrRights = true)
-    (prohibited : ProhibitedUnderLimitedInterdictByCanon1332p2 c act) :
-    c.lawOrPreceptSpecifiesThisActAsProhibited = true := by
-  rcases prohibited.2 with unlimited | specified
-  · exact False.elim (Bool.noConfusion (limited.symm.trans unlimited))
-  · exact specified
+    (notDefault : c.scope ≠ .fullDefault) :
+    ¬ ProhibitedByInterdictByCanon1332p1 c act := by
+  intro prohibited
+  exact notDefault prohibited.2.1
+
+theorem canon1332p2_limited_scope_definition_requires_only_source_targets
+    (definition : LimitedInterdictDefinitionByCanon1332p2)
+    (hasTarget : ∃ target, definition.specifiedTarget target)
+    (allAllowed : ∀ target, definition.specifiedTarget target →
+      LimitedInterdictTargetWithinSourceScopeByCanon1332p2 target) :
+    LimitedInterdictScopeWithinSourceByCanon1332p2 definition :=
+  ⟨hasTarget, allAllowed⟩
+
+theorem canon1332p2_reviewed_limited_scope_prohibits_exact_specified_target
+    (c : InterdictCaseByCanon1332) (target : LimitedInterdictTargetByCanon1332p2)
+    (definition : LimitedInterdictDefinitionByCanon1332p2)
+    (bound : c.currentlyBoundByInterdict)
+    (limited : c.scope = .limitedByLawOrPrecept)
+    (actualDefinition : c.limitedDefinition = some definition)
+    (withinScope : LimitedInterdictScopeWithinSourceByCanon1332p2 definition)
+    (specified : definition.specifiedTarget target) :
+    ProhibitedUnderLimitedInterdictByCanon1332p2 c target :=
+  ⟨bound, limited, definition, actualDefinition, withinScope, specified⟩
+
+theorem canon1332p2_limited_interdict_requires_this_target_to_be_specified
+    (c : InterdictCaseByCanon1332) (target : LimitedInterdictTargetByCanon1332p2)
+    (definition : LimitedInterdictDefinitionByCanon1332p2)
+    (actualDefinition : c.limitedDefinition = some definition)
+    (prohibited : ProhibitedUnderLimitedInterdictByCanon1332p2 c target) :
+    definition.specifiedTarget target := by
+  rcases prohibited.2.2 with ⟨chosen, chosenDefinition, _, selected⟩
+  have same : chosen = definition := Option.some.inj (chosenDefinition.symm.trans actualDefinition)
+  subst chosen
+  exact selected
+
+theorem canon1332p2_no_reviewed_definition_no_limited_prohibition
+    (c : InterdictCaseByCanon1332) (target : LimitedInterdictTargetByCanon1332p2)
+    (noDefinition : c.limitedDefinition = none) :
+    ¬ ProhibitedUnderLimitedInterdictByCanon1332p2 c target := by
+  intro prohibited
+  rcases prohibited.2.2 with ⟨definition, defined, _⟩
+  rw [noDefinition] at defined
+  cases defined
 
 structure InterdictLiturgicalActionByCanon1332p3 where
-  interdictProhibitsOneOfFirstFourCanon1331Acts : Bool
-  offenderAttemptsProhibitedAction : Bool
-  graveCausePreventsRestraint : Bool
+  interdict : InterdictCaseByCanon1332
+  proposedActionIdentity : Nat
+  proposedActionKind : InterdictProhibitedActByCanon1332p1
+  referencedCanon1331p2ContextAppliesToThisInterdict : Prop
+  wishesToPerformThisAction : Prop
+  graveCauseObstructsRequiredResponse : Prop
 
+def InterdictActuallyProhibitsReferencedActionByCanon1332p3
+    (c : InterdictLiturgicalActionByCanon1332p3) : Prop :=
+  ExcommunicationActUnderFirstFourItemsByCanon1331 c.proposedActionKind ∧
+    (ProhibitedByInterdictByCanon1332p1 c.interdict c.proposedActionKind ∨
+      ProhibitedUnderLimitedInterdictByCanon1332p2 c.interdict
+        (.particularAction c.proposedActionIdentity c.proposedActionKind))
+
+/-- The incorporated c.1331 §2 n.1 context requires qualified review as
+applied to an interdict, including its public-stage scope. No excommunication
+status or decision about the precise imported public-stage rule is inferred. -/
 def InterdictRestraintRequiredByCanon1332p3 (c : InterdictLiturgicalActionByCanon1332p3) : Prop :=
-  c.interdictProhibitsOneOfFirstFourCanon1331Acts = true /\
-    c.offenderAttemptsProhibitedAction = true /\ c.graveCausePreventsRestraint = false
+  InterdictActuallyProhibitsReferencedActionByCanon1332p3 c ∧
+    c.referencedCanon1331p2ContextAppliesToThisInterdict ∧
+    c.wishesToPerformThisAction ∧ ¬ c.graveCauseObstructsRequiredResponse
+
+theorem canon1332p3_referenced_action_and_reviewed_context_requires_response
+    (c : InterdictLiturgicalActionByCanon1332p3)
+    (prohibited : InterdictActuallyProhibitsReferencedActionByCanon1332p3 c)
+    (context : c.referencedCanon1331p2ContextAppliesToThisInterdict)
+    (wishes : c.wishesToPerformThisAction)
+    (noGraveCause : ¬ c.graveCauseObstructsRequiredResponse) :
+    InterdictRestraintRequiredByCanon1332p3 c :=
+  ⟨prohibited, context, wishes, noGraveCause⟩
 
 theorem canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint
     (c : InterdictLiturgicalActionByCanon1332p3)
-    (graveCause : c.graveCausePreventsRestraint = true) :
-    Not (InterdictRestraintRequiredByCanon1332p3 c) := by
+    (graveCause : c.graveCauseObstructsRequiredResponse) :
+    ¬ InterdictRestraintRequiredByCanon1332p3 c := by
   intro required
-  exact Bool.noConfusion (graveCause.symm.trans required.2.2)
+  exact required.2.2.2 graveCause
+
+theorem canon1332p3_unreviewed_reference_context_no_response_duty
+    (c : InterdictLiturgicalActionByCanon1332p3)
+    (noContext : ¬ c.referencedCanon1331p2ContextAppliesToThisInterdict) :
+    ¬ InterdictRestraintRequiredByCanon1332p3 c := by
+  intro required
+  exact noContext required.2.1
 
 /-! The original c.1332 refers only to original c.1331 §1 nn.1–2 and adds
 the §2 n.1 restraint after imposition or declaration. -/
 inductive OriginalInterdictActByCanon1332 where
-  | ministerialLiturgicalParticipation
-  | sacramentalCelebrationOrReception
-  deriving DecidableEq, Repr
+  | ministerialParticipation (participation : OriginalWorshipParticipationByCanon1331p1i1)
+  | sacramentalAct (act : OriginalSacramentalActByCanon1331p1i2)
+  | unrelatedAct
+
+def OriginalInterdictActWithinReferencedItemsByCanon1332
+    (act : OriginalInterdictActByCanon1332) : Prop :=
+  match act with
+  | .ministerialParticipation participation =>
+      OriginalMinisterialParticipationWithinSourceScopeByCanon1331p1i1 participation
+  | .sacramentalAct sacramental => OriginalSacramentalActWithinSourceScopeByCanon1331p1i2 sacramental
+  | .unrelatedAct => False
 
 structure OriginalInterdictCaseByCanon1332 where
-  interdictIncurredOrImposed : Bool
-  interdictImposedOrDeclared : Bool
-  attemptsMinisterialLiturgicalParticipation : Bool
-  graveCausePreventsRestraint : Bool
+  currentlyBoundByInterdict : Prop
+  interdictImposed : Prop
+  interdictDeclared : Prop
+  proposedMinisterialParticipation : OriginalWorshipParticipationByCanon1331p1i1
+  wishesToEngageInThisParticipation : Prop
+  graveCauseObstructsRequiredResponse : Prop
 
 def OriginalInterdictProhibitsByCanon1332
     (c : OriginalInterdictCaseByCanon1332)
-    (_act : OriginalInterdictActByCanon1332) : Prop :=
-  c.interdictIncurredOrImposed = true
+    (act : OriginalInterdictActByCanon1332) : Prop :=
+  c.currentlyBoundByInterdict ∧ OriginalInterdictActWithinReferencedItemsByCanon1332 act
 
 def OriginalInterdictRestraintByCanon1332
     (c : OriginalInterdictCaseByCanon1332) : Prop :=
-  c.interdictImposedOrDeclared = true ∧
-    c.attemptsMinisterialLiturgicalParticipation = true ∧
-    c.graveCausePreventsRestraint = false
+  OriginalInterdictProhibitsByCanon1332 c (.ministerialParticipation c.proposedMinisterialParticipation) ∧
+    (c.interdictImposed ∨ c.interdictDeclared) ∧ c.wishesToEngageInThisParticipation ∧
+    ¬ c.graveCauseObstructsRequiredResponse
 
 theorem canon1332_1983_interdict_carries_two_original_excommunication_groups
     (c : OriginalInterdictCaseByCanon1332)
-    (interdict : c.interdictIncurredOrImposed = true)
-    (act : OriginalInterdictActByCanon1332) :
-    OriginalInterdictProhibitsByCanon1332 c act := interdict
+    (interdict : c.currentlyBoundByInterdict)
+    (act : OriginalInterdictActByCanon1332)
+    (referenced : OriginalInterdictActWithinReferencedItemsByCanon1332 act) :
+    OriginalInterdictProhibitsByCanon1332 c act :=
+  ⟨interdict, referenced⟩
 
 theorem canon1332_1983_public_interdict_adds_liturgical_restraint
     (c : OriginalInterdictCaseByCanon1332)
-    (publicStage : c.interdictImposedOrDeclared = true)
-    (attempt : c.attemptsMinisterialLiturgicalParticipation = true)
-    (noGraveCause : c.graveCausePreventsRestraint = false) :
+    (prohibited : OriginalInterdictProhibitsByCanon1332 c
+      (.ministerialParticipation c.proposedMinisterialParticipation))
+    (publicStage : c.interdictImposed ∨ c.interdictDeclared)
+    (wishes : c.wishesToEngageInThisParticipation)
+    (noGraveCause : ¬ c.graveCauseObstructsRequiredResponse) :
     OriginalInterdictRestraintByCanon1332 c :=
-  ⟨publicStage, attempt, noGraveCause⟩
+  ⟨prohibited, publicStage, wishes, noGraveCause⟩
+
+theorem canon1332_1983_no_current_interdict_no_liturgical_restraint_duty
+    (c : OriginalInterdictCaseByCanon1332) (notBound : ¬ c.currentlyBoundByInterdict) :
+    ¬ OriginalInterdictRestraintByCanon1332 c := by
+  intro restraint
+  exact notBound restraint.1.1
 
 structure SuspensionExclusionByCanon1333p3 where
   officeOrPowerOutsideSuperiorAuthority : Bool
@@ -5443,51 +6189,74 @@ structure CircumstanceRuleByCanon1327 where
   effect : Canon1327CircumstanceEffect
   preceptConstitutesThePenaltyAtIssue : Bool
 
-def CircumstanceRuleAuthorizedByCanon1327 (c : CircumstanceRuleByCanon1327) : Prop :=
-  c.source = .particularLaw \/
-    (c.source = .penalPrecept /\ c.preceptConstitutesThePenaltyAtIssue = true)
-
-theorem canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes
-    (c : CircumstanceRuleByCanon1327)
-    (precept : c.source = .penalPrecept)
-    (authorized : CircumstanceRuleAuthorizedByCanon1327 c) :
-    c.preceptConstitutesThePenaltyAtIssue = true := by
-  rcases authorized with law | ⟨source, penalty⟩
-  · have contradiction : Canon1327NormSource.penalPrecept = .particularLaw := precept.symm.trans law
-    cases contradiction
-  · exact penalty
-
-/-! Original c.1327 names three effects and permits particular legislation
-by a general norm or by individual offense. A precept's effect remains
-restricted to the penalty constituted by that precept. -/
-inductive OriginalCanon1327LawForm where
+inductive Canon1327LawForm where
   | generalNorm | individualOffense
   deriving DecidableEq
 
-structure OriginalCanon1327Case where
+structure Canon1327Case where
   rule : CircumstanceRuleByCanon1327
-  lawForm : OriginalCanon1327LawForm
+  lawForm : Canon1327LawForm
   crossReferencedCasesBeyond1323To1326 : Bool
+
+/-- Both witnesses explicitly distinguish two independent authority routes.
+The legal classification of additional circumstances and own-penalty identity
+are supplied case facts. -/
+def CircumstanceRuleAuthorizedByCanon1327 (c : Canon1327Case) : Prop :=
+  (c.rule.source = .particularLaw ∧ c.crossReferencedCasesBeyond1323To1326 = true) ∨
+    (c.rule.source = .penalPrecept ∧ c.rule.preceptConstitutesThePenaltyAtIssue = true)
+
+theorem canon1327_2021_particular_law_may_add_each_effect_in_either_form
+    (c : Canon1327Case) (law : c.rule.source = .particularLaw)
+    (beyond : c.crossReferencedCasesBeyond1323To1326 = true) :
+    CircumstanceRuleAuthorizedByCanon1327 c :=
+  Or.inl ⟨law, beyond⟩
+
+theorem canon1327_2021_precept_own_penalty_route
+    (c : Canon1327Case) (precept : c.rule.source = .penalPrecept)
+    (ownPenalty : c.rule.preceptConstitutesThePenaltyAtIssue = true) :
+    CircumstanceRuleAuthorizedByCanon1327 c :=
+  Or.inr ⟨precept, ownPenalty⟩
+
+theorem canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes
+    (c : Canon1327Case)
+    (precept : c.rule.source = .penalPrecept)
+    (authorized : CircumstanceRuleAuthorizedByCanon1327 c) :
+    c.rule.preceptConstitutesThePenaltyAtIssue = true := by
+  rcases authorized with ⟨law, _⟩ | ⟨_, penalty⟩
+  · have contradiction : Canon1327NormSource.penalPrecept = .particularLaw :=
+      precept.symm.trans law
+    cases contradiction
+  · exact penalty
+
+/-! The original wording is independently matched to the same two authority
+routes; its source identity and proof mapping remain historical. -/
+abbrev OriginalCanon1327LawForm := Canon1327LawForm
+abbrev OriginalCanon1327Case := Canon1327Case
 
 def OriginalCircumstanceRuleAuthorizedByCanon1327
     (c : OriginalCanon1327Case) : Prop :=
-  c.crossReferencedCasesBeyond1323To1326 = true ∧
-    CircumstanceRuleAuthorizedByCanon1327 c.rule
+  CircumstanceRuleAuthorizedByCanon1327 c
 
 theorem canon1327_1983_particular_law_may_add_each_effect_in_either_form
     (c : OriginalCanon1327Case)
     (law : c.rule.source = .particularLaw)
     (beyond : c.crossReferencedCasesBeyond1323To1326 = true) :
     OriginalCircumstanceRuleAuthorizedByCanon1327 c :=
-  ⟨beyond, Or.inl law⟩
+  Or.inl ⟨law, beyond⟩
+
+theorem canon1327_1983_precept_own_penalty_route
+    (c : OriginalCanon1327Case)
+    (precept : c.rule.source = .penalPrecept)
+    (ownPenalty : c.rule.preceptConstitutesThePenaltyAtIssue = true) :
+    OriginalCircumstanceRuleAuthorizedByCanon1327 c :=
+  Or.inr ⟨precept, ownPenalty⟩
 
 theorem canon1327_1983_precept_effect_requires_its_own_penalty
     (c : OriginalCanon1327Case)
     (precept : c.rule.source = .penalPrecept)
     (authorized : OriginalCircumstanceRuleAuthorizedByCanon1327 c) :
     c.rule.preceptConstitutesThePenaltyAtIssue = true :=
-  canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes
-    c.rule precept authorized.2
+  canon1327_precept_circumstance_must_be_tied_to_penalty_it_constitutes c precept authorized
 
 /-! C.1337 §1 distinguishes prohibition of residence, which can affect
 clerics or religious, from prescription of residence, whose personal scope is
@@ -6622,69 +7391,165 @@ theorem canon1334p2_1983_unrestricted_automatic_suspension_has_each_c1333p1_effe
     (effect : SuspensionEffectByCanon1333p1) :
     OriginalUndeterminedSuspensionEffectByCanon1334p2 r effect := automatic
 
+inductive SuspensionActScopeByCanon1333p1 where
+  | allActs
+  | particularActs (specified : Nat → Prop)
+  | outsideSpecifiedScope
+  | notReviewed
+
+/-- Numerical identifiers distinguish individual acts only; they do not
+encode their legal classification or gravity. -/
+def SuspensionActIncludedByCanon1333p1 (scope : SuspensionActScopeByCanon1333p1)
+    (actIdentity : Nat) : Prop :=
+  match scope with
+  | .allActs => True
+  | .particularActs specified => specified actIdentity
+  | .outsideSpecifiedScope | .notReviewed => False
+
 structure SuspensionScopeByCanon1333p1 where
-  orderPowerActsSpecified : Bool
-  governancePowerActsSpecified : Bool
+  orderPowerActsScope : SuspensionActScopeByCanon1333p1
+  governancePowerActsScope : SuspensionActScopeByCanon1333p1
   officeRightsOrDutiesSpecified : Bool
 
-def SuspensionProhibitsByCanon1333p1
-    (c : SuspensionScopeByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) : Prop :=
+def SuspensionEffectSpecifiedByCanon1333p1
+    (c : SuspensionScopeByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat) : Prop :=
   match effect with
-  | .orderPowerActs => c.orderPowerActsSpecified = true
-  | .governancePowerActs => c.governancePowerActsSpecified = true
+  | .orderPowerActs => SuspensionActIncludedByCanon1333p1 c.orderPowerActsScope actIdentity
+  | .governancePowerActs => SuspensionActIncludedByCanon1333p1 c.governancePowerActsScope actIdentity
   | .officeRightsOrDuties => c.officeRightsOrDutiesSpecified = true
 
+structure SuspensionCaseByCanon1333p1 where
+  currentlyBoundBySuspension : Prop
+  scope : SuspensionScopeByCanon1333p1
+
+def SuspensionProhibitsByCanon1333p1
+    (c : SuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat) : Prop :=
+  c.currentlyBoundBySuspension ∧ SuspensionEffectSpecifiedByCanon1333p1 c.scope effect actIdentity
+
+theorem canon1333p1_2021_currently_suspended_person_prohibited_for_specified_scope
+    (c : SuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat)
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionEffectSpecifiedByCanon1333p1 c.scope effect actIdentity) :
+    SuspensionProhibitsByCanon1333p1 c effect actIdentity :=
+  ⟨bound, specified⟩
+
+theorem canon1333p1_2021_no_current_suspension_no_local_prohibition
+    (c : SuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat)
+    (notBound : ¬ c.currentlyBoundBySuspension) :
+    ¬ SuspensionProhibitsByCanon1333p1 c effect actIdentity := by
+  intro prohibited
+  exact notBound prohibited.1
+
 theorem canon1333p1_suspension_prohibits_specified_order_acts
-    (c : SuspensionScopeByCanon1333p1) (specified : c.orderPowerActsSpecified = true) :
-    SuspensionProhibitsByCanon1333p1 c .orderPowerActs := specified
+    (c : SuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionActIncludedByCanon1333p1 c.scope.orderPowerActsScope actIdentity) :
+    SuspensionProhibitsByCanon1333p1 c .orderPowerActs actIdentity :=
+  ⟨bound, specified⟩
+
+theorem canon1333p1i1_2021_unselected_order_act_no_prohibition_under_this_scope
+    (c : SuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (unselected : ¬ SuspensionActIncludedByCanon1333p1 c.scope.orderPowerActsScope actIdentity) :
+    ¬ SuspensionProhibitsByCanon1333p1 c .orderPowerActs actIdentity := by
+  intro prohibited
+  exact unselected prohibited.2
 
 theorem canon1333p1_suspension_prohibits_specified_governance_acts
-    (c : SuspensionScopeByCanon1333p1) (specified : c.governancePowerActsSpecified = true) :
-    SuspensionProhibitsByCanon1333p1 c .governancePowerActs := specified
+    (c : SuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionActIncludedByCanon1333p1 c.scope.governancePowerActsScope actIdentity) :
+    SuspensionProhibitsByCanon1333p1 c .governancePowerActs actIdentity :=
+  ⟨bound, specified⟩
+
+theorem canon1333p1i2_2021_unselected_governance_act_no_prohibition_under_this_scope
+    (c : SuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (unselected : ¬ SuspensionActIncludedByCanon1333p1 c.scope.governancePowerActsScope actIdentity) :
+    ¬ SuspensionProhibitsByCanon1333p1 c .governancePowerActs actIdentity := by
+  intro prohibited
+  exact unselected prohibited.2
 
 theorem canon1333p1_suspension_prohibits_specified_office_rights_or_duties
-    (c : SuspensionScopeByCanon1333p1) (specified : c.officeRightsOrDutiesSpecified = true) :
-    SuspensionProhibitsByCanon1333p1 c .officeRightsOrDuties := specified
+    (c : SuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (bound : c.currentlyBoundBySuspension)
+    (specified : c.scope.officeRightsOrDutiesSpecified = true) :
+    SuspensionProhibitsByCanon1333p1 c .officeRightsOrDuties actIdentity :=
+  ⟨bound, specified⟩
 
 /-! Original c.1333 restricts suspension to clerics and lists three kinds of
 acts or office effects. The later invalidity condition, three exclusions,
 and restitution rule are represented independently. -/
 structure OriginalSuspensionCaseByCanon1333p1 where
   targetIsCleric : Bool
+  currentlyBoundBySuspension : Prop
   scope : SuspensionScopeByCanon1333p1
+
+def OriginalSuspensionTargetCoveredByCanon1333p1 (c : OriginalSuspensionCaseByCanon1333p1) : Prop :=
+  c.targetIsCleric = true
 
 def OriginalSuspensionProhibitsByCanon1333p1
     (c : OriginalSuspensionCaseByCanon1333p1)
-    (effect : SuspensionEffectByCanon1333p1) : Prop :=
-  c.targetIsCleric = true ∧
-    SuspensionProhibitsByCanon1333p1 c.scope effect
+    (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat) : Prop :=
+  OriginalSuspensionTargetCoveredByCanon1333p1 c ∧ c.currentlyBoundBySuspension ∧
+    SuspensionEffectSpecifiedByCanon1333p1 c.scope effect actIdentity
 
 theorem canon1333p1_1983_suspension_only_affects_clerics
     (c : OriginalSuspensionCaseByCanon1333p1)
-    (effect : SuspensionEffectByCanon1333p1)
-    (prohibited : OriginalSuspensionProhibitsByCanon1333p1 c effect) :
+    (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat)
+    (prohibited : OriginalSuspensionProhibitsByCanon1333p1 c effect actIdentity) :
     c.targetIsCleric = true := prohibited.1
 
-theorem canon1333p1i1_1983_specified_order_acts_prohibited
-    (c : OriginalSuspensionCaseByCanon1333p1)
+theorem canon1333p1_1983_currently_suspended_cleric_prohibited_for_specified_scope
+    (c : OriginalSuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat)
     (cleric : c.targetIsCleric = true)
-    (specified : c.scope.orderPowerActsSpecified = true) :
-    OriginalSuspensionProhibitsByCanon1333p1 c .orderPowerActs :=
-  ⟨cleric, specified⟩
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionEffectSpecifiedByCanon1333p1 c.scope effect actIdentity) :
+    OriginalSuspensionProhibitsByCanon1333p1 c effect actIdentity :=
+  ⟨cleric, bound, specified⟩
+
+theorem canon1333p1_1983_no_current_suspension_no_local_prohibition
+    (c : OriginalSuspensionCaseByCanon1333p1) (effect : SuspensionEffectByCanon1333p1) (actIdentity : Nat)
+    (notBound : ¬ c.currentlyBoundBySuspension) :
+    ¬ OriginalSuspensionProhibitsByCanon1333p1 c effect actIdentity := by
+  intro prohibited
+  exact notBound prohibited.2.1
+
+theorem canon1333p1i1_1983_specified_order_acts_prohibited
+    (c : OriginalSuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (cleric : c.targetIsCleric = true)
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionActIncludedByCanon1333p1 c.scope.orderPowerActsScope actIdentity) :
+    OriginalSuspensionProhibitsByCanon1333p1 c .orderPowerActs actIdentity :=
+  ⟨cleric, bound, specified⟩
+
+theorem canon1333p1i1_1983_unselected_order_act_no_prohibition_under_this_scope
+    (c : OriginalSuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (unselected : ¬ SuspensionActIncludedByCanon1333p1 c.scope.orderPowerActsScope actIdentity) :
+    ¬ OriginalSuspensionProhibitsByCanon1333p1 c .orderPowerActs actIdentity := by
+  intro prohibited
+  exact unselected prohibited.2.2
 
 theorem canon1333p1i2_1983_specified_governance_acts_prohibited
-    (c : OriginalSuspensionCaseByCanon1333p1)
+    (c : OriginalSuspensionCaseByCanon1333p1) (actIdentity : Nat)
     (cleric : c.targetIsCleric = true)
-    (specified : c.scope.governancePowerActsSpecified = true) :
-    OriginalSuspensionProhibitsByCanon1333p1 c .governancePowerActs :=
-  ⟨cleric, specified⟩
+    (bound : c.currentlyBoundBySuspension)
+    (specified : SuspensionActIncludedByCanon1333p1 c.scope.governancePowerActsScope actIdentity) :
+    OriginalSuspensionProhibitsByCanon1333p1 c .governancePowerActs actIdentity :=
+  ⟨cleric, bound, specified⟩
+
+theorem canon1333p1i2_1983_unselected_governance_act_no_prohibition_under_this_scope
+    (c : OriginalSuspensionCaseByCanon1333p1) (actIdentity : Nat)
+    (unselected : ¬ SuspensionActIncludedByCanon1333p1 c.scope.governancePowerActsScope actIdentity) :
+    ¬ OriginalSuspensionProhibitsByCanon1333p1 c .governancePowerActs actIdentity := by
+  intro prohibited
+  exact unselected prohibited.2.2
 
 theorem canon1333p1i3_1983_specified_office_rights_or_duties_prohibited
-    (c : OriginalSuspensionCaseByCanon1333p1)
+    (c : OriginalSuspensionCaseByCanon1333p1) (actIdentity : Nat)
     (cleric : c.targetIsCleric = true)
+    (bound : c.currentlyBoundBySuspension)
     (specified : c.scope.officeRightsOrDutiesSpecified = true) :
-    OriginalSuspensionProhibitsByCanon1333p1 c .officeRightsOrDuties :=
-  ⟨cleric, specified⟩
+    OriginalSuspensionProhibitsByCanon1333p1 c .officeRightsOrDuties actIdentity :=
+  ⟨cleric, bound, specified⟩
 
 theorem canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence
     (c : SuspensionDispositionByCanon1333)
@@ -7681,16 +8546,77 @@ theorem canon1312p3_1983_remedy_and_penance_emphasized_purposes :
       ¬ PurposeEmphasizedForPenanceByCanon1312p3 .preventOffenses := by
   simp [PurposeEmphasizedForPenalRemedyByCanon1312p3, PurposeEmphasizedForPenanceByCanon1312p3]
 
-def ProhibitedActByCanon1331p1
-    (c : ExcommunicationDispositionByCanon1331) (_act : ExcommunicationForbiddenActByCanon1331p1) : Prop :=
-  c.incurred
-
 theorem canon1331p1_excommunication_prohibits_each_enumerated_act
     (c : ExcommunicationDispositionByCanon1331)
     (act : ExcommunicationForbiddenActByCanon1331p1)
     (incurred : ExcommunicatedByCanon1331p1 c) : ProhibitedActByCanon1331p1 c act := incurred
 
-theorem canon1331p1_without_incurred_excommunication_no_enumerated_act_prohibition
+theorem canon1331p1i1_2021_eucharist_and_other_sacraments_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    ProhibitedActByCanon1331p1 c .celebrateEucharisticSacrifice ∧
+      ProhibitedActByCanon1331p1 c .celebrateOtherSacrament :=
+  ⟨bound, bound⟩
+
+theorem canon1331p1i2_2021_receiving_sacraments_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    ProhibitedActByCanon1331p1 c .receiveSacraments :=
+  bound
+
+theorem canon1331p1i3_2021_sacramental_administration_and_other_worship_celebration_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    ProhibitedActByCanon1331p1 c .administerSacramental ∧
+      ProhibitedActByCanon1331p1 c .celebrateOtherLiturgicalWorshipCeremony :=
+  ⟨bound, bound⟩
+
+structure ActiveParticipationCaseByCanon1331p1i4 where
+  celebrationPreviouslyListedInCanon1331p1 : Prop
+  activeParticipationInThisCelebration : Prop
+
+def ActiveParticipationProhibitedByCanon1331p1i4
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : ActiveParticipationCaseByCanon1331p1i4) : Prop :=
+  ExcommunicatedByCanon1331p1 c ∧ participation.celebrationPreviouslyListedInCanon1331p1 ∧
+    participation.activeParticipationInThisCelebration
+
+theorem canon1331p1i4_2021_active_participation_in_listed_celebration_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : ActiveParticipationCaseByCanon1331p1i4)
+    (bound : ExcommunicatedByCanon1331p1 c)
+    (listed : participation.celebrationPreviouslyListedInCanon1331p1)
+    (activePart : participation.activeParticipationInThisCelebration) :
+    ActiveParticipationProhibitedByCanon1331p1i4 c participation :=
+  ⟨bound, listed, activePart⟩
+
+theorem canon1331p1i4_2021_nonlisted_or_nonactive_outside_this_prohibition
+    (c : ExcommunicationDispositionByCanon1331)
+    (participation : ActiveParticipationCaseByCanon1331p1i4)
+    (outside : ¬ participation.celebrationPreviouslyListedInCanon1331p1 ∨
+      ¬ participation.activeParticipationInThisCelebration) :
+    ¬ ActiveParticipationProhibitedByCanon1331p1i4 c participation := by
+  intro prohibited
+  rcases outside with unlisted | nonactive
+  · exact unlisted prohibited.2.1
+  · exact nonactive prohibited.2.2
+
+theorem canon1331p1i5_2021_ecclesiastical_offices_duties_ministries_functions_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    ProhibitedActByCanon1331p1 c .exerciseEcclesiasticalOffice ∧
+      ProhibitedActByCanon1331p1 c .exerciseEcclesiasticalDuty ∧
+      ProhibitedActByCanon1331p1 c .exerciseEcclesiasticalMinistry ∧
+      ProhibitedActByCanon1331p1 c .exerciseEcclesiasticalFunction :=
+  ⟨bound, bound, bound, bound⟩
+
+theorem canon1331p1i6_2021_governance_acts_prohibited
+    (c : ExcommunicationDispositionByCanon1331)
+    (bound : ExcommunicatedByCanon1331p1 c) :
+    ProhibitedActByCanon1331p1 c .performGovernanceAct :=
+  bound
+
+theorem canon1331p1_without_current_excommunication_no_enumerated_act_prohibition
     (c : ExcommunicationDispositionByCanon1331)
     (act : ExcommunicationForbiddenActByCanon1331p1)
     (notIncurred : Not (ExcommunicatedByCanon1331p1 c)) :

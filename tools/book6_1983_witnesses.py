@@ -26,9 +26,6 @@ VISUALLY_CORRECTED_TEXT = {
     (1312, "p1"): (
         "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
         "I o", "1\u00b0"),
-    (1327, "main"): (
-        "5f7adeb8d6da43d62839139352c2c58ea79b837d3067dc24c64cf940a325bb23",
-        "atténuent", "attenuent"),
     (1342, "p3"): (
         "449fb27abee60d7fe3ca73a59343e244366ca1f3999e662ea6030f4b27aa4faf",
         "alitfer", "aliter"),
@@ -39,6 +36,9 @@ VISUALLY_CORRECTED_TEXT = {
 # OCR-retypeset AAS page 259 renders "maius"; independent historical
 # witnesses corroborate the editorial "malus". The original print is unverified.
 EDITORIALLY_NORMALIZED_TEXT = {
+    (1327, "main"): (
+        "5f7adeb8d6da43d62839139352c2c58ea79b837d3067dc24c64cf940a325bb23",
+        "atténuent", "attenuent"),
     (1326, "p1i3"): (
         "f713f8c7103f61eb7eec57e2c6a013863ac6c554d6d0e941bbc6ac35ae2e0256",
         "sit,' eventum", "sit, eventum"),
@@ -47,10 +47,24 @@ EDITORIALLY_NORMALIZED_TEXT = {
         "maius", "malus"),
 }
 EDITORIALLY_NORMALIZED_HASHES = {
+    (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
     (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
 }
 EDITORIAL_CORROBORATION = {
+    (1327, "main"): {
+        "correction_method": "editorial_diacritic_normalization",
+        "raw_observed_reading": "atténuent",
+        "normalized_reading": "attenuent",
+        "rendered_pdf_page_zero_based": 260,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Editorial removal of this accent has no identified semantic effect; original print verification remains pending.",
+    },
     (1326, "p1i3"): {
         "correction_method": "editorial_punctuation_normalization",
         "raw_observed_reading": "sit,' eventum",
@@ -134,7 +148,6 @@ AGENT_VISUALLY_COLLATED = {
     (1326, "p1i1"): "c66c97d7471c6bdd2c554c99298a8f0c57587beb70044edf58821a9df86be2d0",
     (1326, "p1i2"): "7ef6fee280357ba1e7ef063de3b69dbd23a265fe315a5eb64249b84c9628c9d9",
     (1326, "p2"): "b877f35ecf96d1601300b7233e8b1675b3c8a9d8be64589d00bf008634d0a606",
-    (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1329, "p1"): "d00df1cafc3f06f47574fd8bd8fc2605b95d6140abec39d4542f2c2c009ed9a2",
     (1329, "p2"): "6464ab7e85ce337439845cadca492340ae6a4aba4bd97edf9e80a4358557123f",
     # Original censures, rendered AAS PDF pages 261–262 (printed pp. 231–232).

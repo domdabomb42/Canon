@@ -3,8 +3,8 @@
   "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
   "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
   "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
-  "agent_visually_collated_clause_count": 192,
-  "editorially_normalized_unverified_original_clause_count": 2,
+  "agent_visually_collated_clause_count": 191,
+  "editorially_normalized_unverified_original_clause_count": 3,
   "canon_count": 89,
   "clause_count": 201,
   "clauses": [
@@ -1607,22 +1607,28 @@
         "canon_pdf_page_end_zero_based": 260,
         "canon_extracted_text_sha256": "a72cfb080f227acb880d7731f60673b87adcc17d95d29d6b7a1e569e2af21eec",
         "ocr_clause_fragment_sha256": "a72cfb080f227acb880d7731f60673b87adcc17d95d29d6b7a1e569e2af21eec",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "5f7adeb8d6da43d62839139352c2c58ea79b837d3067dc24c64cf940a325bb23",
           "replacement_from": "atténuent",
-          "replacement_to": "attenuent"
+          "replacement_to": "attenuent",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "atténuent",
+          "normalized_reading": "attenuent",
+          "rendered_pdf_page_zero_based": 260,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The rendered OCR-retypeset PDF includes an acute accent in atténuent, matching extraction. Editorial removal of this accent has no identified semantic effect; original print verification remains pending."
         },
         "normalized_clause_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
         "clause_text_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 260,
-        "printed_page": 230,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_original_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
