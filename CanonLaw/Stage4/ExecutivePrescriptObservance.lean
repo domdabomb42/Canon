@@ -122,7 +122,8 @@ structure ExecutiveObservanceCase where
   supply : Option CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase
   supplyForum : CanonLaw.Stage4.SuppliedExecutivePower.Forum
   supplyMatches : ∀ c, supply = some c →
-    c.action = act ∧ c.actor = exerciser ∧ c.actionTime = event.occurredAt
+    c.action = act ∧ c.actor = exerciser ∧ c.actionTime = event.occurredAt ∧
+    c.jurisdiction = jurisdiction
   supplyRequired : applicable .c144 act event.occurredAt → ∃ c, supply = some c
   supplyObservedSound : ∀ c, supply = some c →
     observed .c144 act →

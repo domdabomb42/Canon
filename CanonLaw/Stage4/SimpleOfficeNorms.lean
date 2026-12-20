@@ -1,3 +1,4 @@
+import CanonLaw.Sources.Identity
 import CanonLaw.Stage4.Offices
 import CanonLaw.Core.Relations
 
@@ -9,153 +10,205 @@ namespace CanonLaw.Stage4.SimpleOfficeNorms
 open CanonLaw.Ontology
 open CanonLaw.Stage4.Offices
 
-/-- The priestly order required for full care of souls is more specific than
-the existing general `ordainedAt` relation. The distinction is supplied. -/
+/-- The relevant status is valid priestly ordination already received at
+the time of conferral, independently of permission to exercise orders. -/
 structure ConferralCase where
   provision : OfficeProvision
+  facts : CoherentFacts
+  conferralAct : ActId
   instant : Instant
+  actualConferral : ActId → OfficeId → PhysicalPersonId → Instant → Prop
   priestAt : PhysicalPersonId → Instant → Prop
-  fullCareOfSouls : Prop
-  priestlyExerciseRequired : Prop
+  fullCareOfSouls : OfficeId → Instant → Prop
+  priestlyExerciseRequiredForCare : OfficeId → Instant → Prop
 
-/-- C.150 gives a sufficient invalidity condition; it does not make every
-other conferral valid. -/
+def ActualConferralByCanon150 (c : ConferralCase) : Prop :=
+  (∃ event, c.facts.actEvent c.conferralAct = some event ∧
+    c.facts.facts.eventOccurred event c.instant) ∧
+  c.actualConferral c.conferralAct c.provision.office.identity c.provision.candidate c.instant
+
+def CannotValidlyConferByCanon150 (c : ConferralCase) : Prop :=
+  c.fullCareOfSouls c.provision.office.identity c.instant ∧
+  c.priestlyExerciseRequiredForCare c.provision.office.identity c.instant ∧
+  ¬ c.priestAt c.provision.candidate c.instant
+
+/-- The prohibition is distinct from an invalid conferral that actually occurs. -/
 inductive InvalidByCanon150 (c : ConferralCase) : Prop where
-  | unordained : c.fullCareOfSouls → c.priestlyExerciseRequired →
-      ¬ c.priestAt c.provision.candidate c.instant → InvalidByCanon150 c
+  | unordained : ActualConferralByCanon150 c →
+      CannotValidlyConferByCanon150 c → InvalidByCanon150 c
 
 theorem canon150_excludes_unordained (c : ConferralCase)
-    (care : c.fullCareOfSouls) (requires : c.priestlyExerciseRequired)
+    (actual : ActualConferralByCanon150 c)
+    (care : c.fullCareOfSouls c.provision.office.identity c.instant)
+    (requires : c.priestlyExerciseRequiredForCare c.provision.office.identity c.instant)
     (notPriest : ¬ c.priestAt c.provision.candidate c.instant) :
     InvalidByCanon150 c :=
-  InvalidByCanon150.unordained care requires notPriest
+  .unordained actual ⟨care,requires,notPriest⟩
 
 theorem canon150_invalidation_requires_both_office_conditions
     (c : ConferralCase) (h : InvalidByCanon150 c) :
-    c.fullCareOfSouls ∧ c.priestlyExerciseRequired := by
+    c.fullCareOfSouls c.provision.office.identity c.instant ∧
+    c.priestlyExerciseRequiredForCare c.provision.office.identity c.instant := by
   cases h with
-  | unordained care requires _ => exact ⟨care, requires⟩
+  | unordained _ barred => exact ⟨barred.1,barred.2.1⟩
 
 theorem canon150_no_invalidation_for_priest (c : ConferralCase)
     (priest : c.priestAt c.provision.candidate c.instant) :
     ¬ InvalidByCanon150 c := by
   intro invalid
   cases invalid with
-  | unordained _ _ notPriest => exact notPriest priest
+  | unordained _ barred => exact barred.2.2 priest
 
-/-- C.151 has no fixed statutory deadline. The earliest feasible instant is
-a supplied contextual fact; an unfilled vacancy is evaluated at the case's
-assessment instant. A grave cause is a separate contextual assessment. -/
+/-- C.151 applies without a statutory fixed period. The actual vacancy,
+feasibility and grave cause are assessed for each relevant interval. -/
 structure SoulCareVacancy where
+  facts : CoherentFacts
   office : OfficeId
-  vacantSince : Instant
-  firstFeasibleProvision : Instant
+  authority : SubjectId
+  vacancy : Event
+  vacancyOccurred : eventCoherent facts vacancy
+  legallyVacant : EventId → OfficeId → Prop
+  actualVacancy : legallyVacant vacancy.id office
   assessmentTime : Instant
-  provisionTime : Option Instant
-  caresForSouls : Prop
-  graveCause : Prop
-  feasibleAfterVacancy : vacantSince.tick ≤ firstFeasibleProvision.tick
-  assessmentAfterVacancy : vacantSince.tick ≤ assessmentTime.tick
-  provisionObserved : ∀ t, provisionTime = some t → t.tick ≤ assessmentTime.tick
+  assessmentAfterVacancy : vacancy.occurredAt.tick ≤ assessmentTime.tick
+  caresForSouls : OfficeId → Instant → Prop
+  feasibleProvisionAt : SubjectId → OfficeId → EventId → Instant → Prop
+  provisionFillsVacancy : ActId → OfficeId → EventId → Instant → Prop
+  graveCauseJustifiesDelay : SubjectId → OfficeId → EventId → Instant → Prop
+  provisionSurveyComplete : EventId → Instant → Prop
+  deferralSurveyComplete : Prop
 
-def Canon151DelayEndpoint (c : SoulCareVacancy) : Instant :=
-  c.provisionTime.getD c.assessmentTime
+def Canon151Duty (c : SoulCareVacancy) : Prop :=
+  c.caresForSouls c.office c.vacancy.occurredAt
 
-def Canon151Deferred (c : SoulCareVacancy) : Prop :=
-  c.firstFeasibleProvision.tick < (Canon151DelayEndpoint c).tick
+def ActualProvisionByCanon151 (c : SoulCareVacancy) (byTime : Instant) : Prop :=
+  ∃ act event time, c.facts.actEvent act = some event ∧
+    c.facts.facts.eventOccurred event time ∧ time.tick ≤ byTime.tick ∧
+    c.provisionFillsVacancy act c.office c.vacancy.id time
 
-/-- A care-of-souls provision may be deferred only with grave cause. This
-does not decide what facts legally constitute a grave cause. -/
+def Canon151Deferred (c : SoulCareVacancy) (time : Instant) : Prop :=
+  c.vacancy.occurredAt.tick ≤ time.tick ∧ time.tick < c.assessmentTime.tick ∧
+  c.feasibleProvisionAt c.authority c.office c.vacancy.id time ∧
+  c.provisionSurveyComplete c.vacancy.id time ∧ ¬ ActualProvisionByCanon151 c time
+
 def Canon151DutySatisfied (c : SoulCareVacancy) : Prop :=
-  c.caresForSouls → (Canon151Deferred c → c.graveCause)
+  Canon151Duty c → c.deferralSurveyComplete ∧
+    ∀ time, Canon151Deferred c time →
+      c.graveCauseJustifiesDelay c.authority c.office c.vacancy.id time
 
 theorem canon151_unjustified_delay_violates_duty (c : SoulCareVacancy)
-    (care : c.caresForSouls) (delay : Canon151Deferred c)
-    (noCause : ¬ c.graveCause) : ¬ Canon151DutySatisfied c := by
-  intro duty
-  exact noCause (duty care delay)
+    (time : Instant) (care : Canon151Duty c) (delay : Canon151Deferred c time)
+    (noCause : ¬ c.graveCauseJustifiesDelay c.authority c.office c.vacancy.id time) :
+    ¬ Canon151DutySatisfied c :=
+  fun compliance => noCause ((compliance care).2 time delay)
 
 theorem canon151_grave_cause_satisfies_this_condition (c : SoulCareVacancy)
-    (cause : c.graveCause) : Canon151DutySatisfied c := by
-  intro _ _
-  exact cause
+    (survey : c.deferralSurveyComplete)
+    (cause : ∀ time, Canon151Deferred c time →
+      c.graveCauseJustifiesDelay c.authority c.office c.vacancy.id time) :
+    Canon151DutySatisfied c :=
+  fun _ => ⟨survey,cause⟩
 
 theorem canon151_no_delay_satisfies_this_condition (c : SoulCareVacancy)
-    (timely : ¬ Canon151Deferred c) : Canon151DutySatisfied c := by
-  intro _ delay
-  exact False.elim (timely delay)
+    (survey : c.deferralSurveyComplete) (timely : ∀ time, ¬ Canon151Deferred c time) :
+    Canon151DutySatisfied c :=
+  fun _ => ⟨survey,fun time delay => (timely time delay).elim⟩
 
-theorem canon151_at_first_feasible_instant_not_delayed (c : SoulCareVacancy)
-    (provided : c.provisionTime = some c.firstFeasibleProvision) :
-    ¬ Canon151Deferred c := by
-  simp [Canon151Deferred, Canon151DelayEndpoint, provided]
+theorem canon151_at_first_feasible_instant_not_delayed
+    (c : SoulCareVacancy) (first : Instant)
+    (provided : ActualProvisionByCanon151 c first) : ¬ Canon151Deferred c first :=
+  fun delay => delay.2.2.2.2 provided
 
-/-- A written witness must identify this same office, candidate and
-provisioning authority. A document for another act does not fulfill c.156. -/
 structure ProvisionWriting where
+  provisionAct : ActId
   office : OfficeId
   candidate : PhysicalPersonId
   authority : SubjectId
   textId : String
+  recordedAt : Instant
 
 structure WritingModel where
   recorded : ProvisionWriting → Prop
 
-def recordsProvision (w : ProvisionWriting) (p : OfficeProvision) : Prop :=
-  w.office = p.office.identity ∧
-  w.candidate = p.candidate ∧ w.authority = p.authority
+structure ProvisionWritingCase where
+  provision : OfficeProvision
+  facts : CoherentFacts
+  act : ActId
+  provisionTime : Instant
+  reviewedAt : Instant
+  reviewAfterProvision : provisionTime.tick ≤ reviewedAt.tick
+  officeProvisionFor : ActId → OfficeId → PhysicalPersonId → SubjectId → Instant → Prop
 
-def canon156Written (m : WritingModel) (p : OfficeProvision) : Prop :=
-  ∃ w, m.recorded w ∧ recordsProvision w p
+def Canon156Duty (c : ProvisionWritingCase) : Prop :=
+  (∃ event, c.facts.actEvent c.act = some event ∧
+    c.facts.facts.eventOccurred event c.provisionTime) ∧
+  c.officeProvisionFor c.act c.provision.office.identity c.provision.candidate
+    c.provision.authority c.provisionTime
 
-/-- The duty attaches to an actual completed office provision. -/
-def Canon156DutySatisfied (m : WritingModel) (p : OfficeProvision) : Prop :=
-  p.routeCompleted → canon156Written m p
+def recordsProvision (w : ProvisionWriting) (c : ProvisionWritingCase) : Prop :=
+  w.provisionAct = c.act ∧ w.office = c.provision.office.identity ∧
+  w.candidate = c.provision.candidate ∧ w.authority = c.provision.authority ∧
+  w.recordedAt.tick ≤ c.reviewedAt.tick
+
+def canon156Written (m : WritingModel) (c : ProvisionWritingCase) : Prop :=
+  ∃ w, m.recorded w ∧ recordsProvision w c
+
+/-- An actual provision must be recorded in writing. Missing writing is
+a compliance defect; this canon does not itself state invalidity. -/
+def Canon156DutySatisfied (m : WritingModel) (c : ProvisionWritingCase) : Prop :=
+  Canon156Duty c → canon156Written m c
 
 theorem matching_record_fulfills_canon156 (m : WritingModel)
-    (p : OfficeProvision) (w : ProvisionWriting)
-    (recorded : m.recorded w) (same : recordsProvision w p) :
-    canon156Written m p := ⟨w, recorded, same⟩
+    (c : ProvisionWritingCase) (w : ProvisionWriting)
+    (recorded : m.recorded w) (same : recordsProvision w c) :
+    canon156Written m c := ⟨w, recorded, same⟩
 
 theorem unrelated_records_do_not_fulfill_canon156 (m : WritingModel)
-    (p : OfficeProvision)
-    (unrelated : ∀ w, m.recorded w → ¬ recordsProvision w p) :
-    ¬ canon156Written m p := by
-  intro compliant
-  rcases compliant with ⟨w, recorded, same⟩
+    (c : ProvisionWritingCase)
+    (unrelated : ∀ w, m.recorded w → ¬ recordsProvision w c) :
+    ¬ canon156Written m c := by
+  rintro ⟨w, recorded, same⟩
   exact unrelated w recorded same
 
 theorem completed_provision_without_matching_writing_violates_canon156
-    (m : WritingModel) (p : OfficeProvision)
-    (completed : p.routeCompleted)
-    (unrelated : ∀ w, m.recorded w → ¬ recordsProvision w p) :
-    ¬ Canon156DutySatisfied m p := by
+    (m : WritingModel) (c : ProvisionWritingCase)
+    (completed : Canon156Duty c)
+    (unrelated : ∀ w, m.recorded w → ¬ recordsProvision w c) :
+    ¬ Canon156DutySatisfied m c := by
   intro satisfied
-  exact unrelated_records_do_not_fulfill_canon156 m p unrelated (satisfied completed)
+  exact unrelated_records_do_not_fulfill_canon156 m c unrelated (satisfied completed)
 
 theorem matching_writing_satisfies_canon156 (m : WritingModel)
-    (p : OfficeProvision) (w : ProvisionWriting)
-    (recorded : m.recorded w) (same : recordsProvision w p) :
-    Canon156DutySatisfied m p := by
-  intro _
-  exact matching_record_fulfills_canon156 m p w recorded same
+    (c : ProvisionWritingCase) (w : ProvisionWriting)
+    (recorded : m.recorded w) (same : recordsProvision w c) :
+    Canon156DutySatisfied m c :=
+  fun _ => matching_record_fulfills_canon156 m c w recorded same
 
 /-- C.157 gives a default free-conferral competence to a diocesan bishop
 for an office in that bishop's own particular church. Bishop identity and
 church location must be independently supplied. -/
 structure BishopConferralCase where
   provision : OfficeProvision
-  church : TerritoryId
+  proposedConferral : ActId
+  church : JuridicPersonId
   instant : Instant
-  diocesanBishopOf : SubjectId → TerritoryId → Instant → Prop
-  officeInChurch : OfficeId → TerritoryId → Prop
-  explicitContraryLaw : Prop
+  diocesanBishopOf : SubjectId → JuridicPersonId → Instant → Prop
+  officeInChurch : OfficeId → JuridicPersonId → Instant → Prop
+  applicableLaw : VersionId → ActId → SubjectId → OfficeId → JuridicPersonId → Instant → Prop
+  explicitlyEstablishesOtherwise : VersionId → ActId → SubjectId → OfficeId → JuridicPersonId → Prop
+  exceptionSurveyComplete : Prop
+
+def HasExplicitContraryLawByCanon157 (c : BishopConferralCase) : Prop :=
+  ∃ law, c.applicableLaw law c.proposedConferral c.provision.authority
+    c.provision.office.identity c.church c.instant ∧
+    c.explicitlyEstablishesOtherwise law c.proposedConferral c.provision.authority
+      c.provision.office.identity c.church
 
 def Canon157DefaultCompetence (c : BishopConferralCase) : Prop :=
   c.provision.route = .freeConferral ∧
   c.diocesanBishopOf c.provision.authority c.church c.instant ∧
-  c.officeInChurch c.provision.office.identity c.church ∧
-  ¬ c.explicitContraryLaw
+  c.officeInChurch c.provision.office.identity c.church c.instant ∧
+  c.exceptionSurveyComplete ∧ ¬ HasExplicitContraryLawByCanon157 c
 
 /-- Feed the derived c.157 competence into the existing office provision
 model without treating an unrelated supplied authority flag as proof. -/
@@ -165,20 +218,21 @@ def provisionWithCanon157Authority (c : BishopConferralCase) : OfficeProvision :
 theorem own_church_bishop_can_freely_confer (c : BishopConferralCase)
     (route : c.provision.route = .freeConferral)
     (bishop : c.diocesanBishopOf c.provision.authority c.church c.instant)
-    (located : c.officeInChurch c.provision.office.identity c.church)
-    (noException : ¬ c.explicitContraryLaw) :
+    (located : c.officeInChurch c.provision.office.identity c.church c.instant)
+    (survey : c.exceptionSurveyComplete)
+    (noException : ¬ HasExplicitContraryLawByCanon157 c) :
     Canon157DefaultCompetence c :=
-  ⟨route, bishop, located, noException⟩
+  ⟨route, bishop, located, survey, noException⟩
 
 theorem contrary_law_blocks_canon157_default (c : BishopConferralCase)
-    (contrary : c.explicitContraryLaw) :
+    (contrary : HasExplicitContraryLawByCanon157 c) :
     ¬ Canon157DefaultCompetence c := by
   intro competent
-  exact competent.2.2.2 contrary
+  exact competent.2.2.2.2 contrary
 
 theorem outside_particular_church_blocks_canon157_default
     (c : BishopConferralCase)
-    (outside : ¬ c.officeInChurch c.provision.office.identity c.church) :
+    (outside : ¬ c.officeInChurch c.provision.office.identity c.church c.instant) :
     ¬ Canon157DefaultCompetence c := by
   intro competent
   exact outside competent.2.2.1
@@ -194,13 +248,13 @@ theorem bishop_default_and_other_grounds_support_provision
   ⟨competence, vacant, suitable, communion, completed⟩
 
 theorem contrary_law_blocks_canon157_provision_route
-    (c : BishopConferralCase) (contrary : c.explicitContraryLaw) :
+    (c : BishopConferralCase) (contrary : HasExplicitContraryLawByCanon157 c) :
     ¬ provisionGround (provisionWithCanon157Authority c) := by
   intro ground
   exact contrary_law_blocks_canon157_default c contrary ground.1
 
-theorem missing_writing_is_possible (p : OfficeProvision) :
-    ∃ m : WritingModel, ¬ canon156Written m p := by
+theorem missing_writing_is_possible (c : ProvisionWritingCase) :
+    ∃ m : WritingModel, ¬ canon156Written m c := by
   exact ⟨⟨fun _ => False⟩, by
     intro h
     rcases h with ⟨_, impossible, _⟩
@@ -289,54 +343,79 @@ inductive Presenter where
 
 structure PresentationCase where
   office : OfficeId
+  vacancy : EventId
   presenter : Presenter
   nominees : List PhysicalPersonId
+  distinctNominees : nominees.Nodup
   timing : PresentationTiming
-  hasRight : Presenter → OfficeId → Prop
-  isCollegeOrGroup : InstitutionId → Prop
-  isMember : PhysicalPersonId → InstitutionId → Prop
+  nominationAt : PhysicalPersonId → Instant
+  nominationAct : PhysicalPersonId → ActId
+  nominationActor : PhysicalPersonId → SubjectId
+  presenterAuthorized : ActId → SubjectId → Presenter → OfficeId → EventId → Instant → Prop
+  collectivePresenter : Presenter → InstitutionId → Instant → Prop
+  designatedByCollective : ActId → InstitutionId → PhysicalPersonId → OfficeId → EventId → Instant → Prop
+  hasRight : Presenter → OfficeId → EventId → Instant → Prop
+  isCollegeOrGroup : InstitutionId → Instant → Prop
+  isMember : PhysicalPersonId → InstitutionId → Instant → Prop
 
+def HoldsPresentationRightForSlate (c : PresentationCase) : Prop :=
+  ∀ p ∈ c.nominees, c.hasRight c.presenter c.office c.vacancy (c.nominationAt p)
+
+/-- Simultaneous and successive presentation of distinct nominees are both
+permitted under the same right, provided the right remains held for each act. -/
 def Canon160SlateAllowed (c : PresentationCase) : Prop :=
-  c.hasRight c.presenter c.office ∧ c.nominees ≠ []
+  HoldsPresentationRightForSlate c ∧ c.nominees ≠ []
+
+def CollectiveMemberPresentation (c : PresentationCase) (p : PhysicalPersonId) : Prop :=
+  ∃ college, c.collectivePresenter c.presenter college (c.nominationAt p) ∧
+    c.isCollegeOrGroup college (c.nominationAt p) ∧
+    c.isMember p college (c.nominationAt p) ∧
+    c.designatedByCollective (c.nominationAct p) college p c.office c.vacancy (c.nominationAt p)
 
 def SelfPresentation (c : PresentationCase) : Prop :=
-  ∃ p, c.presenter = .physical p ∧ p ∈ c.nominees
+  ∃ p, p ∈ c.nominees ∧
+    (c.presenter = .physical p ∨
+      (c.nominationActor p = .physical p ∧ ¬ CollectiveMemberPresentation c p))
 
 def Canon160PresentationAllowed (c : PresentationCase) : Prop :=
-  Canon160SlateAllowed c ∧ ¬ SelfPresentation c
+  Canon160SlateAllowed c ∧
+  (∀ p ∈ c.nominees, c.presenterAuthorized (c.nominationAct p) (c.nominationActor p)
+    c.presenter c.office c.vacancy (c.nominationAt p)) ∧
+  ¬ SelfPresentation c
 
 theorem canon160_many_candidates_same_right (c : PresentationCase)
-    (right : c.hasRight c.presenter c.office)
+    (right : HoldsPresentationRightForSlate c)
     (nonempty : c.nominees ≠ []) : Canon160SlateAllowed c :=
   ⟨right, nonempty⟩
 
 theorem canon160_self_presentation_forbidden (c : PresentationCase)
-    (self : SelfPresentation c) : ¬ Canon160PresentationAllowed c := by
-  intro allowed
-  exact allowed.2 self
+    (self : SelfPresentation c) : ¬ Canon160PresentationAllowed c :=
+  fun allowed => allowed.2.2 self
 
 theorem canon160_physical_holder_cannot_nominate_self
     (c : PresentationCase) (p : PhysicalPersonId)
     (presenter : c.presenter = .physical p) (listed : p ∈ c.nominees) :
     ¬ Canon160PresentationAllowed c :=
-  canon160_self_presentation_forbidden c ⟨p, presenter, listed⟩
+  canon160_self_presentation_forbidden c ⟨p,listed,Or.inl presenter⟩
 
 theorem canon160_college_may_present_member
     (c : PresentationCase) (college : InstitutionId)
     (presenter : c.presenter = .group college)
-    (_college : c.isCollegeOrGroup college)
-    (_member : ∃ p, p ∈ c.nominees ∧ c.isMember p college)
-    (right : c.hasRight c.presenter c.office)
+    (selfActIsCollective : ∀ p ∈ c.nominees, c.nominationActor p = .physical p →
+      CollectiveMemberPresentation c p)
+    (authorized : ∀ p ∈ c.nominees, c.presenterAuthorized (c.nominationAct p)
+      (c.nominationActor p) c.presenter c.office c.vacancy (c.nominationAt p))
+    (right : HoldsPresentationRightForSlate c)
     (nonempty : c.nominees ≠ []) :
     Canon160PresentationAllowed c := by
-  refine ⟨⟨right, nonempty⟩, ?_⟩
-  intro self
-  rcases self with ⟨p, physical, _⟩
-  rw [presenter] at physical
-  cases physical
+  refine ⟨⟨right, nonempty⟩, authorized, ?_⟩
+  rintro ⟨p,member,physical | ⟨actor,noCollective⟩⟩
+  · rw [presenter] at physical
+    cases physical
+  · exact noCollective (selfActIsCollective p member actor)
 
 theorem canon160_timing_independent (c : PresentationCase)
-    (right : c.hasRight c.presenter c.office)
+    (right : HoldsPresentationRightForSlate c)
     (nonempty : c.nominees ≠ []) :
     Canon160SlateAllowed { c with timing := .simultaneous } ∧
     Canon160SlateAllowed { c with timing := .successive } :=

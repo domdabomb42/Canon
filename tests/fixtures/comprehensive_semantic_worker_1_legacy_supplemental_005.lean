@@ -535,10 +535,10 @@ theorem worker1_c135p4_ordinary_power_lost_office_insufficient
 open CanonLaw.Stage4.OrdinaryPowerContinuity in
 theorem worker1_c135p4_ordinary_future_loss_no_cessation
     (c : OrdinaryPowerCase) (future : ∀ event time,
-      c.facts.facts.eventOccurred event time → c.actualLossOfOffice event c.holder c.office →
+      c.facts.facts.eventOccurred event time → c.actualLossOfOffice event c.holder c.office c.officeTenure →
       c.assessment.tick < time.tick) :
     ¬ CeasedByCanon143p1 c := by
-  rintro ⟨event,time,occurred,before,loss⟩
+  rintro ⟨event,time,occurred,_,before,loss⟩
   have later := future event time occurred loss
   omega
 #print axioms worker1_c135p4_ordinary_future_loss_no_cessation

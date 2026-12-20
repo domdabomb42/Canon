@@ -1,0 +1,90 @@
+{
+  "batch": 6,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 369,
+  "supplemental_prior_mappings_checked": 15,
+  "supplemental_prior_provisions": 1,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 481,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:147:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.occurredAt"
+    },
+    {
+      "stable_id": "CIC:147:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.competentProvisionAt"
+    },
+    {
+      "stable_id": "CIC:147:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.priorActAt"
+    },
+    {
+      "stable_id": "CIC:147:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.noConfirmationRequired"
+    },
+    {
+      "stable_id": "CIC:162:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.PresentationFailure.ReplacementWindow.caseData"
+    },
+    {
+      "stable_id": "CIC:162:main@reconciled",
+      "mapped_name": "CanonLaw.Stage4.PresentationFailure.ReplacementWindow.triggerEstablished"
+    },
+    {
+      "stable_id": "CIC:166:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionConvocation.ConvocationCase.plan"
+    },
+    {
+      "stable_id": "CIC:171:p1i1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.incapable"
+    },
+    {
+      "stable_id": "CIC:171:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.noActiveVoice"
+    },
+    {
+      "stable_id": "CIC:171:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedBySentence"
+    },
+    {
+      "stable_id": "CIC:171:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedByDecree"
+    },
+    {
+      "stable_id": "CIC:171:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.sentenced"
+    },
+    {
+      "stable_id": "CIC:171:p1i3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.decreed"
+    },
+    {
+      "stable_id": "CIC:171:p1i4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.notoriousDefection"
+    },
+    {
+      "stable_id": "CIC:171:p1i4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.defected"
+    },
+    {
+      "stable_id": "CIC:172:p1i1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.DirectedChoice.includes"
+    },
+    {
+      "stable_id": "CIC:172:p1i2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.VoteCase.absolute"
+    }
+  ],
+  "regression_proofs": 225,
+  "legacy_supplemental_regression_proofs": 54,
+  "bridge_supplemental_regression_proofs": 1,
+  "prior001_regression_proofs": 70,
+  "prior002_regression_proofs": 85,
+  "prior003_regression_proofs": 90,
+  "prior004_regression_proofs": 84,
+  "prior005_regression_proofs": 164
+}

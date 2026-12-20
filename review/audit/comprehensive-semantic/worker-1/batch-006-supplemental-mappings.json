@@ -1,0 +1,19 @@
+{
+  "CIC:135:p4@reconciled": [
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.FollowingCanon",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.FollowingCanon.number",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.ExecutiveObservanceCase",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.ObservanceDutyByCanon135p4",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.ObservanceCompliesByCanon135p4",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.supplied_power_observance_requires_same_forum",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.delegation_observance_requires_canon137_route",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.concurrent_observance_requires_canon139_retention",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.multiple_observance_requires_canon140_style",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.successive_observance_requires_canon141_priority",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.delegated_observance_requires_canon142_continuance_or_exception",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.ordinary_observance_requires_canon143_continuance",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.following_executive_canons_are_exactly_136_through_144",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.territorial_observance_requires_canon136_power_route",
+    "CanonLaw.Stage4.ExecutivePrescriptObservance.interpretation_observance_requires_granted_power"
+  ]
+}

@@ -436,16 +436,19 @@ DECLARATIONS = {
                      "inadvertent_internal_forum_act_remains_valid_after_expiry",
                      "knowingly_late_act_has_no_canon142_exception"],
     (143, "p1"): ["OrdinaryPowerCase", "CeasedByCanon143p1",
-                     "effective_loss_of_attached_office_ends_ordinary_power"],
+                     "effective_loss_of_attached_office_ends_ordinary_power",
+                     "earlier_office_loss_does_not_end_later_ordinary_power"],
     (143, "p2"): ["OrdinaryPowerChallengeCase",
                      "DefaultSuspensionByCanon143p2",
                      "legitimate_appeal_without_exception_suspends_ordinary_power",
                      "identified_exception_blocks_default_suspension"],
-    (144, "p1"): ["SupplyCase", "SupplyGroundByCanon144",
+    (144, "p1"): ["SupplyCase", "SupplyQuestionId", "CommonErrorReading",
+                     "CommonErrorByCanon144", "PositiveProbableDoubtByCanon144", "SupplyGroundByCanon144",
                      "ExecutivePowerSuppliedByCanon144p1",
                      "factual_common_error_supplies_both_forums",
                      "improbable_doubt_alone_cannot_supply_power"],
-    (144, "p2"): ["Faculty", "FacultySuppliedByCanon144p2",
+    (144, "p2"): ["Faculty", "SupplyTarget", "FacultySuppliedByCanon144p2",
+                     "specified_faculty_uses_same_supply_ground", "different_faculty_not_supplied_by_this_case",
                      "canon966_faculty_uses_same_supply_ground"],
     (176, "main"): ["ProclamationCase", "ElectedByCanon176",
                       "ProclamationDutySatisfiedByCanon176",
@@ -704,8 +707,10 @@ DECLARATIONS = {
                      "declared_incompatibility_prohibits_joint_conferral",
                      "actual_joint_fulfillability_excludes_canon152_conflict"],
     (153, "p1"): ["VacancyProvisionCase", "InvalidByCanon153p1",
-                    "later_vacancy_does_not_validate_nonvacant_provision"],
-    (153, "p2"): ["AnticipatoryProvisionByCanon153p2",
+                    "later_vacancy_does_not_validate_nonvacant_provision",
+                     "permitted_anticipatory_provision_excludes_canon153p1_invalidity"],
+    (153, "p2"): ["SixMonthsPriorDateByCanon153p2", "AnticipatoryProvisionByCanon153p2",
+                    "VacancyOfTermByCanon153p2", "EffectDayByCanon153p2",
                     "EffectTimeByCanon153p2",
                     "anticipatory_provision_has_no_effect_before_vacancy",
                     "provision_more_than_six_months_early_has_no_anticipatory_route"],
@@ -755,7 +760,7 @@ DECLARATIONS = {
                     "unarchived_act_violates_canon173_archive_duty"],
     (166, "p1"): ["ConvocationCase",
                     "PersonalNoticePlaceValidByCanon166p1",
-                    "ConvocationDutyByCanon166p1",
+                    "ConvocationPlan", "ConvocationCase.plan", "ActualCallToMemberByCanon166p1", "ConvocationDutyByCanon166p1", "ConvocationDutyFulfilledByCanon166p1",
                     "member_not_called_violates_convocation_duty",
                     "valid_personal_notice_needs_identified_home_or_residence"],
     (166, "p2"): ["OmittedAbsentByCanon166p2",
@@ -764,12 +769,12 @@ DECLARATIONS = {
                     "omission_below_one_third_preserves_this_validity_route",
                     "confirmation_does_not_remove_timely_rescission_duty",
                     "late_recourses_do_not_trigger_canon166p2"],
-    (167, "p1"): ["VoteRightByCanon167p1",
-                    "VoteModePermittedByCanon167p1",
+    (167, "p1"): ["VoteMode", "LegitimateConvocationForCanon167p1", "VoteRightByCanon167p1",
+                    "StatutoryVotePermissionByCanon167p1", "VoteModePermittedByCanon167p1", "ActualPermittedVoteByCanon167p1", "VoteModeExcludedByCanon167p1",
                     "legitimate_call_and_presence_establish_vote_right",
                     "proxy_without_statutory_exception_is_excluded"],
-    (167, "p2"): ["WrittenVoteDutyByCanon167p2",
-                    "MeetsWrittenVoteDutyByCanon167p2",
+    (167, "p2"): ["WrittenVoteDutyByCanon167p2", "ActualTellerByCanon167p2", "ActualWrittenVoteRequestByCanon167p2",
+                    "MeetsWrittenVoteDutyByCanon167p2", "ActualWrittenVoteByCanon167p2",
                     "sick_elector_in_house_requires_teller_request"],
     (122, "main"): ["DivisionForm", "DivisionCase",
                      "DivisionPrerequisitesByCanon122", "DivisionDutyByCanon122",
@@ -823,8 +828,10 @@ DECLARATIONS = {
     (199, "maini7"): ["ExcludedByCanon199.visitation",
                         "ExcludedByCanon199.obedience",
                         "visitation_or_obedience_excludes_total_loss_of_authority"],
-    (158, "p1"): ["DeadlineModel", "PresentationCase",
-                    "TimelyByCanon158p1",
+    (158, "p1"): ["DeadlineModel", "PresentationCase", "PresentationRightHolder", "ActualPresentationByCanon158p1",
+                    "PresentationRightAndRecipientByCanon158p1", "HasAlternateDeadlineByCanon158p1",
+                    "PresentationTickOffsets", "ActualUsefulPresentationTicks", "unaware_or_unable_ticks_do_not_count",
+                    "WithinDefaultUsefulPresentationPeriod", "TimelyByCanon158p1",
                     "wrong_installer_blocks_canon158_presentation",
                     "late_without_contrary_law_blocks_canon158_presentation"],
     (158, "p2"): ["OrdinaryGroupCase", "OrdinaryTimingAndConvocation",
@@ -856,33 +863,55 @@ DECLARATIONS = {
                     "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation",
                     "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection",
                     "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection",
-                    "CanonLaw.Stage4.GroupPresentationAftermath.ReferenceScope",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance",
+                    "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation",
                     "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase",
-                    "CanonLaw.Stage4.GroupPresentationAftermath.ScopeObligation",
-                    "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_without_confirmation_gives_office",
-                    "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_requiring_confirmation_has_identified_request"],
-    (159, "main"): ["CandidateIntentionCase", "DeclinedWithinEightUsefulDays",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection",
+                    "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect"],
+    (159, "main"): ["CandidateIntentionCase", "ActualRefusalByCanon159", "RefusalTimingReviewedByCanon159", "DeclinedWithinEightUsefulDays", "ExpressConsentByCanon159",
+                     "consulted_candidate_without_refusal_after_period_is_presentable",
                      "PresentableByCanon159",
                      "willing_candidate_with_no_declination_is_presentable",
                      "unwilling_candidate_cannot_be_presented",
                      "timely_refusal_blocks_canon159_presentation"],
-    (161, "p1"): ["ReplacementCase", "FirstReplacementByCanon161p1",
+    (161, "p1"): ["ReplacementCase", "ActualFirstUnsuitabilityFinding", "EarlierUnsuitabilityReplacement",
+                     "HasReplacementOverrideByCanon161p1", "FirstReplacementByCanon161p1",
                     "late_replacement_after_unsuitability_is_unavailable"],
-    (161, "p2"): ["RenunciationOrDeathReplacementByCanon161p2",
+    (161, "p2"): ["InstitutionAlreadyOccurredBy", "ActualTerminationBeforeInstitution",
+        "ActualFirstTerminationNotice", "RenunciationOrDeathReplacementByCanon161p2",
         "renunciation_or_death_replacement_stays_within_notice_month",
         "replacement_after_known_notice_month_is_unavailable"],
-    (162, "main"): ["PresentationRightLostByCanon162",
-                     "SubstituteProvisionCase", "SubstituteProvisionByCanon162",
-                     "two_unsuitable_candidates_lose_presentation_right",
-                     "missing_proper_ordinary_assent_blocks_substitute_provision"],
-    (163, "main"): ["InstallationCase", "EligibleByCanon163",
-                     "InstallationDutyByCanon163",
+    (162, "main"): ["PresentationHistory", "ReplacementWindow", "ReplacementWindow.caseData",
+                     "ReplacementWindow.triggerEstablished", "InitialPresentationDeadlineElapsed",
+                     "ReplacementDeadlineElapsed", "ReplacementSatisfiesWindow", "NoTimelyPresentationByCanon162",
+                     "ActualUnsuitabilityFinding", "TwiceUnsuitableByCanon162", "PresentationRightLostByCanon162",
+                     "FreeProvisionAfterPresentationLoss", "ProperOrdinaryAssentByCanon162",
+                     "FreeProvisionPermissionByCanon162", "FreeProvisionByCanon162",
+                     "two_distinct_unsuitable_presentations_lose_right",
+                     "missing_ordinary_assent_blocks_free_provision",
+                     "unlisted_timely_presentation_refutes_completed_history"],
+    (163, "main"): ["InstallationCase", "SuitablePresentedByCanon163", "ActualAcceptanceByCanon163",
+                     "EligibleByCanon163", "SeveralSuitableByCanon163", "InstallationDutyByCanon163",
+                     "ActualInstitutionByCanon163", "InstallationDutyFulfilledByCanon163",
+                     "no_eligible_and_no_several_suitable_no_canon163_duty",
                      "installing_unpresented_candidate_does_not_fulfill_canon163"],
-    (164, "main"): ["ElectionDeadlineCase", "DefaultElectionRulesByCanon164",
-                     "contrary_statute_blocks_default_election_deadline"],
-    (165, "main"): ["ElectionOverdueByCanon165",
-                     "FreeProvisionDutyByCanon165",
-                     "timely_election_blocks_default_canon165_takeover"],
+    (164, "main"): ["ElectionDeadlineCase", "FollowingElectionPrescript", "ContraryRuleByCanon164",
+                     "DefaultElectionRuleByCanon164", "DefaultElectionRulesByCanon164",
+                     "contrary_rule_blocks_only_its_own_default_canon"],
+    (165, "main"): ["ContraryStatuteByCanon165", "DefaultElectionDeadlineDutyByCanon165",
+                     "ActualCompletedElectionByCanon165", "TimelyCompletedElectionByCanon165", "ElectionOverdueByCanon165",
+                     "FreeProvisionDutyByCanon165", "ActualFreeProvisionByCanon165",
+                     "timely_election_blocks_default_canon165_takeover", "contrary_statute_blocks_default_election_deadline"],
     (87, "p1"): ["DispensationCompetenceCase", "ScopeOfCanon87p1",
                   "SubjectMatterOfCanon87", "BishopRouteByCanon87p1", "BarredByAuthenticInterpretationOfCanon87p1",
         "authentic_interpretation_bars_nonurgent_two_catholic_marriage_form_dispensation",
@@ -901,13 +930,13 @@ DECLARATIONS = {
                     "JuridicSubjectObligationByCanon113p2",
                     "unrelated_physical_subject_right_does_not_establish_juridic_right"],
     (149, "p1"): ["QualitySource", "SuitabilityCase",
-                     "AllRequiredQualitiesPresent", "PromotableByCanon149p1",
+                     "ApplicableQualityRequirement", "AllRequiredQualitiesPresent", "PromotableByCanon149p1",
                      "missing_communion_blocks_promotion"],
-    (149, "p2"): ["ExpressValidityDefect", "NonexpressQualityDefect",
+    (149, "p2"): ["ActualProvisionByCanon149", "ExpressValidityDefect", "NonexpressQualityDefect",
                      "InvalidForExpressQualityDefectByCanon149p2",
                      "ValidAgainstNonexpressQualityDefectByCanon149p2",
                      "RescindableForNonexpressDefectByCanon149p2",
-                     "RescissionCase", "RescissionRouteByCanon149p2",
+                     "RescissionCase", "ActualRescissionDecision", "RescissionRouteByCanon149p2",
                      "missing_expressly_validity_required_quality_invalidates",
                      "nonexpress_defect_is_valid_against_this_defect_but_rescindable",
                      "express_invalidity_and_nonexpress_rescission_routes_are_disjoint"],
@@ -923,9 +952,12 @@ DECLARATIONS = {
                      "ProperOfficeObligationByCanon145p2",
                      "unconnected_source_cannot_define_proper_office_right"],
     (146, "main"): ["ProvisionEvents",
-                      "Canon146AcquisitionPrerequisites",
+                      "CanonicalProvisionByCanon146", "Canon146AcquisitionPrerequisites",
+                      "no_identified_canonical_provision_blocks_canon146",
                       "no_canonical_route_no_canon146_acquisition_prerequisite"],
-    (147, "main"): ["CompletedRouteByCanon147",
+    (147, "main"): ["CompletedRouteByCanon147", "ProvisionEvents.occurredAt",
+                     "ProvisionEvents.competentProvisionAt", "ProvisionEvents.priorActAt",
+                     "ProvisionEvents.noConfirmationRequired", "completed_route_identifies_actual_provision_event",
                       "election_without_confirmation_and_acceptance_not_complete"],
     (119, "main"): ["CollegialMeeting", "DefaultCanon119RuleApplies",
                       "HasAbsoluteMajority", "QuorumByCanon119",
@@ -1084,12 +1116,12 @@ DECLARATIONS = {
                      "NoDerivativePowerByCanon155",
                      "substitute_does_not_gain_power_from_this_conferral",
                      "substituted_appointee_receives_ordinary_status",
-                     "substituted_status_requires_completed_provision",
+                     "substituted_status_requires_completed_provision", "substituted_status_matches_ordinary_status",
                      "no_completed_provision_no_canon155_status"],
     (148, "main"): ["OfficeStructuralAuthority",
                      "HasCanon148Exception", "CompetentToProvideByCanon148",
                      "structural_authority_without_exception_may_provide",
-                     "express_other_provision_blocks_canon148_default"],
+                     "applicable_other_provision_blocks_canon148_default"],
     (154, "main"): ["IllegitimatePossessionCase",
                      "MayConferDespitePossessionByCanon154",
                      "lawful_vacancy_and_documented_declaration_allow_conferral",
@@ -1751,20 +1783,20 @@ DECLARATIONS = {
         "canon150_no_invalidation_for_priest",
     ],
     (151, "main"): [
-        "SoulCareVacancy", "Canon151DelayEndpoint", "Canon151Deferred",
+        "SoulCareVacancy", "Canon151Duty", "ActualProvisionByCanon151", "Canon151Deferred",
         "Canon151DutySatisfied", "canon151_unjustified_delay_violates_duty",
         "canon151_grave_cause_satisfies_this_condition",
         "canon151_no_delay_satisfies_this_condition",
         "canon151_at_first_feasible_instant_not_delayed",
     ],
     (156, "main"): [
-        "ProvisionWriting", "WritingModel", "recordsProvision",
+        "ProvisionWriting", "WritingModel", "ProvisionWritingCase", "Canon156Duty", "recordsProvision",
         "canon156Written", "Canon156DutySatisfied",
         "completed_provision_without_matching_writing_violates_canon156",
         "matching_writing_satisfies_canon156",
     ],
     (157, "main"): [
-        "BishopConferralCase", "Canon157DefaultCompetence",
+        "BishopConferralCase", "HasExplicitContraryLawByCanon157", "Canon157DefaultCompetence",
         "provisionWithCanon157Authority", "own_church_bishop_can_freely_confer",
         "contrary_law_blocks_canon157_default",
         "outside_particular_church_blocks_canon157_default",
@@ -1772,29 +1804,30 @@ DECLARATIONS = {
         "contrary_law_blocks_canon157_provision_route",
     ],
     (160, "p1"): [
-        "PresentationTiming", "PresentationCase", "Canon160SlateAllowed",
+        "PresentationTiming", "PresentationCase", "HoldsPresentationRightForSlate", "Canon160SlateAllowed",
         "canon160_many_candidates_same_right", "canon160_timing_independent",
     ],
     (160, "p2"): [
-        "Presenter", "SelfPresentation", "Canon160PresentationAllowed",
+        "Presenter", "CollectiveMemberPresentation", "SelfPresentation", "Canon160PresentationAllowed",
         "canon160_self_presentation_forbidden",
         "canon160_physical_holder_cannot_nominate_self",
         "canon160_college_may_present_member",
     ],
     (166, "p3"): [
         "ElectionCase", "MoreThanOneThirdOverlooked", "AllOverlookedPresent",
-        "InvalidByCanon166p3", "more_than_third_absent_invalidates",
+        "InvalidByCanon166p3", "more_than_third_overlooked_and_some_absent_invalidates", "more_than_third_absent_invalidates",
         "attendance_of_all_overlooked_prevents_canon166p3_invalidity",
         "exactly_one_third_not_more_than_third",
         "exactly_one_third_cannot_trigger_canon166p3",
     ],
     (168, "main"): [
-        "ElectionCase", "Canon168OneVote", "two_ballots_violate_canon168",
+        "ElectionCase", "Canon168OneVote", "actual_ballot_cannot_be_omitted_from_own_name_roster",
+        "distinct_own_name_ballots_in_one_scrutiny_violate_canon168", "two_ballots_violate_canon168",
         "two_votes_in_distinct_rounds_respect_local_one_vote_rule",
         "several_titles_do_not_change_one_vote_limit",
     ],
     (169, "main"): [
-        "ElectionCase", "Canon169MemberAdmission", "InvalidByCanon169",
+        "ElectionCase", "ActualAdmissionByCanon169", "Canon169MemberAdmission", "InvalidByCanon169",
         "admitted_nonmember_violates_canon169",
         "admitted_nonmember_invalidates_under_canon169",
         "member_only_admission_excludes_canon169_invalidity",
@@ -1804,7 +1837,7 @@ DECLARATIONS = {
         "actual_impediment_invalidates_election",
         "no_actual_impediment_no_canon170_invalidity",
     ],
-    (171, "p1"): ["VoterEligibilityFacts", "ExcludedByCanon171",
+    (171, "p1"): ["VoterEligibilityFacts", "ExcludedByCanon171", "ExcludedAtActualCastByCanon171",
         "incapable_person_is_excluded_from_vote",
         "person_without_active_voice_is_excluded_from_vote",
         "sentenced_excommunicated_person_is_excluded_from_vote",
@@ -1815,19 +1848,21 @@ DECLARATIONS = {
         "incapable_person_is_excluded_from_vote"],
     (171, "p1i2"): ["ExcludedByCanon171.noActiveVoice",
         "person_without_active_voice_is_excluded_from_vote"],
-    (171, "p1i3"): ["ExcludedByCanon171.sentenced", "ExcludedByCanon171.decreed",
+    (171, "p1i3"): ["ExcommunicationInstrumentKind", "ExcommunicationThroughCanon171n3",
+                      "VoterEligibilityFacts.excommunicatedBySentence", "VoterEligibilityFacts.excommunicatedByDecree",
+                      "ExcludedByCanon171.sentenced", "ExcludedByCanon171.decreed",
         "sentenced_excommunicated_person_is_excluded_from_vote",
         "decreed_excommunicated_person_is_excluded_from_vote"],
-    (171, "p1i4"): ["ExcludedByCanon171.defected",
+    (171, "p1i4"): ["VoterEligibilityFacts.notoriousDefection", "ExcludedByCanon171.defected",
         "notorious_defection_excludes_vote"],
-    (171, "p2"): ["NullVoteByCanon171", "ExcludedVoteTally",
+    (171, "p2"): ["NullVoteByCanon171", "ExcludedVoteTally", "RemainingWinnerVotesByCanon171", "InvalidByCanon171p2",
                     "excluded_voter_vote_null", "Canon171NoEvidentException",
                     "enough_votes_after_subtraction_precludes_canon171_exception",
                     "sound_evident_insufficiency_triggers_canon171_exception"],
     (172, "p1"): ["VoteCase", "Canon172ValidForm", "InvalidByCanon172",
                      "canon172_form_excludes_its_invalidity_routes"],
-    (172, "p1i1"): ["Canon172CoercedChoice", "direct_or_indirect_coercion_invalidates_vote"],
-    (172, "p1i2"): ["Canon172ValidForm", "missing_vote_formality_invalidates"],
+    (172, "p1i1"): ["CoercionMethod", "CoercionCause", "DirectedChoice", "DirectedChoice.includes", "Canon172CoercedChoice", "direct_or_indirect_coercion_invalidates_vote"],
+    (172, "p1i2"): ["VoteCondition", "VoteCase.absolute", "effectiveConditionsUnder172", "Canon172ValidForm", "missing_vote_formality_invalidates"],
     (172, "p2"): ["VoteCondition", "effectiveConditionsUnder172",
                      "preelection_condition_is_ignored"],
     (173, "p1"): [
@@ -2079,7 +2114,7 @@ COMPLETE = {
 }
 
 INTERPRETIVE_BLOCKERS = {
-    (158, "p2"): "The local witness does not identify the content and scope of every contrary law or statute permitted by cc.164 and 176. The c.158 reference to cc.178-179 also has unresolved office-effect scope in a presentation procedure. Ordinary, compromise, and identified-rule routes are modeled conditionally, but no source-grounded proof covers every exceptional procedure.",
+    (158, "p2"): "Actual applicable election rules and legitimate alternate statutes require independent legal evidence. The typed designation procedure is distinct from actual canonical institution after presentation; c.178 effects are conditional upon an independently established office election. Referenced provisions cc.165–179 undergo separate sequential primary assessment.",
 }
 
 PARAMETERIZED_INTERPRETIVE_CHOICES = {
@@ -2142,6 +2177,9 @@ def main() -> None:
     inventory = json.loads(SOURCE.read_text(encoding="utf-8"))["canons"]
     correction_registry = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))
     corrections = correction_registry["corrections"]
+    from alternate_english_witness import REGISTRY_PATH, metadata_for
+    alternate_english_registry = ROOT / REGISTRY_PATH
+    alternate_english = json.loads(alternate_english_registry.read_text(encoding="utf-8")) if alternate_english_registry.exists() else {}
     errata_by_key = {
         (int(erratum["canon"]), erratum["provision"]): erratum
         for erratum in correction_registry.get("official_errata_witnesses", [])
@@ -2158,6 +2196,55 @@ def main() -> None:
         and correction.get("controlling_witness_latin_text")
     }
     translation_discrepancies = {
+        (172, "p1i1"): {
+            "status": "english_malice_vs_deceit",
+            "source_based_reading": "Free vote required; grave fear or deceit causally inducing choice of a specific person or alternative persons directly or indirectly invalidates that vote.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "Dolus concerns legally relevant deceit or fraud; mere hostile intention does not itself establish this causal route.",
+            "controlling_witness": "Latin",
+        },
+        (171, "p1"): {
+            "status": "english_incapacity_heading_mistranscription",
+            "source_based_reading": "The following are legally incapable of casting a vote; the listed grounds exclude, rather than confer, voting capacity.",
+            "english_reading": "Vatican English heading effected to vote; professional CLSGBI legally incapable of casting a vote.",
+            "qualification": "Inhabiles denotes incapacity and §2 confirms nullity of the vote if an excluded person is admitted.",
+            "controlling_witness": "Latin",
+        },
+        (163, "main"): {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Competent authority must confer canonical institution upon the legally presented suitable candidate who has accepted; if several suitable candidates have been legally presented it must appoint one of them.",
+            "english_reading": "Vatican English install; professional CLSGBI English appoint.",
+            "qualification": "Actual legal institution differs from physical installation or possession; choice among eligible persons does not itself confer office.",
+            "controlling_witness": "Latin",
+        },
+        (162, "main"): {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "The authority competent to confer canonical institution may freely provide for the vacant office, with assent of the appointee's proper Ordinary.",
+            "english_reading": "Vatican English authority competent to install; CLSGBI English authority who is competent to appoint.",
+            "qualification": "Competence to confer juridic title is distinct from physical installation or taking possession.",
+            "controlling_witness": "Latin",
+        },
+        (161, "p2"): {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "The presented candidate renounces or dies before actual canonical institution.",
+            "english_reading": "Vatican English before the installation; professional CLSGBI English before the appointment is made.",
+            "qualification": "The legal appointment event is distinct from a later physical taking of possession.",
+            "controlling_witness": "Latin",
+        },
+        (158, "p1"): {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Presentation must be made to the competent authority for canonical appointment to the specific office.",
+            "english_reading": "Vatican English install; professional CLSGBI English make an appointment.",
+            "qualification": "Canonical institution in this route is distinguished from physical installation or taking possession. The useful time condition follows c162, cc201–203.",
+            "controlling_witness": "Latin",
+        },
+        (147, "main"): {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Latin institutio is the canonical appointment or institution conferred by competent authority following presentation.",
+            "english_reading": "Vatican English installation; professional CLSGBI English appointment.",
+            "qualification": "A physical installation or taking possession alone is not the canonical appointment route. Both archived translations remain separate from the controlling Latin.",
+            "controlling_witness": "Latin",
+        },
         (17, "main"): {
             "status": "alternate_professional_english_disjunction",
             "source_based_reading": "Latin dubia et obscura requires concurrent doubt and obscurity.",
@@ -2237,8 +2324,10 @@ def main() -> None:
                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2")} else "latin_archive_number_agreement_corrected_aas_ocr"
-                if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_punctuation_corrected_aas_ocr"
+                if key == (157, "main") else "latin_archive_word_spacing_corrected_aas_ocr"
+                    if key in {(163, "main"), (172, "p1i1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
                 if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (65, "p1") else "english_permission_scope_requires_review"
                 if key == (59, "p2") else "english_person_extinction_scope_requires_review"
@@ -2250,10 +2339,14 @@ def main() -> None:
                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2")} else "english_matches_aas_ocr_singular_obligor"
+                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "english_matches_aas_ocr_singular_obligor"
                 if key == (74, "main") else "english_matches_aas_ocr_singular_juridic_person"
                 if key == (120, "p1") else "english_matches_aas_ocr_plural_eligible_subjects"
-                if key == (129, "p1") else "english_matches_aas_ocr_competent_authority_acceptance"
+                if key == (129, "p1") else "english_matches_aas_ocr_exception_clause_punctuation"
+                if key == (157, "main") else "english_installation_vs_canonical_institution"
+                    if key in {(147, "main"), (158, "p1"), (161, "p2"), (162, "main"), (163, "main")} else "english_wording_unusable_for_voting_incapacity"
+                    if key == (171, "p1") else "english_malice_vs_deceit"
+                    if key == (172, "p1i1") else "english_matches_aas_ocr_competent_authority_acceptance"
                 if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                 if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
@@ -2285,8 +2378,10 @@ def main() -> None:
                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2")} else "latin_archive_number_agreement_corrected_aas_ocr"
-                    if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                    if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_punctuation_corrected_aas_ocr"
+                if key == (157, "main") else "latin_archive_word_spacing_corrected_aas_ocr"
+                    if key in {(163, "main"), (172, "p1i1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
                     if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (65, "p1") else "english_permission_scope_requires_review"
                     if key == (59, "p2") else "english_person_extinction_scope_requires_review"
@@ -2298,10 +2393,14 @@ def main() -> None:
                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2")} else "english_matches_aas_ocr_singular_obligor"
+                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "english_matches_aas_ocr_singular_obligor"
                     if key == (74, "main") else "english_matches_aas_ocr_singular_juridic_person"
                     if key == (120, "p1") else "english_matches_aas_ocr_plural_eligible_subjects"
-                    if key == (129, "p1") else "english_matches_aas_ocr_competent_authority_acceptance"
+                    if key == (129, "p1") else "english_matches_aas_ocr_exception_clause_punctuation"
+                if key == (157, "main") else "english_installation_vs_canonical_institution"
+                    if key in {(147, "main"), (158, "p1"), (161, "p2"), (162, "main"), (163, "main")} else "english_wording_unusable_for_voting_incapacity"
+                    if key == (171, "p1") else "english_malice_vs_deceit"
+                    if key == (172, "p1i1") else "english_matches_aas_ocr_competent_authority_acceptance"
                     if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                     if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
@@ -2310,6 +2409,9 @@ def main() -> None:
                 **controlling_witness_metadata(correction, clause, raw_sha256),
                 **({"official_erratum_witness": errata_by_key[key]} if key in errata_by_key else {}),
                 **({"translation_semantic_discrepancy": translation_discrepancies[key]} if key in translation_discrepancies else {}),
+                **({"alternate_english_witness": alternate_witness}
+                   if key in translation_discrepancies and (alternate_witness := metadata_for(
+                       alternate_english, f"CIC:{number}:{clause['id']}@reconciled")) else {}),
                 "interpretive_blocker": INTERPRETIVE_BLOCKERS.get(key),
                 "parameterized_interpretive_choice":
                     PARAMETERIZED_INTERPRETIVE_CHOICES.get(key),
