@@ -719,6 +719,20 @@ def has_exact_source_coordinates(witness: dict | None) -> bool:
 
 
 def assess_clause(row: dict, roster: dict, book: int) -> dict:
+    if row.get("source_correction_id") and ("controlling_latin_text" in row or "controlling_source_witness" in row):
+        # Preserve the pinned HTML witness while screening the independently
+        # identified corrective PDF passage. The ordinary exact-witness checks
+        # below must validate the alternate text against its own coordinates.
+        row = {
+            **row,
+            "source_provenance": {
+                **(row.get("source_provenance") or {}),
+                "raw_web_witness": row.get("source_witness"),
+                "raw_web_latin_sha256": hashlib.sha256((row.get("latin_text") or "").encode("utf-8")).hexdigest(),
+            },
+            "latin_text": row.get("controlling_latin_text"),
+            "source_witness": row.get("controlling_source_witness") or {},
+        }
     latin = row.get("latin_text") if isinstance(row.get("latin_text"), str) else ""
     english = row.get("english_text") or ""
     clause = str(row.get("clause") or row.get("id") or "main")
@@ -737,6 +751,11 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("english_translation_unavailable")
     if row.get("registered_version_comparison"):
         issues.append("registered_version_comparison_requires_review")
+    if row.get("source_correction_id"):
+        # A separate documentary witness may verify the corrected clause
+        # bytes without resolving the discrepancy in the original web page.
+        issues.append("source_transcription_review_pending")
+        issues.append("source_witness_conflict_review_pending")
     if row.get("source_version") and not row["source_version"].get("earlier_history_complete"):
         issues.append("earlier_version_history_incomplete")
     witness_present = witness is not None
@@ -762,6 +781,12 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
+        **({"editorial_source_correction": {
+            "correction_id": row["source_correction_id"],
+            "raw_web_provenance": row.get("source_provenance"),
+            "source_anomaly": row.get("source_anomaly"),
+            "independent_transcription_review_pending": True,
+        }} if row.get("source_correction_id") else {}),
         "source_span": ({key: witness[key] for key in
             ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
             if key in witness} if has_exact_source_coordinates(witness) else None),

@@ -194,6 +194,62 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertFalse(english_fallback["latin_text_present"])
         self.assertFalse(english_fallback["mechanically_assessed"])
 
+    def test_book_one_source_corrections_use_exact_pdf_text_and_retain_review_gaps(self):
+        corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        for correction in corrections:
+            if correction["id"] not in {"WEB-36-P1", "WEB-38-MAIN"}:
+                continue
+            canon = int(correction["canon"])
+            clause = correction["provision"]
+            raw = next(row for row in self.inventory[canon - 1]["clauses"] if row["id"] == clause)
+            with self.subTest(canon=canon, clause=clause):
+                row = {
+                    **raw, "canon": canon, "clause": clause,
+                    "latin_text": correction["controlling_witness_latin_text"],
+                    "source_witness": correction["controlling_witness_coordinates"],
+                    "source_correction_id": correction["id"],
+                    "source_provenance": {"latin_source_span": raw["latin_source_span"]},
+                    "source_anomaly": correction["review_limit"],
+                }
+                reviewed = assess_clause(row, roster[canon - 1], 1)
+                self.assertEqual(reviewed["stable_id"], f"CIC:{canon}:{clause}@reconciled")
+                self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+                self.assertTrue(reviewed["source_span_present"])
+                self.assertEqual(reviewed["editorial_source_correction"]["correction_id"], correction["id"])
+                self.assertIn("source_transcription_review_pending", reviewed["unresolved_applicability"])
+                self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                self.assertFalse(reviewed["independent_legal_review"])
+                self.assertFalse(reviewed["fully_integrated"])
+                uncorrected = row["latin_text"].replace(correction["editorial_reading"], correction["observed"])
+                self.assertNotEqual(uncorrected, row["latin_text"])
+                mismatched = assess_clause({**row, "latin_text": uncorrected}, roster[canon - 1], 1)
+                self.assertFalse(mismatched["mechanically_assessed"])
+                self.assertEqual(mismatched["source_witness_status"], "pinned_pdf_clause_text_mismatch")
+
+    def test_book_two_corrective_witness_preserves_original_html_identity(self):
+        corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        correction = next(row for row in corrections if row["id"] == "WEB-659-P2")
+        coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
+        original = next(row for row in coverage if row["canon"] == 659 and row["clause"] == "p2")
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))[658]
+        row = {
+            **original,
+            "source_correction_id": correction["id"],
+            "controlling_latin_text": correction["controlling_witness_latin_text"],
+            "controlling_source_witness": correction["controlling_witness_coordinates"],
+            "source_anomaly": correction["review_limit"],
+        }
+        reviewed = assess_clause(row, roster, 2)
+        self.assertEqual(reviewed["stable_id"], original["stable_id"])
+        self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+        self.assertEqual(reviewed["source"]["source_text_sha256"], correction["controlling_witness_coordinates"]["clause_text_sha256"])
+        raw_provenance = reviewed["editorial_source_correction"]["raw_web_provenance"]
+        self.assertEqual(raw_provenance["raw_web_witness"], original["source_witness"])
+        self.assertEqual(raw_provenance["raw_web_latin_sha256"], hashlib.sha256(original["latin_text"].encode()).hexdigest())
+        self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+        self.assertFalse(reviewed["fully_integrated"])
+
     def test_parent_canon_span_is_recovered_as_unique_clause_span_from_locked_page(self):
         source = json.loads((ROOT / "data/processed/reconciled-candidate-inventory.json")
                             .read_text(encoding="utf-8"))["canons"][94]

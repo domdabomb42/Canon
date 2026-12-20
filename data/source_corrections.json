@@ -1,6 +1,66 @@
 {
   "corrections": [
     {
+      "id": "WEB-36-P1",
+      "canon": "36",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "aut personae iura aliis quaesita laedunt aut adversantur legi incommodum privatorum",
+      "editorial_reading": "aut personae iura coarctant aut iura aliis quaesita laedunt aut adversantur legi in commodum privatorum",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 6, PDF page index 36",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "additional_corroboration": [
+        "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/schemata-canonumcic/schemaNovissimumCIC1982.pdf#page=26",
+        "https://hbk.hr/wp-content/uploads/2018/11/Zakonik_kanonakoga_prava.pdf#page=80"
+      ],
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "The Holy See's AAS OCR PDF and corroborating witnesses support this editorial correction of the pinned web text. The PDF is OCR-retypeset and does not independently verify the physical original printing. Current applicability, translation approval, and qualified canonical interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Actus administrativus intellegendus est secundum propriam verborum significationem et communem loquendi usum; in dubio, qui ad lites referuntur aut ad poenas comminandas infligendasve attinent aut personae iura coarctant aut iura aliis quaesita laedunt aut adversantur legi in commodum privatorum, strictae subsunt interpretationi ; ceteri omnes, latae.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 36,
+        "page_text_sha256": "74889f76210a257d5d5f824cbec19e6e685f13eada6614f489ab1dca1d21ece0",
+        "start": 263,
+        "end": 616,
+        "clause_text_sha256": "ac711a018192a3fc5ff5f578c3930214a87fd65527558f7063bb16e26bfc1398"
+      }
+    },
+    {
+      "id": "WEB-38-MAIN",
+      "canon": "38",
+      "provision": "main",
+      "language": "latin",
+      "observed": "ius quaesitum laedit aut legi consuetudinive probatae contrarium est",
+      "editorial_reading": "ius alteri quaesitum laedit aut legi consuetudinive probatae contrarius est",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 6, PDF page index 36",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "additional_corroboration": [
+        "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/schemata-canonumcic/schemaNovissimumCIC1982.pdf#page=26",
+        "https://hbk.hr/wp-content/uploads/2018/11/Zakonik_kanonakoga_prava.pdf#page=80"
+      ],
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "The AAS OCR PDF preserves the express reference to another person's acquired right, corroborated by the English witness and other Latin editions. Physical print transcription, current applicability, and qualified canonical interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Actus administrativus, etiam si agatur de rescripto Motu proprio dato, effectu caret quatenus ius alteri quaesitum laedit aut legi consuetudinive probatae contrarius est, nisi auctoritas competens expresse clausulam derogatoriam addiderit.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 36,
+        "page_text_sha256": "74889f76210a257d5d5f824cbec19e6e685f13eada6614f489ab1dca1d21ece0",
+        "start": 856,
+        "end": 1095,
+        "clause_text_sha256": "176a1fe05521e644b4d13e96cf2f09a46fe1df1c3bc104c54df8f23b5a1a290d"
+      }
+    },
+    {
       "id": "WEB-721-P3",
       "canon": "721",
       "language": "latin",
@@ -35,6 +95,32 @@
       "controlling_witness_location": "Canon 1558 paragraph 3",
       "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
       "status": "paragraph_boundary_restored_raw_witness_preserved"
+    },
+    {
+      "id": "WEB-659-P2",
+      "canon": "659",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "a fine est indole instituti",
+      "editorial_reading": "a fine et indole instituti",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 121, PDF page index 151",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "The AAS OCR PDF and English witness support the conjunction of purpose and character. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Quapropter ius proprium rationem definire debet huius institutionis eiusdemque durationis, attentis Ecclesiae necessitatibus atque hominum temporumque condicionibus, prout a fine et indole instituti exigitur.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 151,
+        "page_text_sha256": "ace0d4326fb110929b99b077a5b9d8768f7f36e5293ff57ee9c7a8b8a1b0df86",
+        "start": 805,
+        "end": 1013,
+        "clause_text_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a"
+      }
     }
   ]
 }
