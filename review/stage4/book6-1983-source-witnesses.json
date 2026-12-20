@@ -4,7 +4,7 @@
   "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
   "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
   "agent_visually_collated_clause_count": 190,
-  "editorially_normalized_unverified_original_clause_count": 4,
+  "editorially_normalized_unverified_original_clause_count": 6,
   "canon_count": 89,
   "clause_count": 201,
   "clauses": [
@@ -3725,8 +3725,14 @@
         "normalized_clause_sha256": "05387ec3f877556afb48ecd2027e6a7a000de6b705e236008351167dbd5cbc8a",
         "clause_text_sha256": "05387ec3f877556afb48ecd2027e6a7a000de6b705e236008351167dbd5cbc8a"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_visual_collation_pending",
-      "agent_visual_collation": null,
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
+      "agent_visual_collation": {
+        "pdf_page_zero_based": 265,
+        "printed_page": 235,
+        "date": "2026-12-20",
+        "normalized_clause_sha256": "05387ec3f877556afb48ecd2027e6a7a000de6b705e236008351167dbd5cbc8a",
+        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
+      },
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
@@ -3943,8 +3949,14 @@
         "normalized_clause_sha256": "38c3456ee42c49ad4fdce7a3e51feb34de14deb4375dd19f0477dc9e2daca547",
         "clause_text_sha256": "38c3456ee42c49ad4fdce7a3e51feb34de14deb4375dd19f0477dc9e2daca547"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_visual_collation_pending",
-      "agent_visual_collation": null,
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
+      "agent_visual_collation": {
+        "pdf_page_zero_based": 265,
+        "printed_page": 235,
+        "date": "2026-12-20",
+        "normalized_clause_sha256": "38c3456ee42c49ad4fdce7a3e51feb34de14deb4375dd19f0477dc9e2daca547",
+        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
+      },
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
@@ -4016,7 +4028,7 @@
       "stable_id": "CIC:1354:p3@1983-aas-85cd71a9fcf1",
       "canon": 1354,
       "clause": "p3",
-      "latin_text": "Si Apostolica Sedes poenae remissionem sibi vel aliis reservaverit., reservatio stricte est interpretanda.",
+      "latin_text": "Si Apostolica Sedes poenae remissionem sibi vel aliis reservaverit, reservatio stricte est interpretanda.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -4030,17 +4042,67 @@
         "canon_extracted_text_sha256": "6cd16d5056c93228191e62c95fd024dee10d20a560b49c98659dac2c9f491ccd",
         "ocr_clause_fragment_sha256": "4145d400a087792700868757c827bdecfbf3781aefb9536547f7f61835002f3e",
         "visual_correction": null,
-        "normalized_clause_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
-        "clause_text_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993"
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+          "replacement_from": "reservaverit.,",
+          "replacement_to": "reservaverit,",
+          "correction_method": "editorial_punctuation_normalization",
+          "raw_observed_reading": "reservaverit.,",
+          "normalized_reading": "reservaverit,",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 235,
+              "leaf_number": 266,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n266.jpg",
+              "image_sha256": "f3afd48c0d0ee3569c0ca9ae40f8d82cbe2e2191c7be8775d64fc70893956cb6",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                140,
+                1990,
+                1380,
+                2110
+              ]
+            },
+            "observed_corrected_reading": "reservaverit,"
+          },
+          "rendered_pdf_page_zero_based": 265,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The pinned OCR-retypeset AAS PDF visibly reads reservaverit., matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 235 visibly reads reservaverit,. Removing the anomalous period has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+        },
+        "normalized_clause_sha256": "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141",
+        "clause_text_sha256": "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 265,
-        "printed_page": 235,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
@@ -4208,7 +4270,7 @@
       "stable_id": "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
       "canon": 1356,
       "clause": "p1i1",
-      "latin_text": "Ordinarius' loci, in quo delinquens versatur ;",
+      "latin_text": "Ordinarius loci, in quo delinquens versatur ;",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -4222,17 +4284,67 @@
         "canon_extracted_text_sha256": "6edf66093f5dc3d3e52bc0e538cf4ca5319e0be764cad46731d1c9a0b5c69b43",
         "ocr_clause_fragment_sha256": "149779031cbd87f95b59894fceb7788cc1763fe3c3f91bc15cca1c75a4837762",
         "visual_correction": null,
-        "normalized_clause_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
-        "clause_text_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81"
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+          "replacement_from": "Ordinarius'",
+          "replacement_to": "Ordinarius",
+          "correction_method": "editorial_punctuation_normalization",
+          "raw_observed_reading": "Ordinarius'",
+          "normalized_reading": "Ordinarius",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 236,
+              "leaf_number": 267,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n267.jpg",
+              "image_sha256": "2c025baf0ec812b04b2da6bebdcd98515cab7fa4ed896e6e6f36625e07a1e473",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                220,
+                860,
+                1210,
+                925
+              ]
+            },
+            "observed_corrected_reading": "Ordinarius"
+          },
+          "rendered_pdf_page_zero_based": 266,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html"
+          ],
+          "qualification": "The pinned OCR-retypeset AAS PDF visibly reads Ordinarius'. Distinct 1983 Libreria Editrice Vaticana printed edition p. 236 visibly reads Ordinarius without apostrophe. Removing the anomalous apostrophe has no identified semantic effect; original AAS physical printing remains unverified and separate review pending."
+        },
+        "normalized_clause_sha256": "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
+        "clause_text_sha256": "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 266,
-        "printed_page": 236,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },

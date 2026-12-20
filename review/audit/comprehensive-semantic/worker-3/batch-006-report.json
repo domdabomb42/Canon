@@ -1,0 +1,133 @@
+{
+  "worker": 3,
+  "batch": 6,
+  "assignment_generation": "six-worker-v2-20261220",
+  "count": 50,
+  "first_id": "CIC:1348:main@1983-aas-85cd71a9fcf1",
+  "last_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+  "initial_severity": {
+    "MAJOR": 48,
+    "CRITICAL": 2
+  },
+  "final_severity": {
+    "PASS": 49,
+    "UNRESOLVED": 1
+  },
+  "corrected_witnesses": 50,
+  "corrected_witness_primary_repair_kinds": {
+    "combined": 46,
+    "substantive_model": 4
+  },
+  "repair_group_count": 43,
+  "new_repair_group_count": 43,
+  "repair_kinds": {
+    "c1348-linked-concluded-disposition-ordinary-and-per-measure-purpose": "combined",
+    "c1349-1983-qualified-indeterminate-scope-censure-gravity-and-perpetuity": "combined",
+    "c1349-2021-scoped-proportionality-both-parameters-gravity-and-perpetuity": "combined",
+    "c1350p1-always-nondismissal-sustenance-duty-and-all-means-safeguard": "combined",
+    "c1336p4i5-c1350-same-candidate-actual-support-review": "combined",
+    "c1350p2-1983-causal-dismissal-need-and-best-feasible-care-duty": "combined",
+    "c1350p2-2021-causal-care-duty-and-excluded-conferral-methods": "combined",
+    "c1350p2-2021-english-extraction-space": "source_provenance",
+    "c1351-1983-personal-continuity-actual-attachment-places-authority-role-and-exception": "combined",
+    "c1351-2021-personal-continuity-actual-attachment-and-declaring-authority": "combined",
+    "c1352p1-exact-reception-prohibition-current-same-offender-danger-time": "combined",
+    "c1352p2-automatic-actual-local-review-and-whole-or-part-risk-extent": "combined",
+    "c1353-same-contested-decision-penalty-route-and-active-challenge": "combined",
+    "c1354p1-same-penal-norm-authority-person-and-penalty-competence": "combined",
+    "c1354p1-2021-latin-range-extraction-space": "source_provenance",
+    "c1354p2-constituting-norm-may-grant-and-actual-scoped-grant": "combined",
+    "c1354p3-typed-apostolic-reservation-strict-interpretation-duty-and-scope": "combined",
+    "c1354p3-1983-corroborated-editorial-reservaverit-punctuation": "source_provenance",
+    "c1355p1-1983-actual-law-penalty-imposition-or-declaration-and-reservation-scope": "combined",
+    "c1355p1-1983-official-erratum-punctuation-provenance": "source_provenance",
+    "c1355p1-2021-paired-mode-actual-stage-and-precise-law-reservation-scope": "combined",
+    "c1355p1i1-same-ordinary-actual-judicial-promotion-or-decree-personal-delegated": "combined",
+    "c1355p1i2-actual-place-local-ordinary-same-n1-prior-consultation-or-extraordinary-impossibility": "combined",
+    "c1355p1i2-2021-latin-comma-extraction-space": "source_provenance",
+    "c1355p2-1983-actual-undeclared-law-penalty-three-independent-linked-roles": "combined",
+    "c1355p2-2021-actual-undeclared-automatic-law-and-reservation-parent": "combined",
+    "c1355p2i1-2021-own-subject-ordinary-identity": "combined",
+    "c1355p2i2-2021-territorial-ordinary-actual-presence-or-same-offense": "combined",
+    "c1355p2i3-2021-any-actual-bishop-same-penalty-sacramental-confession-act": "combined",
+    "c1356p1-actual-identified-nonapostolic-precept-and-attached-penalty": "combined",
+    "c1356-local-ordinary-actual-current-territorial-presence": "mixed_classification",
+    "c1356p1i1-original-editorial-apostrophe": "source_provenance",
+    "c1356p1i1-revised-same-actual-precept-author": "substantive_model",
+    "c1356-precept-penalty-actual-ordinary-participation": "substantive_model",
+    "c1356p2-actual-prior-same-remission-consultation-or-causal-impossibility": "combined",
+    "c1356p2-revised-extraction-space": "source_provenance",
+    "c1357p1-separate-confessor-route-identities-forum-hardship": "combined",
+    "c1357p1-revised-extraction-space": "source_provenance",
+    "c1357p2-actual-referral-duty-recipient-and-precise-burden": "combined",
+    "c1357p2-revised-english-extraction-space": "source_provenance",
+    "c1357p3-actual-c976-remission-and-versioned-event-trigger": "combined",
+    "c1358p1-actual-censure-and-same-delict-contumacy": "combined",
+    "c1358p1-revised-reparation-condition-and-deontic-duty": "substantive_model"
+  },
+  "repair_group_kinds": {
+    "combined": 30,
+    "source_provenance": 9,
+    "mixed_classification": 1,
+    "substantive_model": 3
+  },
+  "supplemental_remediations": [
+    {
+      "repair_id": "c1336p4i5-c1350-same-candidate-actual-support-review",
+      "kind": "combined",
+      "stable_ids": [
+        "CIC:1336:p4i5@CIC:1336:whole:pascite_gregem_dei_2021"
+      ],
+      "verified": "PenalLaw module build, updated Batch004 fixture and exact mapping regeneration. Prior receipt unchanged."
+    }
+  ],
+  "supplemental_interpretive_evidence_file": "supplemental_interpretive_evidence_006.jsonl",
+  "triage_provisions": 63,
+  "triage_issues": {
+    "CATEGORY_3:resolved": 33,
+    "CATEGORY_2:resolved": 17,
+    "CATEGORY_1:open": 17
+  },
+  "triage_coordinator_status": "Independent review pending unless coordinator accepts the exact proposal in its separate journal. Initial and final primary grades remain immutable.",
+  "builds": [
+    "lake build CanonLaw.Stage4.PenalLaw (107 jobs), lake build CanonLaw.BookVII.ProceduralRules (111 jobs), lake build CanonLaw.BookVII.Parallel.Agent2Supplement (113 jobs), sequential; all passed."
+  ],
+  "regression": "All six cumulative Batch001–006 and Supplemental004/005 fixtures recompiled sequentially with lean -j 1 under private worktree cache. All 50 new primary checkpoints compiled individually, including final after reserved serial window.",
+  "inventory_regeneration": "python tools/book6_1983_witnesses.py; python tools/stage4_book6_coverage.py. 201 historical and 261 revised source-relative structural witnesses; 190 original agent visually collated, 6 separate editorial readings corroborated by LEV 1983 printed edition, 11 revised Latin exact alternate source spans, 7 revised English exact alternate spans. Physical AAS original printing unverified. Structural mapping is not semantic correctness.",
+  "source_link_inspection": "batch-006-source-link-inspection.json checked all 50 assignment identities, source/Latin/available English hashes, source PDF identity and mapping.",
+  "pytest": [
+    {
+      "command": "python -m pytest -q tests/test_stage4_book6_inventory.py --tb=short",
+      "passed": 28
+    },
+    {
+      "command": "python -m pytest -q tests/test_stage4_book7_inventory.py --tb=short",
+      "passed": 10
+    },
+    {
+      "command": "python -m pytest -q tests/test_stage4_source_omission_cases.py --tb=short",
+      "passed": 1
+    }
+  ],
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 6,
+    "count": 50,
+    "modules": [
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 2218,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 10246.468893,
+  "provisions_per_hour_observed_wall_clock": 17.215686871455766,
+  "remaining_hours_at_observed_wall_clock_rate": 26.835989957857144,
+  "rate_limit": "Wall-clock rate includes explicit pauses, reassignment, and reserved serial compile waits; it is not an estimate of active throughput.",
+  "limitations": "Source-relative conditional assessment, not canonical decision or law-in-force certification. 1 genuinely unresolved Category 1 interpretation at revised c1358 §1, two editorial readings with AAS physical printing unverified, official 1983 corrigendum proposed separately for registration, all independent acceptance pending where applicable. Corrected witnesses and distinct defects counted separately; initial grade retained."
+}

@@ -1,0 +1,50 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-1355-P1",
+      "stable_id": "CIC:1355:p1@1983-aas-85cd71a9fcf1",
+      "canon": 1355,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 266,
+        "page_text_sha256": "6b907d064512f35dfd660663a79fc0317c5de257351989e4edf1a1b4dfa1feb0",
+        "start": 64,
+        "end": 183,
+        "clause_text_sha256": "0434ded6853aaefdee261fd9192f72a9cf03d756b9e3a2dd4ad6e9a68961b818",
+        "text": "Poenam lege constitutam si sit irrogata vel decla-\nrata remittere possunt, dummodo non sit Apostolicae Sedi reservata :"
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 354,
+        "page_text_sha256": "7ec0ea9f55dd6969583199e6d3f1f6acc45fdcf4c58efeb4daaa8a76b14eb19a",
+        "start": 565,
+        "end": 619,
+        "clause_text_sha256": "381dd4fb4c863f54d90c29b56c8d98a6973efbd5c48517759e6c94797248c2d5",
+        "text": "constitutam, si sit irrogata vel declarata, \nremittere"
+      },
+      "erratum_row_anchor": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 354,
+        "page_text_sha256": "7ec0ea9f55dd6969583199e6d3f1f6acc45fdcf4c58efeb4daaa8a76b14eb19a",
+        "start": 1023,
+        "end": 1028,
+        "clause_text_sha256": "8d7253a40ed8b84a3dcbb6605a0dff9a2a1960439afd2db4eb7beb5968c157da",
+        "text": "1355,"
+      },
+      "original_reading": "constitutam si sit irrogata vel declarata remittere",
+      "corrected_reading": "constitutam, si sit irrogata vel declarata, remittere",
+      "original_normalized_clause_text": "Poenam lege constitutam si sit irrogata vel declarata remittere possunt, dummodo non sit Apostolicae Sedi reservata :",
+      "original_normalized_clause_sha256": "4623e0f4797a8bf8be7bb47eae39cc1faefe328c2289a44f945b18c4ad136cfe",
+      "corrected_normalized_clause_text": "Poenam lege constitutam, si sit irrogata vel declarata, remittere possunt, dummodo non sit Apostolicae Sedi reservata :",
+      "corrected_normalized_clause_sha256": "3c14c39e8902288bf88da5bd1f2e06558ff2aec999f9077647ea39952b5f0051",
+      "status": "official_erratum_exact_locked_ocr_and_rendered_text_agent_collated",
+      "current_law_certified": false,
+      "semantic_effect": "Two official punctuation insertions clarify placement of the already-conditional imposed-or-declared phrase. No model change relative to the grammatical conditions of the original source identified. Frozen original text and identity retained.",
+      "review_limit": "Both original and 22 Sep corrigendum are separately rendered collated in the same locked OCR-retypeset AAS PDF. Erratum table visual row includes canon 1355 paragraph 1; raw extraction has detached columns and row anchor pinned separately. Physical original and individual legal effect remain unverified."
+    }
+  ]
+}

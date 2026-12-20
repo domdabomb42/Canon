@@ -97,12 +97,36 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertIn("visual_collation_pending", row["source_transcription_status"])
                 self.assertIsNone(row["english_text"])
         self.assertEqual(len(original), 201)
-        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 190)
-        self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], 190)
-        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 7)
-        self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), 4)
+        self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original),
+                         len(AGENT_VISUALLY_COLLATED))
+        self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], len(AGENT_VISUALLY_COLLATED))
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 11)
+        self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), len(EDITORIALLY_NORMALIZED_TEXT))
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
+
+    def test_canon1355_official_1983_erratum_is_separate_from_original_witness(self):
+        proposal = ROOT / "review/audit/comprehensive-semantic/worker-3/official_errata_witnesses_006.json"
+        entry = json.loads(proposal.read_text(encoding="utf-8"))["official_errata_witnesses"][0]
+        self.assertEqual(entry["stable_id"], "CIC:1355:p1@1983-aas-85cd71a9fcf1")
+        self.assertEqual(entry["source_sha256"], digest(SOURCE.read_bytes()))
+        with pymupdf.open(SOURCE) as pdf:
+            for key in ("original_text", "erratum", "erratum_row_anchor"):
+                witness = entry[key]
+                page = pdf[witness["page_zero_based"]].get_text()
+                self.assertEqual(digest(page), witness["page_text_sha256"])
+                text = page[witness["start"]:witness["end"]]
+                self.assertEqual(text, witness["text"])
+                self.assertEqual(digest(text), witness["clause_text_sha256"])
+        row = self.by_id[entry["stable_id"]]
+        self.assertEqual(row["latin_text"], entry["original_normalized_clause_text"])
+        self.assertEqual(row["source_witness"]["clause_text_sha256"],
+                         entry["original_normalized_clause_sha256"])
+        self.assertEqual(entry["original_normalized_clause_text"].replace(
+            entry["original_reading"], entry["corrected_reading"]), entry["corrected_normalized_clause_text"])
+        self.assertEqual(digest(entry["corrected_normalized_clause_text"]), entry["corrected_normalized_clause_sha256"])
+        self.assertNotEqual(entry["original_normalized_clause_sha256"], entry["corrected_normalized_clause_sha256"])
+        self.assertFalse(entry["current_law_certified"])
 
     def test_original_canon1312_p1_parent_span_includes_its_numbered_classes(self):
         row = self.by_id["CIC:1312:p1@1983-aas-85cd71a9fcf1"]
@@ -153,6 +177,10 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1337, "p2", 5, "te rritorio", "territorio"),
             (1338, "p1", 5, "expiatoriae ,", "expiatoriae,"),
             (1343, "main", 6, "expostula nt iustitiae restitutio ,", "expostulant iustitiae restitutio,"),
+            (1354, "p1", 7, "1355 -1356", "1355-1356"),
+            (1355, "p1i2", 8, "versatur ,", "versatur,"),
+            (1356, "p2", 8, "circums tantias", "circumstantias"),
+            (1357, "p1", 8, "in terno", "interno"),
         ):
             row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             with self.subTest(stable_id=row["stable_id"]):
@@ -175,6 +203,8 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1338, "p1", 7, "insign ia", "insignia"),
             (1342, "p1", 8, "a n extra -judicial", "an extra-judicial"),
             (1347, "p2", 9, "an d", "and"),
+            (1350, "p2", 10, "dis missed", "dismissed"),
+            (1357, "p2", 11, "to t he extent", "to the extent"),
         ):
             row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             witness = row["translation_witness"]
@@ -233,7 +263,13 @@ class Book6InventoryRegressionTests(unittest.TestCase):
     def test_single_language_spacing_recoveries_reject_tampered_hashes(self):
         for canon, clause, table in ((1342, "p1", REVISED_ENGLISH_SPACING_RECOVERY),
                                      (1343, "main", REVISED_SPACING_RECOVERY),
-                                     (1347, "p2", REVISED_ENGLISH_SPACING_RECOVERY)):
+                                     (1347, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1350, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1354, "p1", REVISED_SPACING_RECOVERY),
+                                     (1355, "p1i2", REVISED_SPACING_RECOVERY),
+                                     (1356, "p2", REVISED_SPACING_RECOVERY),
+                                     (1357, "p1", REVISED_SPACING_RECOVERY),
+                                     (1357, "p2", REVISED_ENGLISH_SPACING_RECOVERY)):
             version_id = f"CIC:{canon}:whole:pascite_gregem_dei_2021"
             version = next(v for v in self.versions if v["id"] == version_id)
             key = (version_id, clause)
@@ -434,6 +470,8 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1326, "p1i3", "editorial_punctuation_normalization", "sit,' eventum", "sit, eventum"),
             (1327, "main", "editorial_diacritic_normalization", "atténuent", "attenuent"),
             (1342, "p3", "corroborated_editorial_normalization", "alitfer", "aliter"),
+            (1354, "p3", "editorial_punctuation_normalization", "reservaverit.,", "reservaverit,"),
+            (1356, "p1i1", "editorial_punctuation_normalization", "Ordinarius'", "Ordinarius"),
         ):
             original = self.by_id[f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"]
             correction = original["source_witness"]["editorial_correction"]
@@ -448,7 +486,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             self.assertEqual(printed["observed_corrected_reading"], normalized)
             self.assertIn("distinct_authoritative_printed_edition_collated",
                           original["source_transcription_status"])
-            expected_page = {1323: 229, 1326: 230, 1327: 230, 1342: 234}[canon]
+            expected_page = {1323: 229, 1326: 230, 1327: 230, 1342: 234, 1354: 235, 1356: 236}[canon]
             page = printed["clause_page"]
             self.assertEqual(page["printed_page"], expected_page)
             self.assertEqual(page["leaf_number"], expected_page + 31)
@@ -696,7 +734,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         module = (ROOT / "CanonLaw/Stage4/PenalLaw.lean").read_text(encoding="utf-8")
         self.assertIn("decreeImposingOrdinary", module)
         self.assertIn(
-            "decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother",
+            "DecreeingOrdinaryForPenaltyByCanon1355p1i1",
             module,
         )
         revised = self.by_id["CIC:1355:p1i1@CIC:1355:whole:pascite_gregem_dei_2021"]

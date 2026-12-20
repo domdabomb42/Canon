@@ -804,25 +804,39 @@ example : ¬ RevisedRightOrInsigniaDeprivationCoversByCanon1336p4i4
   intro covered
   exact Bool.noConfusion covered.2.1
 
--- c.1336 §4 n.5 (2021): whole or part and c.1350 §1 necessary support.
+-- c.1336 §4 n.5 (2021): whole or part and same-penalty c.1350 §1 support.
+def c1336RemunerationForBatch004 (extent : RemunerationDeprivationExtentByCanon1336p4i5)
+    (ecclesiastical guidelines : Bool) (preserved : Prop) : RemunerationDeprivationByCanon1336p4i5 :=
+  ⟨1, true, ecclesiastical, extent, guidelines, True, ⟨"subject"⟩, ⟨"deprivation"⟩,
+    ⟨⟨"subject"⟩, ⟨"deprivation"⟩, True, True, .otherThanDismissal,
+      fun _ _ => True, fun _ _ _ => preserved⟩⟩
+
 example : RemunerationDeprivationCatalogueGateByCanon1336p4i5
-    ⟨1, true, true, .entireRemuneration, true, True, True⟩ :=
+    (c1336RemunerationForBatch004 .entireRemuneration true true True) :=
   canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support
-    _ rfl rfl rfl (fun _ => trivial)
+    _ rfl rfl rfl (fun _ => ⟨rfl, rfl, rfl, ⟨True.intro, True.intro, by decide⟩, fun _ _ => trivial⟩)
 
 example : ¬ RemunerationDeprivationCatalogueGateByCanon1336p4i5
-    ⟨1, true, true, .specifiedPart 2, true, True, False⟩ :=
-  canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate _ trivial id
+    (c1336RemunerationForBatch004 (.specifiedPart 2) true true False) :=
+  canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate _ trivial
+    (fun review => review.2.2.2.2 0 True.intro)
 
 example : ¬ RemunerationDeprivationCatalogueGateByCanon1336p4i5
-    ⟨1, true, true, .specifiedPart 2, false, True, True⟩ := by
+    (c1336RemunerationForBatch004 (.specifiedPart 2) true false True) := by
   intro gate
   exact Bool.noConfusion gate.2.2.1
 
 example : ¬ RemunerationDeprivationCatalogueGateByCanon1336p4i5
-    ⟨1, true, false, .entireRemuneration, true, True, True⟩ := by
+    (c1336RemunerationForBatch004 .entireRemuneration false true True) := by
   intro gate
   exact Bool.noConfusion gate.2.1
+
+example : ¬ RemunerationDeprivationCatalogueGateByCanon1336p4i5
+    { c1336RemunerationForBatch004 .entireRemuneration true true True with proposedPenalty := ⟨"other"⟩ } := by
+  intro gate
+  have mismatch : ("deprivation" : String) = "other" :=
+    congrArg CanonLaw.Ontology.EventId.key (gate.2.2.2 True.intro).2.1
+  contradiction
 
 -- c.1336 §5 (2021): dismissal classification separate.
 example : Canon1336ParagraphOfPenaltyKind .dismissFromClericalState = .clericalDismissal :=

@@ -74,10 +74,10 @@ example (e : EucharisticDiscipline) (h : EucharisticAssemblyByCanon899p2 e) :
   canon899p2_assembly_has_presiding_minister_and_ordered_participation e h
 
 example (c : CensureRemissionCaseByCanon1358)
-    (h : CensureRemissionNotDeniedByCanon1358p1 c)
-    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c) :
-    c.remissionDenied = false :=
-  canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation c h eligible
+    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c)
+    (qualified : QualifiedCensureRemitterByCanon1358 c.base) :
+    CensureRemissionNotDeniedByCanon1358p1 c :=
+  canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation c eligible qualified
 
 example (w : WorshipDiscipline) (h : BurialRegisterByCanon1182 w)
     (completed : w.burialCompleted) :

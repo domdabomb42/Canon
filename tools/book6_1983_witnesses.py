@@ -33,6 +33,13 @@ VISUALLY_CORRECTED_TEXT = {
 # OCR-retypeset AAS page 259 renders "maius"; independent historical
 # witnesses corroborate the editorial "malus". The original print is unverified.
 EDITORIALLY_NORMALIZED_TEXT = {
+    (1356, "p1i1"): (
+        "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
+        "Ordinarius'", "Ordinarius"),
+
+    (1354, "p3"): (
+        "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
+        "reservaverit.,", "reservaverit,"),
     (1342, "p3"): (
         "449fb27abee60d7fe3ca73a59343e244366ca1f3999e662ea6030f4b27aa4faf",
         "alitfer", "aliter"),
@@ -48,6 +55,9 @@ EDITORIALLY_NORMALIZED_TEXT = {
         "maius", "malus"),
 }
 EDITORIALLY_NORMALIZED_HASHES = {
+    (1356, "p1i1"): "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
+
+    (1354, "p3"): "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141",
     (1342, "p3"): "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
     (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
@@ -78,6 +88,19 @@ LEV_PRINTED_EDITION = {
 }
 
 LEV_CLAUSE_PAGE_IMAGES = {
+    236: {
+        "printed_page": 236,
+        "leaf_number": 267,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n267.jpg",
+        "image_sha256": "2c025baf0ec812b04b2da6bebdcd98515cab7fa4ed896e6e6f36625e07a1e473",
+    },
+
+    235: {
+        "printed_page": 235,
+        "leaf_number": 266,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n266.jpg",
+        "image_sha256": "f3afd48c0d0ee3569c0ca9ae40f8d82cbe2e2191c7be8775d64fc70893956cb6",
+    },
     234: {
         "printed_page": 234,
         "leaf_number": 265,
@@ -113,6 +136,36 @@ def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> d
     }
 
 EDITORIAL_CORROBORATION = {
+    (1356, "p1i1"): {
+        "correction_method": "editorial_punctuation_normalization",
+        "raw_observed_reading": "Ordinarius'",
+        "normalized_reading": "Ordinarius",
+        "printed_edition_corroboration": printed_edition_corroboration(
+            236, [220, 860, 1210, 925], "Ordinarius"),
+        "rendered_pdf_page_zero_based": 266,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The pinned OCR-retypeset AAS PDF visibly reads Ordinarius'. Distinct 1983 Libreria Editrice Vaticana printed edition p. 236 visibly reads Ordinarius without apostrophe. Removing the anomalous apostrophe has no identified semantic effect; original AAS physical printing remains unverified and separate review pending.",
+    },
+
+    (1354, "p3"): {
+        "correction_method": "editorial_punctuation_normalization",
+        "raw_observed_reading": "reservaverit.,",
+        "normalized_reading": "reservaverit,",
+        "printed_edition_corroboration": printed_edition_corroboration(235, [140, 1990, 1380, 2110], "reservaverit,"),
+        "rendered_pdf_page_zero_based": 265,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.canonlaw.info/1983vatorig.htm",
+            "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.html",
+        ],
+        "qualification": "The pinned OCR-retypeset AAS PDF visibly reads reservaverit., matching extraction. Distinct 1983 Libreria Editrice Vaticana printed edition p. 235 visibly reads reservaverit,. Removing the anomalous period has no identified semantic effect; original AAS physical printing remains unverified and separate review pending.",
+    },
     (1342, "p3"): {
         "correction_method": "corroborated_editorial_normalization",
         "raw_observed_reading": "alitfer",
@@ -280,26 +333,26 @@ AGENT_VISUALLY_COLLATED = {
     (1344, "maini2"): "21e1e2b8326fb809d97264128dcea460ba3eab429c6b473194e5058844ce6186",
     (1344, "maini3"): "95c9e4561bb84fe5dbf65cb645582079d456334e4886cf24eea2b45ceae646bd",
     # Original penalty application and remission, rendered AAS pages 264–266.
-    # Printed punctuation in c.1354 §3 and apostrophe in c.1356 §1 n.1 retained.
+    # The anomalous punctuation in c.1354 §3 and c.1356 §1 n.1 is editorially normalized against LEV.
     (1345, "main"): "9d25162b76ea4cdd5c40c6e3a8c5bfc0781918ee4fc8b1ee625751d936e1cef8",
     (1346, "main"): "5cec0a512512aa3e06978bd23dce8a89c27942e144cfffa59a75c37eafa287de",
     (1347, "p1"): "6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef",
     (1347, "p2"): "d43dc2902bab4791a4a81a16b7faeaf7ca18de7aae7af03580b01aa09ddcc118",
+    (1348, "main"): "05387ec3f877556afb48ecd2027e6a7a000de6b705e236008351167dbd5cbc8a",
     (1349, "main"): "b0d364abc9ba6842769806f622fcef93458192945fd87adac33463503073ee1e",
     (1350, "p1"): "6642a55ed6735c07ea0231135f8d547cfaaf782d5e411fad2c1fef80a003c788",
     (1350, "p2"): "d1fdb6289f3792ef317628edf429b387474feabadad44557f368af812fed2d0f",
     (1351, "main"): "a86d2a95021088996d73ff12a993d3cf0cdd393f44df2d5290df3cfaa4dfb100",
     (1352, "p1"): "0a3b0446a50f241be4721e275bd32f45ec945d0f295a36890913a0e37b01b0ad",
     (1352, "p2"): "89a264982ab2127816a6c0d7fd12afd50a07453ff9ad53d9b2d581b771611560",
+    (1353, "main"): "38c3456ee42c49ad4fdce7a3e51feb34de14deb4375dd19f0477dc9e2daca547",
     (1354, "p1"): "0adc5e92b4a783f13a0f22a590e042752080305c25d1c16f8f20ff4f85edd517",
     (1354, "p2"): "3af6bd8956c954d8c8444bdcb192603cb160cc09d55aadf751bb134d036bcb4e",
-    (1354, "p3"): "d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993",
     (1355, "p1"): "4623e0f4797a8bf8be7bb47eae39cc1faefe328c2289a44f945b18c4ad136cfe",
     (1355, "p1i1"): "629137f40ddb4d99fff01b7246d6c1927db626ace3d03e50ab45d14766652c69",
     (1355, "p1i2"): "4ece8376cea493a1c998935f50cce06ed75a8e49fb6c717e172648a7d9e3bd14",
     (1355, "p2"): "b173ab0d542e3d0c014d6a0a064ae2e6f7d79566fdffcd3e25cb888f7cbb1bce",
     (1356, "p1"): "b376a4d847d7dd45636c73655ab18f80ad72782af685cab4843f4a5f72361a51",
-    (1356, "p1i1"): "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
     (1356, "p1i2"): "29f758a0f1894e23218d69ea23f1f661fc9920dd296d9f004f7021582b1adf19",
     (1356, "p2"): "0c4f4c95b531facdc6e38e8a95ebbf32e246d51944a3174c6c391d0f054c5479",
     # Original remission, prescription, and first named offenses, AAS pages 266–268.
@@ -383,7 +436,7 @@ AGENT_VISUALLY_COLLATED = {
     (1328, "p1"): "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
     (1328, "p2"): "8d1fd997dc62486777dea055977eb664c36068f9f3dc8b29addf05b813d5a0ee",
 }
-AGENT_VISUAL_COLLATION_DATES = {(1312, "p1"): "2026-12-20"}
+AGENT_VISUAL_COLLATION_DATES = {(1312, "p1"): "2026-12-20", (1348, "main"): "2026-12-20", (1353, "main"): "2026-12-20"}
 HEADER = re.compile(r"(?m)^Can\.\s*(\d{4})\s*(?:[-T])?")
 PARAGRAPH = re.compile(r"(?m)^[ \t]*§\s*(\d+)\s*[.]")
 ITEM = re.compile(r"(?m)^[ \t]*(?:I\s*o|([1-9]\d*)°)\s+")

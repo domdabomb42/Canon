@@ -1435,32 +1435,106 @@ theorem canon1347p1_warning_omission_blocks_validity_requirement
 /-! C.1352 distinguishes suspension of a sacramental prohibition in danger
 of death from the separate scandal/infamy qualification for an un-declared,
 non-notorious automatic penalty. -/
+inductive SacramentalProhibitionActByCanon1352p1 where
+  | receiveSacrament | receiveSacramental | celebrateSacrament | celebrateSacramental | otherAct
+  deriving DecidableEq, Repr
+
+structure SacramentalReceptionProhibitionCaseByCanon1352p1 where
+  offender : PhysicalPersonId
+  penalty : EventId
+  prohibitedAct : ActId
+  actKind : SacramentalProhibitionActByCanon1352p1
+  underlyingPenaltyProhibitsActAt : PhysicalPersonId → EventId → ActId → Instant → Prop
+  offenderInDangerOfDeathAt : PhysicalPersonId → Instant → Prop
+
+def SuspensionByDangerOfDeathByCanon1352p1
+    (c : SacramentalReceptionProhibitionCaseByCanon1352p1) (atTime : Instant) : Prop :=
+  c.underlyingPenaltyProhibitsActAt c.offender c.penalty c.prohibitedAct atTime ∧
+  (c.actKind = .receiveSacrament ∨ c.actKind = .receiveSacramental) ∧
+  c.offenderInDangerOfDeathAt c.offender atTime
+
+inductive DeclarationReviewByCanon1352p2 where
+  | undeclared | declared | unreviewed
+  deriving DecidableEq, Repr
+
+inductive NotorietyReviewByCanon1352p2 where
+  | nonnotorious | notorious | unreviewed
+  deriving DecidableEq, Repr
+
 structure PenaltyObservanceByCanon1352 where
-  sacramentOrSacramentalProhibited : Prop
-  offenderInDangerOfDeath : Prop
-  lataeSententiae : Prop
-  declared : Prop
-  notoriousLocally : Prop
-  observanceRisksGraveScandalOrInfamy : Prop
-  cannotObserveWithoutThatRisk : Prop
+  offender : PhysicalPersonId
+  penalty : EventId
+  currentPlace : TerritoryId
+  assessedAt : Instant
+  mode : PenaltyMode
+  penaltyActuallyAttachedAt : PhysicalPersonId → EventId → Instant → Prop
+  offenderAtPlace : PhysicalPersonId → Instant → TerritoryId → Prop
+  declarationReview : PhysicalPersonId → EventId → Instant → DeclarationReviewByCanon1352p2
+  localNotorietyReview : PhysicalPersonId → EventId → TerritoryId → Instant → NotorietyReviewByCanon1352p2
+  underlyingObservanceComponent : PhysicalPersonId → EventId → ActId → Instant → Prop
+  /-- Qualified review of the exact extent for which observance cannot be
+  maintained without the named risk, taking the actual observance plan into
+  account. No risk may be attributed to a different safe component. -/
+  cannotObserveComponentWithoutGraveScandal : PhysicalPersonId → EventId → ActId → TerritoryId → Instant → Prop
+  cannotObserveComponentWithoutInfamy : PhysicalPersonId → EventId → ActId → TerritoryId → Instant → Prop
 
-def SuspensionByDangerOfDeathByCanon1352p1 (c : PenaltyObservanceByCanon1352) : Prop :=
-  c.sacramentOrSacramentalProhibited /\ c.offenderInDangerOfDeath
+def UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2 (c : PenaltyObservanceByCanon1352) : Prop :=
+  c.mode = .lataeSententiae ∧ c.penaltyActuallyAttachedAt c.offender c.penalty c.assessedAt ∧
+  c.offenderAtPlace c.offender c.assessedAt c.currentPlace ∧
+  c.declarationReview c.offender c.penalty c.assessedAt = .undeclared ∧
+  c.localNotorietyReview c.offender c.penalty c.currentPlace c.assessedAt = .nonnotorious
 
-def ObservanceDutySuspendedByCanon1352p2 (c : PenaltyObservanceByCanon1352) : Prop :=
-  c.lataeSententiae /\ Not c.declared /\ Not c.notoriousLocally /\
-    c.observanceRisksGraveScandalOrInfamy /\ c.cannotObserveWithoutThatRisk
+def ObservanceDutySuspendedByCanon1352p2 (c : PenaltyObservanceByCanon1352) (component : ActId) : Prop :=
+  UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2 c ∧
+  c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt ∧
+  (c.cannotObserveComponentWithoutGraveScandal c.offender c.penalty component c.currentPlace c.assessedAt ∨
+   c.cannotObserveComponentWithoutInfamy c.offender c.penalty component c.currentPlace c.assessedAt)
+
+def WholeObservanceDutySuspendedByCanon1352p2 (c : PenaltyObservanceByCanon1352) : Prop :=
+  (∃ component, c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt) ∧
+  ∀ component, c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt →
+    ObservanceDutySuspendedByCanon1352p2 c component
+
+def PartialObservanceDutySuspendedByCanon1352p2 (c : PenaltyObservanceByCanon1352) : Prop :=
+  (∃ component, ObservanceDutySuspendedByCanon1352p2 c component) ∧
+  ∃ component, c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt ∧
+    ¬ ObservanceDutySuspendedByCanon1352p2 c component
 
 theorem canon1352p1_danger_of_death_suspends_sacramental_prohibition
-    (c : PenaltyObservanceByCanon1352) (prohibition : c.sacramentOrSacramentalProhibited)
-    (danger : c.offenderInDangerOfDeath) :
-    SuspensionByDangerOfDeathByCanon1352p1 c := ⟨prohibition, danger⟩
+    (c : SacramentalReceptionProhibitionCaseByCanon1352p1) (atTime : Instant)
+    (prohibition : c.underlyingPenaltyProhibitsActAt c.offender c.penalty c.prohibitedAct atTime)
+    (reception : c.actKind = .receiveSacrament ∨ c.actKind = .receiveSacramental)
+    (danger : c.offenderInDangerOfDeathAt c.offender atTime) :
+    SuspensionByDangerOfDeathByCanon1352p1 c atTime := ⟨prohibition, reception, danger⟩
+
+theorem canon1352p1_no_current_danger_no_suspension_under_this_clause
+    (c : SacramentalReceptionProhibitionCaseByCanon1352p1) (atTime : Instant)
+    (noDanger : ¬ c.offenderInDangerOfDeathAt c.offender atTime) :
+    ¬ SuspensionByDangerOfDeathByCanon1352p1 c atTime := fun h => noDanger h.2.2
 
 theorem canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension
-    (c : PenaltyObservanceByCanon1352) (declared : c.declared) :
-    Not (ObservanceDutySuspendedByCanon1352p2 c) := by
+    (c : PenaltyObservanceByCanon1352) (component : ActId)
+    (declared : c.declarationReview c.offender c.penalty c.assessedAt = .declared) :
+    ¬ ObservanceDutySuspendedByCanon1352p2 c component := by
   intro suspended
-  exact suspended.2.1 declared
+  have wrong : DeclarationReviewByCanon1352p2.declared = .undeclared :=
+    declared.symm.trans suspended.1.2.2.2.1
+  contradiction
+
+theorem canon1352p2_2021_current_local_risk_suspends_affected_observance
+    (c : PenaltyObservanceByCanon1352) (component : ActId)
+    (review : UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2 c)
+    (underlying : c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt)
+    (risk : c.cannotObserveComponentWithoutGraveScandal c.offender c.penalty component c.currentPlace c.assessedAt ∨
+      c.cannotObserveComponentWithoutInfamy c.offender c.penalty component c.currentPlace c.assessedAt) :
+    ObservanceDutySuspendedByCanon1352p2 c component := ⟨review, underlying, risk⟩
+
+theorem canon1352p2_2021_partial_suspension_does_not_establish_whole
+    (c : PenaltyObservanceByCanon1352) (partialScope : PartialObservanceDutySuspendedByCanon1352p2 c) :
+    ¬ WholeObservanceDutySuspendedByCanon1352p2 c := by
+  intro wholeScope
+  obtain ⟨component, underlying, noSuspension⟩ := partialScope.2
+  exact noSuspension (wholeScope.2 component underlying)
 
 /-! C.1355 keeps remission authority dependent on the penalty's mode and
 declaration status, reservation, and the authority's relation to the case. -/
@@ -1473,135 +1547,339 @@ inductive RemissionAuthorityRoleByCanon1355 where
   | bishopInSacramentalConfession
   deriving DecidableEq, Repr
 
-structure RemissionCaseByCanon1355 where
+inductive LawPenaltyAttachmentStageByCanon1355 where
+  | imposed | declared | incurredUndeclared | notAttached | unreviewed
+  deriving DecidableEq, Repr
+
+inductive ApostolicReservationStatusByCanon1355 where
+  | notReservedToApostolicSee | reservedToApostolicSee | unreviewed
+  deriving DecidableEq, Repr
+
+structure LawPenaltyRemissionCaseByCanon1355 where
+  offender : PhysicalPersonId
+  law : VersionId
+  penalty : EventId
+  prospectiveRemitter : SubjectId
   mode : PenaltyMode
-  declared : Bool
-  reservedToApostolicSee : Bool
-  judgmentPromotedByOrdinary : Bool
-  penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary : Bool
-  consultationCompletedOrImpossible : Bool
-  offenderIsSubordinate : Bool
-  offenderPresentOrOffenseInTerritory : Bool
-  remissionOccursInSacramentalConfession : Bool
+  lawConstitutesPenalty : VersionId → EventId → Prop
+  currentPenaltyStageForOffender : PhysicalPersonId → EventId → LawPenaltyAttachmentStageByCanon1355
+  apostolicReservationReview : EventId → ApostolicReservationStatusByCanon1355
+
+def OriginalLawPenaltyScopeByCanon1355p1 (c : LawPenaltyRemissionCaseByCanon1355) : Prop :=
+  c.lawConstitutesPenalty c.law c.penalty ∧
+  (c.currentPenaltyStageForOffender c.offender c.penalty = .imposed ∨
+   c.currentPenaltyStageForOffender c.offender c.penalty = .declared) ∧
+  c.apostolicReservationReview c.penalty = .notReservedToApostolicSee
+
+def UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 (c : LawPenaltyRemissionCaseByCanon1355) : Prop :=
+  c.lawConstitutesPenalty c.law c.penalty ∧ c.mode = .lataeSententiae ∧
+  c.currentPenaltyStageForOffender c.offender c.penalty = .incurredUndeclared ∧
+  c.apostolicReservationReview c.penalty = .notReservedToApostolicSee
+
+def RevisedLawPenaltyScopeByCanon1355p1 (c : LawPenaltyRemissionCaseByCanon1355) : Prop :=
+  c.lawConstitutesPenalty c.law c.penalty ∧
+  ((c.mode = .ferendaeSententiae ∧ c.currentPenaltyStageForOffender c.offender c.penalty = .imposed) ∨
+   (c.mode = .lataeSententiae ∧ c.currentPenaltyStageForOffender c.offender c.penalty = .declared)) ∧
+  c.apostolicReservationReview c.penalty = .notReservedToApostolicSee
+
+inductive RemissionRelevantPenaltyActionByCanon1355p1i1 where
+  | impose | declare | other
+  deriving DecidableEq, Repr
+
+structure RemissionOrdinaryParticipationReviewByCanon1355p1i1 where
+  ordinaryQualified : SubjectId → Prop
+  promotedProceeding : EventId
+  proceedingPurpose : RemissionRelevantPenaltyActionByCanon1355p1i1
+  ordinaryPromotedJudicialProceeding : SubjectId → EventId → PhysicalPersonId → EventId →
+    RemissionRelevantPenaltyActionByCanon1355p1i1 → Prop
+  decree : EventId
+  decreeAction : RemissionRelevantPenaltyActionByCanon1355p1i1
+  decreeActor : SubjectId
+  actorAuthorizedByOrdinary : SubjectId → SubjectId → EventId → Prop
+  actorActuallyDecreedPenalty : SubjectId → EventId → PhysicalPersonId → EventId →
+    RemissionRelevantPenaltyActionByCanon1355p1i1 → Prop
+
+def PromotingOrdinaryForIdentifiedPenalty (offender : PhysicalPersonId) (penalty : EventId)
+    (ordinary : SubjectId) (facts : RemissionOrdinaryParticipationReviewByCanon1355p1i1) : Prop :=
+  facts.ordinaryQualified ordinary ∧
+  (facts.proceedingPurpose = .impose ∨ facts.proceedingPurpose = .declare) ∧
+  facts.ordinaryPromotedJudicialProceeding ordinary facts.promotedProceeding offender penalty facts.proceedingPurpose
+
+def DecreeingOrdinaryForIdentifiedPenalty (offender : PhysicalPersonId) (penalty : EventId)
+    (ordinary : SubjectId) (facts : RemissionOrdinaryParticipationReviewByCanon1355p1i1) : Prop :=
+  facts.ordinaryQualified ordinary ∧
+  (facts.decreeAction = .impose ∨ facts.decreeAction = .declare) ∧
+  (facts.decreeActor = ordinary ∨ facts.actorAuthorizedByOrdinary ordinary facts.decreeActor facts.decree) ∧
+  facts.actorActuallyDecreedPenalty facts.decreeActor facts.decree offender penalty facts.decreeAction
+
+def PromotingOrdinaryForPenaltyByCanon1355p1i1 (c : LawPenaltyRemissionCaseByCanon1355)
+    (ordinary : SubjectId) (facts : RemissionOrdinaryParticipationReviewByCanon1355p1i1) : Prop :=
+  PromotingOrdinaryForIdentifiedPenalty c.offender c.penalty ordinary facts
+
+def DecreeingOrdinaryForPenaltyByCanon1355p1i1 (c : LawPenaltyRemissionCaseByCanon1355)
+    (ordinary : SubjectId) (facts : RemissionOrdinaryParticipationReviewByCanon1355p1i1) : Prop :=
+  DecreeingOrdinaryForIdentifiedPenalty c.offender c.penalty ordinary facts
+
+structure LocalOrdinaryConsultationReviewByCanon1355p1i2 where
+  place : TerritoryId
+  currentPresenceOfOffender : PhysicalPersonId → TerritoryId → Prop
+  ordinaryOfPlace : SubjectId → TerritoryId → Prop
+  referencedOrdinary : SubjectId
+  actualPriorConsultation : SubjectId → SubjectId → PhysicalPersonId → EventId → Prop
+  extraordinaryCircumstances : SubjectId → SubjectId → EventId → Prop
+  consultationImpossibleBecauseOfCircumstances : SubjectId → SubjectId → EventId → Prop
+
+def LocalOrdinaryWithConsultationByCanon1355p1i2 (c : LawPenaltyRemissionCaseByCanon1355)
+    (participation : RemissionOrdinaryParticipationReviewByCanon1355p1i1)
+    (review : LocalOrdinaryConsultationReviewByCanon1355p1i2) : Prop :=
+  review.currentPresenceOfOffender c.offender review.place ∧
+  review.ordinaryOfPlace c.prospectiveRemitter review.place ∧
+  (PromotingOrdinaryForPenaltyByCanon1355p1i1 c review.referencedOrdinary participation ∨
+    DecreeingOrdinaryForPenaltyByCanon1355p1i1 c review.referencedOrdinary participation) ∧
+  (review.actualPriorConsultation c.prospectiveRemitter review.referencedOrdinary c.offender c.penalty ∨
+    (review.extraordinaryCircumstances c.prospectiveRemitter review.referencedOrdinary c.penalty ∧
+     review.consultationImpossibleBecauseOfCircumstances c.prospectiveRemitter review.referencedOrdinary c.penalty))
+
+structure UndeclaredRemissionRelationsByCanon1355p2 where
+  qualifiedOrdinaryOfSubject : SubjectId → PhysicalPersonId → Prop
+  territory : TerritoryId
+  qualifiedOrdinaryOfTerritory : SubjectId → TerritoryId → Prop
+  offenderCurrentlyPresentIn : PhysicalPersonId → TerritoryId → Prop
+  offense : EventId
+  penaltyForOffenseOfPerson : EventId → PhysicalPersonId → EventId → Prop
+  offenderCommittedOffenseIn : PhysicalPersonId → EventId → TerritoryId → Prop
+  qualifiedBishop : SubjectId → Prop
+  confession : EventId
+  proposedRemission : EventId
+  actualSacramentalConfessionWith : SubjectId → PhysicalPersonId → EventId → Prop
+  proposedRemissionWithinConfession : EventId → EventId → SubjectId → PhysicalPersonId → EventId → Prop
+
+def OrdinaryOfSubjectByCanon1355p2 (c : LawPenaltyRemissionCaseByCanon1355)
+    (facts : UndeclaredRemissionRelationsByCanon1355p2) : Prop :=
+  facts.qualifiedOrdinaryOfSubject c.prospectiveRemitter c.offender
+
+def OrdinaryOfTerritoryOrOffenseByCanon1355p2 (c : LawPenaltyRemissionCaseByCanon1355)
+    (facts : UndeclaredRemissionRelationsByCanon1355p2) : Prop :=
+  facts.qualifiedOrdinaryOfTerritory c.prospectiveRemitter facts.territory ∧
+  (facts.offenderCurrentlyPresentIn c.offender facts.territory ∨
+    (facts.penaltyForOffenseOfPerson c.penalty c.offender facts.offense ∧
+     facts.offenderCommittedOffenseIn c.offender facts.offense facts.territory))
+
+def BishopInSacramentalConfessionByCanon1355p2 (c : LawPenaltyRemissionCaseByCanon1355)
+    (facts : UndeclaredRemissionRelationsByCanon1355p2) : Prop :=
+  facts.qualifiedBishop c.prospectiveRemitter ∧
+  facts.actualSacramentalConfessionWith c.prospectiveRemitter c.offender facts.confession ∧
+  facts.proposedRemissionWithinConfession facts.proposedRemission facts.confession c.prospectiveRemitter c.offender c.penalty
+
+structure RemissionCaseByCanon1355 where
+  base : LawPenaltyRemissionCaseByCanon1355
+  participation : RemissionOrdinaryParticipationReviewByCanon1355p1i1
+  localConsultation : LocalOrdinaryConsultationReviewByCanon1355p1i2
+  undeclaredRelations : UndeclaredRemissionRelationsByCanon1355p2
 
 def CanRemitByCanon1355 (c : RemissionCaseByCanon1355)
     (role : RemissionAuthorityRoleByCanon1355) : Prop :=
-  c.reservedToApostolicSee = false /\
-    match c.mode, c.declared, role with
-    | .ferendaeSententiae, _, .promotingOrdinary => c.judgmentPromotedByOrdinary = true
-    | .ferendaeSententiae, _, .decreeImposingOrdinary =>
-        c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true
-    | .ferendaeSententiae, _, .ordinaryOfPlaceAfterConsultation =>
-        c.offenderPresentOrOffenseInTerritory = true /\ c.consultationCompletedOrImpossible = true
-    | .lataeSententiae, true, .promotingOrdinary => c.judgmentPromotedByOrdinary = true
-    | .lataeSententiae, true, .decreeImposingOrdinary =>
-        c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true
-    | .lataeSententiae, true, .ordinaryOfPlaceAfterConsultation =>
-        c.offenderPresentOrOffenseInTerritory = true /\ c.consultationCompletedOrImpossible = true
-    | .lataeSententiae, false, .ordinaryOfSubordinate => c.offenderIsSubordinate = true
-    | .lataeSententiae, false, .ordinaryOfTerritoryOrOffensePlace =>
-        c.offenderPresentOrOffenseInTerritory = true
-    | .lataeSententiae, false, .bishopInSacramentalConfession =>
-        c.remissionOccursInSacramentalConfession = true
-    | _, _, _ => False
+  match role with
+  | .promotingOrdinary => RevisedLawPenaltyScopeByCanon1355p1 c.base ∧ PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation
+  | .decreeImposingOrdinary => RevisedLawPenaltyScopeByCanon1355p1 c.base ∧
+      DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation
+  | .ordinaryOfPlaceAfterConsultation => RevisedLawPenaltyScopeByCanon1355p1 c.base ∧
+      LocalOrdinaryWithConsultationByCanon1355p1i2 c.base c.participation c.localConsultation
+  | .ordinaryOfSubordinate => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧ OrdinaryOfSubjectByCanon1355p2 c.base c.undeclaredRelations
+  | .ordinaryOfTerritoryOrOffensePlace => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧
+      OrdinaryOfTerritoryOrOffenseByCanon1355p2 c.base c.undeclaredRelations
+  | .bishopInSacramentalConfession => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧
+      BishopInSacramentalConfessionByCanon1355p2 c.base c.undeclaredRelations
 
 theorem canon1355_reserved_penalty_excludes_remission_under_this_rule
     (c : RemissionCaseByCanon1355) (role : RemissionAuthorityRoleByCanon1355)
-    (reserved : c.reservedToApostolicSee = true) :
-    Not (CanRemitByCanon1355 c role) := by
+    (reserved : c.base.apostolicReservationReview c.base.penalty = .reservedToApostolicSee) :
+    ¬ CanRemitByCanon1355 c role := by
   intro permitted
-  exact Bool.noConfusion (permitted.1.symm.trans reserved)
+  have notReserved : c.base.apostolicReservationReview c.base.penalty = .notReservedToApostolicSee := by
+    cases role
+    · exact permitted.1.2.2
+    · exact permitted.1.2.2
+    · exact permitted.1.2.2
+    · exact permitted.1.2.2.2
+    · exact permitted.1.2.2.2
+    · exact permitted.1.2.2.2
+  have wrong := reserved.symm.trans notReserved
+  contradiction
+
+theorem canon1355p1_2021_exact_mode_stage_law_and_no_reservation_establish_scope
+    (c : LawPenaltyRemissionCaseByCanon1355) (law : c.lawConstitutesPenalty c.law c.penalty)
+    (stage : (c.mode = .ferendaeSententiae ∧ c.currentPenaltyStageForOffender c.offender c.penalty = .imposed) ∨
+      (c.mode = .lataeSententiae ∧ c.currentPenaltyStageForOffender c.offender c.penalty = .declared))
+    (unreserved : c.apostolicReservationReview c.penalty = .notReservedToApostolicSee) :
+    RevisedLawPenaltyScopeByCanon1355p1 c := ⟨law, stage, unreserved⟩
+
+theorem canon1355p1_2021_each_listed_route_needs_common_scope
+    (c : RemissionCaseByCanon1355)
+    (route : CanRemitByCanon1355 c .promotingOrdinary ∨ CanRemitByCanon1355 c .decreeImposingOrdinary ∨
+       CanRemitByCanon1355 c .ordinaryOfPlaceAfterConsultation) : RevisedLawPenaltyScopeByCanon1355p1 c.base := by
+  rcases route with promoted | decreed | localRoute
+  · exact promoted.1
+  · exact decreed.1
+  · exact localRoute.1
+
+theorem canon1355p2_2021_undeclared_automatic_law_penalty_unreserved_scope
+    (c : LawPenaltyRemissionCaseByCanon1355) (law : c.lawConstitutesPenalty c.law c.penalty)
+    (mode : c.mode = .lataeSententiae)
+    (stage : c.currentPenaltyStageForOffender c.offender c.penalty = .incurredUndeclared)
+    (unreserved : c.apostolicReservationReview c.penalty = .notReservedToApostolicSee) :
+    UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c := ⟨law, mode, stage, unreserved⟩
+
+theorem canon1355p2_2021_each_listed_route_needs_undeclared_automatic_scope
+    (c : RemissionCaseByCanon1355)
+    (route : CanRemitByCanon1355 c .ordinaryOfSubordinate ∨
+      CanRemitByCanon1355 c .ordinaryOfTerritoryOrOffensePlace ∨ CanRemitByCanon1355 c .bishopInSacramentalConfession) :
+    UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base := by
+  rcases route with subject | territory | bishop
+  · exact subject.1
+  · exact territory.1
+  · exact bishop.1
 
 theorem canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession
-    (c : RemissionCaseByCanon1355)
-    (latae : c.mode = .lataeSententiae)
-    (undeclared : c.declared = false)
-    (notReserved : c.reservedToApostolicSee = false)
-    (inConfession : c.remissionOccursInSacramentalConfession = true) :
-    CanRemitByCanon1355 c .bishopInSacramentalConfession := by
-  constructor
-  · exact notReserved
-  · simp [latae, undeclared]
-    exact inConfession
+    (c : RemissionCaseByCanon1355) (scope : UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base)
+    (inConfession : BishopInSacramentalConfessionByCanon1355p2 c.base c.undeclaredRelations) :
+    CanRemitByCanon1355 c .bishopInSacramentalConfession := ⟨scope, inConfession⟩
 
 theorem canon1355p1_promoting_ordinary_remits_unreserved_penalty
-    (c : RemissionCaseByCanon1355)
-    (notReserved : c.reservedToApostolicSee = false)
-    (promoted : c.judgmentPromotedByOrdinary = true)
-    (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
-    CanRemitByCanon1355 c .promotingOrdinary := by
-  constructor
-  · exact notReserved
-  · cases mode : c.mode <;> cases declared : c.declared
-    · simp [CanRemitByCanon1355, mode, promoted]
-    · simp [CanRemitByCanon1355, mode, promoted]
-    · simp [mode, declared] at eligibleStage
-    · simp [CanRemitByCanon1355, mode, declared, promoted]
+    (c : RemissionCaseByCanon1355) (scope : RevisedLawPenaltyScopeByCanon1355p1 c.base)
+    (promoted : PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
+    CanRemitByCanon1355 c .promotingOrdinary := ⟨scope, promoted⟩
 
 theorem canon1355p1_decree_imposing_ordinary_has_separate_remission_route
-    (c : RemissionCaseByCanon1355)
-    (notReserved : c.reservedToApostolicSee = false)
-    (imposedOrDeclared :
-      c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true)
-    (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
-    CanRemitByCanon1355 c .decreeImposingOrdinary := by
-  constructor
-  · exact notReserved
-  · cases mode : c.mode <;> cases declared : c.declared
-    · simp [CanRemitByCanon1355, mode, imposedOrDeclared]
-    · simp [CanRemitByCanon1355, mode, imposedOrDeclared]
-    · simp [mode, declared] at eligibleStage
-    · simp [CanRemitByCanon1355, mode, declared, imposedOrDeclared]
+    (c : RemissionCaseByCanon1355) (scope : RevisedLawPenaltyScopeByCanon1355p1 c.base)
+    (imposedOrDeclared : DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
+    CanRemitByCanon1355 c .decreeImposingOrdinary := ⟨scope, imposedOrDeclared⟩
 
 theorem canon1355p1_promoter_route_requires_promoting_ordinary_to_promote
     (c : RemissionCaseByCanon1355)
     (permitted : CanRemitByCanon1355 c .promotingOrdinary) :
-    c.judgmentPromotedByOrdinary = true := by
-  rcases permitted with ⟨_, route⟩
-  cases mode : c.mode <;> cases declared : c.declared <;>
-    simp_all [CanRemitByCanon1355]
+    PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation := permitted.2
 
 /-! C.1350 protects clerical sustenance when penalties are imposed, subject
 to the stated dismissal exception, and provides a separate duty toward a
 needy cleric dismissed from the clerical state. -/
 inductive ClericalPenaltyKindByCanon1350 where
-  | temporaryPenalty
+  | otherThanDismissal
   | dismissalFromClericalState
   deriving DecidableEq, Repr
 
-structure ClericalSupportCaseByCanon1350 where
-  penalty : ClericalPenaltyKindByCanon1350
-  clericNeedsWhatIsNecessaryForDecentSustenance : Bool
-  dismissedClericTrulyNeedsAssistance : Bool
-  ordinaryCanProvideAsWellAsPossible : Bool
+structure ClericalSustenanceCaseByCanon1350p1 where
+  subject : PhysicalPersonId
+  penaltyIdentity : EventId
+  subjectIsClericAtImposition : Prop
+  proposedPenaltyIsToBeImposed : Prop
+  penaltyKind : ClericalPenaltyKindByCanon1350
+  meansNecessaryForDecentSustenance : PhysicalPersonId → Nat → Prop
+  meansAvailableAfterProposedPenalty : PhysicalPersonId → EventId → Nat → Prop
 
-def ClericalSustenanceMustBeProtectedByCanon1350p1 (c : ClericalSupportCaseByCanon1350) : Prop :=
-  Not (c.penalty = .dismissalFromClericalState) /\
-    c.clericNeedsWhatIsNecessaryForDecentSustenance = true
+def ClericalSustenanceMustBeProtectedByCanon1350p1 (c : ClericalSustenanceCaseByCanon1350p1) : Prop :=
+  c.subjectIsClericAtImposition ∧ c.proposedPenaltyIsToBeImposed ∧
+  c.penaltyKind ≠ .dismissalFromClericalState
 
-def OrdinaryMustProvideForDismissedClericByCanon1350p2 (c : ClericalSupportCaseByCanon1350) : Prop :=
-  c.penalty = .dismissalFromClericalState /\
-    c.dismissedClericTrulyNeedsAssistance = true /\ c.ordinaryCanProvideAsWellAsPossible = true
+def NecessaryMeansForDecentSustenancePreservedByCanon1350p1 (c : ClericalSustenanceCaseByCanon1350p1) : Prop :=
+  ∀ means, c.meansNecessaryForDecentSustenance c.subject means →
+    c.meansAvailableAfterProposedPenalty c.subject c.penaltyIdentity means
 
-theorem canon1350p1_penalty_except_dismissal_protects_necessary_sustenance
-    (c : ClericalSupportCaseByCanon1350)
-    (notDismissal : Not (c.penalty = .dismissalFromClericalState))
-    (needs : c.clericNeedsWhatIsNecessaryForDecentSustenance = true) :
-    ClericalSustenanceMustBeProtectedByCanon1350p1 c := ⟨notDismissal, needs⟩
+def ClericalSustenanceSafeguardSatisfiedByCanon1350p1 (c : ClericalSustenanceCaseByCanon1350p1) : Prop :=
+  ClericalSustenanceMustBeProtectedByCanon1350p1 c ∧
+  NecessaryMeansForDecentSustenancePreservedByCanon1350p1 c
+
+structure DismissalCareCaseByCanon1350p2 where
+  dismissedPerson : PhysicalPersonId
+  dismissalPenalty : EventId
+  respondingOrdinary : PhysicalPersonId
+  actuallyDismissedFromClericalStateByPenalty : PhysicalPersonId → EventId → Prop
+  trulyInNeedBecauseOfPenalty : PhysicalPersonId → EventId → Prop
+  competentOrdinaryForDismissedPerson : PhysicalPersonId → PhysicalPersonId → Prop
+
+def OriginalCareDutyByCanon1350p2 (c : DismissalCareCaseByCanon1350p2) : Prop :=
+  c.actuallyDismissedFromClericalStateByPenalty c.dismissedPerson c.dismissalPenalty ∧
+  c.trulyInNeedBecauseOfPenalty c.dismissedPerson c.dismissalPenalty ∧
+  c.competentOrdinaryForDismissedPerson c.respondingOrdinary c.dismissedPerson
+
+inductive DismissalAssistanceKindByCanon1350p2 where
+  | conferralOfOffice
+  | conferralOfMinistry
+  | conferralOfFunction
+  | otherAssistance
+  deriving DecidableEq, Repr
+
+structure DismissalAssistanceMethodByCanon1350p2 where
+  id : EventId
+  kind : DismissalAssistanceKindByCanon1350p2
+  deriving DecidableEq, Repr
+
+structure DismissalCareProposalByCanon1350p2 where
+  care : DismissalCareCaseByCanon1350p2
+  proposedMethod : DismissalAssistanceMethodByCanon1350p2
+  feasibleForOrdinaryToAssist : DismissalAssistanceMethodByCanon1350p2 → Prop
+  allowedUnderIndependentApplicableRules : DismissalAssistanceMethodByCanon1350p2 → Prop
+  betterCareForPersonThan : DismissalAssistanceMethodByCanon1350p2 → DismissalAssistanceMethodByCanon1350p2 → Prop
+
+def OriginalFeasibleCareMethodByCanon1350p2 (c : DismissalCareProposalByCanon1350p2)
+    (m : DismissalAssistanceMethodByCanon1350p2) : Prop :=
+  c.feasibleForOrdinaryToAssist m ∧ c.allowedUnderIndependentApplicableRules m
+
+def OriginalBestPossibleCareScreenByCanon1350p2 (c : DismissalCareProposalByCanon1350p2) : Prop :=
+  OriginalCareDutyByCanon1350p2 c.care ∧ OriginalFeasibleCareMethodByCanon1350p2 c c.proposedMethod ∧
+  ∀ other, OriginalFeasibleCareMethodByCanon1350p2 c other → ¬ c.betterCareForPersonThan other c.proposedMethod
+
+/-- The same care obligation remains; revised §2 additionally excludes
+providing care through conferral of an office, ministry, or function. -/
+abbrev OrdinaryMustProvideForDismissedClericByCanon1350p2 := OriginalCareDutyByCanon1350p2
+
+def RevisedFeasibleCareMethodByCanon1350p2 (c : DismissalCareProposalByCanon1350p2)
+    (m : DismissalAssistanceMethodByCanon1350p2) : Prop :=
+  OriginalFeasibleCareMethodByCanon1350p2 c m ∧ m.kind = .otherAssistance
+
+def RevisedBestPossibleCareScreenByCanon1350p2 (c : DismissalCareProposalByCanon1350p2) : Prop :=
+  OrdinaryMustProvideForDismissedClericByCanon1350p2 c.care ∧
+  RevisedFeasibleCareMethodByCanon1350p2 c c.proposedMethod ∧
+  ∀ other, RevisedFeasibleCareMethodByCanon1350p2 c other →
+    ¬ c.betterCareForPersonThan other c.proposedMethod
 
 theorem canon1350p2_ordinary_provides_for_needy_dismissed_cleric
-    (c : ClericalSupportCaseByCanon1350)
-    (dismissed : c.penalty = .dismissalFromClericalState)
-    (need : c.dismissedClericTrulyNeedsAssistance = true)
-    (able : c.ordinaryCanProvideAsWellAsPossible = true) :
-    OrdinaryMustProvideForDismissedClericByCanon1350p2 c := ⟨dismissed, need, able⟩
+    (c : DismissalCareCaseByCanon1350p2)
+    (dismissed : c.actuallyDismissedFromClericalStateByPenalty c.dismissedPerson c.dismissalPenalty)
+    (need : c.trulyInNeedBecauseOfPenalty c.dismissedPerson c.dismissalPenalty)
+    (ordinary : c.competentOrdinaryForDismissedPerson c.respondingOrdinary c.dismissedPerson) :
+    OrdinaryMustProvideForDismissedClericByCanon1350p2 c := ⟨dismissed, need, ordinary⟩
+
+theorem canon1350p2_2021_prohibited_conferral_no_this_care_screen
+    (c : DismissalCareProposalByCanon1350p2) (confers : c.proposedMethod.kind ≠ .otherAssistance) :
+    ¬ RevisedBestPossibleCareScreenByCanon1350p2 c := fun h => confers h.2.1.2
+
+theorem canon1350p2_2021_best_feasible_nonconferral_care_meets_local_screen
+    (c : DismissalCareProposalByCanon1350p2) (duty : OrdinaryMustProvideForDismissedClericByCanon1350p2 c.care)
+    (feasible : RevisedFeasibleCareMethodByCanon1350p2 c c.proposedMethod)
+    (best : ∀ other, RevisedFeasibleCareMethodByCanon1350p2 c other →
+      ¬ c.betterCareForPersonThan other c.proposedMethod) :
+    RevisedBestPossibleCareScreenByCanon1350p2 c := ⟨duty, feasible, best⟩
+
+theorem canon1350p1_penalty_except_dismissal_protects_necessary_sustenance
+    (c : ClericalSustenanceCaseByCanon1350p1)
+    (cleric : c.subjectIsClericAtImposition) (imposition : c.proposedPenaltyIsToBeImposed)
+    (notDismissal : c.penaltyKind ≠ .dismissalFromClericalState) :
+    ClericalSustenanceMustBeProtectedByCanon1350p1 c := ⟨cleric, imposition, notDismissal⟩
+
+theorem canon1350p1_no_required_means_may_be_lost_under_safeguard
+    (c : ClericalSustenanceCaseByCanon1350p1)
+    (safeguard : ClericalSustenanceSafeguardSatisfiedByCanon1350p1 c)
+    (means : Nat) (necessary : c.meansNecessaryForDecentSustenance c.subject means) :
+    c.meansAvailableAfterProposedPenalty c.subject c.penaltyIdentity means :=
+  safeguard.2 means necessary
 
 theorem canon1350p1_dismissal_is_outside_the_general_support_protection
-    (c : ClericalSupportCaseByCanon1350)
-    (dismissed : c.penalty = .dismissalFromClericalState) :
-    Not (ClericalSustenanceMustBeProtectedByCanon1350p1 c) := by
+    (c : ClericalSustenanceCaseByCanon1350p1)
+    (dismissed : c.penaltyKind = .dismissalFromClericalState) :
+    ¬ ClericalSustenanceMustBeProtectedByCanon1350p1 c := by
   intro protects
-  exact protects.1 dismissed
+  exact protects.2.2 dismissed
 
 /-! C.1326 encodes the four listed aggravating circumstances separately from
 the consequences attached to any established §1 circumstance. -/
@@ -1919,59 +2197,113 @@ theorem canon1326p3_nonfacultative_penalty_no_conversion_under_this_rule
     ¬ FacultativePenaltyBecomesMandatoryByCanon1326p3 c := by
   simp [FacultativePenaltyBecomesMandatoryByCanon1326p3, notFacultative]
 
-/-! C.1349 constrains selection where the penalty is indeterminate: measure
-against scandal and damage, require grave circumstances for a harsher penalty,
-and exclude perpetual penalties under this rule. -/
-structure IndeterminatePenaltySelectionByCanon1349 where
-  penaltyIndeterminate : Bool
-  anotherLawSpecifiesSelection : Bool
-  proportionateToScandalAndDamage : Bool
-  harsherThanOrdinarySelection : Bool
-  caseGravityAbsolutelyRequiresHarsherPenalty : Bool
-  perpetualPenalty : Bool
+/-! C.1349 specifies separate original and revised indeterminate-penalty
+requirements. Outside the reviewed antecedent a separate legal norm is needed. -/
+inductive PenaltyDeterminationStatusByCanon1349 where
+  | indeterminateNoOtherLawProvidingOtherwise
+  | determinate
+  | otherLawProvidesOtherwise
+  | unreviewed
+  deriving DecidableEq, Repr
 
-def SelectionPermittedByCanon1349 (c : IndeterminatePenaltySelectionByCanon1349) : Prop :=
-  c.perpetualPenalty = false /\
-    (c.penaltyIndeterminate = false \/ c.anotherLawSpecifiesSelection = true \/
-      (c.proportionateToScandalAndDamage = true /\
-        (c.harsherThanOrdinarySelection = false \/
-          c.caseGravityAbsolutelyRequiresHarsherPenalty = true)))
+structure IndeterminatePenaltyCandidateByCanon1349 where
+  offender : PhysicalPersonId
+  delict : EventId
+  selectedPenalty : EventId
+  qualifiedCompetentJudge : Prop
+  determination : PenaltyDeterminationStatusByCanon1349
+  selectedKind : SanctionKind
+  selectedGraverPenalty : Prop
+  selectedPerpetualPenalty : Prop
+  gravityReviewedOffender : PhysicalPersonId
+  gravityReviewedDelict : EventId
+  gravityReviewedPenalty : EventId
+  gravityWhollyRequiresSelectedPenalty : Prop
+
+def AbsoluteGravityReviewByCanon1349 (c : IndeterminatePenaltyCandidateByCanon1349) : Prop :=
+  c.gravityReviewedOffender = c.offender ∧ c.gravityReviewedDelict = c.delict ∧
+  c.gravityReviewedPenalty = c.selectedPenalty ∧ c.gravityWhollyRequiresSelectedPenalty
+
+abbrev OriginalIndeterminateSelectionByCanon1349 := IndeterminatePenaltyCandidateByCanon1349
+
+abbrev OriginalAbsoluteGravityReviewByCanon1349 := AbsoluteGravityReviewByCanon1349
+
+/-- Necessary source-local constraints on an indeterminate penalty under the
+historical provision. Censures receive express attention in the 1983 wording.
+Cases outside the antecedent are outside this screen. -/
+def OriginalIndeterminateSelectionScreenByCanon1349
+    (c : OriginalIndeterminateSelectionByCanon1349) : Prop :=
+  c.qualifiedCompetentJudge ∧ c.determination = .indeterminateNoOtherLawProvidingOtherwise ∧
+    ¬ c.selectedPerpetualPenalty ∧
+    ((¬ c.selectedGraverPenalty ∧ c.selectedKind ≠ .censure) ∨ OriginalAbsoluteGravityReviewByCanon1349 c)
+
+theorem canon1349_1983_perpetual_penalty_never_selected_on_this_route
+    (c : OriginalIndeterminateSelectionByCanon1349) (perpetual : c.selectedPerpetualPenalty) :
+    ¬ OriginalIndeterminateSelectionScreenByCanon1349 c := fun selected => selected.2.2.1 perpetual
+
+theorem canon1349_1983_graver_indeterminate_penalty_needs_whole_gravity
+    (c : OriginalIndeterminateSelectionByCanon1349)
+    (graver : c.selectedGraverPenalty ∨ c.selectedKind = .censure)
+    (selected : OriginalIndeterminateSelectionScreenByCanon1349 c) :
+    OriginalAbsoluteGravityReviewByCanon1349 c := by
+  rcases selected.2.2.2 with ordinary | gravity
+  · rcases graver with grave | censure
+    · exact False.elim (ordinary.1 grave)
+    · exact False.elim (ordinary.2 censure)
+  · exact gravity
+
+theorem canon1349_1983_nonperpetual_ordinary_or_gravity_required_selection_meets_screen
+    (c : OriginalIndeterminateSelectionByCanon1349) (judge : c.qualifiedCompetentJudge)
+    (scope : c.determination = .indeterminateNoOtherLawProvidingOtherwise)
+    (notPerpetual : ¬ c.selectedPerpetualPenalty)
+    (gravity : (¬ c.selectedGraverPenalty ∧ c.selectedKind ≠ .censure) ∨
+      OriginalAbsoluteGravityReviewByCanon1349 c) :
+    OriginalIndeterminateSelectionScreenByCanon1349 c := ⟨judge, scope, notPerpetual, gravity⟩
+
+structure IndeterminatePenaltySelectionByCanon1349 where
+  candidate : IndeterminatePenaltyCandidateByCanon1349
+  proportionalityReviewedOffender : PhysicalPersonId
+  proportionalityReviewedDelict : EventId
+  proportionalityReviewedPenalty : EventId
+  proportionateToScandalCaused : Prop
+  proportionateToGravityOfHarmCaused : Prop
+
+def RevisedProportionalityReviewByCanon1349 (c : IndeterminatePenaltySelectionByCanon1349) : Prop :=
+  c.proportionalityReviewedOffender = c.candidate.offender ∧
+  c.proportionalityReviewedDelict = c.candidate.delict ∧
+  c.proportionalityReviewedPenalty = c.candidate.selectedPenalty ∧
+  c.proportionateToScandalCaused ∧ c.proportionateToGravityOfHarmCaused
+
+/-- Required local conditions of the judge's indeterminate selection under the
+revised source. The 1983 special mention of censures is absent, so the graver
+penalty requirement tracks the qualified gravity classification instead. -/
+def RevisedIndeterminateSelectionScreenByCanon1349 (c : IndeterminatePenaltySelectionByCanon1349) : Prop :=
+  c.candidate.qualifiedCompetentJudge ∧
+  c.candidate.determination = .indeterminateNoOtherLawProvidingOtherwise ∧
+  RevisedProportionalityReviewByCanon1349 c ∧ ¬ c.candidate.selectedPerpetualPenalty ∧
+  (¬ c.candidate.selectedGraverPenalty ∨ AbsoluteGravityReviewByCanon1349 c.candidate)
 
 theorem canon1349_prohibits_perpetual_penalty_selection
-    (c : IndeterminatePenaltySelectionByCanon1349)
-    (perpetual : c.perpetualPenalty = true) :
-    Not (SelectionPermittedByCanon1349 c) := by
-  intro permitted
-  exact Bool.noConfusion (perpetual.symm.trans permitted.1)
+    (c : IndeterminatePenaltySelectionByCanon1349) (perpetual : c.candidate.selectedPerpetualPenalty) :
+    ¬ RevisedIndeterminateSelectionScreenByCanon1349 c := fun selected => selected.2.2.2.1 perpetual
 
-theorem canon1349_indeterminate_harsher_penalty_needs_absolute_gravity
-    (c : IndeterminatePenaltySelectionByCanon1349)
-    (indeterminate : c.penaltyIndeterminate = true)
-    (notSpecifiedElsewhere : c.anotherLawSpecifiesSelection = false)
-    (notProportionate : c.proportionateToScandalAndDamage = false) :
-    Not (SelectionPermittedByCanon1349 c) := by
-  intro permitted
-  rcases permitted.2 with _ | otherwise
-  · exact Bool.noConfusion (indeterminate.symm.trans ‹c.penaltyIndeterminate = false›)
-  · rcases otherwise with specified | requirements
-    · exact Bool.noConfusion (notSpecifiedElsewhere.symm.trans specified)
-    · exact Bool.noConfusion (notProportionate.symm.trans requirements.1)
+theorem canon1349_2021_requires_both_proportionality_parameters
+    (c : IndeterminatePenaltySelectionByCanon1349) (selected : RevisedIndeterminateSelectionScreenByCanon1349 c) :
+    RevisedProportionalityReviewByCanon1349 c := selected.2.2.1
 
 theorem canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_indeterminate_case
-    (c : IndeterminatePenaltySelectionByCanon1349)
-    (indeterminate : c.penaltyIndeterminate = true)
-    (notSpecifiedElsewhere : c.anotherLawSpecifiesSelection = false)
-    (harsher : c.harsherThanOrdinarySelection = true)
-    (permitted : SelectionPermittedByCanon1349 c) :
-    c.caseGravityAbsolutelyRequiresHarsherPenalty = true := by
-  rcases permitted.2 with _ | otherwise
-  · exact Bool.noConfusion (indeterminate.symm.trans ‹c.penaltyIndeterminate = false›)
-  · rcases otherwise with specified | requirements
-    · exact Bool.noConfusion (notSpecifiedElsewhere.symm.trans specified)
-    · rcases requirements.2 with notHarsher | gravity
-      · exact Bool.noConfusion (harsher.symm.trans notHarsher)
-      · exact gravity
+    (c : IndeterminatePenaltySelectionByCanon1349) (harsher : c.candidate.selectedGraverPenalty)
+    (selected : RevisedIndeterminateSelectionScreenByCanon1349 c) :
+    AbsoluteGravityReviewByCanon1349 c.candidate :=
+  selected.2.2.2.2.resolve_left (fun ordinary => ordinary harsher)
 
+theorem canon1349_2021_proportionate_nonperpetual_selection_meets_screen
+    (c : IndeterminatePenaltySelectionByCanon1349) (judge : c.candidate.qualifiedCompetentJudge)
+    (scope : c.candidate.determination = .indeterminateNoOtherLawProvidingOtherwise)
+    (proportional : RevisedProportionalityReviewByCanon1349 c)
+    (notPerpetual : ¬ c.candidate.selectedPerpetualPenalty)
+    (gravity : ¬ c.candidate.selectedGraverPenalty ∨ AbsoluteGravityReviewByCanon1349 c.candidate) :
+    RevisedIndeterminateSelectionScreenByCanon1349 c := ⟨judge, scope, proportional, notPerpetual, gravity⟩
 
 /-! C.1344's judicial options retain their distinct predicates: deferment,
 abstention or mitigation, and suspension of an expiatory penalty have
@@ -6048,80 +6380,171 @@ theorem canon1343_2021_unfulfilled_decision_duty_without_conforming_response
 /-! C.1348 permits the Ordinary to continue pastoral care or use penal
 remedies after acquittal or when no penalty is imposed; neither result itself
 establishes offense or guilt. -/
+inductive PenalDispositionByCanon1348 where
+  | acquittedOfAccusation
+  | concludedWithoutImposingPenalty
+  | concludedWithPenalty
+  | pending
+  deriving DecidableEq, Repr
+
+inductive PastoralMeasureByCanon1348 where
+  | warning
+  | otherPastoralMeans
+  | penalRemedy
+  deriving DecidableEq, Repr
+
 structure PostDispositionPastoralCareByCanon1348 where
-  acquittedOfAccusation : Bool
-  noPenaltyImposed : Bool
-  warningOrPastoralCareUseful : Bool
-  penalRemedyFitting : Bool
-  offenseEstablished : Bool
+  accused : PhysicalPersonId
+  dispositionAccused : PhysicalPersonId
+  respondingOrdinary : PhysicalPersonId
+  competentOrdinaryForAccused : PhysicalPersonId → PhysicalPersonId → Prop
+  disposition : PenalDispositionByCanon1348
+  measure : PastoralMeasureByCanon1348
+  appropriateToIndividualWelfareAndPublicGood : PastoralMeasureByCanon1348 → Prop
+  circumstancesWarrantPenalRemedy : Prop
+  offenseEstablished : Prop
 
 def PastoralResponseAvailableByCanon1348 (c : PostDispositionPastoralCareByCanon1348) : Prop :=
-  (c.acquittedOfAccusation = true \/ c.noPenaltyImposed = true) /\
-    (c.warningOrPastoralCareUseful = true \/ c.penalRemedyFitting = true)
+  c.dispositionAccused = c.accused ∧ c.competentOrdinaryForAccused c.respondingOrdinary c.accused ∧
+  (c.disposition = .acquittedOfAccusation ∨ c.disposition = .concludedWithoutImposingPenalty) ∧
+  c.appropriateToIndividualWelfareAndPublicGood c.measure ∧
+  (c.measure ≠ .penalRemedy ∨ c.circumstancesWarrantPenalRemedy)
 
-theorem canon1348_acquittal_does_not_itself_establish_guilt
-    :
-    let c : PostDispositionPastoralCareByCanon1348 := {
-      acquittedOfAccusation := true
-      noPenaltyImposed := false
-      warningOrPastoralCareUseful := true
-      penalRemedyFitting := false
-      offenseEstablished := false
-    }
-    PastoralResponseAvailableByCanon1348 c /\ c.offenseEstablished = false := by
-  exact ⟨⟨Or.inl rfl, Or.inl rfl⟩, rfl⟩
+theorem canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure
+    (c : PostDispositionPastoralCareByCanon1348)
+    (sameAccused : c.dispositionAccused = c.accused)
+    (ordinary : c.competentOrdinaryForAccused c.respondingOrdinary c.accused)
+    (disposition : c.disposition = .acquittedOfAccusation ∨
+      c.disposition = .concludedWithoutImposingPenalty)
+    (appropriate : c.appropriateToIndividualWelfareAndPublicGood c.measure)
+    (measureScope : c.measure ≠ .penalRemedy ∨ c.circumstancesWarrantPenalRemedy) :
+    PastoralResponseAvailableByCanon1348 c :=
+  ⟨sameAccused, ordinary, disposition, appropriate, measureScope⟩
+
+theorem canon1348_penal_remedy_requires_warranting_circumstances
+    (c : PostDispositionPastoralCareByCanon1348)
+    (h : PastoralResponseAvailableByCanon1348 c) (remedy : c.measure = .penalRemedy) :
+    c.circumstancesWarrantPenalRemedy := by
+  rcases h.2.2.2.2 with nonRemedy | warranted
+  · exact False.elim (nonRemedy remedy)
+  · exact warranted
+
+/-- An appropriate post-acquittal response does not require an established
+  offence; the permission is neither a finding of guilt nor actual intervention. -/
+theorem canon1348_acquittal_does_not_itself_establish_guilt :
+    ∃ c : PostDispositionPastoralCareByCanon1348,
+      c.disposition = .acquittedOfAccusation ∧
+      PastoralResponseAvailableByCanon1348 c ∧ ¬ c.offenseEstablished := by
+  let c : PostDispositionPastoralCareByCanon1348 :=
+    ⟨⟨"accused"⟩, ⟨"accused"⟩, ⟨"ordinary"⟩, fun _ _ => True,
+      .acquittedOfAccusation, .warning, fun _ => True, False, False⟩
+  exact ⟨c, rfl, ⟨rfl, True.intro, Or.inl rfl, True.intro, Or.inl (by decide)⟩, id⟩
 
 /-! C.1358 ties remission of a censure to departure from contumacy as
 specified by c.1347 §2, while preserving the c.1361 §4 reparation condition. -/
+structure CensureRemissionScopeByCanon1358 where
+  offender : PhysicalPersonId
+  delict : EventId
+  censure : EventId
+  prospectiveRemitter : SubjectId
+  proposedRemission : EventId
+  actualAttachedCensureForDelict : PhysicalPersonId → EventId → EventId → Prop
+  qualifiedRemitter : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  contumacy : CensureContumacyCaseByCanon1347
+
+def SameCensureContumacyDepartedByCanon1358p1 (c : CensureRemissionScopeByCanon1358) : Prop :=
+  c.actualAttachedCensureForDelict c.offender c.delict c.censure ∧
+  c.contumacy.offender = c.offender ∧ c.contumacy.delict = c.delict ∧
+  ContumacyDepartedByCanon1347p2 c.contumacy
+
+def QualifiedCensureRemitterByCanon1358 (c : CensureRemissionScopeByCanon1358) : Prop :=
+  c.qualifiedRemitter c.prospectiveRemitter c.offender c.censure c.proposedRemission
+
+structure CensureRemissionReparationByCanon1358 where
+  ordinary : SubjectId
+  reviewedNoHarmCaused : PhysicalPersonId → EventId → Prop
+  ordinaryQualifiedToJudgeRepair : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  harmRepairedInPrudentJudgment : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+
+def ReparationConditionForCensureRemissionByCanon1361p4 (c : CensureRemissionScopeByCanon1358)
+    (review : CensureRemissionReparationByCanon1358) : Prop :=
+  review.reviewedNoHarmCaused c.offender c.delict ∨
+  (review.ordinaryQualifiedToJudgeRepair review.ordinary c.offender c.delict c.proposedRemission ∧
+    review.harmRepairedInPrudentJudgment review.ordinary c.offender c.delict c.proposedRemission)
+
 structure CensureRemissionCaseByCanon1358 where
-  contumacyDepartedAccordingToCanon1347p2 : Bool
-  damageInflicted : Bool
-  damageRepairedAsJudgedByOrdinary : Bool
-  remissionDenied : Bool
+  base : CensureRemissionScopeByCanon1358
+  reparation : CensureRemissionReparationByCanon1358
+  actualRemissionDenied : SubjectId → PhysicalPersonId → EventId → EventId → Prop
   pastoralRemedyOrPenanceMayBeUseful : Bool
 
 def CensureRemissionMayBeGrantedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
-  c.contumacyDepartedAccordingToCanon1347p2 = true /\
-    (c.damageInflicted = false \/ c.damageRepairedAsJudgedByOrdinary = true)
+  SameCensureContumacyDepartedByCanon1358p1 c.base ∧
+  ReparationConditionForCensureRemissionByCanon1361p4 c.base c.reparation
 
-def CensureRemissionNotDeniedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
-  CensureRemissionMayBeGrantedByCanon1358p1 c -> c.remissionDenied = false
+/-- Separate conditional reading of the Dicastery Penal Sanctions User
+Guide, §§76 and 80 (printed pp. 94–95, 98). The guide treats c.1361 §4 as an
+external-forum condition and describes possible remission before completion
+of reparation. This is recorded as an interpretive witness, independently of
+the preceding source-text condition and without a legal applicability claim. -/
+structure GuideReparationReviewByCanon1358 where
+  externalForumForRemission : EventId → Prop
+  repairNotCompleted : PhysicalPersonId → EventId → Prop
+  ordinaryAssessesGoodDispositions : SubjectId → PhysicalPersonId → EventId → Prop
+  ordinaryReasonablyTrustsRepairCommitment : SubjectId → PhysicalPersonId → EventId → Prop
+  ordinaryAssessesNoScandalOrOtherHarmFromRemission : SubjectId → PhysicalPersonId → EventId → Prop
+
+def PossibleEarlyRemissionUnderGuideByCanon1358
+    (c : CensureRemissionCaseByCanon1358) (review : GuideReparationReviewByCanon1358) : Prop :=
+  SameCensureContumacyDepartedByCanon1358p1 c.base ∧
+  QualifiedCensureRemitterByCanon1358 c.base ∧
+  review.externalForumForRemission c.base.proposedRemission ∧
+  c.reparation.ordinaryQualifiedToJudgeRepair c.reparation.ordinary c.base.offender c.base.delict c.base.proposedRemission ∧
+  review.repairNotCompleted c.base.offender c.base.delict ∧
+  review.ordinaryAssessesGoodDispositions c.reparation.ordinary c.base.offender c.base.proposedRemission ∧
+  review.ordinaryReasonablyTrustsRepairCommitment c.reparation.ordinary c.base.offender c.base.proposedRemission ∧
+  review.ordinaryAssessesNoScandalOrOtherHarmFromRemission c.reparation.ordinary c.base.offender c.base.proposedRemission
+
+inductive CensureRemissionNotDeniedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop where
+  | afterDeparture : CensureRemissionMayBeGrantedByCanon1358p1 c →
+      QualifiedCensureRemitterByCanon1358 c.base → CensureRemissionNotDeniedByCanon1358p1 c
+
+def NonDenialDutyCompliedWithByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
+  CensureRemissionNotDeniedByCanon1358p1 c →
+  ¬ c.actualRemissionDenied c.base.prospectiveRemitter c.base.offender c.base.censure c.base.proposedRemission
 
 theorem canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation
     (c : CensureRemissionCaseByCanon1358)
-    (h : CensureRemissionNotDeniedByCanon1358p1 c)
-    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c) :
-    c.remissionDenied = false := h eligible
+    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c)
+    (qualified : QualifiedCensureRemitterByCanon1358 c.base) :
+    CensureRemissionNotDeniedByCanon1358p1 c := .afterDeparture eligible qualified
 
 theorem canon1358p1_denial_after_contumacy_and_reparation_fails
     (c : CensureRemissionCaseByCanon1358)
-    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c)
-    (denied : c.remissionDenied = true) :
-    Not (CensureRemissionNotDeniedByCanon1358p1 c) := by
-  intro rule
-  exact Bool.noConfusion (denied.symm.trans (rule eligible))
+    (duty : CensureRemissionNotDeniedByCanon1358p1 c)
+    (denied : c.actualRemissionDenied c.base.prospectiveRemitter c.base.offender c.base.censure c.base.proposedRemission) :
+    ¬ NonDenialDutyCompliedWithByCanon1358p1 c :=
+  fun rule => rule duty denied
 
 def PastoralRemedyMayAccompanyRemissionByCanon1358p2 (c : CensureRemissionCaseByCanon1358) : Prop :=
   c.pastoralRemedyOrPenanceMayBeUseful = true
 
 theorem canon1358p1_censure_not_remitted_while_contumacy_remains
     (c : CensureRemissionCaseByCanon1358)
-    (contumacyRemains : c.contumacyDepartedAccordingToCanon1347p2 = false) :
-    Not (CensureRemissionMayBeGrantedByCanon1358p1 c) := by
-  intro remission
-  exact Bool.noConfusion (contumacyRemains.symm.trans remission.1)
+    (contumacyRemains : ¬ SameCensureContumacyDepartedByCanon1358p1 c.base) :
+    ¬ CensureRemissionMayBeGrantedByCanon1358p1 c :=
+  fun remission => contumacyRemains remission.1
 
 theorem canon1358p1_reparation_condition_still_applies_after_contumacy_ends
     (c : CensureRemissionCaseByCanon1358)
-    (departed : c.contumacyDepartedAccordingToCanon1347p2 = true)
-    (damage : c.damageInflicted = true)
-    (unrepaired : c.damageRepairedAsJudgedByOrdinary = false) :
-    Not (CensureRemissionMayBeGrantedByCanon1358p1 c) := by
+    (noReviewedAbsence : ¬ c.reparation.reviewedNoHarmCaused c.base.offender c.base.delict)
+    (noPrudentRepairJudgment : ¬ c.reparation.harmRepairedInPrudentJudgment c.reparation.ordinary
+      c.base.offender c.base.delict c.base.proposedRemission) :
+    ¬ CensureRemissionMayBeGrantedByCanon1358p1 c := by
   intro remission
   rcases remission.2 with noDamage | repaired
-  · exact Bool.noConfusion (damage.symm.trans noDamage)
-  · exact Bool.noConfusion (unrepaired.symm.trans repaired)
-
+  · exact noReviewedAbsence noDamage
+  · exact noPrudentRepairJudgment repaired.2
 
 theorem canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission
     (c : CensureRemissionCaseByCanon1358)
@@ -6129,37 +6552,19 @@ theorem canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission
     PastoralRemedyMayAccompanyRemissionByCanon1358p2 c := useful
 
 theorem canon1355p1i2_local_ordinary_requires_place_and_consultation
-    (c : RemissionCaseByCanon1355)
-    (notReserved : c.reservedToApostolicSee = false)
-    (inTerritory : c.offenderPresentOrOffenseInTerritory = true)
-    (consulted : c.consultationCompletedOrImpossible = true)
-    (penaltyStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
-    CanRemitByCanon1355 c .ordinaryOfPlaceAfterConsultation := by
-  refine And.intro notReserved ?_
-  rcases penaltyStage with ferendae | declared <;>
-    cases mode : c.mode <;> simp_all [CanRemitByCanon1355]
+    (c : RemissionCaseByCanon1355) (scope : RevisedLawPenaltyScopeByCanon1355p1 c.base)
+    (localRoute : LocalOrdinaryWithConsultationByCanon1355p1i2 c.base c.participation c.localConsultation) :
+    CanRemitByCanon1355 c .ordinaryOfPlaceAfterConsultation := ⟨scope, localRoute⟩
 
 theorem canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject
-    (c : RemissionCaseByCanon1355)
-    (latae : c.mode = .lataeSententiae)
-    (undeclared : c.declared = false)
-    (notReserved : c.reservedToApostolicSee = false)
-    (subordinate : c.offenderIsSubordinate = true) :
-    CanRemitByCanon1355 c .ordinaryOfSubordinate := by
-  refine And.intro notReserved ?_
-  simp [CanRemitByCanon1355, latae, undeclared]
-  exact subordinate
+    (c : RemissionCaseByCanon1355) (scope : UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base)
+    (subordinate : OrdinaryOfSubjectByCanon1355p2 c.base c.undeclaredRelations) :
+    CanRemitByCanon1355 c .ordinaryOfSubordinate := ⟨scope, subordinate⟩
 
 theorem canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense
-    (c : RemissionCaseByCanon1355)
-    (latae : c.mode = .lataeSententiae)
-    (undeclared : c.declared = false)
-    (notReserved : c.reservedToApostolicSee = false)
-    (territorialConnection : c.offenderPresentOrOffenseInTerritory = true) :
-    CanRemitByCanon1355 c .ordinaryOfTerritoryOrOffensePlace := by
-  refine And.intro notReserved ?_
-  simp [CanRemitByCanon1355, latae, undeclared]
-  exact territorialConnection
+    (c : RemissionCaseByCanon1355) (scope : UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base)
+    (territorialConnection : OrdinaryOfTerritoryOrOffenseByCanon1355p2 c.base c.undeclaredRelations) :
+    CanRemitByCanon1355 c .ordinaryOfTerritoryOrOffensePlace := ⟨scope, territorialConnection⟩
 
 /-! C.1356 keeps remission powers for penalties established by a non-Apostolic
 See precept distinct from the law-based powers in c.1355, and requires prior
@@ -6170,75 +6575,168 @@ inductive PreceptRemissionRoleByCanon1356 where
   | ordinaryOfPlaceWhereOffenderIsPresent
   deriving DecidableEq, Repr
 
+inductive PreceptIssuerReviewByCanon1356 where
+  | issuedByApostolicSee | issuedByOtherAuthority | unreviewed
+  deriving DecidableEq, Repr
+
+structure PreceptPenaltyScopeByCanon1356 where
+  offender : PhysicalPersonId
+  penalty : EventId
+  precept : ActId
+  preceptAuthor : SubjectId
+  prospectiveRemitter : SubjectId
+  mode : PenaltyMode
+  preceptConstitutesPenalty : ActId → EventId → Prop
+  actualAuthorOfPrecept : SubjectId → ActId → Prop
+  preceptIssuerReview : SubjectId → ActId → PreceptIssuerReviewByCanon1356
+  currentPenaltyStageForOffender : PhysicalPersonId → EventId → LawPenaltyAttachmentStageByCanon1355
+
+def PreceptPenaltyAttachedForRemissionByCanon1356 (c : PreceptPenaltyScopeByCanon1356) : Prop :=
+  c.currentPenaltyStageForOffender c.offender c.penalty = .imposed ∨
+  c.currentPenaltyStageForOffender c.offender c.penalty = .declared ∨
+  (c.mode = .lataeSententiae ∧ c.currentPenaltyStageForOffender c.offender c.penalty = .incurredUndeclared)
+
+def ParentPreceptPenaltyScopeByCanon1356p1 (c : PreceptPenaltyScopeByCanon1356) : Prop :=
+  c.preceptConstitutesPenalty c.precept c.penalty ∧ c.actualAuthorOfPrecept c.preceptAuthor c.precept ∧
+  c.preceptIssuerReview c.preceptAuthor c.precept = .issuedByOtherAuthority ∧
+  PreceptPenaltyAttachedForRemissionByCanon1356 c
+
+structure LocalOrdinaryPresenceByCanon1356 where
+  territory : TerritoryId
+  offenderActuallyPresent : PhysicalPersonId → TerritoryId → Prop
+  qualifiedOrdinaryOfPlace : SubjectId → TerritoryId → Prop
+
+def ActualLocalOrdinaryByCanon1356 (c : PreceptPenaltyScopeByCanon1356)
+    (facts : LocalOrdinaryPresenceByCanon1356) : Prop :=
+  facts.offenderActuallyPresent c.offender facts.territory ∧
+  facts.qualifiedOrdinaryOfPlace c.prospectiveRemitter facts.territory
+
+def OrdinaryParticipatedForPreceptPenaltyByCanon1356 (c : PreceptPenaltyScopeByCanon1356)
+    (facts : RemissionOrdinaryParticipationReviewByCanon1355p1i1) : Prop :=
+  PromotingOrdinaryForIdentifiedPenalty c.offender c.penalty c.prospectiveRemitter facts ∨
+  DecreeingOrdinaryForIdentifiedPenalty c.offender c.penalty c.prospectiveRemitter facts
+
+structure PreceptRemissionConsultationByCanon1356 where
+  proposedRemission : EventId
+  priorConsultationOf : SubjectId → SubjectId → PhysicalPersonId → EventId → ActId → EventId → Prop
+  extraordinaryCircumstancesFor : SubjectId → SubjectId → EventId → EventId → Prop
+  consultationImpossibleBecauseOfCircumstances : SubjectId → SubjectId → EventId → EventId → Prop
+
+def PriorConsultationForPreceptRemissionByCanon1356 (c : PreceptPenaltyScopeByCanon1356)
+    (review : PreceptRemissionConsultationByCanon1356) (consulted : SubjectId) : Prop :=
+  review.priorConsultationOf c.prospectiveRemitter consulted c.offender c.penalty c.precept review.proposedRemission
+
+def ExtraordinaryConsultationImpossibilityByCanon1356 (c : PreceptPenaltyScopeByCanon1356)
+    (review : PreceptRemissionConsultationByCanon1356) (consulted : SubjectId) : Prop :=
+  review.extraordinaryCircumstancesFor c.prospectiveRemitter consulted c.penalty review.proposedRemission ∧
+  review.consultationImpossibleBecauseOfCircumstances c.prospectiveRemitter consulted c.penalty review.proposedRemission
+
 structure PreceptPenaltyRemissionByCanon1356 where
-  preceptIssuedByApostolicSee : Bool
-  role : PreceptRemissionRoleByCanon1356
-  preceptAuthorConsulted : Bool
-  penaltyImposerConsulted : Bool
-  extraordinaryCircumstancesMakeConsultationImpossible : Bool
+  base : PreceptPenaltyScopeByCanon1356
+  localOrdinary : LocalOrdinaryPresenceByCanon1356
+  participation : RemissionOrdinaryParticipationReviewByCanon1355p1i1
+  consultation : PreceptRemissionConsultationByCanon1356
+  actualPenaltyImposerOrDeclarant : SubjectId → PhysicalPersonId → EventId → Prop
 
 def CanRemitPreceptPenaltyByCanon1356p1 (c : PreceptPenaltyRemissionByCanon1356) : Prop :=
-  c.preceptIssuedByApostolicSee = false
+  ParentPreceptPenaltyScopeByCanon1356p1 c.base
+
+def ConsultationEligibleByCanon1356p2 (c : PreceptPenaltyRemissionByCanon1356) (person : SubjectId) : Prop :=
+  (person = c.base.preceptAuthor ∧ c.base.actualAuthorOfPrecept person c.base.precept) ∨
+  c.actualPenaltyImposerOrDeclarant person c.base.offender c.base.penalty
 
 def ConsultationSatisfiedByCanon1356p2 (c : PreceptPenaltyRemissionByCanon1356) : Prop :=
-  c.preceptAuthorConsulted = true \/ c.penaltyImposerConsulted = true \/
-    c.extraordinaryCircumstancesMakeConsultationImpossible = true
+  c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept ∧
+  ((∃ person, ConsultationEligibleByCanon1356p2 c person ∧
+      PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation person) ∨
+    (∀ person, ConsultationEligibleByCanon1356p2 c person →
+      ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation person))
 
 theorem canon1356p1_apostolic_see_precept_is_outside_these_remission_powers
     (c : PreceptPenaltyRemissionByCanon1356)
-    (issuedBySee : c.preceptIssuedByApostolicSee = true) :
+    (issuedBySee : c.base.preceptIssuerReview c.base.preceptAuthor c.base.precept = .issuedByApostolicSee) :
     Not (CanRemitPreceptPenaltyByCanon1356p1 c) := by
   intro canRemit
-  exact Bool.noConfusion (issuedBySee.symm.trans canRemit)
+  have wrong := issuedBySee.symm.trans canRemit.2.2.1
+  contradiction
+
+theorem canon1356p1_actual_nonapostolic_precept_penalty_establishes_parent_scope
+    (c : PreceptPenaltyRemissionByCanon1356)
+    (constituted : c.base.preceptConstitutesPenalty c.base.precept c.base.penalty)
+    (author : c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept)
+    (issuedByOther : c.base.preceptIssuerReview c.base.preceptAuthor c.base.precept = .issuedByOtherAuthority)
+    (attached : PreceptPenaltyAttachedForRemissionByCanon1356 c.base) :
+    CanRemitPreceptPenaltyByCanon1356p1 c := ⟨constituted, author, issuedByOther, attached⟩
 
 theorem canon1356p2_consultation_or_extraordinary_impossibility_is_required
     (c : PreceptPenaltyRemissionByCanon1356)
-    (noAuthorConsultation : c.preceptAuthorConsulted = false)
-    (noImposerConsultation : c.penaltyImposerConsulted = false) :
-    ConsultationSatisfiedByCanon1356p2 c ->
-      c.extraordinaryCircumstancesMakeConsultationImpossible = true := by
-  intro satisfied
-  rcases satisfied with author | imposer | extraordinary
-  · exact Bool.noConfusion (noAuthorConsultation.symm.trans author)
-  · exact Bool.noConfusion (noImposerConsultation.symm.trans imposer)
-  · exact extraordinary
+    (noConsultation : ¬ ∃ person, ConsultationEligibleByCanon1356p2 c person ∧
+      PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation person)
+    (satisfied : ConsultationSatisfiedByCanon1356p2 c) :
+    ∀ person, ConsultationEligibleByCanon1356p2 c person →
+      ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation person :=
+  satisfied.2.resolve_left noConsultation
 
+theorem canon1356p2_actual_eligible_person_consulted_before_remission
+    (c : PreceptPenaltyRemissionByCanon1356) (person : SubjectId)
+    (author : c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept)
+    (eligible : ConsultationEligibleByCanon1356p2 c person)
+    (prior : PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation person) :
+    ConsultationSatisfiedByCanon1356p2 c :=
+  ⟨author, Or.inl ⟨person, eligible, prior⟩⟩
 
 def MayRemitPreceptPenaltyByCanon1356p1p2 (c : PreceptPenaltyRemissionByCanon1356) : Prop :=
   CanRemitPreceptPenaltyByCanon1356p1 c /\ ConsultationSatisfiedByCanon1356p2 c
 
+def RevisedPreceptAuthorityRoleByCanon1356 (c : PreceptPenaltyRemissionByCanon1356)
+    (role : PreceptRemissionRoleByCanon1356) : Prop :=
+  match role with
+  | .authorOfPrecept => c.base.prospectiveRemitter = c.base.preceptAuthor
+  | .ordinaryWhoPromotedCaseOrImposedPenalty => OrdinaryParticipatedForPreceptPenaltyByCanon1356 c.base c.participation
+  | .ordinaryOfPlaceWhereOffenderIsPresent => ActualLocalOrdinaryByCanon1356 c.base c.localOrdinary
+
+def RevisedPreceptCompetenceByCanon1356p1 (c : PreceptPenaltyRemissionByCanon1356)
+    (role : PreceptRemissionRoleByCanon1356) : Prop :=
+  RevisedPreceptAuthorityRoleByCanon1356 c role ∧
+  CanRemitPreceptPenaltyByCanon1356p1 c
+
+/-- Competence together with compliance with the separate prior-consultation
+requirement. No conclusion about actual remission or its validity. -/
 def MayRemitByCanon1356Role (c : PreceptPenaltyRemissionByCanon1356)
     (role : PreceptRemissionRoleByCanon1356) : Prop :=
-  c.role = role /\ MayRemitPreceptPenaltyByCanon1356p1p2 c
+  RevisedPreceptAuthorityRoleByCanon1356 c role ∧
+  MayRemitPreceptPenaltyByCanon1356p1p2 c
 
 theorem canon1356p1i1_precept_author_may_remit_after_required_consultation
     (c : PreceptPenaltyRemissionByCanon1356)
-    (role : c.role = .authorOfPrecept)
-    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (author : c.base.prospectiveRemitter = c.base.preceptAuthor)
+    (scope : CanRemitPreceptPenaltyByCanon1356p1 c)
     (consultation : ConsultationSatisfiedByCanon1356p2 c) :
     MayRemitByCanon1356Role c .authorOfPrecept :=
-  And.intro role (And.intro notApostolicSee consultation)
+  And.intro author (And.intro scope consultation)
 
 theorem canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation
     (c : PreceptPenaltyRemissionByCanon1356)
-    (role : c.role = .ordinaryWhoPromotedCaseOrImposedPenalty)
-    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (participated : OrdinaryParticipatedForPreceptPenaltyByCanon1356 c.base c.participation)
+    (scope : CanRemitPreceptPenaltyByCanon1356p1 c)
     (consultation : ConsultationSatisfiedByCanon1356p2 c) :
     MayRemitByCanon1356Role c .ordinaryWhoPromotedCaseOrImposedPenalty :=
-  And.intro role (And.intro notApostolicSee consultation)
+  And.intro participated (And.intro scope consultation)
 
 theorem canon1356p1i3_local_ordinary_may_remit_after_required_consultation
     (c : PreceptPenaltyRemissionByCanon1356)
-    (role : c.role = .ordinaryOfPlaceWhereOffenderIsPresent)
-    (notApostolicSee : c.preceptIssuedByApostolicSee = false)
+    (present : ActualLocalOrdinaryByCanon1356 c.base c.localOrdinary)
+    (scope : CanRemitPreceptPenaltyByCanon1356p1 c)
     (consultation : ConsultationSatisfiedByCanon1356p2 c) :
     MayRemitByCanon1356Role c .ordinaryOfPlaceWhereOffenderIsPresent :=
-  And.intro role (And.intro notApostolicSee consultation)
+  And.intro present (And.intro scope consultation)
 
 theorem canon1356p2_extraordinary_impossibility_satisfies_consultation_gate
     (c : PreceptPenaltyRemissionByCanon1356)
-    (impossible : c.extraordinaryCircumstancesMakeConsultationImpossible = true) :
-    ConsultationSatisfiedByCanon1356p2 c := Or.inr (Or.inr impossible)
+    (author : c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept)
+    (impossible : ∀ person, ConsultationEligibleByCanon1356p2 c person →
+      ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation person) :
+    ConsultationSatisfiedByCanon1356p2 c := ⟨author, Or.inr impossible⟩
 
 /-! C.1359 distinguishes remission of enumerated penalties from general
 remission and excludes penalties maliciously withheld from the petition. -/
@@ -6298,60 +6796,133 @@ theorem canon1360_fraud_extorted_remission_is_invalid
   intro valid
   exact Bool.noConfusion (fraud.symm.trans valid.2.2)
 
-/-! C.1357's sacramental-internal-forum exception is modeled only with its
-explicit c.508/c.976 conditions, grave hardship, undeclared automatic censure,
-and the subsequent referral burden. Sacramental and faculty determinations
-remain qualified-review inputs. -/
+/-! C.1357's sacramental-internal-forum route preserves the independent
+faculties under cc.508 and 976. Those canons are not prerequisites of the
+additional confessor route. Actual sacramental and faculty classifications
+remain qualified-review premises. -/
 inductive ConfessionalCensureByCanon1357 where
   | excommunication
   | interdict
   | suspension
+  | other
   deriving DecidableEq, Repr
 
+structure ConfessionalCensureCaseByCanon1357 where
+  penitent : PhysicalPersonId
+  censure : EventId
+  confession : EventId
+  confessor : SubjectId
+  proposedRemission : EventId
+  censureKind : EventId → ConfessionalCensureByCanon1357
+  penaltyMode : EventId → PenaltyMode
+  censureAttachmentStage : PhysicalPersonId → EventId → LawPenaltyAttachmentStageByCanon1355
+  qualifiedActingConfessor : SubjectId → PhysicalPersonId → EventId → Prop
+  remissionInInternalSacramentalForum : SubjectId → PhysicalPersonId → EventId → EventId → EventId → Prop
+  competentSuperior : SubjectId
+  necessaryWaitingPeriod : EventId
+  qualifiedSuperiorForProvision : SubjectId → PhysicalPersonId → EventId → Prop
+  periodNecessaryForSuperiorToProvide : SubjectId → EventId → EventId → Prop
+  remainingInStateOfGraveSinWouldBeDifficult : PhysicalPersonId → EventId → Prop
+
+def ConfessionalRemissionHardshipByCanon1357p1 (c : ConfessionalCensureCaseByCanon1357) : Prop :=
+  c.qualifiedSuperiorForProvision c.competentSuperior c.penitent c.censure ∧
+  c.periodNecessaryForSuperiorToProvide c.competentSuperior c.censure c.necessaryWaitingPeriod ∧
+  c.remainingInStateOfGraveSinWouldBeDifficult c.penitent c.necessaryWaitingPeriod
+
+inductive ReferralRepairKindByCanon1357 where
+  | scandal | harm
+  deriving DecidableEq, Repr
+
+structure ConfessionalReferralReviewByCanon1357 where
+  remissionTime : Instant
+  actualRemissionGrantedByCanon1357p1 : SubjectId → PhysicalPersonId → EventId → EventId → Instant → Prop
+  deadline : Instant
+  reviewedOneMonthDeadline : Instant → Instant → Prop
+  recipient : SubjectId
+  competentSuperiorForRecourse : SubjectId → PhysicalPersonId → EventId → Prop
+  priestWithRequisiteFaculty : SubjectId → PhysicalPersonId → EventId → Prop
+  recourseTime : Instant
+  directRecourse : PhysicalPersonId → EventId → EventId → SubjectId → Instant → Prop
+  recourseThroughConfessorWithoutName : PhysicalPersonId → EventId → EventId → SubjectId → SubjectId → Instant → Prop
+  confessorImposedRecourseAndObedienceUnderReincurrence : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  penitentAbidesByRecipientInstructions : PhysicalPersonId → EventId → EventId → SubjectId → Prop
+  confessorImposedAppropriatePenance : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  urgentRepairExtent : PhysicalPersonId → EventId → EventId → ReferralRepairKindByCanon1357 → Prop
+  confessorImposedRequiredExtentOfRepair : SubjectId → PhysicalPersonId → EventId → EventId → ReferralRepairKindByCanon1357 → Prop
+
 structure ConfessionalRemissionByCanon1357 where
-  censure : ConfessionalCensureByCanon1357
-  lataeSententiae : Bool
-  declared : Bool
-  can508And976ConditionsSatisfied : Bool
-  remainingInGraveSinUntilOrdinaryCanActWouldBeDifficult : Bool
-  remissionGranted : Bool
-  referralMadeWithinOneMonth : Bool
-  obeysCompetentAuthorityDirections : Bool
-  appropriatePenanceImposed : Bool
-  urgentScandalOrDamageNeedsRepair : Bool
-  scandalOrDamageRepaired : Bool
-  c976DangerHasCeased : Bool
-  c976CensureWasImposedDeclaredOrReserved : Bool
+  base : ConfessionalCensureCaseByCanon1357
+  referral : ConfessionalReferralReviewByCanon1357
+
+def ActualConfessionalRemissionByCanon1357 (c : ConfessionalRemissionByCanon1357) : Prop :=
+  c.referral.actualRemissionGrantedByCanon1357p1 c.base.confessor c.base.penitent c.base.censure
+    c.base.proposedRemission c.referral.remissionTime
+
+def QualifiedRecipientForConfessionalRecourse (penitent : PhysicalPersonId) (censure : EventId)
+    (review : ConfessionalReferralReviewByCanon1357) : Prop :=
+  review.competentSuperiorForRecourse review.recipient penitent censure ∨
+  review.priestWithRequisiteFaculty review.recipient penitent censure
+
+def QualifiedRecourseRecipientByCanon1357p2 (c : ConfessionalRemissionByCanon1357) : Prop :=
+  QualifiedRecipientForConfessionalRecourse c.base.penitent c.base.censure c.referral
+
+def AnonymousConfessorRecourseByCanon1357p2 (c : ConfessionalRemissionByCanon1357) : Prop :=
+  c.referral.recourseThroughConfessorWithoutName c.base.penitent c.base.censure c.base.proposedRemission
+    c.base.confessor c.referral.recipient c.referral.recourseTime
+
+def TimelyIdentifiedConfessionalRecourse (penitent : PhysicalPersonId) (censure remission : EventId)
+    (confessor : SubjectId) (start : Instant) (review : ConfessionalReferralReviewByCanon1357) : Prop :=
+  review.reviewedOneMonthDeadline start review.deadline ∧
+  start.tick ≤ review.recourseTime.tick ∧
+  review.recourseTime.tick ≤ review.deadline.tick ∧
+  QualifiedRecipientForConfessionalRecourse penitent censure review ∧
+  (review.directRecourse penitent censure remission review.recipient review.recourseTime ∨
+    review.recourseThroughConfessorWithoutName penitent censure remission confessor review.recipient review.recourseTime)
+
+def TimelyRecourseByCanon1357p2 (c : ConfessionalRemissionByCanon1357) : Prop :=
+  TimelyIdentifiedConfessionalRecourse c.base.penitent c.base.censure c.base.proposedRemission
+    c.base.confessor c.referral.remissionTime c.referral
+
+def ReferralRepairRequiredByCanon1357p2 (c : ConfessionalRemissionByCanon1357)
+    (kind : ReferralRepairKindByCanon1357) : Prop :=
+  c.referral.urgentRepairExtent c.base.penitent c.base.censure c.base.proposedRemission kind
 
 def RemissionPermittedInConfessionByCanon1357p1 (c : ConfessionalRemissionByCanon1357) : Prop :=
-  (c.censure = .excommunication \/ c.censure = .interdict) /\
-    c.lataeSententiae = true /\ c.declared = false /\
-    c.can508And976ConditionsSatisfied = true /\
-    c.remainingInGraveSinUntilOrdinaryCanActWouldBeDifficult = true
+  (c.base.censureKind c.base.censure = .excommunication ∨ c.base.censureKind c.base.censure = .interdict) ∧
+  c.base.penaltyMode c.base.censure = .lataeSententiae ∧
+  c.base.censureAttachmentStage c.base.penitent c.base.censure = .incurredUndeclared ∧
+  c.base.qualifiedActingConfessor c.base.confessor c.base.penitent c.base.confession ∧
+  c.base.remissionInInternalSacramentalForum c.base.confessor c.base.penitent c.base.confession
+    c.base.censure c.base.proposedRemission ∧
+  ConfessionalRemissionHardshipByCanon1357p1 c.base
 
 theorem canon1357p1_undeclared_excommunication_with_faculty_and_hardship_permits_remission
     (c : ConfessionalRemissionByCanon1357)
-    (kind : c.censure = .excommunication)
-    (automatic : c.lataeSententiae = true)
-    (undeclared : c.declared = false)
-    (faculties : c.can508And976ConditionsSatisfied = true)
-    (hardship : c.remainingInGraveSinUntilOrdinaryCanActWouldBeDifficult = true) :
+    (kind : c.base.censureKind c.base.censure = .excommunication)
+    (automatic : c.base.penaltyMode c.base.censure = .lataeSententiae)
+    (undeclared : c.base.censureAttachmentStage c.base.penitent c.base.censure = .incurredUndeclared)
+    (confessor : c.base.qualifiedActingConfessor c.base.confessor c.base.penitent c.base.confession)
+    (forum : c.base.remissionInInternalSacramentalForum c.base.confessor c.base.penitent c.base.confession
+      c.base.censure c.base.proposedRemission)
+    (hardship : ConfessionalRemissionHardshipByCanon1357p1 c.base) :
     RemissionPermittedInConfessionByCanon1357p1 c :=
-  ⟨Or.inl kind, automatic, undeclared, faculties, hardship⟩
+  ⟨Or.inl kind, automatic, undeclared, confessor, forum, hardship⟩
 
 theorem canon1357p1_undeclared_interdict_with_faculty_and_hardship_permits_remission
     (c : ConfessionalRemissionByCanon1357)
-    (kind : c.censure = .interdict)
-    (automatic : c.lataeSententiae = true)
-    (undeclared : c.declared = false)
-    (faculties : c.can508And976ConditionsSatisfied = true)
-    (hardship : c.remainingInGraveSinUntilOrdinaryCanActWouldBeDifficult = true) :
+    (kind : c.base.censureKind c.base.censure = .interdict)
+    (automatic : c.base.penaltyMode c.base.censure = .lataeSententiae)
+    (undeclared : c.base.censureAttachmentStage c.base.penitent c.base.censure = .incurredUndeclared)
+    (confessor : c.base.qualifiedActingConfessor c.base.confessor c.base.penitent c.base.confession)
+    (forum : c.base.remissionInInternalSacramentalForum c.base.confessor c.base.penitent c.base.confession
+      c.base.censure c.base.proposedRemission)
+    (hardship : ConfessionalRemissionHardshipByCanon1357p1 c.base) :
     RemissionPermittedInConfessionByCanon1357p1 c :=
-  ⟨Or.inr kind, automatic, undeclared, faculties, hardship⟩
+  ⟨Or.inr kind, automatic, undeclared, confessor, forum, hardship⟩
 
 theorem canon1357p1_suspension_has_no_confessional_exception_route
     (c : ConfessionalRemissionByCanon1357)
-    (kind : c.censure = .suspension) :
+    (kind : c.base.censureKind c.base.censure = .suspension) :
     ¬ RemissionPermittedInConfessionByCanon1357p1 c := by
   intro route
   rcases route.1 with excommunication | interdict
@@ -6359,73 +6930,149 @@ theorem canon1357p1_suspension_has_no_confessional_exception_route
   · cases kind.symm.trans interdict
 
 def ReferralBurdenByCanon1357p2 (c : ConfessionalRemissionByCanon1357) : Prop :=
-  c.remissionGranted = true /\ c.referralMadeWithinOneMonth = true /\
-    c.obeysCompetentAuthorityDirections = true /\ c.appropriatePenanceImposed = true /\
-    (c.urgentScandalOrDamageNeedsRepair = false \/ c.scandalOrDamageRepaired = true)
-
-def ReferralRequiredAfterCanon976DangerByCanon1357p3
-    (c : ConfessionalRemissionByCanon1357) : Prop :=
-  c.c976DangerHasCeased = true /\ c.c976CensureWasImposedDeclaredOrReserved = true /\
-    c.referralMadeWithinOneMonth = true
+  ActualConfessionalRemissionByCanon1357 c ∧ TimelyRecourseByCanon1357p2 c ∧
+  c.referral.confessorImposedRecourseAndObedienceUnderReincurrence c.base.confessor c.base.penitent
+    c.base.censure c.base.proposedRemission ∧
+  c.referral.penitentAbidesByRecipientInstructions c.base.penitent c.base.censure
+    c.base.proposedRemission c.referral.recipient ∧
+  c.referral.confessorImposedAppropriatePenance c.base.confessor c.base.penitent c.base.censure
+    c.base.proposedRemission ∧
+  (∀ kind, ReferralRepairRequiredByCanon1357p2 c kind →
+    c.referral.confessorImposedRequiredExtentOfRepair c.base.confessor c.base.penitent c.base.censure
+      c.base.proposedRemission kind)
 
 theorem canon1357p1_declared_censure_cannot_use_undeclared_confessional_remission_route
-    (c : ConfessionalRemissionByCanon1357) (declared : c.declared = true) :
+    (c : ConfessionalRemissionByCanon1357)
+    (declared : c.base.censureAttachmentStage c.base.penitent c.base.censure = .declared) :
     Not (RemissionPermittedInConfessionByCanon1357p1 c) := by
   intro remission
-  exact Bool.noConfusion (declared.symm.trans remission.2.2.1)
+  have wrong := declared.symm.trans remission.2.2.1
+  contradiction
 
 theorem canon1357p2_failure_to_refer_within_month_fails_referral_burden
     (c : ConfessionalRemissionByCanon1357)
-    (notReferred : c.referralMadeWithinOneMonth = false) :
-    Not (ReferralBurdenByCanon1357p2 c) := by
-  intro burden
-  exact Bool.noConfusion (notReferred.symm.trans burden.2.1)
+    (notReferred : ¬ TimelyRecourseByCanon1357p2 c) :
+    ¬ ReferralBurdenByCanon1357p2 c :=
+  fun burden => notReferred burden.2.1
+
+theorem canon1357p2_anonymous_recourse_via_confessor_is_permitted
+    (c : ConfessionalRemissionByCanon1357)
+    (deadline : c.referral.reviewedOneMonthDeadline c.referral.remissionTime c.referral.deadline)
+    (afterGrant : c.referral.remissionTime.tick ≤ c.referral.recourseTime.tick)
+    (timely : c.referral.recourseTime.tick ≤ c.referral.deadline.tick)
+    (recipient : QualifiedRecourseRecipientByCanon1357p2 c)
+    (anonymous : AnonymousConfessorRecourseByCanon1357p2 c) :
+    TimelyRecourseByCanon1357p2 c := ⟨deadline, afterGrant, timely, recipient, Or.inr anonymous⟩
 
 /-! C.1354 supplies additional bases of remission competence and requires
 strict interpretation when remission is reserved by the Apostolic See. -/
-structure GeneralRemissionCompetenceByCanon1354 where
-  canDispenseFromPenalLaw : Bool
-  canExemptFromPenalPrecept : Bool
-  specificallyEmpoweredToRemitByLawOrPrecept : Bool
-  otherwiseListedInCanon1355Or1356 : Bool
-  remissionReservedByApostolicSee : Bool
-  reservationInterpretedStrictly : Bool
+inductive PenalNormByCanon1354 where
+  | law (version : VersionId)
+  | precept (act : ActId)
+  deriving DecidableEq, Repr
 
-def RemissionCompetenceByCanon1354p1 (c : GeneralRemissionCompetenceByCanon1354) : Prop :=
-  c.canDispenseFromPenalLaw = true \/ c.canExemptFromPenalPrecept = true
+structure DispensationRemissionCaseByCanon1354p1 where
+  authority : SubjectId
+  offender : PhysicalPersonId
+  norm : PenalNormByCanon1354
+  associatedPenalty : EventId
+  normConstitutesOrThreatensPenalty : PenalNormByCanon1354 → EventId → Prop
+  canDispenseFromPenalLawForPerson : SubjectId → PhysicalPersonId → VersionId → Prop
+  canExemptFromPenalPreceptForPerson : SubjectId → PhysicalPersonId → ActId → Prop
 
-def RemissionCompetenceByCanon1354p2 (c : GeneralRemissionCompetenceByCanon1354) : Prop :=
-  c.specificallyEmpoweredToRemitByLawOrPrecept = true
+def DispensationOrExemptionPowerByCanon1354p1 (c : DispensationRemissionCaseByCanon1354p1) : Prop :=
+  match c.norm with
+  | .law version => c.canDispenseFromPenalLawForPerson c.authority c.offender version
+  | .precept act => c.canExemptFromPenalPreceptForPerson c.authority c.offender act
+
+/-- An additional basis of competence, for that norm's penalty. Separate
+reservation, applicable law, and individual conditions for remission remain
+subject to qualified review; no dispensing act is required for this basis. -/
+def RemissionCompetenceByCanon1354p1 (c : DispensationRemissionCaseByCanon1354p1) : Prop :=
+  c.normConstitutesOrThreatensPenalty c.norm c.associatedPenalty ∧ DispensationOrExemptionPowerByCanon1354p1 c
+
+structure PenalNormRemissionGrantByCanon1354p2 where
+  norm : PenalNormByCanon1354
+  penalty : EventId
+  normValidlyConstitutesPenalty : PenalNormByCanon1354 → EventId → Prop
+  proposedRemittingAuthority : SubjectId
+  subjectOfRemission : PhysicalPersonId
+  actualGrantForThisScope : PenalNormByCanon1354 → EventId → SubjectId → PhysicalPersonId → Prop
+
+/-- Constituting norm has capacity to include a remission grant. Actual
+inclusion and qualified individual scope are a separate competence basis. -/
+def MayGrantRemissionPowerByCanon1354p2 (c : PenalNormRemissionGrantByCanon1354p2) : Prop :=
+  c.normValidlyConstitutesPenalty c.norm c.penalty
+
+def RemissionCompetenceByCanon1354p2 (c : PenalNormRemissionGrantByCanon1354p2) : Prop :=
+  MayGrantRemissionPowerByCanon1354p2 c ∧
+  c.actualGrantForThisScope c.norm c.penalty c.proposedRemittingAuthority c.subjectOfRemission
+
+theorem canon1354p2_2021_constituting_norm_can_grant_remission_power
+    (c : PenalNormRemissionGrantByCanon1354p2)
+    (constituting : c.normValidlyConstitutesPenalty c.norm c.penalty) :
+    MayGrantRemissionPowerByCanon1354p2 c := constituting
+
+theorem canon1354p2_2021_actual_grant_establishes_additional_competence
+    (c : PenalNormRemissionGrantByCanon1354p2) (constituting : MayGrantRemissionPowerByCanon1354p2 c)
+    (grant : c.actualGrantForThisScope c.norm c.penalty c.proposedRemittingAuthority c.subjectOfRemission) :
+    RemissionCompetenceByCanon1354p2 c := ⟨constituting, grant⟩
 
 theorem canon1354p2_without_specific_law_or_precept_empowerment_no_competence
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (notEmpowered : c.specificallyEmpoweredToRemitByLawOrPrecept = false) :
-    Not (RemissionCompetenceByCanon1354p2 c) := by
-  intro competence
-  exact Bool.noConfusion (notEmpowered.symm.trans competence)
+    (c : PenalNormRemissionGrantByCanon1354p2)
+    (notEmpowered : ¬ c.actualGrantForThisScope c.norm c.penalty c.proposedRemittingAuthority c.subjectOfRemission) :
+    ¬ RemissionCompetenceByCanon1354p2 c := fun competence => notEmpowered competence.2
 
-def ReservationRespectedByCanon1354p3 (c : GeneralRemissionCompetenceByCanon1354) : Prop :=
-  c.remissionReservedByApostolicSee = false \/ c.reservationInterpretedStrictly = true
+inductive ReservedRemissionRecipientByCanon1354p3 where
+  | apostolicSee
+  | otherAuthority (authority : SubjectId)
+  deriving DecidableEq, Repr
+
+structure ApostolicRemissionReservationByCanon1354p3 where
+  reservation : ActId
+  penalty : EventId
+  recipient : ReservedRemissionRecipientByCanon1354p3
+  actualApostolicSeeReservation : ActId → EventId → ReservedRemissionRecipientByCanon1354p3 → Prop
+  strictlyInterpretedScope : PhysicalPersonId → SubjectId → Prop
+  proposedInterpretationScope : PhysicalPersonId → SubjectId → Prop
+  qualifiedStrictInterpretationReviewed : Prop
+
+def StrictReservationInterpretationDutyByCanon1354p3 (c : ApostolicRemissionReservationByCanon1354p3) : Prop :=
+  c.actualApostolicSeeReservation c.reservation c.penalty c.recipient
+
+/-- Strict scope itself is a supplied canonical interpretation; this local
+screen checks the proposed interpretation against it for the actual
+reservation and does not decide who may effect a particular remission. -/
+def ReservationRespectedByCanon1354p3 (c : ApostolicRemissionReservationByCanon1354p3) : Prop :=
+  StrictReservationInterpretationDutyByCanon1354p3 c ∧ c.qualifiedStrictInterpretationReviewed ∧
+  ∀ person authority, c.proposedInterpretationScope person authority ↔ c.strictlyInterpretedScope person authority
+
+theorem canon1354p1_2021_same_norm_dispensation_or_exemption_establishes_competence
+    (c : DispensationRemissionCaseByCanon1354p1)
+    (samePenalty : c.normConstitutesOrThreatensPenalty c.norm c.associatedPenalty)
+    (power : DispensationOrExemptionPowerByCanon1354p1 c) :
+    RemissionCompetenceByCanon1354p1 c := ⟨samePenalty, power⟩
 
 theorem canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (cannotDispense : c.canDispenseFromPenalLaw = false)
-    (cannotExempt : c.canExemptFromPenalPrecept = false)
-    (notIn1355or1356 : c.otherwiseListedInCanon1355Or1356 = false) :
-    Not (RemissionCompetenceByCanon1354p1 c) := by
-  intro competence
-  rcases competence with law | precept
-  · exact Bool.noConfusion (cannotDispense.symm.trans law)
-  · exact Bool.noConfusion (cannotExempt.symm.trans precept)
+    (c : DispensationRemissionCaseByCanon1354p1) (noPower : ¬ DispensationOrExemptionPowerByCanon1354p1 c) :
+    ¬ RemissionCompetenceByCanon1354p1 c := fun h => noPower h.2
 
 theorem canon1354p3_reservation_must_be_interpreted_strictly
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (reserved : c.remissionReservedByApostolicSee = true)
-    (respected : ReservationRespectedByCanon1354p3 c) :
-    c.reservationInterpretedStrictly = true := by
-  rcases respected with notReserved | strict
-  · exact False.elim (Bool.noConfusion (reserved.symm.trans notReserved))
-  · exact strict
+    (c : ApostolicRemissionReservationByCanon1354p3)
+    (reserved : c.actualApostolicSeeReservation c.reservation c.penalty c.recipient) :
+    StrictReservationInterpretationDutyByCanon1354p3 c := reserved
+
+theorem canon1354p3_2021_qualified_strict_scope_respects_reservation
+    (c : ApostolicRemissionReservationByCanon1354p3) (duty : StrictReservationInterpretationDutyByCanon1354p3 c)
+    (reviewed : c.qualifiedStrictInterpretationReviewed)
+    (matchingScope : ∀ p a, c.proposedInterpretationScope p a ↔ c.strictlyInterpretedScope p a) :
+    ReservationRespectedByCanon1354p3 c := ⟨duty, reviewed, matchingScope⟩
+
+theorem canon1354p3_no_extra_case_under_respected_strict_interpretation
+    (c : ApostolicRemissionReservationByCanon1354p3) (respected : ReservationRespectedByCanon1354p3 c)
+    (person : PhysicalPersonId) (authority : SubjectId)
+    (included : c.proposedInterpretationScope person authority) :
+    c.strictlyInterpretedScope person authority := (respected.2.2 person authority).mp included
 
 /-! C.1338 excludes certain effects from the available penal form: deprivation
 of the power of orders and academic degrees, and nullity as a consequence of
@@ -7376,50 +8023,140 @@ theorem canon1342p3_contrary_established_rule_does_not_transfer
 
 /-! C.1351: a penalty's continuing force is separate from whether the law,
 precept, or authority that constituted or declared it remains in office. -/
+inductive AuthorityRoleByCanon1351 where
+  | constituted | imposed | declared
+  deriving DecidableEq, Repr
+
+inductive ExpressExceptionReviewByCanon1351 where
+  | noneApplicable | applicable | unreviewed
+  deriving DecidableEq, Repr
+
 structure ContinuingPenaltyByCanon1351 where
-  penaltyImposedOrDeclared : Bool
-  authorityRightHasEnded : Bool
-  lawExpresslyProvidesOtherwise : Bool
+  offender : PhysicalPersonId
+  penalty : EventId
+  penaltyActuallyAttachedToOffender : PhysicalPersonId → EventId → Prop
+  noIndependentTerminationOfPenaltyReviewed : PhysicalPersonId → EventId → Prop
+  expressExceptionReview : PhysicalPersonId → EventId → TerritoryId → ExpressExceptionReviewByCanon1351
+  authorityPerformedRoleForPenalty : PhysicalPersonId → AuthorityRoleByCanon1351 → EventId → Prop
+  authorityRightHasEnded : PhysicalPersonId → Prop
+
+/-- The underlying attachment and legal cessation review are actual supplied
+facts. Personal continuity under this clause is independent of a location or
+of an authority's continuing right and does not decide other suspensions. -/
+def PersonalPenaltyContinuityGroundByCanon1351 (c : ContinuingPenaltyByCanon1351) : Prop :=
+  c.penaltyActuallyAttachedToOffender c.offender c.penalty ∧
+  c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty
+
+def PenaltyBindsAtLocationByCanon1351 (c : ContinuingPenaltyByCanon1351) (location : TerritoryId) : Prop :=
+  PersonalPenaltyContinuityGroundByCanon1351 c ∧
+  c.expressExceptionReview c.offender c.penalty location = .noneApplicable
 
 def PenaltyContinuesByCanon1351 (c : ContinuingPenaltyByCanon1351) : Prop :=
-  c.penaltyImposedOrDeclared = true /\ c.lawExpresslyProvidesOtherwise = false
+  ∀ location, PenaltyBindsAtLocationByCanon1351 c location
 
 theorem canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise
     (c : ContinuingPenaltyByCanon1351)
-    (penalty : c.penaltyImposedOrDeclared = true)
-    (noException : c.lawExpresslyProvidesOtherwise = false) :
-    PenaltyContinuesByCanon1351 c := ⟨penalty, noException⟩
+    (attached : c.penaltyActuallyAttachedToOffender c.offender c.penalty)
+    (notTerminated : c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty)
+    (noException : ∀ location, c.expressExceptionReview c.offender c.penalty location = .noneApplicable) :
+    PenaltyContinuesByCanon1351 c := fun location => ⟨⟨attached, notTerminated⟩, noException location⟩
+
+def RevisedAuthorityRightEndedForPenaltyByCanon1351
+    (c : ContinuingPenaltyByCanon1351) (authority : PhysicalPersonId) (role : AuthorityRoleByCanon1351) : Prop :=
+  c.authorityPerformedRoleForPenalty authority role c.penalty ∧ c.authorityRightHasEnded authority
+
+theorem canon1351_2021_declaring_authority_right_ceasing_does_not_end_penalty
+    (c : ContinuingPenaltyByCanon1351) (authority : PhysicalPersonId)
+    (_ended : RevisedAuthorityRightEndedForPenaltyByCanon1351 c authority .declared)
+    (attached : c.penaltyActuallyAttachedToOffender c.offender c.penalty)
+    (notTerminated : c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty)
+    (noException : ∀ location, c.expressExceptionReview c.offender c.penalty location = .noneApplicable) :
+    PenaltyContinuesByCanon1351 c :=
+  canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise c attached notTerminated noException
+
+theorem canon1351_2021_penalty_binds_at_place_without_applicable_exception
+    (c : ContinuingPenaltyByCanon1351) (location : TerritoryId)
+    (attached : c.penaltyActuallyAttachedToOffender c.offender c.penalty)
+    (notTerminated : c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty)
+    (noException : c.expressExceptionReview c.offender c.penalty location = .noneApplicable) :
+    PenaltyBindsAtLocationByCanon1351 c location := ⟨⟨attached, notTerminated⟩, noException⟩
 
 theorem canon1351_express_legal_exception_blocks_continuity_rule
-    (c : ContinuingPenaltyByCanon1351)
-    (exception : c.lawExpresslyProvidesOtherwise = true) :
-    Not (PenaltyContinuesByCanon1351 c) := by
+    (c : ContinuingPenaltyByCanon1351) (location : TerritoryId)
+    (exception : c.expressExceptionReview c.offender c.penalty location = .applicable) :
+    ¬ PenaltyBindsAtLocationByCanon1351 c location := by
   intro continuing
-  exact Bool.noConfusion (exception.symm.trans continuing.2)
+  have incompatible : ExpressExceptionReviewByCanon1351.applicable = .noneApplicable :=
+    exception.symm.trans continuing.2
+  contradiction
 
 /-! C.1353: appeal or recourse against a judicial sentence or decree
 imposing or declaring a penalty has suspensive effect. -/
-structure PenalAppealByCanon1353 where
-  judicialSentenceOrDecree : Bool
-  imposesOrDeclaresPenalty : Bool
-  appealOrRecourseFiled : Bool
+inductive PenalDecisionKindByCanon1353 where
+  | judicialSentence | penalAdministrativeDecree | otherDecision
+  deriving DecidableEq, Repr
 
-def ExecutionSuspendedByCanon1353 (c : PenalAppealByCanon1353) : Prop :=
-  c.judicialSentenceOrDecree = true /\ c.imposesOrDeclaresPenalty = true /\
-    c.appealOrRecourseFiled = true
+inductive PenalDecisionActionByCanon1353 where
+  | imposition | declaration | otherAction
+  deriving DecidableEq, Repr
+
+inductive PenalChallengeKindByCanon1353 where
+  | judicialAppeal | hierarchicalRecourse
+  deriving DecidableEq, Repr
+
+structure PenalChallengeByCanon1353 where
+  challengeIdentity : EventId
+  contestedDecision : EventId
+  kind : PenalChallengeKindByCanon1353
+  coveredPenalty : EventId → Prop
+  qualifiedActualChallengeFiled : Prop
+  filedAt : Instant
+  definitivelyResolvedAt : Option Instant
+
+structure PenalAppealByCanon1353 where
+  decision : EventId
+  offender : PhysicalPersonId
+  penalty : EventId
+  decisionKind : PenalDecisionKindByCanon1353
+  decisionAction : PenalDecisionActionByCanon1353
+  actualDecisionActsOnPenaltyForOffender : EventId → PhysicalPersonId → EventId → Prop
+  challenge : Option PenalChallengeByCanon1353
+
+def MatchingPenalChallengeRouteByCanon1353
+    (decision : PenalDecisionKindByCanon1353) (challenge : PenalChallengeKindByCanon1353) : Prop :=
+  (decision = .judicialSentence ∧ challenge = .judicialAppeal) ∨
+  (decision = .penalAdministrativeDecree ∧ challenge = .hierarchicalRecourse)
+
+def ActivePenalChallengeByCanon1353 (c : PenalAppealByCanon1353) (ch : PenalChallengeByCanon1353)
+    (atTime : Instant) : Prop :=
+  ch.contestedDecision = c.decision ∧ ch.coveredPenalty c.penalty ∧
+  MatchingPenalChallengeRouteByCanon1353 c.decisionKind ch.kind ∧ ch.qualifiedActualChallengeFiled ∧
+  ch.filedAt.tick ≤ atTime.tick ∧ ∀ resolvedAt, ch.definitivelyResolvedAt = some resolvedAt → atTime.tick < resolvedAt.tick
+
+/-- Suspensive effect of the challenged penalty-imposing or -declaring decision;
+this does not itself remove an independently incurred automatic penalty or a
+separate provisional measure. Procedural admissibility is supplied. -/
+def PenalDecisionSuspensiveEffectByCanon1353 (c : PenalAppealByCanon1353) (atTime : Instant) : Prop :=
+  c.actualDecisionActsOnPenaltyForOffender c.decision c.offender c.penalty ∧
+  (c.decisionAction = .imposition ∨ c.decisionAction = .declaration) ∧
+  ∃ ch, c.challenge = some ch ∧ ActivePenalChallengeByCanon1353 c ch atTime
+
+abbrev ExecutionSuspendedByCanon1353 := PenalDecisionSuspensiveEffectByCanon1353
 
 theorem canon1353_filed_appeal_or_recourse_suspends_execution
-    (c : PenalAppealByCanon1353)
-    (decision : c.judicialSentenceOrDecree = true)
-    (penalty : c.imposesOrDeclaresPenalty = true)
-    (appeal : c.appealOrRecourseFiled = true) :
-    ExecutionSuspendedByCanon1353 c := ⟨decision, penalty, appeal⟩
+    (c : PenalAppealByCanon1353) (atTime : Instant) (ch : PenalChallengeByCanon1353)
+    (decision : c.actualDecisionActsOnPenaltyForOffender c.decision c.offender c.penalty)
+    (penalty : c.decisionAction = .imposition ∨ c.decisionAction = .declaration)
+    (challenge : c.challenge = some ch) (active : ActivePenalChallengeByCanon1353 c ch atTime) :
+    PenalDecisionSuspensiveEffectByCanon1353 c atTime := ⟨decision, penalty, ch, challenge, active⟩
 
 theorem canon1353_no_appeal_means_no_suspensive_effect_under_this_rule
-    (c : PenalAppealByCanon1353) (noAppeal : c.appealOrRecourseFiled = false) :
-    Not (ExecutionSuspendedByCanon1353 c) := by
+    (c : PenalAppealByCanon1353) (atTime : Instant) (noAppeal : c.challenge = none) :
+    ¬ PenalDecisionSuspensiveEffectByCanon1353 c atTime := by
   intro suspended
-  exact Bool.noConfusion (noAppeal.symm.trans suspended.2.2)
+  obtain ⟨_, filed, _⟩ := suspended.2.2
+  rw [noAppeal] at filed
+  contradiction
 
 /-! C.1333 limits suspension to specified powers, rights, or duties; loss of
 validity for governance acts requires the additional legislative/decretal
@@ -10483,30 +11220,39 @@ structure RemunerationDeprivationByCanon1336p4i5 where
   extent : RemunerationDeprivationExtentByCanon1336p4i5
   followsGuidelinesEstablishedByEpiscopalConference : Bool
   affectedOffenderIsCleric : Prop
-  /-- The remuneration deprivation is not dismissal. For a cleric, the
-  safeguards of c.1350 §1 must therefore be observed for this same proposed
-  penalty. Preservation may be from other provision, not this remuneration. -/
-  necessaryMeansForDecentSustenancePreserved : Prop
+  affectedOffender : PhysicalPersonId
+  proposedPenalty : EventId
+  sustenanceReview : ClericalSustenanceCaseByCanon1350p1
+
+/-- Review the very same offender and candidate under c.1350 §1. Remuneration
+may be replaced by other means of sustaining him, but an unrelated penalty
+review cannot establish the required protection. -/
+def RemunerationSustenanceSafeguardByCanon1336p4i5
+    (c : RemunerationDeprivationByCanon1336p4i5) : Prop :=
+  c.sustenanceReview.subject = c.affectedOffender ∧
+  c.sustenanceReview.penaltyIdentity = c.proposedPenalty ∧
+  c.sustenanceReview.penaltyKind = .otherThanDismissal ∧
+  ClericalSustenanceSafeguardSatisfiedByCanon1350p1 c.sustenanceReview
 
 def RemunerationDeprivationCatalogueGateByCanon1336p4i5
     (c : RemunerationDeprivationByCanon1336p4i5) : Prop :=
   c.remunerationHeldByOffender = true ∧ c.remunerationIsEcclesiastical = true ∧
     c.followsGuidelinesEstablishedByEpiscopalConference = true ∧
-    (c.affectedOffenderIsCleric → c.necessaryMeansForDecentSustenancePreserved)
+    (c.affectedOffenderIsCleric → RemunerationSustenanceSafeguardByCanon1336p4i5 c)
 
 theorem canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support
     (c : RemunerationDeprivationByCanon1336p4i5)
     (held : c.remunerationHeldByOffender = true)
     (ecclesiastical : c.remunerationIsEcclesiastical = true)
     (guidelines : c.followsGuidelinesEstablishedByEpiscopalConference = true)
-    (preserves : c.affectedOffenderIsCleric → c.necessaryMeansForDecentSustenancePreserved) :
+    (preserves : c.affectedOffenderIsCleric → RemunerationSustenanceSafeguardByCanon1336p4i5 c) :
     RemunerationDeprivationCatalogueGateByCanon1336p4i5 c :=
   ⟨held, ecclesiastical, guidelines, preserves⟩
 
 theorem canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate
     (c : RemunerationDeprivationByCanon1336p4i5)
     (cleric : c.affectedOffenderIsCleric)
-    (notPreserved : ¬ c.necessaryMeansForDecentSustenancePreserved) :
+    (notPreserved : ¬ RemunerationSustenanceSafeguardByCanon1336p4i5 c) :
     ¬ RemunerationDeprivationCatalogueGateByCanon1336p4i5 c :=
   fun allowed => notPreserved (allowed.2.2.2 cleric)
 
@@ -11543,127 +12289,99 @@ theorem canon1347p2_2021_repentance_and_repair_or_serious_promise_establish_depa
       c.seriouslyPromisedAdequateRepairOfHarmAndScandal c.offender c.delict) :
     ContumacyDepartedByCanon1347p2 c := ⟨repentance, repair⟩
 
-structure OriginalIndeterminateSelectionByCanon1349 where
-  penaltyIndeterminate : Bool
-  lawProvidesOtherwise : Bool
-  selectedGraverPenaltyEspeciallyCensure : Bool
-  gravityWhollyRequiresGraverPenalty : Bool
-  selectedPerpetualPenalty : Bool
-
-def OriginalSelectionPermittedByCanon1349
-    (c : OriginalIndeterminateSelectionByCanon1349) : Prop :=
-  c.penaltyIndeterminate = false ∨ c.lawProvidesOtherwise = true ∨
-    (c.selectedPerpetualPenalty = false ∧
-      (c.selectedGraverPenaltyEspeciallyCensure = false ∨
-        c.gravityWhollyRequiresGraverPenalty = true))
-
-theorem canon1349_1983_perpetual_penalty_never_selected_on_this_route
-    (c : OriginalIndeterminateSelectionByCanon1349)
-    (indeterminate : c.penaltyIndeterminate = true)
-    (noOtherLaw : c.lawProvidesOtherwise = false)
-    (perpetual : c.selectedPerpetualPenalty = true) :
-    ¬ OriginalSelectionPermittedByCanon1349 c := by
-  intro selected
-  rcases selected with notIndeterminate | otherLaw | restricted
-  · exact Bool.noConfusion (indeterminate.symm.trans notIndeterminate)
-  · exact Bool.noConfusion (noOtherLaw.symm.trans otherLaw)
-  · exact Bool.noConfusion (perpetual.symm.trans restricted.1)
-
-theorem canon1349_1983_graver_indeterminate_penalty_needs_whole_gravity
-    (c : OriginalIndeterminateSelectionByCanon1349)
-    (indeterminate : c.penaltyIndeterminate = true)
-    (noOtherLaw : c.lawProvidesOtherwise = false)
-    (graver : c.selectedGraverPenaltyEspeciallyCensure = true)
-    (selected : OriginalSelectionPermittedByCanon1349 c) :
-    c.gravityWhollyRequiresGraverPenalty = true := by
-  rcases selected with notIndeterminate | otherLaw | restricted
-  · exact False.elim (Bool.noConfusion (indeterminate.symm.trans notIndeterminate))
-  · exact False.elim (Bool.noConfusion (noOtherLaw.symm.trans otherLaw))
-  · rcases restricted.2 with notGraver | gravity
-    · exact False.elim (Bool.noConfusion (graver.symm.trans notGraver))
-    · exact gravity
-
 theorem canon1350p1_1983_nondismissal_penalty_protects_clerical_sustenance
-    (c : ClericalSupportCaseByCanon1350)
-    (notDismissal : c.penalty ≠ .dismissalFromClericalState)
-    (needs : c.clericNeedsWhatIsNecessaryForDecentSustenance = true) :
-    ClericalSustenanceMustBeProtectedByCanon1350p1 c := ⟨notDismissal, needs⟩
-
-theorem canon1350p2_1983_needy_dismissed_cleric_has_distinct_provision_route
-    (c : ClericalSupportCaseByCanon1350)
-    (dismissed : c.penalty = .dismissalFromClericalState)
-    (need : c.dismissedClericTrulyNeedsAssistance = true)
-    (possible : c.ordinaryCanProvideAsWellAsPossible = true) :
-    OrdinaryMustProvideForDismissedClericByCanon1350p2 c := ⟨dismissed, need, possible⟩
-
-inductive OriginalCareDutyByCanon1350p2
-    (c : ClericalSupportCaseByCanon1350) : Prop where
-  | needyDismissed : c.penalty = .dismissalFromClericalState →
-      c.dismissedClericTrulyNeedsAssistance = true → OriginalCareDutyByCanon1350p2 c
+    (c : ClericalSustenanceCaseByCanon1350p1)
+    (cleric : c.subjectIsClericAtImposition) (imposition : c.proposedPenaltyIsToBeImposed)
+    (notDismissal : c.penaltyKind ≠ .dismissalFromClericalState) :
+    ClericalSustenanceMustBeProtectedByCanon1350p1 c := ⟨cleric, imposition, notDismissal⟩
 
 theorem canon1350p2_1983_need_creates_care_duty_without_assuming_provision
-    (c : ClericalSupportCaseByCanon1350)
-    (dismissed : c.penalty = .dismissalFromClericalState)
-    (need : c.dismissedClericTrulyNeedsAssistance = true) :
-    OriginalCareDutyByCanon1350p2 c := .needyDismissed dismissed need
+    (c : DismissalCareCaseByCanon1350p2)
+    (dismissed : c.actuallyDismissedFromClericalStateByPenalty c.dismissedPerson c.dismissalPenalty)
+    (need : c.trulyInNeedBecauseOfPenalty c.dismissedPerson c.dismissalPenalty)
+    (ordinary : c.competentOrdinaryForDismissedPerson c.respondingOrdinary c.dismissedPerson) :
+    OriginalCareDutyByCanon1350p2 c := ⟨dismissed, need, ordinary⟩
 
-structure OriginalContinuingPenaltyByCanon1351 where
-  penaltyInForce : Bool
-  authorityRightHasEnded : Bool
-  expressException : Bool
+theorem canon1350p2_1983_best_possible_care_proposal_meets_local_screen
+    (c : DismissalCareProposalByCanon1350p2) (duty : OriginalCareDutyByCanon1350p2 c.care)
+    (feasible : OriginalFeasibleCareMethodByCanon1350p2 c c.proposedMethod)
+    (best : ∀ other, OriginalFeasibleCareMethodByCanon1350p2 c other →
+      ¬ c.betterCareForPersonThan other c.proposedMethod) :
+    OriginalBestPossibleCareScreenByCanon1350p2 c := ⟨duty, feasible, best⟩
 
-def OriginalPenaltyStillBindsByCanon1351
-    (c : OriginalContinuingPenaltyByCanon1351) : Prop :=
-  c.penaltyInForce = true ∧ c.expressException = false
+abbrev OriginalContinuingPenaltyByCanon1351 := ContinuingPenaltyByCanon1351
+
+abbrev OriginalPenaltyStillBindsByCanon1351 := PenaltyContinuesByCanon1351
+
+def OriginalAuthorityRightEndedForPenaltyByCanon1351
+    (c : ContinuingPenaltyByCanon1351) (authority : PhysicalPersonId) (role : AuthorityRoleByCanon1351) : Prop :=
+  (role = .constituted ∨ role = .imposed) ∧
+    c.authorityPerformedRoleForPenalty authority role c.penalty ∧ c.authorityRightHasEnded authority
 
 theorem canon1351_1983_penalty_binds_everywhere_after_authority_ceases
     (c : OriginalContinuingPenaltyByCanon1351)
-    (penalty : c.penaltyInForce = true)
-    (_ended : c.authorityRightHasEnded = true)
-    (noException : c.expressException = false) :
-    OriginalPenaltyStillBindsByCanon1351 c := ⟨penalty, noException⟩
+    (attached : c.penaltyActuallyAttachedToOffender c.offender c.penalty)
+    (notTerminated : c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty)
+    (noException : ∀ location, c.expressExceptionReview c.offender c.penalty location = .noneApplicable) :
+    OriginalPenaltyStillBindsByCanon1351 c :=
+  canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise c attached notTerminated noException
 
 theorem canon1351_1983_authoritys_right_ending_does_not_end_penalty
-    (c : ContinuingPenaltyByCanon1351)
-    (penalty : c.penaltyImposedOrDeclared = true)
-    (authorityEnded : c.authorityRightHasEnded = true)
-    (noException : c.lawExpresslyProvidesOtherwise = false) :
-    PenaltyContinuesByCanon1351 c := ⟨penalty, noException⟩
+    (c : OriginalContinuingPenaltyByCanon1351) (authority : PhysicalPersonId) (role : AuthorityRoleByCanon1351)
+    (_ended : OriginalAuthorityRightEndedForPenaltyByCanon1351 c authority role)
+    (attached : c.penaltyActuallyAttachedToOffender c.offender c.penalty)
+    (notTerminated : c.noIndependentTerminationOfPenaltyReviewed c.offender c.penalty)
+    (noException : ∀ location, c.expressExceptionReview c.offender c.penalty location = .noneApplicable) :
+    OriginalPenaltyStillBindsByCanon1351 c :=
+  canon1351_1983_penalty_binds_everywhere_after_authority_ceases c attached notTerminated noException
 
 theorem canon1352p1_1983_danger_of_death_suspends_sacrament_prohibition
-    (c : PenaltyObservanceByCanon1352)
-    (prohibition : c.sacramentOrSacramentalProhibited)
-    (danger : c.offenderInDangerOfDeath) :
-    SuspensionByDangerOfDeathByCanon1352p1 c := ⟨prohibition, danger⟩
+    (c : SacramentalReceptionProhibitionCaseByCanon1352p1) (atTime : Instant)
+    (prohibition : c.underlyingPenaltyProhibitsActAt c.offender c.penalty c.prohibitedAct atTime)
+    (reception : c.actKind = .receiveSacrament ∨ c.actKind = .receiveSacramental)
+    (danger : c.offenderInDangerOfDeathAt c.offender atTime) :
+    SuspensionByDangerOfDeathByCanon1352p1 c atTime := ⟨prohibition, reception, danger⟩
 
 theorem canon1352p2_1983_undeclared_nonnotorious_penalty_suspends_only_for_risk
-    (c : PenaltyObservanceByCanon1352)
-    (automatic : c.lataeSententiae) (undeclared : ¬ c.declared)
-    (nonnotorious : ¬ c.notoriousLocally)
-    (risk : c.observanceRisksGraveScandalOrInfamy)
-    (cannotObserve : c.cannotObserveWithoutThatRisk) :
-    ObservanceDutySuspendedByCanon1352p2 c :=
-  ⟨automatic, undeclared, nonnotorious, risk, cannotObserve⟩
+    (c : PenaltyObservanceByCanon1352) (component : ActId)
+    (review : UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2 c)
+    (underlying : c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt)
+    (risk : c.cannotObserveComponentWithoutGraveScandal c.offender c.penalty component c.currentPlace c.assessedAt ∨
+      c.cannotObserveComponentWithoutInfamy c.offender c.penalty component c.currentPlace c.assessedAt) :
+    ObservanceDutySuspendedByCanon1352p2 c component := ⟨review, underlying, risk⟩
+
+theorem canon1352p2_1983_whole_suspension_requires_every_component
+    (c : PenaltyObservanceByCanon1352) (h : WholeObservanceDutySuspendedByCanon1352p2 c)
+    (component : ActId) (underlying : c.underlyingObservanceComponent c.offender c.penalty component c.assessedAt) :
+    ObservanceDutySuspendedByCanon1352p2 c component := h.2 component underlying
 
 theorem canon1354p1_1983_dispensation_or_exemption_is_additional_remission_power
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (power : c.canDispenseFromPenalLaw = true ∨
-      c.canExemptFromPenalPrecept = true) :
-    RemissionCompetenceByCanon1354p1 c := power
+    (c : DispensationRemissionCaseByCanon1354p1)
+    (samePenalty : c.normConstitutesOrThreatensPenalty c.norm c.associatedPenalty)
+    (power : DispensationOrExemptionPowerByCanon1354p1 c) :
+    RemissionCompetenceByCanon1354p1 c := ⟨samePenalty, power⟩
 
 theorem canon1354p2_1983_law_or_precept_can_grant_other_remission_power
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (grant : c.specificallyEmpoweredToRemitByLawOrPrecept = true) :
-    RemissionCompetenceByCanon1354p2 c := grant
+    (c : PenalNormRemissionGrantByCanon1354p2)
+    (constituting : c.normValidlyConstitutesPenalty c.norm c.penalty) :
+    MayGrantRemissionPowerByCanon1354p2 c := constituting
+
+theorem canon1354p2_1983_actual_grant_establishes_additional_competence
+    (c : PenalNormRemissionGrantByCanon1354p2) (constituting : MayGrantRemissionPowerByCanon1354p2 c)
+    (grant : c.actualGrantForThisScope c.norm c.penalty c.proposedRemittingAuthority c.subjectOfRemission) :
+    RemissionCompetenceByCanon1354p2 c := ⟨constituting, grant⟩
 
 theorem canon1354p3_1983_reserved_remission_requires_strict_interpretation
-    (c : GeneralRemissionCompetenceByCanon1354)
-    (reserved : c.remissionReservedByApostolicSee = true)
-    (respected : ReservationRespectedByCanon1354p3 c) :
-    c.reservationInterpretedStrictly = true := by
-  rcases respected with notReserved | strict
-  · exact False.elim (Bool.noConfusion (reserved.symm.trans notReserved))
-  · exact strict
+    (c : ApostolicRemissionReservationByCanon1354p3)
+    (reserved : c.actualApostolicSeeReservation c.reservation c.penalty c.recipient) :
+    StrictReservationInterpretationDutyByCanon1354p3 c := reserved
+
+theorem canon1354p3_1983_qualified_matching_strict_scope_respects_reservation
+    (c : ApostolicRemissionReservationByCanon1354p3) (duty : StrictReservationInterpretationDutyByCanon1354p3 c)
+    (reviewed : c.qualifiedStrictInterpretationReviewed)
+    (matchingScope : ∀ p a, c.proposedInterpretationScope p a ↔ c.strictlyInterpretedScope p a) :
+    ReservationRespectedByCanon1354p3 c := ⟨duty, reviewed, matchingScope⟩
+
 
 /-! The original c.1355 §1 n.2 requires presence in the local Ordinary's
 place. Its §2 also allows an offense-site connection for an undeclared
@@ -11673,112 +12391,73 @@ inductive OriginalLawRemissionRoleByCanon1355 where
   | territoryOrOffenseOrdinary | bishopInConfession
   deriving DecidableEq
 
-structure OriginalLawRemissionCaseByCanon1355 where
-  penaltyMode : PenaltyMode
-  penaltyDeclared : Bool
-  reservedToApostolicSee : Bool
-  promotingOrdinaryForCase : Bool
-  decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother : Bool
-  offenderPresentInLocalOrdinaryPlace : Bool
-  promotingOrdinaryConsultedOrExtraordinarilyImpossible : Bool
-  offenderIsOrdinarysSubject : Bool
-  offenderPresentInTerritoryOrOffendedThere : Bool
-  sacramentalConfession : Bool
+abbrev OriginalLawRemissionCaseByCanon1355 := RemissionCaseByCanon1355
 
 def OriginalMayRemitLawPenaltyByCanon1355
     (c : OriginalLawRemissionCaseByCanon1355)
     (role : OriginalLawRemissionRoleByCanon1355) : Prop :=
-  c.reservedToApostolicSee = false ∧
-    match c.penaltyMode, c.penaltyDeclared, role with
-    | .ferendaeSententiae, _, .promotingOrdinary =>
-        c.promotingOrdinaryForCase = true
-    | .ferendaeSententiae, _, .decreeImposingOrdinary =>
-        c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true
-    | .ferendaeSententiae, _, .localOrdinary =>
-        c.offenderPresentInLocalOrdinaryPlace = true ∧
-          c.promotingOrdinaryConsultedOrExtraordinarilyImpossible = true
-    | .lataeSententiae, true, .promotingOrdinary =>
-        c.promotingOrdinaryForCase = true
-    | .lataeSententiae, true, .decreeImposingOrdinary =>
-        c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true
-    | .lataeSententiae, true, .localOrdinary =>
-        c.offenderPresentInLocalOrdinaryPlace = true ∧
-          c.promotingOrdinaryConsultedOrExtraordinarilyImpossible = true
-    | .lataeSententiae, false, .subjectOrdinary =>
-        c.offenderIsOrdinarysSubject = true
-    | .lataeSententiae, false, .territoryOrOffenseOrdinary =>
-        c.offenderPresentInTerritoryOrOffendedThere = true
-    | .lataeSententiae, false, .bishopInConfession =>
-        c.sacramentalConfession = true
-    | _, _, _ => False
+  match role with
+  | .promotingOrdinary => OriginalLawPenaltyScopeByCanon1355p1 c.base ∧ PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation
+  | .decreeImposingOrdinary => OriginalLawPenaltyScopeByCanon1355p1 c.base ∧
+      DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation
+  | .localOrdinary => OriginalLawPenaltyScopeByCanon1355p1 c.base ∧
+      LocalOrdinaryWithConsultationByCanon1355p1i2 c.base c.participation c.localConsultation
+  | .subjectOrdinary => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧ OrdinaryOfSubjectByCanon1355p2 c.base c.undeclaredRelations
+  | .territoryOrOffenseOrdinary => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧
+      OrdinaryOfTerritoryOrOffenseByCanon1355p2 c.base c.undeclaredRelations
+  | .bishopInConfession => UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base ∧ BishopInSacramentalConfessionByCanon1355p2 c.base c.undeclaredRelations
 
 theorem canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route
     (c : OriginalLawRemissionCaseByCanon1355)
-    (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary) :
-    c.reservedToApostolicSee = false ∧
-      (c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) := by
-  rcases permitted with ⟨unreserved, route⟩
-  constructor
-  · exact unreserved
-  · cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared
-    · exact Or.inl rfl
-    · exact Or.inl rfl
-    · simp [OriginalMayRemitLawPenaltyByCanon1355, mode, declared] at route
-    · exact Or.inr rfl
+    (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary ∨
+      OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary ∨
+      OriginalMayRemitLawPenaltyByCanon1355 c .localOrdinary) :
+    OriginalLawPenaltyScopeByCanon1355p1 c.base := by
+  rcases permitted with promoted | decreed | localRoute
+  · exact promoted.1
+  · exact decreed.1
+  · exact localRoute.1
+
+theorem canon1355p1_1983_law_and_actual_stage_and_no_apostolic_reservation_establish_scope
+    (c : LawPenaltyRemissionCaseByCanon1355)
+    (law : c.lawConstitutesPenalty c.law c.penalty)
+    (stage : c.currentPenaltyStageForOffender c.offender c.penalty = .imposed ∨
+      c.currentPenaltyStageForOffender c.offender c.penalty = .declared)
+    (notReserved : c.apostolicReservationReview c.penalty = .notReservedToApostolicSee) :
+    OriginalLawPenaltyScopeByCanon1355p1 c := ⟨law, stage, notReserved⟩
 
 theorem canon1355p1i1_1983_promoting_ordinary_has_first_remission_route
-    (c : OriginalLawRemissionCaseByCanon1355)
-    (unreserved : c.reservedToApostolicSee = false)
-    (promoted : c.promotingOrdinaryForCase = true)
-    (stage : c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) :
-    OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary := by
-  refine ⟨unreserved, ?_⟩
-  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
-    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+    (c : OriginalLawRemissionCaseByCanon1355) (scope : OriginalLawPenaltyScopeByCanon1355p1 c.base)
+    (promoted : PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary := ⟨scope, promoted⟩
 
 theorem canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route
-    (c : OriginalLawRemissionCaseByCanon1355)
-    (unreserved : c.reservedToApostolicSee = false)
-    (imposedOrDeclared :
-      c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true)
-    (stage : c.penaltyMode = .ferendaeSententiae \/ c.penaltyDeclared = true) :
-    OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary := by
-  refine ⟨unreserved, ?_⟩
-  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
-    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+    (c : OriginalLawRemissionCaseByCanon1355) (scope : OriginalLawPenaltyScopeByCanon1355p1 c.base)
+    (imposedOrDeclared : DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary := ⟨scope, imposedOrDeclared⟩
 
 theorem canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote
     (c : OriginalLawRemissionCaseByCanon1355)
     (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary) :
-    c.promotingOrdinaryForCase = true := by
-  rcases permitted with ⟨_, route⟩
-  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
-    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+    PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation := permitted.2
 
 theorem canon1355p1i2_1983_local_ordinary_needs_presence_and_consultation
-    (c : OriginalLawRemissionCaseByCanon1355)
-    (unreserved : c.reservedToApostolicSee = false)
-    (present : c.offenderPresentInLocalOrdinaryPlace = true)
-    (consulted : c.promotingOrdinaryConsultedOrExtraordinarilyImpossible = true)
-    (stage : c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) :
-    OriginalMayRemitLawPenaltyByCanon1355 c .localOrdinary := by
-  refine ⟨unreserved, ?_⟩
-  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
-    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+    (c : OriginalLawRemissionCaseByCanon1355) (scope : OriginalLawPenaltyScopeByCanon1355p1 c.base)
+    (localRoute : LocalOrdinaryWithConsultationByCanon1355p1i2 c.base c.participation c.localConsultation) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .localOrdinary := ⟨scope, localRoute⟩
 
 theorem canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes
-    (c : OriginalLawRemissionCaseByCanon1355)
-    (unreserved : c.reservedToApostolicSee = false)
-    (automatic : c.penaltyMode = .lataeSententiae)
-    (undeclared : c.penaltyDeclared = false)
-    (subject : c.offenderIsOrdinarysSubject = true)
-    (territory : c.offenderPresentInTerritoryOrOffendedThere = true)
-    (confession : c.sacramentalConfession = true) :
-    OriginalMayRemitLawPenaltyByCanon1355 c .subjectOrdinary ∧
-      OriginalMayRemitLawPenaltyByCanon1355 c .territoryOrOffenseOrdinary ∧
+    (c : OriginalLawRemissionCaseByCanon1355) (scope : UndeclaredAutomaticLawPenaltyScopeByCanon1355p2 c.base)
+    (route : OrdinaryOfSubjectByCanon1355p2 c.base c.undeclaredRelations ∨
+      OrdinaryOfTerritoryOrOffenseByCanon1355p2 c.base c.undeclaredRelations ∨
+      BishopInSacramentalConfessionByCanon1355p2 c.base c.undeclaredRelations) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .subjectOrdinary ∨
+      OriginalMayRemitLawPenaltyByCanon1355 c .territoryOrOffenseOrdinary ∨
       OriginalMayRemitLawPenaltyByCanon1355 c .bishopInConfession := by
-  simp [OriginalMayRemitLawPenaltyByCanon1355, automatic, undeclared,
-    unreserved, subject, territory, confession]
+  rcases route with subject | territory | bishop
+  · exact Or.inl ⟨scope, subject⟩
+  · exact Or.inr (Or.inl ⟨scope, territory⟩)
+  · exact Or.inr (Or.inr ⟨scope, bishop⟩)
 
 /-! Original c.1356 names the local Ordinary and, for an imposed or declared
 penalty, the Ordinary who promoted or decreed the case. Its author is the
@@ -11788,61 +12467,81 @@ inductive OriginalPreceptRemissionRoleByCanon1356 where
   deriving DecidableEq
 
 structure OriginalPreceptRemissionCaseByCanon1356 where
-  preceptIssuedByApostolicSee : Bool
-  offenderPresentInLocalOrdinaryPlace : Bool
-  penaltyImposedOrDeclared : Bool
-  ordinaryPromotedOrDecreedPenalty : Bool
-  preceptAuthorConsulted : Bool
-  extraordinaryCircumstancesMakeConsultationImpossible : Bool
+  base : PreceptPenaltyScopeByCanon1356
+  localOrdinary : LocalOrdinaryPresenceByCanon1356
+  participation : RemissionOrdinaryParticipationReviewByCanon1355p1i1
+  consultation : PreceptRemissionConsultationByCanon1356
 
 def OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2
     (c : OriginalPreceptRemissionCaseByCanon1356) : Prop :=
-  c.preceptAuthorConsulted = true ∨
-    c.extraordinaryCircumstancesMakeConsultationImpossible = true
+  c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept ∧
+  (PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation c.base.preceptAuthor ∨
+    ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation c.base.preceptAuthor)
+
+def ImposedOrDeclaredPreceptPenaltyByCanon1356 (c : PreceptPenaltyScopeByCanon1356) : Prop :=
+  c.currentPenaltyStageForOffender c.offender c.penalty = .imposed ∨
+  c.currentPenaltyStageForOffender c.offender c.penalty = .declared
+
+def OriginalPreceptCompetenceByCanon1356p1
+    (c : OriginalPreceptRemissionCaseByCanon1356) (role : OriginalPreceptRemissionRoleByCanon1356) : Prop :=
+  ParentPreceptPenaltyScopeByCanon1356p1 c.base ∧
+  match role with
+  | .localOrdinary => ActualLocalOrdinaryByCanon1356 c.base c.localOrdinary
+  | .promotingOrdinary => ImposedOrDeclaredPreceptPenaltyByCanon1356 c.base ∧
+      OrdinaryParticipatedForPreceptPenaltyByCanon1356 c.base c.participation
 
 def OriginalMayRemitPreceptPenaltyByCanon1356
-    (c : OriginalPreceptRemissionCaseByCanon1356)
-    (role : OriginalPreceptRemissionRoleByCanon1356) : Prop :=
-  c.preceptIssuedByApostolicSee = false ∧
-    OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c ∧
-      match role with
-      | .localOrdinary => c.offenderPresentInLocalOrdinaryPlace = true
-      | .promotingOrdinary => c.penaltyImposedOrDeclared = true ∧
-          c.ordinaryPromotedOrDecreedPenalty = true
+    (c : OriginalPreceptRemissionCaseByCanon1356) (role : OriginalPreceptRemissionRoleByCanon1356) : Prop :=
+  OriginalPreceptCompetenceByCanon1356p1 c role ∧ OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c
 
 theorem canon1356p1_1983_apostolic_precept_excludes_both_listed_routes
     (c : OriginalPreceptRemissionCaseByCanon1356)
-    (apostolic : c.preceptIssuedByApostolicSee = true)
+    (apostolic : c.base.preceptIssuerReview c.base.preceptAuthor c.base.precept = .issuedByApostolicSee)
     (role : OriginalPreceptRemissionRoleByCanon1356) :
-    ¬ OriginalMayRemitPreceptPenaltyByCanon1356 c role := by
+    ¬ OriginalPreceptCompetenceByCanon1356p1 c role := by
   intro permitted
-  exact Bool.noConfusion (apostolic.symm.trans permitted.1)
+  have wrong := apostolic.symm.trans permitted.1.2.2.1
+  contradiction
+
+theorem canon1356p1_1983_actual_precept_penalty_and_nonapostolic_author_establish_scope
+    (c : PreceptPenaltyScopeByCanon1356)
+    (constituted : c.preceptConstitutesPenalty c.precept c.penalty)
+    (author : c.actualAuthorOfPrecept c.preceptAuthor c.precept)
+    (notApostolic : c.preceptIssuerReview c.preceptAuthor c.precept = .issuedByOtherAuthority)
+    (attached : PreceptPenaltyAttachedForRemissionByCanon1356 c) :
+    ParentPreceptPenaltyScopeByCanon1356p1 c := ⟨constituted, author, notApostolic, attached⟩
 
 theorem canon1356p1i1_1983_local_ordinary_requires_local_presence
-    (c : OriginalPreceptRemissionCaseByCanon1356)
-    (unreserved : c.preceptIssuedByApostolicSee = false)
+    (c : OriginalPreceptRemissionCaseByCanon1356) (scope : ParentPreceptPenaltyScopeByCanon1356p1 c.base)
     (consulted : OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c)
-    (present : c.offenderPresentInLocalOrdinaryPlace = true) :
-    OriginalMayRemitPreceptPenaltyByCanon1356 c .localOrdinary :=
-  ⟨unreserved, consulted, present⟩
+    (present : ActualLocalOrdinaryByCanon1356 c.base c.localOrdinary) :
+    OriginalMayRemitPreceptPenaltyByCanon1356 c .localOrdinary := ⟨⟨scope, present⟩, consulted⟩
 
 theorem canon1356p1i2_1983_promoting_ordinary_needs_imposed_or_declared_penalty
-    (c : OriginalPreceptRemissionCaseByCanon1356)
-    (unreserved : c.preceptIssuedByApostolicSee = false)
+    (c : OriginalPreceptRemissionCaseByCanon1356) (scope : ParentPreceptPenaltyScopeByCanon1356p1 c.base)
     (consulted : OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c)
-    (stage : c.penaltyImposedOrDeclared = true)
-    (promoted : c.ordinaryPromotedOrDecreedPenalty = true) :
-    OriginalMayRemitPreceptPenaltyByCanon1356 c .promotingOrdinary :=
-  ⟨unreserved, consulted, stage, promoted⟩
+    (stage : ImposedOrDeclaredPreceptPenaltyByCanon1356 c.base)
+    (promoted : OrdinaryParticipatedForPreceptPenaltyByCanon1356 c.base c.participation) :
+    OriginalMayRemitPreceptPenaltyByCanon1356 c .promotingOrdinary := ⟨⟨scope, stage, promoted⟩, consulted⟩
 
 theorem canon1356p2_1983_no_author_consultation_needs_extraordinary_impossibility
     (c : OriginalPreceptRemissionCaseByCanon1356)
-    (notConsulted : c.preceptAuthorConsulted = false)
+    (notConsulted : ¬ PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation c.base.preceptAuthor)
     (satisfied : OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c) :
-    c.extraordinaryCircumstancesMakeConsultationImpossible = true := by
-  rcases satisfied with consulted | impossible
-  · exact False.elim (Bool.noConfusion (notConsulted.symm.trans consulted))
-  · exact impossible
+    ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation c.base.preceptAuthor :=
+  satisfied.2.resolve_left notConsulted
+
+theorem canon1356p2_1983_actual_author_consulted_before_remission
+    (c : OriginalPreceptRemissionCaseByCanon1356)
+    (author : c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept)
+    (consulted : PriorConsultationForPreceptRemissionByCanon1356 c.base c.consultation c.base.preceptAuthor) :
+    OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c := ⟨author, Or.inl consulted⟩
+
+theorem canon1356p2_1983_extraordinary_circumstances_cause_impossibility
+    (c : OriginalPreceptRemissionCaseByCanon1356)
+    (author : c.base.actualAuthorOfPrecept c.base.preceptAuthor c.base.precept)
+    (impossible : ExtraordinaryConsultationImpossibilityByCanon1356 c.base c.consultation c.base.preceptAuthor) :
+    OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c := ⟨author, Or.inr impossible⟩
 
 /-! Original remission and prescription clauses, with the original periods
 and original numbering kept apart from the registered revision. Cross-canon
@@ -11850,88 +12549,175 @@ conditions and offense classifications remain review inputs. -/
 theorem canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict
     (c : ConfessionalRemissionByCanon1357)
     (route : RemissionPermittedInConfessionByCanon1357p1 c) :
-    (c.censure = .excommunication ∨ c.censure = .interdict) ∧
-      c.lataeSententiae = true ∧ c.declared = false :=
+    (c.base.censureKind c.base.censure = .excommunication ∨ c.base.censureKind c.base.censure = .interdict) ∧
+      c.base.penaltyMode c.base.censure = .lataeSententiae ∧
+      c.base.censureAttachmentStage c.base.penitent c.base.censure = .incurredUndeclared :=
   ⟨route.1, route.2.1, route.2.2.1⟩
 
+/-- The listed referral and obedience duties are the required contents of
+the burden the confessor is to impose; no actual imposition or re-incurrence
+is inferred solely from these duties. -/
 inductive ReferralObligationByCanon1357p2 where
-  | withinMonth | obeyAuthority | appropriatePenance | urgentRepair
+  | withinMonth | obeyAuthority | underPainOfReincurrence | appropriatePenance
+  | urgentRepair (kind : ReferralRepairKindByCanon1357)
   deriving DecidableEq
 
 inductive ReferralDutyByCanon1357p2
-    (c : ConfessionalRemissionByCanon1357) :
-    ReferralObligationByCanon1357p2 → Prop where
-  | withinMonth : c.remissionGranted = true → ReferralDutyByCanon1357p2 c .withinMonth
-  | obeyAuthority : c.remissionGranted = true → ReferralDutyByCanon1357p2 c .obeyAuthority
-  | appropriatePenance : c.remissionGranted = true →
+    (c : ConfessionalRemissionByCanon1357) : ReferralObligationByCanon1357p2 → Prop where
+  | withinMonth : ActualConfessionalRemissionByCanon1357 c → ReferralDutyByCanon1357p2 c .withinMonth
+  | obeyAuthority : ActualConfessionalRemissionByCanon1357 c → ReferralDutyByCanon1357p2 c .obeyAuthority
+  | underPainOfReincurrence : ActualConfessionalRemissionByCanon1357 c →
+      ReferralDutyByCanon1357p2 c .underPainOfReincurrence
+  | appropriatePenance : ActualConfessionalRemissionByCanon1357 c →
       ReferralDutyByCanon1357p2 c .appropriatePenance
-  | urgentRepair : c.remissionGranted = true →
-      c.urgentScandalOrDamageNeedsRepair = true →
-      ReferralDutyByCanon1357p2 c .urgentRepair
+  | urgentRepair (kind : ReferralRepairKindByCanon1357) : ActualConfessionalRemissionByCanon1357 c →
+      ReferralRepairRequiredByCanon1357p2 c kind → ReferralDutyByCanon1357p2 c (.urgentRepair kind)
 
 theorem canon1357p2_1983_remission_creates_referral_duty
     (c : ConfessionalRemissionByCanon1357)
-    (remitted : c.remissionGranted = true) :
+    (remitted : ActualConfessionalRemissionByCanon1357 c) :
     ReferralDutyByCanon1357p2 c .withinMonth ∧
       ReferralDutyByCanon1357p2 c .obeyAuthority ∧
+      ReferralDutyByCanon1357p2 c .underPainOfReincurrence ∧
       ReferralDutyByCanon1357p2 c .appropriatePenance :=
-  ⟨.withinMonth remitted, .obeyAuthority remitted, .appropriatePenance remitted⟩
+  ⟨.withinMonth remitted, .obeyAuthority remitted, .underPainOfReincurrence remitted, .appropriatePenance remitted⟩
 
 theorem canon1357p2_2021_remission_creates_referral_duty
     (c : ConfessionalRemissionByCanon1357)
-    (remitted : c.remissionGranted = true) :
+    (remitted : ActualConfessionalRemissionByCanon1357 c) :
     ReferralDutyByCanon1357p2 c .withinMonth ∧
       ReferralDutyByCanon1357p2 c .obeyAuthority ∧
+      ReferralDutyByCanon1357p2 c .underPainOfReincurrence ∧
       ReferralDutyByCanon1357p2 c .appropriatePenance :=
-  ⟨.withinMonth remitted, .obeyAuthority remitted, .appropriatePenance remitted⟩
+  ⟨.withinMonth remitted, .obeyAuthority remitted, .underPainOfReincurrence remitted, .appropriatePenance remitted⟩
+
+theorem canon1357p2_urgent_repair_extent_requires_imposition
+    (c : ConfessionalRemissionByCanon1357) (kind : ReferralRepairKindByCanon1357)
+    (remitted : ActualConfessionalRemissionByCanon1357 c)
+    (urgent : ReferralRepairRequiredByCanon1357p2 c kind) :
+    ReferralDutyByCanon1357p2 c (.urgentRepair kind) := .urgentRepair kind remitted urgent
+
+structure Canon976RemittedCensureCaseByCanon1357p3 where
+  censuredPerson : PhysicalPersonId
+  censure : EventId
+  priest : SubjectId
+  remission : EventId
+  dangerEpisode : EventId
+  actualRemissionTime : Instant
+  actualCensure : EventId → Prop
+  actualRemissionUnderCanon976 : SubjectId → PhysicalPersonId → EventId → EventId → EventId → Instant → Prop
+  attachmentStageBeforeRemission : PhysicalPersonId → EventId → LawPenaltyAttachmentStageByCanon1355
+  reservedToApostolicSeeBeforeRemission : EventId → Prop
+
+def RemittedImposedDeclaredOrReservedCensureByCanon1357p3 (c : Canon976RemittedCensureCaseByCanon1357p3) : Prop :=
+  c.actualCensure c.censure ∧
+  c.actualRemissionUnderCanon976 c.priest c.censuredPerson c.censure c.remission c.dangerEpisode c.actualRemissionTime ∧
+  (c.attachmentStageBeforeRemission c.censuredPerson c.censure = .imposed ∨
+    c.attachmentStageBeforeRemission c.censuredPerson c.censure = .declared ∨
+    (c.attachmentStageBeforeRemission c.censuredPerson c.censure = .incurredUndeclared ∧
+      c.reservedToApostolicSeeBeforeRemission c.censure))
 
 structure OriginalCanon976RecoveryByCanon1357p3 where
-  censuredPersonRecovered : Bool
-  c976RemittedImposedDeclaredOrReservedCensure : Bool
+  base : Canon976RemittedCensureCaseByCanon1357p3
+  recoveryTime : Instant
+  recoveredFromDanger : PhysicalPersonId → EventId → Instant → Prop
 
+def OriginalRecoveryAfterRemissionByCanon1357p3 (c : OriginalCanon976RecoveryByCanon1357p3) : Prop :=
+  c.base.actualRemissionTime.tick ≤ c.recoveryTime.tick ∧
+  c.recoveredFromDanger c.base.censuredPerson c.base.dangerEpisode c.recoveryTime
+
+/-- The same recourse burden is activated on the original recovery event;
+the censure need not be re-incurred and recourse need not already have occurred. -/
 inductive OriginalReferralDutyByCanon1357p3
     (c : OriginalCanon976RecoveryByCanon1357p3) : Prop where
-  | afterRecovery : c.censuredPersonRecovered = true →
-      c.c976RemittedImposedDeclaredOrReservedCensure = true →
+  | afterRecovery : OriginalRecoveryAfterRemissionByCanon1357p3 c →
+      RemittedImposedDeclaredOrReservedCensureByCanon1357p3 c.base →
       OriginalReferralDutyByCanon1357p3 c
 
 theorem canon1357p3_1983_recovery_creates_same_referral_duty
     (c : OriginalCanon976RecoveryByCanon1357p3)
-    (recovered : c.censuredPersonRecovered = true)
-    (remitted : c.c976RemittedImposedDeclaredOrReservedCensure = true) :
+    (recovered : OriginalRecoveryAfterRemissionByCanon1357p3 c)
+    (remitted : RemittedImposedDeclaredOrReservedCensureByCanon1357p3 c.base) :
     OriginalReferralDutyByCanon1357p3 c := .afterRecovery recovered remitted
 
+def SameRecourseBurdenFulfilledByCanon1357p3 (c : Canon976RemittedCensureCaseByCanon1357p3)
+    (start : Instant) (review : ConfessionalReferralReviewByCanon1357) : Prop :=
+  TimelyIdentifiedConfessionalRecourse c.censuredPerson c.censure c.remission c.priest start review ∧
+  review.penitentAbidesByRecipientInstructions c.censuredPerson c.censure c.remission review.recipient
+
+def OriginalReferralBurdenAfterRecoveryByCanon1357p3 (c : OriginalCanon976RecoveryByCanon1357p3)
+    (review : ConfessionalReferralReviewByCanon1357) : Prop :=
+  OriginalReferralDutyByCanon1357p3 c ∧ SameRecourseBurdenFulfilledByCanon1357p3 c.base c.recoveryTime review
+
+structure RevisedCanon976DangerCessationByCanon1357p3 where
+  base : Canon976RemittedCensureCaseByCanon1357p3
+  cessationTime : Instant
+  dangerHasCeased : PhysicalPersonId → EventId → Instant → Prop
+
+def DangerCeasedAfterRemissionByCanon1357p3 (c : RevisedCanon976DangerCessationByCanon1357p3) : Prop :=
+  c.base.actualRemissionTime.tick ≤ c.cessationTime.tick ∧
+  c.dangerHasCeased c.base.censuredPerson c.base.dangerEpisode c.cessationTime
+
 inductive RevisedReferralDutyByCanon1357p3
-    (c : ConfessionalRemissionByCanon1357) : Prop where
-  | afterDanger : c.c976DangerHasCeased = true →
-      c.c976CensureWasImposedDeclaredOrReserved = true →
+    (c : RevisedCanon976DangerCessationByCanon1357p3) : Prop where
+  | afterDanger : DangerCeasedAfterRemissionByCanon1357p3 c →
+      RemittedImposedDeclaredOrReservedCensureByCanon1357p3 c.base →
       RevisedReferralDutyByCanon1357p3 c
 
+def ReferralRequiredAfterCanon976DangerByCanon1357p3 (c : RevisedCanon976DangerCessationByCanon1357p3) : Prop :=
+  RevisedReferralDutyByCanon1357p3 c
+
 theorem canon1357p3_2021_danger_ceasing_creates_referral_duty
-    (c : ConfessionalRemissionByCanon1357)
-    (dangerCeased : c.c976DangerHasCeased = true)
-    (remitted : c.c976CensureWasImposedDeclaredOrReserved = true) :
+    (c : RevisedCanon976DangerCessationByCanon1357p3)
+    (dangerCeased : DangerCeasedAfterRemissionByCanon1357p3 c)
+    (remitted : RemittedImposedDeclaredOrReservedCensureByCanon1357p3 c.base) :
     RevisedReferralDutyByCanon1357p3 c := .afterDanger dangerCeased remitted
 
+def RevisedReferralBurdenAfterDangerByCanon1357p3 (c : RevisedCanon976DangerCessationByCanon1357p3)
+    (review : ConfessionalReferralReviewByCanon1357) : Prop :=
+  RevisedReferralDutyByCanon1357p3 c ∧ SameRecourseBurdenFulfilledByCanon1357p3 c.base c.cessationTime review
+
+/-- Explicit contents of the same recourse burden, including its source's
+re-incurrence qualifier, but without deciding actual re-incurrence. -/
+inductive SameRecourseObligationByCanon1357p3 : ReferralObligationByCanon1357p2 → Prop where
+  | recourseWithinMonth : SameRecourseObligationByCanon1357p3 .withinMonth
+  | obeyRecipient : SameRecourseObligationByCanon1357p3 .obeyAuthority
+  | underPainOfReincurrence : SameRecourseObligationByCanon1357p3 .underPainOfReincurrence
+
+def OriginalSameRecourseObligationByCanon1357p3 (c : OriginalCanon976RecoveryByCanon1357p3)
+    (obligation : ReferralObligationByCanon1357p2) : Prop :=
+  OriginalReferralDutyByCanon1357p3 c ∧ SameRecourseObligationByCanon1357p3 obligation
+
+def RevisedSameRecourseObligationByCanon1357p3 (c : RevisedCanon976DangerCessationByCanon1357p3)
+    (obligation : ReferralObligationByCanon1357p2) : Prop :=
+  RevisedReferralDutyByCanon1357p3 c ∧ SameRecourseObligationByCanon1357p3 obligation
+
 structure OriginalCensureRemissionByCanon1358 where
-  departedFromContumacyUnderCanon1347p2 : Bool
+  base : CensureRemissionScopeByCanon1358
   remissionDenied : Bool
   competentCensureRemitter : Bool
   pastoralRemedyOrPenanceAdded : Bool
 
 def OriginalCensureRemissionEligibleByCanon1358p1
     (c : OriginalCensureRemissionByCanon1358) : Prop :=
-  c.departedFromContumacyUnderCanon1347p2 = true
+  SameCensureContumacyDepartedByCanon1358p1 c.base
 
 inductive OriginalNonDenialDutyByCanon1358p1
     (c : OriginalCensureRemissionByCanon1358) : Prop where
   | afterDeparture : OriginalCensureRemissionEligibleByCanon1358p1 c →
-      OriginalNonDenialDutyByCanon1358p1 c
+      QualifiedCensureRemitterByCanon1358 c.base → OriginalNonDenialDutyByCanon1358p1 c
 
 theorem canon1358p1_1983_departure_creates_non_denial_duty
     (c : OriginalCensureRemissionByCanon1358)
-    (departed : c.departedFromContumacyUnderCanon1347p2 = true) :
-    OriginalNonDenialDutyByCanon1358p1 c := .afterDeparture departed
+    (departed : OriginalCensureRemissionEligibleByCanon1358p1 c)
+    (qualified : QualifiedCensureRemitterByCanon1358 c.base) :
+    OriginalNonDenialDutyByCanon1358p1 c := .afterDeparture departed qualified
+
+theorem canon1358p1_1983_mismatched_contumacy_cannot_establish_remission_condition
+    (c : OriginalCensureRemissionByCanon1358)
+    (different : c.base.contumacy.delict ≠ c.base.delict) :
+    ¬ OriginalCensureRemissionEligibleByCanon1358p1 c :=
+  fun eligible => different eligible.2.2.1
 
 inductive OriginalRemedyAdditionPermittedByCanon1358p2
     (c : OriginalCensureRemissionByCanon1358) : Prop where

@@ -404,31 +404,25 @@ example (f : MarriageFollowupDiscipline)
   exact missing instruction
 
 example (c : OriginalLawRemissionCaseByCanon1355)
-    (unreserved : c.reservedToApostolicSee = false)
-    (decreeRoute :
-      c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true)
-    (stage : c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) :
+    (scope : OriginalLawPenaltyScopeByCanon1355p1 c.base)
+    (decreeRoute : DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
     OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary :=
-  canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route
-    c unreserved decreeRoute stage
+  canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route c scope decreeRoute
 
 example (c : OriginalLawRemissionCaseByCanon1355)
     (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary) :
-    c.promotingOrdinaryForCase = true :=
+    PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation :=
   canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote c permitted
 
 example (c : RemissionCaseByCanon1355)
-    (notReserved : c.reservedToApostolicSee = false)
-    (decreeRoute :
-      c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true)
-    (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
+    (scope : RevisedLawPenaltyScopeByCanon1355p1 c.base)
+    (decreeRoute : DecreeingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation) :
     CanRemitByCanon1355 c .decreeImposingOrdinary :=
-  canon1355p1_decree_imposing_ordinary_has_separate_remission_route
-    c notReserved decreeRoute eligibleStage
+  canon1355p1_decree_imposing_ordinary_has_separate_remission_route c scope decreeRoute
 
 example (c : RemissionCaseByCanon1355)
     (permitted : CanRemitByCanon1355 c .promotingOrdinary) :
-    c.judgmentPromotedByOrdinary = true :=
+    PromotingOrdinaryForPenaltyByCanon1355p1i1 c.base c.base.prospectiveRemitter c.participation :=
   canon1355p1_promoter_route_requires_promoting_ordinary_to_promote c permitted
 
 example (s : DiocesanSynodParticipants)

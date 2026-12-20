@@ -761,13 +761,13 @@ _APPLICATION_1345_1356 = {
     (1352, "p2"): ("89a264982ab2127816a6c0d7fd12afd50a07453ff9ad53d9b2d581b771611560", "canon1352p2_1983_undeclared_nonnotorious_penalty_suspends_only_for_risk"),
     (1354, "p1"): ("0adc5e92b4a783f13a0f22a590e042752080305c25d1c16f8f20ff4f85edd517", "canon1354p1_1983_dispensation_or_exemption_is_additional_remission_power"),
     (1354, "p2"): ("3af6bd8956c954d8c8444bdcb192603cb160cc09d55aadf751bb134d036bcb4e", "canon1354p2_1983_law_or_precept_can_grant_other_remission_power"),
-    (1354, "p3"): ("d48fb9722d310d7fd51a977280d682177dcf510ca7af8d185ee7b2bf2a472993", "canon1354p3_1983_reserved_remission_requires_strict_interpretation"),
+    (1354, "p3"): ("17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141", "canon1354p3_1983_reserved_remission_requires_strict_interpretation"),
     (1355, "p1"): ("4623e0f4797a8bf8be7bb47eae39cc1faefe328c2289a44f945b18c4ad136cfe", "canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route"),
     (1355, "p1i1"): ("629137f40ddb4d99fff01b7246d6c1927db626ace3d03e50ab45d14766652c69", "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"),
     (1355, "p1i2"): ("4ece8376cea493a1c998935f50cce06ed75a8e49fb6c717e172648a7d9e3bd14", "canon1355p1i2_1983_local_ordinary_needs_presence_and_consultation"),
     (1355, "p2"): ("b173ab0d542e3d0c014d6a0a064ae2e6f7d79566fdffcd3e25cb888f7cbb1bce", "canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes"),
     (1356, "p1"): ("b376a4d847d7dd45636c73655ab18f80ad72782af685cab4843f4a5f72361a51", "canon1356p1_1983_apostolic_precept_excludes_both_listed_routes"),
-    (1356, "p1i1"): ("6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81", "canon1356p1i1_1983_local_ordinary_requires_local_presence"),
+    (1356, "p1i1"): ("4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee", "canon1356p1i1_1983_local_ordinary_requires_local_presence"),
     (1356, "p1i2"): ("29f758a0f1894e23218d69ea23f1f661fc9920dd296d9f004f7021582b1adf19", "canon1356p1i2_1983_promoting_ordinary_needs_imposed_or_declared_penalty"),
     (1356, "p2"): ("0c4f4c95b531facdc6e38e8a95ebbf32e246d51944a3174c6c391d0f054c5479", "canon1356p2_1983_no_author_consultation_needs_extraordinary_impossibility"),
 }
@@ -778,11 +778,16 @@ _APPLICATION_1345_1356_MODELS = {
            "FerendaeAccumulationScopeByCanon1346", "OriginalPenaltyAggregationByCanon1346",
            "OriginalModerationPowerByCanon1346", "OriginalModerationPermittedByCanon1346"],
     1347: ["CensureWarningCaseByCanon1347", "CensureValidityRequirementByCanon1347", "CensureContumacyCaseByCanon1347", "ContumacyDepartedByCanon1347p2"],
-    1349: ["OriginalIndeterminateSelectionByCanon1349", "OriginalSelectionPermittedByCanon1349"],
-    1350: ["ClericalSupportCaseByCanon1350", "ClericalSustenanceMustBeProtectedByCanon1350p1", "OriginalCareDutyByCanon1350p2"],
-    1351: ["OriginalContinuingPenaltyByCanon1351", "OriginalPenaltyStillBindsByCanon1351"],
-    1352: ["PenaltyObservanceByCanon1352", "SuspensionByDangerOfDeathByCanon1352p1", "ObservanceDutySuspendedByCanon1352p2"],
-    1354: ["GeneralRemissionCompetenceByCanon1354", "RemissionCompetenceByCanon1354p1", "RemissionCompetenceByCanon1354p2", "ReservationRespectedByCanon1354p3"],
+    1349: ["PenaltyDeterminationStatusByCanon1349", "IndeterminatePenaltyCandidateByCanon1349",
+           "OriginalIndeterminateSelectionByCanon1349", "AbsoluteGravityReviewByCanon1349",
+           "OriginalAbsoluteGravityReviewByCanon1349", "OriginalIndeterminateSelectionScreenByCanon1349"],
+    1350: ["ClericalSustenanceCaseByCanon1350p1", "ClericalSustenanceMustBeProtectedByCanon1350p1", "DismissalCareCaseByCanon1350p2", "OriginalCareDutyByCanon1350p2"],
+    1351: ["AuthorityRoleByCanon1351", "ExpressExceptionReviewByCanon1351", "ContinuingPenaltyByCanon1351",
+           "PersonalPenaltyContinuityGroundByCanon1351", "PenaltyBindsAtLocationByCanon1351", "PenaltyContinuesByCanon1351",
+           "OriginalContinuingPenaltyByCanon1351", "OriginalPenaltyStillBindsByCanon1351", "OriginalAuthorityRightEndedForPenaltyByCanon1351"],
+    1352: ["SacramentalProhibitionActByCanon1352p1", "SacramentalReceptionProhibitionCaseByCanon1352p1",
+           "SuspensionByDangerOfDeathByCanon1352p1", "PenaltyObservanceByCanon1352", "ObservanceDutySuspendedByCanon1352p2"],
+    1354: ["PenalNormByCanon1354", "DispensationRemissionCaseByCanon1354p1", "PenalNormRemissionGrantByCanon1354p2", "ApostolicRemissionReservationByCanon1354p3", "ReservationRespectedByCanon1354p3"],
     1355: ["OriginalLawRemissionCaseByCanon1355", "OriginalLawRemissionRoleByCanon1355", "OriginalMayRemitLawPenaltyByCanon1355"],
     1356: ["OriginalPreceptRemissionCaseByCanon1356", "OriginalPreceptRemissionRoleByCanon1356", "OriginalMayRemitPreceptPenaltyByCanon1356", "OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2"],
 }
@@ -804,11 +809,138 @@ _HISTORICAL_DIRECT_BATCHES[(1347, "p1")] = (
 _hash, _theorem = _APPLICATION_1345_1356[(1347, "p2")]
 _HISTORICAL_DIRECT_BATCHES[(1347, "p2")] = (
     _hash, ["CensureContumacyCaseByCanon1347", "ContumacyDepartedByCanon1347p2"], [_theorem])
+_hash, _theorem = _APPLICATION_1345_1356[(1349, "main")]
+_HISTORICAL_DIRECT_BATCHES[(1349, "main")] = (
+    _hash, _APPLICATION_1345_1356_MODELS[1349],
+    [_theorem, "canon1349_1983_perpetual_penalty_never_selected_on_this_route",
+     "canon1349_1983_nonperpetual_ordinary_or_gravity_required_selection_meets_screen"])
+_hash, _theorem = _APPLICATION_1345_1356[(1350, "p1")]
+_HISTORICAL_DIRECT_BATCHES[(1350, "p1")] = (
+    _hash, ["ClericalPenaltyKindByCanon1350", "ClericalSustenanceCaseByCanon1350p1",
+            "ClericalSustenanceMustBeProtectedByCanon1350p1", "NecessaryMeansForDecentSustenancePreservedByCanon1350p1",
+            "ClericalSustenanceSafeguardSatisfiedByCanon1350p1"],
+    [_theorem, "canon1350p1_dismissal_is_outside_the_general_support_protection",
+     "canon1350p1_no_required_means_may_be_lost_under_safeguard"])
+_hash, _theorem = _APPLICATION_1345_1356[(1350, "p2")]
+_HISTORICAL_DIRECT_BATCHES[(1350, "p2")] = (
+    _hash, ["DismissalCareCaseByCanon1350p2", "OriginalCareDutyByCanon1350p2", "DismissalAssistanceKindByCanon1350p2",
+            "DismissalAssistanceMethodByCanon1350p2", "DismissalCareProposalByCanon1350p2",
+            "OriginalFeasibleCareMethodByCanon1350p2", "OriginalBestPossibleCareScreenByCanon1350p2"],
+    [_theorem, "canon1350p2_1983_best_possible_care_proposal_meets_local_screen"])
+_hash, _theorem = _APPLICATION_1345_1356[(1351, "main")]
+_HISTORICAL_DIRECT_BATCHES[(1351, "main")] = (
+    _hash, _APPLICATION_1345_1356_MODELS[1351],
+    [_theorem, "canon1351_1983_authoritys_right_ending_does_not_end_penalty",
+     "canon1351_express_legal_exception_blocks_continuity_rule"])
+_hash, _theorem = _APPLICATION_1345_1356[(1352, "p1")]
+_HISTORICAL_DIRECT_BATCHES[(1352, "p1")] = (
+    _hash, ["SacramentalProhibitionActByCanon1352p1", "SacramentalReceptionProhibitionCaseByCanon1352p1",
+            "SuspensionByDangerOfDeathByCanon1352p1"],
+    [_theorem, "canon1352p1_no_current_danger_no_suspension_under_this_clause"])
+_hash, _theorem = _APPLICATION_1345_1356[(1352, "p2")]
+_HISTORICAL_DIRECT_BATCHES[(1352, "p2")] = (
+    _hash, ["DeclarationReviewByCanon1352p2", "NotorietyReviewByCanon1352p2", "PenaltyObservanceByCanon1352",
+            "UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2", "ObservanceDutySuspendedByCanon1352p2",
+            "WholeObservanceDutySuspendedByCanon1352p2", "PartialObservanceDutySuspendedByCanon1352p2"],
+    [_theorem, "canon1352p2_1983_whole_suspension_requires_every_component",
+     "canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension"])
+_hash, _theorem = _APPLICATION_1345_1356[(1354, "p1")]
+_HISTORICAL_DIRECT_BATCHES[(1354, "p1")] = (
+    _hash, ["PenalNormByCanon1354", "DispensationRemissionCaseByCanon1354p1",
+            "DispensationOrExemptionPowerByCanon1354p1", "RemissionCompetenceByCanon1354p1"],
+    [_theorem, "canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence"])
+_hash, _theorem = _APPLICATION_1345_1356[(1354, "p2")]
+_HISTORICAL_DIRECT_BATCHES[(1354, "p2")] = (
+    _hash, ["PenalNormByCanon1354", "PenalNormRemissionGrantByCanon1354p2",
+            "MayGrantRemissionPowerByCanon1354p2", "RemissionCompetenceByCanon1354p2"],
+    [_theorem, "canon1354p2_1983_actual_grant_establishes_additional_competence",
+     "canon1354p2_without_specific_law_or_precept_empowerment_no_competence"])
+_hash, _theorem = _APPLICATION_1345_1356[(1354, "p3")]
+_HISTORICAL_DIRECT_BATCHES[(1354, "p3")] = (
+    _hash, ["ReservedRemissionRecipientByCanon1354p3", "ApostolicRemissionReservationByCanon1354p3",
+            "StrictReservationInterpretationDutyByCanon1354p3", "ReservationRespectedByCanon1354p3"],
+    [_theorem, "canon1354p3_1983_qualified_matching_strict_scope_respects_reservation",
+     "canon1354p3_no_extra_case_under_respected_strict_interpretation"])
+_common_1355 = ["LawPenaltyAttachmentStageByCanon1355", "ApostolicReservationStatusByCanon1355",
+                "LawPenaltyRemissionCaseByCanon1355", "RemissionCaseByCanon1355"]
+_earlier_1355 = [*_common_1355, "OriginalLawRemissionCaseByCanon1355", "OriginalLawRemissionRoleByCanon1355",
+                 "OriginalMayRemitLawPenaltyByCanon1355"]
+_participation_1355 = ["RemissionRelevantPenaltyActionByCanon1355p1i1", "RemissionOrdinaryParticipationReviewByCanon1355p1i1",
+                       "PromotingOrdinaryForPenaltyByCanon1355p1i1", "DecreeingOrdinaryForPenaltyByCanon1355p1i1"]
+_consultation_1355 = ["LocalOrdinaryConsultationReviewByCanon1355p1i2", "LocalOrdinaryWithConsultationByCanon1355p1i2"]
+_undeclared_1355 = ["UndeclaredAutomaticLawPenaltyScopeByCanon1355p2", "UndeclaredRemissionRelationsByCanon1355p2",
+                    "OrdinaryOfSubjectByCanon1355p2", "OrdinaryOfTerritoryOrOffenseByCanon1355p2",
+                    "BishopInSacramentalConfessionByCanon1355p2"]
+_HISTORICAL_DIRECT_BATCHES[(1355, "p1")] = (
+    _APPLICATION_1345_1356[(1355, "p1")][0], [*_earlier_1355, "OriginalLawPenaltyScopeByCanon1355p1"],
+    ["canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route",
+     "canon1355p1_1983_law_and_actual_stage_and_no_apostolic_reservation_establish_scope"])
 _HISTORICAL_DIRECT_BATCHES[(1355, "p1i1")] = (
-    _APPLICATION_1345_1356[(1355, "p1i1")][0],
-    _APPLICATION_1345_1356_MODELS[1355],
+    _APPLICATION_1345_1356[(1355, "p1i1")][0], [*_earlier_1355, "OriginalLawPenaltyScopeByCanon1355p1", *_participation_1355],
     ["canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
-     "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route"])
+     "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route",
+     "canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote"])
+_HISTORICAL_DIRECT_BATCHES[(1355, "p1i2")] = (
+    _APPLICATION_1345_1356[(1355, "p1i2")][0], [*_earlier_1355, "OriginalLawPenaltyScopeByCanon1355p1",
+      *_participation_1355, *_consultation_1355],
+    ["canon1355p1i2_1983_local_ordinary_needs_presence_and_consultation"])
+_HISTORICAL_DIRECT_BATCHES[(1355, "p2")] = (
+    _APPLICATION_1345_1356[(1355, "p2")][0], [*_earlier_1355, *_undeclared_1355],
+    ["canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes"])
+_scope_1356 = ["PreceptIssuerReviewByCanon1356", "PreceptPenaltyScopeByCanon1356",
+    "PreceptPenaltyAttachedForRemissionByCanon1356", "ParentPreceptPenaltyScopeByCanon1356p1"]
+_local_1356 = ["LocalOrdinaryPresenceByCanon1356", "ActualLocalOrdinaryByCanon1356"]
+_participation_1356 = ["RemissionOrdinaryParticipationReviewByCanon1355p1i1",
+    "PromotingOrdinaryForIdentifiedPenalty", "DecreeingOrdinaryForIdentifiedPenalty",
+    "OrdinaryParticipatedForPreceptPenaltyByCanon1356"]
+_consultation_1356 = ["PreceptRemissionConsultationByCanon1356", "PriorConsultationForPreceptRemissionByCanon1356",
+    "ExtraordinaryConsultationImpossibilityByCanon1356"]
+_original_1356 = ["OriginalPreceptRemissionRoleByCanon1356", "OriginalPreceptRemissionCaseByCanon1356",
+    "OriginalPreceptCompetenceByCanon1356p1", "OriginalMayRemitPreceptPenaltyByCanon1356",
+    "OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2"]
+_revised_1356 = ["PreceptRemissionRoleByCanon1356", "PreceptPenaltyRemissionByCanon1356",
+    "CanRemitPreceptPenaltyByCanon1356p1", "RevisedPreceptAuthorityRoleByCanon1356",
+    "RevisedPreceptCompetenceByCanon1356p1", "MayRemitPreceptPenaltyByCanon1356p1p2", "MayRemitByCanon1356Role"]
+_HISTORICAL_DIRECT_BATCHES[(1356, "p1")] = (
+    _APPLICATION_1345_1356[(1356,"p1")][0], [*_scope_1356, *_original_1356],
+    ["canon1356p1_1983_actual_precept_penalty_and_nonapostolic_author_establish_scope",
+     "canon1356p1_1983_apostolic_precept_excludes_both_listed_routes"])
+_HISTORICAL_DIRECT_BATCHES[(1356, "p1i1")] = (
+    _APPLICATION_1345_1356[(1356,"p1i1")][0], [*_scope_1356, *_original_1356, *_local_1356],
+    ["canon1356p1i1_1983_local_ordinary_requires_local_presence"])
+_HISTORICAL_DIRECT_BATCHES[(1356, "p1i2")] = (
+    _APPLICATION_1345_1356[(1356,"p1i2")][0], [*_scope_1356, *_original_1356, *_participation_1356,
+        "ImposedOrDeclaredPreceptPenaltyByCanon1356"],
+    ["canon1356p1i2_1983_promoting_ordinary_needs_imposed_or_declared_penalty"])
+_HISTORICAL_DIRECT_BATCHES[(1356, "p2")] = (
+    _APPLICATION_1345_1356[(1356,"p2")][0], [*_scope_1356, *_original_1356, *_consultation_1356],
+    ["canon1356p2_1983_no_author_consultation_needs_extraordinary_impossibility",
+     "canon1356p2_1983_actual_author_consulted_before_remission",
+     "canon1356p2_1983_extraordinary_circumstances_cause_impossibility"])
+
+_confessional_1357 = ["ConfessionalCensureByCanon1357", "ConfessionalCensureCaseByCanon1357",
+    "ConfessionalRemissionByCanon1357", "ConfessionalRemissionHardshipByCanon1357p1",
+    "RemissionPermittedInConfessionByCanon1357p1"]
+_confessional_1357_theorems = [
+    "canon1357p1_undeclared_excommunication_with_faculty_and_hardship_permits_remission",
+    "canon1357p1_undeclared_interdict_with_faculty_and_hardship_permits_remission",
+    "canon1357p1_suspension_has_no_confessional_exception_route",
+    "canon1357p1_declared_censure_cannot_use_undeclared_confessional_remission_route"]
+_referral_1357 = ["ConfessionalRemissionByCanon1357", "ConfessionalReferralReviewByCanon1357",
+    "ReferralRepairKindByCanon1357", "ActualConfessionalRemissionByCanon1357",
+    "QualifiedRecipientForConfessionalRecourse", "QualifiedRecourseRecipientByCanon1357p2",
+    "AnonymousConfessorRecourseByCanon1357p2", "TimelyIdentifiedConfessionalRecourse", "TimelyRecourseByCanon1357p2",
+    "ReferralRepairRequiredByCanon1357p2", "ReferralBurdenByCanon1357p2",
+    "ReferralObligationByCanon1357p2", "ReferralDutyByCanon1357p2"]
+_referral_1357_theorems = ["canon1357p2_urgent_repair_extent_requires_imposition",
+    "canon1357p2_anonymous_recourse_via_confessor_is_permitted",
+    "canon1357p2_failure_to_refer_within_month_fails_referral_burden"]
+_danger_1357 = ["Canon976RemittedCensureCaseByCanon1357p3", "RemittedImposedDeclaredOrReservedCensureByCanon1357p3",
+    "SameRecourseObligationByCanon1357p3", "SameRecourseBurdenFulfilledByCanon1357p3",
+    "TimelyIdentifiedConfessionalRecourse"]
+_scope_1358 = ["CensureRemissionScopeByCanon1358", "CensureContumacyCaseByCanon1347",
+    "ContumacyDepartedByCanon1347p2", "SameCensureContumacyDepartedByCanon1358p1",
+    "QualifiedCensureRemitterByCanon1358"]
 _REMISSION_1357_1366 = {
     (1357, "p1"): ("69a8e465a079b3de7f03714280283203bd83c223f4005b8646e99805e01acd7f", "canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict"),
     (1357, "p2"): ("dd9214df1d545f6e57be5fde70ea18952fef7f84268bb64ec8bdaed68b7669e3", "canon1357p2_1983_remission_creates_referral_duty"),
@@ -985,12 +1117,30 @@ _HISTORICAL_DIRECT_BATCHES.update({
         ["canon1398_1983_protected_person_offense_generates_penalty_duty",
          "canon1398_1983_grave_extended_case_generates_additional_penalty_duty"]),
 })
+_HISTORICAL_DIRECT_BATCHES[(1357, "p1")] = (
+    _REMISSION_1357_1366[(1357,"p1")][0], _confessional_1357,
+    ["canon1357p1_1983_only_undeclared_automatic_excommunication_or_interdict", *_confessional_1357_theorems])
+_HISTORICAL_DIRECT_BATCHES[(1357, "p2")] = (
+    _REMISSION_1357_1366[(1357,"p2")][0], _referral_1357,
+    ["canon1357p2_1983_remission_creates_referral_duty", *_referral_1357_theorems])
+_HISTORICAL_DIRECT_BATCHES[(1357, "p3")] = (
+    _REMISSION_1357_1366[(1357,"p3")][0],
+    [*_danger_1357, "OriginalCanon976RecoveryByCanon1357p3", "OriginalRecoveryAfterRemissionByCanon1357p3",
+     "OriginalReferralDutyByCanon1357p3", "OriginalReferralBurdenAfterRecoveryByCanon1357p3",
+     "OriginalSameRecourseObligationByCanon1357p3"],
+    ["canon1357p3_1983_recovery_creates_same_referral_duty"])
+_HISTORICAL_DIRECT_BATCHES[(1358, "p1")] = (
+    _REMISSION_1357_1366[(1358,"p1")][0],
+    [*_scope_1358, "OriginalCensureRemissionByCanon1358", "OriginalCensureRemissionEligibleByCanon1358p1",
+     "OriginalNonDenialDutyByCanon1358p1"],
+    ["canon1358p1_1983_departure_creates_non_denial_duty",
+     "canon1358p1_1983_mismatched_contumacy_cannot_establish_remission_condition"])
 for _key, (_hash, _models, _theorems) in _HISTORICAL_DIRECT_BATCHES.items():
     HISTORICAL_DIRECT_PROOFS[_key] = {"clause_sha256": _hash,
         "declarations": _models + _theorems, "substantive": _theorems}
 
 REVISED_DIRECT_SOURCE_GUARDS = {
-    (1357, "p1"): "82354b12f6220cb00175cb224dc23bf995b575a742fac931ebf61d6a132033c2",
+    (1357, "p1"): "69a8e465a079b3de7f03714280283203bd83c223f4005b8646e99805e01acd7f",
     (1367, "main"): "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
     (1368, "main"): "b6b318b77cec50b9da7ca00eb7c857f696e54643b0605c6818c0ed0ef84062b5",
     (1369, "main"): "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
@@ -1122,8 +1272,11 @@ HISTORICAL_REUSE_THEOREMS: dict[tuple[int, str], list[str]] = {
                      "canon1340p1_outside_external_forum_no_this_definition"],
     (1340, "p2"): ["canon1340p2_occult_transgression_never_gets_public_penance",
                      "canon1340p2_nonpublic_penance_outside_this_exclusion"],
-    (1348, "main"): ["canon1348_acquittal_does_not_itself_establish_guilt"],
-    (1353, "main"): ["canon1353_no_appeal_means_no_suspensive_effect_under_this_rule"],
+    (1348, "main"): ["canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure",
+                     "canon1348_penal_remedy_requires_warranting_circumstances",
+                     "canon1348_acquittal_does_not_itself_establish_guilt"],
+    (1353, "main"): ["canon1353_filed_appeal_or_recourse_suspends_execution",
+                     "canon1353_no_appeal_means_no_suspensive_effect_under_this_rule"],
 }
 
 # Clause-level reuse is separately guarded when the whole canon changed but
@@ -1521,7 +1674,9 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
         'canon1336p4i4_right_privilege_insignia_or_title_deprivation_classification'],
     (1336, 'p4i5'): ['ExpiatoryPenaltyKindByCanon1336', 'Canon1336ParagraphOfPenaltyKind',
         'RemunerationDeprivationExtentByCanon1336p4i5', 'RemunerationDeprivationByCanon1336p4i5',
-        'RemunerationDeprivationCatalogueGateByCanon1336p4i5',
+        'ClericalSustenanceCaseByCanon1350p1', 'ClericalSustenanceMustBeProtectedByCanon1350p1',
+        'NecessaryMeansForDecentSustenancePreservedByCanon1350p1', 'ClericalSustenanceSafeguardSatisfiedByCanon1350p1',
+        'RemunerationSustenanceSafeguardByCanon1336p4i5', 'RemunerationDeprivationCatalogueGateByCanon1336p4i5',
         'canon1336p4i5_2021_held_ecclesiastical_remuneration_guidelines_and_support',
         'canon1336p4i5_2021_cleric_lacking_necessary_sustenance_no_this_gate',
         'canon1336p4i5_ecclesiastical_remuneration_deprivation_classification'],
@@ -1574,17 +1729,17 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1346, 'p2'): ['RevisedPenaltyAggregationByCanon1346p2', 'OriginalModerationPowerByCanon1346', 'MayModerateExcessivePenaltyAccumulationByCanon1346p2', 'MayPlaceOffenderUnderVigilanceByCanon1346p2', 'canon1346p2_moderation_requires_multiple_offenses_and_excessive_accumulation', 'canon1346p2_2021_judge_may_moderate_within_equitable_limits', 'canon1346p2_2021_judge_may_also_place_same_offender_under_vigilance'],
     (1347, 'p1'): ['CensureWarningCaseByCanon1347', 'CensureValidityRequirementByCanon1347', 'canon1347p1_censure_requires_warning_and_adequate_repentance_time', 'canon1347p1_warning_omission_blocks_validity_requirement'],
     (1347, 'p2'): ['CensureContumacyCaseByCanon1347', 'ContumacyDepartedByCanon1347p2', 'canon1347p2_contumacy_ceases_only_with_repentance_and_reparation_or_promise'],
-    (1348, 'main'): ['PostDispositionPastoralCareByCanon1348', 'PastoralResponseAvailableByCanon1348', 'canon1348_acquittal_does_not_itself_establish_guilt'],
-    (1349, 'main'): ['IndeterminatePenaltySelectionByCanon1349', 'SelectionPermittedByCanon1349', 'canon1349_prohibits_perpetual_penalty_selection', 'canon1349_indeterminate_harsher_penalty_needs_absolute_gravity', 'canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_indeterminate_case'],
-    (1350, 'p1'): ['ClericalPenaltyKindByCanon1350', 'ClericalSupportCaseByCanon1350', 'ClericalSustenanceMustBeProtectedByCanon1350p1', 'canon1350p1_penalty_except_dismissal_protects_necessary_sustenance', 'canon1350p1_dismissal_is_outside_the_general_support_protection'],
-    (1350, 'p2'): ['ClericalSupportCaseByCanon1350', 'OrdinaryMustProvideForDismissedClericByCanon1350p2', 'canon1350p2_ordinary_provides_for_needy_dismissed_cleric'],
-    (1351, 'main'): ['ContinuingPenaltyByCanon1351', 'PenaltyContinuesByCanon1351', 'canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise', 'canon1351_express_legal_exception_blocks_continuity_rule'],
-    (1352, 'p1'): ['PenaltyObservanceByCanon1352', 'SuspensionByDangerOfDeathByCanon1352p1', 'canon1352p1_danger_of_death_suspends_sacramental_prohibition'],
-    (1352, 'p2'): ['PenaltyObservanceByCanon1352', 'ObservanceDutySuspendedByCanon1352p2', 'canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension'],
-    (1353, 'main'): ['PenalAppealByCanon1353', 'ExecutionSuspendedByCanon1353', 'canon1353_filed_appeal_or_recourse_suspends_execution', 'canon1353_no_appeal_means_no_suspensive_effect_under_this_rule'],
-    (1354, 'p1'): ['GeneralRemissionCompetenceByCanon1354', 'RemissionCompetenceByCanon1354p1', 'canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence'],
-    (1354, 'p2'): ['GeneralRemissionCompetenceByCanon1354', 'RemissionCompetenceByCanon1354p2', 'canon1354p2_without_specific_law_or_precept_empowerment_no_competence'],
-    (1354, 'p3'): ['GeneralRemissionCompetenceByCanon1354', 'ReservationRespectedByCanon1354p3', 'canon1354p3_reservation_must_be_interpreted_strictly'],
+    (1348, 'main'): ['PenalDispositionByCanon1348', 'PastoralMeasureByCanon1348', 'PostDispositionPastoralCareByCanon1348', 'PastoralResponseAvailableByCanon1348', 'canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure', 'canon1348_penal_remedy_requires_warranting_circumstances', 'canon1348_acquittal_does_not_itself_establish_guilt'],
+    (1349, 'main'): ['PenaltyDeterminationStatusByCanon1349', 'IndeterminatePenaltyCandidateByCanon1349', 'AbsoluteGravityReviewByCanon1349', 'IndeterminatePenaltySelectionByCanon1349', 'RevisedProportionalityReviewByCanon1349', 'RevisedIndeterminateSelectionScreenByCanon1349', 'canon1349_prohibits_perpetual_penalty_selection', 'canon1349_2021_requires_both_proportionality_parameters', 'canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_indeterminate_case', 'canon1349_2021_proportionate_nonperpetual_selection_meets_screen'],
+    (1350, 'p1'): ['ClericalPenaltyKindByCanon1350', 'ClericalSustenanceCaseByCanon1350p1', 'ClericalSustenanceMustBeProtectedByCanon1350p1', 'NecessaryMeansForDecentSustenancePreservedByCanon1350p1', 'ClericalSustenanceSafeguardSatisfiedByCanon1350p1', 'canon1350p1_penalty_except_dismissal_protects_necessary_sustenance', 'canon1350p1_dismissal_is_outside_the_general_support_protection', 'canon1350p1_no_required_means_may_be_lost_under_safeguard'],
+    (1350, 'p2'): ['DismissalCareCaseByCanon1350p2', 'OrdinaryMustProvideForDismissedClericByCanon1350p2', 'DismissalAssistanceKindByCanon1350p2', 'DismissalAssistanceMethodByCanon1350p2', 'DismissalCareProposalByCanon1350p2', 'RevisedFeasibleCareMethodByCanon1350p2', 'RevisedBestPossibleCareScreenByCanon1350p2', 'canon1350p2_ordinary_provides_for_needy_dismissed_cleric', 'canon1350p2_2021_prohibited_conferral_no_this_care_screen', 'canon1350p2_2021_best_feasible_nonconferral_care_meets_local_screen'],
+    (1351, 'main'): ['AuthorityRoleByCanon1351', 'ExpressExceptionReviewByCanon1351', 'ContinuingPenaltyByCanon1351', 'PersonalPenaltyContinuityGroundByCanon1351', 'PenaltyBindsAtLocationByCanon1351', 'PenaltyContinuesByCanon1351', 'RevisedAuthorityRightEndedForPenaltyByCanon1351', 'canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise', 'canon1351_2021_declaring_authority_right_ceasing_does_not_end_penalty', 'canon1351_2021_penalty_binds_at_place_without_applicable_exception', 'canon1351_express_legal_exception_blocks_continuity_rule'],
+    (1352, 'p1'): ['SacramentalProhibitionActByCanon1352p1', 'SacramentalReceptionProhibitionCaseByCanon1352p1', 'SuspensionByDangerOfDeathByCanon1352p1', 'canon1352p1_danger_of_death_suspends_sacramental_prohibition', 'canon1352p1_no_current_danger_no_suspension_under_this_clause'],
+    (1352, 'p2'): ['DeclarationReviewByCanon1352p2', 'NotorietyReviewByCanon1352p2', 'PenaltyObservanceByCanon1352', 'UndeclaredNonnotoriousAutomaticPenaltyReviewByCanon1352p2', 'ObservanceDutySuspendedByCanon1352p2', 'WholeObservanceDutySuspendedByCanon1352p2', 'PartialObservanceDutySuspendedByCanon1352p2', 'canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension', 'canon1352p2_2021_current_local_risk_suspends_affected_observance', 'canon1352p2_2021_partial_suspension_does_not_establish_whole'],
+    (1353, 'main'): ['PenalDecisionKindByCanon1353', 'PenalDecisionActionByCanon1353', 'PenalChallengeKindByCanon1353', 'PenalChallengeByCanon1353', 'PenalAppealByCanon1353', 'MatchingPenalChallengeRouteByCanon1353', 'ActivePenalChallengeByCanon1353', 'PenalDecisionSuspensiveEffectByCanon1353', 'ExecutionSuspendedByCanon1353', 'canon1353_filed_appeal_or_recourse_suspends_execution', 'canon1353_no_appeal_means_no_suspensive_effect_under_this_rule'],
+    (1354, 'p1'): ['PenalNormByCanon1354', 'DispensationRemissionCaseByCanon1354p1', 'DispensationOrExemptionPowerByCanon1354p1', 'RemissionCompetenceByCanon1354p1', 'canon1354p1_2021_same_norm_dispensation_or_exemption_establishes_competence', 'canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence'],
+    (1354, 'p2'): ['PenalNormByCanon1354', 'PenalNormRemissionGrantByCanon1354p2', 'MayGrantRemissionPowerByCanon1354p2', 'RemissionCompetenceByCanon1354p2', 'canon1354p2_2021_constituting_norm_can_grant_remission_power', 'canon1354p2_2021_actual_grant_establishes_additional_competence', 'canon1354p2_without_specific_law_or_precept_empowerment_no_competence'],
+    (1354, 'p3'): ['ReservedRemissionRecipientByCanon1354p3', 'ApostolicRemissionReservationByCanon1354p3', 'StrictReservationInterpretationDutyByCanon1354p3', 'ReservationRespectedByCanon1354p3', 'canon1354p3_reservation_must_be_interpreted_strictly', 'canon1354p3_2021_qualified_strict_scope_respects_reservation', 'canon1354p3_no_extra_case_under_respected_strict_interpretation'],
     (1355, 'p1'): ['RemissionAuthorityRoleByCanon1355', 'RemissionCaseByCanon1355', 'CanRemitByCanon1355', 'canon1355p1_promoting_ordinary_remits_unreserved_penalty', 'canon1355p1_decree_imposing_ordinary_has_separate_remission_route'],
     (1355, 'p1i1'): ['RemissionAuthorityRoleByCanon1355', 'RemissionCaseByCanon1355', 'CanRemitByCanon1355', 'canon1355p1_promoting_ordinary_remits_unreserved_penalty', 'canon1355p1_decree_imposing_ordinary_has_separate_remission_route', 'canon1355p1_promoter_route_requires_promoting_ordinary_to_promote'],
     (1355, 'p1i2'): ['RemissionAuthorityRoleByCanon1355', 'RemissionCaseByCanon1355', 'CanRemitByCanon1355', 'canon1355p1i2_local_ordinary_requires_place_and_consultation'],
@@ -1848,6 +2003,24 @@ DECLARATIONS[(1346, "p1")] = ["OffensePenaltyAggregationCaseByCanon1346", "Penal
     "ActualOffenseScopeByCanon1346", "OrdinaryPenaltyCountDirectiveByCanon1346p1",
     "OrdinaryOnePenaltyPerOffenseByCanon1346", "canon1346p1_2021_ordinary_count_is_per_offense",
     "canon1346p1_2021_identified_one_per_offense_assignment_fulfills_ordinary_rule"]
+_revised_1355 = [*_common_1355, "RemissionAuthorityRoleByCanon1355", "CanRemitByCanon1355"]
+DECLARATIONS[(1355, "p1")] = [*_revised_1355, "RevisedLawPenaltyScopeByCanon1355p1",
+    "canon1355p1_2021_exact_mode_stage_law_and_no_reservation_establish_scope", "canon1355p1_2021_each_listed_route_needs_common_scope",
+    "canon1355_reserved_penalty_excludes_remission_under_this_rule"]
+DECLARATIONS[(1355, "p1i1")] = [*_revised_1355, "RevisedLawPenaltyScopeByCanon1355p1", *_participation_1355,
+    "canon1355p1_promoting_ordinary_remits_unreserved_penalty", "canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
+    "canon1355p1_promoter_route_requires_promoting_ordinary_to_promote"]
+DECLARATIONS[(1355, "p1i2")] = [*_revised_1355, "RevisedLawPenaltyScopeByCanon1355p1", *_participation_1355, *_consultation_1355,
+    "canon1355p1i2_local_ordinary_requires_place_and_consultation"]
+DECLARATIONS[(1355, "p2")] = [*_revised_1355, "UndeclaredAutomaticLawPenaltyScopeByCanon1355p2",
+    "canon1355p2_2021_undeclared_automatic_law_penalty_unreserved_scope", "canon1355p2_2021_each_listed_route_needs_undeclared_automatic_scope",
+    "canon1355_reserved_penalty_excludes_remission_under_this_rule"]
+DECLARATIONS[(1355, "p2i1")] = [*_revised_1355, "UndeclaredAutomaticLawPenaltyScopeByCanon1355p2", "UndeclaredRemissionRelationsByCanon1355p2",
+    "OrdinaryOfSubjectByCanon1355p2", "canon1355p2i1_ordinary_can_remit_undeclared_automatic_penalty_of_subject"]
+DECLARATIONS[(1355, "p2i2")] = [*_revised_1355, "UndeclaredAutomaticLawPenaltyScopeByCanon1355p2", "UndeclaredRemissionRelationsByCanon1355p2",
+    "OrdinaryOfTerritoryOrOffenseByCanon1355p2", "canon1355p2i2_local_ordinary_requires_territorial_presence_or_offense"]
+DECLARATIONS[(1355, "p2i3")] = [*_revised_1355, "UndeclaredAutomaticLawPenaltyScopeByCanon1355p2", "UndeclaredRemissionRelationsByCanon1355p2",
+    "BishopInSacramentalConfessionByCanon1355p2", "canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession"]
 DECLARATIONS[(1347, "p1")] = ["CensureWarningCaseByCanon1347",
     "CensureValidityRequirementByCanon1347",
     "canon1347p1_2021_warning_omission_blocks_censure_validity_requirement"]
@@ -1855,12 +2028,34 @@ DECLARATIONS[(1347, "p2")] = ["CensureContumacyCaseByCanon1347",
     "ContumacyDepartedByCanon1347p2",
     "canon1347p2_2021_missing_repentance_blocks_departure_from_contumacy",
     "canon1347p2_2021_repentance_and_repair_or_serious_promise_establish_departure"]
-DECLARATIONS[(1357, "p2")] = ["ConfessionalRemissionByCanon1357",
-    "ReferralObligationByCanon1357p2", "ReferralDutyByCanon1357p2",
-    "canon1357p2_2021_remission_creates_referral_duty"]
-DECLARATIONS[(1357, "p3")] = ["ConfessionalRemissionByCanon1357",
-    "RevisedReferralDutyByCanon1357p3",
-    "canon1357p3_2021_danger_ceasing_creates_referral_duty"]
+DECLARATIONS[(1356, "p1")] = [*_scope_1356, *_revised_1356,
+    "canon1356p1_actual_nonapostolic_precept_penalty_establishes_parent_scope",
+    "canon1356p1_apostolic_see_precept_is_outside_these_remission_powers"]
+DECLARATIONS[(1356, "p1i1")] = [*_scope_1356, *_revised_1356,
+    "canon1356p1i1_precept_author_may_remit_after_required_consultation"]
+DECLARATIONS[(1356, "p1i2")] = [*_scope_1356, *_revised_1356, *_participation_1356,
+    "canon1356p1i2_promoting_ordinary_may_remit_after_required_consultation"]
+DECLARATIONS[(1356, "p1i3")] = [*_scope_1356, *_revised_1356, *_local_1356,
+    "canon1356p1i3_local_ordinary_may_remit_after_required_consultation"]
+DECLARATIONS[(1356, "p2")] = [*_scope_1356, *_revised_1356, *_consultation_1356, "ConsultationEligibleByCanon1356p2",
+    "ConsultationSatisfiedByCanon1356p2", "canon1356p2_actual_eligible_person_consulted_before_remission",
+    "canon1356p2_consultation_or_extraordinary_impossibility_is_required",
+    "canon1356p2_extraordinary_impossibility_satisfies_consultation_gate"]
+DECLARATIONS[(1357, "p1")] = [*_confessional_1357, *_confessional_1357_theorems]
+DECLARATIONS[(1357, "p2")] = [*_referral_1357, "canon1357p2_2021_remission_creates_referral_duty",
+    *_referral_1357_theorems]
+DECLARATIONS[(1357, "p3")] = [*_danger_1357, "RevisedCanon976DangerCessationByCanon1357p3",
+    "DangerCeasedAfterRemissionByCanon1357p3", "RevisedReferralDutyByCanon1357p3",
+    "ReferralRequiredAfterCanon976DangerByCanon1357p3", "RevisedReferralBurdenAfterDangerByCanon1357p3",
+    "RevisedSameRecourseObligationByCanon1357p3", "canon1357p3_2021_danger_ceasing_creates_referral_duty"]
+DECLARATIONS[(1358, "p1")] = [*_scope_1358, "CensureRemissionCaseByCanon1358",
+    "CensureRemissionReparationByCanon1358", "ReparationConditionForCensureRemissionByCanon1361p4",
+    "CensureRemissionMayBeGrantedByCanon1358p1", "GuideReparationReviewByCanon1358",
+    "PossibleEarlyRemissionUnderGuideByCanon1358", "CensureRemissionNotDeniedByCanon1358p1",
+    "NonDenialDutyCompliedWithByCanon1358p1", "canon1358p1_censure_not_remitted_while_contumacy_remains",
+    "canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+    "canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+    "canon1358p1_denial_after_contumacy_and_reparation_fails"]
 DECLARATIONS[(1365, "main")] = ["TeachingOffenseAssessmentByCanon1365",
     "CensureRequiredByCanon1365", "RevisedDoctrinePenaltyDutyByCanon1365",
     "canon1365_2021_unretracted_admonished_doctrine_creates_penalty_duty"]
@@ -2005,6 +2200,8 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1340p1_external_penance_requires_specific_work_and_named_category',
     'canon1340p1_outside_external_forum_no_this_definition',
     'canon1354p2_without_specific_law_or_precept_empowerment_no_competence',
+    'canon1354p2_2021_constituting_norm_can_grant_remission_power',
+    'canon1354p2_2021_actual_grant_establishes_additional_competence',
     'canon1332p1_interdict_carries_the_first_four_liturgical_prohibitions',
     'canon1332p1_nondefault_scope_no_default_prohibition',
     'canon1333p1_suspension_prohibits_specified_order_acts',
@@ -2249,19 +2446,40 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1346p2_2021_judge_may_also_place_same_offender_under_vigilance',
     'canon1347p1_warning_omission_blocks_validity_requirement',
     'canon1347p2_contumacy_ceases_only_with_repentance_and_reparation_or_promise',
+    'canon1348_qualified_ordinary_may_use_appropriate_post_disposition_measure',
+    'canon1348_penal_remedy_requires_warranting_circumstances',
     'canon1348_acquittal_does_not_itself_establish_guilt',
     'canon1349_harsher_penalty_is_allowed_only_on_absolute_gravity_in_the_indeterminate_case',
-    'canon1349_indeterminate_harsher_penalty_needs_absolute_gravity',
+    'canon1349_2021_requires_both_proportionality_parameters',
+    'canon1349_2021_proportionate_nonperpetual_selection_meets_screen',
     'canon1349_prohibits_perpetual_penalty_selection',
     'canon1350p1_dismissal_is_outside_the_general_support_protection',
+    'canon1350p1_penalty_except_dismissal_protects_necessary_sustenance',
+    'canon1350p1_no_required_means_may_be_lost_under_safeguard',
     'canon1350p2_ordinary_provides_for_needy_dismissed_cleric',
+    'canon1350p2_2021_prohibited_conferral_no_this_care_screen',
+    'canon1350p2_2021_best_feasible_nonconferral_care_meets_local_screen',
     'canon1351_express_legal_exception_blocks_continuity_rule',
+    'canon1351_penalty_survives_authority_ceasing_unless_law_says_otherwise',
+    'canon1351_2021_declaring_authority_right_ceasing_does_not_end_penalty',
+    'canon1351_2021_penalty_binds_at_place_without_applicable_exception',
     'canon1352p1_danger_of_death_suspends_sacramental_prohibition',
+    'canon1352p1_no_current_danger_no_suspension_under_this_clause',
     'canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspension',
+    'canon1352p2_2021_current_local_risk_suspends_affected_observance',
+    'canon1352p2_2021_partial_suspension_does_not_establish_whole',
+    'canon1353_filed_appeal_or_recourse_suspends_execution',
     'canon1353_no_appeal_means_no_suspensive_effect_under_this_rule',
     'canon1354p1_no_power_to_dispense_or_exempt_no_general_remission_competence',
+    'canon1354p1_2021_same_norm_dispensation_or_exemption_establishes_competence',
     'canon1354p3_reservation_must_be_interpreted_strictly',
+    'canon1354p3_2021_qualified_strict_scope_respects_reservation',
+    'canon1354p3_no_extra_case_under_respected_strict_interpretation',
     'canon1355p1_promoting_ordinary_remits_unreserved_penalty',
+    'canon1355p1_2021_exact_mode_stage_law_and_no_reservation_establish_scope',
+    'canon1355p1_2021_each_listed_route_needs_common_scope',
+    'canon1355p2_2021_undeclared_automatic_law_penalty_unreserved_scope',
+    'canon1355p2_2021_each_listed_route_needs_undeclared_automatic_scope',
     'canon1355p1_decree_imposing_ordinary_has_separate_remission_route',
     'canon1355p1_promoter_route_requires_promoting_ordinary_to_promote',
     'canon1355p1i2_local_ordinary_requires_place_and_consultation',
@@ -2353,6 +2571,11 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_this_route',
     'canon1399_special_gravity_and_scandal_necessity_are_cumulative',
 }
+SUBSTANTIVE_DECLARATIONS.update({
+    "canon1356p1_actual_nonapostolic_precept_penalty_establishes_parent_scope",
+    "canon1356p2_actual_eligible_person_consulted_before_remission",
+    *_confessional_1357_theorems, *_referral_1357_theorems,
+})
 SUBSTANTIVE_DECLARATIONS.update(
     theorem for _, _, theorems in _HISTORICAL_DIRECT_BATCHES.values()
     for theorem in theorems
@@ -2487,9 +2710,10 @@ QUALIFIED_REVIEW_NOTES: dict[tuple[int, str], str] = {
     (1367, "main"): "Conditional offense model exists; parental/guardian status, transfer, religious classification, imputability, and penalty selection require qualified canonical review.",
     (1368, "main"): "Conditional offense model exists; public context, blasphemy, grave moral harm, insult, incitement, and penalty classification require qualified canonical review.",
     (1369, "main"): "Conditional offense model exists; sacred status, profanation, imputability, and penalty determination require qualified canonical review.",
-    (1357, "p1"): "Conditional confessional-remission model exists; the c.508/c.976 conditions, faculties, grave hardship, and sacramental-forum application require qualified canonical review.",
+    (1357, "p1"): "Conditional source model preserves independent cc.508/976 faculties and the additional confessor route. Actual faculty, attached censure, grave-sin hardship and sacramental-forum classification require qualified review.",
     (1357, "p2"): "Conditional model exists; the confessionary referral, reincidence, penance, and urgent scandal/damage-repair consequences require qualified canonical review.",
     (1357, "p3"): "Conditional model exists; application after danger ceases under c.976 requires qualified canonical review.",
+    (1358, "p1"): "Direct statutory prior-reparation and distinct Guide §80 external-forum possible early-remission readings remain conditional; the controlling legal interpretation of the c.1361 §4 qualification requires qualified canonical review. No actual remission, validity or applicability conclusion.",
     (1365, "main"): "Conditional source model exists; doctrinal classification under cc.750 and 752, pertinacity, admonition, and the legal effect require qualified theological and canonical review.",
     (1372, "main"): "Penalty range is represented, but each offense fact, applicable imputability, and proportional selection under c.1336 ??2?4 require qualified canonical review.",
     (1397, "p1"): "Conditional violence and penalty-route model exists; factual findings for homicide, abduction, detention, mutilation, grave wounding, victim status under c.1370, gravity, and penalty selection require qualified canonical review.",
@@ -2547,6 +2771,16 @@ def _registered_text(version: dict, registry: dict, language: str) -> tuple[str,
 # Both exact clauses have a pypdf internal-space artifact; the alternate
 # PyMuPDF extraction is independently pinned to the same PDF bytes and page.
 REVISED_SPACING_RECOVERY = {
+    ("CIC:1357:whole:pascite_gregem_dei_2021", "p1"): (
+        8, "in terno", "interno",
+        "82354b12f6220cb00175cb224dc23bf995b575a742fac931ebf61d6a132033c2",
+        "69a8e465a079b3de7f03714280283203bd83c223f4005b8646e99805e01acd7f"),
+
+    ("CIC:1356:whole:pascite_gregem_dei_2021", "p2"): (
+        8, "circums tantias", "circumstantias",
+        "59e191a87c9fa86176869778bf89af1068dfdc5efcbe1f885eb829bcaa937f7f",
+        "59ae1dc5cbcea9e9487bcdccb992714c25f89f1c8faa7d59500e3091a4fcc82a"),
+
     ("CIC:1317:whole:pascite_gregem_dei_2021", "main"): (
         1, "constitu antur", "constituantur",
         "2f246d8113815ab41c72512fdfc9340852d727b47c2cd8595edb8d6cba0f7b41",
@@ -2571,9 +2805,22 @@ REVISED_SPACING_RECOVERY = {
         6, "expostula nt iustitiae restitutio ,", "expostulant iustitiae restitutio,",
         "96853166b82b9632427a9469969b545bf9baf93a08fa0b07bc56d2ff9078a9c4",
         "1559fba3a85728587c66e773458fec362871547ee52ee233ec69820c253110a3"),
+    ("CIC:1354:whole:pascite_gregem_dei_2021", "p1"): (
+        7, "1355 -1356", "1355-1356",
+        "fba8db403eef961a4ed9fd494648f536fed35902c989e111ce0d762fea3788ff",
+        "0adc5e92b4a783f13a0f22a590e042752080305c25d1c16f8f20ff4f85edd517"),
+    ("CIC:1355:whole:pascite_gregem_dei_2021", "p1i2"): (
+        8, "versatur ,", "versatur,",
+        "5eb24caa5703006e93acc3f65bbc357c17660571e6304d49f1b73a10a134cafd",
+        "4ece8376cea493a1c998935f50cce06ed75a8e49fb6c717e172648a7d9e3bd14"),
 }
 
 REVISED_ENGLISH_SPACING_RECOVERY = {
+    ("CIC:1357:whole:pascite_gregem_dei_2021", "p2"): (
+        11, "to t he extent", "to the extent",
+        "b051f624041a1f4aec6fff08b9a225db04344ed3918ec975d04f0daa88841665",
+        "6e28afd23fe9de03ee51b6581a2745ff4c1c9fde0f862f74c39c856effca041a"),
+
     ("CIC:1335:whole:pascite_gregem_dei_2021", "p2"): (
         6, "reas on", "reason",
         "6c3c5f973818a6afe1364766af25ef663aee748d695ef1a2c2e24e08eff64f69",
@@ -2594,6 +2841,10 @@ REVISED_ENGLISH_SPACING_RECOVERY = {
         9, "an d", "and",
         "5b9d5b4919e8b01ec396464e8adb14dc59fa7861bf2b61e4cb00abbfc81555e8",
         "462e322ed53edec95ec05a1c0600429018ec66296c866e804619114a3ecfe925"),
+    ("CIC:1350:whole:pascite_gregem_dei_2021", "p2"): (
+        10, "dis missed", "dismissed",
+        "cf8ecc43b06c650987d6a39a7225724a8cfde9048dc0edb8175205dfea9a8fb0",
+        "7aa480469bef5ad41a10bb91ed7ccfb7aee1f2d82b14634f12bb7a4146f93ed1"),
 }
 
 
