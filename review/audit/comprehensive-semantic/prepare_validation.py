@@ -52,7 +52,7 @@ def main():
             "stable_id", "canon", "clause", "latin_text", "english_text", "version_track",
             "source_witness", "source_provenance", "translation_witness", "source_transcription_status",
             "english_language_status", "alignment_status", "latin_source_span", "english_source_span",
-            "source_correction_id", "source_anomaly", "raw_latin_text",
+            "source_correction_id", "source_anomaly", "raw_latin_text", "official_erratum_witness",
             "controlling_latin_text", "controlling_source_witness",
         )}
 
