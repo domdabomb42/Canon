@@ -1,0 +1,3025 @@
+diff --git a/CanonLaw/Stage4/BaptismalAscription.lean b/CanonLaw/Stage4/BaptismalAscription.lean
+index 47c1ed3..323169f 100644
+--- a/CanonLaw/Stage4/BaptismalAscription.lean
++++ b/CanonLaw/Stage4/BaptismalAscription.lean
+@@ -23,6 +23,7 @@ structure BaptismalAscriptionCase where
+   childUnderFourteen : ∃ age,
+     base.ageAtBaptism = some age ∧ age.completedYears < 14
+   latinChurch : ChurchId
++  isCatholic : PhysicalPersonId → Prop
+   parentalAgreementFor : PhysicalPersonId → PhysicalPersonId →
+     PhysicalPersonId → ChurchId → Prop
+   agreementRecorded : base.parentalAgreement ↔
+@@ -35,47 +36,58 @@ structure BaptismalAscriptionCase where
+ 
+ inductive AscribedByCanon111p1 (c : BaptismalAscriptionCase) :
+     ChurchId → Prop where
+-  | bothLatin : c.base.fatherChurch = c.latinChurch →
++  | bothLatin : c.isCatholic c.father → c.isCatholic c.mother →
++      c.base.fatherChurch = c.latinChurch →
+       c.base.motherChurch = c.latinChurch →
+       AscribedByCanon111p1 c c.latinChurch
+   | mixedWithAgreement :
++      c.isCatholic c.father → c.isCatholic c.mother →
+       (c.base.fatherChurch ≠ c.latinChurch ∨
+         c.base.motherChurch ≠ c.latinChurch) →
+       c.parentalAgreementFor c.father c.mother
+         c.base.person c.latinChurch →
+       AscribedByCanon111p1 c c.latinChurch
+   | noAgreementFathersChurch :
++      c.isCatholic c.father → c.isCatholic c.mother →
+       ¬ c.parentalAgreementFor c.father c.mother
+         c.base.person c.latinChurch →
+       AscribedByCanon111p1 c c.base.fatherChurch
+ 
+ theorem both_latin_parents_ascribe_baptized_child_to_latin_church
+     (c : BaptismalAscriptionCase)
++    (fatherCatholic : c.isCatholic c.father)
++    (motherCatholic : c.isCatholic c.mother)
+     (father : c.base.fatherChurch = c.latinChurch)
+     (mother : c.base.motherChurch = c.latinChurch) :
+     AscribedByCanon111p1 c c.latinChurch :=
+-  .bothLatin father mother
++  .bothLatin fatherCatholic motherCatholic father mother
+ 
+ theorem absent_parental_agreement_selects_fathers_church
+     (c : BaptismalAscriptionCase)
++    (fatherCatholic : c.isCatholic c.father)
++    (motherCatholic : c.isCatholic c.mother)
+     (noAgreement : ¬ c.parentalAgreementFor c.father c.mother
+       c.base.person c.latinChurch) :
+     AscribedByCanon111p1 c c.base.fatherChurch :=
+-  .noAgreementFathersChurch noAgreement
++  .noAgreementFathersChurch fatherCatholic motherCatholic noAgreement
+ 
+ theorem mother's_different_church_alone_does_not_override_father_default
+     (c : BaptismalAscriptionCase)
++    (fatherCatholic : c.isCatholic c.father)
++    (motherCatholic : c.isCatholic c.mother)
+     (_motherDifferent : c.base.motherChurch ≠ c.base.fatherChurch)
+     (noAgreement : ¬ c.parentalAgreementFor c.father c.mother
+       c.base.person c.latinChurch) :
+     AscribedByCanon111p1 c c.base.fatherChurch :=
+-  .noAgreementFathersChurch noAgreement
++  .noAgreementFathersChurch fatherCatholic motherCatholic noAgreement
+ 
+ /-- 2016 c.111 §1: Latin baptism follows either the parents' common Latin
+ ascription, their concordant Latin choice where the family is mixed, or the
+ father's Church when that concord is absent. -/
+ theorem canon111p1_de_concordia_2016_parental_conditions_determine_ascription
+     (c : BaptismalAscriptionCase)
++    (fatherCatholic : c.isCatholic c.father)
++    (motherCatholic : c.isCatholic c.mother)
+     (conditions :
+       (c.base.fatherChurch = c.latinChurch /\ c.base.motherChurch = c.latinChurch) \/
+       ((c.base.fatherChurch ≠ c.latinChurch \/ c.base.motherChurch ≠ c.latinChurch) /\
+@@ -84,12 +96,41 @@ theorem canon111p1_de_concordia_2016_parental_conditions_determine_ascription
+     AscribedByCanon111p1 c c.latinChurch \/
+       AscribedByCanon111p1 c c.base.fatherChurch := by
+   rcases conditions with latin | ⟨oneDifferent, agreement⟩ | noAgreement
+-  · exact Or.inl (.bothLatin latin.1 latin.2)
+-  · exact Or.inl (.mixedWithAgreement oneDifferent agreement)
+-  · exact Or.inr (.noAgreementFathersChurch noAgreement)
++  · exact Or.inl (.bothLatin fatherCatholic motherCatholic latin.1 latin.2)
++  · exact Or.inl (.mixedWithAgreement fatherCatholic motherCatholic oneDifferent agreement)
++  · exact Or.inr (.noAgreementFathersChurch fatherCatholic motherCatholic noAgreement)
++
++theorem canon111p1_requires_both_catholic_parents
++    (c : BaptismalAscriptionCase) (church : ChurchId)
++    (ascribed : AscribedByCanon111p1 c church) :
++    c.isCatholic c.father ∧ c.isCatholic c.mother := by
++  cases ascribed with
++  | bothLatin father mother _ _ => exact ⟨father, mother⟩
++  | mixedWithAgreement father mother _ _ => exact ⟨father, mother⟩
++  | noAgreementFathersChurch father mother _ => exact ⟨father, mother⟩
++
++/-- Eligibility to choose a church for baptism is available before an
++actual choice or reception of baptism. -/
++def BaptismChoicePermittedByCanon111p3 (baptismCandidate : Prop)
++    (age : Age) (chosen latinChurch : ChurchId)
++    (isOtherSuiIurisChurch : ChurchId → Prop) : Prop :=
++  baptismCandidate ∧ 14 ≤ age.completedYears ∧
++    (chosen = latinChurch ∨ isOtherSuiIurisChurch chosen)
++
++theorem canon111p3_candidate_can_choose_latin_before_baptism
++    (baptismCandidate : Prop) (age : Age) (latinChurch : ChurchId)
++    (isOtherSuiIurisChurch : ChurchId → Prop)
++    (candidate : baptismCandidate) (fourteen : 14 ≤ age.completedYears) :
++    BaptismChoicePermittedByCanon111p3 baptismCandidate age
++      latinChurch latinChurch isOtherSuiIurisChurch :=
++  ⟨candidate, fourteen, Or.inl rfl⟩
+ 
+ structure AdolescentBaptismChoiceCase where
+   base : BaptismAscription
++  baptismCandidate : PhysicalPersonId → Prop
++  candidate : baptismCandidate base.person
++  baptismOf : EventId → PhysicalPersonId → Prop
++  actualBaptism : baptismOf base.event.id base.person
+   chosen : ChurchId
+   latinChurch : ChurchId
+   isOtherSuiIurisChurch : ChurchId → Prop
+@@ -99,42 +140,51 @@ structure AdolescentBaptismChoiceCase where
+   choiceAct : ActId
+   choiceActor : base.model.facts.participant choiceAct
+     (.physical base.person) .actor
+-  choosesForBaptism : ActId → EventId → ChurchId → Prop
+-  actualChoice : choosesForBaptism choiceAct base.event.id chosen
++  freelyChoosesForBaptism : ActId → EventId → PhysicalPersonId → ChurchId → Prop
++  actualChoice : freelyChoosesForBaptism choiceAct base.event.id base.person chosen
+   age : Age
+   ageRecorded : base.ageAtBaptism = some age
+ 
+ structure SoleCatholicParentCase where
+   baptism : BaptismalAscriptionCase
+-  isCatholic : PhysicalPersonId → Prop
+ 
+ inductive AscribedByCanon111p2 (c : SoleCatholicParentCase) :
+     ChurchId → Prop where
+-  | father : c.isCatholic c.baptism.father →
+-      ¬ c.isCatholic c.baptism.mother →
++  | father : c.baptism.isCatholic c.baptism.father →
++      ¬ c.baptism.isCatholic c.baptism.mother →
+       AscribedByCanon111p2 c c.baptism.base.fatherChurch
+-  | mother : c.isCatholic c.baptism.mother →
+-      ¬ c.isCatholic c.baptism.father →
++  | mother : c.baptism.isCatholic c.baptism.mother →
++      ¬ c.baptism.isCatholic c.baptism.father →
+       AscribedByCanon111p2 c c.baptism.base.motherChurch
+ 
+ theorem sole_catholic_father_ascribes_child_to_fathers_church
+     (c : SoleCatholicParentCase)
+-    (father : c.isCatholic c.baptism.father)
+-    (motherNot : ¬ c.isCatholic c.baptism.mother) :
++    (father : c.baptism.isCatholic c.baptism.father)
++    (motherNot : ¬ c.baptism.isCatholic c.baptism.mother) :
+     AscribedByCanon111p2 c c.baptism.base.fatherChurch :=
+   .father father motherNot
+ 
+ theorem sole_catholic_mother_ascribes_child_to_mothers_church
+     (c : SoleCatholicParentCase)
+-    (mother : c.isCatholic c.baptism.mother)
+-    (fatherNot : ¬ c.isCatholic c.baptism.father) :
++    (mother : c.baptism.isCatholic c.baptism.mother)
++    (fatherNot : ¬ c.baptism.isCatholic c.baptism.father) :
+     AscribedByCanon111p2 c c.baptism.base.motherChurch :=
+   .mother mother fatherNot
+ 
++theorem canon111p2_sole_parent_excludes_canon111p1
++    (c : SoleCatholicParentCase) (church otherChurch : ChurchId)
++    (ascribed : AscribedByCanon111p2 c church) :
++    ¬ AscribedByCanon111p1 c.baptism otherChurch := by
++  intro p1
++  have parents := canon111p1_requires_both_catholic_parents c.baptism otherChurch p1
++  cases ascribed with
++  | father _ motherNot => exact motherNot parents.2
++  | mother _ fatherNot => exact fatherNot parents.1
++
+ theorem neither_catholic_parent_has_no_canon111p2_route
+     (c : SoleCatholicParentCase)
+-    (fatherNot : ¬ c.isCatholic c.baptism.father)
+-    (motherNot : ¬ c.isCatholic c.baptism.mother)
++    (fatherNot : ¬ c.baptism.isCatholic c.baptism.father)
++    (motherNot : ¬ c.baptism.isCatholic c.baptism.mother)
+     (church : ChurchId) : ¬ AscribedByCanon111p2 c church := by
+   intro ascribed
+   cases ascribed with
+@@ -142,19 +192,27 @@ theorem neither_catholic_parent_has_no_canon111p2_route
+   | mother mother _ => exact motherNot mother
+ 
+ def AscribedByCanon111p3Latin (c : AdolescentBaptismChoiceCase) : Prop :=
+-  14 ≤ c.age.completedYears
++  BaptismChoicePermittedByCanon111p3 (c.baptismCandidate c.base.person)
++    c.age c.chosen c.latinChurch c.isOtherSuiIurisChurch
+ 
+ theorem fourteenth_birthday_allows_identified_choice
+     (c : AdolescentBaptismChoiceCase)
+     (fourteen : 14 ≤ c.age.completedYears) :
+     AscribedByCanon111p3Latin c :=
+-  fourteen
++  ⟨c.candidate, fourteen, c.chosenChurchAllowed⟩
++
++theorem canon111p3_ascription_requires_received_baptism_and_free_choice
++    (c : AdolescentBaptismChoiceCase)
++    (_ascribed : AscribedByCanon111p3Latin c) :
++    c.baptismOf c.base.event.id c.base.person ∧
++    c.freelyChoosesForBaptism c.choiceAct c.base.event.id c.base.person c.chosen :=
++  ⟨c.actualBaptism, c.actualChoice⟩
+ 
+ theorem thirteen_completed_years_do_not_meet_choice_route
+     (c : AdolescentBaptismChoiceCase)
+     (under : c.age.completedYears < 14) :
+     ¬ AscribedByCanon111p3Latin c := by
+   intro choice
+-  exact (Nat.not_lt_of_ge choice) under
++  exact (Nat.not_lt_of_ge choice.2.1) under
+ 
+ end CanonLaw.Stage4.BaptismalAscription
+diff --git a/CanonLaw/Stage4/ChurchAscriptionTransfer.lean b/CanonLaw/Stage4/ChurchAscriptionTransfer.lean
+index 574c896..fd9be5e 100644
+--- a/CanonLaw/Stage4/ChurchAscriptionTransfer.lean
++++ b/CanonLaw/Stage4/ChurchAscriptionTransfer.lean
+@@ -1,9 +1,9 @@
+ import CanonLaw.Stage4.BaptismalAscription
+ 
+-/-! C.112 §§1–3, local witness in
+-`data/processed/reconciled-candidate-inventory.json`. The inventory has no
+-English text for §3. Its Latin witness supplies the declaration, witnesses,
+-rescript exception and baptismal-register annotation. -/
++/-! C.112 §§1–3, local Latin witness, also registered in the 2016
++instrument. Ground for transfer, exercise of return permission,
++effect time, and register duty are distinct. Authority, validity of
++baptism and marriages, and prior transfer effects are supplied facts. -/
+ namespace CanonLaw.Stage4.ChurchAscriptionTransfer
+ 
+ open CanonLaw.Ontology
+@@ -14,234 +14,212 @@ structure ChurchTransferCase where
+   person : PhysicalPersonId
+   currentChurch : ChurchId
+   targetChurch : ChurchId
++  latinChurch : ChurchId
+   differentChurch : currentChurch ≠ targetChurch
+   isSuiIuris : ChurchId → Prop
+   targetSuiIuris : isSuiIuris targetChurch
++  baptism : EventId
++  baptizedAt : Instant
++  baptismOccurred : facts.facts.eventOccurred baptism baptizedAt
++  baptismOf : EventId → PhysicalPersonId → Prop
++  actualBaptism : baptismOf baptism person
++  groundAt : Instant
++  afterBaptism : baptizedAt.tick ≤ groundAt.tick
++  ascribedAt : PhysicalPersonId → ChurchId → Instant → Prop
++  currentAscription : ascribedAt person currentChurch groundAt
+   apostolicSee : SubjectId
++  recognizedApostolicSee : SubjectId → Prop
++  seeRecognized : recognizedApostolicSee apostolicSee
+   apostolicPermission : Option ActId
+   permissionFor : ActId → PhysicalPersonId → ChurchId → Prop
+   permissionFromSee : ActId → SubjectId → Prop
+-  spouse : PhysicalPersonId
+-  spouseDifferent : spouse ≠ person
+-  marriage : EventId
+-  marriedAt : Instant
+-  marriageOccurred : facts.facts.eventOccurred marriage marriedAt
+-  marriageOf : EventId → PhysicalPersonId → PhysicalPersonId → Prop
+-  actualMarriage : marriageOf marriage person spouse
+-  spouseChurch : ChurchId
+-  spouseAscribed : PhysicalPersonId → ChurchId → Instant → Prop
+-  spouseCurrentChurch : spouseAscribed spouse spouseChurch marriedAt
++  obtainedPermissionBy : ActId → PhysicalPersonId → Instant → Prop
+   marriageDeclaration : Option (ActId × Instant)
++  marriageOf : EventId → PhysicalPersonId → PhysicalPersonId → Prop
++  marriageConcludedOrOngoingAt : EventId → Instant → Prop
+   declarationBySpouse : ActId → PhysicalPersonId → ChurchId → Prop
+-  declarationDuringMarriage : Instant → Prop
+-  marriageEndedAt : Option Instant
+-  latinChurch : ChurchId
+-  returnDeclaration : Option (ActId × Instant)
+-  declaresReturn : ActId → PhysicalPersonId → ChurchId → Prop
+-  parent : PhysicalPersonId
++  marriageEndedAt : EventId → Option Instant
+   parentOf : PhysicalPersonId → PhysicalPersonId → Prop
+-  actualParent : parentOf parent person
+-  baptismOfChild : EventId
+-  baptizedAt : Instant
+-  baptismOccurred : facts.facts.eventOccurred baptismOfChild baptizedAt
+-  ageAt : PhysicalPersonId → Instant → Option Age
+   parentLegitimatelyTransferred : PhysicalPersonId → ChurchId → Instant → Prop
+   parentTransferUnder112n1Or2 : PhysicalPersonId → ChurchId → Instant → Prop
+   mixedMarriage : EventId → Prop
+   catholicParty : PhysicalPersonId → Prop
+-  childReturnDeclaration : Option (ActId × Instant)
+-  childDeclaresReturn : ActId → PhysicalPersonId → ChurchId → Prop
++  previousTransferEffect : PhysicalPersonId → ChurchId → ChurchId → Instant → Prop
+   sacramentalPracticeIn : PhysicalPersonId → ChurchId → Instant → Prop
+ 
++def ApostolicPermissionRoute (c : ChurchTransferCase) : Prop :=
++  ∃ act, c.apostolicPermission = some act ∧
++    c.permissionFor act c.person c.targetChurch ∧
++    c.permissionFromSee act c.apostolicSee ∧
++    c.obtainedPermissionBy act c.person c.groundAt
++
++def SpouseDeclarationRoute (c : ChurchTransferCase) (spouse : PhysicalPersonId)
++    (marriage : EventId) (act : ActId) (time : Instant) : Prop :=
++  spouse ≠ c.person ∧
++  c.marriageOf marriage c.person spouse ∧
++  c.marriageConcludedOrOngoingAt marriage time ∧
++  c.ascribedAt spouse c.targetChurch time ∧
++  c.marriageDeclaration = some (act, time) ∧
++  c.declarationBySpouse act c.person c.targetChurch ∧
++  time = c.groundAt
++
++def UnderFourteenAtGround (c : ChurchTransferCase) : Prop :=
++  ∃ age, c.facts.ageAt c.person c.groundAt = some age ∧ age.completedYears < 14
++
++def TransferredParentChildRoute (c : ChurchTransferCase) : Prop :=
++  UnderFourteenAtGround c ∧ ∃ parent,
++    c.parentOf parent c.person ∧
++    c.parentTransferUnder112n1Or2 parent c.targetChurch c.groundAt
++
++def MixedMarriageChildRoute (c : ChurchTransferCase) : Prop :=
++  UnderFourteenAtGround c ∧ ∃ parent spouse marriage,
++    c.parentOf parent c.person ∧ parent ≠ spouse ∧
++    c.marriageOf marriage parent spouse ∧ c.mixedMarriage marriage ∧
++    c.marriageConcludedOrOngoingAt marriage c.groundAt ∧ c.catholicParty parent ∧
++    c.parentLegitimatelyTransferred parent c.targetChurch c.groundAt
++
+ inductive TransferByCanon112p1 (c : ChurchTransferCase) : Prop where
+-  | apostolicPermission (act : ActId) :
+-      c.apostolicPermission = some act →
+-      c.permissionFor act c.person c.targetChurch →
+-      c.permissionFromSee act c.apostolicSee →
+-      TransferByCanon112p1 c
+-  | spouseDeclaration (act : ActId) (time : Instant) :
+-      c.targetChurch = c.spouseChurch →
+-      c.marriageDeclaration = some (act, time) →
+-      c.declarationBySpouse act c.person c.targetChurch →
+-      c.declarationDuringMarriage time →
+-      c.marriedAt.tick ≤ time.tick →
+-      TransferByCanon112p1 c
+-  | childOfTransferredParent :
+-      (∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+-        age.completedYears < 14) →
+-      c.parentTransferUnder112n1Or2 c.parent c.targetChurch c.baptizedAt →
+-      TransferByCanon112p1 c
+-  | mixedMarriageChild :
+-      (∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+-        age.completedYears < 14) →
+-      c.mixedMarriage c.marriage →
+-      c.catholicParty c.parent →
+-      c.parentLegitimatelyTransferred c.parent c.targetChurch c.baptizedAt →
+-      TransferByCanon112p1 c
++  | apostolicPermission : ApostolicPermissionRoute c → TransferByCanon112p1 c
++  | spouseDeclaration (spouse : PhysicalPersonId) (marriage : EventId)
++      (act : ActId) (time : Instant) :
++      SpouseDeclarationRoute c spouse marriage act time → TransferByCanon112p1 c
++  | childOfTransferredParent : TransferredParentChildRoute c → TransferByCanon112p1 c
++  | mixedMarriageChild : MixedMarriageChildRoute c → TransferByCanon112p1 c
+ 
+ def IdentifiedRouteByCanon112p1 (c : ChurchTransferCase) : Prop :=
+-  (∃ act, c.apostolicPermission = some act ∧
+-    c.permissionFor act c.person c.targetChurch ∧
+-    c.permissionFromSee act c.apostolicSee) ∨
+-  (∃ act time, c.targetChurch = c.spouseChurch ∧
+-    c.marriageDeclaration = some (act, time) ∧
+-    c.declarationBySpouse act c.person c.targetChurch ∧
+-    c.declarationDuringMarriage time ∧ c.marriedAt.tick ≤ time.tick) ∨
+-  ((∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+-    age.completedYears < 14) ∧
+-    c.parentTransferUnder112n1Or2 c.parent c.targetChurch c.baptizedAt) ∨
+-  ((∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+-    age.completedYears < 14) ∧ c.mixedMarriage c.marriage ∧
+-    c.catholicParty c.parent ∧
+-    c.parentLegitimatelyTransferred c.parent c.targetChurch c.baptizedAt)
++  ApostolicPermissionRoute c ∨ (∃ spouse marriage act time,
++    SpouseDeclarationRoute c spouse marriage act time) ∨
++    TransferredParentChildRoute c ∨ MixedMarriageChildRoute c
+ 
+ theorem canon112p1_transfer_iff_identified_route (c : ChurchTransferCase) :
+     TransferByCanon112p1 c ↔ IdentifiedRouteByCanon112p1 c := by
+   constructor
+   · intro transfer
+     cases transfer with
+-    | apostolicPermission act selected permission see =>
+-      exact Or.inl ⟨act, selected, permission, see⟩
+-    | spouseDeclaration act time same selected declared during afterMarriage =>
+-      exact Or.inr (Or.inl ⟨act, time, same, selected, declared, during, afterMarriage⟩)
+-    | childOfTransferredParent under parent =>
+-      exact Or.inr (Or.inr (Or.inl ⟨under, parent⟩))
+-    | mixedMarriageChild under mixed catholic parent =>
+-      exact Or.inr (Or.inr (Or.inr ⟨under, mixed, catholic, parent⟩))
++    | apostolicPermission permission => exact Or.inl permission
++    | spouseDeclaration spouse marriage act time route =>
++      exact Or.inr (Or.inl ⟨spouse, marriage, act, time, route⟩)
++    | childOfTransferredParent route => exact Or.inr (Or.inr (Or.inl route))
++    | mixedMarriageChild route => exact Or.inr (Or.inr (Or.inr route))
+   · intro route
+-    rcases route with ⟨act, selected, permission, see⟩ |
+-      ⟨act, time, same, selected, declared, during, afterMarriage⟩ |
+-      ⟨under, parent⟩ | ⟨under, mixed, catholic, parent⟩
+-    · exact .apostolicPermission act selected permission see
+-    · exact .spouseDeclaration act time same selected declared during afterMarriage
+-    · exact .childOfTransferredParent under parent
+-    · exact .mixedMarriageChild under mixed catholic parent
++    rcases route with permission | ⟨spouse, marriage, act, time, route⟩ | child | mixed
++    · exact .apostolicPermission permission
++    · exact .spouseDeclaration spouse marriage act time route
++    · exact .childOfTransferredParent child
++    · exact .mixedMarriageChild mixed
+ 
+ theorem apostolic_permission_identifies_person_and_target_church
+     (c : ChurchTransferCase) (act : ActId)
+     (selected : c.apostolicPermission = some act)
+     (permission : c.permissionFor act c.person c.targetChurch)
+-    (see : c.permissionFromSee act c.apostolicSee) :
++    (see : c.permissionFromSee act c.apostolicSee)
++    (obtained : c.obtainedPermissionBy act c.person c.groundAt) :
+     TransferByCanon112p1 c :=
+-  .apostolicPermission act selected permission see
++  .apostolicPermission ⟨act, selected, permission, see, obtained⟩
+ 
+ theorem spouse_declaration_must_target_spouses_church
+-    (c : ChurchTransferCase)
+-    (different : c.targetChurch ≠ c.spouseChurch)
+-    (noPermission : c.apostolicPermission = none)
+-    (adult : ¬ ∃ age, c.ageAt c.person c.baptizedAt = some age ∧
+-      age.completedYears < 14) :
+-    ¬ TransferByCanon112p1 c := by
+-  intro transfer
+-  cases transfer with
+-  | apostolicPermission act selected _ _ =>
+-    rw [noPermission] at selected
+-    cases selected
+-  | spouseDeclaration _ _ same _ _ _ _ => exact different same
+-  | childOfTransferredParent under _ => exact adult under
+-  | mixedMarriageChild under _ _ _ => exact adult under
++    (c : ChurchTransferCase) (spouse : PhysicalPersonId) (marriage : EventId)
++    (act : ActId) (time : Instant)
++    (different : ¬ c.ascribedAt spouse c.targetChurch time) :
++    ¬ SpouseDeclarationRoute c spouse marriage act time := by
++  intro route
++  exact different route.2.2.2.1
+ 
+ theorem spouse_declaration_during_marriage_supplies_transfer_route
+-    (c : ChurchTransferCase) (act : ActId) (time : Instant)
+-    (sameChurch : c.targetChurch = c.spouseChurch)
+-    (selected : c.marriageDeclaration = some (act, time))
+-    (declared : c.declarationBySpouse act c.person c.targetChurch)
+-    (during : c.declarationDuringMarriage time)
+-    (afterMarriage : c.marriedAt.tick ≤ time.tick) :
++    (c : ChurchTransferCase) (spouse : PhysicalPersonId) (marriage : EventId)
++    (act : ActId) (time : Instant)
++    (route : SpouseDeclarationRoute c spouse marriage act time) :
+     TransferByCanon112p1 c :=
+-  .spouseDeclaration act time sameChurch selected declared during afterMarriage
++  .spouseDeclaration spouse marriage act time route
+ 
+ theorem child_of_transferred_parent_supplies_transfer_route
+-    (c : ChurchTransferCase)
+-    (underFourteen : ∃ age,
+-      c.ageAt c.person c.baptizedAt = some age ∧ age.completedYears < 14)
+-    (parentRoute : c.parentTransferUnder112n1Or2
+-      c.parent c.targetChurch c.baptizedAt) :
++    (c : ChurchTransferCase) (route : TransferredParentChildRoute c) :
+     TransferByCanon112p1 c :=
+-  .childOfTransferredParent underFourteen parentRoute
++  .childOfTransferredParent route
+ 
+ theorem mixed_marriage_child_of_transferred_catholic_parent_supplies_route
+-    (c : ChurchTransferCase)
+-    (underFourteen : ∃ age,
+-      c.ageAt c.person c.baptizedAt = some age ∧ age.completedYears < 14)
+-    (mixed : c.mixedMarriage c.marriage)
+-    (catholic : c.catholicParty c.parent)
+-    (parentTransferred : c.parentLegitimatelyTransferred
+-      c.parent c.targetChurch c.baptizedAt) :
++    (c : ChurchTransferCase) (route : MixedMarriageChildRoute c) :
+     TransferByCanon112p1 c :=
+-  .mixedMarriageChild underFourteen mixed catholic parentTransferred
++  .mixedMarriageChild route
++
++def PriorTransferAt (c : ChurchTransferCase) (now : Instant) : Prop :=
++  ∃ time, c.groundAt.tick ≤ time.tick ∧ time.tick ≤ now.tick ∧
++    c.previousTransferEffect c.person c.currentChurch c.targetChurch time
+ 
++/-- Eligibility to return, separate from a subsequent declaration. -/
+ def MayReturnToLatinAfterMarriageByCanon112n2
+-    (c : ChurchTransferCase) : Prop :=
+-  ∃ ended act returnTime,
+-    c.marriageEndedAt = some ended ∧
+-    c.returnDeclaration = some (act, returnTime) ∧
+-    c.declaresReturn act c.person c.latinChurch ∧
+-    ended.tick ≤ returnTime.tick
+-
+-def MayReturnAtFourteenByCanon112n3 (c : ChurchTransferCase) : Prop :=
+-  ∃ age act time,
+-    c.ageAt c.person time = some age ∧
+-    14 ≤ age.completedYears ∧
+-    c.childReturnDeclaration = some (act, time) ∧
+-    c.childDeclaresReturn act c.person c.latinChurch
++    (c : ChurchTransferCase) (now : Instant) : Prop :=
++  PriorTransferAt c now ∧
++  ∃ spouse marriage act time ended,
++    SpouseDeclarationRoute c spouse marriage act time ∧
++    c.marriageEndedAt marriage = some ended ∧
++    time.tick ≤ ended.tick ∧ ended.tick ≤ now.tick
++
++def MayReturnAtFourteenByCanon112n3 (c : ChurchTransferCase) (now : Instant) : Prop :=
++  PriorTransferAt c now ∧
++  (TransferredParentChildRoute c ∨ MixedMarriageChildRoute c) ∧
++  ∃ age, c.facts.ageAt c.person now = some age ∧ 14 ≤ age.completedYears
+ 
+ theorem child_under_fourteen_cannot_use_fourteen_year_return_route
+-    (c : ChurchTransferCase)
+-    (under : ∀ time age, c.ageAt c.person time = some age →
++    (c : ChurchTransferCase) (now : Instant)
++    (under : ∀ age, c.facts.ageAt c.person now = some age →
+       age.completedYears < 14) :
+-    ¬ MayReturnAtFourteenByCanon112n3 c := by
+-  intro returnRoute
+-  rcases returnRoute with ⟨age, _, time, ageAt, fourteen, _, _⟩
+-  exact (Nat.not_lt_of_ge fourteen) (under time age ageAt)
++    ¬ MayReturnAtFourteenByCanon112n3 c now := by
++  rintro ⟨_, _, age, recorded, fourteen⟩
++  exact (Nat.not_lt_of_ge fourteen) (under age recorded)
+ 
+ /-- Long practice of another rite is not one of the four legal routes. -/
+ theorem practice_alone_does_not_supply_transfer_route
+     (c : ChurchTransferCase)
+-    (_practice : c.sacramentalPracticeIn c.person c.targetChurch c.baptizedAt)
++    (_practice : c.sacramentalPracticeIn c.person c.targetChurch c.groundAt)
+     (noPermission : c.apostolicPermission = none)
+     (noMarriageDeclaration : c.marriageDeclaration = none)
+-    (noChildGround : ¬ ∃ age,
+-      c.ageAt c.person c.baptizedAt = some age ∧
+-      age.completedYears < 14) :
++    (noChildGround : ¬ UnderFourteenAtGround c) :
+     ¬ TransferByCanon112p1 c := by
+   intro transfer
+   cases transfer with
+-  | apostolicPermission act selected _ _ =>
++  | apostolicPermission permission =>
++    rcases permission with ⟨act, selected, _, _, _⟩
+     rw [noPermission] at selected
+     cases selected
+-  | spouseDeclaration act time _ selected _ _ _ =>
++  | spouseDeclaration _ _ _ _ route =>
++    have selected := route.2.2.2.2.1
+     rw [noMarriageDeclaration] at selected
+     cases selected
+-  | childOfTransferredParent under _ => exact noChildGround under
+-  | mixedMarriageChild under _ _ _ => exact noChildGround under
++  | childOfTransferredParent route => exact noChildGround route.1
++  | mixedMarriageChild route => exact noChildGround route.1
+ 
+ theorem identified_under_fourteen_child_of_transferred_parent_has_transfer_route
+-    (c : ChurchTransferCase) (age : Age)
+-    (recorded : c.ageAt c.person c.baptizedAt = some age)
++    (c : ChurchTransferCase) (age : Age) (parent : PhysicalPersonId)
++    (recorded : c.facts.ageAt c.person c.groundAt = some age)
+     (underFourteen : age.completedYears < 14)
+-    (parentRoute : c.parentTransferUnder112n1Or2
+-      c.parent c.targetChurch c.baptizedAt) :
++    (parentOf : c.parentOf parent c.person)
++    (parentRoute : c.parentTransferUnder112n1Or2 parent c.targetChurch c.groundAt) :
+     TransferByCanon112p1 c :=
+-  .childOfTransferredParent ⟨age, recorded, underFourteen⟩ parentRoute
++  .childOfTransferredParent ⟨⟨age, recorded, underFourteen⟩, parent, parentOf, parentRoute⟩
+ 
+ theorem identified_under_fourteen_mixed_marriage_child_has_transfer_route
+-    (c : ChurchTransferCase) (age : Age)
+-    (recorded : c.ageAt c.person c.baptizedAt = some age)
++    (c : ChurchTransferCase) (age : Age) (parent spouse : PhysicalPersonId)
++    (marriage : EventId)
++    (recorded : c.facts.ageAt c.person c.groundAt = some age)
+     (underFourteen : age.completedYears < 14)
+-    (mixed : c.mixedMarriage c.marriage)
+-    (catholic : c.catholicParty c.parent)
+-    (parentTransferred : c.parentLegitimatelyTransferred
+-      c.parent c.targetChurch c.baptizedAt) :
++    (parentOf : c.parentOf parent c.person)
++    (distinct : parent ≠ spouse)
++    (marriageOf : c.marriageOf marriage parent spouse)
++    (mixed : c.mixedMarriage marriage)
++    (ongoing : c.marriageConcludedOrOngoingAt marriage c.groundAt)
++    (catholic : c.catholicParty parent)
++    (parentTransferred : c.parentLegitimatelyTransferred parent c.targetChurch c.groundAt) :
+     TransferByCanon112p1 c :=
+-  .mixedMarriageChild ⟨age, recorded, underFourteen⟩ mixed catholic parentTransferred
++  .mixedMarriageChild ⟨⟨age, recorded, underFourteen⟩, parent, spouse, marriage,
++    parentOf, distinct, marriageOf, mixed, ongoing, catholic, parentTransferred⟩
+ 
+ theorem mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer
+     (c : ChurchTransferCase)
+-    (practice : c.sacramentalPracticeIn c.person c.targetChurch c.baptizedAt)
++    (practice : c.sacramentalPracticeIn c.person c.targetChurch c.groundAt)
+     (noPermission : c.apostolicPermission = none)
+     (noDeclaration : c.marriageDeclaration = none)
+-    (noAge : c.ageAt c.person c.baptizedAt = none) :
++    (noAge : c.facts.ageAt c.person c.groundAt = none) :
+     ¬ TransferByCanon112p1 c := by
+   apply practice_alone_does_not_supply_transfer_route c practice noPermission noDeclaration
+   rintro ⟨age, recorded, _⟩
+@@ -252,78 +230,139 @@ inductive DeclarationOfficial where
+   | properPastor (person : SubjectId)
+   | delegatedPriest (person : SubjectId)
+ 
+-structure TransferDeclarationCase where
+-  transfer : ChurchTransferCase
++structure TransferDeclarationEvidence (transfer : ChurchTransferCase) where
+   declaration : ActId
+   declarationEvent : EventId
+   declaredAt : Instant
+-  declarationOccurred : transfer.facts.facts.eventOccurred
+-    declarationEvent declaredAt
++  declarationOccurred : transfer.facts.facts.eventOccurred declarationEvent declaredAt
+   declarationActor : transfer.facts.facts.participant declaration
+     (.physical transfer.person) .actor
+   actAtEvent : ActId → EventId → Prop
+   actualActEvent : actAtEvent declaration declarationEvent
+   declarationOfTransfer : ActId → PhysicalPersonId → ChurchId → Prop
+-  actualDeclaration : declarationOfTransfer declaration
+-    transfer.person transfer.targetChurch
++  actualDeclaration : declarationOfTransfer declaration transfer.person transfer.targetChurch
+   official : DeclarationOfficial
++  officialPerson : PhysicalPersonId
++  identifiesOfficial : DeclarationOfficial → PhysicalPersonId → Prop
++  officialIdentified : identifiesOfficial official officialPerson
+   witnessedByOfficial : DeclarationOfficial → ActId → Prop
+-  authorizedOfficial : DeclarationOfficial → PhysicalPersonId → Prop
++  authorizedOfficial : DeclarationOfficial → ChurchId → PhysicalPersonId → Instant → Prop
+   witnesses : List PhysicalPersonId
+   witnessesDistinct : witnesses.Nodup
++  declarantNotWitness : transfer.person ∉ witnesses
++  officialNotWitness : officialPerson ∉ witnesses
+   witnessed : PhysicalPersonId → ActId → Prop
+-  apostolicRescript : Option (ActId × Instant)
++
++structure TransferDeclarationCase where
++  transfer : ChurchTransferCase
++  ordinaryDeclaration : Option (TransferDeclarationEvidence transfer)
++  priorTransfer : Option ChurchTransferCase
++  rescriptFromSee : ActId → SubjectId → Prop
++  rescriptFor : ActId → PhysicalPersonId → ChurchId → Prop
+   rescriptChangesEffectTime : ActId → Instant → Prop
+-  enteredInBaptismRegister : PhysicalPersonId → ActId → Prop
+-
+-def OrdinaryDeclarationFormByCanon112p3
+-    (c : TransferDeclarationCase) : Prop :=
+-  TransferByCanon112p1 c.transfer ∧
+-  c.authorizedOfficial c.official c.transfer.person ∧
+-  c.witnessedByOfficial c.official c.declaration ∧
+-  2 ≤ c.witnesses.length ∧
+-  ∀ p, p ∈ c.witnesses → c.witnessed p c.declaration
+-
+-inductive EffectByCanon112p3Latin
+-    (c : TransferDeclarationCase) : Instant → Prop where
+-  | declaration :
+-      OrdinaryDeclarationFormByCanon112p3 c →
+-      c.apostolicRescript = none →
+-      EffectByCanon112p3Latin c c.declaredAt
++  enteredInBaptismRegister : PhysicalPersonId → EventId → ChurchId → Instant → Prop
++
++def ReturnGroundByCanon112 (c : TransferDeclarationCase) : Prop :=
++  ∃ previous, c.priorTransfer = some previous ∧
++    previous.person = c.transfer.person ∧
++    previous.targetChurch = c.transfer.currentChurch ∧
++    previous.latinChurch = c.transfer.targetChurch ∧
++    (MayReturnToLatinAfterMarriageByCanon112n2 previous c.transfer.groundAt ∨
++     MayReturnAtFourteenByCanon112n3 previous c.transfer.groundAt)
++
++def TransferGroundByCanon112 (c : TransferDeclarationCase) : Prop :=
++  TransferByCanon112p1 c.transfer ∨ ReturnGroundByCanon112 c
++
++/-- Where the ground is the spouse's declaration itself, the ordinary
++form must apply to that declaration, not a different act. -/
++def DeclarationGroundByCanon112 (c : TransferDeclarationCase)
++    (d : TransferDeclarationEvidence c.transfer) : Prop :=
++  ApostolicPermissionRoute c.transfer ∨
++  (∃ spouse marriage,
++    SpouseDeclarationRoute c.transfer spouse marriage d.declaration d.declaredAt) ∨
++  TransferredParentChildRoute c.transfer ∨ MixedMarriageChildRoute c.transfer ∨
++  ReturnGroundByCanon112 c
++
++theorem declaration_ground_implies_transfer_ground
++    (c : TransferDeclarationCase) (d : TransferDeclarationEvidence c.transfer)
++    (ground : DeclarationGroundByCanon112 c d) : TransferGroundByCanon112 c := by
++  rcases ground with permission | ⟨spouse, marriage, route⟩ | child | mixed | returned
++  · exact Or.inl (.apostolicPermission permission)
++  · exact Or.inl (.spouseDeclaration spouse marriage d.declaration d.declaredAt route)
++  · exact Or.inl (.childOfTransferredParent child)
++  · exact Or.inl (.mixedMarriageChild mixed)
++  · exact Or.inr returned
++
++def OrdinaryDeclarationFormByCanon112p3 (c : TransferDeclarationCase)
++    (d : TransferDeclarationEvidence c.transfer) : Prop :=
++  c.ordinaryDeclaration = some d ∧
++  DeclarationGroundByCanon112 c d ∧
++  c.transfer.groundAt.tick ≤ d.declaredAt.tick ∧
++  d.authorizedOfficial d.official c.transfer.targetChurch c.transfer.person d.declaredAt ∧
++  d.witnessedByOfficial d.official d.declaration ∧
++  2 ≤ d.witnesses.length ∧
++  ∀ p, p ∈ d.witnesses → d.witnessed p d.declaration
++
++def ApplicableRescriptByCanon112p3 (c : TransferDeclarationCase)
++    (act : ActId) (time : Instant) : Prop :=
++  c.rescriptFromSee act c.transfer.apostolicSee ∧
++  c.rescriptFor act c.transfer.person c.transfer.targetChurch ∧
++  c.rescriptChangesEffectTime act time ∧ c.transfer.baptizedAt.tick ≤ time.tick
++
++inductive EffectByCanon112p3Latin (c : TransferDeclarationCase) : Instant → Prop where
++  | declaration (d : TransferDeclarationEvidence c.transfer) :
++      OrdinaryDeclarationFormByCanon112p3 c d →
++      (¬ ∃ act time, ApplicableRescriptByCanon112p3 c act time) →
++      EffectByCanon112p3Latin c d.declaredAt
+   | rescript (act : ActId) (time : Instant) :
+-      TransferByCanon112p1 c.transfer →
+-      c.apostolicRescript = some (act, time) →
+-      c.rescriptChangesEffectTime act time →
++      TransferGroundByCanon112 c →
++      ApplicableRescriptByCanon112p3 c act time →
+       EffectByCanon112p3Latin c time
+ 
+-def BaptismRegisterDutyByCanon112p3Latin
+-    (c : TransferDeclarationCase) : Prop :=
+-  (∃ time, EffectByCanon112p3Latin c time) →
+-    c.enteredInBaptismRegister c.transfer.person c.declaration
++theorem practice_without_any_legal_ground_does_not_have_effect
++    (c : TransferDeclarationCase) (time : Instant)
++    (_practice : c.transfer.sacramentalPracticeIn
++      c.transfer.person c.transfer.targetChurch c.transfer.groundAt)
++    (noGround : ¬ TransferGroundByCanon112 c) :
++    ¬ EffectByCanon112p3Latin c time := by
++  intro effect
++  cases effect with
++  | declaration d form _ =>
++    exact noGround (declaration_ground_implies_transfer_ground c d form.2.1)
++  | rescript _ _ ground _ => exact noGround ground
++
++/-- The duty remains present even when no entry has been made. -/
++def BaptismRegisterDutyByCanon112p3Latin (c : TransferDeclarationCase) : Prop :=
++  ∃ time, EffectByCanon112p3Latin c time
++
++def BaptismRegisterCompliantByCanon112p3Latin (c : TransferDeclarationCase) : Prop :=
++  ∀ time, EffectByCanon112p3Latin c time →
++    c.enteredInBaptismRegister c.transfer.person c.transfer.baptism c.transfer.targetChurch time
+ 
+ theorem ordinary_declared_transfer_takes_effect_at_declaration
+-    (c : TransferDeclarationCase)
+-    (form : OrdinaryDeclarationFormByCanon112p3 c)
+-    (noRescript : c.apostolicRescript = none) :
+-    EffectByCanon112p3Latin c c.declaredAt :=
+-  .declaration form noRescript
++    (c : TransferDeclarationCase) (d : TransferDeclarationEvidence c.transfer)
++    (form : OrdinaryDeclarationFormByCanon112p3 c d)
++    (noApplicable : ¬ ∃ act time, ApplicableRescriptByCanon112p3 c act time) :
++    EffectByCanon112p3Latin c d.declaredAt :=
++  .declaration d form noApplicable
+ 
+ theorem one_witness_does_not_meet_ordinary_declaration_form
+-    (c : TransferDeclarationCase) (p : PhysicalPersonId)
+-    (one : c.witnesses = [p]) :
+-    ¬ OrdinaryDeclarationFormByCanon112p3 c := by
++    (c : TransferDeclarationCase) (d : TransferDeclarationEvidence c.transfer)
++    (p : PhysicalPersonId) (one : d.witnesses = [p]) :
++    ¬ OrdinaryDeclarationFormByCanon112p3 c d := by
+   intro form
+-  have enough := form.2.2.2.1
++  have enough := form.2.2.2.2.2.1
+   rw [one] at enough
+   exact (by decide : ¬ 2 ≤ 1) enough
+ 
+ theorem unrecorded_effective_transfer_violates_register_duty
+     (c : TransferDeclarationCase) (time : Instant)
+     (effect : EffectByCanon112p3Latin c time)
+-    (unrecorded : ¬ c.enteredInBaptismRegister
+-      c.transfer.person c.declaration) :
+-    ¬ BaptismRegisterDutyByCanon112p3Latin c := by
+-  intro duty
+-  exact unrecorded (duty ⟨time, effect⟩)
++    (unrecorded : ¬ c.enteredInBaptismRegister c.transfer.person
++      c.transfer.baptism c.transfer.targetChurch time) :
++    BaptismRegisterDutyByCanon112p3Latin c ∧
++      ¬ BaptismRegisterCompliantByCanon112p3Latin c := by
++  have duty : BaptismRegisterDutyByCanon112p3Latin c := ⟨time, effect⟩
++  exact ⟨duty, fun compliant => unrecorded (compliant time effect)⟩
+ 
+ end CanonLaw.Stage4.ChurchAscriptionTransfer
+diff --git a/CanonLaw/Stage4/CollegialVoting.lean b/CanonLaw/Stage4/CollegialVoting.lean
+index 516cf90..9dbf9cc 100644
+--- a/CanonLaw/Stage4/CollegialVoting.lean
++++ b/CanonLaw/Stage4/CollegialVoting.lean
+@@ -13,6 +13,8 @@ structure CollegialMeeting where
+   /-- A college or group of persons. Collective voting does not by itself
+   establish juridic personality of the body. -/
+   college : InstitutionId
++  collegialAct : ActId
++  isCollegialAct : InstitutionId → ActId → Prop
+   membersToConvoke : List PhysicalPersonId
+   distinctConvoked : membersToConvoke.Nodup
+   present : List PhysicalPersonId
+@@ -20,14 +22,14 @@ structure CollegialMeeting where
+   presentWereConvoked : ∀ p, p ∈ present → p ∈ membersToConvoke
+   chair : PhysicalPersonId
+   chairPresent : chair ∈ present
+-  contraryLawOrStatutes : Option WitnessId
+-  explicitlyChangesVotingRule : WitnessId → InstitutionId → Prop
++  applicableLawOrStatute : WitnessId → InstitutionId → ActId → Prop
++  explicitlyChangesVotingRule : WitnessId → InstitutionId → ActId → Prop
+   contrarySurveyComplete : Prop
+ 
+ def DefaultCanon119RuleApplies (m : CollegialMeeting) : Prop :=
+-  m.contrarySurveyComplete ∧
+-    ¬ (∃ witness, m.contraryLawOrStatutes = some witness ∧
+-      m.explicitlyChangesVotingRule witness m.college)
++  m.isCollegialAct m.college m.collegialAct ∧ m.contrarySurveyComplete ∧
++    ¬ (∃ witness, m.applicableLawOrStatute witness m.college m.collegialAct ∧
++      m.explicitlyChangesVotingRule witness m.college m.collegialAct)
+ 
+ def HasAbsoluteMajority (votes electorate : Nat) : Prop :=
+   2 * votes > electorate
+@@ -46,11 +48,11 @@ theorem exactly_half_present_is_not_canon119_quorum
+ 
+ theorem identified_contrary_rule_blocks_canon119_default
+     (m : CollegialMeeting) (witness : WitnessId)
+-    (selected : m.contraryLawOrStatutes = some witness)
+-    (changes : m.explicitlyChangesVotingRule witness m.college) :
++    (applicable : m.applicableLawOrStatute witness m.college m.collegialAct)
++    (changes : m.explicitlyChangesVotingRule witness m.college m.collegialAct) :
+     ¬ DefaultCanon119RuleApplies m := by
+   intro default
+-  exact default.2 ⟨witness, selected, changes⟩
++  exact default.2.2 ⟨witness, applicable, changes⟩
+ 
+ structure AffairBallot where
+   yesVotes : List PhysicalPersonId
+@@ -62,13 +64,17 @@ structure OtherAffairCase where
+   meeting : CollegialMeeting
+   first : AffairBallot
+   second : AffairBallot
++  scrutinyHeld : ActId → Nat → AffairBallot → Prop
++  firstHeld : scrutinyHeld meeting.collegialAct 1 first
+   yesPresent : ∀ ballot : AffairBallot, ballot = first ∨ ballot = second →
+     ∀ p, p ∈ ballot.yesVotes → p ∈ meeting.present
+   noPresent : ∀ ballot : AffairBallot, ballot = first ∨ ballot = second →
+     ∀ p, p ∈ ballot.noVotes → p ∈ meeting.present
+   noDoubleVote : ∀ ballot : AffairBallot, ballot = first ∨ ballot = second →
+     ∀ p, p ∈ ballot.yesVotes → p ∉ ballot.noVotes
++  presidesOver : PhysicalPersonId → InstitutionId → ActId → Prop
+   chairTieBreak : ActId
++  tieBreakFor : ActId → ActId → Prop
+   chairVotesYes : ActId → PhysicalPersonId → Prop
+   chairVotesNo : ActId → PhysicalPersonId → Prop
+   chairChoiceExclusive : ¬ (chairVotesYes chairTieBreak meeting.chair ∧
+@@ -76,7 +82,14 @@ structure OtherAffairCase where
+ 
+ def TwoEqualBallots (c : OtherAffairCase) : Prop :=
+   c.first.yesVotes.length = c.first.noVotes.length ∧
+-    c.second.yesVotes.length = c.second.noVotes.length
++    c.second.yesVotes.length = c.second.noVotes.length ∧
++    c.scrutinyHeld c.meeting.collegialAct 2 c.second
++
++/-- The chair's permission to break the tie exists even without exercise. -/
++def MayBreakTieByCanon119n2 (c : OtherAffairCase) : Prop :=
++  DefaultCanon119RuleApplies c.meeting ∧ QuorumByCanon119 c.meeting ∧
++  TwoEqualBallots c ∧
++  c.presidesOver c.meeting.chair c.meeting.college c.meeting.collegialAct
+ 
+ inductive DecisionByCanon119n2 (c : OtherAffairCase) : Bool → Prop where
+   | absoluteMajority :
+@@ -87,18 +100,18 @@ inductive DecisionByCanon119n2 (c : OtherAffairCase) : Bool → Prop where
+   | secondBallotMajority :
+       DefaultCanon119RuleApplies c.meeting →
+       QuorumByCanon119 c.meeting →
++      (¬ HasAbsoluteMajority c.first.yesVotes.length c.meeting.present.length) →
++      c.scrutinyHeld c.meeting.collegialAct 2 c.second →
+       HasAbsoluteMajority c.second.yesVotes.length c.meeting.present.length →
+       DecisionByCanon119n2 c true
+   | chairApprovesTie :
+-      DefaultCanon119RuleApplies c.meeting →
+-      QuorumByCanon119 c.meeting →
+-      TwoEqualBallots c →
++      MayBreakTieByCanon119n2 c →
++      c.tieBreakFor c.chairTieBreak c.meeting.collegialAct →
+       c.chairVotesYes c.chairTieBreak c.meeting.chair →
+       DecisionByCanon119n2 c true
+   | chairRejectsTie :
+-      DefaultCanon119RuleApplies c.meeting →
+-      QuorumByCanon119 c.meeting →
+-      TwoEqualBallots c →
++      MayBreakTieByCanon119n2 c →
++      c.tieBreakFor c.chairTieBreak c.meeting.collegialAct →
+       c.chairVotesNo c.chairTieBreak c.meeting.chair →
+       DecisionByCanon119n2 c false
+ 
+@@ -116,9 +129,11 @@ theorem two_equal_ballots_allow_chair_to_break_tie
+     (default : DefaultCanon119RuleApplies c.meeting)
+     (quorum : QuorumByCanon119 c.meeting)
+     (tied : TwoEqualBallots c)
++    (presides : c.presidesOver c.meeting.chair c.meeting.college c.meeting.collegialAct)
++    (linked : c.tieBreakFor c.chairTieBreak c.meeting.collegialAct)
+     (chairYes : c.chairVotesYes c.chairTieBreak c.meeting.chair) :
+     DecisionByCanon119n2 c true :=
+-  .chairApprovesTie default quorum tied chairYes
++  .chairApprovesTie ⟨default, quorum, tied, presides⟩ linked chairYes
+ 
+ theorem no_quorum_blocks_canon119_affair_decision
+     (c : OtherAffairCase) (noQuorum : ¬ QuorumByCanon119 c.meeting)
+@@ -127,9 +142,9 @@ theorem no_quorum_blocks_canon119_affair_decision
+   intro decision
+   cases decision with
+   | absoluteMajority _ quorum _ => exact noQuorum quorum
+-  | secondBallotMajority _ quorum _ => exact noQuorum quorum
+-  | chairApprovesTie _ quorum _ _ => exact noQuorum quorum
+-  | chairRejectsTie _ quorum _ _ => exact noQuorum quorum
++  | secondBallotMajority _ quorum _ _ _ => exact noQuorum quorum
++  | chairApprovesTie permission _ _ => exact noQuorum permission.2.1
++  | chairRejectsTie permission _ _ => exact noQuorum permission.2.1
+ 
+ /-- An election ballot records each actual voter and named candidate.
+ The vote count is derived from the ballot list, never supplied independently. -/
+@@ -149,14 +164,17 @@ structure ElectionCase where
+   meeting : CollegialMeeting
+   /-- Identity of the election to which the three recorded rounds belong. -/
+   eventId : EventId
++  electionOf : EventId → ActId → Prop
++  identifiedElection : electionOf eventId meeting.collegialAct
+   candidates : List PhysicalPersonId
+   distinctCandidates : candidates.Nodup
+   first : ElectionBallot meeting candidates
+   second : ElectionBallot meeting candidates
+   third : ElectionBallot meeting candidates
++  scrutinyHeld : EventId → Nat → List (PhysicalPersonId × PhysicalPersonId) → Prop
++  firstHeld : scrutinyHeld eventId 1 first.votes
+   birthInstant : PhysicalPersonId → Instant
+   bornAt : PhysicalPersonId → Instant → Prop
+-  verifiedBirth : ∀ p, p ∈ candidates → bornAt p (birthInstant p)
+   birthFunctional : ∀ p t, bornAt p t → t = birthInstant p
+ 
+ def Indecisive (c : ElectionCase)
+@@ -171,6 +189,7 @@ def BetterRank (c : ElectionCase)
+     (a b : PhysicalPersonId) : Prop :=
+   c.second.votesFor b < c.second.votesFor a ∨
+   (c.second.votesFor a = c.second.votesFor b ∧
++    c.bornAt a (c.birthInstant a) ∧ c.bornAt b (c.birthInstant b) ∧
+     (c.birthInstant a).tick < (c.birthInstant b).tick)
+ 
+ /-- The witness supplies age seniority but no precedence between candidates
+@@ -182,7 +201,7 @@ theorem equal_votes_and_equal_birth_instants_give_no_seniority
+     (birth : c.birthInstant a = c.birthInstant b) :
+     ¬ BetterRank c a b := by
+   intro rank
+-  rcases rank with more | ⟨_, older⟩
++  rcases rank with more | ⟨_, _, _, older⟩
+   · rw [votes] at more
+     exact (Nat.lt_irrefl _) more
+   · rw [birth] at older
+@@ -207,6 +226,7 @@ inductive ElectedByCanon119n1 (c : ElectionCase) :
+       DefaultCanon119RuleApplies c.meeting →
+       QuorumByCanon119 c.meeting →
+       Indecisive c c.first →
++      c.scrutinyHeld c.eventId 2 c.second.votes →
+       winner ∈ c.candidates →
+       HasAbsoluteMajority (c.second.votesFor winner) c.meeting.present.length →
+       ElectedByCanon119n1 c winner
+@@ -214,6 +234,8 @@ inductive ElectedByCanon119n1 (c : ElectionCase) :
+       DefaultCanon119RuleApplies c.meeting →
+       QuorumByCanon119 c.meeting →
+       Indecisive c c.first → Indecisive c c.second →
++      c.scrutinyHeld c.eventId 2 c.second.votes →
++      c.scrutinyHeld c.eventId 3 c.third.votes →
+       TopTwoAfterTwoBallots c winner loser →
+       c.third.votesFor loser < c.third.votesFor winner →
+       ElectedByCanon119n1 c winner
+@@ -221,8 +243,12 @@ inductive ElectedByCanon119n1 (c : ElectionCase) :
+       DefaultCanon119RuleApplies c.meeting →
+       QuorumByCanon119 c.meeting →
+       Indecisive c c.first → Indecisive c c.second →
++      c.scrutinyHeld c.eventId 2 c.second.votes →
++      c.scrutinyHeld c.eventId 3 c.third.votes →
+       TopTwoAfterTwoBallots c older younger →
+       c.third.votesFor older = c.third.votesFor younger →
++      c.bornAt older (c.birthInstant older) →
++      c.bornAt younger (c.birthInstant younger) →
+       (c.birthInstant older).tick < (c.birthInstant younger).tick →
+       ElectedByCanon119n1 c older
+ 
+@@ -242,13 +268,17 @@ theorem third_ballot_tie_elects_older_finalist
+     (quorum : QuorumByCanon119 c.meeting)
+     (firstIndecisive : Indecisive c c.first)
+     (secondIndecisive : Indecisive c c.second)
++    (secondHeld : c.scrutinyHeld c.eventId 2 c.second.votes)
++    (thirdHeld : c.scrutinyHeld c.eventId 3 c.third.votes)
+     (finalists : TopTwoAfterTwoBallots c older younger)
+     (tied : c.third.votesFor older = c.third.votesFor younger)
++    (olderBirth : c.bornAt older (c.birthInstant older))
++    (youngerBirth : c.bornAt younger (c.birthInstant younger))
+     (olderByBirth : (c.birthInstant older).tick <
+       (c.birthInstant younger).tick) :
+     ElectedByCanon119n1 c older :=
+   .thirdTieOlder older younger default quorum firstIndecisive
+-    secondIndecisive finalists tied olderByBirth
++    secondIndecisive secondHeld thirdHeld finalists tied olderBirth youngerBirth olderByBirth
+ 
+ theorem no_quorum_blocks_all_canon119_election_routes
+     (c : ElectionCase) (noQuorum : ¬ QuorumByCanon119 c.meeting)
+@@ -257,9 +287,9 @@ theorem no_quorum_blocks_all_canon119_election_routes
+   intro elected
+   cases elected with
+   | firstMajority _ quorum _ _ => exact noQuorum quorum
+-  | secondMajority _ quorum _ _ _ => exact noQuorum quorum
+-  | thirdHigher _ _ quorum _ _ _ _ => exact noQuorum quorum
+-  | thirdTieOlder _ _ quorum _ _ _ _ _ => exact noQuorum quorum
++  | secondMajority _ quorum _ _ _ _ => exact noQuorum quorum
++  | thirdHigher _ _ quorum _ _ _ _ _ _ => exact noQuorum quorum
++  | thirdTieOlder _ _ quorum _ _ _ _ _ _ _ _ _ => exact noQuorum quorum
+ 
+ theorem elected_person_is_listed_candidate
+     (c : ElectionCase) (winner : PhysicalPersonId)
+@@ -267,8 +297,8 @@ theorem elected_person_is_listed_candidate
+     winner ∈ c.candidates := by
+   cases elected with
+   | firstMajority _ _ candidate _ => exact candidate
+-  | secondMajority _ _ _ candidate _ => exact candidate
+-  | thirdHigher _ _ _ _ _ finalists _ => exact finalists.1
+-  | thirdTieOlder _ _ _ _ _ finalists _ _ => exact finalists.1
++  | secondMajority _ _ _ _ candidate _ => exact candidate
++  | thirdHigher _ _ _ _ _ _ _ finalists _ => exact finalists.1
++  | thirdTieOlder _ _ _ _ _ _ _ finalists _ _ _ _ => exact finalists.1
+ 
+ end CanonLaw.Stage4.CollegialVoting
+diff --git a/CanonLaw/Stage4/DomicileDerivation.lean b/CanonLaw/Stage4/DomicileDerivation.lean
+index 0087f1e..4dc3cca 100644
+--- a/CanonLaw/Stage4/DomicileDerivation.lean
++++ b/CanonLaw/Stage4/DomicileDerivation.lean
+@@ -15,131 +15,145 @@ structure ReligiousHouseModel where
+   acquisition : AcquisitionModel
+   memberOf : PhysicalPersonId → InstitutionId → Instant → Prop
+   kindOf : InstitutionId → ReligiousCommunityKind → Prop
++  religiousHouse : InstitutionId → Prop
+   attachedTo : PhysicalPersonId → InstitutionId → Instant → Prop
+-  houseOf : InstitutionId → TerritoryId → Prop
+-  residingInHouse : PhysicalPersonId → TerritoryId → Instant → Prop
+-  houseResidenceIsTerritorial : ∀ p house t,
+-    residingInHouse p house t → acquisition.facts.resides p house t
+-  domicileFromAttachment : ∀ p community house t,
++  houseOf : InstitutionId → InstitutionId → Prop
++  houseLocatedAt : InstitutionId → TerritoryId → Instant → Prop
++  residingInHouse : PhysicalPersonId → InstitutionId → Instant → Prop
++  houseWithinEcclesiasticalTerritory : InstitutionId → TerritoryId → Instant → Prop
++  houseIntendsThreeMonthsUnlessCalled : PhysicalPersonId → InstitutionId → Instant → Prop
++  houseCompletedThreeMonths : PhysicalPersonId → InstitutionId → Instant → Prop
++  houseResidenceIsTerritorial : ∀ p house place t,
++    houseLocatedAt house place t → residingInHouse p house t →
++    acquisition.facts.resides p place t
++  houseDurationIsTerritorial : ∀ p house place t,
++    houseLocatedAt house place t →
++    (houseIntendsThreeMonthsUnlessCalled p house t ∨ houseCompletedThreeMonths p house t) →
++    (acquisition.facts.intendsThreeMonths p place t ∨
++      acquisition.facts.completedThreeMonths p place t)
++  domicileFromAttachment : ∀ p community house place t,
+     (kindOf community .religiousInstitute ∨
+       kindOf community .societyOfApostolicLife) →
+-    memberOf p community t → attachedTo p community t →
+-    houseOf community house → acquisition.facts.domicile p house t
++    memberOf p community t → attachedTo p house t →
++    houseOf community house → houseLocatedAt house place t →
++    acquisition.facts.domicile p place t
+ 
+ theorem institute_member_has_house_domicile (m : ReligiousHouseModel)
+-    (p : PhysicalPersonId) (community : InstitutionId)
+-    (house : TerritoryId) (t : Instant)
++    (p : PhysicalPersonId) (community house : InstitutionId)
++    (place : TerritoryId) (t : Instant)
+     (kind : m.kindOf community .religiousInstitute)
+     (member : m.memberOf p community t)
+-    (attached : m.attachedTo p community t)
+-    (located : m.houseOf community house) :
+-    residentAt m.acquisition.facts p house t := by
+-  exact m.domicileFromAttachment p community house t
+-    (Or.inl kind) member attached located
++    (attached : m.attachedTo p house t)
++    (belongs : m.houseOf community house)
++    (located : m.houseLocatedAt house place t) :
++    residentAt m.acquisition.facts p place t := by
++  exact m.domicileFromAttachment p community house place t
++    (Or.inl kind) member attached belongs located
+ 
+ theorem society_member_has_house_domicile (m : ReligiousHouseModel)
+-    (p : PhysicalPersonId) (community : InstitutionId)
+-    (house : TerritoryId) (t : Instant)
++    (p : PhysicalPersonId) (community house : InstitutionId)
++    (place : TerritoryId) (t : Instant)
+     (kind : m.kindOf community .societyOfApostolicLife)
+     (member : m.memberOf p community t)
+-    (attached : m.attachedTo p community t)
+-    (located : m.houseOf community house) :
+-    residentAt m.acquisition.facts p house t := by
+-  exact m.domicileFromAttachment p community house t
+-    (Or.inr kind) member attached located
+-
+-theorem residence_in_house_with_three_month_ground_gives_quasi_domicile
+-    (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (community : InstitutionId) (house : TerritoryId) (t : Instant)
+-    (_kind : m.kindOf community .religiousInstitute ∨
+-      m.kindOf community .societyOfApostolicLife)
+-    (_member : m.memberOf p community t)
+-    (_house : m.houseOf community house)
+-    (resides : m.residingInHouse p house t)
+-    (threeMonths : m.acquisition.facts.intendsThreeMonths p house t ∨
+-      m.acquisition.facts.completedThreeMonths p house t) :
+-    temporaryResidentAt m.acquisition.facts p house t := by
+-  exact m.acquisition.quasiFromGround p house t
+-    ⟨m.houseResidenceIsTerritorial p house t resides, threeMonths⟩
+-
+-/-- The c.103 domicile effect is derived from an identified member's house
+-attachment. This legal relation does not require `domicileFromAttachment`
+-as an input; that field remains a conditional bridge to the older carrier. -/
++    (attached : m.attachedTo p house t)
++    (belongs : m.houseOf community house)
++    (located : m.houseLocatedAt house place t) :
++    residentAt m.acquisition.facts p place t := by
++  exact m.domicileFromAttachment p community house place t
++    (Or.inr kind) member attached belongs located
++
++/-- Domicile derives from attachment to the specified house, not membership
++alone or assignment to some other house of the same community. -/
+ inductive Canon103Domicile (m : ReligiousHouseModel)
+-    (p : PhysicalPersonId) (house : TerritoryId) (t : Instant) : Prop where
+-  | attached (community : InstitutionId) :
++    (p : PhysicalPersonId) (place : TerritoryId) (t : Instant) : Prop where
++  | attached (community house : InstitutionId) :
+       (m.kindOf community .religiousInstitute ∨
+         m.kindOf community .societyOfApostolicLife) →
+       m.memberOf p community t →
+-      m.attachedTo p community t →
+-      m.houseOf community house → Canon103Domicile m p house t
++      m.attachedTo p house t →
++      m.houseOf community house →
++      m.houseLocatedAt house place t →
++      Canon103Domicile m p place t
+ 
+-/-- A c.103 quasi-domicile additionally needs the c.102 §2 ground at the
+-house of residence. Attachment to a different house is not enough. -/
++/-- Quasi-domicile needs the c.102 §2 ground at the actual house of
++residence, independently of whether the person is attached to that house. -/
+ def Canon103QuasiDomicile (m : ReligiousHouseModel)
+-    (p : PhysicalPersonId) (house : TerritoryId) (t : Instant) : Prop :=
+-  ∃ community : InstitutionId,
++    (p : PhysicalPersonId) (place : TerritoryId) (t : Instant) : Prop :=
++  ∃ community house : InstitutionId,
+     (m.kindOf community .religiousInstitute ∨
+         m.kindOf community .societyOfApostolicLife) ∧
+       m.memberOf p community t ∧
+-      m.houseOf community house ∧
++      m.religiousHouse house ∧
++      m.houseLocatedAt house place t ∧
++      m.houseWithinEcclesiasticalTerritory house place t ∧
+       m.residingInHouse p house t ∧
+-      (m.acquisition.facts.intendsThreeMonths p house t ∨
+-        m.acquisition.facts.completedThreeMonths p house t)
++      (m.houseIntendsThreeMonthsUnlessCalled p house t ∨
++        m.houseCompletedThreeMonths p house t)
+ 
+ theorem attached_religious_member_acquires_canon103_domicile
+     (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (community : InstitutionId) (house : TerritoryId) (t : Instant)
++    (community house : InstitutionId) (place : TerritoryId) (t : Instant)
+     (kind : m.kindOf community .religiousInstitute ∨
+       m.kindOf community .societyOfApostolicLife)
+     (member : m.memberOf p community t)
+-    (attached : m.attachedTo p community t)
+-    (located : m.houseOf community house) :
+-    Canon103Domicile m p house t :=
+-  .attached community kind member attached located
++    (attached : m.attachedTo p house t)
++    (belongs : m.houseOf community house)
++    (located : m.houseLocatedAt house place t) :
++    Canon103Domicile m p place t :=
++  .attached community house kind member attached belongs located
+ 
+ theorem resident_member_with_three_month_ground_acquires_canon103_quasi
+     (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (community : InstitutionId) (house : TerritoryId) (t : Instant)
++    (community house : InstitutionId) (place : TerritoryId) (t : Instant)
+     (kind : m.kindOf community .religiousInstitute ∨
+       m.kindOf community .societyOfApostolicLife)
+     (member : m.memberOf p community t)
+-    (located : m.houseOf community house)
++    (isHouse : m.religiousHouse house)
++    (located : m.houseLocatedAt house place t)
++    (scope : m.houseWithinEcclesiasticalTerritory house place t)
+     (residence : m.residingInHouse p house t)
+-    (duration : m.acquisition.facts.intendsThreeMonths p house t ∨
+-      m.acquisition.facts.completedThreeMonths p house t) :
+-    Canon103QuasiDomicile m p house t :=
+-  ⟨community, kind, member, located, residence, duration⟩
++    (duration : m.houseIntendsThreeMonthsUnlessCalled p house t ∨
++      m.houseCompletedThreeMonths p house t) :
++    Canon103QuasiDomicile m p place t :=
++  ⟨community, house, kind, member, isHouse, located, scope, residence, duration⟩
+ 
+ theorem no_membership_excludes_canon103_quasi
+     (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (house : TerritoryId) (t : Instant)
++    (place : TerritoryId) (t : Instant)
+     (noMembership : ∀ community, ¬ m.memberOf p community t) :
+-    ¬ Canon103QuasiDomicile m p house t := by
++    ¬ Canon103QuasiDomicile m p place t := by
+   intro home
+-  rcases home with ⟨community, _, member, _, _, _⟩
++  rcases home with ⟨community, _, _, member, _, _, _, _, _⟩
+   exact noMembership community member
+ 
+ theorem no_membership_excludes_canon103_domicile
+     (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (house : TerritoryId) (t : Instant)
++    (place : TerritoryId) (t : Instant)
+     (noMembership : ∀ community, ¬ m.memberOf p community t) :
+-    ¬ Canon103Domicile m p house t := by
++    ¬ Canon103Domicile m p place t := by
+   intro home
+   cases home with
+-  | attached community _ member _ _ =>
++  | attached community _ _ member _ _ _ =>
+     exact noMembership community member
+ 
+ theorem canon103_quasi_domicile_agrees_with_canon102_ground
+     (m : ReligiousHouseModel) (p : PhysicalPersonId)
+-    (house : TerritoryId) (t : Instant)
+-    (home : Canon103QuasiDomicile m p house t) :
+-    quasiAcquisitionGround m.acquisition.facts p house t ∧
+-      temporaryResidentAt m.acquisition.facts p house t := by
+-  rcases home with ⟨community, _, _, _, residence, duration⟩
+-  have ground : quasiAcquisitionGround m.acquisition.facts p house t :=
+-    ⟨m.houseResidenceIsTerritorial p house t residence, duration⟩
+-  exact ⟨ground, m.acquisition.quasiFromGround p house t ground⟩
++    (place : TerritoryId) (t : Instant)
++    (home : Canon103QuasiDomicile m p place t) :
++    quasiAcquisitionGround m.acquisition.facts p place t ∧
++      temporaryResidentAt m.acquisition.facts p place t := by
++  rcases home with ⟨_, house, _, _, _, located, _, residence, duration⟩
++  have ground : quasiAcquisitionGround m.acquisition.facts p place t :=
++    ⟨m.houseResidenceIsTerritorial p house place t located residence,
++      m.houseDurationIsTerritorial p house place t located duration⟩
++  exact ⟨ground, m.acquisition.quasiFromGround p place t ground⟩
++
++theorem residence_in_house_with_three_month_ground_gives_quasi_domicile
++    (m : ReligiousHouseModel) (p : PhysicalPersonId)
++    (place : TerritoryId) (t : Instant)
++    (home : Canon103QuasiDomicile m p place t) :
++    temporaryResidentAt m.acquisition.facts p place t :=
++  (canon103_quasi_domicile_agrees_with_canon102_ground m p place t home).2
+ 
+ /-- C.104 states a duty of spouses to share a home, with two grounds for
+ separate homes. The permission does not assert that either spouse has
+@@ -149,9 +163,9 @@ structure SpousesHomeCase where
+   spouseOne : PhysicalPersonId
+   spouseTwo : PhysicalPersonId
+   distinct : spouseOne ≠ spouseTwo
+-  validMarriage : PhysicalPersonId → PhysicalPersonId → Prop
+-  married : validMarriage spouseOne spouseTwo
+   instant : Instant
++  recognizedMarriageAt : PhysicalPersonId → PhysicalPersonId → Instant → Prop
++  married : recognizedMarriageAt spouseOne spouseTwo instant
+   legitimateSeparation : Prop
+   otherJustCause : Prop
+ 
+@@ -161,6 +175,8 @@ def Canon104CommonHomeDuty (c : SpousesHomeCase) : Prop :=
+ def Canon104MayHaveSeparateHomes (c : SpousesHomeCase) : Prop :=
+   c.legitimateSeparation ∨ c.otherJustCause
+ 
++/-- Geographically common home of either kind. Whether mixed kinds meet
++the exact normative requirement is parameterized in OriginAndSpousalHomeReadings. -/
+ def ActuallyCommonHome (c : SpousesHomeCase) : Prop :=
+   ∃ place, hasHomeAt c.facts c.spouseOne place c.instant ∧
+     hasHomeAt c.facts c.spouseTwo place c.instant
+@@ -219,7 +235,7 @@ theorem common_home_duty_does_not_create_a_factual_home
+     fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False,
+     fun _ _ _ => False, fun _ _ _ => False, fun _ _ _ => False⟩
+   let c : SpousesHomeCase := ⟨facts, p, q, different,
+-    fun a b => a = p ∧ b = q, ⟨rfl, rfl⟩, t, False, False⟩
++    t, fun a b time => a = p ∧ b = q ∧ time = t, ⟨rfl, rfl, rfl⟩, False, False⟩
+   refine ⟨c, by simp [Canon104CommonHomeDuty, c], ?_⟩
+   intro actual
+   rcases actual with ⟨place, home, _⟩
+@@ -235,69 +251,104 @@ structure PastoralTerritoryModel where
+   map : EcclesiasticalMap
+   pastorOf : TerritoryId → OfficeId
+   ordinaryOf : TerritoryId → OfficeId
++  canonicallyPastorOfficeForParish : OfficeId → TerritoryId → Instant → Prop
++  canonicallyOrdinaryOfficeForDiocese : OfficeId → TerritoryId → Instant → Prop
++  currentlyResidesInDiocese : PhysicalPersonId → TerritoryId → Instant → Prop
++  dioceseResidenceCoherent : ∀ p diocese t,
++    currentlyResidesInDiocese p diocese t → facts.resides p diocese t
+   currentlyResidesInParish : PhysicalPersonId → TerritoryId → Instant → Prop
+   currentResidenceCoherent : ∀ p parish t,
+     currentlyResidesInParish p parish t → facts.resides p parish t
+ 
++def NoParochialHomeAnywhere (m : PastoralTerritoryModel)
++    (p : PhysicalPersonId) (t : Instant) : Prop :=
++  ∀ parish, m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
++    ¬ parochialHome m.facts p parish t
++
+ inductive ProperPastorByCanon107 (m : PastoralTerritoryModel)
+     (p : PhysicalPersonId) (t : Instant) : OfficeId → Prop where
+   | parochialHome (parish : TerritoryId) :
+       parochialHome m.facts p parish t →
++      m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
+       ProperPastorByCanon107 m p t (m.pastorOf parish)
+   | transientResidence (parish : TerritoryId) :
+       transientAt m.facts p t →
+       m.currentlyResidesInParish p parish t →
++      m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
+       ProperPastorByCanon107 m p t (m.pastorOf parish)
+   | diocesanOnlyResidence (diocese parish : TerritoryId) :
+       diocesanOnlyHome m.map m.facts p diocese t →
+-      m.map.parishOf parish diocese →
++      m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
++      NoParochialHomeAnywhere m p t →
+       m.currentlyResidesInParish p parish t →
++      m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t →
+       ProperPastorByCanon107 m p t (m.pastorOf parish)
+ 
+ inductive ProperOrdinaryByCanon107 (m : PastoralTerritoryModel)
+     (p : PhysicalPersonId) (t : Instant) : OfficeId → Prop where
+   | diocesanHome (diocese : TerritoryId) :
+       diocesanHome m.map m.facts p diocese t →
++      m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
+       ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+   | transientResidence (diocese parish : TerritoryId) :
+       transientAt m.facts p t →
+       m.map.parishOf parish diocese →
+       m.currentlyResidesInParish p parish t →
++      m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
++      ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
++  | transientDiocesanResidence (diocese : TerritoryId) :
++      transientAt m.facts p t →
++      m.currentlyResidesInDiocese p diocese t →
++      m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t →
+       ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese)
+ 
++theorem transient_diocesan_residence_yields_local_ordinary
++    (m : PastoralTerritoryModel) (p : PhysicalPersonId)
++    (diocese : TerritoryId) (t : Instant)
++    (transient : transientAt m.facts p t)
++    (residence : m.currentlyResidesInDiocese p diocese t)
++    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
++    ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese) :=
++  .transientDiocesanResidence diocese transient residence ordinary
++
+ theorem parochial_home_yields_pastor_and_ordinary
+     (m : PastoralTerritoryModel) (p : PhysicalPersonId)
+     (parish diocese : TerritoryId) (t : Instant)
+     (within : m.map.parishOf parish diocese)
+-    (home : parochialHome m.facts p parish t) :
++    (home : parochialHome m.facts p parish t)
++    (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t)
++    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
+     ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+       ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese) :=
+-  ⟨.parochialHome parish home,
++  ⟨.parochialHome parish home pastor,
+     .diocesanHome diocese (parochial_home_is_diocesan m.map m.facts p
+-      parish diocese t within home)⟩
++      parish diocese t within home) ordinary⟩
+ 
+ theorem transient_current_residence_yields_local_pastor_and_ordinary
+     (m : PastoralTerritoryModel) (p : PhysicalPersonId)
+     (parish diocese : TerritoryId) (t : Instant)
+     (transient : transientAt m.facts p t)
+     (within : m.map.parishOf parish diocese)
+-    (present : m.currentlyResidesInParish p parish t) :
++    (present : m.currentlyResidesInParish p parish t)
++    (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t)
++    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) :
+     ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+       ProperOrdinaryByCanon107 m p t (m.ordinaryOf diocese) :=
+-  ⟨.transientResidence parish transient present,
+-    .transientResidence diocese parish transient within present⟩
++  ⟨.transientResidence parish transient present pastor,
++    .transientResidence diocese parish transient within present ordinary⟩
+ 
+ theorem diocesan_only_home_uses_actual_parish_for_pastor
+     (m : PastoralTerritoryModel) (p : PhysicalPersonId)
+     (parish diocese : TerritoryId) (t : Instant)
+     (onlyDiocesan : diocesanOnlyHome m.map m.facts p diocese t)
+-    (within : m.map.parishOf parish diocese)
+-    (present : m.currentlyResidesInParish p parish t) :
++    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t)
++    (noParishHome : NoParochialHomeAnywhere m p t)
++    (present : m.currentlyResidesInParish p parish t)
++    (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t) :
+     ProperPastorByCanon107 m p t (m.pastorOf parish) ∧
+       ¬ parochialHome m.facts p parish t :=
+-  ⟨.diocesanOnlyResidence diocese parish onlyDiocesan within present,
+-    diocesan_only_excludes_parochial_home m.map m.facts p parish
+-      diocese t within onlyDiocesan⟩
++  ⟨.diocesanOnlyResidence diocese parish onlyDiocesan ordinary noParishHome present pastor,
++    noParishHome parish pastor⟩
+ 
+ /-- C.106 applies to each kind of home separately. The later state is a
+ supplied place model after a coherent departure event. The c.105 exception
+@@ -316,7 +367,8 @@ and does not follow from minority or from a mere age observation. -/
+ structure CustodialHomeModel where
+   age : CanonLaw.Stage4.Pilot97.Case
+   homes : PlaceFacts
+-  underPower : PhysicalPersonId → PhysicalPersonId → Instant → Prop
++  lawfulUnderPower : PhysicalPersonId → PhysicalPersonId → Instant → Prop
++  recognizedEcclesiasticalTerritory : TerritoryId → Instant → Prop
+   legitimateCareOtherThanMinority :
+     PhysicalPersonId → PhysicalPersonId → Instant → Prop
+   emancipatedUnderCivilLaw : PhysicalPersonId → Instant → Prop
+@@ -325,10 +377,12 @@ inductive InheritedHomeByCanon105 (m : CustodialHomeModel)
+     (p : PhysicalPersonId) (kind : HomeKind) (place : TerritoryId) : Prop where
+   | minor (authority : PhysicalPersonId) :
+       CanonLaw.Stage4.Pilot97.minorAge m.age p →
+-      m.underPower p authority m.age.instant →
++      authority ≠ p →
++      m.lawfulUnderPower p authority m.age.instant →
+       kind.held m.homes authority place m.age.instant →
+       InheritedHomeByCanon105 m p kind place
+   | otherCare (guardian : PhysicalPersonId) :
++      guardian ≠ p →
+       m.legitimateCareOtherThanMinority p guardian m.age.instant →
+       kind.held m.homes guardian place m.age.instant →
+       InheritedHomeByCanon105 m p kind place
+@@ -337,12 +391,14 @@ def Canon105OwnQuasiDomicileGround (m : CustodialHomeModel)
+     (p : PhysicalPersonId) (place : TerritoryId) : Prop :=
+   CanonLaw.Stage4.Pilot97.minorAge m.age p ∧
+   ¬ CanonLaw.Stage4.Pilot97.infantByAge m.age p ∧
++  m.recognizedEcclesiasticalTerritory place m.age.instant ∧
+   quasiAcquisitionGround m.homes p place m.age.instant
+ 
+ def Canon105OwnDomicileGround (m : CustodialHomeModel)
+     (p : PhysicalPersonId) (place : TerritoryId) : Prop :=
+   CanonLaw.Stage4.Pilot97.minorAge m.age p ∧
+   m.emancipatedUnderCivilLaw p m.age.instant ∧
++  m.recognizedEcclesiasticalTerritory place m.age.instant ∧
+   domicileAcquisitionGround m.homes p place m.age.instant
+ 
+ inductive IndependentHomeByCanon105 (m : CustodialHomeModel)
+@@ -355,38 +411,43 @@ inductive IndependentHomeByCanon105 (m : CustodialHomeModel)
+ theorem minor_inherits_domicile_of_authority (m : CustodialHomeModel)
+     (p authority : PhysicalPersonId) (place : TerritoryId)
+     (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+-    (power : m.underPower p authority m.age.instant)
++    (other : authority ≠ p)
++    (power : m.lawfulUnderPower p authority m.age.instant)
+     (home : m.homes.domicile authority place m.age.instant) :
+     InheritedHomeByCanon105 m p .domicile place :=
+-  .minor authority minor power home
++  .minor authority minor other power home
+ 
+ theorem minor_inherits_quasi_domicile_of_authority
+     (m : CustodialHomeModel) (p authority : PhysicalPersonId)
+     (place : TerritoryId)
+     (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+-    (power : m.underPower p authority m.age.instant)
++    (other : authority ≠ p)
++    (power : m.lawfulUnderPower p authority m.age.instant)
+     (home : m.homes.quasiDomicile authority place m.age.instant) :
+     InheritedHomeByCanon105 m p .quasiDomicile place :=
+-  .minor authority minor power home
++  .minor authority minor other power home
+ 
+ theorem legitimate_other_care_inherits_both_home_kinds
+     (m : CustodialHomeModel) (p guardian : PhysicalPersonId)
+-    (place : TerritoryId)
++    (domicilePlace quasiPlace : TerritoryId)
++    (otherPerson : guardian ≠ p)
+     (care : m.legitimateCareOtherThanMinority p guardian m.age.instant)
+-    (domicile : m.homes.domicile guardian place m.age.instant)
+-    (quasi : m.homes.quasiDomicile guardian place m.age.instant) :
+-    InheritedHomeByCanon105 m p .domicile place ∧
+-      InheritedHomeByCanon105 m p .quasiDomicile place :=
+-  ⟨.otherCare guardian care domicile, .otherCare guardian care quasi⟩
++    (domicile : m.homes.domicile guardian domicilePlace m.age.instant)
++    (quasi : m.homes.quasiDomicile guardian quasiPlace m.age.instant) :
++    InheritedHomeByCanon105 m p .domicile domicilePlace ∧
++      InheritedHomeByCanon105 m p .quasiDomicile quasiPlace :=
++  ⟨.otherCare guardian otherPerson care domicile,
++    .otherCare guardian otherPerson care quasi⟩
+ 
+ theorem noninfant_minor_with_canon102_ground_can_have_own_quasi
+     (m : CustodialHomeModel) (p : PhysicalPersonId)
+     (place : TerritoryId)
+     (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+     (notInfant : ¬ CanonLaw.Stage4.Pilot97.infantByAge m.age p)
++    (scope : m.recognizedEcclesiasticalTerritory place m.age.instant)
+     (ground : quasiAcquisitionGround m.homes p place m.age.instant) :
+     Canon105OwnQuasiDomicileGround m p place :=
+-  ⟨minor, notInfant, ground⟩
++  ⟨minor, notInfant, scope, ground⟩
+ 
+ theorem noninfant_minor_acquires_independent_quasi_route
+     (m : CustodialHomeModel) (p : PhysicalPersonId)
+@@ -408,9 +469,10 @@ theorem emancipated_minor_with_canon102_ground_can_have_own_home
+     (place : TerritoryId)
+     (minor : CanonLaw.Stage4.Pilot97.minorAge m.age p)
+     (emancipated : m.emancipatedUnderCivilLaw p m.age.instant)
++    (scope : m.recognizedEcclesiasticalTerritory place m.age.instant)
+     (ground : domicileAcquisitionGround m.homes p place m.age.instant) :
+     Canon105OwnDomicileGround m p place :=
+-  ⟨minor, emancipated, ground⟩
++  ⟨minor, emancipated, scope, ground⟩
+ 
+ theorem unemancipated_minor_has_no_independent_canon105_domicile_route
+     (m : CustodialHomeModel) (p : PhysicalPersonId)
+@@ -441,10 +503,12 @@ structure DepartureModel where
+   derivativeHomeCoherent : ∀ kind,
+     derivativeHomePreservedBy105 kind person place ↔
+       InheritedHomeByCanon105 custodial person kind place
++  reacquiredBetween : HomeKind → PhysicalPersonId → TerritoryId → Instant → Instant → Prop
+   lossLaw : ∀ kind,
+     kind.held before person place departure.occurredAt →
+     intendsNotToReturn person place departure.id →
+     ¬ derivativeHomePreservedBy105 kind person place →
++    ¬ reacquiredBetween kind person place departure.occurredAt later →
+     ¬ kind.held after person place later
+ 
+ def Canon106LossGround (c : DepartureModel) (kind : HomeKind) : Prop :=
+@@ -466,11 +530,12 @@ theorem canon106_ground_produces_legal_loss (c : DepartureModel)
+   .fromDeparture kind ground
+ 
+ theorem canon106_legal_loss_matches_later_state (c : DepartureModel)
+-    (kind : HomeKind) (lost : HomeLostByCanon106 c kind) :
++    (kind : HomeKind) (lost : HomeLostByCanon106 c kind)
++    (notReacquired : ¬ c.reacquiredBetween kind c.person c.place c.departure.occurredAt c.later) :
+     ¬ kind.held c.after c.person c.place c.later := by
+   cases lost with
+   | fromDeparture ground =>
+-    exact c.lossLaw kind ground.1 ground.2.1 ground.2.2
++    exact c.lossLaw kind ground.1 ground.2.1 ground.2.2 notReacquired
+ 
+ theorem nonreturn_intent_is_necessary_for_canon106_loss
+     (c : DepartureModel) (kind : HomeKind)
+@@ -485,18 +550,20 @@ theorem departure_with_nonreturn_intent_loses_domicile
+       c.departure.occurredAt)
+     (intent : c.intendsNotToReturn c.person c.place c.departure.id)
+     (noDerivative : ¬ c.derivativeHomePreservedBy105 .domicile
+-      c.person c.place) :
++      c.person c.place)
++    (notReacquired : ¬ c.reacquiredBetween .domicile c.person c.place c.departure.occurredAt c.later) :
+     ¬ c.after.domicile c.person c.place c.later :=
+-  c.lossLaw .domicile home intent noDerivative
++  c.lossLaw .domicile home intent noDerivative notReacquired
+ 
+ theorem departure_with_nonreturn_intent_loses_quasi_domicile
+     (c : DepartureModel) (home : c.before.quasiDomicile c.person c.place
+       c.departure.occurredAt)
+     (intent : c.intendsNotToReturn c.person c.place c.departure.id)
+     (noDerivative : ¬ c.derivativeHomePreservedBy105 .quasiDomicile
+-      c.person c.place) :
++      c.person c.place)
++    (notReacquired : ¬ c.reacquiredBetween .quasiDomicile c.person c.place c.departure.occurredAt c.later) :
+     ¬ c.after.quasiDomicile c.person c.place c.later :=
+-  c.lossLaw .quasiDomicile home intent noDerivative
++  c.lossLaw .quasiDomicile home intent noDerivative notReacquired
+ 
+ theorem departure_alone_does_not_meet_canon106_ground
+     (c : DepartureModel) (kind : HomeKind)
+diff --git a/CanonLaw/Stage4/JuridicAggregates.lean b/CanonLaw/Stage4/JuridicAggregates.lean
+index ec45a9b..4baf43a 100644
+--- a/CanonLaw/Stage4/JuridicAggregates.lean
++++ b/CanonLaw/Stage4/JuridicAggregates.lean
+@@ -22,6 +22,8 @@ structure PersonsAggregateCase where
+   distinctMembers : memberList.Nodup
+   membershipCoherent : ∀ p, entity.members p ↔ p ∈ memberList
+   countCoherent : entity.hasAtLeastThreeMembers ↔ 3 ≤ memberList.length
++  membersDetermineActionThroughDecisions : Prop
++  governanceAccordingToLawAndStatutes : Prop
+   decisionParticipation : PhysicalPersonId → ActId → Prop
+   decisionWeight : PhysicalPersonId → Nat
+   determinesAggregateAction : ActId → Prop
+@@ -33,16 +35,19 @@ def ConstitutablePersonsAggregateByCanon115p2
+     (c : PersonsAggregateCase) : Prop :=
+   3 ≤ c.memberList.length
+ 
+-def CollegialByCanon115p2 (c : PersonsAggregateCase)
++def CollegialByCanon115p2 (c : PersonsAggregateCase) : Prop :=
++  c.membersDetermineActionThroughDecisions ∧ c.governanceAccordingToLawAndStatutes
++
++def CollegialDecisionByCanon115p2 (c : PersonsAggregateCase)
+     (decision : ActId) : Prop :=
+-  c.memberParticipationDetermines decision ∧
++  CollegialByCanon115p2 c ∧ c.memberParticipationDetermines decision ∧
+     c.determinesAggregateAction decision ∧
+     c.accordingToLawAndStatutes decision ∧
+     ∃ p, c.entity.members p ∧ c.decisionParticipation p decision
+ 
+ def NoncollegialByCanon115p2 (c : PersonsAggregateCase) : Prop :=
+   c.collegialAssessmentComplete ∧
+-    ∀ decision, ¬ CollegialByCanon115p2 c decision
++    ¬ CollegialByCanon115p2 c
+ 
+ theorem persons_aggregate_with_two_members_cannot_be_constituted
+     (c : PersonsAggregateCase)
+@@ -59,16 +64,16 @@ theorem three_distinct_members_meet_canon115_minimum
+ 
+ theorem collegial_decision_has_actual_member_participation
+     (c : PersonsAggregateCase) (decision : ActId)
+-    (collegial : CollegialByCanon115p2 c decision) :
++    (collegial : CollegialDecisionByCanon115p2 c decision) :
+     ∃ p, p ∈ c.memberList ∧ c.decisionParticipation p decision := by
+-  rcases collegial.2.2.2 with ⟨p, member, participates⟩
++  rcases collegial.2.2.2.2 with ⟨p, member, participates⟩
+   exact ⟨p, (c.membershipCoherent p).mp member, participates⟩
+ 
+ theorem unequal_decision_weights_do_not_alter_collegial_classification
+-    (c : PersonsAggregateCase) (decision : ActId)
++    (c : PersonsAggregateCase)
+     (weights : PhysicalPersonId → Nat)
+-    (collegial : CollegialByCanon115p2 c decision) :
+-    CollegialByCanon115p2 { c with decisionWeight := weights } decision := by
++    (collegial : CollegialByCanon115p2 c) :
++    CollegialByCanon115p2 { c with decisionWeight := weights } := by
+   exact collegial
+ 
+ inductive AssetKind where | spiritual | material deriving DecidableEq
+@@ -78,30 +83,39 @@ structure ThingsAggregateCase where
+   thingsKind : entity.kind = .things
+   assets : List (String × AssetKind)
+   nonemptyAssets : assets ≠ []
++  assetOf : JuridicPersonId → String → AssetKind → Prop
++  actualAssets : ∀ asset ∈ assets, assetOf entity.identity asset.1 asset.2
+   physicalDirectors : List PhysicalPersonId
++  distinctPhysicalDirectors : physicalDirectors.Nodup
+   directingCollege : Option JuridicPersonId
++  isCollege : JuridicPersonId → Prop
+   directAccordingToLawAndStatutes : SubjectId → JuridicPersonId → Prop
+   collegeDirectsAccordingToLawAndStatutes : JuridicPersonId → JuridicPersonId → Prop
+ 
+ inductive DirectedFoundationByCanon115p3
+     (c : ThingsAggregateCase) : Prop where
+-  | persons (director : PhysicalPersonId) :
+-      director ∈ c.physicalDirectors →
+-      c.directAccordingToLawAndStatutes (.physical director)
+-        c.entity.identity →
++  | persons :
++      c.physicalDirectors ≠ [] →
++      (∀ director ∈ c.physicalDirectors,
++        c.directAccordingToLawAndStatutes (.physical director) c.entity.identity) →
+       DirectedFoundationByCanon115p3 c
+   | college (college : JuridicPersonId) :
+       c.directingCollege = some college →
++      c.isCollege college →
+       c.collegeDirectsAccordingToLawAndStatutes college c.entity.identity →
+       DirectedFoundationByCanon115p3 c
+ 
+ theorem identified_person_can_direct_things_aggregate
+     (c : ThingsAggregateCase) (director : PhysicalPersonId)
+-    (listed : director ∈ c.physicalDirectors)
++    (listed : c.physicalDirectors = [director])
+     (lawful : c.directAccordingToLawAndStatutes (.physical director)
+       c.entity.identity) :
+     DirectedFoundationByCanon115p3 c :=
+-  .persons director listed lawful
++  .persons (by rw [listed]; simp) (by
++    intro p member
++    rw [listed] at member
++    have same : p = director := by simpa using member
++    simpa [same] using lawful)
+ 
+ theorem no_director_or_college_blocks_canon115_direction
+     (c : ThingsAggregateCase)
+@@ -110,7 +124,7 @@ theorem no_director_or_college_blocks_canon115_direction
+     ¬ DirectedFoundationByCanon115p3 c := by
+   intro directed
+   cases directed with
+-  | persons _ listed _ => rw [nonePersons] at listed; cases listed
+-  | college _ selected _ => rw [noCollege] at selected; cases selected
++  | persons nonempty _ => exact nonempty nonePersons
++  | college _ selected _ _ => rw [noCollege] at selected; cases selected
+ 
+ end CanonLaw.Stage4.JuridicAggregates
+diff --git a/CanonLaw/Stage4/JuridicContinuance.lean b/CanonLaw/Stage4/JuridicContinuance.lean
+index 49780cb..7cdb8c9 100644
+--- a/CanonLaw/Stage4/JuridicContinuance.lean
++++ b/CanonLaw/Stage4/JuridicContinuance.lean
+@@ -100,9 +100,7 @@ structure SurvivingMemberCase where
+   member : aggregate.entity.members survivor
+   aliveAt : PhysicalPersonId → Instant → Prop
+   surviving : aliveAt survivor assessment
+-  collegialDecision : ActId
+-  collegial : JuridicAggregates.CollegialByCanon115p2
+-    aggregate collegialDecision
++  collegial : JuridicAggregates.CollegialByCanon115p2 aggregate
+   aggregateCeasedUnderStatutes : JuridicPersonId → Prop
+   rightsOfAggregate : JuridicPersonId → Pilot98.RightId → Prop
+ 
+diff --git a/CanonLaw/Stage4/JuridicPersonPublicity.lean b/CanonLaw/Stage4/JuridicPersonPublicity.lean
+index 18925be..1df1e50 100644
+--- a/CanonLaw/Stage4/JuridicPersonPublicity.lean
++++ b/CanonLaw/Stage4/JuridicPersonPublicity.lean
+@@ -14,71 +14,87 @@ open CanonLaw.Stage4.JuridicPersons
+ structure PublicMissionCase where
+   entity : Entity
+   constitutedByCompetentEcclesiasticalAuthority : JuridicPersonId → Prop
+-  definedPurposes : JuridicPersonId → Prop
+-  entrustedProperFunction : JuridicPersonId → Prop
+-  actsInNameOfChurch : JuridicPersonId → Prop
+-  accordingToLaw : JuridicPersonId → Prop
+-  forPublicGood : JuridicPersonId → Prop
++  hasJuridicPersonality : JuridicPersonId → Prop
++  purpose : String
++  properFunction : String
++  definedPurposes : JuridicPersonId → String → Prop
++  entrustedProperFunction : JuridicPersonId → String → Prop
++  functionWithinPurpose : JuridicPersonId → String → String → Prop
++  authorizedInNameOfChurch : JuridicPersonId → String → Prop
++  accordingToLaw : JuridicPersonId → String → Prop
++  forPublicGood : JuridicPersonId → String → Prop
+   publicQualificationReviewComplete : Prop
+ 
+ def QualifiesAsPublicByCanon116p1 (c : PublicMissionCase) : Prop :=
+   c.constitutedByCompetentEcclesiasticalAuthority c.entity.identity ∧
+-  c.definedPurposes c.entity.identity ∧
+-  c.entrustedProperFunction c.entity.identity ∧
+-  c.actsInNameOfChurch c.entity.identity ∧
+-  c.accordingToLaw c.entity.identity ∧
+-  c.forPublicGood c.entity.identity
++  c.definedPurposes c.entity.identity c.purpose ∧
++  c.entrustedProperFunction c.entity.identity c.properFunction ∧
++  c.functionWithinPurpose c.entity.identity c.properFunction c.purpose ∧
++  c.authorizedInNameOfChurch c.entity.identity c.properFunction ∧
++  c.accordingToLaw c.entity.identity c.properFunction ∧
++  c.forPublicGood c.entity.identity c.properFunction
+ 
+-inductive ClassifiedByCanon116p1 (c : PublicMissionCase) : Publicity → Prop where
++inductive MissionCategoryByCanon116p1 (c : PublicMissionCase) : Publicity → Prop where
+   | publicEntity :
+       QualifiesAsPublicByCanon116p1 c →
+-      ClassifiedByCanon116p1 c .publicEntity
++      MissionCategoryByCanon116p1 c .publicEntity
+   | privateEntity :
+       c.publicQualificationReviewComplete →
+       ¬ QualifiesAsPublicByCanon116p1 c →
+-      ClassifiedByCanon116p1 c .privateEntity
++      MissionCategoryByCanon116p1 c .privateEntity
++
++def ClassifiedByCanon116p1 (c : PublicMissionCase) (status : Publicity) : Prop :=
++  c.hasJuridicPersonality c.entity.identity ∧ MissionCategoryByCanon116p1 c status
+ 
+ theorem public_juridic_person_requires_public_mission
+     (c : PublicMissionCase)
+     (classified : ClassifiedByCanon116p1 c .publicEntity) :
+-    c.actsInNameOfChurch c.entity.identity ∧
+-      c.forPublicGood c.entity.identity := by
+-  cases classified with
+-  | publicEntity qualification => exact ⟨qualification.2.2.2.1, qualification.2.2.2.2.2⟩
++    c.authorizedInNameOfChurch c.entity.identity c.properFunction ∧
++      c.forPublicGood c.entity.identity c.properFunction := by
++  cases classified.2 with
++  | publicEntity qualification => exact ⟨qualification.2.2.2.2.1, qualification.2.2.2.2.2.2⟩
+ 
+ theorem complete_review_without_public_mission_classifies_private
+     (c : PublicMissionCase)
++    (personality : c.hasJuridicPersonality c.entity.identity)
+     (review : c.publicQualificationReviewComplete)
+     (notPublic : ¬ QualifiesAsPublicByCanon116p1 c) :
+     ClassifiedByCanon116p1 c .privateEntity :=
+-  .privateEntity review notPublic
++  ⟨personality, .privateEntity review notPublic⟩
+ 
+ structure PersonalityGrantCase where
+   mission : PublicMissionCase
+   missionStatusCoherent : ∀ status,
+-    ClassifiedByCanon116p1 mission status → mission.entity.publicity = status
++    MissionCategoryByCanon116p1 mission status → mission.entity.publicity = status
+   lawGrant : VersionId → JuridicPersonId → Prop
++  lawApplicable : VersionId → JuridicPersonId → Prop
+   specialDecree : ActId → JuridicPersonId → Prop
+   expresslyGrants : ActId → JuridicPersonId → Prop
+-  competentIssuer : ActId → Prop
++  issuerOf : ActId → SubjectId → Prop
++  competentAuthorityFor : SubjectId → JuridicPersonId → Prop
++
++def CompetentIssuerForEntity (c : PersonalityGrantCase) (decree : ActId) : Prop :=
++  ∃ authority, c.issuerOf decree authority ∧
++    c.competentAuthorityFor authority c.mission.entity.identity
+ 
+ inductive GrantedPersonalityByCanon116p2
+     (c : PersonalityGrantCase) : Publicity → Prop where
+   | publicByLaw (law : VersionId) :
+-      ClassifiedByCanon116p1 c.mission .publicEntity →
++      MissionCategoryByCanon116p1 c.mission .publicEntity →
+       c.lawGrant law c.mission.entity.identity →
++      c.lawApplicable law c.mission.entity.identity →
+       GrantedPersonalityByCanon116p2 c .publicEntity
+   | publicByDecree (decree : ActId) :
+-      ClassifiedByCanon116p1 c.mission .publicEntity →
++      MissionCategoryByCanon116p1 c.mission .publicEntity →
+       c.specialDecree decree c.mission.entity.identity →
+       c.expresslyGrants decree c.mission.entity.identity →
+-      c.competentIssuer decree →
++      CompetentIssuerForEntity c decree →
+       GrantedPersonalityByCanon116p2 c .publicEntity
+   | privateByDecree (decree : ActId) :
+-      ClassifiedByCanon116p1 c.mission .privateEntity →
++      MissionCategoryByCanon116p1 c.mission .privateEntity →
+       c.specialDecree decree c.mission.entity.identity →
+       c.expresslyGrants decree c.mission.entity.identity →
+-      c.competentIssuer decree →
++      CompetentIssuerForEntity c decree →
+       GrantedPersonalityByCanon116p2 c .privateEntity
+ 
+ theorem private_personality_requires_express_special_decree
+@@ -86,16 +102,17 @@ theorem private_personality_requires_express_special_decree
+     (granted : GrantedPersonalityByCanon116p2 c .privateEntity) :
+     ∃ decree, c.specialDecree decree c.mission.entity.identity ∧
+       c.expresslyGrants decree c.mission.entity.identity ∧
+-      c.competentIssuer decree := by
++      CompetentIssuerForEntity c decree := by
+   cases granted with
+   | privateByDecree decree _ special express competent =>
+       exact ⟨decree, special, express, competent⟩
+ 
+ theorem public_personality_can_be_granted_by_law
+     (c : PersonalityGrantCase) (law : VersionId)
+-    (publicStatus : ClassifiedByCanon116p1 c.mission .publicEntity)
+-    (grant : c.lawGrant law c.mission.entity.identity) :
++    (publicStatus : MissionCategoryByCanon116p1 c.mission .publicEntity)
++    (grant : c.lawGrant law c.mission.entity.identity)
++    (applicable : c.lawApplicable law c.mission.entity.identity) :
+     GrantedPersonalityByCanon116p2 c .publicEntity :=
+-  .publicByLaw law publicStatus grant
++  .publicByLaw law publicStatus grant applicable
+ 
+ end CanonLaw.Stage4.JuridicPersonPublicity
+diff --git a/CanonLaw/Stage4/JuridicPersonPurpose.lean b/CanonLaw/Stage4/JuridicPersonPurpose.lean
+index 8adff18..9dd764a 100644
+--- a/CanonLaw/Stage4/JuridicPersonPurpose.lean
++++ b/CanonLaw/Stage4/JuridicPersonPurpose.lean
+@@ -24,8 +24,8 @@ structure JuridicPurposeCase where
+   workKind : String → WorkKind → Prop
+   workMode : String → WorkMode → Prop
+   trulyUseful : String → Prop
+-  foreseenMeans : JuridicPersonId → String → Prop
+-  meansEfficientFor : JuridicPersonId → String → String → Prop
++  possessesMeans : JuridicPersonId → String → Prop
++  meansForeseenSufficientFor : JuridicPersonId → String → String → Prop
+   allCircumstancesConsidered : JuridicPersonId → Prop
+ 
+ def Canon114PurposeQualified (c : JuridicPurposeCase) : Prop :=
+@@ -33,11 +33,11 @@ def Canon114PurposeQualified (c : JuridicPurposeCase) : Prop :=
+     c.transcendsIndividualPurposes c.entity.identity c.purpose
+ 
+ inductive Canon114PurposeKind (c : JuridicPurposeCase) : Prop where
+-  | piety (mode : WorkMode) :
+-      c.workKind c.purpose .piety → c.workMode c.purpose mode →
++  | piety :
++      c.workKind c.purpose .piety →
+       Canon114PurposeKind c
+-  | apostolate (mode : WorkMode) :
+-      c.workKind c.purpose .apostolate → c.workMode c.purpose mode →
++  | apostolate :
++      c.workKind c.purpose .apostolate →
+       Canon114PurposeKind c
+   | charity (mode : WorkMode) :
+       c.workKind c.purpose .charity → c.workMode c.purpose mode →
+@@ -46,16 +46,21 @@ inductive Canon114PurposeKind (c : JuridicPurposeCase) : Prop where
+ structure FormationCase where
+   purpose : JuridicPurposeCase
+   grant : JuridicPersonPublicity.PersonalityGrantCase
+-  sameEntity : purpose.entity.identity = grant.mission.entity.identity
+-  grantRoute : JuridicPersonPublicity.GrantedPersonalityByCanon116p2
+-    grant grant.mission.entity.publicity
++  sameEntity : purpose.entity = grant.mission.entity
++
++/-- Constitution ground under this clause; other constitutive canons
++and approvals must be assessed independently. -/
++def ConstitutionGroundByCanon114p1 (c : FormationCase) : Prop :=
++  Canon114PurposeQualified c.purpose ∧ Canon114PurposeKind c.purpose ∧
++  JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c.grant
++    c.grant.mission.entity.publicity
+ 
+ def HasForeseenEfficientMeans (c : JuridicPurposeCase) : Prop :=
+-  ∃ means, c.foreseenMeans c.entity.identity means ∧
+-    c.meansEfficientFor c.entity.identity means c.purpose
++  ∃ means, c.possessesMeans c.entity.identity means ∧
++    c.meansForeseenSufficientFor c.entity.identity means c.purpose
+ 
+ /-- P.3 is a limit on competent conferral, not a claim that these facts
+-alone grant personality. The c.116 route remains explicit in the case. -/
++alone grant personality. The c.116 route is an independent condition. -/
+ inductive ConferableByCanon114p3 (c : FormationCase) : Prop where
+   | suitable :
+       Canon114PurposeQualified c.purpose →
+@@ -65,6 +70,14 @@ inductive ConferableByCanon114p3 (c : FormationCase) : Prop where
+       HasForeseenEfficientMeans c.purpose →
+       ConferableByCanon114p3 c
+ 
++def ActualCompetentConferralByCanon114p3 (c : FormationCase) : Prop :=
++  ∃ decree, c.grant.specialDecree decree c.grant.mission.entity.identity ∧
++    c.grant.expresslyGrants decree c.grant.mission.entity.identity ∧
++    JuridicPersonPublicity.CompetentIssuerForEntity c.grant decree
++
++def ConferralCompliantByCanon114p3 (c : FormationCase) : Prop :=
++  ActualCompetentConferralByCanon114p3 c → ConferableByCanon114p3 c
++
+ theorem charitable_spiritual_or_temporal_purpose_is_named_canon114_kind
+     (c : JuridicPurposeCase) (mode : WorkMode)
+     (charity : c.workKind c.purpose .charity)
+diff --git a/CanonLaw/Stage4/JuridicStatuteApproval.lean b/CanonLaw/Stage4/JuridicStatuteApproval.lean
+index 9b4a7e8..1727545 100644
+--- a/CanonLaw/Stage4/JuridicStatuteApproval.lean
++++ b/CanonLaw/Stage4/JuridicStatuteApproval.lean
+@@ -12,15 +12,18 @@ open CanonLaw.Ontology
+ structure AcquisitionCase where
+   grant : JuridicPersonPublicity.PersonalityGrantCase
+   statutes : Statutes.ProperStatutesCase
+-  sameEntity : grant.mission.entity.identity = statutes.entity.identity
++  sameEntity : grant.mission.entity = statutes.entity
++  assessedAt : Instant
+   intendsPersonality : JuridicPersonId → Prop
+   approvedBy : ActId → ActId → SubjectId → Prop
+-  competentApprover : SubjectId → JuridicPersonId → Prop
++  approvalAt : ActId → Option Instant
++  competentApprover : SubjectId → JuridicPersonId → Instant → Prop
+ 
+ def CompetentlyApprovedStatutes (c : AcquisitionCase) : Prop :=
+-  ∃ approval authority,
++  ∃ approval authority time,
+     c.approvedBy approval c.statutes.ordinance authority ∧
+-    c.competentApprover authority c.statutes.entity.identity
++    c.approvalAt approval = some time ∧ time.tick ≤ c.assessedAt.tick ∧
++    c.competentApprover authority c.statutes.entity.identity time
+ 
+ inductive MayAcquirePersonalityUnderCanons116And117
+     (c : AcquisitionCase) : Prop where
+@@ -41,12 +44,12 @@ theorem unapproved_statutes_block_personality_acquisition
+ 
+ theorem incompetent_approval_alone_does_not_satisfy_canon117
+     (c : AcquisitionCase)
+-    (noCompetentApprover : ∀ authority,
+-      ¬ c.competentApprover authority c.statutes.entity.identity) :
++    (noCompetentApprover : ∀ authority time,
++      ¬ c.competentApprover authority c.statutes.entity.identity time) :
+     ¬ CompetentlyApprovedStatutes c := by
+   intro approved
+-  rcases approved with ⟨_, authority, _, competent⟩
+-  exact noCompetentApprover authority competent
++  rcases approved with ⟨_, authority, time, _, _, _, competent⟩
++  exact noCompetentApprover authority time competent
+ 
+ theorem personality_grant_with_approved_statutes_passes_both_gates
+     (c : AcquisitionCase)
+diff --git a/CanonLaw/Stage4/JuridicSubjectStatus.lean b/CanonLaw/Stage4/JuridicSubjectStatus.lean
+index 210f513..259d4c7 100644
+--- a/CanonLaw/Stage4/JuridicSubjectStatus.lean
++++ b/CanonLaw/Stage4/JuridicSubjectStatus.lean
+@@ -11,6 +11,7 @@ open CanonLaw.Ontology
+ structure ChurchIdentityModel where
+   catholicChurch : JuridicPersonId
+   apostolicSee : JuridicPersonId
++  distinctIdentities : catholicChurch ≠ apostolicSee
+   divineOrdinance : JuridicPersonId → Prop
+   churchGround : divineOrdinance catholicChurch
+   seeGround : divineOrdinance apostolicSee
+@@ -35,19 +36,24 @@ theorem c113_moral_personality_requires_identified_ordinance
+ 
+ structure ChurchSubjectModel where
+   inChurch : JuridicPersonId → Prop
++  hasJuridicPersonality : JuridicPersonId → Prop
+   subjectOfCanonicalRight : SubjectId → String → Prop
+   subjectOfCanonicalObligation : SubjectId → String → Prop
+   rightCorrespondsToNature : JuridicPersonId → String → Prop
+   obligationCorrespondsToNature : JuridicPersonId → String → Prop
+ 
++def CanonicalJuridicSubjectByCanon113p2 (m : ChurchSubjectModel)
++    (p : JuridicPersonId) : Prop :=
++  m.inChurch p ∧ m.hasJuridicPersonality p
++
+ def JuridicSubjectRightByCanon113p2 (m : ChurchSubjectModel)
+     (p : JuridicPersonId) (right : String) : Prop :=
+-  m.inChurch p ∧ m.rightCorrespondsToNature p right ∧
++  CanonicalJuridicSubjectByCanon113p2 m p ∧ m.rightCorrespondsToNature p right ∧
+     m.subjectOfCanonicalRight (.juridic p) right
+ 
+ def JuridicSubjectObligationByCanon113p2 (m : ChurchSubjectModel)
+     (p : JuridicPersonId) (duty : String) : Prop :=
+-  m.inChurch p ∧ m.obligationCorrespondsToNature p duty ∧
++  CanonicalJuridicSubjectByCanon113p2 m p ∧ m.obligationCorrespondsToNature p duty ∧
+     m.subjectOfCanonicalObligation (.juridic p) duty
+ 
+ theorem unrelated_physical_subject_right_does_not_establish_juridic_right
+diff --git a/CanonLaw/Stage4/KinshipEffects.lean b/CanonLaw/Stage4/KinshipEffects.lean
+index dfe48c7..015868a 100644
+--- a/CanonLaw/Stage4/KinshipEffects.lean
++++ b/CanonLaw/Stage4/KinshipEffects.lean
+@@ -100,6 +100,25 @@ inductive AffinityByCanon109 (c : AffinityCase)
+       c.validMarriage c.husband c.wife →
+       BloodRelatedAtDegree c.genealogy c.husband relative kind degree →
+       AffinityByCanon109 c p relative kind degree
++  | relationToHusband : relative = c.husband →
++      c.validMarriage c.husband c.wife →
++      BloodRelatedAtDegree c.genealogy c.wife p kind degree →
++      AffinityByCanon109 c p relative kind degree
++  | relationToWife : relative = c.wife →
++      c.validMarriage c.husband c.wife →
++      BloodRelatedAtDegree c.genealogy c.husband p kind degree →
++      AffinityByCanon109 c p relative kind degree
++
++theorem canon109_affinity_is_symmetric
++    (c : AffinityCase) (p relative : PhysicalPersonId)
++    (kind : LineKind) (degree : Nat)
++    (affinity : AffinityByCanon109 c p relative kind degree) :
++    AffinityByCanon109 c relative p kind degree := by
++  cases affinity with
++  | husbandsAffinity eq marriage blood => exact .relationToHusband eq marriage blood
++  | wifesAffinity eq marriage blood => exact .relationToWife eq marriage blood
++  | relationToHusband eq marriage blood => exact .husbandsAffinity eq marriage blood
++  | relationToWife eq marriage blood => exact .wifesAffinity eq marriage blood
+ 
+ theorem valid_marriage_transfers_wifes_blood_degree_to_husband
+     (c : AffinityCase) (relative : PhysicalPersonId)
+@@ -148,6 +167,8 @@ theorem no_valid_marriage_no_canon109_affinity
+   cases affinity with
+   | husbandsAffinity _ marriage _ => exact invalid marriage
+   | wifesAffinity _ marriage _ => exact invalid marriage
++  | relationToHusband _ marriage _ => exact invalid marriage
++  | relationToWife _ marriage _ => exact invalid marriage
+ 
+ theorem affinity_preserves_validated_degree
+     (c : AffinityCase) (p relative : PhysicalPersonId)
+@@ -159,5 +180,9 @@ theorem affinity_preserves_validated_degree
+     exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
+   | wifesAffinity _ _ blood =>
+     exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
++  | relationToHusband _ _ blood =>
++    exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
++  | relationToWife _ _ blood =>
++    exact validated_blood_relation_has_positive_degree _ _ _ _ _ blood
+ 
+ end CanonLaw.Stage4.KinshipEffects
+diff --git a/CanonLaw/Stage4/ResidenceReckoning.lean b/CanonLaw/Stage4/ResidenceReckoning.lean
+index 6ca8312..4dfe9d5 100644
+--- a/CanonLaw/Stage4/ResidenceReckoning.lean
++++ b/CanonLaw/Stage4/ResidenceReckoning.lean
+@@ -146,6 +146,32 @@ theorem acquired_diocesan_home_is_diocesan (w : ResidenceWorld)
+       QuasiDomicileAcquired w p (.diocese diocese) t) :
+     classifiedHome w p (.diocese diocese) t .diocesan := ⟨h, trivial⟩
+ 
++/-- Existing homes may be retained, derivative, or otherwise established.
++Classification does not require that acquisition occur at the assessment instant. -/
++def classifiedExistingHome (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
++    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
++    (scope : PlaceScope) (t : Instant) : Prop :=
++  w.scopeRecognizedAt scope t ∧
++    match scope with
++    | .parish parish => PersonsAndDomicile.parochialHome f p parish t
++    | .diocese diocese => PersonsAndDomicile.diocesanHome map f p diocese t
++
++theorem existing_parish_home_classified_without_new_acquisition
++    (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
++    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
++    (parish : TerritoryId) (t : Instant)
++    (recognized : w.scopeRecognizedAt (.parish parish) t)
++    (home : PersonsAndDomicile.parochialHome f p parish t) :
++    classifiedExistingHome w f map p (.parish parish) t := ⟨recognized, home⟩
++
++theorem diocesan_only_home_classified_without_parish
++    (w : ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts)
++    (map : PersonsAndDomicile.EcclesiasticalMap) (p : PhysicalPersonId)
++    (diocese : TerritoryId) (t : Instant)
++    (recognized : w.scopeRecognizedAt (.diocese diocese) t)
++    (home : PersonsAndDomicile.diocesanOnlyHome map f p diocese t) :
++    classifiedExistingHome w f map p (.diocese diocese) t := ⟨recognized, home.1⟩
++
+ /-- An acquired residence can be consumed by legacy home classifications.
+ The carrier is explicitly derived from this world's acquisition relation. -/
+ def derivedPlaceFacts (w : ResidenceWorld) : PersonsAndDomicile.PlaceFacts where
+@@ -182,7 +208,9 @@ theorem five_year_parish_episode_yields_proper_pastor_and_ordinary
+     (elapsed : e.completedYears w 5)
+     (m : DomicileDerivation.PastoralTerritoryModel)
+     (sameFacts : m.facts = derivedPlaceFacts w)
+-    (within : m.map.parishOf parish diocese) :
++    (within : m.map.parishOf parish diocese)
++    (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish e.ending)
++    (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese e.ending) :
+     DomicileDerivation.ProperPastorByCanon107 m e.person e.ending
+       (m.pastorOf parish) ∧
+     DomicileDerivation.ProperOrdinaryByCanon107 m e.person e.ending
+@@ -193,6 +221,6 @@ theorem five_year_parish_episode_yields_proper_pastor_and_ordinary
+     rw [sameFacts]
+     exact Or.inl ⟨.parish parish, rfl, acquired⟩
+   exact DomicileDerivation.parochial_home_yields_pastor_and_ordinary
+-    m e.person parish diocese e.ending within home
++    m e.person parish diocese e.ending within home pastor ordinary
+ 
+ end CanonLaw.Stage4.ResidenceReckoning
+diff --git a/CanonLaw/Stage4/SubjectAndRepresentation.lean b/CanonLaw/Stage4/SubjectAndRepresentation.lean
+index 391eb56..73b8545 100644
+--- a/CanonLaw/Stage4/SubjectAndRepresentation.lean
++++ b/CanonLaw/Stage4/SubjectAndRepresentation.lean
+@@ -90,67 +90,83 @@ theorem canon11_express_rule_can_include_six_year_old (c : EcclesiasticalLawCase
+   refine ⟨ecclesiastical, member, reason, 6, age, ?_⟩
+   simpa [Canon11AgeCondition, express] using acceptsSix
+ 
+-/-- Canon 118 distinguishes public sources of competence (universal law,
+-particular law, statutes) from private competence (statutes only). An actual
+-act in the juridic person's name additionally needs its identified actor. -/
++/-- Canon 118 distinguishes competence to represent, including the
++scope of the envisaged act, from actual exercise in the entity's name. -/
+ structure RepresentationCase where
+   entity : CanonLaw.Stage4.JuridicPersons.Entity
+   actor : SubjectId
+   act : ActId
+   facts : FactualModel
+-  universalLawCompetence : JuridicPersonId → SubjectId → Prop
+-  particularLawCompetence : JuridicPersonId → SubjectId → Prop
+-  statuteCompetence : JuridicPersonId → SubjectId → Prop
++  hasJuridicPersonality : JuridicPersonId → Prop
++  recognizedPublicity : JuridicPersonId → CanonLaw.Stage4.JuridicPersons.Publicity → Prop
++  universalLawCompetence : JuridicPersonId → SubjectId → ActId → Prop
++  particularLawCompetence : JuridicPersonId → SubjectId → ActId → Prop
++  statuteCompetence : JuridicPersonId → SubjectId → ActId → Prop
++  actsInNameOf : ActId → SubjectId → JuridicPersonId → Prop
+ 
+ def Canon118Representative (c : RepresentationCase) : Prop :=
++  c.hasJuridicPersonality c.entity.identity ∧
++  c.recognizedPublicity c.entity.identity c.entity.publicity ∧
+   match c.entity.publicity with
+   | .publicEntity =>
+-      c.universalLawCompetence c.entity.identity c.actor ∨
+-      c.particularLawCompetence c.entity.identity c.actor ∨
+-      c.statuteCompetence c.entity.identity c.actor
+-  | .privateEntity => c.statuteCompetence c.entity.identity c.actor
++      c.universalLawCompetence c.entity.identity c.actor c.act ∨
++      c.particularLawCompetence c.entity.identity c.actor c.act ∨
++      c.statuteCompetence c.entity.identity c.actor c.act
++  | .privateEntity => c.statuteCompetence c.entity.identity c.actor c.act
+ 
+ def Canon118ActsInName (c : RepresentationCase) : Prop :=
+-  c.facts.participant c.act c.actor .actor ∧ Canon118Representative c
++  c.facts.participant c.act c.actor .actor ∧
++  c.actsInNameOf c.act c.actor c.entity.identity ∧ Canon118Representative c
+ 
+ theorem public_universal_law_representative (c : RepresentationCase)
+     (hPublic : c.entity.publicity = .publicEntity)
+-    (recognized : c.universalLawCompetence c.entity.identity c.actor)
+-    (participates : c.facts.participant c.act c.actor .actor) :
+-    Canon118ActsInName c := by
+-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
++    (personality : c.hasJuridicPersonality c.entity.identity)
++    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
++    (recognized : c.universalLawCompetence c.entity.identity c.actor c.act) :
++    Canon118Representative c := by
++  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
+ 
+ theorem public_particular_law_representative (c : RepresentationCase)
+     (hPublic : c.entity.publicity = .publicEntity)
+-    (recognized : c.particularLawCompetence c.entity.identity c.actor)
+-    (participates : c.facts.participant c.act c.actor .actor) :
+-    Canon118ActsInName c := by
+-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
++    (personality : c.hasJuridicPersonality c.entity.identity)
++    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
++    (recognized : c.particularLawCompetence c.entity.identity c.actor c.act) :
++    Canon118Representative c := by
++  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
+ 
+ theorem public_statute_representative (c : RepresentationCase)
+     (hPublic : c.entity.publicity = .publicEntity)
+-    (recognized : c.statuteCompetence c.entity.identity c.actor)
+-    (participates : c.facts.participant c.act c.actor .actor) :
+-    Canon118ActsInName c := by
+-  exact ⟨participates, by simp [Canon118Representative, hPublic, recognized]⟩
++    (personality : c.hasJuridicPersonality c.entity.identity)
++    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
++    (recognized : c.statuteCompetence c.entity.identity c.actor c.act) :
++    Canon118Representative c := by
++  exact ⟨personality, publicity, by simp [hPublic, recognized]⟩
+ 
+ theorem private_representation_requires_statute (c : RepresentationCase)
+     (hPrivate : c.entity.publicity = .privateEntity)
+     (h : Canon118ActsInName c) :
+-    c.statuteCompetence c.entity.identity c.actor := by
+-  simpa [Canon118ActsInName, Canon118Representative, hPrivate] using h.2
++    c.statuteCompetence c.entity.identity c.actor c.act := by
++  simpa [hPrivate] using h.2.2.2.2
+ 
+ theorem private_statute_authorizes_act (c : RepresentationCase)
+     (hPrivate : c.entity.publicity = .privateEntity)
+-    (statute : c.statuteCompetence c.entity.identity c.actor)
+-    (participates : c.facts.participant c.act c.actor .actor) :
+-    Canon118ActsInName c := by
+-  exact ⟨participates, by simpa [Canon118Representative, hPrivate] using statute⟩
++    (personality : c.hasJuridicPersonality c.entity.identity)
++    (publicity : c.recognizedPublicity c.entity.identity c.entity.publicity)
++    (statute : c.statuteCompetence c.entity.identity c.actor c.act) :
++    Canon118Representative c := by
++  exact ⟨personality, publicity, by simpa [hPrivate] using statute⟩
++
++theorem competent_representative_acting_in_name (c : RepresentationCase)
++    (authority : Canon118Representative c)
++    (participates : c.facts.participant c.act c.actor .actor)
++    (inName : c.actsInNameOf c.act c.actor c.entity.identity) :
++    Canon118ActsInName c :=
++  ⟨participates, inName, authority⟩
+ 
+ theorem private_universal_recognition_alone_insufficient (c : RepresentationCase)
+     (hPrivate : c.entity.publicity = .privateEntity)
+-    (_universal : c.universalLawCompetence c.entity.identity c.actor)
+-    (noStatute : ¬ c.statuteCompetence c.entity.identity c.actor) :
++    (_universal : c.universalLawCompetence c.entity.identity c.actor c.act)
++    (noStatute : ¬ c.statuteCompetence c.entity.identity c.actor c.act) :
+     ¬ Canon118ActsInName c := by
+   intro act
+   exact noStatute (private_representation_requires_statute c hPrivate act)
+diff --git a/tests/fixtures/comprehensive_semantic_worker_1_batch_004.lean b/tests/fixtures/comprehensive_semantic_worker_1_batch_004.lean
+new file mode 100644
+index 0000000..e0336dc
+--- /dev/null
++++ b/tests/fixtures/comprehensive_semantic_worker_1_batch_004.lean
+@@ -0,0 +1,441 @@
++import CanonLaw.Stage4.Adoption
++import CanonLaw.Stage4.BaptismalAscription
++import CanonLaw.Stage4.ChurchAscriptionTransfer
++import CanonLaw.Stage4.CollegialVoting
++import CanonLaw.Stage4.DomicileDerivation
++import CanonLaw.Stage4.JuridicAggregates
++import CanonLaw.Stage4.JuridicPersonPublicity
++import CanonLaw.Stage4.JuridicPersonPurpose
++import CanonLaw.Stage4.JuridicStatuteApproval
++import CanonLaw.Stage4.JuridicSubjectStatus
++import CanonLaw.Stage4.KinshipEffects
++import CanonLaw.Stage4.OriginAndSpousalHomeReadings
++import CanonLaw.Stage4.ResidenceReckoning
++import CanonLaw.Stage4.SubjectAndRepresentation
++
++
++-- CIC:102:p3@reconciled
++open CanonLaw.Stage4 in
++theorem worker1_c102p3_existing_without_acquisition (w : ResidenceReckoning.ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts) (map : PersonsAndDomicile.EcclesiasticalMap) (p : CanonLaw.Ontology.PhysicalPersonId) (parish : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (recognized : w.scopeRecognizedAt (.parish parish) t) (held : PersonsAndDomicile.parochialHome f p parish t) (_noNewHome : Not (ResidenceReckoning.DomicileAcquired w p (.parish parish) t)) : ResidenceReckoning.classifiedExistingHome w f map p (.parish parish) t := ResidenceReckoning.existing_parish_home_classified_without_new_acquisition w f map p parish t recognized held
++#print axioms worker1_c102p3_existing_without_acquisition
++open CanonLaw.Stage4 in
++theorem worker1_c102p3_only_diocese_home (w : ResidenceReckoning.ResidenceWorld) (f : PersonsAndDomicile.PlaceFacts) (map : PersonsAndDomicile.EcclesiasticalMap) (p : CanonLaw.Ontology.PhysicalPersonId) (diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (recognized : w.scopeRecognizedAt (.diocese diocese) t) (home : PersonsAndDomicile.diocesanOnlyHome map f p diocese t) : ResidenceReckoning.classifiedExistingHome w f map p (.diocese diocese) t := ResidenceReckoning.diocesan_only_home_classified_without_parish w f map p diocese t recognized home
++#print axioms worker1_c102p3_only_diocese_home
++
++-- CIC:103:main@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c103_no_attached_house_at_place (m : ReligiousHouseModel) (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (notAttached : forall house, m.houseLocatedAt house place t -> Not (m.attachedTo p house t)) : Not (Canon103Domicile m p place t) := by
++  intro domicile
++  cases domicile with
++  | attached _ house _ _ attached _ located => exact notAttached house located attached
++#print axioms worker1_c103_no_attached_house_at_place
++
++-- CIC:104:main@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c104_marriage_relevant_instant (c : SpousesHomeCase) : c.recognizedMarriageAt c.spouseOne c.spouseTwo c.instant := c.married
++#print axioms worker1_c104_marriage_relevant_instant
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c104_permission_for_both_without_home (c : SpousesHomeCase) (separated : c.legitimateSeparation) (_noCommon : Not (ActuallyCommonHome c)) : And (MayKeepOwnHomeByCanon104 c c.spouseOne) (MayKeepOwnHomeByCanon104 c c.spouseTwo) := both_spouses_may_keep_own_home_after_separation c separated
++#print axioms worker1_c104_permission_for_both_without_home
++
++-- CIC:105:p1@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c105p1_own_home_unrecognized_territory (m : CustodialHomeModel) (p : CanonLaw.Ontology.PhysicalPersonId) (place : CanonLaw.Ontology.TerritoryId) (notScope : Not (m.recognizedEcclesiasticalTerritory place m.age.instant)) : And (Not (Canon105OwnQuasiDomicileGround m p place)) (Not (Canon105OwnDomicileGround m p place)) := And.intro (fun ground => notScope ground.2.2.1) (fun ground => notScope ground.2.2.1)
++#print axioms worker1_c105p1_own_home_unrecognized_territory
++
++-- CIC:105:p2@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c105p2_distinct_places_inherited (m : CustodialHomeModel) (p guardian : CanonLaw.Ontology.PhysicalPersonId) (a b : CanonLaw.Ontology.TerritoryId) (_differentPlaces : Ne a b) (different : Ne guardian p) (care : m.legitimateCareOtherThanMinority p guardian m.age.instant) (domicile : m.homes.domicile guardian a m.age.instant) (quasi : m.homes.quasiDomicile guardian b m.age.instant) : And (InheritedHomeByCanon105 m p .domicile a) (InheritedHomeByCanon105 m p .quasiDomicile b) := legitimate_other_care_inherits_both_home_kinds m p guardian a b different care domicile quasi
++#print axioms worker1_c105p2_distinct_places_inherited
++
++-- CIC:106:main@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c106_loss_with_reacquisition (c : DepartureModel) (kind : HomeKind) (ground : Canon106LossGround c kind) (_reacquired : c.reacquiredBetween kind c.person c.place c.departure.occurredAt c.later) : HomeLostByCanon106 c kind := canon106_ground_produces_legal_loss c kind ground
++#print axioms worker1_c106_loss_with_reacquisition
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c106_no_reacquisition_later_absence (c : DepartureModel) (kind : HomeKind) (lost : HomeLostByCanon106 c kind) (none : Not (c.reacquiredBetween kind c.person c.place c.departure.occurredAt c.later)) : Not (kind.held c.after c.person c.place c.later) := canon106_legal_loss_matches_later_state c kind lost none
++#print axioms worker1_c106_no_reacquisition_later_absence
++
++-- CIC:107:p1@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c107p1_unrecognized_pastor_office (m : PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId) (t : CanonLaw.Ontology.Instant) (office : CanonLaw.Ontology.OfficeId) (absent : forall parish, Not (m.canonicallyPastorOfficeForParish office parish t)) : Not (ProperPastorByCanon107 m p t office) := by
++  intro proper
++  cases proper with
++  | parochialHome parish _ recognized => exact absent parish recognized
++  | transientResidence parish _ _ recognized => exact absent parish recognized
++  | diocesanOnlyResidence diocese parish _ _ _ _ recognized => exact absent parish recognized
++#print axioms worker1_c107p1_unrecognized_pastor_office
++
++-- CIC:107:p2@reconciled
++open CanonLaw.Stage4.DomicileDerivation in
++theorem worker1_c107p2_diocesan_residence_without_parish (m : PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId) (d : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (transient : CanonLaw.Stage4.PersonsAndDomicile.transientAt m.facts p t) (residence : m.currentlyResidesInDiocese p d t) (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf d) d t) (_noParish : forall parish, Not (m.currentlyResidesInParish p parish t)) : ProperOrdinaryByCanon107 m p t (m.ordinaryOf d) := transient_diocesan_residence_yields_local_ordinary m p d t transient residence ordinary
++#print axioms worker1_c107p2_diocesan_residence_without_parish
++
++-- CIC:107:p3@reconciled
++open CanonLaw.Stage4 in
++theorem worker1_c107p3_actual_parish_home_excludes_only_diocesan (m : DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId) (parish : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (recognized : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t) (home : PersonsAndDomicile.parochialHome m.facts p parish t) : Not (DomicileDerivation.NoParochialHomeAnywhere m p t) := fun none => none parish recognized home
++#print axioms worker1_c107p3_actual_parish_home_excludes_only_diocesan
++open CanonLaw.Stage4 in
++theorem worker1_c107p3_actual_residence_outside_domicile_diocese (m : DomicileDerivation.PastoralTerritoryModel) (p : CanonLaw.Ontology.PhysicalPersonId) (parish diocese : CanonLaw.Ontology.TerritoryId) (t : CanonLaw.Ontology.Instant) (onlyDiocesan : PersonsAndDomicile.diocesanOnlyHome m.map m.facts p diocese t) (ordinary : m.canonicallyOrdinaryOfficeForDiocese (m.ordinaryOf diocese) diocese t) (noParishHome : DomicileDerivation.NoParochialHomeAnywhere m p t) (present : m.currentlyResidesInParish p parish t) (pastor : m.canonicallyPastorOfficeForParish (m.pastorOf parish) parish t) (_outside : Not (m.map.parishOf parish diocese)) : DomicileDerivation.ProperPastorByCanon107 m p t (m.pastorOf parish) := (DomicileDerivation.diocesan_only_home_uses_actual_parish_for_pastor m p parish diocese t onlyDiocesan ordinary noParishHome present pastor).1
++#print axioms worker1_c107p3_actual_residence_outside_domicile_diocese
++
++-- CIC:108:p1@reconciled
++open CanonLaw.Stage4.KinshipEffects in
++theorem worker1_c108p1_no_zero_and_symmetric (g : Genealogy) p q k : And (Not (BloodRelatedAtDegree g p q k 0)) (forall d, BloodRelatedAtDegree g p q k d -> BloodRelatedAtDegree g q p k d) := by
++  constructor
++  · intro h
++    have positive := validated_blood_relation_has_positive_degree g p q k 0 h
++    omega
++  · intro d h
++    exact validated_blood_relation_is_symmetric g p q k d h
++#print axioms worker1_c108p1_no_zero_and_symmetric
++
++-- CIC:108:p2@reconciled
++open CanonLaw.Stage4.KinshipEffects CanonLaw.Ontology in
++theorem worker1_c108p2_immediate_child_one (v : ValidatedLine) child (shape : v.line = .direct child []) : v.classification = (.direct, 1) := by
++  simpa using canon108_direct_degree_counts_validated_generations v child [] shape
++#print axioms worker1_c108p2_immediate_child_one
++
++-- CIC:108:p3@reconciled
++open CanonLaw.Stage4.KinshipEffects CanonLaw.Ontology in
++theorem worker1_c108p3_unequal_branches_sum (v : ValidatedLine) l r s (shape : v.line = .collateral l [] r [s]) : v.classification = (.collateral, 3) := by
++  simpa using canon108_collateral_degree_counts_both_validated_branches v l r [] [s] shape
++#print axioms worker1_c108p3_unequal_branches_sum
++
++-- CIC:109:p1@reconciled
++open CanonLaw.Stage4.KinshipEffects in
++theorem worker1_c109p1_relative_to_husband (c : AffinityCase) r k d (marriage : c.validMarriage c.husband c.wife) (blood : BloodRelatedAtDegree c.genealogy c.wife r k d) (unconsummated : Not c.consummated) : AffinityByCanon109 c r c.husband k d := by
++  exact canon109_affinity_is_symmetric c c.husband r k d (unconsummated_valid_marriage_keeps_affinity_route c r k d marriage unconsummated blood)
++#print axioms worker1_c109p1_relative_to_husband
++open CanonLaw.Stage4.KinshipEffects in
++theorem worker1_c109p1_invalid_even_if_consum (c : AffinityCase) p q k d (_consummated : c.consummated) (invalid : Not (c.validMarriage c.husband c.wife)) : Not (AffinityByCanon109 c p q k d) := no_valid_marriage_no_canon109_affinity c p q k d invalid
++#print axioms worker1_c109p1_invalid_even_if_consum
++
++-- CIC:109:p2@reconciled
++open CanonLaw.Stage4.KinshipEffects in
++theorem worker1_c109p2_same_collateral_degree (c : AffinityCase) r (m : c.validMarriage c.husband c.wife) (b : BloodRelatedAtDegree c.genealogy c.husband r .collateral 3) : AffinityByCanon109 c r c.wife .collateral 3 := by
++  exact canon109_affinity_is_symmetric c c.wife r .collateral 3 (valid_marriage_transfers_husbands_blood_degree_to_wife c r .collateral 3 m b)
++#print axioms worker1_c109p2_same_collateral_degree
++
++-- CIC:110:main@reconciled
++open CanonLaw.Stage4.Adoption in
++theorem worker1_c110_every_listed_and_no_unlisted (c : AdoptionCase) (ok : c.compliesWithCivilAdoptionLaw c.adoption.id c.jurisdiction) p : (ConsideredChildOfByCanon110 c p <-> p ∈ c.adopters) := by
++  constructor
++  · intro h
++    cases h with
++    | civilAdoption _ included => exact included
++  · exact compliant_adoption_establishes_child_status_for_every_adopter c ok p
++#print axioms worker1_c110_every_listed_and_no_unlisted
++
++-- CIC:111:main@CIC:111:whole:de_concordia_2016
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_whole_sole_mother_not_father_default (c : SoleCatholicParentCase) (m : c.baptism.isCatholic c.baptism.mother) (f : Not (c.baptism.isCatholic c.baptism.father)) : And (AscribedByCanon111p2 c c.baptism.base.motherChurch) (Not (AscribedByCanon111p1 c.baptism c.baptism.base.fatherChurch)) := by
++  have status := sole_catholic_mother_ascribes_child_to_mothers_church c m f
++  exact ⟨status, canon111p2_sole_parent_excludes_canon111p1 c _ _ status⟩
++#print axioms worker1_c111_whole_sole_mother_not_father_default
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_whole_p3_actual_event (c : AdolescentBaptismChoiceCase) (h : AscribedByCanon111p3Latin c) : And (c.baptismOf c.base.event.id c.base.person) (c.freelyChoosesForBaptism c.choiceAct c.base.event.id c.base.person c.chosen) := canon111p3_ascription_requires_received_baptism_and_free_choice c h
++#print axioms worker1_c111_whole_p3_actual_event
++
++-- CIC:111:p1@CIC:111:whole:de_concordia_2016
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111p1_two_parent_default (c : BaptismalAscriptionCase) (f : c.isCatholic c.father) (m : c.isCatholic c.mother) (no : Not (c.parentalAgreementFor c.father c.mother c.base.person c.latinChurch)) : AscribedByCanon111p1 c c.base.fatherChurch := absent_parental_agreement_selects_fathers_church c f m no
++#print axioms worker1_c111p1_two_parent_default
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111p1_non_catholic_father_blocks (c : BaptismalAscriptionCase) q (f : Not (c.isCatholic c.father)) : Not (AscribedByCanon111p1 c q) := by
++  intro h
++  exact f (canon111p1_requires_both_catholic_parents c q h).1
++#print axioms worker1_c111p1_non_catholic_father_blocks
++
++-- CIC:111:p1@reconciled
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_archive_p1_both_latin (c : BaptismalAscriptionCase) (fc : c.isCatholic c.father) (mc : c.isCatholic c.mother) (f : c.base.fatherChurch = c.latinChurch) (m : c.base.motherChurch = c.latinChurch) : AscribedByCanon111p1 c c.latinChurch := both_latin_parents_ascribe_baptized_child_to_latin_church c fc mc f m
++#print axioms worker1_c111_archive_p1_both_latin
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_archive_p1_mother_not_catholic_blocks (c : BaptismalAscriptionCase) q (m : Not (c.isCatholic c.mother)) : Not (AscribedByCanon111p1 c q) := by
++  intro h
++  exact m (canon111p1_requires_both_catholic_parents c q h).2
++#print axioms worker1_c111_archive_p1_mother_not_catholic_blocks
++
++-- CIC:111:p2@CIC:111:whole:de_concordia_2016
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111p2_sole_father_excludes_p1 (c : SoleCatholicParentCase) (f : c.baptism.isCatholic c.baptism.father) (m : Not (c.baptism.isCatholic c.baptism.mother)) q : And (AscribedByCanon111p2 c c.baptism.base.fatherChurch) (Not (AscribedByCanon111p1 c.baptism q)) := by
++  have status := sole_catholic_father_ascribes_child_to_fathers_church c f m
++  exact ⟨status, canon111p2_sole_parent_excludes_canon111p1 c _ q status⟩
++#print axioms worker1_c111p2_sole_father_excludes_p1
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111p2_not_both (c : SoleCatholicParentCase) q (f : c.baptism.isCatholic c.baptism.father) (m : c.baptism.isCatholic c.baptism.mother) : Not (AscribedByCanon111p2 c q) := by
++  intro h
++  cases h with
++  | father _ nm => exact nm m
++  | mother _ nf => exact nf f
++#print axioms worker1_c111p2_not_both
++
++-- CIC:111:p2@reconciled
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_archive_p2_sole_mother (c : SoleCatholicParentCase) (m : c.baptism.isCatholic c.baptism.mother) (f : Not (c.baptism.isCatholic c.baptism.father)) (q : CanonLaw.Stage4.AscriptionPrescription.ChurchId) : And (AscribedByCanon111p2 c c.baptism.base.motherChurch) (Not (AscribedByCanon111p1 c.baptism q)) := by
++  have h := sole_catholic_mother_ascribes_child_to_mothers_church c m f
++  exact ⟨h, canon111p2_sole_parent_excludes_canon111p1 c _ q h⟩
++#print axioms worker1_c111_archive_p2_sole_mother
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111_archive_p2_neither (c : SoleCatholicParentCase) q (f : Not (c.baptism.isCatholic c.baptism.father)) (m : Not (c.baptism.isCatholic c.baptism.mother)) : Not (AscribedByCanon111p2 c q) := neither_catholic_parent_has_no_canon111p2_route c f m q
++#print axioms worker1_c111_archive_p2_neither
++
++-- CIC:111:p3@CIC:111:whole:de_concordia_2016
++open CanonLaw.Stage4.BaptismalAscription CanonLaw.Stage4.AscriptionPrescription CanonLaw.Ontology in
++theorem worker1_c111p3_permission_before_exercise (candidate : Prop) (age : Age) (latin : ChurchId) (other : ChurchId -> Prop) (eligible : candidate) (fourteen : 14 <= age.completedYears) : BaptismChoicePermittedByCanon111p3 candidate age latin latin other := canon111p3_candidate_can_choose_latin_before_baptism candidate age latin other eligible fourteen
++#print axioms worker1_c111p3_permission_before_exercise
++open CanonLaw.Stage4.BaptismalAscription in
++theorem worker1_c111p3_under_14 (c : AdolescentBaptismChoiceCase) (under : c.age.completedYears < 14) : Not (AscribedByCanon111p3Latin c) := thirteen_completed_years_do_not_meet_choice_route c under
++#print axioms worker1_c111p3_under_14
++
++-- CIC:111:p3@reconciled
++open CanonLaw.Stage4.BaptismalAscription CanonLaw.Stage4.AscriptionPrescription CanonLaw.Ontology in
++theorem worker1_c111_archive_p3_other_allowed (candidate : Prop) (age : Age) (chosen latin : ChurchId) (other : ChurchId -> Prop) (eligible : candidate) (fourteen : 14 <= age.completedYears) (valid : other chosen) : BaptismChoicePermittedByCanon111p3 candidate age chosen latin other := ⟨eligible, fourteen, Or.inr valid⟩
++#print axioms worker1_c111_archive_p3_other_allowed
++open CanonLaw.Stage4.BaptismalAscription CanonLaw.Stage4.AscriptionPrescription CanonLaw.Ontology in
++theorem worker1_c111_archive_p3_nonchurch_blocked (candidate : Prop) (age : Age) (chosen latin : ChurchId) (other : ChurchId -> Prop) (nonLatin : Ne chosen latin) (nonOther : Not (other chosen)) : Not (BaptismChoicePermittedByCanon111p3 candidate age chosen latin other) := by
++  intro h
++  exact h.2.2.elim nonLatin nonOther
++#print axioms worker1_c111_archive_p3_nonchurch_blocked
++
++-- CIC:112:main@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_whole_permission_unmarried (c : ChurchTransferCase) (_unmarried : forall e s, Not (c.marriageOf e c.person s)) (permission : ApostolicPermissionRoute c) : TransferByCanon112p1 c := .apostolicPermission permission
++#print axioms worker1_c112_whole_permission_unmarried
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_whole_duty_survives_omission (c : TransferDeclarationCase) t (effect : EffectByCanon112p3Latin c t) (omission : Not (c.enteredInBaptismRegister c.transfer.person c.transfer.baptism c.transfer.targetChurch t)) : And (BaptismRegisterDutyByCanon112p3Latin c) (Not (BaptismRegisterCompliantByCanon112p3Latin c)) := unrecorded_effective_transfer_violates_register_duty c t effect omission
++#print axioms worker1_c112_whole_duty_survives_omission
++
++-- CIC:112:p1@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1_actual_baptism_before_ground (c : ChurchTransferCase) (_ground : TransferByCanon112p1 c) : And (c.baptismOf c.baptism c.person) (c.baptizedAt.tick <= c.groundAt.tick) := ⟨c.actualBaptism,c.afterBaptism⟩
++#print axioms worker1_c112p1_actual_baptism_before_ground
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1_no_ground_from_name_alone (c : ChurchTransferCase) (absent : Not (IdentifiedRouteByCanon112p1 c)) : Not (TransferByCanon112p1 c) := fun h => absent ((canon112p1_transfer_iff_identified_route c).1 h)
++#print axioms worker1_c112p1_no_ground_from_name_alone
++
++-- CIC:112:p1@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1_distinct_target (c : ChurchTransferCase) (_route : TransferByCanon112p1 c) : And (Ne c.currentChurch c.targetChurch) (c.isSuiIuris c.targetChurch) := ⟨c.differentChurch,c.targetSuiIuris⟩
++#print axioms worker1_c112_archive_p1_distinct_target
++
++-- CIC:112:p1i1@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1i1_not_obtained_blocks (c : ChurchTransferCase) (absent : forall act, Not (c.obtainedPermissionBy act c.person c.groundAt)) : Not (ApostolicPermissionRoute c) := by
++  rintro ⟨act,_,_,_,obtained⟩
++  exact absent act obtained
++#print axioms worker1_c112p1i1_not_obtained_blocks
++
++-- CIC:112:p1i1@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1i1_no_marriage_or_parent (c : ChurchTransferCase) a (_noMarriage : forall e s, Not (c.marriageOf e c.person s)) (_noParent : forall p, Not (c.parentOf p c.person)) (selected : c.apostolicPermission = some a) (permission : c.permissionFor a c.person c.targetChurch) (see : c.permissionFromSee a c.apostolicSee) (obtained : c.obtainedPermissionBy a c.person c.groundAt) : TransferByCanon112p1 c := apostolic_permission_identifies_person_and_target_church c a selected permission see obtained
++#print axioms worker1_c112_archive_p1i1_no_marriage_or_parent
++
++-- CIC:112:p1i2@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1i2_return_before_exercise (c : ChurchTransferCase) spouse marriage act time ended now (prior : PriorTransferAt c now) (route : SpouseDeclarationRoute c spouse marriage act time) (endRecorded : c.marriageEndedAt marriage = some ended) (afterDeclaration : time.tick <= ended.tick) (afterDissolution : ended.tick <= now.tick) : MayReturnToLatinAfterMarriageByCanon112n2 c now := ⟨prior, spouse, marriage, act, time, ended, route, endRecorded, afterDeclaration, afterDissolution⟩
++#print axioms worker1_c112p1i2_return_before_exercise
++
++-- CIC:112:p1i2@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1i2_wrong_target_blocks (c : ChurchTransferCase) spouse marriage act time (different : Not (c.ascribedAt spouse c.targetChurch time)) : Not (SpouseDeclarationRoute c spouse marriage act time) := spouse_declaration_must_target_spouses_church c spouse marriage act time different
++#print axioms worker1_c112_archive_p1i2_wrong_target_blocks
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1i2_no_prior_blocks_return (c : ChurchTransferCase) now (absent : Not (PriorTransferAt c now)) : Not (MayReturnToLatinAfterMarriageByCanon112n2 c now) := fun h => absent h.1
++#print axioms worker1_c112_archive_p1i2_no_prior_blocks_return
++
++-- CIC:112:p1i3@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1i3_no_underage_ground (c : ChurchTransferCase) (notUnder : Not (UnderFourteenAtGround c)) : And (Not (TransferredParentChildRoute c)) (Not (MixedMarriageChildRoute c)) := ⟨fun h => notUnder h.1, fun h => notUnder h.1⟩
++#print axioms worker1_c112p1i3_no_underage_ground
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p1i3_return_without_declaration (c : ChurchTransferCase) now age (prior : PriorTransferAt c now) (child : TransferredParentChildRoute c) (recorded : c.facts.ageAt c.person now = some age) (fourteen : 14 <= age.completedYears) : MayReturnAtFourteenByCanon112n3 c now := ⟨prior, Or.inl child, age, recorded, fourteen⟩
++#print axioms worker1_c112p1i3_return_without_declaration
++
++-- CIC:112:p1i3@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1i3_child_not_married (c : ChurchTransferCase) age parent spouse marriage (_unmarried : forall e s, Not (c.marriageOf e c.person s)) (recorded : c.facts.ageAt c.person c.groundAt = some age) (under : age.completedYears < 14) (p : c.parentOf parent c.person) (distinct : Ne parent spouse) (actual : c.marriageOf marriage parent spouse) (mixed : c.mixedMarriage marriage) (ongoing : c.marriageConcludedOrOngoingAt marriage c.groundAt) (catholic : c.catholicParty parent) (transferred : c.parentLegitimatelyTransferred parent c.targetChurch c.groundAt) : TransferByCanon112p1 c := identified_under_fourteen_mixed_marriage_child_has_transfer_route c age parent spouse marriage recorded under p distinct actual mixed ongoing catholic transferred
++#print axioms worker1_c112_archive_p1i3_child_not_married
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p1i3_age_return_not_early (c : ChurchTransferCase) now (under : forall age, c.facts.ageAt c.person now = some age -> age.completedYears < 14) : Not (MayReturnAtFourteenByCanon112n3 c now) := child_under_fourteen_cannot_use_fourteen_year_return_route c now under
++#print axioms worker1_c112_archive_p1i3_age_return_not_early
++
++-- CIC:112:p2@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p2_no_ground_no_effect (c : TransferDeclarationCase) t (practice : c.transfer.sacramentalPracticeIn c.transfer.person c.transfer.targetChurch c.transfer.groundAt) (absent : Not (TransferGroundByCanon112 c)) : Not (EffectByCanon112p3Latin c t) := practice_without_any_legal_ground_does_not_have_effect c t practice absent
++#print axioms worker1_c112p2_no_ground_no_effect
++
++-- CIC:112:p2@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p2_practice_with_permission (c : ChurchTransferCase) (_practice : c.sacramentalPracticeIn c.person c.targetChurch c.groundAt) (permission : ApostolicPermissionRoute c) : TransferByCanon112p1 c := .apostolicPermission permission
++#print axioms worker1_c112_archive_p2_practice_with_permission
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p2_no_ground (c : TransferDeclarationCase) t (practice : c.transfer.sacramentalPracticeIn c.transfer.person c.transfer.targetChurch c.transfer.groundAt) (absent : Not (TransferGroundByCanon112 c)) : Not (EffectByCanon112p3Latin c t) := practice_without_any_legal_ground_does_not_have_effect c t practice absent
++#print axioms worker1_c112_archive_p2_no_ground
++
++-- CIC:112:p3@CIC:112:whole:de_concordia_2016
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p3_one_witness (c : TransferDeclarationCase) (d : TransferDeclarationEvidence c.transfer) p (one : d.witnesses = [p]) : Not (OrdinaryDeclarationFormByCanon112p3 c d) := one_witness_does_not_meet_ordinary_declaration_form c d p one
++#print axioms worker1_c112p3_one_witness
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p3_rescript_without_ordinary (c : TransferDeclarationCase) a t (_noOrdinary : c.ordinaryDeclaration = none) (ground : TransferGroundByCanon112 c) (rescript : ApplicableRescriptByCanon112p3 c a t) : EffectByCanon112p3Latin c t := .rescript a t ground rescript
++#print axioms worker1_c112p3_rescript_without_ordinary
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112p3_missing_entry_duty (c : TransferDeclarationCase) t (effect : EffectByCanon112p3Latin c t) (missing : Not (c.enteredInBaptismRegister c.transfer.person c.transfer.baptism c.transfer.targetChurch t)) : And (BaptismRegisterDutyByCanon112p3Latin c) (Not (BaptismRegisterCompliantByCanon112p3Latin c)) := unrecorded_effective_transfer_violates_register_duty c t effect missing
++#print axioms worker1_c112p3_missing_entry_duty
++
++-- CIC:112:p3@reconciled
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p3_ordinary_no_applicable (c : TransferDeclarationCase) (d : TransferDeclarationEvidence c.transfer) (form : OrdinaryDeclarationFormByCanon112p3 c d) (noneApplicable : Not (Exists fun a => Exists fun t => ApplicableRescriptByCanon112p3 c a t)) : EffectByCanon112p3Latin c d.declaredAt := ordinary_declared_transfer_takes_effect_at_declaration c d form noneApplicable
++#print axioms worker1_c112_archive_p3_ordinary_no_applicable
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p3_wrong_authority (c : TransferDeclarationCase) act t (wrong : Not (c.rescriptFromSee act c.transfer.apostolicSee)) : Not (ApplicableRescriptByCanon112p3 c act t) := fun h => wrong h.1
++#print axioms worker1_c112_archive_p3_wrong_authority
++open CanonLaw.Stage4.ChurchAscriptionTransfer in
++theorem worker1_c112_archive_p3_register_duty (c : TransferDeclarationCase) t (effect : EffectByCanon112p3Latin c t) (missing : Not (c.enteredInBaptismRegister c.transfer.person c.transfer.baptism c.transfer.targetChurch t)) : BaptismRegisterDutyByCanon112p3Latin c := (unrecorded_effective_transfer_violates_register_duty c t effect missing).1
++#print axioms worker1_c112_archive_p3_register_duty
++
++-- CIC:113:p1@reconciled
++open CanonLaw.Stage4.JuridicSubjectStatus in
++theorem worker1_c113p1_distinct_both (m : ChurchIdentityModel) : And (Ne m.catholicChurch m.apostolicSee) (And (MoralPersonByCanon113p1 m m.catholicChurch) (MoralPersonByCanon113p1 m m.apostolicSee)) := ⟨m.distinctIdentities,church_and_see_have_separately_identified_moral_personality m⟩
++#print axioms worker1_c113p1_distinct_both
++open CanonLaw.Stage4.JuridicSubjectStatus in
++theorem worker1_c113p1_no_third (m : ChurchIdentityModel) p (notChurch : Ne p m.catholicChurch) (notSee : Ne p m.apostolicSee) : Not (MoralPersonByCanon113p1 m p) := by
++  intro h
++  cases h with
++  | church => exact notChurch rfl
++  | see => exact notSee rfl
++#print axioms worker1_c113p1_no_third
++
++-- CIC:113:p2@reconciled
++open CanonLaw.Stage4.JuridicSubjectStatus in
++theorem worker1_c113p2_no_personality (m : ChurchSubjectModel) p r d (absent : Not (m.hasJuridicPersonality p)) : And (Not (JuridicSubjectRightByCanon113p2 m p r)) (Not (JuridicSubjectObligationByCanon113p2 m p d)) := ⟨fun h => absent h.1.2, fun h => absent h.1.2⟩
++#print axioms worker1_c113p2_no_personality
++
++-- CIC:114:p1@reconciled
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p1_purpose_alone_not_constitution (c : FormationCase) (_qualified : Canon114PurposeQualified c.purpose) (absent : Not (CanonLaw.Stage4.JuridicPersonPublicity.GrantedPersonalityByCanon116p2 c.grant c.grant.mission.entity.publicity)) : Not (ConstitutionGroundByCanon114p1 c) := fun h => absent h.2.2
++#print axioms worker1_c114p1_purpose_alone_not_constitution
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p1_ground_requires_transcendent_purpose (c : FormationCase) (h : ConstitutionGroundByCanon114p1 c) : c.purpose.transcendsIndividualPurposes c.purpose.entity.identity c.purpose.purpose := h.1.2
++#print axioms worker1_c114p1_ground_requires_transcendent_purpose
++
++-- CIC:114:p2@reconciled
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p2_piety_without_mode (c : JuridicPurposeCase) (piety : c.workKind c.purpose .piety) (_noMode : forall mode, Not (c.workMode c.purpose mode)) : Canon114PurposeKind c := .piety piety
++#print axioms worker1_c114p2_piety_without_mode
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p2_temporal_charity (c : JuridicPurposeCase) (charity : c.workKind c.purpose .charity) (temporal : c.workMode c.purpose .temporal) : Canon114PurposeKind c := charitable_spiritual_or_temporal_purpose_is_named_canon114_kind c .temporal charity temporal
++#print axioms worker1_c114p2_temporal_charity
++
++-- CIC:114:p3@reconciled
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p3_foreseen_unpossessed_blocks (c : FormationCase) (absent : forall means, Not (c.purpose.possessesMeans c.purpose.entity.identity means)) : Not (ConferableByCanon114p3 c) := by
++  apply no_foreseen_efficient_means_blocks_canon114_conferral c
++  rintro ⟨means, possessed, _⟩
++  exact absent means possessed
++#print axioms worker1_c114p3_foreseen_unpossessed_blocks
++open CanonLaw.Stage4.JuridicPersonPurpose in
++theorem worker1_c114p3_actual_conferral_without_means_noncompliant (c : FormationCase) (conferral : ActualCompetentConferralByCanon114p3 c) (noMeans : Not (HasForeseenEfficientMeans c.purpose)) : Not (ConferralCompliantByCanon114p3 c) := fun h => no_foreseen_efficient_means_blocks_canon114_conferral c noMeans (h conferral)
++#print axioms worker1_c114p3_actual_conferral_without_means_noncompliant
++
++-- CIC:115:p1@reconciled
++open CanonLaw.Stage4.JuridicAggregates CanonLaw.Stage4.JuridicPersons in
++theorem worker1_c115p1_exclusive_kind (e : Entity) : And (Or (e.kind = .persons) (e.kind = .things)) (Not (And (e.kind = .persons) (e.kind = .things))) := by
++  constructor
++  · exact juridic_entity_is_persons_or_things e
++  · rintro ⟨p,t⟩
++    have impossible : AggregateKind.persons = AggregateKind.things := p.symm.trans t
++    cases impossible
++#print axioms worker1_c115p1_exclusive_kind
++#check CanonLaw.Stage4.JuridicPersons.AggregateKind
++
++-- CIC:115:p2@reconciled
++open CanonLaw.Stage4.JuridicAggregates in
++theorem worker1_c115p2_governance_no_decisions (c : PersonsAggregateCase) (members : c.membersDetermineActionThroughDecisions) (lawful : c.governanceAccordingToLawAndStatutes) (_noAct : forall a, Not (c.determinesAggregateAction a)) : And (CollegialByCanon115p2 c) (Not (NoncollegialByCanon115p2 c)) := by
++  have status : CollegialByCanon115p2 c := ⟨members, lawful⟩
++  exact ⟨status, fun h => h.2 status⟩
++#print axioms worker1_c115p2_governance_no_decisions
++open CanonLaw.Stage4.JuridicAggregates in
++theorem worker1_c115p2_two_initial_members (c : PersonsAggregateCase) (two : c.memberList.length <= 2) : Not (ConstitutablePersonsAggregateByCanon115p2 c) := persons_aggregate_with_two_members_cannot_be_constituted c two
++#print axioms worker1_c115p2_two_initial_members
++
++-- CIC:115:p3@reconciled
++open CanonLaw.Stage4.JuridicAggregates in
++theorem worker1_c115p3_bad_joint_director (c : ThingsAggregateCase) p (listed : p ∈ c.physicalDirectors) (notLawful : Not (c.directAccordingToLawAndStatutes (.physical p) c.entity.identity)) (noCollege : c.directingCollege = none) : Not (DirectedFoundationByCanon115p3 c) := by
++  intro h
++  cases h with
++  | persons _ all => exact notLawful (all p listed)
++  | college _ selected _ _ => rw [noCollege] at selected; cases selected
++#print axioms worker1_c115p3_bad_joint_director
++open CanonLaw.Stage4.JuridicAggregates in
++theorem worker1_c115p3_singleton (c : ThingsAggregateCase) p (listed : c.physicalDirectors = [p]) (lawful : c.directAccordingToLawAndStatutes (.physical p) c.entity.identity) : DirectedFoundationByCanon115p3 c := identified_person_can_direct_things_aggregate c p listed lawful
++#print axioms worker1_c115p3_singleton
++
++-- CIC:116:p1@reconciled
++open CanonLaw.Stage4.JuridicPersonPublicity CanonLaw.Stage4.JuridicPersons in
++theorem worker1_c116p1_no_personality_no_classification (c : PublicMissionCase) (absent : Not (c.hasJuridicPersonality c.entity.identity)) : And (Not (ClassifiedByCanon116p1 c .publicEntity)) (Not (ClassifiedByCanon116p1 c .privateEntity)) := ⟨fun h => absent h.1, fun h => absent h.1⟩
++#print axioms worker1_c116p1_no_personality_no_classification
++open CanonLaw.Stage4.JuridicPersonPublicity in
++theorem worker1_c116p1_mandate_without_exercise (c : PublicMissionCase) (personality : c.hasJuridicPersonality c.entity.identity) (qualified : QualifiesAsPublicByCanon116p1 c) : ClassifiedByCanon116p1 c .publicEntity := ⟨personality,.publicEntity qualified⟩
++#print axioms worker1_c116p1_mandate_without_exercise
++
++-- CIC:116:p2@reconciled
++open CanonLaw.Stage4.JuridicPersonPublicity in
++theorem worker1_c116p2_no_applicable_law_or_express_decree (c : PersonalityGrantCase) (noLaw : forall law, Not (c.lawApplicable law c.mission.entity.identity)) (noDecree : forall decree, Not (CompetentIssuerForEntity c decree)) : Not (GrantedPersonalityByCanon116p2 c .publicEntity) := by
++  intro h
++  cases h with
++  | publicByLaw law _ _ applicable => exact noLaw law applicable
++  | publicByDecree decree _ _ _ competent => exact noDecree decree competent
++#print axioms worker1_c116p2_no_applicable_law_or_express_decree
++open CanonLaw.Stage4.JuridicPersonPublicity in
++theorem worker1_c116p2_private_requires_competence (c : PersonalityGrantCase) (h : GrantedPersonalityByCanon116p2 c .privateEntity) : Exists fun decree => And (c.specialDecree decree c.mission.entity.identity) (And (c.expresslyGrants decree c.mission.entity.identity) (CompetentIssuerForEntity c decree)) := private_personality_requires_express_special_decree c h
++#print axioms worker1_c116p2_private_requires_competence
++
++-- CIC:117:main@reconciled
++open CanonLaw.Stage4.JuridicStatuteApproval in
++theorem worker1_c117_future_approval_blocks (c : AcquisitionCase) (future : forall a t, c.approvalAt a = some t -> c.assessedAt.tick < t.tick) : Not (MayAcquirePersonalityUnderCanons116And117 c) := by
++  apply unapproved_statutes_block_personality_acquisition c
++  rintro ⟨a,_,t,_,recorded,prior,_⟩
++  have late := future a t recorded
++  omega
++#print axioms worker1_c117_future_approval_blocks
++
++-- CIC:118:main@reconciled
++open CanonLaw.Stage4.SubjectAndRepresentation in
++theorem worker1_c118_public_authorized_not_exercised (c : RepresentationCase) (pub : c.entity.publicity = .publicEntity) (personality : c.hasJuridicPersonality c.entity.identity) (status : c.recognizedPublicity c.entity.identity c.entity.publicity) (recognized : c.universalLawCompetence c.entity.identity c.actor c.act) (personal : Not (c.actsInNameOf c.act c.actor c.entity.identity)) : And (Canon118Representative c) (Not (Canon118ActsInName c)) := ⟨public_universal_law_representative c pub personality status recognized, fun h => personal h.2.1⟩
++#print axioms worker1_c118_public_authorized_not_exercised
++open CanonLaw.Stage4.SubjectAndRepresentation in
++theorem worker1_c118_private_universal_not_statute (c : RepresentationCase) (priv : c.entity.publicity = .privateEntity) (univ : c.universalLawCompetence c.entity.identity c.actor c.act) (noStatute : Not (c.statuteCompetence c.entity.identity c.actor c.act)) : Not (Canon118ActsInName c) := private_universal_recognition_alone_insufficient c priv univ noStatute
++#print axioms worker1_c118_private_universal_not_statute
++
++-- CIC:119:main@reconciled
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119_header_any_applicable_override (m : CollegialMeeting) w (applies : m.applicableLawOrStatute w m.college m.collegialAct) (changes : m.explicitlyChangesVotingRule w m.college m.collegialAct) : Not (DefaultCanon119RuleApplies m) := identified_contrary_rule_blocks_canon119_default m w applies changes
++#print axioms worker1_c119_header_any_applicable_override
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119_header_noncollegial_blocks_default (m : CollegialMeeting) (notCollegial : Not (m.isCollegialAct m.college m.collegialAct)) : Not (DefaultCanon119RuleApplies m) := fun h => notCollegial h.1
++#print axioms worker1_c119_header_noncollegial_blocks_default
++
++-- CIC:119:maini1@reconciled
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119n1_first_wins_without_later_scrutiny_or_birth (c : ElectionCase) w (default : DefaultCanon119RuleApplies c.meeting) (q : QuorumByCanon119 c.meeting) (listed : w ∈ c.candidates) (majority : HasAbsoluteMajority (c.first.votesFor w) c.meeting.present.length) (_noSecond : Not (c.scrutinyHeld c.eventId 2 c.second.votes)) (_noBirth : forall p, Not (c.bornAt p (c.birthInstant p))) : ElectedByCanon119n1 c w := first_ballot_absolute_majority_elects_candidate c w default q listed majority
++#print axioms worker1_c119n1_first_wins_without_later_scrutiny_or_birth
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119n1_no_second_after_ineffective_first (c : ElectionCase) w (first : Indecisive c c.first) (noSecond : Not (c.scrutinyHeld c.eventId 2 c.second.votes)) : Not (ElectedByCanon119n1 c w) := by
++  intro result
++  cases result with
++  | firstMajority _ _ listed majority => exact first w listed majority
++  | secondMajority _ _ _ held _ _ => exact noSecond held
++  | thirdHigher _ _ _ _ _ held _ _ _ => exact noSecond held
++  | thirdTieOlder _ _ _ _ _ held _ _ _ _ _ _ => exact noSecond held
++#print axioms worker1_c119n1_no_second_after_ineffective_first
++
++-- CIC:119:maini2@reconciled
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119n2_tie_permission_before_vote (c : OtherAffairCase) (default : DefaultCanon119RuleApplies c.meeting) (quorum : QuorumByCanon119 c.meeting) (tied : TwoEqualBallots c) (presider : c.presidesOver c.meeting.chair c.meeting.college c.meeting.collegialAct) (_noYes : Not (c.chairVotesYes c.chairTieBreak c.meeting.chair)) (_noNo : Not (c.chairVotesNo c.chairTieBreak c.meeting.chair)) : MayBreakTieByCanon119n2 c := ⟨default,quorum,tied,presider⟩
++#print axioms worker1_c119n2_tie_permission_before_vote
++open CanonLaw.Stage4.CollegialVoting in
++theorem worker1_c119n2_unheld_second_blocks_tie (c : OtherAffairCase) (absent : Not (c.scrutinyHeld c.meeting.collegialAct 2 c.second)) : Not (MayBreakTieByCanon119n2 c) := fun h => absent h.2.2.1.2.2
++#print axioms worker1_c119n2_unheld_second_blocks_tie
+diff --git a/tests/test_comprehensive_semantic_worker1_source_corrections.py b/tests/test_comprehensive_semantic_worker1_source_corrections.py
+index f6c78bb..cd8a6f0 100644
+--- a/tests/test_comprehensive_semantic_worker1_source_corrections.py
++++ b/tests/test_comprehensive_semantic_worker1_source_corrections.py
+@@ -18,7 +18,8 @@ def test_controlling_witness_preserves_raw_archive_before_and_after_ingestion():
+         and row.get("controlling_witness_latin_text")
+     }
+     assert {"WEB-36-P1", "WEB-38-MAIN", "WEB-52-MAIN", "WEB-58-P1",
+-            "WEB-63-P1", "WEB-63-P2", "WEB-65-P1", "WEB-74-MAIN", "WEB-80-P1"} <= set(corrected)
++            "WEB-63-P1", "WEB-63-P2", "WEB-65-P1", "WEB-74-MAIN", "WEB-80-P1",
++            "WEB-105-P1", "WEB-119-MAINI1"} <= set(corrected)
+     locks = json.loads((ROOT / "data/source_lock.json").read_text(encoding="utf-8"))["sources"]
+     for ident, row in corrected.items():
+         raw_text = row["observed"]
+@@ -51,3 +52,25 @@ def test_c79_official_erratum_preserves_archive_source_identity():
+     assert row["source_provenance"]["latin_source_span"]
+     assert "source_correction_id" not in row
+     assert row["official_erratum_witness"]["corrected_reading"] == "firmo praescripto can. 81."
++
++
++def test_correction_alignment_metadata_describes_actual_discrepancy():
++    coverage = json.loads((ROOT / "review/stage4/coverage.json").read_text(encoding="utf-8"))
++    rows = {(row["canon"], row["clause"]): row for row in coverage["provisions"]
++            if not row.get("stable_id")}
++    expected = {
++        (74, "main"): ("latin_archive_number_agreement_corrected_aas_ocr",
++                       "english_matches_aas_ocr_singular_obligor"),
++        (80, "p1"): ("latin_archive_spelling_and_agreement_corrected_aas_ocr",
++                     "english_matches_aas_ocr_competent_authority_acceptance"),
++        (105, "p1"): ("latin_archive_typo_confirmed_aas_ocr",
++                      "english_matches_aas_ocr_corrected_latin_spelling"),
++        (119, "maini1"): ("latin_archive_typo_confirmed_aas_ocr",
++                         "english_matches_aas_ocr_corrected_latin_spelling"),
++    }
++    for key, (alignment, language) in expected.items():
++        row = rows[key]
++        assert row["alignment_status"] == alignment
++        assert row["english_language_status"] == language
++        assert row["source_provenance"]["alignment_status"] == alignment
++        assert row["source_provenance"]["english_language_status"] == language
+diff --git a/tools/stage4_coverage.py b/tools/stage4_coverage.py
+index 6e40b61..c118814 100644
+--- a/tools/stage4_coverage.py
++++ b/tools/stage4_coverage.py
+@@ -489,35 +489,46 @@ DECLARATIONS = {
+                     "repeated_former_law_requires_relevant_tradition_in_assessment"],
+     (111, "p1"): ["BaptismalAscriptionCase", "AscribedByCanon111p1",
+                     "both_latin_parents_ascribe_baptized_child_to_latin_church",
+-                    "absent_parental_agreement_selects_fathers_church"],
++                    "absent_parental_agreement_selects_fathers_church",
++                    "canon111p1_requires_both_catholic_parents"],
+     (111, "p2"): ["SoleCatholicParentCase", "AscribedByCanon111p2",
+                     "sole_catholic_father_ascribes_child_to_fathers_church",
+                     "sole_catholic_mother_ascribes_child_to_mothers_church",
+-                    "neither_catholic_parent_has_no_canon111p2_route"],
++                    "neither_catholic_parent_has_no_canon111p2_route",
++                    "canon111p2_sole_parent_excludes_canon111p1"],
+     (111, "p3"): ["AdolescentBaptismChoiceCase",
+                     "AscribedByCanon111p3Latin",
++                    "BaptismChoicePermittedByCanon111p3",
++                    "canon111p3_candidate_can_choose_latin_before_baptism",
++                    "canon111p3_ascription_requires_received_baptism_and_free_choice",
+                     "fourteenth_birthday_allows_identified_choice",
+                     "thirteen_completed_years_do_not_meet_choice_route"],
+     (112, "p1"): ["ChurchTransferCase", "TransferByCanon112p1",
+                     "IdentifiedRouteByCanon112p1",
+                     "canon112p1_transfer_iff_identified_route"],
+-    (112, "p1i1"): ["TransferByCanon112p1.apostolicPermission",
++    (112, "p1i1"): ["TransferByCanon112p1.apostolicPermission", "ApostolicPermissionRoute",
+                        "apostolic_permission_identifies_person_and_target_church"],
+-    (112, "p1i2"): ["TransferByCanon112p1.spouseDeclaration",
++    (112, "p1i2"): ["TransferByCanon112p1.spouseDeclaration", "SpouseDeclarationRoute",
+                        "MayReturnToLatinAfterMarriageByCanon112n2",
+                        "spouse_declaration_during_marriage_supplies_transfer_route",
+                        "spouse_declaration_must_target_spouses_church"],
+     (112, "p1i3"): ["TransferByCanon112p1.childOfTransferredParent",
+-                       "TransferByCanon112p1.mixedMarriageChild",
++                       "TransferByCanon112p1.mixedMarriageChild", "UnderFourteenAtGround",
++                       "TransferredParentChildRoute", "MixedMarriageChildRoute",
+                        "MayReturnAtFourteenByCanon112n3",
+                        "child_of_transferred_parent_supplies_transfer_route",
+                        "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+                        "child_under_fourteen_cannot_use_fourteen_year_return_route"],
+-    (112, "p2"): ["practice_alone_does_not_supply_transfer_route"],
+-    (112, "p3"): ["TransferDeclarationCase",
++    (112, "p2"): ["practice_alone_does_not_supply_transfer_route",
++                    "practice_without_any_legal_ground_does_not_have_effect"],
++    (112, "p3"): ["TransferDeclarationCase", "TransferDeclarationEvidence",
++                    "ReturnGroundByCanon112", "TransferGroundByCanon112",
++                    "DeclarationGroundByCanon112",
+                     "OrdinaryDeclarationFormByCanon112p3",
+-                    "EffectByCanon112p3Latin",
++                    "ApplicableRescriptByCanon112p3", "EffectByCanon112p3Latin",
+                     "BaptismRegisterDutyByCanon112p3Latin",
++                    "BaptismRegisterCompliantByCanon112p3Latin",
++                    "one_witness_does_not_meet_ordinary_declaration_form",
+                     "ordinary_declared_transfer_takes_effect_at_declaration",
+                     "unrecorded_effective_transfer_violates_register_duty"],
+     (138, "main"): ["ExecutiveInterpretationCase", "ReadingWidth",
+@@ -852,7 +863,8 @@ DECLARATIONS = {
+     (113, "p1"): ["ChurchIdentityModel", "MoralPersonByCanon113p1",
+                     "church_and_see_have_separately_identified_moral_personality",
+                     "c113_moral_personality_requires_identified_ordinance"],
+-    (113, "p2"): ["ChurchSubjectModel", "JuridicSubjectRightByCanon113p2",
++    (113, "p2"): ["ChurchSubjectModel", "CanonicalJuridicSubjectByCanon113p2",
++                    "JuridicSubjectRightByCanon113p2",
+                     "JuridicSubjectObligationByCanon113p2",
+                     "unrelated_physical_subject_right_does_not_establish_juridic_right"],
+     (149, "p1"): ["QualitySource", "SuitabilityCase",
+@@ -887,7 +899,7 @@ DECLARATIONS = {
+                       "exactly_half_present_is_not_canon119_quorum",
+                       "identified_contrary_rule_blocks_canon119_default"],
+     (119, "maini2"): ["AffairBallot", "OtherAffairCase",
+-                        "TwoEqualBallots", "DecisionByCanon119n2",
++                        "TwoEqualBallots", "DecisionByCanon119n2", "MayBreakTieByCanon119n2",
+                         "majority_of_present_with_quorum_approves_affair",
+                         "two_equal_ballots_allow_chair_to_break_tie",
+                         "no_quorum_blocks_canon119_affair_decision"],
+@@ -906,11 +918,12 @@ DECLARATIONS = {
+                      "MayExerciseAggregateRightByCanon120p2",
+                      "surviving_member_can_exercise_each_existing_aggregate_right",
+                      "statutory_cessation_blocks_survivor_route"],
+-    (115, "p1"): ["JuridicPersons.AggregateKind",
++    (115, "p1"): ["CanonLaw.Stage4.JuridicPersons.AggregateKind",
+                      "juridic_entity_is_persons_or_things"],
+     (115, "p2"): ["PersonsAggregateCase",
+                      "ConstitutablePersonsAggregateByCanon115p2",
+                      "CollegialByCanon115p2", "NoncollegialByCanon115p2",
++                     "CollegialDecisionByCanon115p2",
+                      "persons_aggregate_with_two_members_cannot_be_constituted",
+                      "collegial_decision_has_actual_member_participation",
+                      "unequal_decision_weights_do_not_alter_collegial_classification"],
+@@ -919,12 +932,13 @@ DECLARATIONS = {
+                      "identified_person_can_direct_things_aggregate",
+                      "no_director_or_college_blocks_canon115_direction"],
+     (114, "p1"): ["JuridicPurposeCase", "Canon114PurposeQualified",
+-                     "FormationCase",
++                     "FormationCase", "ConstitutionGroundByCanon114p1",
+                      "mission_compatible_but_merely_individual_purpose_is_insufficient"],
+     (114, "p2"): ["WorkKind", "WorkMode", "Canon114PurposeKind",
+                      "charitable_spiritual_or_temporal_purpose_is_named_canon114_kind"],
+     (114, "p3"): ["HasForeseenEfficientMeans",
+                      "ConferableByCanon114p3",
++                     "ActualCompetentConferralByCanon114p3", "ConferralCompliantByCanon114p3",
+                      "no_foreseen_efficient_means_blocks_canon114_conferral",
+                      "useful_purpose_and_efficient_means_pass_canon114_limit"],
+     (117, "main"): ["AcquisitionCase", "CompetentlyApprovedStatutes",
+@@ -933,11 +947,11 @@ DECLARATIONS = {
+                      "incompetent_approval_alone_does_not_satisfy_canon117",
+                      "personality_grant_with_approved_statutes_passes_both_gates"],
+     (116, "p1"): ["PublicMissionCase", "QualifiesAsPublicByCanon116p1",
+-                     "ClassifiedByCanon116p1",
++                     "ClassifiedByCanon116p1", "MissionCategoryByCanon116p1",
+                      "public_juridic_person_requires_public_mission",
+                      "complete_review_without_public_mission_classifies_private"],
+     (116, "p2"): ["PersonalityGrantCase",
+-                     "GrantedPersonalityByCanon116p2",
++                     "GrantedPersonalityByCanon116p2", "CompetentIssuerForEntity",
+                      "private_personality_requires_express_special_decree",
+                      "public_personality_can_be_granted_by_law"],
+     (94, "p1"): ["StatuteTopic", "ProperStatutesCase",
+@@ -1312,7 +1326,8 @@ DECLARATIONS = {
+                     "validated_blood_relation_is_symmetric"],
+     (109, "p1"): ["AffinityCase", "AffinityByCanon109",
+                     "unconsummated_valid_marriage_keeps_affinity_route",
+-                    "no_valid_marriage_no_canon109_affinity"],
++                    "no_valid_marriage_no_canon109_affinity",
++                    "canon109_affinity_is_symmetric"],
+     (109, "p2"): ["validated_wifes_line_transfers_its_degree_to_husband",
+                     "valid_marriage_transfers_wifes_blood_degree_to_husband",
+                     "valid_marriage_transfers_husbands_blood_degree_to_wife",
+@@ -1359,8 +1374,10 @@ DECLARATIONS = {
+                     "parochial_home_yields_pastor_and_ordinary"],
+     (107, "p2"): ["ProperPastorByCanon107.transientResidence",
+                     "ProperOrdinaryByCanon107.transientResidence",
++                    "ProperOrdinaryByCanon107.transientDiocesanResidence",
++                    "transient_diocesan_residence_yields_local_ordinary",
+                     "transient_current_residence_yields_local_pastor_and_ordinary"],
+-    (107, "p3"): ["ProperPastorByCanon107.diocesanOnlyResidence",
++    (107, "p3"): ["NoParochialHomeAnywhere", "ProperPastorByCanon107.diocesanOnlyResidence",
+                     "diocesan_only_home_uses_actual_parish_for_pastor"],
+     (103, "main"): ["ReligiousHouseModel",
+                       "Canon103Domicile", "Canon103QuasiDomicile",
+@@ -1372,11 +1389,19 @@ DECLARATIONS = {
+                       "institute_member_has_house_domicile",
+                       "society_member_has_house_domicile",
+                       "residence_in_house_with_three_month_ground_gives_quasi_domicile"],
+-    (104, "main"): ["SpousesHomeCase", "Canon104CommonHomeDuty",
+-                      "Canon104MayHaveSeparateHomes", "ActuallyCommonHome",
+-                      "separation_relaxes_common_home_duty",
+-                      "just_cause_relaxes_common_home_duty",
+-                      "common_home_duty_does_not_create_a_factual_home"],
++    (104, "main"): ["CanonLaw.Stage4.DomicileDerivation.SpousesHomeCase",
++                      "CanonLaw.Stage4.DomicileDerivation.Canon104CommonHomeDuty",
++                      "CanonLaw.Stage4.DomicileDerivation.Canon104MayHaveSeparateHomes",
++                      "CanonLaw.Stage4.DomicileDerivation.ActuallyCommonHome",
++                      "CanonLaw.Stage4.DomicileDerivation.DutyToShareHomeByCanon104",
++                      "CanonLaw.Stage4.DomicileDerivation.MayKeepOwnHomeByCanon104",
++                      "CanonLaw.Stage4.DomicileDerivation.separation_relaxes_common_home_duty",
++                      "CanonLaw.Stage4.DomicileDerivation.just_cause_relaxes_common_home_duty",
++                      "CanonLaw.Stage4.DomicileDerivation.common_home_duty_does_not_create_a_factual_home",
++                      "SpousalHomeReadingCase", "CommonHomeReading", "CommonHomeByCanon104",
++                      "CommonHomeDutySatisfiedByCanon104",
++                      "legitimate_separation_does_not_require_shared_factual_home",
++                      "same_kind_common_home_is_common_on_either_kind_reading"],
+     (84, "main"): ["PrivilegeAbuseCase", "WarnedPrivilegeAbuseCase", "DeservesDeprivationByCanon84",
+                     "WarnedGraveAbuseByCanon84",
+                      "DutyToDepriveByCanon84", "DutyToNotifyApostolicSeeByCanon84",
+@@ -1538,6 +1563,7 @@ DECLARATIONS = {
+         "public_universal_law_representative",
+         "public_particular_law_representative", "public_statute_representative",
+         "private_representation_requires_statute", "private_statute_authorizes_act",
++        "competent_representative_acting_in_name",
+         "private_universal_recognition_alone_insufficient",
+     ],
+     (119, "maini3"): [
+@@ -1653,7 +1679,9 @@ DECLARATIONS = {
+         "PlaceScope", "HomeScopeClass", "classifiedHome",
+         "acquired_parish_home_is_parochial",
+         "acquired_diocesan_home_is_diocesan",
+-        "PersonsAndDomicile.parochial_home_is_diocesan",
++        "CanonLaw.Stage4.PersonsAndDomicile.parochial_home_is_diocesan",
++        "classifiedExistingHome", "existing_parish_home_classified_without_new_acquisition",
++        "diocesan_only_home_classified_without_parish",
+     ],
+     (203, "p1"): [
+         "countInitialDay", "countedCalendarDays", "initial_day_excluded_by_default",
+@@ -2144,7 +2172,9 @@ def main() -> None:
+                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+-                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
++                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "latin_archive_number_agreement_corrected_aas_ocr"
++                if key == (74, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
++                if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                 if key == (65, "p1") else "english_permission_scope_requires_review"
+                 if key == (59, "p2") else "english_person_extinction_scope_requires_review"
+                 if key == (78, "p2") else clause.get("alignment_status"),
+@@ -2155,7 +2185,9 @@ def main() -> None:
+                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+-                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
++                if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "english_matches_aas_ocr_singular_obligor"
++                if key == (74, "main") else "english_matches_aas_ocr_competent_authority_acceptance"
++                if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
+                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+                 if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
+                 if key == (78, "p2") else clause.get("english_language_status"),
+@@ -2186,7 +2218,9 @@ def main() -> None:
+                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
+-                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "latin_archive_omission_confirmed_aas_ocr"
++                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "latin_archive_number_agreement_corrected_aas_ocr"
++                    if key == (74, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
++                    if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
+                     if key == (65, "p1") else "english_permission_scope_requires_review"
+                     if key == (59, "p2") else "english_person_extinction_scope_requires_review"
+                     if key == (78, "p2") else clause.get("alignment_status"),
+@@ -2197,7 +2231,9 @@ def main() -> None:
+                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
+                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
+                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
+-                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (74, "main"), (80, "p1")} else "english_matches_aas_ocr_disclosure_transition"
++                    if key in {(58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1")} else "english_matches_aas_ocr_singular_obligor"
++                    if key == (74, "main") else "english_matches_aas_ocr_competent_authority_acceptance"
++                    if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
+                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
+                     if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
+                     if key == (78, "p2") else clause.get("english_language_status"),
+diff --git a/tools/stage4_missing_amendments.py b/tools/stage4_missing_amendments.py
+index b3a89db..d2c372c 100644
+--- a/tools/stage4_missing_amendments.py
++++ b/tools/stage4_missing_amendments.py
+@@ -41,24 +41,37 @@ VERSIONED_MODELS = {
+     "CIC:111:main@CIC:111:whole:de_concordia_2016": (
+         "BaptismalAscription", ["BaptismalAscriptionCase", "AscribedByCanon111p1",
+             "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
++            "canon111p1_requires_both_catholic_parents",
+             "SoleCatholicParentCase", "AscribedByCanon111p2",
+             "sole_catholic_father_ascribes_child_to_fathers_church",
+             "sole_catholic_mother_ascribes_child_to_mothers_church",
++            "canon111p2_sole_parent_excludes_canon111p1",
+             "AdolescentBaptismChoiceCase", "AscribedByCanon111p3Latin",
++            "BaptismChoicePermittedByCanon111p3",
++            "canon111p3_candidate_can_choose_latin_before_baptism",
++            "canon111p3_ascription_requires_received_baptism_and_free_choice",
+             "fourteenth_birthday_allows_identified_choice"]),
+     "CIC:111:p1@CIC:111:whole:de_concordia_2016": (
+         "BaptismalAscription", ["BaptismalAscriptionCase", "AscribedByCanon111p1",
+-            "canon111p1_de_concordia_2016_parental_conditions_determine_ascription"]),
++            "canon111p1_de_concordia_2016_parental_conditions_determine_ascription",
++            "canon111p1_requires_both_catholic_parents"]),
+     "CIC:112:main@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+             "IdentifiedRouteByCanon112p1", "canon112p1_transfer_iff_identified_route",
+-            "apostolic_permission_identifies_person_and_target_church",
++            "ApostolicPermissionRoute", "apostolic_permission_identifies_person_and_target_church",
++            "SpouseDeclarationRoute", "MayReturnToLatinAfterMarriageByCanon112n2",
+             "spouse_declaration_during_marriage_supplies_transfer_route",
+-            "child_of_transferred_parent_supplies_transfer_route",
++            "UnderFourteenAtGround", "TransferredParentChildRoute", "MixedMarriageChildRoute",
++            "MayReturnAtFourteenByCanon112n3", "child_of_transferred_parent_supplies_transfer_route",
+             "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+             "practice_alone_does_not_supply_transfer_route",
+-            "TransferDeclarationCase", "OrdinaryDeclarationFormByCanon112p3",
+-            "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
++            "practice_without_any_legal_ground_does_not_have_effect",
++            "TransferDeclarationCase", "TransferDeclarationEvidence",
++            "ReturnGroundByCanon112", "TransferGroundByCanon112", "DeclarationGroundByCanon112",
++            "OrdinaryDeclarationFormByCanon112p3",
++            "ApplicableRescriptByCanon112p3", "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
++            "BaptismRegisterCompliantByCanon112p3Latin",
++            "one_witness_does_not_meet_ordinary_declaration_form",
+             "ordinary_declared_transfer_takes_effect_at_declaration",
+             "unrecorded_effective_transfer_violates_register_duty"]),
+     "CIC:686:p1@CIC:686:p1:competentias_2022": (
+@@ -82,24 +95,30 @@ VERSIONED_MODELS = {
+         "BaptismalAscription", ["SoleCatholicParentCase", "AscribedByCanon111p2",
+             "sole_catholic_father_ascribes_child_to_fathers_church",
+             "sole_catholic_mother_ascribes_child_to_mothers_church",
++            "canon111p2_sole_parent_excludes_canon111p1",
+             "neither_catholic_parent_has_no_canon111p2_route"]),
+     "CIC:111:p3@CIC:111:whole:de_concordia_2016": (
+         "BaptismalAscription", ["AdolescentBaptismChoiceCase", "AscribedByCanon111p3Latin",
++            "BaptismChoicePermittedByCanon111p3",
++            "canon111p3_candidate_can_choose_latin_before_baptism",
++            "canon111p3_ascription_requires_received_baptism_and_free_choice",
+             "fourteenth_birthday_allows_identified_choice",
+             "thirteen_completed_years_do_not_meet_choice_route"]),
+     "CIC:112:p1i1@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+-            "apostolic_permission_identifies_person_and_target_church"]),
++            "ApostolicPermissionRoute", "apostolic_permission_identifies_person_and_target_church"]),
+     "CIC:112:p1@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+             "IdentifiedRouteByCanon112p1", "canon112p1_transfer_iff_identified_route"]),
+     "CIC:112:p1i2@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
++            "SpouseDeclarationRoute", "MayReturnToLatinAfterMarriageByCanon112n2",
+             "spouse_declaration_during_marriage_supplies_transfer_route",
+             "spouse_declaration_must_target_spouses_church"]),
+     "CIC:112:p1i3@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+-            "child_of_transferred_parent_supplies_transfer_route",
++            "UnderFourteenAtGround", "TransferredParentChildRoute", "MixedMarriageChildRoute",
++            "MayReturnAtFourteenByCanon112n3", "child_of_transferred_parent_supplies_transfer_route",
+             "mixed_marriage_child_of_transferred_catholic_parent_supplies_route",
+             "child_under_fourteen_cannot_use_fourteen_year_return_route",
+             "identified_under_fourteen_child_of_transferred_parent_has_transfer_route",
+@@ -107,10 +126,15 @@ VERSIONED_MODELS = {
+     "CIC:112:p2@CIC:112:whole:de_concordia_2016": (
+         "ChurchAscriptionTransfer", ["ChurchTransferCase", "TransferByCanon112p1",
+             "practice_alone_does_not_supply_transfer_route",
++            "practice_without_any_legal_ground_does_not_have_effect",
+             "mere_practice_with_no_permission_declaration_or_recorded_child_age_cannot_transfer"]),
+     "CIC:112:p3@CIC:112:whole:de_concordia_2016": (
+-        "ChurchAscriptionTransfer", ["TransferDeclarationCase", "OrdinaryDeclarationFormByCanon112p3",
+-            "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
++        "ChurchAscriptionTransfer", ["TransferDeclarationCase", "TransferDeclarationEvidence",
++            "ReturnGroundByCanon112", "TransferGroundByCanon112", "DeclarationGroundByCanon112",
++            "OrdinaryDeclarationFormByCanon112p3",
++            "ApplicableRescriptByCanon112p3", "EffectByCanon112p3Latin", "BaptismRegisterDutyByCanon112p3Latin",
++            "BaptismRegisterCompliantByCanon112p3Latin",
++            "one_witness_does_not_meet_ordinary_declaration_form",
+             "ordinary_declared_transfer_takes_effect_at_declaration",
+             "unrecorded_effective_transfer_violates_register_duty"]),
+     "CIC:237:p2@CIC:237:p2:competentias_2022": (
