@@ -373,8 +373,13 @@ structure ReligiousApostolateRelations where
   entrustingAuthorityRemovesAfterInformingSuperior : Prop
   superiorRemovesAfterInformingEntrustingAuthority : Prop
   pastoralVisitationOrNecessity : Prop
-  religiousChurchOratorySchoolOrCharityWork : Prop
+  churchOrOratoryHabituallyFrequentedByFaithful : Prop
+  schoolEntrustedToReligious : Prop
+  otherWorkEntrustedToReligious : Prop
+  otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal : Prop
   schoolOpenOnlyToInstituteStudents : Prop
+  bishopHasCanon683p1VisitationFaculty : Prop
+  visitationMayBePersonallyOrByDelegate : Prop
   bishopVisitsWork : Prop
   abuseDiscovered : Prop
   superiorWarnedInVain : Prop
@@ -430,8 +435,12 @@ def RemovalOfEntrustedOfficeByCanon682p2 (r : ReligiousApostolateRelations) : Pr
       r.superiorRemovesAfterInformingEntrustingAuthority)
 
 def EpiscopalVisitationByCanon683p1 (r : ReligiousApostolateRelations) : Prop :=
-  (r.pastoralVisitationOrNecessity ∧ r.religiousChurchOratorySchoolOrCharityWork ∧
-    ¬ r.schoolOpenOnlyToInstituteStudents) → r.bishopVisitsWork
+  (r.pastoralVisitationOrNecessity ∧
+    (r.churchOrOratoryHabituallyFrequentedByFaithful ∨
+      (r.schoolEntrustedToReligious ∧ ¬ r.schoolOpenOnlyToInstituteStudents) ∨
+      (r.otherWorkEntrustedToReligious ∧
+        r.otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal))) →
+      (r.bishopHasCanon683p1VisitationFaculty ∧ r.visitationMayBePersonallyOrByDelegate)
 
 def EpiscopalRemedyByCanon683p2 (r : ReligiousApostolateRelations) : Prop :=
   (r.abuseDiscovered ∧ r.superiorWarnedInVain) → r.bishopProvidesRemedyOnOwnAuthority
@@ -579,11 +588,15 @@ theorem canon682p2_either_authority_can_remove_after_notifying_the_other
     r.entrustingAuthorityRemovesAfterInformingSuperior ∨
       r.superiorRemovesAfterInformingEntrustingAuthority := h office
 
-theorem canon683p1_visitation_excludes_school_only_for_institute_students
+theorem canon683p1_eligible_work_is_within_bishops_visitation_faculty
     (r : ReligiousApostolateRelations) (h : EpiscopalVisitationByCanon683p1 r)
-    (visit : r.pastoralVisitationOrNecessity) (work : r.religiousChurchOratorySchoolOrCharityWork)
-    (notExclusiveSchool : ¬ r.schoolOpenOnlyToInstituteStudents) : r.bishopVisitsWork :=
-  h ⟨visit, work, notExclusiveSchool⟩
+    (visit : r.pastoralVisitationOrNecessity)
+    (work : r.churchOrOratoryHabituallyFrequentedByFaithful \/
+      (r.schoolEntrustedToReligious /\ ¬ r.schoolOpenOnlyToInstituteStudents) \/
+      (r.otherWorkEntrustedToReligious /\
+        r.otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal)) :
+    r.bishopHasCanon683p1VisitationFaculty /\ r.visitationMayBePersonallyOrByDelegate :=
+  h ⟨visit, work⟩
 
 theorem canon683p2_bishop_may_remedy_abuse_after_warning_is_futile
     (r : ReligiousApostolateRelations) (h : EpiscopalRemedyByCanon683p2 r)

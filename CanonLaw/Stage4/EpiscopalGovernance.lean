@@ -195,7 +195,9 @@ structure CoadjutorSuccession where
   coadjutorAppointed : Prop
   seeVacant : Prop
   coadjutorTakesPossession : Prop
+  coadjutorPossessionIsLegitimate : Prop
   becomesDiocesanBishop : Prop
+  successionOccursImmediatelyUponVacancy : Prop
   apostolicLetterShown : Prop
   diocesanChapterReceives : Prop
 
@@ -203,13 +205,17 @@ def CoadjutorPossessionByCanon404p1 (c : CoadjutorSuccession) : Prop :=
   (c.apostolicLetterShown ∧ c.diocesanChapterReceives) → c.coadjutorTakesPossession
 
 def AutomaticSuccessionByCanon409p1 (c : CoadjutorSuccession) : Prop :=
-  (c.coadjutorAppointed ∧ c.seeVacant ∧ c.coadjutorTakesPossession) → c.becomesDiocesanBishop
+  (c.coadjutorAppointed ∧ c.seeVacant ∧ c.coadjutorTakesPossession ∧
+    c.coadjutorPossessionIsLegitimate) →
+      (c.becomesDiocesanBishop ∧ c.successionOccursImmediatelyUponVacancy)
 
 theorem coadjutor_succession_requires_vacancy_and_possession
     (c : CoadjutorSuccession) (h : AutomaticSuccessionByCanon409p1 c)
     (appointed : c.coadjutorAppointed) (vacant : c.seeVacant)
-    (possessed : c.coadjutorTakesPossession) : c.becomesDiocesanBishop :=
-  h ⟨appointed, vacant, possessed⟩
+    (possessed : c.coadjutorTakesPossession)
+    (legitimate : c.coadjutorPossessionIsLegitimate) :
+    c.becomesDiocesanBishop ∧ c.successionOccursImmediatelyUponVacancy :=
+  h ⟨appointed, vacant, possessed, legitimate⟩
 
 inductive VacancyCause where
   | death | resignationAccepted | transfer | privationNotified
@@ -933,6 +939,7 @@ structure AuxiliaryBishopGovernance where
   pastoralMajorMatter : Prop
   auxiliaryConsultedBeforeOthers : Prop
   coadjutorAndAuxiliaryDutyExercised : Prop
+  calledToShareDiocesanBishopsSolicitude : Prop
   harmoniousCooperation : Prop
   diocesanBishopRequiresFunction : Prop
   justImpediment : Prop
@@ -997,7 +1004,8 @@ def PreferredConsultationByCanon407p2 (a : AuxiliaryBishopGovernance) : Prop :=
   a.pastoralMajorMatter -> a.auxiliaryConsultedBeforeOthers
 
 def HarmoniousServiceByCanon407p3 (a : AuxiliaryBishopGovernance) : Prop :=
-  a.coadjutorAndAuxiliaryDutyExercised -> a.harmoniousCooperation
+  a.calledToShareDiocesanBishopsSolicitude /\
+    (a.coadjutorAndAuxiliaryDutyExercised -> a.harmoniousCooperation)
 
 def RequiredEpiscopalFunctionsByCanon408p1 (a : AuxiliaryBishopGovernance) : Prop :=
   (a.diocesanBishopRequiresFunction -> a.competentCoOrAuxiliaryCanPerform) ->
@@ -1076,8 +1084,9 @@ theorem canon407p2_auxiliaries_are_preferred_for_major_pastoral_consultation
     (major : a.pastoralMajorMatter) : a.auxiliaryConsultedBeforeOthers := h major
 
 theorem canon407p3_auxiliary_service_requires_harmonious_cooperation
-    (a : AuxiliaryBishopGovernance) (h : HarmoniousServiceByCanon407p3 a)
-    (service : a.coadjutorAndAuxiliaryDutyExercised) : a.harmoniousCooperation := h service
+    (a : AuxiliaryBishopGovernance) (h : HarmoniousServiceByCanon407p3 a) :
+    a.calledToShareDiocesanBishopsSolicitude /\
+      (a.coadjutorAndAuxiliaryDutyExercised -> a.harmoniousCooperation) := h
 
 theorem canon408p1_required_episcopal_functions_are_performed_absent_just_impediment
     (a : AuxiliaryBishopGovernance) (h : RequiredEpiscopalFunctionsByCanon408p1 a)

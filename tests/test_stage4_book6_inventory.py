@@ -65,6 +65,10 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertEqual(extracted.count(correction["replacement_from"]), 1)
                     extracted = extracted.replace(correction["replacement_from"],
                                                   correction["replacement_to"])
+                    for extra in correction.get("additional_replacements", []):
+                        self.assertEqual(extracted.count(extra["replacement_from"]), 1)
+                        extracted = extracted.replace(extra["replacement_from"],
+                                                      extra["replacement_to"])
                 self.assertEqual(extracted, row["latin_text"])
                 self.assertEqual(digest(row["latin_text"]), witness["clause_text_sha256"])
                 visually_collated = (row["canon"], row["clause"]) in AGENT_VISUALLY_COLLATED
@@ -83,6 +87,17 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original), 194)
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
+
+    def test_original_canon1312_p1_parent_span_includes_its_numbered_classes(self):
+        row = self.by_id["CIC:1312:p1@1983-aas-85cd71a9fcf1"]
+        self.assertIn("1\u00b0 poenae medicinales", row["latin_text"])
+        self.assertIn("2\u00b0 poenae expiatoriae", row["latin_text"])
+        self.assertEqual(row["source_witness"]["clause_text_sha256"],
+                         "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b")
+        self.assertEqual(row["source_witness"]["visual_correction"]["replacement_from"], "I o")
+        self.assertEqual(row["source_witness"]["visual_correction"]["replacement_to"], "1\u00b0")
+        self.assertIn("canon1312p1_1983_two_principal_classes_distinct",
+                      row["proved_theorem_declarations"])
 
     def test_each_2021_replacement_rebuilds_from_registered_slices(self):
         replacement_rows = {
@@ -503,6 +518,28 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             self.assertIsNotNone(row["interpretive_review_note"])
             self.assertEqual(row["external_legal_certification"],
                              "pending_individual_amendment_and_effective_date_review")
+
+    def test_original_canon1355p1i1_models_both_ordinary_authority_routes(self):
+        row = self.by_id["CIC:1355:p1i1@1983-aas-85cd71a9fcf1"]
+        self.assertIn("promovit vel decreto eam per se vel per alium irrogavit vel declaravit",
+                      row["latin_text"])
+        self.assertIn(
+            "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route",
+            row["proved_theorem_declarations"],
+        )
+        module = (ROOT / "CanonLaw/Stage4/PenalLaw.lean").read_text(encoding="utf-8")
+        self.assertIn("decreeImposingOrdinary", module)
+        self.assertIn(
+            "decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother",
+            module,
+        )
+        revised = self.by_id["CIC:1355:p1i1@CIC:1355:whole:pascite_gregem_dei_2021"]
+        self.assertIn("promovit vel decreto eam per se vel per alium irrogavit vel declaravit",
+                      revised["latin_text"])
+        self.assertIn("canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
+                      revised["proved_theorem_declarations"])
+        self.assertIn("canon1355p1_promoter_route_requires_promoting_ordinary_to_promote",
+                      revised["proved_theorem_declarations"])
 
 
 if __name__ == "__main__":

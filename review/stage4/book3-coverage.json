@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 163,
-    "distinct_theorems_mapped_to_source_witnesses": 136
+    "stage4_module_theorem_declarations": 165,
+    "distinct_theorems_mapped_to_source_witnesses": 138
   },
   "provisions": [
     {
@@ -3332,12 +3332,12 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "ConsecratedMissionService",
-        "consecrated_members_are_a_distinct_missionary_resource"
+        "canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "consecrated_members_are_a_distinct_missionary_resource"
+        "canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner"
       ]
     },
     {
@@ -5530,13 +5530,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ReligiousInstructionGovernance",
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "ReligiousInstructionAuthorityByCanon804p1",
+        "canon804p1_religious_instruction_under_ecclesial_control_and_norms"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "canon804p1_religious_instruction_under_ecclesial_control_and_norms"
       ]
     },
     {
@@ -5586,13 +5586,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ReligiousInstructionGovernance",
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "ReligionTeacherExcellenceByCanon804p2",
+        "canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy"
       ]
     },
     {
@@ -5642,13 +5642,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ReligiousInstructionGovernance",
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "LocalOrdinaryTeacherCompetenceByCanon805",
+        "canon805_local_ordinary_has_appointment_and_removal_competence"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "religious_instruction_teacher_needs_approval_and_qualification"
+        "canon805_local_ordinary_has_appointment_and_removal_competence"
       ]
     },
     {

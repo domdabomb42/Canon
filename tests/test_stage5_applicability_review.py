@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from stage5_applicability_review import BOUNDARIES, assess_clause, book_of
+from stage5_applicability_review import (BOUNDARIES, assess_clause, book_of,
+    registered_version_rows)
 
 
 class Stage5ApplicabilityReviewTests(unittest.TestCase):
@@ -35,6 +36,12 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         gaps = [(r["canon"], p) for r in rows for p in r["provisions"]
                 if not p["mechanically_assessed"]]
         self.assertEqual(gaps, [])
+        p3i6 = next(p for p in rows[1335]["provisions"] if p["provision"] == "p3i6")
+        self.assertEqual(p3i6["source_witness_status"],
+                         "exact_clause_span_verified_in_locked_pdf")
+        self.assertEqual(p3i6["stage4_source_text_reconciliation"]["resolution_status"],
+                         "stage4_alternate_extraction_selected_from_same_locked_pdf")
+        self.assertIn("source_transcription_review_pending", p3i6["unresolved_applicability"])
         self.assertEqual(self.state["book4_7_revisit"]["4"]["stage4_complete"], 741)
         self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_complete"], 786)
         self.assertEqual(self.state["book4_7_revisit"]["7"]["stage4_pending"], 0)
@@ -198,6 +205,95 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertEqual(assessed["source_witness_status"],
                          "exact_clause_span_recovered_from_pinned_parent")
 
+    def test_registered_amendment_clauses_retain_exact_hashed_source_slices(self):
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        rows = registered_version_rows()[112]
+        rows = [row for row in rows if row["stable_id"].endswith("de_concordia_2016")]
+        self.assertEqual(len(rows), 7)
+        assessed = [assess_clause(row, roster[111], 1) for row in rows]
+        self.assertTrue(all(row["mechanically_assessed"] and row["source_span_present"]
+                            for row in assessed))
+        self.assertTrue(all(row["source_witness_status"] ==
+                            "exact_clause_span_recovered_from_registered_witness"
+                            for row in assessed))
+        self.assertTrue(all(row["source_span"]["slices"] for row in assessed))
+        self.assertTrue(all(row["legislative_version"]["effective_date"] is None
+                            for row in assessed))
+        changed_lock = {**rows[0], "source_witness": {
+            **rows[0]["source_witness"], "source_sha256": "f" * 64}}
+        rejected = assess_clause(changed_lock, roster[111], 1)
+        self.assertFalse(rejected["mechanically_assessed"])
+        self.assertEqual(rejected["source_witness_status"],
+                         "registered_witness_identity_or_source_lock_mismatch")
+        all_rows = [row for canon_rows in registered_version_rows().values() for row in canon_rows]
+        identities = [row["stable_id"] for row in all_rows]
+        self.assertEqual(len(identities), len(set(identities)))
+        self.assertTrue(all(row["latin_text"] == " ".join(row["latin_text"].split())
+                            for row in all_rows if row.get("latin_text")))
+
+    def test_original_1983_aas_clause_span_is_checked_against_locked_pdf_ocr(self):
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        coverage = json.loads((ROOT / "review/stage4/book6-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        row = next(row for row in coverage
+                   if row.get("stable_id") == "CIC:1398:main@1983-aas-85cd71a9fcf1")
+        assessed = assess_clause(row, roster[1397], 6)
+        self.assertTrue(assessed["mechanically_assessed"])
+        self.assertTrue(assessed["source_span_present"])
+        self.assertEqual(assessed["source_witness_status"],
+                         "exact_clause_span_verified_in_locked_pdf_ocr")
+        self.assertIsNone(assessed["source"]["english_url"])
+        changed_coordinate = {**row, "source_witness": {
+            **row["source_witness"], "ocr_clause_start": row["source_witness"]["ocr_clause_start"] + 1}}
+        rejected = assess_clause(changed_coordinate, roster[1397], 6)
+        self.assertFalse(rejected["mechanically_assessed"])
+        self.assertEqual(rejected["source_witness_status"],
+                         "historical_pdf_ocr_fragment_hash_mismatch")
+
+    def test_other_original_aas_pdf_coordinates_are_verified_from_pinned_bytes(self):
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        coverage_files = ("review/stage4/book4-coverage.json",
+                          "review/stage4/book7-coverage.json")
+        coverage = [row for filename in coverage_files for row in
+                    json.loads((ROOT / filename).read_text(encoding="utf-8"))["provisions"]]
+        for stable_id, canon in (
+            ("CIC:877:p2@archive-85cd71a9fcf1", 877),
+            ("CIC:1675:p1@archive-85cd71a9fcf1", 1675),
+            ("CIC:1677:p3@archive-85cd71a9fcf1", 1677),
+        ):
+            row = next(row for row in coverage if row.get("stable_id") == stable_id)
+            assessed = assess_clause(row, roster[canon - 1], book_of(canon))
+            self.assertTrue(assessed["mechanically_assessed"])
+            self.assertTrue(assessed["source_span_present"])
+            self.assertEqual(assessed["source_witness_status"],
+                             "exact_clause_span_verified_in_locked_pdf")
+        row = next(row for row in coverage
+                   if row.get("stable_id") == "CIC:877:p2@archive-85cd71a9fcf1")
+        changed = {**row, "source_witness": {**row["source_witness"], "start": 140}}
+        rejected = assess_clause(changed, roster[876], 4)
+        self.assertFalse(rejected["mechanically_assessed"])
+        self.assertEqual(rejected["source_witness_status"],
+                         "pinned_pdf_clause_text_mismatch")
+
+    def test_refresh_records_all_stage4_registered_text_mismatches_as_pending(self):
+        reconciliation = self.state.get("source_witness_reconciliation")
+        self.assertIsNotNone(reconciliation)
+        self.assertEqual(reconciliation["text_mismatches_with_stage4_coverage"], 1)
+        self.assertEqual(reconciliation["unresolved_stage4_proof_to_text_mappings"], 0)
+        self.assertEqual(reconciliation["alternate_extractor_disagreements_with_source_coordinates"], 1)
+        self.assertEqual(len(reconciliation["mismatches"]), 1)
+        for item in reconciliation["mismatches"]:
+            self.assertNotEqual(item["stage4_latin_text_sha256"],
+                                item["registered_latin_text_sha256"])
+            number = int(item["stable_id"].split(":")[1])
+            provision = next(p for p in self.state["records"][number - 1]["provisions"]
+                             if p["stable_id"] == item["stable_id"])
+            self.assertEqual(item["resolution_status"],
+                             "stage4_alternate_extraction_selected_from_same_locked_pdf")
+            self.assertEqual(provision["stage4_formalization_status"], "complete")
+            self.assertIn("source_transcription_review_pending",
+                          provision["unresolved_applicability"])
+
     def test_canon_1685_english_is_bound_to_revised_heading_witness(self):
         provision = next(p for p in self.state["records"][1684]["provisions"]
                          if p["stable_id"] == "CIC:1685:main@archive-7eb4bdf06c28")
@@ -211,6 +307,42 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                          source["translation_witness"]["clause_text_sha256"])
         self.assertIsNotNone(provision["translation_span"])
         self.assertEqual(provision["alignment_status"], "unreviewed_same_id")
+
+    def test_critical_baseline_fallback_rows_now_have_exact_latin_spans(self):
+        expected = {
+            "CIC:1177:p3@archive-853b93dd0ad7",
+            "CIC:1183:p3@archive-853b93dd0ad7",
+        }
+        found = {
+            p["stable_id"]: p
+            for record in self.state["records"]
+            for p in record["provisions"]
+            if p["stable_id"] in expected
+        }
+        self.assertEqual(set(found), expected)
+        for provision in found.values():
+            self.assertTrue(provision["latin_text_present"])
+            self.assertTrue(provision["source_span_present"])
+            self.assertTrue(provision["mechanically_assessed"])
+            self.assertEqual(provision["source_witness_status"],
+                             "exact_clause_span_and_hash_verified")
+            self.assertEqual(provision["alignment_status"], "english_only")
+            self.assertEqual(provision["english_language_status"], "unreviewed")
+
+    def test_registered_canon_1685_uses_the_canon_1685_english_witness(self):
+        versions = json.loads((ROOT / "data/processed/provision_versions.json")
+                              .read_text(encoding="utf-8"))
+        amendment = next(v for v in versions
+                         if v["id"] == "CIC:1685:whole:mitis_iudex_2015")
+        latin = next(w for w in amendment["witnesses"] if w["language"] == "la")
+        english = next(w for w in amendment["witnesses"] if w["language"] == "en")
+        self.assertEqual(latin["source_id"], "mitis_iudex_2015_la")
+        self.assertEqual(english["source_id"], "mitis_iudex_2015")
+        self.assertEqual(hashlib.sha256(english["text"].encode("utf-8")).hexdigest(),
+                         english["text_sha256"])
+        self.assertIn("same decree which determines the formula of the doubt",
+                      english["text"])
+        self.assertNotIn("As soon as the sentence is executed", english["text"])
 
 
 if __name__ == "__main__":

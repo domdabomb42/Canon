@@ -421,7 +421,14 @@ structure ParticularCouncilProcedure where
   councilAttendsWithoutImpediment : Prop
   impededVoterSendsProxy : Prop
   presidentSendsActsToApostolicSee : Prop
-  councilProvidesPastoralNeeds : Prop
+  councilProvidesPastoralNeedsInTerritory : Prop
+  councilExercisesGovernancePower : Prop
+  councilExercisesLegislativePower : Prop
+  councilSubjectToUniversalLaw : Prop
+  councilDecidesMattersForFaithGrowth : Prop
+  councilDecidesCommonPastoralAction : Prop
+  councilAddressesMorals : Prop
+  councilAddressesCommonEcclesiasticalDiscipline : Prop
 
 def PlenaryCouncilByCanon439 (c : ParticularCouncilProcedure) : Prop :=
   c.conferenceDecidesPlenaryCouncilNeeded → c.plenaryCouncilCelebrated
@@ -442,7 +449,10 @@ def CouncilNoProxyByCanon444p2 (c : ParticularCouncilProcedure) : Prop :=
   (¬ c.councilAttendsWithoutImpediment ∧ c.impededVoterSendsProxy) → False
 
 def ParticularCouncilPurposeByCanon445 (c : ParticularCouncilProcedure) : Prop :=
-  c.councilProvidesPastoralNeeds
+  c.councilProvidesPastoralNeedsInTerritory /\ c.councilExercisesGovernancePower /\
+    c.councilExercisesLegislativePower /\ c.councilSubjectToUniversalLaw /\
+    c.councilDecidesMattersForFaithGrowth /\ c.councilDecidesCommonPastoralAction /\
+    c.councilAddressesMorals /\ c.councilAddressesCommonEcclesiasticalDiscipline
 
 def ParticularCouncilActsSentByCanon446 (c : ParticularCouncilProcedure) : Prop :=
   c.presidentSendsActsToApostolicSee
@@ -457,7 +467,10 @@ theorem provincial_council_convocation_requires_majority_suffragan_consent
 
 theorem particular_council_addresses_pastoral_needs
     (c : ParticularCouncilProcedure) (h : ParticularCouncilPurposeByCanon445 c) :
-    c.councilProvidesPastoralNeeds := h
+    c.councilProvidesPastoralNeedsInTerritory /\ c.councilExercisesGovernancePower /\
+      c.councilExercisesLegislativePower /\ c.councilSubjectToUniversalLaw /\
+      c.councilDecidesMattersForFaithGrowth /\ c.councilDecidesCommonPastoralAction /\
+      c.councilAddressesMorals /\ c.councilAddressesCommonEcclesiasticalDiscipline := h
 
 structure ConferenceOperations where
   diocesanBishopMember : Prop
@@ -881,6 +894,8 @@ structure ParticularCouncilRules where
   diocesanBishopCalled : Prop
   coadjutorOrAuxiliaryCalled : Prop
   specialFunctionTitularBishopCalled : Prop
+  specialFunctionEntrustedByApostolicSeeOrConference : Prop
+  specialFunctionExercisedInTerritory : Prop
   titularResidentCalled : Prop
   deliberativeVotesGrantedToListedBishops : Prop
   vicarGeneralOrEpiscopalCalled : Prop
@@ -934,11 +949,6 @@ def ProvincialCompetenceByCanon442p1 (c : ParticularCouncilRules) : Prop :=
 def ProvincialPresidencyByCanon442p2 (c : ParticularCouncilRules) : Prop :=
   c.metropolitanLegitimatelyImpeded -> c.electedSuffraganPresides
 
-def DeliberativeMembershipByCanon443p1 (c : ParticularCouncilRules) : Prop :=
-  And c.diocesanBishopCalled
-    (And c.coadjutorOrAuxiliaryCalled
-      (And c.specialFunctionTitularBishopCalled c.deliberativeVotesGrantedToListedBishops))
-
 def DeliberativeMemberByCanon443p1i1 (c : ParticularCouncilRules) : Prop :=
   c.diocesanBishopCalled
 
@@ -946,7 +956,14 @@ def DeliberativeMemberByCanon443p1i2 (c : ParticularCouncilRules) : Prop :=
   c.coadjutorOrAuxiliaryCalled
 
 def DeliberativeMemberByCanon443p1i3 (c : ParticularCouncilRules) : Prop :=
-  c.specialFunctionTitularBishopCalled
+  (c.specialFunctionEntrustedByApostolicSeeOrConference /\
+    c.specialFunctionExercisedInTerritory) ->
+      (c.specialFunctionTitularBishopCalled /\ c.deliberativeVotesGrantedToListedBishops)
+
+def DeliberativeMembershipByCanon443p1 (c : ParticularCouncilRules) : Prop :=
+  And c.diocesanBishopCalled
+    (And c.coadjutorOrAuxiliaryCalled
+      (And (DeliberativeMemberByCanon443p1i3 c) c.deliberativeVotesGrantedToListedBishops))
 
 def OptionalTitularByCanon443p2 (c : ParticularCouncilRules) : Prop :=
   c.titularResidentCalled -> c.deliberativeVotesGrantedToListedBishops
@@ -965,7 +982,8 @@ def PresbytersAndFaithfulByCanon443p4 (c : ParticularCouncilRules) : Prop :=
 def ProvincialBodiesByCanon443p5 (c : ParticularCouncilRules) : Prop :=
   And c.chapterInvitedToProvincialCouncil
     (And c.presbyteralCouncilInvited
-      (And c.pastoralCouncilInvited (And c.twoRepresentativesEach c.representativesCollegiallyChosen)))
+      (And c.pastoralCouncilInvited (And c.twoRepresentativesEach
+        (And c.representativesCollegiallyChosen c.consultativeVoteOnlyForSpecifiedRoles))))
 
 def GuestInvitationByCanon443p6 (c : ParticularCouncilRules) : Prop :=
   c.councilGuestsJudgedExpedient -> c.guestsInvited
@@ -1014,7 +1032,8 @@ theorem canon442p2_impeded_metropolitan_is_replaced_by_elected_suffragan_preside
 theorem canon443p1_three_bishop_classes_are_called_with_deliberative_vote
     (c : ParticularCouncilRules) (h : DeliberativeMembershipByCanon443p1 c) :
     And c.diocesanBishopCalled
-      (And c.coadjutorOrAuxiliaryCalled (And c.specialFunctionTitularBishopCalled c.deliberativeVotesGrantedToListedBishops)) := h
+      (And c.coadjutorOrAuxiliaryCalled
+        (And (DeliberativeMemberByCanon443p1i3 c) c.deliberativeVotesGrantedToListedBishops)) := h
 
 theorem canon443p1i1_diocesan_bishops_are_deliberative_members
     (c : ParticularCouncilRules) (h : DeliberativeMemberByCanon443p1i1 c) : c.diocesanBishopCalled := h
@@ -1023,7 +1042,11 @@ theorem canon443p1i2_coadjutor_and_auxiliary_bishops_are_deliberative_members
     (c : ParticularCouncilRules) (h : DeliberativeMemberByCanon443p1i2 c) : c.coadjutorOrAuxiliaryCalled := h
 
 theorem canon443p1i3_special_function_titular_bishops_are_deliberative_members
-    (c : ParticularCouncilRules) (h : DeliberativeMemberByCanon443p1i3 c) : c.specialFunctionTitularBishopCalled := h
+    (c : ParticularCouncilRules) (h : DeliberativeMemberByCanon443p1i3 c)
+    (entrusted : c.specialFunctionEntrustedByApostolicSeeOrConference)
+    (inTerritory : c.specialFunctionExercisedInTerritory) :
+    c.specialFunctionTitularBishopCalled /\ c.deliberativeVotesGrantedToListedBishops :=
+  h ⟨entrusted, inTerritory⟩
 
 theorem canon443p2_resident_titular_bishop_may_be_called_with_deliberative_vote
     (c : ParticularCouncilRules) (h : OptionalTitularByCanon443p2 c)
@@ -1045,7 +1068,8 @@ theorem canon443p5_provincial_church_bodies_send_two_collegially_chosen_consulta
     (c : ParticularCouncilRules) (h : ProvincialBodiesByCanon443p5 c) :
     And c.chapterInvitedToProvincialCouncil
       (And c.presbyteralCouncilInvited
-        (And c.pastoralCouncilInvited (And c.twoRepresentativesEach c.representativesCollegiallyChosen))) := h
+        (And c.pastoralCouncilInvited (And c.twoRepresentativesEach
+          (And c.representativesCollegiallyChosen c.consultativeVoteOnlyForSpecifiedRoles)))) := h
 
 theorem canon443p6_guests_may_be_invited_when_competent_judgment_finds_it_expedient
     (c : ParticularCouncilRules) (h : GuestInvitationByCanon443p6 c)
@@ -1147,17 +1171,20 @@ theorem canon449p1_supreme_authority_alone_changes_conference_after_hearing_bish
 
 /-- Canonical membership and vote statuses of members called to a diocesan synod. -/
 structure DiocesanSynodParticipants where
+  allCalledRequiredMembersOweParticipation : Prop
   coadjutorAndAuxiliariesCalled : Prop
   vicarsAndJudicialVicarCalled : Prop
   cathedralCanonsCalled : Prop
   presbyteralCouncilMembersCalled : Prop
   layFaithfulAndConsecratedMembersChosen : Prop
+  pastoralCouncilExists : Prop
   pastoralCouncilSelectsLayMembers : Prop
   bishopDeterminesChosenMannerAndNumber : Prop
+  bishopDeterminesLaySelectionMannerWhenNoPastoralCouncil : Prop
   majorSeminaryRectorCalled : Prop
   vicarsForaneCalled : Prop
   atLeastOnePresbyterPerForaneVicariateChosen : Prop
-  soulsPastorsChooseRepresentatives : Prop
+  allWithCareOfSoulsInVicariateChooseRepresentative : Prop
   substitutePresbyterChosenForImpediment : Prop
   superiorsWithDiocesanHouseCalled : Prop
   bishopDeterminesSuperiorNumberAndMethod : Prop
@@ -1165,16 +1192,35 @@ structure DiocesanSynodParticipants where
   observerInvitationJudgedOpportune : Prop
   nonCatholicObserverInvited : Prop
 
+def SynodLayMemberSelectionByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
+  s.layFaithfulAndConsecratedMembersChosen /\
+    ((s.pastoralCouncilExists ->
+        (s.pastoralCouncilSelectsLayMembers /\ s.bishopDeterminesChosenMannerAndNumber)) /\
+      (Not s.pastoralCouncilExists -> s.bishopDeterminesLaySelectionMannerWhenNoPastoralCouncil))
+
+def SynodForanePresbyterSelectionByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
+  s.atLeastOnePresbyterPerForaneVicariateChosen /\
+    (s.allWithCareOfSoulsInVicariateChooseRepresentative /\
+      s.substitutePresbyterChosenForImpediment)
+
+def SynodReligiousSuperiorSelectionByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
+  s.superiorsWithDiocesanHouseCalled /\ s.bishopDeterminesSuperiorNumberAndMethod
+
+def SynodParticipantSelectionRulesByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
+  SynodLayMemberSelectionByCanon463p1 s /\
+    (SynodForanePresbyterSelectionByCanon463p1 s /\
+      SynodReligiousSuperiorSelectionByCanon463p1 s)
+
+def SynodOtherRequiredMembersByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
+  s.coadjutorAndAuxiliariesCalled /\
+    (s.vicarsAndJudicialVicarCalled /\
+      (s.cathedralCanonsCalled /\
+        (s.presbyteralCouncilMembersCalled /\
+          (s.majorSeminaryRectorCalled /\ s.vicarsForaneCalled))))
+
 def SynodRequiredParticipantsByCanon463p1 (s : DiocesanSynodParticipants) : Prop :=
-  And s.coadjutorAndAuxiliariesCalled
-    (And s.vicarsAndJudicialVicarCalled
-      (And s.cathedralCanonsCalled
-        (And s.presbyteralCouncilMembersCalled
-          (And s.layFaithfulAndConsecratedMembersChosen
-            (And s.majorSeminaryRectorCalled
-              (And s.vicarsForaneCalled
-                (And s.atLeastOnePresbyterPerForaneVicariateChosen
-                  (And s.substitutePresbyterChosenForImpediment s.superiorsWithDiocesanHouseCalled))))))))
+  s.allCalledRequiredMembersOweParticipation /\
+    (SynodParticipantSelectionRulesByCanon463p1 s /\ SynodOtherRequiredMembersByCanon463p1 s)
 
 def SynodOtherMembersByCanon463p2 (s : DiocesanSynodParticipants) : Prop :=
   s.otherClericsOrFaithfulMayBeCalled
@@ -1182,17 +1228,49 @@ def SynodOtherMembersByCanon463p2 (s : DiocesanSynodParticipants) : Prop :=
 def SynodObserversByCanon463p3 (s : DiocesanSynodParticipants) : Prop :=
   s.observerInvitationJudgedOpportune -> s.nonCatholicObserverInvited
 
-theorem canon463p1_required_clergy_laity_and_local_superiors_are_called
+theorem canon463p1_required_members_owe_participation
     (s : DiocesanSynodParticipants) (h : SynodRequiredParticipantsByCanon463p1 s) :
-    And s.coadjutorAndAuxiliariesCalled
-      (And s.vicarsAndJudicialVicarCalled
-        (And s.cathedralCanonsCalled
-          (And s.presbyteralCouncilMembersCalled
-            (And s.layFaithfulAndConsecratedMembersChosen
-              (And s.majorSeminaryRectorCalled
-                (And s.vicarsForaneCalled
-                  (And s.atLeastOnePresbyterPerForaneVicariateChosen
-                    (And s.substitutePresbyterChosenForImpediment s.superiorsWithDiocesanHouseCalled)))))))) := h
+    s.allCalledRequiredMembersOweParticipation := h.1
+
+theorem canon463p1_member_selection_obeys_source_criteria
+    (s : DiocesanSynodParticipants) (h : SynodRequiredParticipantsByCanon463p1 s) :
+    SynodParticipantSelectionRulesByCanon463p1 s := h.2.1
+
+theorem canon463p1_lay_member_selection_uses_council_or_bishop_route
+    (s : DiocesanSynodParticipants) (h : SynodParticipantSelectionRulesByCanon463p1 s) :
+    SynodLayMemberSelectionByCanon463p1 s := h.1
+
+theorem canon463p1_forane_presbyter_selection_uses_local_souls_pastors
+    (s : DiocesanSynodParticipants) (h : SynodParticipantSelectionRulesByCanon463p1 s) :
+    SynodForanePresbyterSelectionByCanon463p1 s := h.2.1
+
+theorem canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop
+    (s : DiocesanSynodParticipants) (h : SynodParticipantSelectionRulesByCanon463p1 s) :
+    SynodReligiousSuperiorSelectionByCanon463p1 s := h.2.2
+
+theorem canon463p1i1_coadjutor_and_auxiliary_bishops_are_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.coadjutorAndAuxiliariesCalled := h.1
+
+theorem canon463p1i2_general_episcopal_and_judicial_vicars_are_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.vicarsAndJudicialVicarCalled := h.2.1
+
+theorem canon463p1i3_cathedral_canons_are_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.cathedralCanonsCalled := h.2.2.1
+
+theorem canon463p1i4_presbyteral_council_members_are_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.presbyteralCouncilMembersCalled := h.2.2.2.1
+
+theorem canon463p1i6_major_seminary_rector_is_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.majorSeminaryRectorCalled := h.2.2.2.2.1
+
+theorem canon463p1i7_forane_vicars_are_called
+    (s : DiocesanSynodParticipants) (h : SynodOtherRequiredMembersByCanon463p1 s) :
+    s.vicarsForaneCalled := h.2.2.2.2.2
 
 theorem canon463p2_bishop_may_call_other_clerics_consecrated_or_lay_faithful
     (s : DiocesanSynodParticipants) (h : SynodOtherMembersByCanon463p2 s) :

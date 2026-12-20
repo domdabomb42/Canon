@@ -1,6 +1,6 @@
 {
   "all_endpoints_passed_registry_validation": true,
-  "integrated_exact_theorem_rows": 126,
+  "integrated_exact_theorem_rows": 128,
   "kernel_correspondence_verified": false,
   "modules": [
     "CanonLaw/BookI/Canon4.lean",
@@ -39,8 +39,8 @@
     "CanonLaw/Stage7/SpecifiedFacultyIntegration.lean",
     "CanonLaw/Stage7/UrgentDispensationIntegration.lean"
   ],
-  "stage7_registry_sha256": "f8680fa168fad5f07d1fce6c2a9bcfa31797bfe265ee33e5e9cfe0321ed6385e",
-  "unique_theorem_count": 126,
+  "stage7_registry_sha256": "1a01ad656c7da526e0ac24d2d437e344a3b0ec8aed92a29444bb042cb04e0225",
+  "unique_theorem_count": 128,
   "unique_theorem_declarations": [
     "CanonLaw.BookI.Canon4.outside_scope",
     "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards",
@@ -105,6 +105,8 @@
     "CanonLaw.Stage7.ContractEvidenceIntegration.received_contract_norms_do_not_supply_evidence_direction",
     "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
     "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+    "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
+    "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
     "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription",
     "CanonLaw.Stage7.FinanceOfficerIntegration.appointed_officer_delegation_and_accounting_route",
     "CanonLaw.Stage7.FinanceOfficerIntegration.delegated_function_without_expense_authorization_is_blocked",

@@ -4,7 +4,7 @@ This is a mechanical provision-by-provision assessment of pinned source witnesse
 
 Current canon: **1752**; book: **7**.
 Canons individually screened: **1752/1752**. Provisions screened: **3770/3770**.
-Verified clause-level Latin evidence: **1752 canons, 3770 provisions**; **3296** have exact coordinates and **474** have a matching clause hash without coordinates. Source gaps remain unresolved.
+Verified clause-level Latin evidence: **1752 canons, 3770 provisions**; **3770** have exact coordinates and **0** have a matching clause hash without coordinates. Source gaps remain unresolved.
 Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: **6**.
 
 | Book | Canons screened | Screening | Latin supported canons | Fully integrated | Integration | Latin supported provisions |
@@ -17,18 +17,22 @@ Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: *
 | 6 | 89/89 | 100.00% | 89 | 0 | 0.00% | 462 |
 | 7 | 353/353 | 100.00% | 353 | 0 | 0.00% | 786 |
 
+## Registered source text reconciliation
+
+Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 1 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
+
 ## Unresolved applicability issues
 
 - legislative_history_and_effective_scope_unverified: 3770 provision witnesses
-- english_witness_status_requires_review: 2698 provision witnesses
+- english_witness_status_requires_review: 3036 provision witnesses
 - authority_requires_case_review: 720 provision witnesses
 - exception_or_dispensation_requires_case_review: 637 provision witnesses
 - jurisdiction_requires_case_review: 502 provision witnesses
-- clause_hash_verified_without_source_coordinates: 474 provision witnesses
 - temporal_requires_case_review: 438 provision witnesses
 - earlier_version_history_incomplete: 381 provision witnesses
-- english_translation_unavailable: 224 provision witnesses
+- english_translation_unavailable: 233 provision witnesses
 - precedence_or_conflict_requires_case_review: 142 provision witnesses
+- source_transcription_review_pending: 1 provision witnesses
 
 ## Book IV and VII Step 5 revisit
 

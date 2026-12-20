@@ -81,7 +81,14 @@ theorem bishop_erects_minor_seminary_when_judged_expedient
 
 def PreparatoryStudiesByCanon234p2 (c : MinorSeminaryCase) : Prop :=
   (c.youngManDisposedToPriesthood ∧ ¬ c.circumstanceIndicatesException) →
-    c.localYouthPreparedForHigherStudies
+    (c.humanitiesAndScienceInstruction ∧ c.localYouthPreparedForHigherStudies)
+
+theorem canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies
+    (c : MinorSeminaryCase) (h : PreparatoryStudiesByCanon234p2 c)
+    (disposed : c.youngManDisposedToPriesthood)
+    (noException : ¬ c.circumstanceIndicatesException) :
+    c.humanitiesAndScienceInstruction ∧ c.localYouthPreparedForHigherStudies :=
+  h ⟨disposed, noException⟩
 
 theorem exception_does_not_trigger_universal_local_curriculum_rule
     (c : MinorSeminaryCase) (exception : c.circumstanceIndicatesException) :
@@ -318,6 +325,7 @@ structure SeminaryAdmissionCase where
   programRequiredDocuments : Prop
   previouslyDismissedFromSeminaryOrInstitute : Prop
   priorSuperiorTestimony : Prop
+  priorSuperiorTestimonyAddressesDismissalOrDepartureCause : Prop
 
 def AdmissionByCanon241p1 (c : SeminaryAdmissionCase) : Prop :=
   c.diocesanBishopAdmits →
@@ -340,12 +348,13 @@ theorem seminary_admission_requires_baptism_confirmation_and_program_documents
     c.baptismAndConfirmationDocuments ∧ c.programRequiredDocuments := h admits
 
 def PriorDismissalTestimonyByCanon241p3 (c : SeminaryAdmissionCase) : Prop :=
-  c.previouslyDismissedFromSeminaryOrInstitute → c.priorSuperiorTestimony
+  c.previouslyDismissedFromSeminaryOrInstitute →
+    (c.priorSuperiorTestimony ∧ c.priorSuperiorTestimonyAddressesDismissalOrDepartureCause)
 
 theorem prior_dismissal_requires_superior_testimony
     (c : SeminaryAdmissionCase) (h : PriorDismissalTestimonyByCanon241p3 c)
     (dismissed : c.previouslyDismissedFromSeminaryOrInstitute) :
-    c.priorSuperiorTestimony := h dismissed
+    c.priorSuperiorTestimony ∧ c.priorSuperiorTestimonyAddressesDismissalOrDepartureCause := h dismissed
 
 structure FormationProgramCase where
   establishedByConference : Prop
@@ -689,7 +698,8 @@ theorem bishop_or_involved_bishops_govern_seminary
     (bishop : c.diocesanBishopOrBishops) : c.competentInGovernanceAndAdministration := h bishop
 
 def EpiscopalVisitByCanon259p2 (c : SeminaryGovernance) : Prop :=
-  c.visitsFrequently ∧ c.monitorsFormationAndTeaching ∧ c.informedOfStudentProgress
+  c.diocesanBishopOrBishops ∧ c.visitsFrequently ∧
+    c.monitorsFormationAndTeaching ∧ c.informedOfStudentProgress
 
 def RectorAuthorityByCanon260 (c : SeminaryGovernance) : Prop :=
   c.allObserveRectorDirection
@@ -708,7 +718,8 @@ theorem rector_and_study_director_supervise_formation_and_teachers
 
 theorem episcopal_oversight_tracks_formation_teaching_and_student_progress
     (c : SeminaryGovernance) (h : EpiscopalVisitByCanon259p2 c) :
-    c.monitorsFormationAndTeaching ∧ c.informedOfStudentProgress := ⟨h.2.1, h.2.2⟩
+    c.diocesanBishopOrBishops ∧ c.visitsFrequently ∧
+      c.monitorsFormationAndTeaching ∧ c.informedOfStudentProgress := h
 
 structure SeminaryPastoralJurisdiction where
   exemptFromParochialGovernance : Prop

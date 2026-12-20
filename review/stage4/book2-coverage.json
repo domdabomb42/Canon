@@ -12,8 +12,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1060,
-    "distinct_mapped_theorems": 1039
+    "stage4_module_theorem_declarations": 1080,
+    "distinct_mapped_theorems": 1055
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -2529,9 +2529,11 @@
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
         "PreparatoryStudiesByCanon234p2",
+        "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies",
         "exception_does_not_trigger_universal_local_curriculum_rule"
       ],
       "proved_theorem_declarations": [
+        "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies",
         "exception_does_not_trigger_universal_local_curriculum_rule"
       ],
       "blocker": null
@@ -7849,11 +7851,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ClericalLifeAndPrelatures.lean",
       "lean_declarations": [
-        "LayGoodsManagementByCanon285p4",
-        "lay_goods_management_requires_ordinary_permission"
+        "ClericalFinancialConductLimitsByCanon285p4",
+        "canon285p4_administration_surety_and_promissory_note_limits"
       ],
       "proved_theorem_declarations": [
-        "lay_goods_management_requires_ordinary_permission"
+        "canon285p4_administration_surety_and_promissory_note_limits"
       ],
       "blocker": null
     },
@@ -23602,7 +23604,8 @@
       "proved_theorem_declarations": [
         "canon443p1i3_special_function_titular_bishops_are_deliberative_members"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_context_note": "This is a p1 item in the three-class deliberative-membership list. The special-function titular-bishop class is qualified by a function entrusted by the Apostolic See or Episcopal Conference and exercised in the territory; the Stage 4 rule requires both qualifiers before it yields the call and deliberative vote."
     },
     {
       "stable_id": "CIC:443:p2@archive-be259afe3e25",
@@ -25721,16 +25724,16 @@
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
         "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called",
-        "SynodMandatoryAttendanceByCanon463",
-        "mandatory_synod_member_attends_unless_legitimately_impeded"
+        "SynodParticipantSelectionRulesByCanon463p1",
+        "canon463p1_required_members_owe_participation",
+        "canon463p1_member_selection_obeys_source_criteria"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called",
-        "mandatory_synod_member_attends_unless_legitimately_impeded"
+        "canon463p1_required_members_owe_participation",
+        "canon463p1_member_selection_obeys_source_criteria"
       ],
       "blocker": null,
-      "source_context_note": "Enumeration lead-in: the immediate p1i1-p1i9 list supplies the required member classes. Coverage separately maps the complete call list and the general attendance duty; the two predicates are not a proof about an identified person across structures."
+      "source_context_note": "The p1 lead-in requires the listed people to be summoned as synod members and binds them to participate. The formal rule includes an aggregate participation-duty premise and the selection routes for lay members, forane presbyters, and religious superiors. These remain untyped propositions; they do not identify or verify actual participants."
     },
     {
       "stable_id": "CIC:463:p1i1@archive-be259afe3e25",
@@ -25773,11 +25776,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i1_coadjutor_and_auxiliary_bishops_are_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i1_coadjutor_and_auxiliary_bishops_are_called"
       ],
       "blocker": null
     },
@@ -25822,11 +25825,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i2_general_episcopal_and_judicial_vicars_are_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i2_general_episcopal_and_judicial_vicars_are_called"
       ],
       "blocker": null
     },
@@ -25871,11 +25874,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i3_cathedral_canons_are_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i3_cathedral_canons_are_called"
       ],
       "blocker": null
     },
@@ -25920,11 +25923,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i4_presbyteral_council_members_are_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i4_presbyteral_council_members_are_called"
       ],
       "blocker": null
     },
@@ -25969,11 +25972,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodLayMemberSelectionByCanon463p1",
+        "canon463p1_lay_member_selection_uses_council_or_bishop_route"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1_lay_member_selection_uses_council_or_bishop_route"
       ],
       "blocker": null
     },
@@ -26018,11 +26021,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i6_major_seminary_rector_is_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i6_major_seminary_rector_is_called"
       ],
       "blocker": null
     },
@@ -26067,11 +26070,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodOtherRequiredMembersByCanon463p1",
+        "canon463p1i7_forane_vicars_are_called"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1i7_forane_vicars_are_called"
       ],
       "blocker": null
     },
@@ -26116,11 +26119,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodForanePresbyterSelectionByCanon463p1",
+        "canon463p1_forane_presbyter_selection_uses_local_souls_pastors"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1_forane_presbyter_selection_uses_local_souls_pastors"
       ],
       "blocker": null
     },
@@ -26165,11 +26168,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
-        "SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "SynodReligiousSuperiorSelectionByCanon463p1",
+        "canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop"
       ],
       "proved_theorem_declarations": [
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called"
+        "canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop"
       ],
       "blocker": null
     },
@@ -33385,10 +33388,16 @@
       "lean_module": "CanonLaw/Stage4/ParochialMinistry.lean",
       "lean_declarations": [
         "OfferingDispositionByCanon531",
-        "offerings_from_parochial_functions_follow_diocesan_disposition_norm"
+        "ParishFundOfferingByCanon531",
+        "DiocesanOfferingNormsByCanon531",
+        "offerings_from_parochial_functions_follow_diocesan_disposition_norm",
+        "canon531_diocesan_bishop_sets_norms_after_hearing_council",
+        "canon531_diocesan_bishop_has_competence_to_establish_offering_norms"
       ],
       "proved_theorem_declarations": [
-        "offerings_from_parochial_functions_follow_diocesan_disposition_norm"
+        "offerings_from_parochial_functions_follow_diocesan_disposition_norm",
+        "canon531_diocesan_bishop_sets_norms_after_hearing_council",
+        "canon531_diocesan_bishop_has_competence_to_establish_offering_norms"
       ],
       "blocker": null
     },
@@ -41488,10 +41497,10 @@
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
         "SuperiorConstitutionByCanon625p1",
-        "canon625p1_superiors_are_constituted_under_constitutions_and_universal_law"
+        "canon625p1_supreme_moderator_is_designated_under_constitutions"
       ],
       "proved_theorem_declarations": [
-        "canon625p1_superiors_are_constituted_under_constitutions_and_universal_law"
+        "canon625p1_supreme_moderator_is_designated_under_constitutions"
       ],
       "blocker": null
     },
@@ -42516,11 +42525,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
-        "ParticipationByCanon633",
-        "canon633_participation_organs_serve_common_good_with_discretion"
+        "ParticipationOrganFaithfulnessByCanon633p1",
+        "canon633p1_participation_organs_faithfully_follow_law"
       ],
       "proved_theorem_declarations": [
-        "canon633_participation_organs_serve_common_good_with_discretion"
+        "canon633p1_participation_organs_faithfully_follow_law"
       ],
       "blocker": null
     },
@@ -42565,11 +42574,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
-        "ParticipationByCanon633",
-        "canon633_participation_organs_serve_common_good_with_discretion"
+        "ParticipationExpressionByCanon633p2",
+        "canon633p2_organs_prudently_express_all_members_concern"
       ],
       "proved_theorem_declarations": [
-        "canon633_participation_organs_serve_common_good_with_discretion"
+        "canon633p2_organs_prudently_express_all_members_concern"
       ],
       "blocker": null
     },
@@ -48160,10 +48169,10 @@
       "lean_module": "CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean",
       "lean_declarations": [
         "EpiscopalVisitationByCanon683p1",
-        "canon683p1_visitation_excludes_school_only_for_institute_students"
+        "canon683p1_eligible_work_is_within_bishops_visitation_faculty"
       ],
       "proved_theorem_declarations": [
-        "canon683p1_visitation_excludes_school_only_for_institute_students"
+        "canon683p1_eligible_work_is_within_bishops_visitation_faculty"
       ],
       "blocker": null
     },
@@ -48757,10 +48766,16 @@
       "lean_module": "CanonLaw/Stage4/ReligiousSeparation.lean",
       "lean_declarations": [
         "ExclaustratedObligationsByCanon687",
-        "exclaustration_releases_only_incompatible_obligations"
+        "exclaustration_releases_only_incompatible_obligations",
+        "canon687_exclaustrated_member_remains_under_superior_care",
+        "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary",
+        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"
       ],
       "proved_theorem_declarations": [
-        "exclaustration_releases_only_incompatible_obligations"
+        "exclaustration_releases_only_incompatible_obligations",
+        "canon687_exclaustrated_member_remains_under_superior_care",
+        "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary",
+        "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"
       ],
       "blocker": null
     },
@@ -49301,11 +49316,11 @@
       "lean_declarations": [
         "ClericDepartureByCanon693",
         "AdExperimentumIncardinationByCanon693",
-        "cleric_departure_requires_bishop_incardination",
+        "cleric_departure_indult_requires_incardination_or_ad_experimentum",
         "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"
       ],
       "proved_theorem_declarations": [
-        "cleric_departure_requires_bishop_incardination",
+        "cleric_departure_indult_requires_incardination_or_ad_experimentum",
         "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"
       ],
       "blocker": null

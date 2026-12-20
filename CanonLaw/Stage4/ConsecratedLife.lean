@@ -445,6 +445,7 @@ structure ReligiousGovernanceNorms where
   candidateHasRequiredTimeAfterPerpetualProfession : Prop
   requiredTimeDefinedByProperLaw : Prop
   superiorConstitutedAccordingToConstitutions : Prop
+  supremeModeratorDesignatedAccordingToConstitutions : Prop
   superiorTermAppropriateToInstitute : Prop
   properLawLimitsContinuousTerms : Prop
   superiorRemovedOrTransferredForProperCause : Prop
@@ -472,7 +473,10 @@ structure ReligiousGovernanceNorms where
   memberMayFreelySendSuggestionsToGeneralChapter : Prop
   properLawDefinesOtherChaptersAndAssemblies : Prop
   participationOrgansExpressAllMembersForCommonGood : Prop
+  participationOrgansFaithfullyFulfillAssignedTask : Prop
+  participationOrgansFollowUniversalAndProperLaw : Prop
   participationUsedWithPrudentDiscretion : Prop
+  participationMethodConformsToInstituteNatureAndPurpose : Prop
   instituteAvoidsLuxuryAndExcessiveProfit : Prop
   instituteAvoidsImmoderateAccumulationOfGoods : Prop
   instituteAndProvinceHaveEconomistDistinctFromSuperior : Prop
@@ -527,7 +531,7 @@ def SuperiorEligibilityByCanon623 (g : ReligiousGovernanceNorms) : Prop :=
   g.candidateHasRequiredTimeAfterPerpetualProfession ∧ g.requiredTimeDefinedByProperLaw
 
 def SuperiorConstitutionByCanon625p1 (g : ReligiousGovernanceNorms) : Prop :=
-  g.superiorConstitutedAccordingToConstitutions ∧ g.appointmentsAndElectionsFollowUniversalAndProperLaw
+  g.supremeModeratorDesignatedAccordingToConstitutions
 
 def ReservedElectionPresidencyByCanon625p2 (g : ReligiousGovernanceNorms) : Prop :=
   g.electionOfCanon615MonasteryOrDiocesanInstituteModerator → g.bishopPresidesReservedElections
@@ -569,8 +573,17 @@ def ChapterConstitutionByCanon631p2p3 (g : ReligiousGovernanceNorms) : Prop :=
 def OtherAssembliesByCanon632 (g : ReligiousGovernanceNorms) : Prop :=
   g.properLawDefinesOtherChaptersAndAssemblies
 
+def ParticipationOrganFaithfulnessByCanon633p1 (g : ReligiousGovernanceNorms) : Prop :=
+  g.participationOrgansFaithfullyFulfillAssignedTask ∧
+    g.participationOrgansFollowUniversalAndProperLaw ∧
+    g.participationOrgansExpressAllMembersForCommonGood
+
+def ParticipationExpressionByCanon633p2 (g : ReligiousGovernanceNorms) : Prop :=
+  g.participationUsedWithPrudentDiscretion ∧
+    g.participationMethodConformsToInstituteNatureAndPurpose
+
 def ParticipationByCanon633 (g : ReligiousGovernanceNorms) : Prop :=
-  g.participationOrgansExpressAllMembersForCommonGood ∧ g.participationUsedWithPrudentDiscretion
+  ParticipationOrganFaithfulnessByCanon633p1 g ∧ ParticipationExpressionByCanon633p2 g
 
 def CollectivePovertyByCanon634p2 (g : ReligiousGovernanceNorms) : Prop :=
   g.instituteAvoidsLuxuryAndExcessiveProfit ∧ g.instituteAvoidsImmoderateAccumulationOfGoods
@@ -642,9 +655,9 @@ theorem canon624p3_superior_may_be_removed_or_transferred_for_proper_cause
     (g : ReligiousGovernanceNorms) (h : SuperiorTransferByCanon624p3 g) :
     g.superiorRemovedOrTransferredForProperCause := h
 
-theorem canon625p1_superiors_are_constituted_under_constitutions_and_universal_law
+theorem canon625p1_supreme_moderator_is_designated_under_constitutions
     (g : ReligiousGovernanceNorms) (h : SuperiorConstitutionByCanon625p1 g) :
-    g.superiorConstitutedAccordingToConstitutions ∧ g.appointmentsAndElectionsFollowUniversalAndProperLaw := h
+    g.supremeModeratorDesignatedAccordingToConstitutions := h
 
 theorem canon625p2_bishop_presides_reserved_elections
     (g : ReligiousGovernanceNorms) (h : ReservedElectionPresidencyByCanon625p2 g)
@@ -690,9 +703,16 @@ theorem canon632_proper_law_defines_other_chapters_and_assemblies
     (g : ReligiousGovernanceNorms) (h : OtherAssembliesByCanon632 g) :
     g.properLawDefinesOtherChaptersAndAssemblies := h
 
-theorem canon633_participation_organs_serve_common_good_with_discretion
-    (g : ReligiousGovernanceNorms) (h : ParticipationByCanon633 g) :
-    g.participationOrgansExpressAllMembersForCommonGood ∧ g.participationUsedWithPrudentDiscretion := h
+theorem canon633p1_participation_organs_faithfully_follow_law
+    (g : ReligiousGovernanceNorms) (h : ParticipationOrganFaithfulnessByCanon633p1 g) :
+    g.participationOrgansFaithfullyFulfillAssignedTask ∧
+      g.participationOrgansFollowUniversalAndProperLaw ∧
+      g.participationOrgansExpressAllMembersForCommonGood := h
+
+theorem canon633p2_organs_prudently_express_all_members_concern
+    (g : ReligiousGovernanceNorms) (h : ParticipationExpressionByCanon633p2 g) :
+    g.participationUsedWithPrudentDiscretion ∧
+      g.participationMethodConformsToInstituteNatureAndPurpose := h
 
 theorem canon634p2_institute_avoids_luxury_excess_profit_and_accumulation
     (g : ReligiousGovernanceNorms) (h : CollectivePovertyByCanon634p2 g) :

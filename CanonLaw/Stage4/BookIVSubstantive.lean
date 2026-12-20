@@ -787,8 +787,14 @@ theorem canon886p1_express_prohibition_blocks_within_diocese_route
 
 theorem canon886p2_missing_outside_diocese_license_blocks_route
     (c : ConfirmationDiscipline)
+    (outside : c.bishopAdministersConfirmationOutsideOwnDiocese)
+    (notOwnSubject : Not c.recipientIsBishopsOwnSubject)
     (missing : Not c.outsideDioceseHasPresumedOrExpressLicense) :
-    Not (OutsideDioceseConfirmationByCanon886p2 c) := missing
+    Not (OutsideDioceseConfirmationByCanon886p2 c) := by
+  intro rule
+  rcases rule outside with ownSubject | license
+  · exact notOwnSubject ownSubject
+  · exact missing license
 
 theorem canon887_missing_designated_territory_blocks_presbyter_liceity
     (c : ConfirmationDiscipline)
@@ -1027,14 +1033,22 @@ theorem canon898_missing_eucharistic_honor_blocks_honor_rule
     (missing : Not e.faithfulHonorEucharist) :
     Not (EucharisticHonorByCanon898 e) := by
   intro h
-  exact missing h.1
+  exact missing h.1.1
+
+theorem canon898_missing_pastoral_instruction_blocks_complete_honor_rule
+    (e : EucharisticDiscipline)
+    (missing : Not e.pastorsDiligentlyTeachEucharistObligation) :
+    Not (EucharisticHonorByCanon898 e) := by
+  intro h
+  exact missing h.2
 
 theorem canon899p2_missing_assembly_leader_blocks_ordered_assembly
     (e : EucharisticDiscipline)
-    (missing : Not e.assemblyLedByBishopOrAuthorizedPresbyter) :
+    (missing : Not (e.assemblyLedByBishop \/
+      (e.assemblyLedByPresbyter /\ e.presbyterPresidesUnderBishopAuthority))) :
     Not (EucharisticAssemblyByCanon899p2 e) := by
   intro h
-  exact missing h.1
+  exact missing h.2.1
 
 theorem canon899p3_missing_fruitful_order_blocks_eucharistic_fruit
     (e : EucharisticDiscipline)
@@ -1053,12 +1067,13 @@ theorem canon901_missing_mass_application_permission_blocks_application
     (missing : Not e.priestMayApplyMassForLivingOrDead) :
     Not (MassApplicationByCanon901 e) := missing
 
-theorem canon902_missing_concelebration_suitability_blocks_route
+theorem canon902_faithful_welfare_exception_removes_general_permission
     (e : EucharisticDiscipline)
-    (missing : Not e.concelebrationPastorallyUsefulOrSuitable) :
-    Not (ConcelebrationByCanon902 e) := by
-  intro h
-  exact missing h.1
+    (exception : e.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration)
+    (h : ConcelebrationByCanon902 e) :
+    Not e.concelebrationPermitted := by
+  intro permitted
+  exact (h.1.mp permitted) exception
 
 theorem canon903_unknown_celebrant_without_credentials_blocks_admission
     (e : EucharisticDiscipline)
@@ -1277,9 +1292,9 @@ theorem canon932p1_missing_sacred_place_or_honest_exception_fails
     (e : EucharisticDiscipline)
     (notSacred : Not e.celebrationAtSacredPlace)
     (notException : Not (e.particularNecessityOutsideSacredPlace /\ e.outsidePlaceIsHonest)) :
-    Not (EucharisticPlaceAndAltarByCanon932 e) := by
+    Not (EucharisticPlaceByCanon932p1 e) := by
   intro h
-  rcases h.1 with sacred | exception
+  rcases h with sacred | exception
   · exact notSacred sacred
   · exact notException exception
 
@@ -1288,9 +1303,9 @@ theorem canon932p2_missing_dedicated_altar_or_valid_exception_fails
     (notDedicated : Not e.altarDedicatedOrBlessed)
     (notException : Not (e.particularNecessityOutsideSacredPlace /\
       e.suitableTableOutsideSacredPlace /\ e.altarClothAndCorporalUsed)) :
-    Not (EucharisticPlaceAndAltarByCanon932 e) := by
+    Not (EucharisticAltarByCanon932p2 e) := by
   intro h
-  rcases h.2 with dedicated | exception
+  rcases h with dedicated | exception
   · exact notDedicated dedicated
   · exact notException exception
 
@@ -1331,14 +1346,24 @@ theorem canon936_secondary_oratory_without_permission_fails
   · exact notPrincipal principal
   · exact notPermission permission
 
-theorem canon937_reserved_church_without_access_or_grave_reason_fails
+theorem canon937_closed_church_without_grave_reason_fails
     (e : EucharisticDiscipline)
     (notOpen : Not e.reservedChurchOpenSeveralHoursDaily)
     (notReason : Not e.graveReasonPreventsDailyOpening) :
     Not (DailyChurchAccessByCanon937 e) := by
   intro h
-  rcases h with opened | reason
-  · exact notOpen opened
+  rcases h with access | reason
+  · exact notOpen access.1
+  · exact notReason reason
+
+theorem canon937_open_church_without_prayer_access_fails
+    (e : EucharisticDiscipline)
+    (notPrayerAccess : Not e.faithfulCanPrayBeforeReservedSacrament)
+    (notReason : Not e.graveReasonPreventsDailyOpening) :
+    Not (DailyChurchAccessByCanon937 e) := by
+  intro h
+  rcases h with access | reason
+  · exact notPrayerAccess access.2.2
   · exact notReason reason
 
 theorem canon938p1_missing_single_tabernacle_blocks_rule
@@ -2410,8 +2435,13 @@ theorem canon1036_missing_free_perpetual_declaration_blocks_promotion
 
 theorem canon1037_missing_public_celibacy_commitment_blocks_admission
     (o : HolyOrdersDiscipline)
-    (missing : Not o.celibacyObligationPubliclyAssumed) :
-    Not (CelibacyCommitmentByCanon1037 o) := missing
+    (inScope : (o.candidateIsUnmarriedPermanentDiaconateCandidate \/ o.candidateIsPresbyterateCandidate) /\
+      o.candidateAdmittedToDiaconate)
+    (missing : Not (o.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch \/
+      o.perpetualVowsInReligiousInstitute)) :
+    Not (CelibacyCommitmentByCanon1037 o) := by
+  intro rule
+  exact missing (rule inScope)
 
 theorem canon1038_deacon_without_ground_cannot_be_restricted
     (o : HolyOrdersDiscipline)
@@ -2471,6 +2501,19 @@ theorem canon1053p2_missing_authentic_certificate_blocks_documentation
     Not (OrdinationCertificateByCanon1053p2 o) := by
   intro h
   exact missing h.1
+
+theorem canon1053p2_foreign_external_ordinand_must_show_certificate_to_own_ordinary
+    (o : HolyOrdersDiscipline) (h : OrdinationCertificateByCanon1053p2 o)
+    (foreignWithDimissorialLetters : o.externallyOrdainedByForeignBishopWithDimissorialLetters) :
+    o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary := h.2 foreignWithDimissorialLetters
+
+theorem canon1053p2_nonforeign_ordinand_is_not_required_by_this_clause_to_present_certificate
+    (o : HolyOrdersDiscipline)
+    (notForeignWithDimissorialLetters : Not o.externallyOrdainedByForeignBishopWithDimissorialLetters) :
+    (o.externallyOrdainedByForeignBishopWithDimissorialLetters ->
+      o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary) := by
+  intro foreignWithDimissorialLetters
+  exact False.elim (notForeignWithDimissorialLetters foreignWithDimissorialLetters)
 
 theorem canon1054_missing_baptismal_parish_notice_blocks_register_route
     (o : HolyOrdersDiscipline)
@@ -2720,34 +2763,45 @@ theorem canon1078p3_consanguinity_with_dispensation_fails_non_dispensability
   intro h
   exact (h (Or.inl direct)) dispensed
 
-theorem canon1079p1_danger_without_emergency_dispensation_fails
-    (m : MarriagePreparation)
+theorem canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty
+    (m : EmergencyMarriageDispensationCase) (h : EmergencyDispensationByCanon1079p1 m)
+    (faculty : m.localOrdinaryHasCanon1079p1ImpedimentFaculty) :
+    Not m.impedimentArisesFromPresbyterate := (h.2.mp faculty).2.2.2
+
+theorem canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_form_faculty
+    (m : EmergencyMarriageDispensationCase)
+    (h : EmergencyDispensationByCanon1079p2 m)
+    (case : m.urgentDangerOfDeath /\ m.localOrdinaryCannotBeReached /\
+      (m.partyIsLocalOrdinarySubject \/ m.partyActuallyPresentInOrdinaryTerritory) /\
+      (m.ministerIsParishPastor \/ m.ministerIsProperlyDelegatedSacredMinister \/
+        m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2)) :
+    m.ministerHasCanon1079p2FormFaculty := h.1.mpr case
+
+theorem canon1079p2_missing_all_source_named_ministers_blocks_faculty
+    (m : EmergencyMarriageDispensationCase)
+    (h : EmergencyDispensationByCanon1079p2 m)
+    (notPastor : Not m.ministerIsParishPastor)
+    (notDelegated : Not m.ministerIsProperlyDelegatedSacredMinister)
+    (notCanon1116Assistant : Not m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2) :
+    Not m.ministerHasCanon1079p2FormFaculty := by
+  intro faculty
+  rcases (h.1.mp faculty).2.2.2 with pastor | delegated | assistant
+  · exact notPastor pastor
+  · exact notDelegated delegated
+  · exact notCanon1116Assistant assistant
+
+theorem canon1079p3_occult_internal_forum_faculty_requires_confessor_route
+    (m : EmergencyMarriageDispensationCase)
+    (h : ConfessorEmergencyDispensationByCanon1079p3 m)
+    (case : m.urgentDangerOfDeath /\ m.confessor /\ m.occultImpediment) :
+    m.confessorHasCanon1079p3InternalFacultyWithinConfession := h.1.mpr case
+
+theorem canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable
+    (m : EmergencyMarriageDispensationCase) (h : OrdinaryReachabilityByCanon1079p4 m)
     (danger : m.urgentDangerOfDeath)
-    (missing : Not m.emergencyDispensationGranted) :
-    Not (EmergencyDispensationByCanon1079p1 m) := by
-  intro h
-  exact missing (h danger).1
-
-theorem canon1079p2_unreachable_ordinary_without_faculty_fails
-    (m : MarriagePreparation)
-    (case : m.urgentDangerOfDeath /\ m.localOrdinaryCannotBeReached)
-    (missing : Not m.emergencyMinisterHasDispensationFaculty) :
-    Not (EmergencyDispensationByCanon1079p2 m) := by
-  intro h
-  exact missing (h case)
-
-theorem canon1079p3_missing_confessor_faculty_blocks_occult_dispensation
-    (m : MarriagePreparation)
-    (missing : Not m.confessorDispensesOccultImpedimentForInternalForum) :
-    Not (ConfessorEmergencyDispensationByCanon1079p3 m) := missing
-
-theorem canon1079p4_communication_without_unreachability_fails
-    (m : MarriagePreparation)
-    (communication : m.communicationOnlyByTelegraphOrTelephone)
-    (missing : Not m.localOrdinaryCannotBeReached) :
-    Not (OrdinaryReachabilityByCanon1079p4 m) := by
-  intro h
-  exact missing (h communication)
+    (scope : m.partyIsLocalOrdinarySubject \/ m.partyActuallyPresentInOrdinaryTerritory)
+    (communication : m.communicationOnlyByTelegraphOrTelephone) :
+    m.localOrdinaryCannotBeReached := h ⟨danger, scope, communication⟩
 
 theorem canon1080_prepared_delay_without_emergency_dispensation_fails
     (m : MarriagePreparation)
@@ -2970,9 +3024,9 @@ theorem canon1125maini2_missing_notice_of_promise_blocks_license_route
     (missing : Not f.nonCatholicPartyInformedOfCatholicPromise) :
     Not (NoticeOfPromiseByCanon1125maini2 f) := missing
 
-theorem canon1125maini3_missing_essential_property_instruction_blocks_license_route
+theorem canon1125maini3_missing_full_instruction_content_blocks_license_route
     (f : MarriageFollowupDiscipline)
-    (missing : Not f.bothPartiesInstructedAboutEssentialProperties) :
+    (missing : Not f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded) :
     Not (InstructionByCanon1125maini3 f) := missing
 
 theorem canon1126_missing_conference_promise_procedure_blocks_mixed_marriage
@@ -3243,8 +3297,12 @@ theorem canon1181_class_distinction_or_poverty_exclusion_blocks_offering_rule
 
 theorem canon1182_missing_burial_register_blocks_record
     (w : WorshipDiscipline)
-    (missing : Not w.burialRecordedUnderParticularLaw) :
-    Not (BurialRegisterByCanon1182 w) := missing
+    (completed : w.burialCompleted)
+    (missing : Not (w.burialRegisterEntryMadeAfterCompletion /\
+      w.burialRecordedUnderParticularLaw)) :
+    Not (BurialRegisterByCanon1182 w) := by
+  intro rule
+  exact missing (rule completed)
 
 theorem canon1183p1_no_qualifying_funeral_case_blocks_route
     (w : WorshipDiscipline)
@@ -3491,7 +3549,8 @@ theorem canon1195_prejudicial_vow_without_suspension_fails
     (d : DevotionalDiscipline)
     (control : d.vowerControlsVowSubjectMatter)
     (prejudice : d.vowFulfillmentWouldCausePrejudiceToVower)
-    (missing : Not d.vowSuspendedByCompetentHolder) :
+    (missing : Not (d.suspensionPermittedByCanon1195 /\
+      d.suspensionPermissionLimitedToPeriodOfPrejudice)) :
     Not (VowSuspensionByCanon1195 d) := by
   intro h
   exact missing (h ⟨control, prejudice⟩)
@@ -5018,12 +5077,25 @@ theorem canon1144p1_missing_one_required_interrogation_question_fails
 
 theorem canon1144p2_exception_without_permission_or_process_fails
     (d : MarriageDissolutionDiscipline)
-    (grave : d.graveCauseForPreBaptismException)
-    (missing : Not (d.ordinaryPermitsPreBaptismOrDispenses /\
-      d.processShowsInterrogationImpossibleOrUseless)) :
+    (done : d.interrogationDone)
+    (notAfter : Not d.interrogationAfterBaptism)
+    (missing : Not (d.interrogationBeforeBaptism /\ d.graveCauseForPreBaptismException /\
+      d.ordinaryPermitsPreBaptismInterrogation)) :
     Not (PaulineInterrogationExceptionByCanon1144p2 d) := by
   intro rule
-  exact missing (rule grave)
+  rcases rule.1 done with after | before
+  · exact notAfter after
+  · exact missing before
+
+theorem canon1144p2_dispensation_requires_grave_cause_process_and_a_timing_route
+    (d : MarriageDissolutionDiscipline)
+    (dispensed : d.ordinaryDispensesInterrogation)
+    (missing : Not (d.graveCauseForPreBaptismException /\
+      d.processShowsInterrogationImpossibleOrUseless /\
+      (d.dispensationBeforeBaptism \/ d.dispensationAfterBaptism))) :
+    Not (PaulineInterrogationExceptionByCanon1144p2 d) := by
+  intro rule
+  exact missing (rule.2 dispensed)
 
 theorem canon1145p1_authority_without_response_period_or_warning_fails
     (d : MarriageDissolutionDiscipline)

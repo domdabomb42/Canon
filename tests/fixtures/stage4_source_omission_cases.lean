@@ -14,6 +14,8 @@ import CanonLaw.Stage4.EpiscopalGovernance
 import CanonLaw.Stage4.WorshipAndSacredPlaces
 import CanonLaw.Stage4.BaptismAndConfirmation
 import CanonLaw.Stage4.BookIVSubstantive
+import CanonLaw.Stage4.Matrimony
+import CanonLaw.Stage4.PenalLaw
 import CanonLaw.BookVII.Parallel.Agent1
 
 open CanonLaw.Stage4.SacramentalFoundations
@@ -32,6 +34,8 @@ open CanonLaw.Stage4.EpiscopalGovernance
 open CanonLaw.Stage4.WorshipAndSacredPlaces
 open CanonLaw.Stage4.BaptismAndConfirmation
 open CanonLaw.Stage4.BookIVSubstantive
+open CanonLaw.Stage4.Matrimony
+open CanonLaw.Stage4.PenalLaw
 open CanonLaw.BookVII.Parallel.Agent1
 
 example (b : BaptismalDiscipline) (child : b.childOfUnmarriedMother)
@@ -360,6 +364,20 @@ example (c : DiocesanVicar)
     ¬ (c.episcopalSeeVacant ∧ ¬ c.canon406Or409VacancyExceptionApplies) :=
   canon481p1_canon406409_exception_blocks_vacancy_trigger c exception
 
+example (c : ParticularCouncilRules)
+    (rule : DeliberativeMemberByCanon443p1i3 c)
+    (entrusted : c.specialFunctionEntrustedByApostolicSeeOrConference)
+    (inTerritory : c.specialFunctionExercisedInTerritory) :
+    c.specialFunctionTitularBishopCalled ∧ c.deliberativeVotesGrantedToListedBishops :=
+  canon443p1i3_special_function_titular_bishops_are_deliberative_members
+    c rule entrusted inTerritory
+
+example (c : ParticularCouncilRules)
+    (outsideTerritory : ¬ c.specialFunctionExercisedInTerritory) :
+    DeliberativeMemberByCanon443p1i3 c := by
+  intro eligibility
+  exact False.elim (outsideTerritory eligibility.2)
+
 example (r : ChurchRectorRules) (h : RectorRemovalByCanon563 r)
     (removed : r.localOrdinaryRemovesRector) :
     r.justCauseForRemoval ∧ r.localOrdinaryUsesPrudentJudgmentForRemoval :=
@@ -373,3 +391,70 @@ example (r : ChurchRectorRules) (h : RectorRemovalByCanon563 r)
     (removed : r.localOrdinaryRemovesRector)
     (missingJudgment : ¬ r.localOrdinaryUsesPrudentJudgmentForRemoval) : False := by
   exact missingJudgment (canon563_local_ordinary_removes_rector_for_just_cause r h removed).2
+
+example (f : MarriageFollowupDiscipline)
+    (instructed : InstructionByCanon1125maini3 f) :
+    f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded := instructed
+
+example (f : MarriageFollowupDiscipline)
+    (missing : ¬ f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded) :
+    ¬ InstructionByCanon1125maini3 f := by
+  intro instruction
+  exact missing instruction
+
+example (c : OriginalLawRemissionCaseByCanon1355)
+    (unreserved : c.reservedToApostolicSee = false)
+    (decreeRoute :
+      c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true)
+    (stage : c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary :=
+  canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route
+    c unreserved decreeRoute stage
+
+example (c : OriginalLawRemissionCaseByCanon1355)
+    (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary) :
+    c.promotingOrdinaryForCase = true :=
+  canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote c permitted
+
+example (c : RemissionCaseByCanon1355)
+    (notReserved : c.reservedToApostolicSee = false)
+    (decreeRoute :
+      c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true)
+    (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
+    CanRemitByCanon1355 c .decreeImposingOrdinary :=
+  canon1355p1_decree_imposing_ordinary_has_separate_remission_route
+    c notReserved decreeRoute eligibleStage
+
+example (c : RemissionCaseByCanon1355)
+    (permitted : CanRemitByCanon1355 c .promotingOrdinary) :
+    c.judgmentPromotedByOrdinary = true :=
+  canon1355p1_promoter_route_requires_promoting_ordinary_to_promote c permitted
+
+example (s : DiocesanSynodParticipants)
+    (required : SynodRequiredParticipantsByCanon463p1 s) :
+    s.allCalledRequiredMembersOweParticipation :=
+  canon463p1_required_members_owe_participation s required
+
+example (s : DiocesanSynodParticipants)
+    (required : SynodRequiredParticipantsByCanon463p1 s) :
+    SynodParticipantSelectionRulesByCanon463p1 s :=
+  canon463p1_member_selection_obeys_source_criteria s required
+
+example (s : DiocesanSynodParticipants)
+    (selection : SynodLayMemberSelectionByCanon463p1 s)
+    (councilExists : s.pastoralCouncilExists) :
+    s.pastoralCouncilSelectsLayMembers /\ s.bishopDeterminesChosenMannerAndNumber :=
+  selection.2.1 councilExists
+
+example (s : DiocesanSynodParticipants)
+    (selection : SynodLayMemberSelectionByCanon463p1 s)
+    (noCouncil : ¬ s.pastoralCouncilExists) :
+    s.bishopDeterminesLaySelectionMannerWhenNoPastoralCouncil :=
+  selection.2.2 noCouncil
+
+example (s : DiocesanSynodParticipants)
+    (noCouncil : ¬ s.pastoralCouncilExists)
+    (missingManner : ¬ s.bishopDeterminesLaySelectionMannerWhenNoPastoralCouncil) :
+    ¬ SynodLayMemberSelectionByCanon463p1 s := by
+  intro selection
+  exact missingManner (selection.2.2 noCouncil)

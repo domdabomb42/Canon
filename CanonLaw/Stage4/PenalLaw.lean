@@ -869,6 +869,7 @@ theorem canon1352p2_declared_penalty_does_not_meet_unannounced_penalty_suspensio
 declaration status, reservation, and the authority's relation to the case. -/
 inductive RemissionAuthorityRoleByCanon1355 where
   | promotingOrdinary
+  | decreeImposingOrdinary
   | ordinaryOfPlaceAfterConsultation
   | ordinaryOfSubordinate
   | ordinaryOfTerritoryOrOffensePlace
@@ -879,7 +880,8 @@ structure RemissionCaseByCanon1355 where
   mode : PenaltyMode
   declared : Bool
   reservedToApostolicSee : Bool
-  judgmentPromotedOrPenaltyDecreedByAuthority : Bool
+  judgmentPromotedByOrdinary : Bool
+  penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary : Bool
   consultationCompletedOrImpossible : Bool
   offenderIsSubordinate : Bool
   offenderPresentOrOffenseInTerritory : Bool
@@ -889,10 +891,14 @@ def CanRemitByCanon1355 (c : RemissionCaseByCanon1355)
     (role : RemissionAuthorityRoleByCanon1355) : Prop :=
   c.reservedToApostolicSee = false /\
     match c.mode, c.declared, role with
-    | .ferendaeSententiae, _, .promotingOrdinary => c.judgmentPromotedOrPenaltyDecreedByAuthority = true
+    | .ferendaeSententiae, _, .promotingOrdinary => c.judgmentPromotedByOrdinary = true
+    | .ferendaeSententiae, _, .decreeImposingOrdinary =>
+        c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true
     | .ferendaeSententiae, _, .ordinaryOfPlaceAfterConsultation =>
         c.offenderPresentOrOffenseInTerritory = true /\ c.consultationCompletedOrImpossible = true
-    | .lataeSententiae, true, .promotingOrdinary => c.judgmentPromotedOrPenaltyDecreedByAuthority = true
+    | .lataeSententiae, true, .promotingOrdinary => c.judgmentPromotedByOrdinary = true
+    | .lataeSententiae, true, .decreeImposingOrdinary =>
+        c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true
     | .lataeSententiae, true, .ordinaryOfPlaceAfterConsultation =>
         c.offenderPresentOrOffenseInTerritory = true /\ c.consultationCompletedOrImpossible = true
     | .lataeSententiae, false, .ordinaryOfSubordinate => c.offenderIsSubordinate = true
@@ -924,7 +930,7 @@ theorem canon1355p2_bishop_can_remit_undeclared_latae_penalty_in_confession
 theorem canon1355p1_promoting_ordinary_remits_unreserved_penalty
     (c : RemissionCaseByCanon1355)
     (notReserved : c.reservedToApostolicSee = false)
-    (promoted : c.judgmentPromotedOrPenaltyDecreedByAuthority = true)
+    (promoted : c.judgmentPromotedByOrdinary = true)
     (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
     CanRemitByCanon1355 c .promotingOrdinary := by
   constructor
@@ -934,6 +940,29 @@ theorem canon1355p1_promoting_ordinary_remits_unreserved_penalty
     · simp [CanRemitByCanon1355, mode, promoted]
     · simp [mode, declared] at eligibleStage
     · simp [CanRemitByCanon1355, mode, declared, promoted]
+
+theorem canon1355p1_decree_imposing_ordinary_has_separate_remission_route
+    (c : RemissionCaseByCanon1355)
+    (notReserved : c.reservedToApostolicSee = false)
+    (imposedOrDeclared :
+      c.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary = true)
+    (eligibleStage : c.mode = .ferendaeSententiae \/ c.declared = true) :
+    CanRemitByCanon1355 c .decreeImposingOrdinary := by
+  constructor
+  · exact notReserved
+  · cases mode : c.mode <;> cases declared : c.declared
+    · simp [CanRemitByCanon1355, mode, imposedOrDeclared]
+    · simp [CanRemitByCanon1355, mode, imposedOrDeclared]
+    · simp [mode, declared] at eligibleStage
+    · simp [CanRemitByCanon1355, mode, declared, imposedOrDeclared]
+
+theorem canon1355p1_promoter_route_requires_promoting_ordinary_to_promote
+    (c : RemissionCaseByCanon1355)
+    (permitted : CanRemitByCanon1355 c .promotingOrdinary) :
+    c.judgmentPromotedByOrdinary = true := by
+  rcases permitted with ⟨_, route⟩
+  cases mode : c.mode <;> cases declared : c.declared <;>
+    simp_all [CanRemitByCanon1355]
 
 /-! C.1350 protects clerical sustenance when penalties are imposed, subject
 to the stated dismissal exception, and provides a separate duty toward a
@@ -3965,12 +3994,14 @@ theorem canon1317_1983_particular_law_cannot_establish_clerical_dismissal
 excludes perpetual expiatory penalties; §2 retains the constraints of cc.1317-1318. -/
 structure PenalPreceptByCanon1319 where
   authorityCanImposeExternalForumPrecepts : Bool
+  penaltyIsDeterminate : Bool
   penaltyIsPerpetualExpiatory : Bool
   satisfiesCanon1317Necessity : Bool
   lataePenaltyWouldMeetCanon1318Threshold : Bool
 
 def PenalPreceptAllowedByCanon1319p1 (c : PenalPreceptByCanon1319) : Prop :=
-  c.authorityCanImposeExternalForumPrecepts = true /\ c.penaltyIsPerpetualExpiatory = false
+  c.authorityCanImposeExternalForumPrecepts = true /\ c.penaltyIsDeterminate = true /\
+    c.penaltyIsPerpetualExpiatory = false
 
 def PenalPreceptAllowedByCanon1319p2 (c : PenalPreceptByCanon1319) : Prop :=
   PenalPreceptAllowedByCanon1319p1 c /\ c.satisfiesCanon1317Necessity = true /\
@@ -3981,7 +4012,14 @@ theorem canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept
     (perpetual : c.penaltyIsPerpetualExpiatory = true) :
     Not (PenalPreceptAllowedByCanon1319p1 c) := by
   intro allowed
-  exact Bool.noConfusion (perpetual.symm.trans allowed.2)
+  exact Bool.noConfusion (perpetual.symm.trans allowed.2.2)
+
+theorem canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept
+    (c : PenalPreceptByCanon1319)
+    (indeterminate : c.penaltyIsDeterminate = false) :
+    Not (PenalPreceptAllowedByCanon1319p1 c) := by
+  intro allowed
+  exact Bool.noConfusion (indeterminate.symm.trans allowed.2.1)
 
 theorem canon1319p1_lack_of_precept_competence_blocks_penal_precept
     (c : PenalPreceptByCanon1319)
@@ -4279,11 +4317,29 @@ structure CensureRemissionCaseByCanon1358 where
   contumacyDepartedAccordingToCanon1347p2 : Bool
   damageInflicted : Bool
   damageRepairedAsJudgedByOrdinary : Bool
+  remissionDenied : Bool
   pastoralRemedyOrPenanceMayBeUseful : Bool
 
 def CensureRemissionMayBeGrantedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
   c.contumacyDepartedAccordingToCanon1347p2 = true /\
     (c.damageInflicted = false \/ c.damageRepairedAsJudgedByOrdinary = true)
+
+def CensureRemissionNotDeniedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
+  CensureRemissionMayBeGrantedByCanon1358p1 c -> c.remissionDenied = false
+
+theorem canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation
+    (c : CensureRemissionCaseByCanon1358)
+    (h : CensureRemissionNotDeniedByCanon1358p1 c)
+    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c) :
+    c.remissionDenied = false := h eligible
+
+theorem canon1358p1_denial_after_contumacy_and_reparation_fails
+    (c : CensureRemissionCaseByCanon1358)
+    (eligible : CensureRemissionMayBeGrantedByCanon1358p1 c)
+    (denied : c.remissionDenied = true) :
+    Not (CensureRemissionNotDeniedByCanon1358p1 c) := by
+  intro rule
+  exact Bool.noConfusion (denied.symm.trans (rule eligible))
 
 def PastoralRemedyMayAccompanyRemissionByCanon1358p2 (c : CensureRemissionCaseByCanon1358) : Prop :=
   c.pastoralRemedyOrPenanceMayBeUseful = true
@@ -7588,7 +7644,7 @@ theorem canon1354p3_1983_reserved_remission_requires_strict_interpretation
 place. Its §2 also allows an offense-site connection for an undeclared
 automatic penalty. These jurisdictional routes are kept separate. -/
 inductive OriginalLawRemissionRoleByCanon1355 where
-  | promotingOrdinary | localOrdinary | subjectOrdinary
+  | promotingOrdinary | decreeImposingOrdinary | localOrdinary | subjectOrdinary
   | territoryOrOffenseOrdinary | bishopInConfession
   deriving DecidableEq
 
@@ -7597,6 +7653,7 @@ structure OriginalLawRemissionCaseByCanon1355 where
   penaltyDeclared : Bool
   reservedToApostolicSee : Bool
   promotingOrdinaryForCase : Bool
+  decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother : Bool
   offenderPresentInLocalOrdinaryPlace : Bool
   promotingOrdinaryConsultedOrExtraordinarilyImpossible : Bool
   offenderIsOrdinarysSubject : Bool
@@ -7610,11 +7667,15 @@ def OriginalMayRemitLawPenaltyByCanon1355
     match c.penaltyMode, c.penaltyDeclared, role with
     | .ferendaeSententiae, _, .promotingOrdinary =>
         c.promotingOrdinaryForCase = true
+    | .ferendaeSententiae, _, .decreeImposingOrdinary =>
+        c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true
     | .ferendaeSententiae, _, .localOrdinary =>
         c.offenderPresentInLocalOrdinaryPlace = true ∧
           c.promotingOrdinaryConsultedOrExtraordinarilyImpossible = true
     | .lataeSententiae, true, .promotingOrdinary =>
         c.promotingOrdinaryForCase = true
+    | .lataeSententiae, true, .decreeImposingOrdinary =>
+        c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true
     | .lataeSententiae, true, .localOrdinary =>
         c.offenderPresentInLocalOrdinaryPlace = true ∧
           c.promotingOrdinaryConsultedOrExtraordinarilyImpossible = true
@@ -7647,6 +7708,25 @@ theorem canon1355p1i1_1983_promoting_ordinary_has_first_remission_route
     (stage : c.penaltyMode = .ferendaeSententiae ∨ c.penaltyDeclared = true) :
     OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary := by
   refine ⟨unreserved, ?_⟩
+  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
+    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+
+theorem canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route
+    (c : OriginalLawRemissionCaseByCanon1355)
+    (unreserved : c.reservedToApostolicSee = false)
+    (imposedOrDeclared :
+      c.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother = true)
+    (stage : c.penaltyMode = .ferendaeSententiae \/ c.penaltyDeclared = true) :
+    OriginalMayRemitLawPenaltyByCanon1355 c .decreeImposingOrdinary := by
+  refine ⟨unreserved, ?_⟩
+  cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
+    simp_all [OriginalMayRemitLawPenaltyByCanon1355]
+
+theorem canon1355p1i1_1983_promoting_route_requires_that_ordinary_to_promote
+    (c : OriginalLawRemissionCaseByCanon1355)
+    (permitted : OriginalMayRemitLawPenaltyByCanon1355 c .promotingOrdinary) :
+    c.promotingOrdinaryForCase = true := by
+  rcases permitted with ⟨_, route⟩
   cases mode : c.penaltyMode <;> cases declared : c.penaltyDeclared <;>
     simp_all [OriginalMayRemitLawPenaltyByCanon1355]
 
@@ -8379,15 +8459,15 @@ structure OriginalLibertyCaseByCanon1375 where
   kind : OriginalLibertyInterferenceByCanon1375
   interferenceEstablished : Bool
 
-inductive OriginalJustPenaltyPermittedByCanon1375
+inductive OriginalJustPenaltyDutyByCanon1375
     (c : OriginalLibertyCaseByCanon1375) : Prop where
   | established : c.interferenceEstablished = true →
-      OriginalJustPenaltyPermittedByCanon1375 c
+      OriginalJustPenaltyDutyByCanon1375 c
 
-theorem canon1375_1983_each_listed_liberty_interference_permits_just_penalty
+theorem canon1375_1983_each_listed_liberty_interference_requires_just_penalty
     (c : OriginalLibertyCaseByCanon1375)
     (interference : c.interferenceEstablished = true) :
-    OriginalJustPenaltyPermittedByCanon1375 c := .established interference
+    OriginalJustPenaltyDutyByCanon1375 c := .established interference
 
 structure OriginalSacredThingProfanationByCanon1376 where
   thingSacred : Bool

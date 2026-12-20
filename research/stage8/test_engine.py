@@ -266,6 +266,11 @@ class Stage8EngineTests(unittest.TestCase):
         self.assertEqual(result["legislative_certifications"], 0)
         self.assertGreater(result["blocker_counts_nonexclusive"].get("law_in_force_not_certified_by_stage5", 0), 0)
         self.assertEqual(result["blocker_counts_nonexclusive"].get("source_linked_stage8_rule_missing", 0), 0)
+        self.assertEqual(result["blocker_counts_nonexclusive"].get("stage4_source_scope_context_only", 0), 1)
+        context = next(row for row in result["records"]
+                       if row["stable_id"] == "CIC:1283:main@archive-3a448a0dce8d")
+        self.assertEqual(context["source_scope_status"], "context_only_not_an_operative_rule")
+        self.assertEqual(context["status"], "not_certified")
 
     def test_rejects_unsupported_and_nonlinear_translation(self):
         s = self.scenario()

@@ -5,7 +5,7 @@ Goal: repair systematic defects identified in the immutable baseline audit, pres
 ## Checkpoint 2026-12-19
 
 - Baseline audit commit: `53c56088295e2920cd000ef4103185d14175d7bb` (`research/spot-check/` is read-only for this goal).
-- Working branch: `main`; the user explicitly authorized pushing this work to GitHub. Keep the immutable baseline audit and local `tmp/` artifacts out of commits.
+- Working branch: `main`. The remediation specification says not to commit or push automatically; keep the immutable baseline audit and local `tmp/` artifacts out of commits.
 - Read the pasted remediation specification and current `AGENTS.md`.
 - Read the audit report, methodology, sample-level result files, findings CSV, quantitative summary, verification and command logs, Book VI update, post-freeze delta, and E2E records. Generated the initial per-sample remediation registry in `registry.json`.
 - Confirmed current source still contains the Stage 5 `latin_text or text` fallback and treats any page-level `source_witness` object as an exact source span.
@@ -27,7 +27,7 @@ Goal: repair systematic defects identified in the immutable baseline audit, pres
 | 2. Stage 4 repository-wide repairs | In progress; original targeted repairs plus six further c. 272, 298, 312, 383, 392, and 616 issues patched and focused-tested |
 | 3. Stage 5 provenance/applicability repair | In progress; source witness gate repaired and focused tests passed |
 | 4. Stage 7 executable integration | In progress; endpoint and sampled identity defects repaired, proof-backed Stage 8 handoff built |
-| 5. Stage 8 rebuild and recertification | Rebuilt: 7,285 Stage 4 mappings and 125/126 Stage 7 correspondence certificates kernel-checked; one theorem abstained |
+| 5. Stage 8 rebuild and recertification | Preliminary artifacts exist; rebuild and recertify after the remaining Stage 4/5/7 fixes |
 | 6. Comprehensive verification | Deferred until upstream repair batches close |
 | 7. Fresh independent audit | Screening sample drawn (seed 20261220), not used for population estimates; final sample pending remaining repairs |
 | 8. Before/after report | Not started |
@@ -93,7 +93,7 @@ Batch 09 outcome: the Stage 7 endpoint/identity findings are marked `targeted_pa
 - Work in batches of 25–50 audit items; compile/test targeted modules after each batch.
 - Do not edit `research/spot-check/` or draw the new seed-20261220 sample before upstream remediation is finalized.
 - Record every unresolved legal/source item with the evidence needed and the qualified reviewer or authority required; do not convert unknown to false or true.
-- The user's explicit push authorization covers this remediation work; keep generated audit baselines immutable and exclude temporary local artifacts.
+- Do not automatically commit or push changes; keep generated audit baselines immutable and exclude temporary local artifacts.
 
 ## Batch 10 screening review and result
 
@@ -111,7 +111,9 @@ draw a new independent 390-item sample with seed `20261220` after remaining
 repairs and regeneration, excluding previously inspected IDs where feasible.
 The original seed-42 audit remains immutable.
 
-## Batch 11: independent post-remediation sample and final status
+## Batch 11: withdrawn preliminary post-remediation claim
+
+**Status correction (2026-12-20 02:15 UTC): this section's claim of a completed independent post-remediation audit is withdrawn.** The seed-20261220 sample and its derived report were selected, inspected, and used as screening evidence before remediation and verification had closed. They are not a fresh independent post-remediation estimate. Preserve them as preliminary screening artifacts only; none of the pass rates, confidence intervals, or “no structural failures” statements below may be reported as final audit results. The original baseline under `research/spot-check/` remains unchanged. After remediation and comprehensive verification close, draw the required final sample with seed `20261220`, excluding previously inspected IDs where feasible and recording the actual populations and exclusions, then save the final audit under `research/spot-check-v2/` while archiving these preliminary artifacts under `research/remediation/`.
 
 The remaining targeted repairs and regeneration were followed by a fresh frozen sample using seed `20261220`, implemented in `research/spot-check-v2/sample.py`. It contains 390 items: Stage 4 100 random, 30 high-risk, and 20 recently completed; Stage 5 60 random and 20 high-risk; Stage 7 60 random and 20 high-risk exact endpoints; Stage 8 60 random and 20 high-risk supported mappings. Previously inspected IDs were excluded where feasible. The manifest records the eligible populations, exclusions, and SHA-256 hashes for 17 frame inputs. The original `research/spot-check/` baseline was not changed.
 
@@ -131,3 +133,92 @@ The end-to-end runner re-executed all 20 original scenarios and 20 new sampled-e
 The regenerated Book VI coverage now reports 462/462 complete clause witnesses and 567 substantive mapped theorems. Its own status flags still show the source inventory snapshot and complete historical OCR visual collation as incomplete; independent English review and law-in-force certification remain false. This updates the current Book VI coverage record without changing the immutable audit baseline or turning the completion count into a legal certification.
 
 The current Stage 5 legislative gate evaluated 3,770 provisions and issued zero legal certifications or legally validated conclusions. It remains fail-closed. Source/version history, translation alignment, effective dates, and qualified review remain prioritized follow-up work. The detailed report, machine-readable summary, item assessments, sample manifest, and E2E records are in `research/spot-check-v2/`; registry dispositions were updated without altering the original audit files.
+
+## Batch 12: exact Stage 7-to-Stage 8 source handoff
+
+**Status: repaired and diagnostically verified; comprehensive verification and final audit remain open.** The four bridge families selected in the original E2E set now carry 14 exact Stage 4 clause links: c.1342/c.1720 (six rows, including separate 1983 and 2021 c.1342 witnesses), c.1728/c.1342 (two rows), c.1720/c.1321 (three rows, with 1983 and 2021 c.1321 rows separately identified), and c.535/c.1133 (three rows, including the archive and 2016 amendment rows). Each link records its stable ID, source URL, source-file hash, clause hash, coordinate, and version scope. Shared Stage 7 models with no edition selector are marked as such; the links do not certify a current-law result.
+
+Stage 8 now rejects a link unless the mapped declaration, canon, clause, stable ID, source URL, source-file hash, clause hash, and coordinate all match. A stale-clause-hash regression is included. New E2E coverage uses five theorem endpoints across execution-prescription, penal-procedure, and marriage-register bridges. Diagnostic run: 20/20 original and 20/20 new handoffs executed; source-condition links complete for 20/20 in each set; conditional reasoning checks matched for 20/20 in each set; legal conclusions emitted: 0. Stage 8 regenerated 128 exact integrated endpoints, 127 kernel-verified correspondence certificates, and one explicit abstention. These are handoff checks, not source interpretation or legal certification.
+
+Evidence: `tools/stage7_integration.py`, `research/stage8/map_stage7.py`, `research/spot-check-v2/e2e.py`, `tests/test_stage7_integration.py`, and `tests/test_stage7_source_link_handoff.py`. Targeted Stage 7 registry and handoff tests passed (8 tests); Stage 8 correspondence certificate compilation passed. The independent 390-item final spot-check has not been drawn.
+
+## Batch 13: source reassessment of three open Stage 4 findings
+
+**Status: exact source review and regression checks passed; full re-audit remains open.** Rechecked the pinned Latin clauses and current formalizations for `BASE-S4-009` (c. 643 §1, 3°), `BASE-S4-029` (c. 481 §1), and `BASE-S4-043` (c. 563). Each baseline MAJOR score remains unchanged. Their cited condition/exception was already present in the current predicate and source theorem, so the finding is recorded as a source reassessment without a semantic patch:
+
+- c. 643 §1, 3°: the sacred-bond/incorporation impediment is conditioned on the c. 684 transfer exception not applying.
+- c. 481 §1: the removal trigger requires notice to the vicar, and the c. 406/409 exception qualifies the vacancy trigger.
+- c. 563: removal is tied to the local Ordinary, just cause, and prudent judgment; c. 682 §2 remains preserved when applicable.
+
+The Book II inventory regression now asserts the exact Latin phrases and corresponding formal predicates. `tests/test_stage4_book2_inventory.py`, the Stage 4 source-omission fixture, and the Stage 7 handoff tests passed together (23 tests). Registry dispositions are `source_reassessment_no_semantic_patch_required_pending_full_reaudit`; no baseline score was changed. Evidence: `research/remediation/registry.json`, `tests/test_stage4_book2_inventory.py`, and the named source declarations in the respective Lean modules.
+
+## Batch 14: resolve three sampled Stage 5 exact-span gaps
+
+**Status: exact source-span evidence recovered; full re-audit remains open.** The three baseline Stage 5 rows previously marked `exact_latin_span_missing` now have exact current witnesses in `review/stage5/progress.json`: c. 1398 (1983 AAS locked PDF OCR), c. 1308 §3 (registered 2022 Latin amendment slice), and c. 112 (registered 2016 Latin amendment slices). The current records include source identity/hash, clause or slice hashes, and coordinates. The original sampled assessment remains preserved; the registry records the new evidence without converting these rows into legal applicability or law-in-force certifications.
+
+Stage 5 fail-closed tests passed (13 tests), including English-only fallback rejection and the exact 1983 AAS c. 1398 span check. Remaining language alignment and earlier legislative history are still open where the record says so. Evidence: `tests/test_stage5_applicability_review.py`, `review/stage5/progress.json`, and `research/remediation/registry.json`.
+
+## Batch 15: recover source context and repair c. 443 §1, 3° (2026-12-20 03:01 UTC)
+
+The reproducible context extractor now verifies 14 previously fragment-limited Stage 4 source rows: 10 normalized archive HTML clauses with the containing canon span and 4 historical Book VI clauses against the locked 1983 AAS PDF OCR. It records exact source/clause/context hashes and coordinates. OCR context is not an independent visual transcription, and the artifact makes no legal-interpretation or law-in-force certification. The registry builder now links these evidence records; the 13 rows other than c. 443 remain unresolved pending individual semantic review, with their baseline scores unchanged.
+
+For `BASE-S4-071` / c. 443 §1, 3°, source context exposed a substantive qualifier omission. The formalization now requires both that the titular bishop's special function was entrusted by the Apostolic See or Episcopal Conference and that it is exercised within the territory before deriving the call and deliberative vote. The targeted module build, source-omission positive/outside-territory cases, and Book II inventory/source regression passed. The original `UNRESOLVED` baseline score is preserved; the registry records the source-linked repair as pending full re-audit, not as a retroactive baseline pass.
+
+Evidence: `research/remediation/recover_fragment_context.py`, `research/remediation/fragment-context-review.json`, `research/remediation/build_registry.py`, `CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean`, `tests/fixtures/stage4_source_omission_cases.lean`, and `tests/test_stage4_book2_inventory.py`.
+
+## Batch 17: Stage 5 evidence gates and parallel c.1572 model
+
+The two sampled Stage 5 CRITICAL rows, c.1177 §3 and c.1183 §3, now have Latin text plus exact clause spans and hashes in `review/stage5/progress.json`. The evidence gate continues to label English alignment `english_only` / `unreviewed`; it does not use English as Latin evidence. Regression cases now check these exact saved rows alongside rejection of English fallback and page-only witnesses. The separate c.1685 MAJOR translation-pairing finding is corrected in the registered edition data: its Latin and English witnesses have the c.1685 amendment identity, and the English text hash is checked. English alignment, legislative history, individual applicability, and law-in-force status remain unverified. Original audit scores are unchanged.
+
+The second Book VII c.1572 model (`Parallel/Agent2.lean`) also omitted the conditional testimonial-letter requirement. It now requires obtained letters when letters are needed while retaining the four explicit credibility factors. The Stage 4 Book VII coverage was regenerated, and the c.1572 theorem remains linked to its exact Latin clause witness. Focused verification passed: 15 Stage 5 tests, then 34 Stage 5/source-omission/Book VII mapping and jurisdiction/handoff tests; the Agent 2 Lean modules built successfully. Registry dispositions record targeted evidence repair pending the independent full re-audit, without changing baseline scores.
+
+Evidence: `tests/test_stage5_applicability_review.py`, `tools/stage5_applicability_review.py`, `data/processed/provision_versions.json`, `CanonLaw/BookVII/Parallel/Agent2.lean`, `tools/stage4_book7_coverage.py`, and `research/remediation/registry.json`.
+
+## Batch 18: resolve two sampled source-capture anomalies
+
+For `BASE-S4-074` (c.877 §2), current Book IV coverage replaces the corrupted archive HTML clause with a hash-bound span from the promulgated 1983 AAS PDF and preserves the archive splice as a recorded anomaly. For `BASE-S4-097` (2021 c.1336 §3, 6°), the official PDF render shows `partem`; the prior pypdf extraction's `pa rtem` is recorded, and the clause witness now uses the corrected PyMuPDF extraction with page and clause hashes. The render was inspected visually. The existing tests verify both source corrections and the source-review limitations.
+
+Book IV and Book VI inventories were regenerated: 741/741 and 462/462 clause witnesses have complete source-linked models. The focused source, Stage 5, and remediation-registry suite passed (51 tests). A new register test confirms that all 390 original stage scores still match the immutable baseline; both anomaly rows remain `UNRESOLVED` pending independent full re-audit, and this source-text correction does not establish canonical interpretation or law-in-force status.
+
+Evidence: `tools/stage4_book4_coverage.py`, `tools/stage4_book6_coverage.py`, `tests/test_stage4_book4_inventory.py`, `tests/test_stage4_book6_inventory.py`, `tests/test_remediation_registry.py`, and `research/remediation/registry.json`.
+
+## Batch 19: separate historical or incomplete English from Latin witnesses
+
+The current coverage already contains the required translation safeguards for the remaining sampled pair/incompleteness findings: c.1681 and c.1686 archive English is marked as earlier wording and excluded from the Latin row, with registered 2015 translations kept separate; sampled original 1983 AAS Book VI clauses have no English text attached; and the 2020 c.579 registered row has a Latin witness only in the version record. Registry dispositions now record these evidence-level corrections while preserving the original MINOR or UNRESOLVED baseline score. No missing translation was supplied, and no claim is made that an English translation does not exist elsewhere.
+
+Focused checks cover all listed sampled identities and their translation-status fields. The remediation-register, Book II, Book VI, and Book VII suites passed (50 tests). Remaining semantic/applicability conclusions—including penal interpretation and historical law-in-force scope—remain outside this translation-pair disposition.
+
+## Batch 16: close five source-context omissions (2026-12-20 03:30 UTC)
+
+The 14 recovered source contexts were compared against their current definitions. Four additional omission classes and one jurisdictional scope overreach were repaired:
+
+- `BASE-S4-079`, c. 1125 §1, 3°: the input now covers instruction about the ends and essential properties of marriage that neither party is to exclude. The model does not assert actual exclusion or marriage validity/nullity.
+- `BASE-S4-136`, c. 1355 §1, 1°: both the original 1983 and revised models now distinguish the promoter Ordinary from the Ordinary who imposed or declared the penalty by decree personally or through another. Their versioned source mappings remain separate.
+- `BASE-S4-001`, c. 463 §1: the model now includes the summons/participation duty and the listed selection routes: pastoral council or bishop fallback for lay members, all who have care of souls choosing the forane presbyter, substitute selection, and bishop-set number/manner for religious superiors. The aggregate propositions still do not identify or verify actual persons.
+- `BASE-S4-075`, c. 1572: required testimonial letters now imply that they were obtained, while all four credibility factors remain explicit. Whether letters are needed remains an input.
+- `BASE-S4-046` and `BASE-S4-036`, c. 1405 §1, 1°–2°: the forum model now gates papal and Rota reservations on the express c. 1401 scope and returns a separate outside-domain result. Case facts and jurisdictional application remain uncertified.
+
+The source-first evidence is in `fragment-context-review.json`; Book II, IV, VI, and VII inventories were regenerated. Targeted Lean builds succeeded for RegionalAndDiocesanCouncils, Matrimony, BookIVSubstantive, PenalLaw, ProceduralRules, and BookVII Parallel Agent1. Targeted source/inventory/fixture suites passed: 35 tests for Book IV/VI plus omission fixtures, then 28 tests for Book II/VII, c. 1405 scope, and omission fixtures. The first c. 1405 build attempt exposed an unproved scope implication; the theorem was corrected to derive the scope from the gated reservation predicate before it was marked verified. Baseline sample scores and all 390 baseline records remain unchanged.
+
+## Batch 20: final build, independent sample, and handoff verification
+
+The full repository regression passed **168/168 tests** in 487.152 seconds. `lake build` passed all 1,986 jobs; `tools/audit.py` inspected 19,414 declarations and 9,255 theorems with zero violations. `git diff --check` passed. The Book V reconciliation now separates the heading-only c.1283 parent from operative rows: 119 Book V rows have compiled operative theorems, one row is `context_only`, and there are zero unfinished operative Stage 4/5 witness mappings.
+
+A fresh, seed-20261220 audit is frozen in `research/spot-check-v4/`. It contains 390 items: Stage 4 has 100 random and 50 risk-ranked rows; Stages 5, 7, and 8 each have 60 random and 20 risk-ranked rows. Prior inspected identities were excluded where the current frame allowed. The manifest hashes all 2,023 source, inventory, mapping, certificate, and audit-code inputs. The original baseline under `research/spot-check/` was verified byte-for-byte against the hashes recorded in the manifest; baseline scores were not edited.
+
+The 390-item source/link/certificate audit found **0 detectable structural failures**. Exact finite-population 95% intervals for the random strata are:
+
+| Stage | Random n | Eligible uninspected N | Failures | Exact 95% interval |
+|---:|---:|---:|---:|---:|
+| 4 | 100 | 3,079 | 0 | 0.000%–3.540% |
+| 5 | 60 | 3,411 | 0 | 0.000%–5.893% |
+| 7 | 60 | 912 | 0 | 0.000%–5.702% |
+| 8 | 60 | 7,012 | 0 | 0.000%–5.933% |
+
+High-risk strata are excluded from these intervals. The intervals cover detectable source-span, theorem-link, applicability-gate, endpoint/certificate, and solver-structure failures; they are not estimates of legal or semantic correctness. Source-first metadata, exclusions, per-item checks, and hashes are in the v4 manifest and item-assessments file.
+
+The separate exhaustive Stage 7 check compared all 1,091 registry dependencies with Stage 8 endpoint/certificate evidence and found zero mismatches. The registry retains 48 integrated, 963 partial, 78 external, and 2 blocked rows. Of the integrated dependencies, 47 have complete listed theorem certificates and solver schemas; one contains a deliberately explicit Stage 8 abstention for unsupported existential quantification. The fresh sample excluded previously inspected dependency IDs, leaving 912 eligible Stage 7 rows, all partial/external/blocked.
+
+Twenty new end-to-end cases ran on four previously unused, exact-source-linked Stage 7 endpoints, five cases per endpoint. All 20 handoffs executed, all 20 source-condition link checks matched exact declaration/clause/stable-ID/hash evidence, and all 20 abstract reasoning expectations matched. Inputs were synthetic or absent; no legal conclusions were emitted. The E2E artifact binds its runner, current source and solver inputs, and sample-manifest hash.
+
+Current Stage 8 has 7,354 kernel-verified correspondence certificates, 313 explicit abstentions, and 28,143/28,143 synthetic solver comparisons matched. Stage 5 still has 3,770 records and zero legal certifications. Book VI has 462/462 complete clause witnesses and 573 mapped substantive theorems, while its inventory-snapshot and complete historical OCR-collation flags remain false. Those limits are recorded rather than inferred away. The original audit remains unchanged; the updated register is `registry.json`.

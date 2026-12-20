@@ -10,6 +10,7 @@
       "witnesses": 378,
       "tracked_complete": 378,
       "complete_with_verified_mapping": 378,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
     },
     {
@@ -17,6 +18,7 @@
       "witnesses": 1127,
       "tracked_complete": 1127,
       "complete_with_verified_mapping": 1127,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
     },
     {
@@ -24,6 +26,7 @@
       "witnesses": 156,
       "tracked_complete": 156,
       "complete_with_verified_mapping": 156,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
     },
     {
@@ -31,13 +34,15 @@
       "witnesses": 741,
       "tracked_complete": 741,
       "complete_with_verified_mapping": 741,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
     },
     {
       "book": 5,
       "witnesses": 120,
-      "tracked_complete": 120,
-      "complete_with_verified_mapping": 120,
+      "tracked_complete": 119,
+      "complete_with_verified_mapping": 119,
+      "context_only": 1,
       "unfinished_or_mapping_gap": 0
     },
     {
@@ -45,6 +50,7 @@
       "witnesses": 462,
       "tracked_complete": 462,
       "complete_with_verified_mapping": 462,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
     },
     {
@@ -52,7 +58,29 @@
       "witnesses": 786,
       "tracked_complete": 786,
       "complete_with_verified_mapping": 786,
+      "context_only": 0,
       "unfinished_or_mapping_gap": 0
+    }
+  ],
+  "context_only_count": 1,
+  "context_only": [
+    {
+      "stable_id": "CIC:1283:main@archive-3a448a0dce8d",
+      "book": 5,
+      "canon": 1283,
+      "clause": "main",
+      "version_track": "archived_edition_witness",
+      "tracked_status": "context_only",
+      "source_anchor_present": true,
+      "source_transcription_status": "exact_local_witness_span_hash_verified",
+      "registered_addition": false,
+      "verified_theorems": [],
+      "unresolved_declarations": [],
+      "module_mismatches": [],
+      "mapping_verified": false,
+      "source_scope_status": "heading_context_only",
+      "blocker": "The source phrase 'Antequam administratores suum munus ineant' is a heading introducing the numbered duties, not an independent operative provision.",
+      "source_version": null
     }
   ],
   "unfinished_count": 0,

@@ -279,7 +279,7 @@ structure MarriageFollowupDiscipline where
   localOrdinaryGrantsMixedMarriageLicense : Prop
   catholicPartyPromisesAvoidFaithLossAndCatholicUpbringing : Prop
   nonCatholicPartyInformedOfCatholicPromise : Prop
-  bothPartiesInstructedAboutEssentialProperties : Prop
+  bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded : Prop
   conferenceSetsPromiseAndDeclarationMethod : Prop
   marriageFormDifficultyIsGrave : Prop
   localOrdinaryDispensesCanonicalFormCaseByCase : Prop
@@ -333,7 +333,11 @@ structure MarriageDissolutionDiscipline where
   otherPartyWishesPeacefulCohabitation : Prop
   interrogationAfterBaptism : Prop
   graveCauseForPreBaptismException : Prop
-  ordinaryPermitsPreBaptismOrDispenses : Prop
+  interrogationBeforeBaptism : Prop
+  ordinaryPermitsPreBaptismInterrogation : Prop
+  ordinaryDispensesInterrogation : Prop
+  dispensationBeforeBaptism : Prop
+  dispensationAfterBaptism : Prop
   processShowsInterrogationImpossibleOrUseless : Prop
   ordinaryOfConvertedPartyActs : Prop
   responsePeriodGrantedIfRequested : Prop
@@ -590,18 +594,104 @@ def NonDispensableConsanguinityByCanon1078p3 (m : MarriagePreparation) : Prop :=
   (m.consanguinityDirectLine \/ m.consanguinityCollateralSecondDegree) ->
     Not m.dispensationFromConsanguinityGranted
 
-def EmergencyDispensationByCanon1079p1 (m : MarriagePreparation) : Prop :=
-  m.urgentDangerOfDeath ->
-    (m.emergencyDispensationGranted /\ m.ecclesiasticalImpedimentPublicOrOccult)
+/- These c.1079 routes encode faculties, not a duty to grant a dispensation.
+   They keep danger, personal/territorial scope, impediment class, actor,
+   forum, and communication conditions explicit. -/
+structure EmergencyMarriageDispensationCase where
+  urgentDangerOfDeath : Prop
+  partyIsLocalOrdinarySubject : Prop
+  partyActuallyPresentInOrdinaryTerritory : Prop
+  localOrdinaryHasCanon1079p1FormFaculty : Prop
+  localOrdinaryHasCanon1079p1ImpedimentFaculty : Prop
+  impedimentIsEcclesiasticalPublicOrOccult : Prop
+  impedimentArisesFromPresbyterate : Prop
+  localOrdinaryCannotBeReached : Prop
+  ministerIsParishPastor : Prop
+  ministerIsProperlyDelegatedSacredMinister : Prop
+  ministerIsPriestOrDeaconAssistingUnderCanon1116p2 : Prop
+  ministerHasCanon1079p2FormFaculty : Prop
+  ministerHasCanon1079p2ImpedimentFaculty : Prop
+  confessor : Prop
+  occultImpediment : Prop
+  confessorHasCanon1079p3InternalFacultyWithinConfession : Prop
+  confessorHasCanon1079p3InternalFacultyOutsideConfession : Prop
+  communicationOnlyByTelegraphOrTelephone : Prop
 
-def EmergencyDispensationByCanon1079p2 (m : MarriagePreparation) : Prop :=
-  (m.urgentDangerOfDeath /\ m.localOrdinaryCannotBeReached) -> m.emergencyMinisterHasDispensationFaculty
+def EmergencyDispensationByCanon1079p1 (m : EmergencyMarriageDispensationCase) : Prop :=
+  (m.localOrdinaryHasCanon1079p1FormFaculty ↔
+    (m.urgentDangerOfDeath ∧
+      (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory))) ∧
+  (m.localOrdinaryHasCanon1079p1ImpedimentFaculty ↔
+    (m.urgentDangerOfDeath ∧
+      (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentArisesFromPresbyterate))
 
-def ConfessorEmergencyDispensationByCanon1079p3 (m : MarriagePreparation) : Prop :=
-  m.confessorDispensesOccultImpedimentForInternalForum
+def EmergencyDispensationByCanon1079p2 (m : EmergencyMarriageDispensationCase) : Prop :=
+  (m.ministerHasCanon1079p2FormFaculty ↔
+    (m.urgentDangerOfDeath ∧ m.localOrdinaryCannotBeReached ∧
+      (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+      (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
+        m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2))) ∧
+  (m.ministerHasCanon1079p2ImpedimentFaculty ↔
+    (m.urgentDangerOfDeath ∧ m.localOrdinaryCannotBeReached ∧
+      (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+      (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
+        m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2) ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentArisesFromPresbyterate))
 
-def OrdinaryReachabilityByCanon1079p4 (m : MarriagePreparation) : Prop :=
-  m.communicationOnlyByTelegraphOrTelephone -> m.localOrdinaryCannotBeReached
+def ConfessorEmergencyDispensationByCanon1079p3 (m : EmergencyMarriageDispensationCase) : Prop :=
+  (m.confessorHasCanon1079p3InternalFacultyWithinConfession ↔
+    (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) ∧
+  (m.confessorHasCanon1079p3InternalFacultyOutsideConfession ↔
+    (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment))
+
+def OrdinaryReachabilityByCanon1079p4 (m : EmergencyMarriageDispensationCase) : Prop :=
+  (m.urgentDangerOfDeath ∧
+    (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+    m.communicationOnlyByTelegraphOrTelephone) →
+      m.localOrdinaryCannotBeReached
+
+theorem canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments
+    (m : EmergencyMarriageDispensationCase) (h : EmergencyDispensationByCanon1079p1 m) :
+    (m.localOrdinaryHasCanon1079p1FormFaculty ↔
+      (m.urgentDangerOfDeath ∧
+        (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory))) ∧
+    (m.localOrdinaryHasCanon1079p1ImpedimentFaculty ↔
+      (m.urgentDangerOfDeath ∧
+        (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+        m.impedimentIsEcclesiasticalPublicOrOccult ∧
+        ¬ m.impedimentArisesFromPresbyterate)) := h
+
+theorem canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty
+    (m : EmergencyMarriageDispensationCase) (h : EmergencyDispensationByCanon1079p2 m) :
+    (m.ministerHasCanon1079p2FormFaculty ↔
+      (m.urgentDangerOfDeath ∧ m.localOrdinaryCannotBeReached ∧
+        (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+        (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
+          m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2))) ∧
+    (m.ministerHasCanon1079p2ImpedimentFaculty ↔
+      (m.urgentDangerOfDeath ∧ m.localOrdinaryCannotBeReached ∧
+        (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
+        (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
+          m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2) ∧
+        m.impedimentIsEcclesiasticalPublicOrOccult ∧
+        ¬ m.impedimentArisesFromPresbyterate)) := h
+
+theorem canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment
+    (m : EmergencyMarriageDispensationCase) (h : ConfessorEmergencyDispensationByCanon1079p3 m) :
+    (m.confessorHasCanon1079p3InternalFacultyWithinConfession ↔
+      (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) ∧
+    (m.confessorHasCanon1079p3InternalFacultyOutsideConfession ↔
+      (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) := h
+
+theorem canon1079p4_telegraph_rule_derives_unreachability_in_case_scope
+    (m : EmergencyMarriageDispensationCase) (h : OrdinaryReachabilityByCanon1079p4 m)
+    (danger : m.urgentDangerOfDeath)
+    (scope : m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory)
+    (communication : m.communicationOnlyByTelegraphOrTelephone) :
+    m.localOrdinaryCannotBeReached := h ⟨danger, scope, communication⟩
 
 def ImmediateMarriageDispensationByCanon1080 (m : MarriagePreparation) : Prop :=
   (m.marriageFullyPreparedForCelebration /\ m.delayRisksProbableGraveEvil /\
@@ -881,7 +971,8 @@ def MarriageStatusUpdateByCanon1123 (f : MarriageFollowupDiscipline) : Prop :=
 def MixedMarriageLicenseByCanon1125 (f : MarriageFollowupDiscipline) : Prop :=
   (f.onePartyCatholicAndOtherBaptizedNonCatholic /\ f.justAndReasonableCauseForMixedMarriagePermission) ->
     (f.localOrdinaryGrantsMixedMarriageLicense /\ f.catholicPartyPromisesAvoidFaithLossAndCatholicUpbringing /\
-      f.nonCatholicPartyInformedOfCatholicPromise /\ f.bothPartiesInstructedAboutEssentialProperties)
+      f.nonCatholicPartyInformedOfCatholicPromise /\
+      f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded)
 
 def MixedMarriagePermissionByCanon1124 (f : MarriageFollowupDiscipline) : Prop :=
   (f.twoBaptizedPersons /\ f.onePartyCatholicOrReceived /\ f.otherPartyNonFullCommunion) ->
@@ -897,7 +988,7 @@ def NoticeOfPromiseByCanon1125maini2 (f : MarriageFollowupDiscipline) : Prop :=
   f.nonCatholicPartyInformedOfCatholicPromise
 
 def InstructionByCanon1125maini3 (f : MarriageFollowupDiscipline) : Prop :=
-  f.bothPartiesInstructedAboutEssentialProperties
+  f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded
 
 def MixedPromiseProcedureByCanon1126 (f : MarriageFollowupDiscipline) : Prop :=
   f.conferenceSetsPromiseAndDeclarationMethod
@@ -968,9 +1059,13 @@ def PaulineInterrogationByCanon1144p1 (d : MarriageDissolutionDiscipline) : Prop
   d.interrogationDone -> (d.questionedAboutBaptism /\ d.questionedAboutPeacefulCohabitation)
 
 def PaulineInterrogationExceptionByCanon1144p2 (d : MarriageDissolutionDiscipline) : Prop :=
-  d.graveCauseForPreBaptismException ->
-    (d.ordinaryPermitsPreBaptismOrDispenses /\
-      d.processShowsInterrogationImpossibleOrUseless)
+  (d.interrogationDone ->
+    (d.interrogationAfterBaptism \/
+      (d.interrogationBeforeBaptism /\ d.graveCauseForPreBaptismException /\
+        d.ordinaryPermitsPreBaptismInterrogation))) /\
+    (d.ordinaryDispensesInterrogation ->
+      (d.graveCauseForPreBaptismException /\ d.processShowsInterrogationImpossibleOrUseless /\
+        (d.dispensationBeforeBaptism \/ d.dispensationAfterBaptism)))
 
 def PaulineInterrogationAuthorityByCanon1145p1 (d : MarriageDissolutionDiscipline) : Prop :=
   d.ordinaryOfConvertedPartyActs ->
@@ -1305,7 +1400,8 @@ theorem canon1125_mixed_marriage_license_has_cause_and_three_promissory_conditio
     (f : MarriageFollowupDiscipline) (h : MixedMarriageLicenseByCanon1125 f)
     (condition : f.onePartyCatholicAndOtherBaptizedNonCatholic /\ f.justAndReasonableCauseForMixedMarriagePermission) :
     f.localOrdinaryGrantsMixedMarriageLicense /\ f.catholicPartyPromisesAvoidFaithLossAndCatholicUpbringing /\
-      f.nonCatholicPartyInformedOfCatholicPromise /\ f.bothPartiesInstructedAboutEssentialProperties := h condition
+    f.nonCatholicPartyInformedOfCatholicPromise /\
+      f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded := h condition
 
 theorem canon1125main_mixed_marriage_license_requires_just_reasonable_cause
     (f : MarriageFollowupDiscipline) (h : MixedMarriageCauseByCanon1125main f)
@@ -1320,9 +1416,9 @@ theorem canon1125maini2_other_party_is_informed_of_catholic_promises
     (f : MarriageFollowupDiscipline) (h : NoticeOfPromiseByCanon1125maini2 f) :
     f.nonCatholicPartyInformedOfCatholicPromise := h
 
-theorem canon1125maini3_both_parties_are_instructed_about_essential_properties
+theorem canon1125maini3_both_parties_are_instructed_about_ends_and_essential_properties_not_to_be_excluded
     (f : MarriageFollowupDiscipline) (h : InstructionByCanon1125maini3 f) :
-    f.bothPartiesInstructedAboutEssentialProperties := h
+    f.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded := h
 
 theorem canon1126_conference_sets_method_and_proof_for_mixed_marriage_promises
     (f : MarriageFollowupDiscipline) (h : MixedPromiseProcedureByCanon1126 f) :

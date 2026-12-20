@@ -101,8 +101,7 @@ def ParticularChurchRouteByCanon266p1 (c : DiaconalStatusCase) : Prop :=
     (c.becomesCleric ∧ c.targetIncardinationEstablished)
 
 def ReligiousInstituteRouteByCanon266p2 (c : DiaconalStatusCase) : Prop :=
-  (c.receivedDiaconate ∧ c.perpetuallyProfessedReligious ∧
-    ¬ c.societyConstitutionsSpecifyDifferentRoute) →
+  (c.receivedDiaconate ∧ c.perpetuallyProfessedReligious) →
     (c.becomesCleric ∧ c.targetIncardinationEstablished)
 
 def SocietyRouteByCanon266p2 (c : DiaconalStatusCase) : Prop :=
@@ -123,10 +122,9 @@ theorem diaconate_route_establishes_clerical_status_and_attachment
 
 theorem perpetual_profession_route_confers_clerical_status
     (c : DiaconalStatusCase) (h : ReligiousInstituteRouteByCanon266p2 c)
-    (received : c.receivedDiaconate) (professed : c.perpetuallyProfessedReligious)
-    (noDifferentConstitutionRoute : ¬ c.societyConstitutionsSpecifyDifferentRoute) :
+    (received : c.receivedDiaconate) (professed : c.perpetuallyProfessedReligious) :
     c.becomesCleric ∧ c.targetIncardinationEstablished :=
-  h ⟨received, professed, noDifferentConstitutionRoute⟩
+  h ⟨received, professed⟩
 
 theorem definitive_society_incorporation_route_confers_attachment
     (c : DiaconalStatusCase) (h : SocietyRouteByCanon266p2 c)

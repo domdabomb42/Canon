@@ -36,6 +36,28 @@ class Book4InventoryRegressionTests(unittest.TestCase):
         self.assertFalse(structure["inventory_snapshot_verified"])
         self.assertEqual(len(self.by_id), len(self.rows))
 
+    def test_canon1174p2_rule_wrapper_is_not_counted_as_independent_proof(self):
+        row = self.by_id["CIC:1174:p2@archive-853b93dd0ad7"]
+        self.assertEqual(row["mathematical_formalization"], "complete")
+        self.assertIn("canon1174p2_other_faithful_are_invited_as_circumstances_permit",
+                      row["assumed_rule_theorem_declarations"])
+        self.assertNotIn("canon1174p2_other_faithful_are_invited_as_circumstances_permit",
+                         row["substantive_theorem_declarations"])
+        self.assertIn("canon1174p2_missing_invitation_blocks_faithful_participation",
+                      row["substantive_theorem_declarations"])
+
+    def test_canon1125_instruction_models_full_source_instruction_content(self):
+        row = self.by_id["CIC:1125:maini3@archive-853b93dd0ad7"]
+        self.assertIn("finibus et proprietatibus essentialibus matrimonii", row["latin_text"])
+        self.assertIn("a neutro contrahente excludendis", row["latin_text"])
+        self.assertIn(
+            "canon1125maini3_both_parties_are_instructed_about_ends_and_essential_properties_not_to_be_excluded",
+            row["proved_theorem_declarations"],
+        )
+        module = (ROOT / "CanonLaw/Stage4/Matrimony.lean").read_text(encoding="utf-8")
+        self.assertIn("bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded", module)
+        self.assertNotIn("bothPartiesInstructedAboutEssentialProperties : Prop", module)
+
     def test_archive_clause_spans_match_pinned_bytes(self):
         pages = {}
         for row in self.rows:

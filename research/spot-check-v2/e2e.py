@@ -67,51 +67,78 @@ def source_rows_for_mapping(mapping, stage4_rows):
     for ref in mapping.get("stage7_dependency_refs", []):
         if not isinstance(ref, dict):
             continue
-        expected = {ref.get("source_rule"), *ref.get("target_rules", [])} - {None}
-        canons = {ref.get("source_canon"), ref.get("target_canon")} - {None}
-        matched = []
-        context = []
-        for row in stage4_rows:
-            if int(row.get("canon", -1)) not in canons:
-                continue
-            names = set(row.get("lean_declarations", [])) | set(row.get("proved_theorem_declarations", []))
-            names |= {d.get("name") for d in row.get("declaration_locations", [])}
-            witness = row.get("source_witness") or row.get("source_provenance") or {}
-            context.append({"canon": row.get("canon"), "clause": row.get("clause"),
-                            "stable_id": row.get("stable_id"),
-                            "source_url": witness.get("source_url"),
-                            "source_clause_hash": witness.get("clause_text_sha256")})
-            if expected & names:
-                matched.append({"canon": row.get("canon"), "clause": row.get("clause"),
-                                "stable_id": row.get("stable_id"), "matched_declarations": sorted(expected & names),
-                                "source_witness": row.get("source_witness"),
-                                "source_provenance": row.get("source_provenance")})
+        checked = []
+        for link in ref.get("stage4_clause_links", []):
+            declaration = link.get("declaration", "")
+            short_name = declaration.rsplit(".", 1)[-1]
+            matches = []
+            for row in stage4_rows:
+                if (int(row.get("canon", -1)) != int(link.get("canon", -2))
+                        or row.get("clause") != link.get("clause")
+                        or row.get("stable_id") != link.get("stable_id")):
+                    continue
+                names = set(row.get("lean_declarations", []))
+                names.update(row.get("proved_theorem_declarations", []))
+                names.update(d.get("name") for d in row.get("declaration_locations", [])
+                             if isinstance(d, dict))
+                if short_name in names or declaration in names:
+                    witness = row.get("source_witness") or row.get("source_provenance") or {}
+                    witness_checks = {
+                        "source_url": bool(link.get("source_url")) and
+                            witness.get("source_url") == link.get("source_url"),
+                        "source_sha256": bool(link.get("source_sha256")) and
+                            witness.get("source_sha256") == link.get("source_sha256"),
+                        "source_clause_sha256": bool(link.get("source_clause_sha256")) and
+                            witness.get("clause_text_sha256") == link.get("source_clause_sha256"),
+                        "coordinate": (not link.get("coordinate") or
+                            witness.get("coordinate") == link.get("coordinate")),
+                    }
+                    matches.append({"canon": row.get("canon"), "clause": row.get("clause"),
+                                    "stable_id": row.get("stable_id"),
+                                    "matched_declaration": declaration,
+                                    "source_url": witness.get("source_url"),
+                                    "source_sha256": witness.get("source_sha256"),
+                                    "source_clause_sha256": witness.get("clause_text_sha256"),
+                                    "witness_checks": witness_checks,
+                                    "witness_identity_matches": all(witness_checks.values())})
+            checked.append({**link, "matched_stage4_rows": matches,
+                            "match_count": sum(x["witness_identity_matches"] for x in matches),
+                            "declaration_row_match_count": len(matches),
+                            "status": ("exact_unique_match" if len(matches) == 1 and
+                                matches[0]["witness_identity_matches"] else
+                                "unresolved_source_witness_mismatch" if len(matches) == 1 else
+                                "unresolved_exact_match")})
+        complete = bool(checked) and all(x["status"] == "exact_unique_match" for x in checked)
         output.append({"dependency_id": ref.get("dependency_id"),
-                       "source_canon": ref.get("source_canon"), "target_canon": ref.get("target_canon"),
-                       "expected_stage4_declarations": sorted(expected),
-                       "matched_stage4_source_rows": matched,
-                       "source_row_match_count": len(matched),
-                       "same_canon_source_context_rows": context,
-                       "source_link_scope": "exact declaration link" if matched else "same-canon context only; exact clause-to-dependency identity is not established"})
+                       "source_canon": ref.get("source_canon"),
+                       "target_canon": ref.get("target_canon"),
+                       "expected_stage4_links": checked,
+                       "exact_clause_row_match_count": sum(x["match_count"] for x in checked),
+                       "source_condition_links_complete": complete,
+                       "source_link_scope": "exact declaration, clause, stable ID, and witness hash checked"
+                         if complete else "exact clause-to-dependency identity is not established"})
     return output
 
 
-def stage5_gate_for(mapping, stage5_by_canon):
-    canons = set()
+def stage5_gate_for(mapping, stage5_by_stable_id):
+    stable_ids = set()
     for ref in mapping.get("stage7_dependency_refs", []):
         if isinstance(ref, dict):
-            canons |= {ref.get("source_canon"), ref.get("target_canon")}
-    canons.discard(None)
+            stable_ids.update(link.get("stable_id") for link in ref.get("stage4_clause_links", [])
+                              if link.get("stable_id"))
     records = []
-    for canon in sorted(canons):
-        row = stage5_by_canon.get(int(canon))
-        records.append({"canon": canon,
+    for stable_id in sorted(stable_ids):
+        row = stage5_by_stable_id.get(stable_id)
+        records.append({"stable_id": stable_id,
+                        "canon": row.get("canon") if row else None,
+                        "provision": row.get("provision") if row else None,
                         "stage5_record_present": row is not None,
                         "fully_integrated": bool(row and row.get("fully_integrated")),
                         "stage5_status": row.get("stage5_status") if row else None,
                         "unresolved_applicability": row.get("unresolved_applicability", []) if row else ["record_missing"]})
     open_gate = any(not r["fully_integrated"] for r in records) or not records
     return {"affected_canons": records, "applicability_gate_open": open_gate,
+            "exact_stable_id_matching": True,
             "external_or_canonical_facts_injected": False}
 
 
@@ -136,7 +163,22 @@ def identity_variable(mapping, premise_vars):
     return None, None
 
 
-def run_case(mapping, scenario_id, kind, deps, stage4_rows, stage5_by_canon):
+def execution_condition_variable(mapping, premise_vars):
+    declaration = mapping.get("declaration", "")
+    if "final_sentence_execution_expiry" in declaration:
+        target = "sentenceOrDecreeIsFinal"
+    elif "extra_judicial_execution_expiry" in declaration:
+        target = "penaltyImposedOrDeclaredExtraJudicially"
+    else:
+        return None
+    for atom in mapping.get("atoms", []):
+        variable = atom.get("variable")
+        if variable in premise_vars and target in atom.get("lean_expression", ""):
+            return variable
+    return None
+
+
+def run_case(mapping, scenario_id, kind, deps, stage4_rows, stage5_by_stable_id):
     premise_vars, values = choose_premises(mapping)
     specs = mapping["solver_variables"]
     rule = {"id": mapping["mapping_id"], "formula": mapping["formula"],
@@ -156,26 +198,29 @@ def run_case(mapping, scenario_id, kind, deps, stage4_rows, stage5_by_canon):
             kind = "no-source-premises-abstention"
             expected_behavior = "no supported premise input; retain both query possibilities"
         else:
+            execution_condition = execution_condition_variable(mapping, premise_vars)
             non_identity = [name for name in sorted(premise_vars)
                             if not any(a.get("variable") == name and " = " in a.get("lean_expression", "")
                                        and not a.get("lean_expression", "").strip().endswith("= true")
                                        and not a.get("lean_expression", "").strip().endswith("= false")
                                        for a in mapping.get("atoms", []))]
-            missing = (non_identity or sorted(premise_vars))[-1]
+            missing = execution_condition or (non_identity or sorted(premise_vars))[-1]
             values[missing] = False if specs.get(missing, {}).get("type") == "bool" else 0
             evidence = [evidence_row(name, value, scenario_id) for name, value in sorted(values.items())]
-            expected_behavior = "one premise is absent or false; the mapped conclusion must not be inferred as an unconditional fact"
+            expected_behavior = (
+                "the selected c.1363 finality/extra-judicial trigger is false; the limitation route must not be inferred"
+                if execution_condition else
+                "one premise is absent or false; the mapped conclusion must not be inferred as an unconditional fact"
+            )
     elif kind == "unknown-applicability":
         evidence = []
         expected_behavior = "no input facts; unknown premises remain unconstrained rather than becoming false"
     elif kind == "identity-or-event-mismatch":
         identity_var, identity_expression = identity_variable(mapping, premise_vars)
         if identity_var is None:
-            identity_var = sorted(premise_vars)[0] if premise_vars else None
-            identity_expression = None
-        if identity_var is None:
             kind = "identity-mismatch-not-represented"
-            expected_behavior = "the mapping has no explicit premise variable for a mismatch; no identity fact is invented"
+            values = {}
+            expected_behavior = "the mapping has no explicit identity premise; abstain without substituting an unrelated atom"
         else:
             values[identity_var] = False if specs.get(identity_var, {}).get("type") == "bool" else 0
             evidence = [evidence_row(name, value, scenario_id) for name, value in sorted(values.items())]
@@ -184,10 +229,40 @@ def run_case(mapping, scenario_id, kind, deps, stage4_rows, stage5_by_canon):
         raise ValueError(kind)
 
     scenario = {"id": scenario_id, "variables": specs, "evidence": evidence, "rules": [rule]}
-    result = engine.solve(scenario, mapping.get("solver_conclusion") or mapping["formula"])
+    query = mapping.get("solver_conclusion")
+    if query is None:
+        query = mapping["formula"]
+    result = engine.solve(scenario, query)
     links = dependency_links(mapping, deps)
-    premise_report = stage5_gate_for(mapping, stage5_by_canon)
+    premise_report = stage5_gate_for(mapping, stage5_by_stable_id)
     source_report = source_rows_for_mapping(mapping, stage4_rows)
+    observed_profile = result.get("query")
+    if kind == "positive-premises":
+        expected_reasoning = "conclusion_entailed_under_consistent_synthetic_premises"
+        reasoning_matches = (result.get("solver_status") == "sat"
+                             and observed_profile == {"satisfiable": "sat", "negation_satisfiable": "unsat"})
+    elif kind == "contradictory-premises-rejected":
+        expected_reasoning = "no_model_under_explicit_contradictory_synthetic_premises"
+        reasoning_matches = (result.get("solver_status") == "unsat"
+                             and observed_profile.get("satisfiable") == "unsat")
+    elif kind in ("negative-near-miss", "identity-or-event-mismatch"):
+        expected_reasoning = "countermodel_remains_when_a_required_synthetic_condition_fails"
+        reasoning_matches = observed_profile.get("negation_satisfiable") == "sat"
+    elif kind == "unknown-applicability":
+        expected_reasoning = "no_evidence_injected_and_no_legal_conclusion_emitted"
+        reasoning_matches = not evidence and result.get("active_evidence") == []
+    elif kind == "identity-mismatch-not-represented":
+        expected_reasoning = "identity_mismatch_abstained_without_unrelated_fact_substitution"
+        reasoning_matches = identity_var is None and not evidence
+    elif kind == "no-source-premises-abstention":
+        expected_reasoning = "no_premise_facts_available_and_no_legal_conclusion_emitted"
+        reasoning_matches = not evidence and result.get("active_evidence") == []
+    else:
+        expected_reasoning = "unclassified"
+        reasoning_matches = False
+    source_links_complete = bool(source_report) and all(
+        entry["source_condition_links_complete"] for entry in source_report
+    )
     return {"scenario_id": scenario_id, "kind": kind, "declaration": mapping["declaration"],
             "mapping_id": mapping["mapping_id"], "stage7_certificate": mapping.get("proof_correspondence"),
             "stage7_exact_endpoint_valid": mapping.get("declaration_inventory", {}).get("endpoint_validation", {}).get("valid"),
@@ -196,11 +271,14 @@ def run_case(mapping, scenario_id, kind, deps, stage4_rows, stage5_by_canon):
             "assumed_evidence_ids": [e["id"] for e in evidence],
             "identity_variable": identity_var, "identity_expression": identity_expression,
             "expected_behavior": expected_behavior,
+            "expected_reasoning_check": expected_reasoning,
+            "conditional_reasoning_outcome_matches_expected": reasoning_matches,
             "solver_result": result,
             "solver_query_outcome": result.get("query"),
             "all_scenario_facts_synthetic_or_missing": True,
             "legal_conclusion": None,
             "legal_conclusion_status": "withheld; Stage 5 applicability/law-in-force and independent canonical review remain incomplete",
+            "source_condition_links_complete": source_links_complete,
             "handoff_executed": (result.get("solver_status") in ("sat", "unsat") and
                                  mapping.get("proof_correspondence") == "lean_kernel_verified" and
                                  mapping.get("declaration_inventory", {}).get("endpoint_validation", {}).get("valid")),
@@ -211,15 +289,16 @@ def main():
     old = load("research/spot-check/end-to-end-results.json")
     stage7 = load("research/stage8/results/stage7-mappings.json")
     current = {m["declaration"]: m for m in stage7["mappings"]}
-    by_id = {m["mapping_id"]: m for m in stage7["mappings"]}
     registry = load("review/stage7/integration-registry.json")
     dependencies = {r["dependency_id"]: r for r in registry["dependencies"]}
     stage4_rows = current_stage4_rows()
     stage5_records = load("review/stage5/progress.json")["records"]
-    stage5_by_canon = {int(r["canon"]): next((p for p in r.get("provisions", [])
-                       if p.get("fully_integrated") or p.get("stage5_status") != "assessed_pending_integration"),
-                       r.get("provisions", [{}])[0] if r.get("provisions") else None)
-                       for r in stage5_records}
+    stage5_by_stable_id = {
+        provision["stable_id"]: {**provision, "canon": record["canon"]}
+        for record in stage5_records
+        for provision in record.get("provisions", [])
+        if provision.get("stable_id")
+    }
     legacy = []
     for row in old["records"]:
         declaration = row["theorems"][0]
@@ -227,60 +306,73 @@ def main():
         if mapping is None:
             raise SystemExit(f"old Stage 7 endpoint lacks current Stage 8 mapping: {declaration}")
         case = run_case(mapping, row["scenario_id"], row["scenario"], dependencies,
-                        stage4_rows, stage5_by_canon)
+                        stage4_rows, stage5_by_stable_id)
         legacy.append({**case, "baseline_scenario": row["scenario"],
                        "baseline_status": row["status"],
                        "sampled_stage7_dependency_id": row["sampled_stage7_dependency_id"],
                        "canons": row["canons"], "same_canon_baseline_stage4_rows": row.get("stage4_same_canon_sample_rows", []),
                        "same_canon_baseline_stage5_rows": row.get("stage5_same_canon_sample_rows", [])})
-    manifest = load("research/spot-check-v2/sample-manifest.json")
-    selected = manifest["stage7"]["random"] + manifest["stage7"]["high_risk"]
-    distinct, seen_deps = [], set()
-    for sample in selected:
-        mapping = by_id.get(sample["mapping_id"])
+    distinct = []
+    targeted_declarations = (
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
+        "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards",
+        "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route",
+    )
+    for declaration in targeted_declarations:
+        mapping = current.get(declaration)
         if not mapping:
-            continue
-        refs = [r.get("dependency_id") for r in mapping.get("stage7_dependency_refs", []) if isinstance(r, dict)]
-        if not refs:
-            continue
-        dep_id = refs[0]
-        if dep_id in seen_deps:
-            continue
-        seen_deps.add(dep_id)
+            raise SystemExit(f"targeted Stage 7 execution endpoint is unmapped: {declaration}")
+        refs = [r for r in mapping.get("stage7_dependency_refs", []) if isinstance(r, dict)]
+        if not refs or not any(r.get("stage4_clause_links") for r in refs):
+            raise SystemExit(f"targeted Stage 7 endpoint lacks exact Stage 4 clause links: {declaration}")
+        if not any(r.get("stage4_clause_links") and
+                   any(ref.get("dependency_id") == r.get("dependency_id")
+                       for ref in refs) for r in dependencies.values()):
+            raise SystemExit(f"targeted endpoint Stage 4 links lack a registry source: {declaration}")
         distinct.append(mapping)
-        if len(distinct) == 5:
-            break
-    if len(distinct) < 5:
-        raise SystemExit(f"need five distinct sampled Stage 7 dependency scenarios; got {len(distinct)}")
+    if len(distinct) != 5:
+        raise SystemExit(f"need five distinct source-linked Stage 7 endpoints; got {len(distinct)}")
     new = []
     kinds = ("positive-premises", "negative-near-miss", "unknown-applicability", "identity-or-event-mismatch")
     for ix, mapping in enumerate(distinct, 1):
         for kind in kinds:
             new.append(run_case(mapping, f"NEW-E2E-{ix}-{kind}", kind, dependencies,
-                                stage4_rows, stage5_by_canon))
+                                stage4_rows, stage5_by_stable_id))
     if len(legacy) != 20 or len(new) != 20:
         raise SystemExit(f"expected 20 old and 20 new E2E cases; got {len(legacy)} and {len(new)}")
     result = {
-        "schema_version": 1,
+        "schema_version": 2,
         "old_scenarios": {"planned": 20, "rerun": len(legacy),
                           "handoff_executed": sum(r["handoff_executed"] for r in legacy),
+                          "source_condition_links_complete": sum(r["source_condition_links_complete"] for r in legacy),
+                          "conditional_reasoning_checks_matched": sum(r["conditional_reasoning_outcome_matches_expected"] for r in legacy),
                           "records": legacy},
         "new_scenarios": {"planned": 20, "run": len(new),
+                          "selection_basis": "five distinct exact-source-linked theorem endpoints across execution-prescription, penal-procedure, and marriage-register bridges; four conditional input modes per endpoint",
                           "handoff_executed": sum(r["handoff_executed"] for r in new),
+                          "source_condition_links_complete": sum(r["source_condition_links_complete"] for r in new),
+                          "conditional_reasoning_checks_matched": sum(r["conditional_reasoning_outcome_matches_expected"] for r in new),
                           "records": new},
         "total_handoff_executed": sum(r["handoff_executed"] for r in legacy + new),
         "legal_conclusions": 0,
         "limitations": ["All scenario evidence is explicit synthetic assumptions or absent; it is not canonical fact.",
                         "Stage 5 applicability and law-in-force gates remain incomplete; no legal conclusion is emitted.",
                         "An unsatisfiable query means the queried abstract outcome cannot hold under those supplied assumptions; it does not mean the source law is false.",
-                        "The E2E run verifies source-linked endpoint handoff and abstract solver behavior, not external source transcription or legal interpretation."],
+                        "Source linkage is counted only when an explicit Stage 4 declaration, clause, stable ID, and witness hash all match; no canon-number-only match is treated as exact.",
+                        "The conditional reasoning profile checks abstract solver behavior against a declared fixture expectation; it does not certify external source transcription, legal interpretation, or law in force."],
     }
     path = HERE / "end-to-end-results.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"old_rerun": result["old_scenarios"]["rerun"],
                       "old_handoff_executed": result["old_scenarios"]["handoff_executed"],
+                      "old_source_condition_links_complete": result["old_scenarios"]["source_condition_links_complete"],
+                      "old_conditional_reasoning_checks_matched": result["old_scenarios"]["conditional_reasoning_checks_matched"],
                       "new_run": result["new_scenarios"]["run"],
                       "new_handoff_executed": result["new_scenarios"]["handoff_executed"],
+                      "new_source_condition_links_complete": result["new_scenarios"]["source_condition_links_complete"],
+                      "new_conditional_reasoning_checks_matched": result["new_scenarios"]["conditional_reasoning_checks_matched"],
                       "legal_conclusions": 0, "output": path.relative_to(ROOT).as_posix()}, indent=2))
 
 

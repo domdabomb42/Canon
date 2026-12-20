@@ -149,6 +149,9 @@ STAGE4_MODULES = {
 STAGE4_MODULES[1285] = "TemporalGoods"
 DECLARATION_MODULES = {(1268, "main"): "CanonLaw/Stage4/PrescriptionSubjects.lean"}
 SUBSTANTIVE_MODULE = "CanonLaw/Stage4/BookVSubstantive.lean"
+SOURCE_CONTEXT_ONLY = {
+    (1283, "main"): "The source phrase 'Antequam administratores suum munus ineant' is a heading introducing the numbered duties, not an independent operative provision."
+}
 
 
 def archive_substantive_name(number: int, clause_id: str) -> str:
@@ -305,9 +308,10 @@ def build() -> dict:
                 english_span = archive_span(canon, clause["english_text"], english_page, english_source, "english")
             archive_count += 1
             provision_id = f"CIC:{number}:{clause['id']}@archive-{page_source['sha256'][:12]}"
+            context_only_note = SOURCE_CONTEXT_ONLY.get((number, clause["id"]))
             base_declarations = DECLARATIONS.get((number, clause["id"]), [])
             substantive_name = archive_substantive_name(number, clause["id"])
-            mapped_declarations = base_declarations + [substantive_name]
+            mapped_declarations = [] if context_only_note else base_declarations + [substantive_name]
             module_path = (DECLARATION_MODULES.get((number, clause["id"]),
                            f"CanonLaw/Stage4/{STAGE4_MODULES[number]}.lean")
                            if base_declarations else f"CanonLaw/BookV/Canon{number}.lean")
@@ -329,7 +333,7 @@ def build() -> dict:
                     continue
                 declaration_locations.append({"name": name, "module": location, "kind": kind})
             supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
-            complete = bool(span and not missing and substantive_name in theorem_declarations)
+            complete = bool(not context_only_note and span and not missing and substantive_name in theorem_declarations)
             provision = {
                 "stable_id": provision_id,
                 "canon": number,
@@ -345,7 +349,8 @@ def build() -> dict:
                 "translation_source_status": "exact_local_witness_span_hash_verified" if english_span else "unavailable",
                 "source_transcription_status": "exact_local_witness_span_hash_verified",
                 "legislative_applicability": "not_certified",
-                "mathematical_formalization": "complete" if complete else "partial",
+                "mathematical_formalization": "context_only" if context_only_note else ("complete" if complete else "partial"),
+                "source_scope_status": "heading_context_only" if context_only_note else "operative_clause",
                 "independent_legal_interpretation": "not_approved",
                 "lean_module": module_path,
                 "supporting_lean_modules": supporting_modules,
@@ -353,7 +358,7 @@ def build() -> dict:
                 "declaration_locations": declaration_locations,
                 "proved_theorem_declarations": theorem_declarations,
                 "substantive_theorem_declarations": [substantive_name] if substantive_name in theorem_declarations else [],
-                "blocker": None if complete else ("Missing clause-specific substantive theorem or declaration mapping." if not missing else f"Missing declarations: {missing}"),
+                "blocker": context_only_note if context_only_note else (None if complete else ("Missing clause-specific substantive theorem or declaration mapping." if not missing else f"Missing declarations: {missing}")),
             }
             reconciled_clause = selected_by_id.get(clause["id"])
             if reconciled_clause is None:
@@ -491,6 +496,7 @@ def build() -> dict:
         "counts": {
             "complete_relative_to_local_witness": sum(p["mathematical_formalization"] == "complete" for p in provisions),
             "partial": sum(p["mathematical_formalization"] == "partial" for p in provisions),
+            "context_only": sum(p["mathematical_formalization"] == "context_only" for p in provisions),
             "unstarted": 0,
         },
         "blocked_by_interpretation": 0,
@@ -498,7 +504,7 @@ def build() -> dict:
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "book5-coverage.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    partial_ids = [p["stable_id"] for p in provisions if p["mathematical_formalization"] != "complete"]
+    partial_ids = [p["stable_id"] for p in provisions if p["mathematical_formalization"] == "partial"]
     blockers = {
         "scope": "Book V canons 1254-1310; archived and registered amendment witnesses tracked separately",
         "source_certification": "Pinned local bytes and exact clause spans hash-verified; transcription, completeness, and legal applicability still require qualified review.",

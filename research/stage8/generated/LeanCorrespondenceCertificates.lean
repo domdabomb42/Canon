@@ -409,11 +409,11 @@ theorem stage8_map_24fca0a5183bc13b
   unfold CanonLaw.Stage4.AcquiredRightsTransition.ProtectedByCanon4
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_fe57e1572fdd0f91
+theorem stage8_map_d67eeb4d9cefa62c
     (reading : CanonLaw.BookI.Canon4.Reading)
     (c : CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase)
-    (atom_995321baa44841b8 : Prop)
-    (h_atom_995321baa44841b8 : atom_995321baa44841b8 ↔ (match reading with
+    (atom_c9f8e739a3cdb79d : Prop)
+    (h_atom_c9f8e739a3cdb79d : atom_c9f8e739a3cdb79d ↔ (match reading with
 | CanonLaw.BookI.Canon4.Reading.independentRights =>
   CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase.acquiredRight c
     (CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase.title c)
@@ -425,7 +425,7 @@ theorem stage8_map_fe57e1572fdd0f91
       CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase.inUse c
         (CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase.title c)
         (CanonLaw.Stage4.AcquiredRightsTransition.TransitionTitleCase.transition c)))
-    : (@CanonLaw.Stage4.AcquiredRightsTransition.RightRoute reading c) ↔ (atom_995321baa44841b8) := by
+    : (@CanonLaw.Stage4.AcquiredRightsTransition.RightRoute reading c) ↔ (atom_c9f8e739a3cdb79d) := by
   unfold CanonLaw.Stage4.AcquiredRightsTransition.RightRoute
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -1087,14 +1087,14 @@ theorem stage8_map_f08f2e9f579d12bd
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_3 => (@CanonLaw.Stage4.ExpressInvalidity.nonexpress_law_has_neither_canon10_classification c ((fun stage8_h_1 => h_pre_0 (h_atom_5b69edc17cb0fef3.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_56d25e482180d0b6.mpr stage8_h_2)))) (h_atom_227657974ebdc25b.mp stage8_h_3))
 
-theorem stage8_map_66c18a95a619a2ab
+theorem stage8_map_cb8c37df6642a003
     (c : CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase)
     (years : Nat)
-    (atom_93d98c0173676dbc : Prop)
-    (h_atom_93d98c0173676dbc : atom_93d98c0173676dbc ↔ (match CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase.expressAgeCondition c with
+    (atom_2ff2d94e32241116 : Prop)
+    (h_atom_2ff2d94e32241116 : atom_2ff2d94e32241116 ↔ (match CanonLaw.Stage4.SubjectAndRepresentation.EcclesiasticalLawCase.expressAgeCondition c with
 | none => 7 ≤ years
 | some condition => condition years))
-    : (@CanonLaw.Stage4.SubjectAndRepresentation.Canon11AgeCondition c years) ↔ (atom_93d98c0173676dbc) := by
+    : (@CanonLaw.Stage4.SubjectAndRepresentation.Canon11AgeCondition c years) ↔ (atom_2ff2d94e32241116) := by
   unfold CanonLaw.Stage4.SubjectAndRepresentation.Canon11AgeCondition
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -2708,17 +2708,17 @@ theorem stage8_map_839ae5bff4d6277f
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.AdministrativeInterpretation.unexpressed_case_cannot_be_extended c ((fun stage8_h_1 => h_pre_0 (h_atom_929d7bfa4f3591cb.mpr stage8_h_1)))) (h_atom_3bf25c319eb2b359.mp stage8_h_2))
 
-theorem stage8_map_a4220ed11d8ab356
+theorem stage8_map_74f947b331c75418
     (reading : CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingScope)
     (c : CanonLaw.Stage4.AdministrativeWriting.WritingCase)
     (atom_2807acf2b7ca8bf3 : Prop)
     (h_atom_2807acf2b7ca8bf3 : atom_2807acf2b7ca8bf3 ↔ (CanonLaw.Stage4.AdministrativeWriting.WritingCase.commissariatForm c))
-    (atom_83f275502c17fbb3 : Prop)
-    (h_atom_83f275502c17fbb3 : atom_83f275502c17fbb3 ↔ (match reading with
+    (atom_bf3b6e56ea217243 : Prop)
+    (h_atom_bf3b6e56ea217243 : atom_bf3b6e56ea217243 ↔ (match reading with
 | CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingScope.everyCommissariatAct => True
 | CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingScope.externalForumCommissariatAct =>
   CanonLaw.Stage4.AdministrativeWriting.WritingCase.externalForum c))
-    : (@CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingApplies reading c) ↔ ((atom_2807acf2b7ca8bf3) ∧ (atom_83f275502c17fbb3)) := by
+    : (@CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingApplies reading c) ↔ ((atom_2807acf2b7ca8bf3) ∧ (atom_bf3b6e56ea217243)) := by
   unfold CanonLaw.Stage4.AdministrativeWriting.ExecutionWritingApplies
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -2888,15 +2888,15 @@ theorem stage8_map_5f88f95f21118ca2
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.ValidityConditionWording.noncanonical_particle_cannot_qualify c word ((h_atom_e6a68186e69c4f79.mp h_pre_0))) (h_atom_9b9c317fe9ea7a6a.mp stage8_h_1))
 
-theorem stage8_map_f90a2b78e239821c
+theorem stage8_map_a910d11dd4090ca6
     (stage8_param_0 : CanonLaw.Stage4.ValidityConditionWording.ConditionalParticle)
-    (atom_f402d9d5d762c369 : Prop)
-    (h_atom_f402d9d5d762c369 : atom_f402d9d5d762c369 ↔ (match stage8_param_0 with
+    (atom_6af7af88ac0cfcad : Prop)
+    (h_atom_6af7af88ac0cfcad : atom_6af7af88ac0cfcad ↔ (match stage8_param_0 with
 | CanonLaw.Stage4.ValidityConditionWording.ConditionalParticle.si => True
 | CanonLaw.Stage4.ValidityConditionWording.ConditionalParticle.nisi => True
 | CanonLaw.Stage4.ValidityConditionWording.ConditionalParticle.dummodo => True
 | CanonLaw.Stage4.ValidityConditionWording.ConditionalParticle.other word => False))
-    : (@CanonLaw.Stage4.ValidityConditionWording.permitsValidityDesignation stage8_param_0) ↔ (atom_f402d9d5d762c369) := by
+    : (@CanonLaw.Stage4.ValidityConditionWording.permitsValidityDesignation stage8_param_0) ↔ (atom_6af7af88ac0cfcad) := by
   unfold CanonLaw.Stage4.ValidityConditionWording.permitsValidityDesignation
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -3145,11 +3145,11 @@ theorem stage8_map_45a35b1f9bd747cf
   unfold CanonLaw.Stage4.AdministrativeExecution.Canon42MandateDutySatisfied
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_23912279e1efe8da
+theorem stage8_map_ecc34e0e273a20e8
     (reading : CanonLaw.Stage4.AdministrativeExecution.Canon42InvalidityReading)
     (c : CanonLaw.Stage4.AdministrativeExecution.MandatedExecutionCase)
-    (atom_423712a2efe6106d : Prop)
-    (h_atom_423712a2efe6106d : atom_423712a2efe6106d ↔ (match reading with
+    (atom_1a66d3ab9ca82996 : Prop)
+    (h_atom_1a66d3ab9ca82996 : atom_1a66d3ab9ca82996 ↔ (match reading with
 | CanonLaw.Stage4.AdministrativeExecution.Canon42InvalidityReading.bothFailures =>
   ¬CanonLaw.Stage4.AdministrativeExecution.MandatedExecutionCase.essentialLetterConditionsFulfilled c
         (CanonLaw.Stage4.AdministrativeExecution.ExecutionCase.execution
@@ -3176,7 +3176,7 @@ theorem stage8_map_23912279e1efe8da
         (CanonLaw.Stage4.AdministrativeActs.SingularAct.identity
           (CanonLaw.Stage4.AdministrativeExecution.ExecutionCase.administrativeAct
             (CanonLaw.Stage4.AdministrativeExecution.MandatedExecutionCase.executionCase c)))))
-    : (@CanonLaw.Stage4.AdministrativeExecution.InvalidExecutionByCanon42 reading c) ↔ (atom_423712a2efe6106d) := by
+    : (@CanonLaw.Stage4.AdministrativeExecution.InvalidExecutionByCanon42 reading c) ↔ (atom_1a66d3ab9ca82996) := by
   unfold CanonLaw.Stage4.AdministrativeExecution.InvalidExecutionByCanon42
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -4657,17 +4657,17 @@ theorem stage8_map_bc0a157e11716af7
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.AdministrativeActs.contrary_clause_blocks_canon61_effect_route c t ((h_atom_a5576b02e143a82e.mp h_pre_0))) (h_atom_6188fe10da73c61d.mp stage8_h_1))
 
-theorem stage8_map_caa8ddf9585e8ccc
+theorem stage8_map_31db8843cc717fef
     (c : CanonLaw.Stage4.AdministrativeActs.RescriptTimingCase)
     (t : CanonLaw.Ontology.Instant)
-    (atom_6d94cef3d5c5eff0 : Prop)
-    (h_atom_6d94cef3d5c5eff0 : atom_6d94cef3d5c5eff0 ↔ (match CanonLaw.Stage4.AdministrativeActs.RescriptTimingCase.executor c with
+    (atom_52c147943aa24d05 : Prop)
+    (h_atom_52c147943aa24d05 : atom_52c147943aa24d05 ↔ (match CanonLaw.Stage4.AdministrativeActs.RescriptTimingCase.executor c with
 | none => t = CanonLaw.Stage4.AdministrativeActs.RescriptTimingCase.letterGivenAt c
 | some val =>
   CanonLaw.Stage4.AdministrativeActs.SingularAct.executedAt
       (CanonLaw.Stage4.AdministrativeActs.RescriptTimingCase.rescript c) =
     some t))
-    : (@CanonLaw.Stage4.AdministrativeActs.Canon62EffectAt c t) ↔ (atom_6d94cef3d5c5eff0) := by
+    : (@CanonLaw.Stage4.AdministrativeActs.Canon62EffectAt c t) ↔ (atom_52c147943aa24d05) := by
   unfold CanonLaw.Stage4.AdministrativeActs.Canon62EffectAt
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -4944,14 +4944,14 @@ theorem stage8_map_e9902547f6277570
   intro h_pre_0
   exact (h_atom_0620836f500b58c3.mpr (@CanonLaw.Stage4.RescriptDenialHistory.own_ordinary_denial_must_be_mentioned_in_new_petition c ((h_atom_52a6360297f01ade.mp h_pre_0))))
 
-theorem stage8_map_12db18827db26b52
+theorem stage8_map_47535bad2938007e
     (stage8_param_0 : CanonLaw.Stage4.RescriptDenialHistory.LocalAuthorityRole)
-    (atom_2a9cc2e86bfbb0ad : Prop)
-    (h_atom_2a9cc2e86bfbb0ad : atom_2a9cc2e86bfbb0ad ↔ (match stage8_param_0 with
+    (atom_9b523b45b5b4bea9 : Prop)
+    (h_atom_9b523b45b5b4bea9 : atom_9b523b45b5b4bea9 ↔ (match stage8_param_0 with
 | CanonLaw.Stage4.RescriptDenialHistory.LocalAuthorityRole.vicarGeneral => True
 | CanonLaw.Stage4.RescriptDenialHistory.LocalAuthorityRole.episcopalVicar => True
 | x => False))
-    : (@CanonLaw.Stage4.RescriptDenialHistory.VicarRole stage8_param_0) ↔ (atom_2a9cc2e86bfbb0ad) := by
+    : (@CanonLaw.Stage4.RescriptDenialHistory.VicarRole stage8_param_0) ↔ (atom_9b523b45b5b4bea9) := by
   unfold CanonLaw.Stage4.RescriptDenialHistory.VicarRole
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -6150,10 +6150,10 @@ theorem stage8_map_8c3822418607c844
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.PrivilegeCessation.unaccepted_renunciation_does_not_end_privilege c ((fun stage8_h_1 => h_pre_0 (h_atom_a01933bea835a352.mpr stage8_h_1)))) (h_atom_911a657f2a783882.mp stage8_h_2))
 
-theorem stage8_map_b329ea478a05f924
+theorem stage8_map_5d3afacab4801367
     (c : CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase)
-    (atom_5230bea0a43257ad : Prop)
-    (h_atom_5230bea0a43257ad : atom_5230bea0a43257ad ↔ (match CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase.beneficiary c with
+    (atom_7b360290a8482fcc : Prop)
+    (h_atom_7b360290a8482fcc : atom_7b360290a8482fcc ↔ (match CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase.beneficiary c with
 | CanonLaw.Stage4.PrivilegeCessation.PrivilegeBeneficiary.individual p =>
   CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase.renouncer c = CanonLaw.Ontology.SubjectId.physical p ∧
     CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase.grantedOnlyToIndividual c
@@ -6162,7 +6162,7 @@ theorem stage8_map_b329ea478a05f924
     ¬CanonLaw.Stage4.PrivilegeCessation.PrivilegeCase.harmsChurchOrOthers c
 | CanonLaw.Stage4.PrivilegeCessation.PrivilegeBeneficiary.dignityOfPlace place => False
 | CanonLaw.Stage4.PrivilegeCessation.PrivilegeBeneficiary.dignityOfThing thing => False))
-    : (@CanonLaw.Stage4.PrivilegeCessation.MayRenounceUnderCanon80 c) ↔ (atom_5230bea0a43257ad) := by
+    : (@CanonLaw.Stage4.PrivilegeCessation.MayRenounceUnderCanon80 c) ↔ (atom_7b360290a8482fcc) := by
   unfold CanonLaw.Stage4.PrivilegeCessation.MayRenounceUnderCanon80
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -9990,10 +9990,10 @@ theorem stage8_map_be8cd9e84508cdd2
   unfold CanonLaw.Stage4.SubjectAndRepresentation.Canon118ActsInName
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_af0e8bab9c1afc00
+theorem stage8_map_d05d512b1d010b20
     (c : CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase)
-    (atom_03c73c8fcf581670 : Prop)
-    (h_atom_03c73c8fcf581670 : atom_03c73c8fcf581670 ↔ (match
+    (atom_f20e055f47c2dc5e : Prop)
+    (h_atom_f20e055f47c2dc5e : atom_f20e055f47c2dc5e ↔ (match
   CanonLaw.Stage4.JuridicPersons.Entity.publicity
     (CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase.entity c) with
 | CanonLaw.Stage4.JuridicPersons.Publicity.publicEntity =>
@@ -10014,7 +10014,7 @@ theorem stage8_map_af0e8bab9c1afc00
     (CanonLaw.Stage4.JuridicPersons.Entity.identity
       (CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase.entity c))
     (CanonLaw.Stage4.SubjectAndRepresentation.RepresentationCase.actor c)))
-    : (@CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c) ↔ (atom_03c73c8fcf581670) := by
+    : (@CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative c) ↔ (atom_f20e055f47c2dc5e) := by
   unfold CanonLaw.Stage4.SubjectAndRepresentation.Canon118Representative
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -10395,15 +10395,15 @@ theorem stage8_map_c74eb1259838d788
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (h_atom_83e63de2b4d8d76d.mpr (@CanonLaw.Stage4.CollegialVoting.two_equal_ballots_allow_chair_to_break_tie c ((h_atom_8860167813d5b52b.mp h_pre_0)) ((h_atom_96bcd46ed33cfa3f.mp h_pre_1)) ((h_atom_786ce8eb8cc31d99.mp h_pre_2)) ((h_atom_f02f8c88b1459171.mp h_pre_3))))
 
-theorem stage8_map_e82814bab525bea1
+theorem stage8_map_de74646e4ac3158c
     (c : CanonLaw.Stage4.CollegialAndJuridicActs.IndividuallyAffectedAct)
-    (atom_44a3fce09dd24f4a : Prop)
-    (h_atom_44a3fce09dd24f4a : atom_44a3fce09dd24f4a ↔ (match CanonLaw.Stage4.CollegialAndJuridicActs.IndividuallyAffectedAct.override c with
+    (atom_5f4507e0ccc7f764 : Prop)
+    (h_atom_5f4507e0ccc7f764 : atom_5f4507e0ccc7f764 ↔ (match CanonLaw.Stage4.CollegialAndJuridicActs.IndividuallyAffectedAct.override c with
 | none => CanonLaw.Stage4.CollegialAndJuridicActs.allAffectedApprove c
 | some source =>
   CanonLaw.Stage4.CollegialAndJuridicActs.IndividualApprovalOverride.approvesAct source
     (CanonLaw.Stage4.CollegialAndJuridicActs.IndividuallyAffectedAct.act c)))
-    : (@CanonLaw.Stage4.CollegialAndJuridicActs.Canon119IndividualApproval c) ↔ (atom_44a3fce09dd24f4a) := by
+    : (@CanonLaw.Stage4.CollegialAndJuridicActs.Canon119IndividualApproval c) ↔ (atom_5f4507e0ccc7f764) := by
   unfold CanonLaw.Stage4.CollegialAndJuridicActs.Canon119IndividualApproval
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -11118,10 +11118,10 @@ theorem stage8_map_6b3342d9d0964a00
   intro h_pre_0 h_pre_1
   exact (h_atom_f194ac1705d139d9.mpr (@CanonLaw.Stage4.CollegialAndJuridicActs.substantial_error_invalidates_under_canon126 c ((h_atom_497bfd1bb0f305ea.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (h_atom_0a710e4eb793acd2.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_8a86dbbb3da1ff67.mp stage8_h_2))))))
 
-theorem stage8_map_2d0d33399754c023
+theorem stage8_map_d017b0f8d09e67b5
     (c : CanonLaw.Stage4.RequiredConsultation.GroupConsultCase)
-    (atom_a33c703c29681c7b : Prop)
-    (h_atom_a33c703c29681c7b : atom_a33c703c29681c7b ↔ (match CanonLaw.Stage4.RequiredConsultation.GroupConsultCase.kind c with
+    (atom_f78bebc31d193be9 : Prop)
+    (h_atom_f78bebc31d193be9 : atom_f78bebc31d193be9 ↔ (match CanonLaw.Stage4.RequiredConsultation.GroupConsultCase.kind c with
 | CanonLaw.Stage4.RequiredConsultation.ConsultationKind.consent =>
   CanonLaw.Stage4.RequiredConsultation.ConvokedAccordingCanon166For127 c ∧
     CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority
@@ -11134,7 +11134,7 @@ theorem stage8_map_2d0d33399754c023
       p ∈ CanonLaw.Stage4.RequiredConsultation.GroupConsultCase.members c →
         CanonLaw.Stage4.RequiredConsultation.GroupConsultCase.askedCounsel c
           (CanonLaw.Ontology.Act.id (CanonLaw.Stage4.RequiredConsultation.GroupConsultCase.act c)) p))
-    : (@CanonLaw.Stage4.RequiredConsultation.GroupValidityConditionByCanon127p1 c) ↔ (atom_a33c703c29681c7b) := by
+    : (@CanonLaw.Stage4.RequiredConsultation.GroupValidityConditionByCanon127p1 c) ↔ (atom_f78bebc31d193be9) := by
   unfold CanonLaw.Stage4.RequiredConsultation.GroupValidityConditionByCanon127p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -11181,10 +11181,10 @@ theorem stage8_map_5d859408bad6fb05
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.RequiredConsultation.half_of_attendees_cannot_supply_group_consent c ((h_atom_a939279ce0b0c4b0.mp h_pre_0)) (((stage8_numeric_bridge_5d859408bad6_94c7333762c52944 c nat_term_17c5ed3a202fc9ea h_nat_term_17c5ed3a202fc9ea nat_term_58e3361e160d0aed h_nat_term_58e3361e160d0aed).mpr (h_pre_1)))) (h_atom_90a9ac8535d3356b.mp stage8_h_1))
 
-theorem stage8_map_8769d173a6944774
+theorem stage8_map_e36333ad65c0ab4d
     (c : CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase)
-    (atom_0a84c6a972a24f38 : Prop)
-    (h_atom_0a84c6a972a24f38 : atom_0a84c6a972a24f38 ↔ (match CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.kind c with
+    (atom_ac1f6d274106855b : Prop)
+    (h_atom_ac1f6d274106855b : atom_ac1f6d274106855b ↔ (match CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.kind c with
 | CanonLaw.Stage4.RequiredConsultation.ConsultationKind.consent =>
   ∀ (p : CanonLaw.Ontology.PhysicalPersonId),
     p ∈ CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.persons c →
@@ -11197,7 +11197,7 @@ theorem stage8_map_8769d173a6944774
     p ∈ CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.persons c →
       CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.heardCounsel c
         (CanonLaw.Ontology.Act.id (CanonLaw.Stage4.RequiredConsultation.IndividualConsultCase.act c)) p))
-    : (@CanonLaw.Stage4.RequiredConsultation.IndividualValidityConditionByCanon127p2 c) ↔ (atom_0a84c6a972a24f38) := by
+    : (@CanonLaw.Stage4.RequiredConsultation.IndividualValidityConditionByCanon127p2 c) ↔ (atom_ac1f6d274106855b) := by
   unfold CanonLaw.Stage4.RequiredConsultation.IndividualValidityConditionByCanon127p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -12553,14 +12553,14 @@ theorem stage8_map_d356a26585bc8108
   intro h_pre_0 h_pre_1 h_pre_2
   exact (h_atom_4fb33f7828ab1161.mpr (@CanonLaw.Stage4.Governance.revoked_earlier_mandate_yields_to_later a b t (((stage8_numeric_bridge_d356a26585bc_6d62bbcc97fd9da9 a b t nat_term_2cbd7df127aa4dc5 h_nat_term_2cbd7df127aa4dc5 nat_term_6eedb4bd199f98cd h_nat_term_6eedb4bd199f98cd).mpr (h_pre_0))) ((fun stage8_h_1 => h_pre_1 (h_atom_9b819973abbd928f.mpr stage8_h_1))) ((h_atom_c0f00ad8b6b928ed.mp h_pre_2))))
 
-theorem stage8_map_30aaa54507347254
+theorem stage8_map_7f173fb82ef2cc06
     (g : CanonLaw.Stage4.Governance.SuccessiveGrant)
     (t : CanonLaw.Ontology.Instant)
-    (atom_403211ce4db1b52d : Prop)
-    (h_atom_403211ce4db1b52d : atom_403211ce4db1b52d ↔ (match CanonLaw.Stage4.Governance.SuccessiveGrant.revokedOn g with
+    (atom_7618ea292ba7e003 : Prop)
+    (h_atom_7618ea292ba7e003 : atom_7618ea292ba7e003 ↔ (match CanonLaw.Stage4.Governance.SuccessiveGrant.revokedOn g with
 | none => True
 | some r => CanonLaw.Ontology.Instant.tick t < CanonLaw.Ontology.Instant.tick r))
-    : (@CanonLaw.Stage4.Governance.unrevokedAt g t) ↔ (atom_403211ce4db1b52d) := by
+    : (@CanonLaw.Stage4.Governance.unrevokedAt g t) ↔ (atom_7618ea292ba7e003) := by
   unfold CanonLaw.Stage4.Governance.unrevokedAt
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -12842,10 +12842,10 @@ theorem stage8_map_d805fa0aad915322
   unfold CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeRightByCanon145p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_f9264099944e6e61
+theorem stage8_map_4d9a3479d1712e5c
     (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase)
-    (atom_3978762a54a61c83 : Prop)
-    (h_atom_3978762a54a61c83 : atom_3978762a54a61c83 ↔ (match CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase.source c with
+    (atom_c1ad2d3fb4ac6558 : Prop)
+    (h_atom_c1ad2d3fb4ac6558 : atom_c1ad2d3fb4ac6558 ↔ (match CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase.source c with
 | CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormSource.constitutingLaw law =>
   CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase.lawConstitutes c law
     (CanonLaw.Stage4.Offices.OfficeDefinition.identity
@@ -12858,7 +12858,7 @@ theorem stage8_map_f9264099944e6e61
         (CanonLaw.Stage4.Offices.OfficeDefinition.identity
           (CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase.office c)) ∧
       CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase.competentDecreeIssuer c decree))
-    : (@CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2 c) ↔ (atom_3978762a54a61c83) := by
+    : (@CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2 c) ↔ (atom_c1ad2d3fb4ac6558) := by
   unfold CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -13635,11 +13635,11 @@ theorem stage8_map_045ca40cc092e50f
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.PresentationAndElectionTime.wrong_installer_blocks_canon158_presentation c ((fun stage8_h_1 => h_pre_0 (h_atom_e7230ac7c5dcd48c.mpr stage8_h_1)))) (h_atom_c2a7b047d3d35a04.mp stage8_h_2))
 
-theorem stage8_map_e6a1a20091433bae
+theorem stage8_map_5524135cdc404cde
     (c : CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase)
     (stage8_param_1 : CanonLaw.Stage4.GroupPresentationAftermath.ReferenceScope)
-    (atom_c87228c301e1a41b : Prop)
-    (h_atom_c87228c301e1a41b : atom_c87228c301e1a41b ↔ (match stage8_param_1 with
+    (atom_f62eee9729968162 : Prop)
+    (h_atom_f62eee9729968162 : atom_f62eee9729968162 ↔ (match stage8_param_1 with
 | CanonLaw.Stage4.GroupPresentationAftermath.ReferenceScope.designationProcedure =>
   CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.requirements
     (CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation.route
@@ -13657,7 +13657,7 @@ theorem stage8_map_e6a1a20091433bae
       (¬CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionCase.confirmationRequired
             (CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase.accepted c) →
         CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase.confirmation c = none)))
-    : (@CanonLaw.Stage4.GroupPresentationAftermath.ScopeObligation c stage8_param_1) ↔ (atom_c87228c301e1a41b) := by
+    : (@CanonLaw.Stage4.GroupPresentationAftermath.ScopeObligation c stage8_param_1) ↔ (atom_f62eee9729968162) := by
   unfold CanonLaw.Stage4.GroupPresentationAftermath.ScopeObligation
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -13681,10 +13681,10 @@ theorem stage8_map_a4fed80b915bd20f
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_5a7c515d383b7765.mpr (@CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_without_confirmation_gives_office c ((h_atom_f832598c844a4f83.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_f4c1062b29b592f6.mpr stage8_h_1)))).1)) ((h_atom_a1d2c4aef178818f.mpr (@CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_without_confirmation_gives_office c ((h_atom_f832598c844a4f83.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_f4c1062b29b592f6.mpr stage8_h_1)))).2)))
 
-theorem stage8_map_a6467c138fa5cc55
+theorem stage8_map_984b999d609bd212
     (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase)
-    (atom_ff5a9e4cc7583640 : Prop)
-    (h_atom_ff5a9e4cc7583640 : atom_ff5a9e4cc7583640 ↔ (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule.select
+    (atom_919e9f2eda25c1f1 : Prop)
+    (h_atom_919e9f2eda25c1f1 : atom_919e9f2eda25c1f1 ↔ (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule.select
     (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase.rule c)
     (List.map
       (fun choice =>
@@ -13695,15 +13695,15 @@ theorem stage8_map_a6467c138fa5cc55
     (CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase.candidate
       (CanonLaw.Stage4.GroupPresentationElection.GroupElectionContext.presentation
         (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase.toGroupElectionContext c)))))
-    : (@CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule c) ↔ (atom_ff5a9e4cc7583640) := by
+    : (@CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule c) ↔ (atom_919e9f2eda25c1f1) := by
   unfold CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_59b229fad5735eeb
+theorem stage8_map_d7dac58316713ebd
     (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase)
     (other : CanonLaw.Ontology.PhysicalPersonId)
-    (atom_8c1ef1378d081bdc : Prop)
-    (h_atom_8c1ef1378d081bdc : atom_8c1ef1378d081bdc ↔ (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule.select
+    (atom_c8179c1158e68e38 : Prop)
+    (h_atom_c8179c1158e68e38 : atom_c8179c1158e68e38 ↔ (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule.select
     (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase.rule c)
     (List.map
       (fun choice =>
@@ -13718,9 +13718,9 @@ theorem stage8_map_59b229fad5735eeb
       (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase.toGroupElectionContext c))))
     (atom_80c7de2242f6781d : Prop)
     (h_atom_80c7de2242f6781d : atom_80c7de2242f6781d ↔ (CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeSelectionRequirements c))
-    : ((atom_8c1ef1378d081bdc) → ((atom_8a3f4cc708b110ad) → ((atom_80c7de2242f6781d) → (False)))) := by
+    : ((atom_c8179c1158e68e38) → ((atom_8a3f4cc708b110ad) → ((atom_80c7de2242f6781d) → (False)))) := by
   intro h_pre_0 h_pre_1 h_pre_2
-  exact (@CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented c other ((h_atom_8c1ef1378d081bdc.mp h_pre_0)) ((h_atom_8a3f4cc708b110ad.mp h_pre_1)) ((h_atom_80c7de2242f6781d.mp h_pre_2)))
+  exact (@CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented c other ((h_atom_c8179c1158e68e38.mp h_pre_0)) ((h_atom_8a3f4cc708b110ad.mp h_pre_1)) ((h_atom_80c7de2242f6781d.mp h_pre_2)))
 
 theorem stage8_map_519c854781aaaa1b
     (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase)
@@ -16789,10 +16789,10 @@ theorem stage8_map_9ec14fbcf399dca7
   intro h_pre_0
   exact (h_atom_37efe46739f7c407.mpr (@CanonLaw.Stage4.OfficeNoticeAndEmeritus.age_related_office_loss_allows_emeritus_title c ((h_atom_02100c0a60a21fab.mp h_pre_0))))
 
-theorem stage8_map_785a795540cf2e93
+theorem stage8_map_b0c45871e2c6eaff
     (c : CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase)
-    (atom_db986dd4750092cd : Prop)
-    (h_atom_db986dd4750092cd : atom_db986dd4750092cd ↔ (match CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase.reason c with
+    (atom_8b57b5af06c3da54 : Prop)
+    (h_atom_8b57b5af06c3da54 : atom_8b57b5af06c3da54 ↔ (match CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase.reason c with
 | CanonLaw.Stage4.OfficeNoticeAndEmeritus.ExpiryReason.term =>
   ∃ endTime,
     CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase.termEnd c = some endTime ∧
@@ -16808,7 +16808,7 @@ theorem stage8_map_785a795540cf2e93
         threshold ≤ years ∧
           CanonLaw.Stage4.Pilot97.Case.instant (CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase.ageCase c) =
             CanonLaw.Ontology.Event.occurredAt (CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase.noticeEvent c)))
-    : (@CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon186ExpiryGround c) ↔ (atom_db986dd4750092cd) := by
+    : (@CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon186ExpiryGround c) ↔ (atom_8b57b5af06c3da54) := by
   unfold CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon186ExpiryGround
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -16938,7 +16938,7 @@ theorem stage8_map_2bf4a1160e4cce71
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (fun stage8_h_5 => (@CanonLaw.Stage4.SimpleOfficeNorms.grave_fear_alone_does_not_trigger_canon188 c ((fun stage8_h_1 => h_pre_0 (h_atom_350f36cecf31e076.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_f4fc93b0c84400a1.mpr stage8_h_2))) ((fun stage8_h_3 => h_pre_2 (h_atom_d5c750a899d33bac.mpr stage8_h_3))) ((fun stage8_h_4 => h_pre_3 (h_atom_64d4a225fcdcd099.mpr stage8_h_4)))) (h_atom_59e2bf95e0b14710.mp stage8_h_5))
 
-theorem stage8_map_4f09bf03a86d5ec7
+theorem stage8_map_02d98ab431c068fa
     (c : CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure)
     (atom_49bca6eaa948e6d2 : Prop)
     (h_atom_49bca6eaa948e6d2 : atom_49bca6eaa948e6d2 ↔ (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.competentForProvision c
@@ -16948,8 +16948,8 @@ theorem stage8_map_4f09bf03a86d5ec7
     (h_atom_6b4ae9fc27db3600 : atom_6b4ae9fc27db3600 ↔ (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.addressedTo c
   (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.resignationAct c)
   (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.provisionAuthority c)))
-    (atom_507217b16ef2b6db : Prop)
-    (h_atom_507217b16ef2b6db : atom_507217b16ef2b6db ↔ (match CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.form c with
+    (atom_3582857783a35aac : Prop)
+    (h_atom_3582857783a35aac : atom_3582857783a35aac ↔ (match CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.form c with
 | CanonLaw.Stage4.OfficeResignationProcedure.ResignationForm.writing =>
   CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.written c
     (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.resignationAct c)
@@ -16959,7 +16959,7 @@ theorem stage8_map_4f09bf03a86d5ec7
       witness ∈ CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.witnesses c →
         CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.witnessesHeard c witness
           (CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure.resignationAct c)))
-    : (@CanonLaw.Stage4.OfficeResignationProcedure.FormValidByCanon189p1 c) ↔ ((atom_49bca6eaa948e6d2) ∧ ((atom_6b4ae9fc27db3600) ∧ (atom_507217b16ef2b6db))) := by
+    : (@CanonLaw.Stage4.OfficeResignationProcedure.FormValidByCanon189p1 c) ↔ ((atom_49bca6eaa948e6d2) ∧ ((atom_6b4ae9fc27db3600) ∧ (atom_3582857783a35aac))) := by
   unfold CanonLaw.Stage4.OfficeResignationProcedure.FormValidByCanon189p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -17609,11 +17609,11 @@ theorem stage8_map_6f0983e214e537e9
   intro h_pre_0 h_pre_1
   exact (h_atom_e68a42a06b4e8740.mpr (@CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_removal_notice_meets_canon193p4 c ((h_atom_fe8f2196c931847d.mp h_pre_0)) ((h_atom_429fe2483929383f.mp h_pre_1))))
 
-theorem stage8_map_163c7786c4b9ff79
+theorem stage8_map_2f44286240a272e6
     (c : CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase)
     (stage8_param_1 : CanonLaw.Stage4.SimpleOfficeNorms.RemovalRoute)
-    (atom_eadb8d46e1547168 : Prop)
-    (h_atom_eadb8d46e1547168 : atom_eadb8d46e1547168 ↔ (match stage8_param_1 with
+    (atom_d8edbdd3cb09534b : Prop)
+    (h_atom_d8edbdd3cb09534b : atom_d8edbdd3cb09534b ↔ (match stage8_param_1 with
 | CanonLaw.Stage4.SimpleOfficeNorms.RemovalRoute.clericalLoss =>
   ∃ earlier lossTime,
     CanonLaw.Ontology.Instant.tick earlier < CanonLaw.Ontology.Instant.tick lossTime ∧
@@ -17645,7 +17645,7 @@ theorem stage8_map_163c7786c4b9ff79
             eventTime ∧
           CanonLaw.Ontology.Instant.tick eventTime ≤
             CanonLaw.Ontology.Instant.tick (CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase.assessmentTime c)))
-    : (@CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround c stage8_param_1) ↔ (atom_eadb8d46e1547168) := by
+    : (@CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround c stage8_param_1) ↔ (atom_d8edbdd3cb09534b) := by
   unfold CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -18533,19 +18533,19 @@ theorem stage8_map_b901857db0b37dc5
   intro h_pre_0 h_pre_1 h_pre_2
   exact (And.intro ((h_atom_a8a9999c8b14bc85.mpr (@CanonLaw.Stage4.TimeComputation.continuous_can_run_when_useful_stops c f t ((h_atom_239531925163910b.mp h_pre_0)) ((h_atom_ee02e393b0aba1b0.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_865df89d28b66709.mpr stage8_h_1)))).1)) ((fun stage8_h_2 => (@CanonLaw.Stage4.TimeComputation.continuous_can_run_when_useful_stops c f t ((h_atom_239531925163910b.mp h_pre_0)) ((h_atom_ee02e393b0aba1b0.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_865df89d28b66709.mpr stage8_h_1)))).2 (h_atom_50d196c46a87d3c3.mp stage8_h_2))))
 
-theorem stage8_map_1ffa9f9e5126d52d
+theorem stage8_map_ecf2c35af7766146
     (c : CanonLaw.Stage4.TimeComputation.Context)
     (f : CanonLaw.Stage4.TimeComputation.ExerciseFacts)
     (t : CanonLaw.Ontology.Instant)
-    (atom_5aef040318dd5366 : Prop)
-    (h_atom_5aef040318dd5366 : atom_5aef040318dd5366 ↔ (match CanonLaw.Stage4.TimeComputation.Context.mode c with
+    (atom_d094915edab297af : Prop)
+    (h_atom_d094915edab297af : atom_d094915edab297af ↔ (match CanonLaw.Stage4.TimeComputation.Context.mode c with
 | CanonLaw.Stage4.TimeComputation.Mode.continuous => True
 | CanonLaw.Stage4.TimeComputation.Mode.useful =>
   CanonLaw.Stage4.TimeComputation.ExerciseFacts.aware f (CanonLaw.Stage4.TimeComputation.Context.rightHolder c)
       (CanonLaw.Stage4.TimeComputation.Context.right c) (CanonLaw.Stage4.TimeComputation.Context.action c) t ∧
     CanonLaw.Stage4.TimeComputation.ExerciseFacts.able f (CanonLaw.Stage4.TimeComputation.Context.rightHolder c)
       (CanonLaw.Stage4.TimeComputation.Context.right c) (CanonLaw.Stage4.TimeComputation.Context.action c) t))
-    : (@CanonLaw.Stage4.TimeComputation.runsAt c f t) ↔ (atom_5aef040318dd5366) := by
+    : (@CanonLaw.Stage4.TimeComputation.runsAt c f t) ↔ (atom_d094915edab297af) := by
   unfold CanonLaw.Stage4.TimeComputation.runsAt
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -21037,17 +21037,35 @@ theorem stage8_map_53d667432c5a31be
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_683f9c07f0a50fc9.mpr (@CanonLaw.Stage4.SeminaryFormation.existing_minor_seminary_is_preserved_and_fostered c ((h_atom_a6e878c907911253.mp h_pre_0)) ((h_atom_634371a1ce8aafda.mp h_pre_1))).1)) ((h_atom_e9a500595b044294.mpr (@CanonLaw.Stage4.SeminaryFormation.existing_minor_seminary_is_preserved_and_fostered c ((h_atom_a6e878c907911253.mp h_pre_0)) ((h_atom_634371a1ce8aafda.mp h_pre_1))).2)))
 
-theorem stage8_map_5540c40113441692
+theorem stage8_map_5b2e4ba3c7893ca3
     (c : CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase)
     (atom_a7918b387128b761 : Prop)
     (h_atom_a7918b387128b761 : atom_a7918b387128b761 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.youngManDisposedToPriesthood c))
     (atom_980140d5f96e3526 : Prop)
     (h_atom_980140d5f96e3526 : atom_980140d5f96e3526 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.circumstanceIndicatesException c))
+    (atom_fbc3d21d7abc30f0 : Prop)
+    (h_atom_fbc3d21d7abc30f0 : atom_fbc3d21d7abc30f0 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.humanitiesAndScienceInstruction c))
     (atom_b0c8bbddd1bc9169 : Prop)
     (h_atom_b0c8bbddd1bc9169 : atom_b0c8bbddd1bc9169 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.localYouthPreparedForHigherStudies c))
-    : (@CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesByCanon234p2 c) ↔ (((atom_a7918b387128b761) ∧ (¬ (atom_980140d5f96e3526))) → (atom_b0c8bbddd1bc9169)) := by
+    : (@CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesByCanon234p2 c) ↔ (((atom_a7918b387128b761) ∧ (¬ (atom_980140d5f96e3526))) → ((atom_fbc3d21d7abc30f0) ∧ (atom_b0c8bbddd1bc9169))) := by
   unfold CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesByCanon234p2
   simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_b3f7a313affb3680
+    (c : CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase)
+    (atom_28cc0bf979cc3fa5 : Prop)
+    (h_atom_28cc0bf979cc3fa5 : atom_28cc0bf979cc3fa5 ↔ (CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesByCanon234p2 c))
+    (atom_a7918b387128b761 : Prop)
+    (h_atom_a7918b387128b761 : atom_a7918b387128b761 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.youngManDisposedToPriesthood c))
+    (atom_980140d5f96e3526 : Prop)
+    (h_atom_980140d5f96e3526 : atom_980140d5f96e3526 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.circumstanceIndicatesException c))
+    (atom_fbc3d21d7abc30f0 : Prop)
+    (h_atom_fbc3d21d7abc30f0 : atom_fbc3d21d7abc30f0 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.humanitiesAndScienceInstruction c))
+    (atom_b0c8bbddd1bc9169 : Prop)
+    (h_atom_b0c8bbddd1bc9169 : atom_b0c8bbddd1bc9169 ↔ (CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase.localYouthPreparedForHigherStudies c))
+    : ((atom_28cc0bf979cc3fa5) → ((atom_a7918b387128b761) → ((¬ (atom_980140d5f96e3526)) → ((atom_fbc3d21d7abc30f0) ∧ (atom_b0c8bbddd1bc9169))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (And.intro ((h_atom_fbc3d21d7abc30f0.mpr (@CanonLaw.Stage4.SeminaryFormation.canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies c ((h_atom_28cc0bf979cc3fa5.mp h_pre_0)) ((h_atom_a7918b387128b761.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_980140d5f96e3526.mpr stage8_h_1)))).1)) ((h_atom_b0c8bbddd1bc9169.mpr (@CanonLaw.Stage4.SeminaryFormation.canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies c ((h_atom_28cc0bf979cc3fa5.mp h_pre_0)) ((h_atom_a7918b387128b761.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_980140d5f96e3526.mpr stage8_h_1)))).2)))
 
 theorem stage8_map_45f193061e8c5ee0
     (c : CanonLaw.Stage4.SeminaryFormation.MinorSeminaryCase)
@@ -21513,17 +21531,19 @@ theorem stage8_map_2af1b0e55e94cc45
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_f3cf35a7c6da4531.mpr (@CanonLaw.Stage4.SeminaryFormation.seminary_admission_requires_baptism_confirmation_and_program_documents c ((h_atom_022ebe8970ef9217.mp h_pre_0)) ((h_atom_412393bb2bc70c40.mp h_pre_1))).1)) ((h_atom_f3cf651420f20fef.mpr (@CanonLaw.Stage4.SeminaryFormation.seminary_admission_requires_baptism_confirmation_and_program_documents c ((h_atom_022ebe8970ef9217.mp h_pre_0)) ((h_atom_412393bb2bc70c40.mp h_pre_1))).2)))
 
-theorem stage8_map_82847b06197e2dbd
+theorem stage8_map_dbb4f22aab4d0a29
     (c : CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase)
     (atom_6638b3f9f26ca878 : Prop)
     (h_atom_6638b3f9f26ca878 : atom_6638b3f9f26ca878 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.previouslyDismissedFromSeminaryOrInstitute c))
     (atom_4c19e68de885e767 : Prop)
     (h_atom_4c19e68de885e767 : atom_4c19e68de885e767 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.priorSuperiorTestimony c))
-    : (@CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyByCanon241p3 c) ↔ ((atom_6638b3f9f26ca878) → (atom_4c19e68de885e767)) := by
+    (atom_1e594e50e5ec2983 : Prop)
+    (h_atom_1e594e50e5ec2983 : atom_1e594e50e5ec2983 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.priorSuperiorTestimonyAddressesDismissalOrDepartureCause c))
+    : (@CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyByCanon241p3 c) ↔ ((atom_6638b3f9f26ca878) → ((atom_4c19e68de885e767) ∧ (atom_1e594e50e5ec2983))) := by
   unfold CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyByCanon241p3
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_fe23cd04c6899a0c
+theorem stage8_map_83187660f84bb135
     (c : CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase)
     (atom_d5a3adef1b9333a6 : Prop)
     (h_atom_d5a3adef1b9333a6 : atom_d5a3adef1b9333a6 ↔ (CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyByCanon241p3 c))
@@ -21531,9 +21551,11 @@ theorem stage8_map_fe23cd04c6899a0c
     (h_atom_6638b3f9f26ca878 : atom_6638b3f9f26ca878 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.previouslyDismissedFromSeminaryOrInstitute c))
     (atom_4c19e68de885e767 : Prop)
     (h_atom_4c19e68de885e767 : atom_4c19e68de885e767 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.priorSuperiorTestimony c))
-    : ((atom_d5a3adef1b9333a6) → ((atom_6638b3f9f26ca878) → (atom_4c19e68de885e767))) := by
+    (atom_1e594e50e5ec2983 : Prop)
+    (h_atom_1e594e50e5ec2983 : atom_1e594e50e5ec2983 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionCase.priorSuperiorTestimonyAddressesDismissalOrDepartureCause c))
+    : ((atom_d5a3adef1b9333a6) → ((atom_6638b3f9f26ca878) → ((atom_4c19e68de885e767) ∧ (atom_1e594e50e5ec2983)))) := by
   intro h_pre_0 h_pre_1
-  exact (h_atom_4c19e68de885e767.mpr (@CanonLaw.Stage4.SeminaryFormation.prior_dismissal_requires_superior_testimony c ((h_atom_d5a3adef1b9333a6.mp h_pre_0)) ((h_atom_6638b3f9f26ca878.mp h_pre_1))))
+  exact (And.intro ((h_atom_4c19e68de885e767.mpr (@CanonLaw.Stage4.SeminaryFormation.prior_dismissal_requires_superior_testimony c ((h_atom_d5a3adef1b9333a6.mp h_pre_0)) ((h_atom_6638b3f9f26ca878.mp h_pre_1))).1)) ((h_atom_1e594e50e5ec2983.mpr (@CanonLaw.Stage4.SeminaryFormation.prior_dismissal_requires_superior_testimony c ((h_atom_d5a3adef1b9333a6.mp h_pre_0)) ((h_atom_6638b3f9f26ca878.mp h_pre_1))).2)))
 
 theorem stage8_map_94c36c535c387488
     (c : CanonLaw.Stage4.SeminaryFormation.FormationProgramCase)
@@ -22292,29 +22314,35 @@ theorem stage8_map_1c8ad7d431b062a9
   intro h_pre_0 h_pre_1
   exact (h_atom_6b18ff281759f388.mpr (@CanonLaw.Stage4.SeminaryFormation.bishop_or_involved_bishops_govern_seminary c ((h_atom_0b7695e9d9392759.mp h_pre_0)) ((h_atom_89db7e56e928c0e7.mp h_pre_1))))
 
-theorem stage8_map_0b1b3fbe00007f21
+theorem stage8_map_e572ea0a0fea6dd2
     (c : CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance)
+    (atom_89db7e56e928c0e7 : Prop)
+    (h_atom_89db7e56e928c0e7 : atom_89db7e56e928c0e7 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.diocesanBishopOrBishops c))
     (atom_bce6bd89e7896725 : Prop)
     (h_atom_bce6bd89e7896725 : atom_bce6bd89e7896725 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.visitsFrequently c))
     (atom_9bf4b0ffd61dcf44 : Prop)
     (h_atom_9bf4b0ffd61dcf44 : atom_9bf4b0ffd61dcf44 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.monitorsFormationAndTeaching c))
     (atom_380d960790bf16c0 : Prop)
     (h_atom_380d960790bf16c0 : atom_380d960790bf16c0 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.informedOfStudentProgress c))
-    : (@CanonLaw.Stage4.SeminaryFormation.EpiscopalVisitByCanon259p2 c) ↔ ((atom_bce6bd89e7896725) ∧ ((atom_9bf4b0ffd61dcf44) ∧ (atom_380d960790bf16c0))) := by
+    : (@CanonLaw.Stage4.SeminaryFormation.EpiscopalVisitByCanon259p2 c) ↔ ((atom_89db7e56e928c0e7) ∧ ((atom_bce6bd89e7896725) ∧ ((atom_9bf4b0ffd61dcf44) ∧ (atom_380d960790bf16c0)))) := by
   unfold CanonLaw.Stage4.SeminaryFormation.EpiscopalVisitByCanon259p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_52289c482258551d
+theorem stage8_map_06f7c1075bac24a7
     (c : CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance)
     (atom_8489d37030331a1c : Prop)
     (h_atom_8489d37030331a1c : atom_8489d37030331a1c ↔ (CanonLaw.Stage4.SeminaryFormation.EpiscopalVisitByCanon259p2 c))
+    (atom_89db7e56e928c0e7 : Prop)
+    (h_atom_89db7e56e928c0e7 : atom_89db7e56e928c0e7 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.diocesanBishopOrBishops c))
+    (atom_bce6bd89e7896725 : Prop)
+    (h_atom_bce6bd89e7896725 : atom_bce6bd89e7896725 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.visitsFrequently c))
     (atom_9bf4b0ffd61dcf44 : Prop)
     (h_atom_9bf4b0ffd61dcf44 : atom_9bf4b0ffd61dcf44 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.monitorsFormationAndTeaching c))
     (atom_380d960790bf16c0 : Prop)
     (h_atom_380d960790bf16c0 : atom_380d960790bf16c0 ↔ (CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance.informedOfStudentProgress c))
-    : ((atom_8489d37030331a1c) → ((atom_9bf4b0ffd61dcf44) ∧ (atom_380d960790bf16c0))) := by
+    : ((atom_8489d37030331a1c) → ((atom_89db7e56e928c0e7) ∧ ((atom_bce6bd89e7896725) ∧ ((atom_9bf4b0ffd61dcf44) ∧ (atom_380d960790bf16c0))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_9bf4b0ffd61dcf44.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).1)) ((h_atom_380d960790bf16c0.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).2)))
+  exact (And.intro ((h_atom_89db7e56e928c0e7.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).1)) ((And.intro ((h_atom_bce6bd89e7896725.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).2.1)) ((And.intro ((h_atom_9bf4b0ffd61dcf44.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).2.2.1)) ((h_atom_380d960790bf16c0.mpr (@CanonLaw.Stage4.SeminaryFormation.episcopal_oversight_tracks_formation_teaching_and_student_progress c ((h_atom_8489d37030331a1c.mp h_pre_0))).2.2.2)))))))
 
 theorem stage8_map_754c79fbbfa17282
     (c : CanonLaw.Stage4.SeminaryFormation.SeminaryGovernance)
@@ -22567,19 +22595,17 @@ theorem stage8_map_f592c6bd97030010
   intro h_pre_0 h_pre_1 h_pre_2
   exact (And.intro ((h_atom_eddca22f8dfc7f65.mpr (@CanonLaw.Stage4.ClericalIncardination.diaconate_route_establishes_clerical_status_and_attachment c ((h_atom_2edb56ecc5220a27.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_4574bf3d2d0a8c30.mp h_pre_2))).1)) ((h_atom_4452a91f81ec9b20.mpr (@CanonLaw.Stage4.ClericalIncardination.diaconate_route_establishes_clerical_status_and_attachment c ((h_atom_2edb56ecc5220a27.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_4574bf3d2d0a8c30.mp h_pre_2))).2)))
 
-theorem stage8_map_8d63e76667336852
+theorem stage8_map_010a0480d1db8b6c
     (c : CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase)
     (atom_b9937427f0434af2 : Prop)
     (h_atom_b9937427f0434af2 : atom_b9937427f0434af2 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.receivedDiaconate c))
     (atom_a34412f23dc81c7d : Prop)
     (h_atom_a34412f23dc81c7d : atom_a34412f23dc81c7d ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.perpetuallyProfessedReligious c))
-    (atom_65e724a341c255e3 : Prop)
-    (h_atom_65e724a341c255e3 : atom_65e724a341c255e3 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.societyConstitutionsSpecifyDifferentRoute c))
     (atom_eddca22f8dfc7f65 : Prop)
     (h_atom_eddca22f8dfc7f65 : atom_eddca22f8dfc7f65 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.becomesCleric c))
     (atom_4452a91f81ec9b20 : Prop)
     (h_atom_4452a91f81ec9b20 : atom_4452a91f81ec9b20 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.targetIncardinationEstablished c))
-    : (@CanonLaw.Stage4.ClericalIncardination.ReligiousInstituteRouteByCanon266p2 c) ↔ (((atom_b9937427f0434af2) ∧ ((atom_a34412f23dc81c7d) ∧ (¬ (atom_65e724a341c255e3)))) → ((atom_eddca22f8dfc7f65) ∧ (atom_4452a91f81ec9b20))) := by
+    : (@CanonLaw.Stage4.ClericalIncardination.ReligiousInstituteRouteByCanon266p2 c) ↔ (((atom_b9937427f0434af2) ∧ (atom_a34412f23dc81c7d)) → ((atom_eddca22f8dfc7f65) ∧ (atom_4452a91f81ec9b20))) := by
   unfold CanonLaw.Stage4.ClericalIncardination.ReligiousInstituteRouteByCanon266p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -22617,7 +22643,7 @@ theorem stage8_map_9fd24499b5cfc6d7
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (And.intro ((h_atom_eddca22f8dfc7f65.mpr (@CanonLaw.Stage4.ClericalIncardination.definitive_society_incorporation_route_confers_attachment c ((h_atom_b623bee22368efc0.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_e91a6376b3292ce6.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_65e724a341c255e3.mpr stage8_h_1)))).1)) ((h_atom_4452a91f81ec9b20.mpr (@CanonLaw.Stage4.ClericalIncardination.definitive_society_incorporation_route_confers_attachment c ((h_atom_b623bee22368efc0.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_e91a6376b3292ce6.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_65e724a341c255e3.mpr stage8_h_1)))).2)))
 
-theorem stage8_map_0a7549839efab4d4
+theorem stage8_map_645db833db04542a
     (c : CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase)
     (atom_2d3589cb519ae05e : Prop)
     (h_atom_2d3589cb519ae05e : atom_2d3589cb519ae05e ↔ (CanonLaw.Stage4.ClericalIncardination.ReligiousInstituteRouteByCanon266p2 c))
@@ -22625,15 +22651,13 @@ theorem stage8_map_0a7549839efab4d4
     (h_atom_b9937427f0434af2 : atom_b9937427f0434af2 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.receivedDiaconate c))
     (atom_a34412f23dc81c7d : Prop)
     (h_atom_a34412f23dc81c7d : atom_a34412f23dc81c7d ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.perpetuallyProfessedReligious c))
-    (atom_65e724a341c255e3 : Prop)
-    (h_atom_65e724a341c255e3 : atom_65e724a341c255e3 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.societyConstitutionsSpecifyDifferentRoute c))
     (atom_eddca22f8dfc7f65 : Prop)
     (h_atom_eddca22f8dfc7f65 : atom_eddca22f8dfc7f65 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.becomesCleric c))
     (atom_4452a91f81ec9b20 : Prop)
     (h_atom_4452a91f81ec9b20 : atom_4452a91f81ec9b20 ↔ (CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase.targetIncardinationEstablished c))
-    : ((atom_2d3589cb519ae05e) → ((atom_b9937427f0434af2) → ((atom_a34412f23dc81c7d) → ((¬ (atom_65e724a341c255e3)) → ((atom_eddca22f8dfc7f65) ∧ (atom_4452a91f81ec9b20)))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
-  exact (And.intro ((h_atom_eddca22f8dfc7f65.mpr (@CanonLaw.Stage4.ClericalIncardination.perpetual_profession_route_confers_clerical_status c ((h_atom_2d3589cb519ae05e.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_a34412f23dc81c7d.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_65e724a341c255e3.mpr stage8_h_1)))).1)) ((h_atom_4452a91f81ec9b20.mpr (@CanonLaw.Stage4.ClericalIncardination.perpetual_profession_route_confers_clerical_status c ((h_atom_2d3589cb519ae05e.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_a34412f23dc81c7d.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_65e724a341c255e3.mpr stage8_h_1)))).2)))
+    : ((atom_2d3589cb519ae05e) → ((atom_b9937427f0434af2) → ((atom_a34412f23dc81c7d) → ((atom_eddca22f8dfc7f65) ∧ (atom_4452a91f81ec9b20))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (And.intro ((h_atom_eddca22f8dfc7f65.mpr (@CanonLaw.Stage4.ClericalIncardination.perpetual_profession_route_confers_clerical_status c ((h_atom_2d3589cb519ae05e.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_a34412f23dc81c7d.mp h_pre_2))).1)) ((h_atom_4452a91f81ec9b20.mpr (@CanonLaw.Stage4.ClericalIncardination.perpetual_profession_route_confers_clerical_status c ((h_atom_2d3589cb519ae05e.mp h_pre_0)) ((h_atom_b9937427f0434af2.mp h_pre_1)) ((h_atom_a34412f23dc81c7d.mp h_pre_2))).2)))
 
 theorem stage8_map_350bfc0d5ff0ff7a
     (c : CanonLaw.Stage4.ClericalIncardination.DiaconalStatusCase)
@@ -23831,27 +23855,51 @@ theorem stage8_map_1e16ee87c0c79cc8
   intro h_pre_0 h_pre_1
   exact (h_atom_16e6055c47a5704b.mpr (@CanonLaw.Stage4.ClericalLifeAndPrelatures.canon285p3_cleric_public_office_entailing_civil_power_is_forbidden d ((h_atom_bd90edb44f0241c6.mp h_pre_0)) ((h_atom_bba9f5809563d303.mp h_pre_1))))
 
-theorem stage8_map_7192a9863c97ca18
+theorem stage8_map_6df67a860085f426
     (c : CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation)
     (atom_dbae85ee482184d8 : Prop)
     (h_atom_dbae85ee482184d8 : atom_dbae85ee482184d8 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.managesLayPersonGoods c))
+    (atom_621486e945563663 : Prop)
+    (h_atom_621486e945563663 : atom_621486e945563663 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.undertakesSecularOfficeRequiringAccounts c))
     (atom_ad451fca624e5e28 : Prop)
     (h_atom_ad451fca624e5e28 : atom_ad451fca624e5e28 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.ordinaryPermissionForLayGoodsManagement c))
-    : (@CanonLaw.Stage4.ClericalLifeAndPrelatures.LayGoodsManagementByCanon285p4 c) ↔ ((atom_dbae85ee482184d8) → (atom_ad451fca624e5e28)) := by
-  unfold CanonLaw.Stage4.ClericalLifeAndPrelatures.LayGoodsManagementByCanon285p4
+    (atom_0abed6ed7a62eb0d : Prop)
+    (h_atom_0abed6ed7a62eb0d : atom_0abed6ed7a62eb0d ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.givesSurety c))
+    (atom_b97efef89fc18ea5 : Prop)
+    (h_atom_b97efef89fc18ea5 : atom_b97efef89fc18ea5 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.consultsOwnOrdinaryBeforeSurety c))
+    (atom_15bfa96aea882d41 : Prop)
+    (h_atom_15bfa96aea882d41 : atom_15bfa96aea882d41 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.signsPromissoryNote c))
+    (atom_dbd853ca55fcab62 : Prop)
+    (h_atom_dbd853ca55fcab62 : atom_dbd853ca55fcab62 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.noteCreatesObligationToPayMoney c))
+    (atom_23385c2bf0b8dfd8 : Prop)
+    (h_atom_23385c2bf0b8dfd8 : atom_23385c2bf0b8dfd8 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.noteHasDefinedCause c))
+    : (@CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalFinancialConductLimitsByCanon285p4 c) ↔ ((((atom_dbae85ee482184d8) ∨ (atom_621486e945563663)) → (atom_ad451fca624e5e28)) ∧ (((atom_0abed6ed7a62eb0d) → (atom_b97efef89fc18ea5)) ∧ ((atom_15bfa96aea882d41) → ((¬ (atom_dbd853ca55fcab62)) ∨ (atom_23385c2bf0b8dfd8))))) := by
+  unfold CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalFinancialConductLimitsByCanon285p4
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_d077c354e7ab8ec6
+theorem stage8_map_14783df817007375
     (c : CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation)
-    (atom_4216c8705445f87e : Prop)
-    (h_atom_4216c8705445f87e : atom_4216c8705445f87e ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.LayGoodsManagementByCanon285p4 c))
+    (atom_766befeda18fda74 : Prop)
+    (h_atom_766befeda18fda74 : atom_766befeda18fda74 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalFinancialConductLimitsByCanon285p4 c))
     (atom_dbae85ee482184d8 : Prop)
     (h_atom_dbae85ee482184d8 : atom_dbae85ee482184d8 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.managesLayPersonGoods c))
+    (atom_621486e945563663 : Prop)
+    (h_atom_621486e945563663 : atom_621486e945563663 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.undertakesSecularOfficeRequiringAccounts c))
     (atom_ad451fca624e5e28 : Prop)
     (h_atom_ad451fca624e5e28 : atom_ad451fca624e5e28 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.ordinaryPermissionForLayGoodsManagement c))
-    : ((atom_4216c8705445f87e) → ((atom_dbae85ee482184d8) → (atom_ad451fca624e5e28))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_ad451fca624e5e28.mpr (@CanonLaw.Stage4.ClericalLifeAndPrelatures.lay_goods_management_requires_ordinary_permission c ((h_atom_4216c8705445f87e.mp h_pre_0)) ((h_atom_dbae85ee482184d8.mp h_pre_1))))
+    (atom_0abed6ed7a62eb0d : Prop)
+    (h_atom_0abed6ed7a62eb0d : atom_0abed6ed7a62eb0d ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.givesSurety c))
+    (atom_b97efef89fc18ea5 : Prop)
+    (h_atom_b97efef89fc18ea5 : atom_b97efef89fc18ea5 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.consultsOwnOrdinaryBeforeSurety c))
+    (atom_15bfa96aea882d41 : Prop)
+    (h_atom_15bfa96aea882d41 : atom_15bfa96aea882d41 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.signsPromissoryNote c))
+    (atom_dbd853ca55fcab62 : Prop)
+    (h_atom_dbd853ca55fcab62 : atom_dbd853ca55fcab62 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.noteCreatesObligationToPayMoney c))
+    (atom_23385c2bf0b8dfd8 : Prop)
+    (h_atom_23385c2bf0b8dfd8 : atom_23385c2bf0b8dfd8 ↔ (CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation.noteHasDefinedCause c))
+    : ((atom_766befeda18fda74) → ((((atom_dbae85ee482184d8) ∨ (atom_621486e945563663)) → (atom_ad451fca624e5e28)) ∧ (((atom_0abed6ed7a62eb0d) → (atom_b97efef89fc18ea5)) ∧ ((atom_15bfa96aea882d41) → ((¬ (atom_dbd853ca55fcab62)) ∨ (atom_23385c2bf0b8dfd8)))))) := by
+  intro h_pre_0
+  exact (And.intro ((fun stage8_h_1 => (h_atom_ad451fca624e5e28.mpr ((@CanonLaw.Stage4.ClericalLifeAndPrelatures.canon285p4_administration_surety_and_promissory_note_limits c ((h_atom_766befeda18fda74.mp h_pre_0))).1 (Or.elim stage8_h_1 (fun stage8_h_2 => Or.inl (h_atom_dbae85ee482184d8.mp stage8_h_2)) (fun stage8_h_3 => Or.inr (h_atom_621486e945563663.mp stage8_h_3))))))) ((And.intro ((fun stage8_h_4 => (h_atom_b97efef89fc18ea5.mpr ((@CanonLaw.Stage4.ClericalLifeAndPrelatures.canon285p4_administration_surety_and_promissory_note_limits c ((h_atom_766befeda18fda74.mp h_pre_0))).2.1 (h_atom_0abed6ed7a62eb0d.mp stage8_h_4))))) ((fun stage8_h_5 => (Or.elim ((@CanonLaw.Stage4.ClericalLifeAndPrelatures.canon285p4_administration_surety_and_promissory_note_limits c ((h_atom_766befeda18fda74.mp h_pre_0))).2.2 (h_atom_15bfa96aea882d41.mp stage8_h_5)) (fun stage8_h_6 => Or.inl (fun stage8_h_8 => stage8_h_6 (h_atom_dbd853ca55fcab62.mp stage8_h_8))) (fun stage8_h_7 => Or.inr (h_atom_23385c2bf0b8dfd8.mpr stage8_h_7))))))))
 
 theorem stage8_map_1a613ad468b09481
     (c : CanonLaw.Stage4.ClericalLifeAndPrelatures.ClericalObligation)
@@ -24829,10 +24877,10 @@ theorem stage8_map_5c85906dcef6d867
   intro h_pre_0 h_pre_1 h_pre_2
   exact (And.intro ((h_atom_ada6e1adb4330014.mpr (@CanonLaw.Stage4.Associations.institute_association_service_cooperates_under_local_ordinary c ((h_atom_033c86e6b3c0946b.mp h_pre_0)) ((h_atom_a8931182d9b9a3d9.mp h_pre_1)) ((h_atom_b18dfb8c20e6717b.mp h_pre_2))).1)) ((h_atom_e916fa84180bf09b.mpr (@CanonLaw.Stage4.Associations.institute_association_service_cooperates_under_local_ordinary c ((h_atom_033c86e6b3c0946b.mp h_pre_0)) ((h_atom_a8931182d9b9a3d9.mp h_pre_1)) ((h_atom_b18dfb8c20e6717b.mp h_pre_2))).2)))
 
-theorem stage8_map_c1a3e175c71c8b56
+theorem stage8_map_a1dd72c0574e1500
     (c : CanonLaw.Stage4.Associations.ErectionCompetenceCase)
-    (atom_9b2885d9fd00acd4 : Prop)
-    (h_atom_9b2885d9fd00acd4 : atom_9b2885d9fd00acd4 ↔ (match CanonLaw.Stage4.Associations.ErectionCompetenceCase.scope c with
+    (atom_877a276ad3104c77 : Prop)
+    (h_atom_877a276ad3104c77 : atom_877a276ad3104c77 ↔ (match CanonLaw.Stage4.Associations.ErectionCompetenceCase.scope c with
 | CanonLaw.Stage4.Associations.AssociationTerritorialScope.universalOrInternational =>
   CanonLaw.Stage4.Associations.ErectionCompetenceCase.holySeeCompetent c
 | CanonLaw.Stage4.Associations.AssociationTerritorialScope.national =>
@@ -24841,7 +24889,7 @@ theorem stage8_map_c1a3e175c71c8b56
   CanonLaw.Stage4.Associations.ErectionCompetenceCase.bishopCompetentInOwnTerritory c ∧
     ¬CanonLaw.Stage4.Associations.ErectionCompetenceCase.diocesanAdministratorActs c ∧
       ¬CanonLaw.Stage4.Associations.ErectionCompetenceCase.apostolicPrivilegeReservesErection c))
-    : (@CanonLaw.Stage4.Associations.ErectorByCanon312p1 c) ↔ (atom_9b2885d9fd00acd4) := by
+    : (@CanonLaw.Stage4.Associations.ErectorByCanon312p1 c) ↔ (atom_877a276ad3104c77) := by
   unfold CanonLaw.Stage4.Associations.ErectorByCanon312p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -28375,35 +28423,39 @@ theorem stage8_map_e12981fbfc5ac2cb
   intro h_pre_0
   exact (h_atom_653099a6eeaa7c6c.mpr (@CanonLaw.Stage4.ParticularChurches.episcopal_suitability_definitive_judgment_belongs_to_apostolic_see c ((h_atom_14d6404eaaa59dd3.mp h_pre_0))))
 
-theorem stage8_map_678cb7feab309182
+theorem stage8_map_b9973d9352a0fa67
     (c : CanonLaw.Stage4.ParticularChurches.BishopProvision)
     (atom_8806ec01a16e080f : Prop)
     (h_atom_8806ec01a16e080f : atom_8806ec01a16e080f ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.candidatePromotedToEpiscopate c))
+    (atom_c6cd15c46484f05c : Prop)
+    (h_atom_c6cd15c46484f05c : atom_c6cd15c46484f05c ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.apostolicLettersReceived c))
     (atom_74447b27196cecf1 : Prop)
     (h_atom_74447b27196cecf1 : atom_74447b27196cecf1 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.legitimateImpedimentToConsecration c))
-    (atom_e94142a24f30e528 : Prop)
-    (h_atom_e94142a24f30e528 : atom_e94142a24f30e528 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.episcopalConsecrationWithinThreeMonths c))
+    (atom_fe42c068c8abac76 : Prop)
+    (h_atom_fe42c068c8abac76 : atom_fe42c068c8abac76 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.episcopalConsecrationWithinThreeMonthsOfReceipt c))
     (atom_c23471ce05ba0620 : Prop)
     (h_atom_c23471ce05ba0620 : atom_c23471ce05ba0620 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.consecratedBeforeTakingPossession c))
-    : (@CanonLaw.Stage4.ParticularChurches.EpiscopalConsecrationDeadlineByCanon379 c) ↔ (((atom_8806ec01a16e080f) ∧ (¬ (atom_74447b27196cecf1))) → ((atom_e94142a24f30e528) ∧ (atom_c23471ce05ba0620))) := by
+    : (@CanonLaw.Stage4.ParticularChurches.EpiscopalConsecrationDeadlineByCanon379 c) ↔ (((atom_8806ec01a16e080f) ∧ ((atom_c6cd15c46484f05c) ∧ (¬ (atom_74447b27196cecf1)))) → ((atom_fe42c068c8abac76) ∧ (atom_c23471ce05ba0620))) := by
   unfold CanonLaw.Stage4.ParticularChurches.EpiscopalConsecrationDeadlineByCanon379
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_7150a4f383fd1252
+theorem stage8_map_128a444e1e322334
     (c : CanonLaw.Stage4.ParticularChurches.BishopProvision)
     (atom_c185efe807eebae3 : Prop)
     (h_atom_c185efe807eebae3 : atom_c185efe807eebae3 ↔ (CanonLaw.Stage4.ParticularChurches.EpiscopalConsecrationDeadlineByCanon379 c))
     (atom_8806ec01a16e080f : Prop)
     (h_atom_8806ec01a16e080f : atom_8806ec01a16e080f ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.candidatePromotedToEpiscopate c))
+    (atom_c6cd15c46484f05c : Prop)
+    (h_atom_c6cd15c46484f05c : atom_c6cd15c46484f05c ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.apostolicLettersReceived c))
     (atom_74447b27196cecf1 : Prop)
     (h_atom_74447b27196cecf1 : atom_74447b27196cecf1 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.legitimateImpedimentToConsecration c))
-    (atom_e94142a24f30e528 : Prop)
-    (h_atom_e94142a24f30e528 : atom_e94142a24f30e528 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.episcopalConsecrationWithinThreeMonths c))
+    (atom_fe42c068c8abac76 : Prop)
+    (h_atom_fe42c068c8abac76 : atom_fe42c068c8abac76 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.episcopalConsecrationWithinThreeMonthsOfReceipt c))
     (atom_c23471ce05ba0620 : Prop)
     (h_atom_c23471ce05ba0620 : atom_c23471ce05ba0620 ↔ (CanonLaw.Stage4.ParticularChurches.BishopProvision.consecratedBeforeTakingPossession c))
-    : ((atom_c185efe807eebae3) → ((atom_8806ec01a16e080f) → ((¬ (atom_74447b27196cecf1)) → ((atom_e94142a24f30e528) ∧ (atom_c23471ce05ba0620))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2
-  exact (And.intro ((h_atom_e94142a24f30e528.mpr (@CanonLaw.Stage4.ParticularChurches.canon379_consecration_precedes_possession_within_three_months_absent_impediment c ((h_atom_c185efe807eebae3.mp h_pre_0)) ((h_atom_8806ec01a16e080f.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_74447b27196cecf1.mpr stage8_h_1)))).1)) ((h_atom_c23471ce05ba0620.mpr (@CanonLaw.Stage4.ParticularChurches.canon379_consecration_precedes_possession_within_three_months_absent_impediment c ((h_atom_c185efe807eebae3.mp h_pre_0)) ((h_atom_8806ec01a16e080f.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_74447b27196cecf1.mpr stage8_h_1)))).2)))
+    : ((atom_c185efe807eebae3) → ((atom_8806ec01a16e080f) → ((atom_c6cd15c46484f05c) → ((¬ (atom_74447b27196cecf1)) → ((atom_fe42c068c8abac76) ∧ (atom_c23471ce05ba0620)))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
+  exact (And.intro ((h_atom_fe42c068c8abac76.mpr (@CanonLaw.Stage4.ParticularChurches.canon379_consecration_precedes_possession_within_three_months_absent_impediment c ((h_atom_c185efe807eebae3.mp h_pre_0)) ((h_atom_8806ec01a16e080f.mp h_pre_1)) ((h_atom_c6cd15c46484f05c.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_74447b27196cecf1.mpr stage8_h_1)))).1)) ((h_atom_c23471ce05ba0620.mpr (@CanonLaw.Stage4.ParticularChurches.canon379_consecration_precedes_possession_within_three_months_absent_impediment c ((h_atom_c185efe807eebae3.mp h_pre_0)) ((h_atom_8806ec01a16e080f.mp h_pre_1)) ((h_atom_c6cd15c46484f05c.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_74447b27196cecf1.mpr stage8_h_1)))).2)))
 
 theorem stage8_map_8c12ab58fa68dab3
     (c : CanonLaw.Stage4.ParticularChurches.BishopProvision)
@@ -30001,27 +30053,31 @@ theorem stage8_map_6f29d638113d3cab
   intro h_pre_0 h_pre_1
   exact (h_atom_7ffb2c03035bc568.mpr (@CanonLaw.Stage4.EpiscopalGovernance.canon407p2_auxiliaries_are_preferred_for_major_pastoral_consultation a ((h_atom_aa7aacedee4efb1b.mp h_pre_0)) ((h_atom_d4a52684160b4fe8.mp h_pre_1))))
 
-theorem stage8_map_bc1d1b44aebf5823
+theorem stage8_map_9bdb7c4ae0512629
     (a : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance)
+    (atom_eb53ec4cdcbaf55a : Prop)
+    (h_atom_eb53ec4cdcbaf55a : atom_eb53ec4cdcbaf55a ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.calledToShareDiocesanBishopsSolicitude a))
     (atom_10bf79e2cdf800df : Prop)
     (h_atom_10bf79e2cdf800df : atom_10bf79e2cdf800df ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.coadjutorAndAuxiliaryDutyExercised a))
     (atom_5aaf8c87040e040f : Prop)
     (h_atom_5aaf8c87040e040f : atom_5aaf8c87040e040f ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.harmoniousCooperation a))
-    : (@CanonLaw.Stage4.EpiscopalGovernance.HarmoniousServiceByCanon407p3 a) ↔ ((atom_10bf79e2cdf800df) → (atom_5aaf8c87040e040f)) := by
+    : (@CanonLaw.Stage4.EpiscopalGovernance.HarmoniousServiceByCanon407p3 a) ↔ ((atom_eb53ec4cdcbaf55a) ∧ ((atom_10bf79e2cdf800df) → (atom_5aaf8c87040e040f))) := by
   unfold CanonLaw.Stage4.EpiscopalGovernance.HarmoniousServiceByCanon407p3
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_046fafbf2b8734ba
+theorem stage8_map_9b55c6bc5c28b78f
     (a : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance)
     (atom_2e279cba522a2921 : Prop)
     (h_atom_2e279cba522a2921 : atom_2e279cba522a2921 ↔ (CanonLaw.Stage4.EpiscopalGovernance.HarmoniousServiceByCanon407p3 a))
+    (atom_eb53ec4cdcbaf55a : Prop)
+    (h_atom_eb53ec4cdcbaf55a : atom_eb53ec4cdcbaf55a ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.calledToShareDiocesanBishopsSolicitude a))
     (atom_10bf79e2cdf800df : Prop)
     (h_atom_10bf79e2cdf800df : atom_10bf79e2cdf800df ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.coadjutorAndAuxiliaryDutyExercised a))
     (atom_5aaf8c87040e040f : Prop)
     (h_atom_5aaf8c87040e040f : atom_5aaf8c87040e040f ↔ (CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance.harmoniousCooperation a))
-    : ((atom_2e279cba522a2921) → ((atom_10bf79e2cdf800df) → (atom_5aaf8c87040e040f))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_5aaf8c87040e040f.mpr (@CanonLaw.Stage4.EpiscopalGovernance.canon407p3_auxiliary_service_requires_harmonious_cooperation a ((h_atom_2e279cba522a2921.mp h_pre_0)) ((h_atom_10bf79e2cdf800df.mp h_pre_1))))
+    : ((atom_2e279cba522a2921) → ((atom_eb53ec4cdcbaf55a) ∧ ((atom_10bf79e2cdf800df) → (atom_5aaf8c87040e040f)))) := by
+  intro h_pre_0
+  exact (And.intro ((h_atom_eb53ec4cdcbaf55a.mpr (@CanonLaw.Stage4.EpiscopalGovernance.canon407p3_auxiliary_service_requires_harmonious_cooperation a ((h_atom_2e279cba522a2921.mp h_pre_0))).1)) ((fun stage8_h_1 => (h_atom_5aaf8c87040e040f.mpr ((@CanonLaw.Stage4.EpiscopalGovernance.canon407p3_auxiliary_service_requires_harmonious_cooperation a ((h_atom_2e279cba522a2921.mp h_pre_0))).2 (h_atom_10bf79e2cdf800df.mp stage8_h_1))))))
 
 theorem stage8_map_8307dcfce4b1a41f
     (a : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance)
@@ -30075,7 +30131,7 @@ theorem stage8_map_d2d529166218ca9b
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.EpiscopalGovernance.canon408p2_competent_coadjutor_or_auxiliary_functions_not_habitually_reassigned a ((h_atom_0c6427c9248b3d78.mp h_pre_0)) ((h_atom_e078794c6baa37dd.mp h_pre_1))) (h_atom_9f7279ebc7383c1e.mp stage8_h_1))
 
-theorem stage8_map_f4cf9116089b2eb1
+theorem stage8_map_e3dbdb0793d1c872
     (c : CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession)
     (atom_6b8e22190d29b7af : Prop)
     (h_atom_6b8e22190d29b7af : atom_6b8e22190d29b7af ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.coadjutorAppointed c))
@@ -30083,13 +30139,17 @@ theorem stage8_map_f4cf9116089b2eb1
     (h_atom_110bc3fa3314ad19 : atom_110bc3fa3314ad19 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.seeVacant c))
     (atom_c99e64219b506648 : Prop)
     (h_atom_c99e64219b506648 : atom_c99e64219b506648 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.coadjutorTakesPossession c))
+    (atom_10a58beb7ea2bc4e : Prop)
+    (h_atom_10a58beb7ea2bc4e : atom_10a58beb7ea2bc4e ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.coadjutorPossessionIsLegitimate c))
     (atom_1fe8380b89c85a83 : Prop)
     (h_atom_1fe8380b89c85a83 : atom_1fe8380b89c85a83 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.becomesDiocesanBishop c))
-    : (@CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1 c) ↔ (((atom_6b8e22190d29b7af) ∧ ((atom_110bc3fa3314ad19) ∧ (atom_c99e64219b506648))) → (atom_1fe8380b89c85a83)) := by
+    (atom_62526f2fd3653ba5 : Prop)
+    (h_atom_62526f2fd3653ba5 : atom_62526f2fd3653ba5 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.successionOccursImmediatelyUponVacancy c))
+    : (@CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1 c) ↔ (((atom_6b8e22190d29b7af) ∧ ((atom_110bc3fa3314ad19) ∧ ((atom_c99e64219b506648) ∧ (atom_10a58beb7ea2bc4e)))) → ((atom_1fe8380b89c85a83) ∧ (atom_62526f2fd3653ba5))) := by
   unfold CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_f5b767ddfd231b19
+theorem stage8_map_e42064cdd3960504
     (c : CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession)
     (atom_a11185b0dfdccd12 : Prop)
     (h_atom_a11185b0dfdccd12 : atom_a11185b0dfdccd12 ↔ (CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1 c))
@@ -30099,11 +30159,15 @@ theorem stage8_map_f5b767ddfd231b19
     (h_atom_110bc3fa3314ad19 : atom_110bc3fa3314ad19 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.seeVacant c))
     (atom_c99e64219b506648 : Prop)
     (h_atom_c99e64219b506648 : atom_c99e64219b506648 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.coadjutorTakesPossession c))
+    (atom_10a58beb7ea2bc4e : Prop)
+    (h_atom_10a58beb7ea2bc4e : atom_10a58beb7ea2bc4e ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.coadjutorPossessionIsLegitimate c))
     (atom_1fe8380b89c85a83 : Prop)
     (h_atom_1fe8380b89c85a83 : atom_1fe8380b89c85a83 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.becomesDiocesanBishop c))
-    : ((atom_a11185b0dfdccd12) → ((atom_6b8e22190d29b7af) → ((atom_110bc3fa3314ad19) → ((atom_c99e64219b506648) → (atom_1fe8380b89c85a83))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
-  exact (h_atom_1fe8380b89c85a83.mpr (@CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession c ((h_atom_a11185b0dfdccd12.mp h_pre_0)) ((h_atom_6b8e22190d29b7af.mp h_pre_1)) ((h_atom_110bc3fa3314ad19.mp h_pre_2)) ((h_atom_c99e64219b506648.mp h_pre_3))))
+    (atom_62526f2fd3653ba5 : Prop)
+    (h_atom_62526f2fd3653ba5 : atom_62526f2fd3653ba5 ↔ (CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession.successionOccursImmediatelyUponVacancy c))
+    : ((atom_a11185b0dfdccd12) → ((atom_6b8e22190d29b7af) → ((atom_110bc3fa3314ad19) → ((atom_c99e64219b506648) → ((atom_10a58beb7ea2bc4e) → ((atom_1fe8380b89c85a83) ∧ (atom_62526f2fd3653ba5))))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4
+  exact (And.intro ((h_atom_1fe8380b89c85a83.mpr (@CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession c ((h_atom_a11185b0dfdccd12.mp h_pre_0)) ((h_atom_6b8e22190d29b7af.mp h_pre_1)) ((h_atom_110bc3fa3314ad19.mp h_pre_2)) ((h_atom_c99e64219b506648.mp h_pre_3)) ((h_atom_10a58beb7ea2bc4e.mp h_pre_4))).1)) ((h_atom_62526f2fd3653ba5.mpr (@CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession c ((h_atom_a11185b0dfdccd12.mp h_pre_0)) ((h_atom_6b8e22190d29b7af.mp h_pre_1)) ((h_atom_110bc3fa3314ad19.mp h_pre_2)) ((h_atom_c99e64219b506648.mp h_pre_3)) ((h_atom_10a58beb7ea2bc4e.mp h_pre_4))).2)))
 
 theorem stage8_map_712307d2f795f872
     (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration)
@@ -31557,21 +31621,21 @@ theorem stage8_map_0f43711c146b98a5
   intro h_pre_0 h_pre_1
   exact (h_atom_43d58dfd4a9d148f.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon442p2_impeded_metropolitan_is_replaced_by_elected_suffragan_president c ((h_atom_e8a4c6107c94d3aa.mp h_pre_0)) ((h_atom_08adfa06489c42e1.mp h_pre_1))))
 
-theorem stage8_map_2f1c883dd55aa0c8
+theorem stage8_map_b9dffdf4b1b80ecf
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
     (atom_df94031acf9cf235 : Prop)
     (h_atom_df94031acf9cf235 : atom_df94031acf9cf235 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.diocesanBishopCalled c))
     (atom_2b39781298994080 : Prop)
     (h_atom_2b39781298994080 : atom_2b39781298994080 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.coadjutorOrAuxiliaryCalled c))
-    (atom_39ed787039d8d846 : Prop)
-    (h_atom_39ed787039d8d846 : atom_39ed787039d8d846 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionTitularBishopCalled c))
+    (atom_ab545937bbcdfb95 : Prop)
+    (h_atom_ab545937bbcdfb95 : atom_ab545937bbcdfb95 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3 c))
     (atom_1e1c25699af51c6d : Prop)
     (h_atom_1e1c25699af51c6d : atom_1e1c25699af51c6d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.deliberativeVotesGrantedToListedBishops c))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMembershipByCanon443p1 c) ↔ ((atom_df94031acf9cf235) ∧ ((atom_2b39781298994080) ∧ ((atom_39ed787039d8d846) ∧ (atom_1e1c25699af51c6d)))) := by
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMembershipByCanon443p1 c) ↔ ((atom_df94031acf9cf235) ∧ ((atom_2b39781298994080) ∧ ((atom_ab545937bbcdfb95) ∧ (atom_1e1c25699af51c6d)))) := by
   unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMembershipByCanon443p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_b745d5e34b25b824
+theorem stage8_map_2f0f4f31b9069248
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
     (atom_4f75d7b1179a372d : Prop)
     (h_atom_4f75d7b1179a372d : atom_4f75d7b1179a372d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMembershipByCanon443p1 c))
@@ -31579,13 +31643,13 @@ theorem stage8_map_b745d5e34b25b824
     (h_atom_df94031acf9cf235 : atom_df94031acf9cf235 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.diocesanBishopCalled c))
     (atom_2b39781298994080 : Prop)
     (h_atom_2b39781298994080 : atom_2b39781298994080 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.coadjutorOrAuxiliaryCalled c))
-    (atom_39ed787039d8d846 : Prop)
-    (h_atom_39ed787039d8d846 : atom_39ed787039d8d846 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionTitularBishopCalled c))
+    (atom_ab545937bbcdfb95 : Prop)
+    (h_atom_ab545937bbcdfb95 : atom_ab545937bbcdfb95 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3 c))
     (atom_1e1c25699af51c6d : Prop)
     (h_atom_1e1c25699af51c6d : atom_1e1c25699af51c6d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.deliberativeVotesGrantedToListedBishops c))
-    : ((atom_4f75d7b1179a372d) → ((atom_df94031acf9cf235) ∧ ((atom_2b39781298994080) ∧ ((atom_39ed787039d8d846) ∧ (atom_1e1c25699af51c6d))))) := by
+    : ((atom_4f75d7b1179a372d) → ((atom_df94031acf9cf235) ∧ ((atom_2b39781298994080) ∧ ((atom_ab545937bbcdfb95) ∧ (atom_1e1c25699af51c6d))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_df94031acf9cf235.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).1)) ((And.intro ((h_atom_2b39781298994080.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.1)) ((And.intro ((h_atom_39ed787039d8d846.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.2.1)) ((h_atom_1e1c25699af51c6d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.2.2)))))))
+  exact (And.intro ((h_atom_df94031acf9cf235.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).1)) ((And.intro ((h_atom_2b39781298994080.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.1)) ((And.intro ((h_atom_ab545937bbcdfb95.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.2.1)) ((h_atom_1e1c25699af51c6d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote c ((h_atom_4f75d7b1179a372d.mp h_pre_0))).2.2.2)))))))
 
 theorem stage8_map_c6ef5593080e2d01
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
@@ -31623,23 +31687,35 @@ theorem stage8_map_a9c8595f6c6a5a46
   intro h_pre_0
   exact (h_atom_2b39781298994080.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i2_coadjutor_and_auxiliary_bishops_are_deliberative_members c ((h_atom_5fc9232fb0410779.mp h_pre_0))))
 
-theorem stage8_map_45fd29475d640d9c
+theorem stage8_map_04d547c6d3d88e20
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
+    (atom_c373f4771da27a04 : Prop)
+    (h_atom_c373f4771da27a04 : atom_c373f4771da27a04 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionEntrustedByApostolicSeeOrConference c))
+    (atom_0a4fc2addf622644 : Prop)
+    (h_atom_0a4fc2addf622644 : atom_0a4fc2addf622644 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionExercisedInTerritory c))
     (atom_39ed787039d8d846 : Prop)
     (h_atom_39ed787039d8d846 : atom_39ed787039d8d846 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionTitularBishopCalled c))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3 c) ↔ (atom_39ed787039d8d846) := by
+    (atom_1e1c25699af51c6d : Prop)
+    (h_atom_1e1c25699af51c6d : atom_1e1c25699af51c6d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.deliberativeVotesGrantedToListedBishops c))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3 c) ↔ (((atom_c373f4771da27a04) ∧ (atom_0a4fc2addf622644)) → ((atom_39ed787039d8d846) ∧ (atom_1e1c25699af51c6d))) := by
   unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_ee01df0ee9bc2b06
+theorem stage8_map_f7b8036f3750719a
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
     (atom_ab545937bbcdfb95 : Prop)
     (h_atom_ab545937bbcdfb95 : atom_ab545937bbcdfb95 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3 c))
+    (atom_c373f4771da27a04 : Prop)
+    (h_atom_c373f4771da27a04 : atom_c373f4771da27a04 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionEntrustedByApostolicSeeOrConference c))
+    (atom_0a4fc2addf622644 : Prop)
+    (h_atom_0a4fc2addf622644 : atom_0a4fc2addf622644 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionExercisedInTerritory c))
     (atom_39ed787039d8d846 : Prop)
     (h_atom_39ed787039d8d846 : atom_39ed787039d8d846 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.specialFunctionTitularBishopCalled c))
-    : ((atom_ab545937bbcdfb95) → (atom_39ed787039d8d846)) := by
-  intro h_pre_0
-  exact (h_atom_39ed787039d8d846.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i3_special_function_titular_bishops_are_deliberative_members c ((h_atom_ab545937bbcdfb95.mp h_pre_0))))
+    (atom_1e1c25699af51c6d : Prop)
+    (h_atom_1e1c25699af51c6d : atom_1e1c25699af51c6d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.deliberativeVotesGrantedToListedBishops c))
+    : ((atom_ab545937bbcdfb95) → ((atom_c373f4771da27a04) → ((atom_0a4fc2addf622644) → ((atom_39ed787039d8d846) ∧ (atom_1e1c25699af51c6d))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (And.intro ((h_atom_39ed787039d8d846.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i3_special_function_titular_bishops_are_deliberative_members c ((h_atom_ab545937bbcdfb95.mp h_pre_0)) ((h_atom_c373f4771da27a04.mp h_pre_1)) ((h_atom_0a4fc2addf622644.mp h_pre_2))).1)) ((h_atom_1e1c25699af51c6d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i3_special_function_titular_bishops_are_deliberative_members c ((h_atom_ab545937bbcdfb95.mp h_pre_0)) ((h_atom_c373f4771da27a04.mp h_pre_1)) ((h_atom_0a4fc2addf622644.mp h_pre_2))).2)))
 
 theorem stage8_map_201ba0bdbf1a55c7
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
@@ -31745,7 +31821,7 @@ theorem stage8_map_69cf29a97a86fe2e
   intro h_pre_0
   exact (And.intro ((h_atom_aa0f934c967bdb55.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p4_presbyters_and_faithful_are_consultative_and_capped_at_half c ((h_atom_6f788a0981c3b0e7.mp h_pre_0))).1)) (((stage8_numeric_bridge_69cf29a97a86_8e7325858653f49e c nat_term_0eacb0327849f3d0 h_nat_term_0eacb0327849f3d0 nat_term_779e424d10ec37d4 h_nat_term_779e424d10ec37d4).mp ((@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p4_presbyters_and_faithful_are_consultative_and_capped_at_half c ((h_atom_6f788a0981c3b0e7.mp h_pre_0))).2))))
 
-theorem stage8_map_1aea68626d6b08c6
+theorem stage8_map_668ff5f57c171d2b
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
     (atom_0b70b7d5391d3c5d : Prop)
     (h_atom_0b70b7d5391d3c5d : atom_0b70b7d5391d3c5d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.chapterInvitedToProvincialCouncil c))
@@ -31757,11 +31833,13 @@ theorem stage8_map_1aea68626d6b08c6
     (h_atom_3a48008bd184d39a : atom_3a48008bd184d39a ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.twoRepresentativesEach c))
     (atom_91d175ce6e76ad22 : Prop)
     (h_atom_91d175ce6e76ad22 : atom_91d175ce6e76ad22 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.representativesCollegiallyChosen c))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialBodiesByCanon443p5 c) ↔ ((atom_0b70b7d5391d3c5d) ∧ ((atom_aff0e3175cec31a4) ∧ ((atom_cc2e010a6b03f085) ∧ ((atom_3a48008bd184d39a) ∧ (atom_91d175ce6e76ad22))))) := by
+    (atom_af1a96c3f878573b : Prop)
+    (h_atom_af1a96c3f878573b : atom_af1a96c3f878573b ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.consultativeVoteOnlyForSpecifiedRoles c))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialBodiesByCanon443p5 c) ↔ ((atom_0b70b7d5391d3c5d) ∧ ((atom_aff0e3175cec31a4) ∧ ((atom_cc2e010a6b03f085) ∧ ((atom_3a48008bd184d39a) ∧ ((atom_91d175ce6e76ad22) ∧ (atom_af1a96c3f878573b)))))) := by
   unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialBodiesByCanon443p5
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_d3b7aace831b70a0
+theorem stage8_map_f45ee91b425915f0
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
     (atom_94cbd19495932636 : Prop)
     (h_atom_94cbd19495932636 : atom_94cbd19495932636 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialBodiesByCanon443p5 c))
@@ -31775,9 +31853,11 @@ theorem stage8_map_d3b7aace831b70a0
     (h_atom_3a48008bd184d39a : atom_3a48008bd184d39a ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.twoRepresentativesEach c))
     (atom_91d175ce6e76ad22 : Prop)
     (h_atom_91d175ce6e76ad22 : atom_91d175ce6e76ad22 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.representativesCollegiallyChosen c))
-    : ((atom_94cbd19495932636) → ((atom_0b70b7d5391d3c5d) ∧ ((atom_aff0e3175cec31a4) ∧ ((atom_cc2e010a6b03f085) ∧ ((atom_3a48008bd184d39a) ∧ (atom_91d175ce6e76ad22)))))) := by
+    (atom_af1a96c3f878573b : Prop)
+    (h_atom_af1a96c3f878573b : atom_af1a96c3f878573b ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules.consultativeVoteOnlyForSpecifiedRoles c))
+    : ((atom_94cbd19495932636) → ((atom_0b70b7d5391d3c5d) ∧ ((atom_aff0e3175cec31a4) ∧ ((atom_cc2e010a6b03f085) ∧ ((atom_3a48008bd184d39a) ∧ ((atom_91d175ce6e76ad22) ∧ (atom_af1a96c3f878573b))))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_0b70b7d5391d3c5d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).1)) ((And.intro ((h_atom_aff0e3175cec31a4.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.1)) ((And.intro ((h_atom_cc2e010a6b03f085.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_3a48008bd184d39a.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.2.1)) ((h_atom_91d175ce6e76ad22.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.2.2)))))))))
+  exact (And.intro ((h_atom_0b70b7d5391d3c5d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).1)) ((And.intro ((h_atom_aff0e3175cec31a4.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.1)) ((And.intro ((h_atom_cc2e010a6b03f085.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_3a48008bd184d39a.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.2.1)) ((And.intro ((h_atom_91d175ce6e76ad22.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.2.2.1)) ((h_atom_af1a96c3f878573b.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives c ((h_atom_94cbd19495932636.mp h_pre_0))).2.2.2.2.2)))))))))))
 
 theorem stage8_map_6cae36bd19bbac90
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules)
@@ -31887,23 +31967,51 @@ theorem stage8_map_ef71a473997e5e9e
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_403cf509fe2095b1.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p2_impeded_deliberative_member_proxy_has_only_consultative_vote c ((h_atom_e25881ebba385d27.mp h_pre_0)) ((And.intro ((h_atom_5234d6b2c0bdcac0.mp h_pre_1.1)) ((And.intro ((h_atom_975067fed8f6e8ce.mp h_pre_1.2.1)) ((h_atom_6bbe9d450db95000.mp h_pre_1.2.2))))))).1)) ((And.intro ((h_atom_2bc152212f44dac9.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p2_impeded_deliberative_member_proxy_has_only_consultative_vote c ((h_atom_e25881ebba385d27.mp h_pre_0)) ((And.intro ((h_atom_5234d6b2c0bdcac0.mp h_pre_1.1)) ((And.intro ((h_atom_975067fed8f6e8ce.mp h_pre_1.2.1)) ((h_atom_6bbe9d450db95000.mp h_pre_1.2.2))))))).2.1)) ((fun stage8_h_1 => (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p2_impeded_deliberative_member_proxy_has_only_consultative_vote c ((h_atom_e25881ebba385d27.mp h_pre_0)) ((And.intro ((h_atom_5234d6b2c0bdcac0.mp h_pre_1.1)) ((And.intro ((h_atom_975067fed8f6e8ce.mp h_pre_1.2.1)) ((h_atom_6bbe9d450db95000.mp h_pre_1.2.2))))))).2.2 (h_atom_cfb4b525ba191638.mp stage8_h_1))))))
 
-theorem stage8_map_213d3b4d0493686e
+theorem stage8_map_18ff5b0f8a564839
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure)
-    (atom_c4550d4e3cc7ed18 : Prop)
-    (h_atom_c4550d4e3cc7ed18 : atom_c4550d4e3cc7ed18 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilProvidesPastoralNeeds c))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilPurposeByCanon445 c) ↔ (atom_c4550d4e3cc7ed18) := by
+    (atom_59d2b86015fff573 : Prop)
+    (h_atom_59d2b86015fff573 : atom_59d2b86015fff573 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilProvidesPastoralNeedsInTerritory c))
+    (atom_125dc8189d0375b9 : Prop)
+    (h_atom_125dc8189d0375b9 : atom_125dc8189d0375b9 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilExercisesGovernancePower c))
+    (atom_96ed38bb017640fa : Prop)
+    (h_atom_96ed38bb017640fa : atom_96ed38bb017640fa ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilExercisesLegislativePower c))
+    (atom_49fe769b12c0ae70 : Prop)
+    (h_atom_49fe769b12c0ae70 : atom_49fe769b12c0ae70 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilSubjectToUniversalLaw c))
+    (atom_f4d5b340148b8bd2 : Prop)
+    (h_atom_f4d5b340148b8bd2 : atom_f4d5b340148b8bd2 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilDecidesMattersForFaithGrowth c))
+    (atom_87dd168284310137 : Prop)
+    (h_atom_87dd168284310137 : atom_87dd168284310137 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilDecidesCommonPastoralAction c))
+    (atom_3645eb5bbd794b9f : Prop)
+    (h_atom_3645eb5bbd794b9f : atom_3645eb5bbd794b9f ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilAddressesMorals c))
+    (atom_4c0d2977a28a8b39 : Prop)
+    (h_atom_4c0d2977a28a8b39 : atom_4c0d2977a28a8b39 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilAddressesCommonEcclesiasticalDiscipline c))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilPurposeByCanon445 c) ↔ ((atom_59d2b86015fff573) ∧ ((atom_125dc8189d0375b9) ∧ ((atom_96ed38bb017640fa) ∧ ((atom_49fe769b12c0ae70) ∧ ((atom_f4d5b340148b8bd2) ∧ ((atom_87dd168284310137) ∧ ((atom_3645eb5bbd794b9f) ∧ (atom_4c0d2977a28a8b39)))))))) := by
   unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilPurposeByCanon445
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_e121cf58e4d4145f
+theorem stage8_map_34a2925568a1b50a
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure)
     (atom_1535782e3631cc30 : Prop)
     (h_atom_1535782e3631cc30 : atom_1535782e3631cc30 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilPurposeByCanon445 c))
-    (atom_c4550d4e3cc7ed18 : Prop)
-    (h_atom_c4550d4e3cc7ed18 : atom_c4550d4e3cc7ed18 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilProvidesPastoralNeeds c))
-    : ((atom_1535782e3631cc30) → (atom_c4550d4e3cc7ed18)) := by
+    (atom_59d2b86015fff573 : Prop)
+    (h_atom_59d2b86015fff573 : atom_59d2b86015fff573 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilProvidesPastoralNeedsInTerritory c))
+    (atom_125dc8189d0375b9 : Prop)
+    (h_atom_125dc8189d0375b9 : atom_125dc8189d0375b9 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilExercisesGovernancePower c))
+    (atom_96ed38bb017640fa : Prop)
+    (h_atom_96ed38bb017640fa : atom_96ed38bb017640fa ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilExercisesLegislativePower c))
+    (atom_49fe769b12c0ae70 : Prop)
+    (h_atom_49fe769b12c0ae70 : atom_49fe769b12c0ae70 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilSubjectToUniversalLaw c))
+    (atom_f4d5b340148b8bd2 : Prop)
+    (h_atom_f4d5b340148b8bd2 : atom_f4d5b340148b8bd2 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilDecidesMattersForFaithGrowth c))
+    (atom_87dd168284310137 : Prop)
+    (h_atom_87dd168284310137 : atom_87dd168284310137 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilDecidesCommonPastoralAction c))
+    (atom_3645eb5bbd794b9f : Prop)
+    (h_atom_3645eb5bbd794b9f : atom_3645eb5bbd794b9f ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilAddressesMorals c))
+    (atom_4c0d2977a28a8b39 : Prop)
+    (h_atom_4c0d2977a28a8b39 : atom_4c0d2977a28a8b39 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure.councilAddressesCommonEcclesiasticalDiscipline c))
+    : ((atom_1535782e3631cc30) → ((atom_59d2b86015fff573) ∧ ((atom_125dc8189d0375b9) ∧ ((atom_96ed38bb017640fa) ∧ ((atom_49fe769b12c0ae70) ∧ ((atom_f4d5b340148b8bd2) ∧ ((atom_87dd168284310137) ∧ ((atom_3645eb5bbd794b9f) ∧ (atom_4c0d2977a28a8b39))))))))) := by
   intro h_pre_0
-  exact (h_atom_c4550d4e3cc7ed18.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))))
+  exact (And.intro ((h_atom_59d2b86015fff573.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).1)) ((And.intro ((h_atom_125dc8189d0375b9.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.1)) ((And.intro ((h_atom_96ed38bb017640fa.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_49fe769b12c0ae70.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.2.1)) ((And.intro ((h_atom_f4d5b340148b8bd2.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.2.2.1)) ((And.intro ((h_atom_87dd168284310137.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.2.2.2.1)) ((And.intro ((h_atom_3645eb5bbd794b9f.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.2.2.2.2.1)) ((h_atom_4c0d2977a28a8b39.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs c ((h_atom_1535782e3631cc30.mp h_pre_0))).2.2.2.2.2.2.2)))))))))))))))
 
 theorem stage8_map_2e592c819804e2dc
     (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceTerritoryAndCouncilActs)
@@ -32781,48 +32889,52 @@ theorem stage8_map_ce119aade6fd568c
   intro h_pre_0
   exact (And.intro ((h_atom_e37ee4339939c63f.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon462p2_bishop_presides_but_may_delegate_individual_sessions s ((h_atom_3df8d6c3a3888935.mp h_pre_0))).1)) ((h_atom_cbe0ffeabe5d5d33.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon462p2_bishop_presides_but_may_delegate_individual_sessions s ((h_atom_3df8d6c3a3888935.mp h_pre_0))).2)))
 
-theorem stage8_map_7d37b1380e79c2c7
-    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation)
-    (atom_58a2923c568fdd71 : Prop)
-    (h_atom_58a2923c568fdd71 : atom_58a2923c568fdd71 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.mandatoryMember s))
-    (atom_8c87100692892858 : Prop)
-    (h_atom_8c87100692892858 : atom_8c87100692892858 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.justImpediment s))
-    (atom_3d7ac5e8703a9b01 : Prop)
-    (h_atom_3d7ac5e8703a9b01 : atom_3d7ac5e8703a9b01 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.memberAttends s))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodMandatoryAttendanceByCanon463 s) ↔ (((atom_58a2923c568fdd71) ∧ (¬ (atom_8c87100692892858))) → (atom_3d7ac5e8703a9b01)) := by
-  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodMandatoryAttendanceByCanon463
+theorem stage8_map_f4448d0bd91e2d6e
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_1373f5662adcebc5 : Prop)
+    (h_atom_1373f5662adcebc5 : atom_1373f5662adcebc5 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLayMemberSelectionByCanon463p1 s))
+    (atom_c7577583716b8d33 : Prop)
+    (h_atom_c7577583716b8d33 : atom_c7577583716b8d33 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodForanePresbyterSelectionByCanon463p1 s))
+    (atom_2f7d7dadea2c90ea : Prop)
+    (h_atom_2f7d7dadea2c90ea : atom_2f7d7dadea2c90ea ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodReligiousSuperiorSelectionByCanon463p1 s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s) ↔ ((atom_1373f5662adcebc5) ∧ ((atom_c7577583716b8d33) ∧ (atom_2f7d7dadea2c90ea))) := by
+  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_77c0edd30721791f
+theorem stage8_map_b23fa88777c5a714
     (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
-    (atom_92ccae7e43c632eb : Prop)
-    (h_atom_92ccae7e43c632eb : atom_92ccae7e43c632eb ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.coadjutorAndAuxiliariesCalled s))
-    (atom_20cd9f757380b30a : Prop)
-    (h_atom_20cd9f757380b30a : atom_20cd9f757380b30a ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.vicarsAndJudicialVicarCalled s))
-    (atom_1e569228fafca501 : Prop)
-    (h_atom_1e569228fafca501 : atom_1e569228fafca501 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.cathedralCanonsCalled s))
-    (atom_b37ea51ecb8e54ac : Prop)
-    (h_atom_b37ea51ecb8e54ac : atom_b37ea51ecb8e54ac ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.presbyteralCouncilMembersCalled s))
-    (atom_8ae0588ebba71f41 : Prop)
-    (h_atom_8ae0588ebba71f41 : atom_8ae0588ebba71f41 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.layFaithfulAndConsecratedMembersChosen s))
-    (atom_dfd82945deb1bd25 : Prop)
-    (h_atom_dfd82945deb1bd25 : atom_dfd82945deb1bd25 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.majorSeminaryRectorCalled s))
-    (atom_9c4197ef3a09a83d : Prop)
-    (h_atom_9c4197ef3a09a83d : atom_9c4197ef3a09a83d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.vicarsForaneCalled s))
-    (atom_ca3e1db802d22e95 : Prop)
-    (h_atom_ca3e1db802d22e95 : atom_ca3e1db802d22e95 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.atLeastOnePresbyterPerForaneVicariateChosen s))
-    (atom_a3948ce9890e5461 : Prop)
-    (h_atom_a3948ce9890e5461 : atom_a3948ce9890e5461 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.substitutePresbyterChosenForImpediment s))
-    (atom_0a144a185683915f : Prop)
-    (h_atom_0a144a185683915f : atom_0a144a185683915f ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.superiorsWithDiocesanHouseCalled s))
-    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1 s) ↔ ((atom_92ccae7e43c632eb) ∧ ((atom_20cd9f757380b30a) ∧ ((atom_1e569228fafca501) ∧ ((atom_b37ea51ecb8e54ac) ∧ ((atom_8ae0588ebba71f41) ∧ ((atom_dfd82945deb1bd25) ∧ ((atom_9c4197ef3a09a83d) ∧ ((atom_ca3e1db802d22e95) ∧ ((atom_a3948ce9890e5461) ∧ (atom_0a144a185683915f)))))))))) := by
+    (atom_30537b3fa3799842 : Prop)
+    (h_atom_30537b3fa3799842 : atom_30537b3fa3799842 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.allCalledRequiredMembersOweParticipation s))
+    (atom_fff68854d8ab8c66 : Prop)
+    (h_atom_fff68854d8ab8c66 : atom_fff68854d8ab8c66 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s))
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1 s) ↔ ((atom_30537b3fa3799842) ∧ ((atom_fff68854d8ab8c66) ∧ (atom_fb4d83b9deaebab4))) := by
   unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_06cae596cd3f2d2d
+theorem stage8_map_b4726cc952f949ff
     (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
     (atom_e979a1cc37eae705 : Prop)
     (h_atom_e979a1cc37eae705 : atom_e979a1cc37eae705 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1 s))
+    (atom_fff68854d8ab8c66 : Prop)
+    (h_atom_fff68854d8ab8c66 : atom_fff68854d8ab8c66 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s))
+    : ((atom_e979a1cc37eae705) → (atom_fff68854d8ab8c66)) := by
+  intro h_pre_0
+  exact (h_atom_fff68854d8ab8c66.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_member_selection_obeys_source_criteria s ((h_atom_e979a1cc37eae705.mp h_pre_0))))
+
+theorem stage8_map_1fbffac590fc9608
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_e979a1cc37eae705 : Prop)
+    (h_atom_e979a1cc37eae705 : atom_e979a1cc37eae705 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1 s))
+    (atom_30537b3fa3799842 : Prop)
+    (h_atom_30537b3fa3799842 : atom_30537b3fa3799842 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.allCalledRequiredMembersOweParticipation s))
+    : ((atom_e979a1cc37eae705) → (atom_30537b3fa3799842)) := by
+  intro h_pre_0
+  exact (h_atom_30537b3fa3799842.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_members_owe_participation s ((h_atom_e979a1cc37eae705.mp h_pre_0))))
+
+theorem stage8_map_33c8ea888dc8f094
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
     (atom_92ccae7e43c632eb : Prop)
     (h_atom_92ccae7e43c632eb : atom_92ccae7e43c632eb ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.coadjutorAndAuxiliariesCalled s))
     (atom_20cd9f757380b30a : Prop)
@@ -32831,35 +32943,143 @@ theorem stage8_map_06cae596cd3f2d2d
     (h_atom_1e569228fafca501 : atom_1e569228fafca501 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.cathedralCanonsCalled s))
     (atom_b37ea51ecb8e54ac : Prop)
     (h_atom_b37ea51ecb8e54ac : atom_b37ea51ecb8e54ac ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.presbyteralCouncilMembersCalled s))
-    (atom_8ae0588ebba71f41 : Prop)
-    (h_atom_8ae0588ebba71f41 : atom_8ae0588ebba71f41 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.layFaithfulAndConsecratedMembersChosen s))
     (atom_dfd82945deb1bd25 : Prop)
     (h_atom_dfd82945deb1bd25 : atom_dfd82945deb1bd25 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.majorSeminaryRectorCalled s))
     (atom_9c4197ef3a09a83d : Prop)
     (h_atom_9c4197ef3a09a83d : atom_9c4197ef3a09a83d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.vicarsForaneCalled s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s) ↔ ((atom_92ccae7e43c632eb) ∧ ((atom_20cd9f757380b30a) ∧ ((atom_1e569228fafca501) ∧ ((atom_b37ea51ecb8e54ac) ∧ ((atom_dfd82945deb1bd25) ∧ (atom_9c4197ef3a09a83d)))))) := by
+  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_29f65eb9088a58ea
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_92ccae7e43c632eb : Prop)
+    (h_atom_92ccae7e43c632eb : atom_92ccae7e43c632eb ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.coadjutorAndAuxiliariesCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_92ccae7e43c632eb)) := by
+  intro h_pre_0
+  exact (h_atom_92ccae7e43c632eb.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i1_coadjutor_and_auxiliary_bishops_are_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_198cd20992bd5b5a
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_20cd9f757380b30a : Prop)
+    (h_atom_20cd9f757380b30a : atom_20cd9f757380b30a ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.vicarsAndJudicialVicarCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_20cd9f757380b30a)) := by
+  intro h_pre_0
+  exact (h_atom_20cd9f757380b30a.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i2_general_episcopal_and_judicial_vicars_are_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_e7aee8a25414a20c
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_1e569228fafca501 : Prop)
+    (h_atom_1e569228fafca501 : atom_1e569228fafca501 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.cathedralCanonsCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_1e569228fafca501)) := by
+  intro h_pre_0
+  exact (h_atom_1e569228fafca501.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i3_cathedral_canons_are_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_ec65663fe0e889d8
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_b37ea51ecb8e54ac : Prop)
+    (h_atom_b37ea51ecb8e54ac : atom_b37ea51ecb8e54ac ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.presbyteralCouncilMembersCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_b37ea51ecb8e54ac)) := by
+  intro h_pre_0
+  exact (h_atom_b37ea51ecb8e54ac.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i4_presbyteral_council_members_are_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_99f0ac9056faa996
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_8ae0588ebba71f41 : Prop)
+    (h_atom_8ae0588ebba71f41 : atom_8ae0588ebba71f41 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.layFaithfulAndConsecratedMembersChosen s))
+    (atom_2dba458c62b60519 : Prop)
+    (h_atom_2dba458c62b60519 : atom_2dba458c62b60519 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.pastoralCouncilExists s))
+    (atom_e7c95eb9c0c88e2d : Prop)
+    (h_atom_e7c95eb9c0c88e2d : atom_e7c95eb9c0c88e2d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.pastoralCouncilSelectsLayMembers s))
+    (atom_7c76737b632789ed : Prop)
+    (h_atom_7c76737b632789ed : atom_7c76737b632789ed ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.bishopDeterminesChosenMannerAndNumber s))
+    (atom_7a9441d605ba522e : Prop)
+    (h_atom_7a9441d605ba522e : atom_7a9441d605ba522e ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.bishopDeterminesLaySelectionMannerWhenNoPastoralCouncil
+  s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLayMemberSelectionByCanon463p1 s) ↔ ((atom_8ae0588ebba71f41) ∧ (((atom_2dba458c62b60519) → ((atom_e7c95eb9c0c88e2d) ∧ (atom_7c76737b632789ed))) ∧ ((¬ (atom_2dba458c62b60519)) → (atom_7a9441d605ba522e)))) := by
+  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLayMemberSelectionByCanon463p1
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_9f04272c69562112
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fff68854d8ab8c66 : Prop)
+    (h_atom_fff68854d8ab8c66 : atom_fff68854d8ab8c66 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s))
+    (atom_1373f5662adcebc5 : Prop)
+    (h_atom_1373f5662adcebc5 : atom_1373f5662adcebc5 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLayMemberSelectionByCanon463p1 s))
+    : ((atom_fff68854d8ab8c66) → (atom_1373f5662adcebc5)) := by
+  intro h_pre_0
+  exact (h_atom_1373f5662adcebc5.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_lay_member_selection_uses_council_or_bishop_route s ((h_atom_fff68854d8ab8c66.mp h_pre_0))))
+
+theorem stage8_map_5fc0d42de346f9d7
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_dfd82945deb1bd25 : Prop)
+    (h_atom_dfd82945deb1bd25 : atom_dfd82945deb1bd25 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.majorSeminaryRectorCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_dfd82945deb1bd25)) := by
+  intro h_pre_0
+  exact (h_atom_dfd82945deb1bd25.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i6_major_seminary_rector_is_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_62c6be92d65999d2
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fb4d83b9deaebab4 : Prop)
+    (h_atom_fb4d83b9deaebab4 : atom_fb4d83b9deaebab4 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1 s))
+    (atom_9c4197ef3a09a83d : Prop)
+    (h_atom_9c4197ef3a09a83d : atom_9c4197ef3a09a83d ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.vicarsForaneCalled s))
+    : ((atom_fb4d83b9deaebab4) → (atom_9c4197ef3a09a83d)) := by
+  intro h_pre_0
+  exact (h_atom_9c4197ef3a09a83d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i7_forane_vicars_are_called s ((h_atom_fb4d83b9deaebab4.mp h_pre_0))))
+
+theorem stage8_map_5514b2051fec0263
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
     (atom_ca3e1db802d22e95 : Prop)
     (h_atom_ca3e1db802d22e95 : atom_ca3e1db802d22e95 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.atLeastOnePresbyterPerForaneVicariateChosen s))
+    (atom_41c7b3b85e9c7ab5 : Prop)
+    (h_atom_41c7b3b85e9c7ab5 : atom_41c7b3b85e9c7ab5 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.allWithCareOfSoulsInVicariateChooseRepresentative
+  s))
     (atom_a3948ce9890e5461 : Prop)
     (h_atom_a3948ce9890e5461 : atom_a3948ce9890e5461 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.substitutePresbyterChosenForImpediment s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodForanePresbyterSelectionByCanon463p1 s) ↔ ((atom_ca3e1db802d22e95) ∧ ((atom_41c7b3b85e9c7ab5) ∧ (atom_a3948ce9890e5461))) := by
+  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodForanePresbyterSelectionByCanon463p1
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_2e2f6c697c33f305
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fff68854d8ab8c66 : Prop)
+    (h_atom_fff68854d8ab8c66 : atom_fff68854d8ab8c66 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s))
+    (atom_c7577583716b8d33 : Prop)
+    (h_atom_c7577583716b8d33 : atom_c7577583716b8d33 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodForanePresbyterSelectionByCanon463p1 s))
+    : ((atom_fff68854d8ab8c66) → (atom_c7577583716b8d33)) := by
+  intro h_pre_0
+  exact (h_atom_c7577583716b8d33.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_forane_presbyter_selection_uses_local_souls_pastors s ((h_atom_fff68854d8ab8c66.mp h_pre_0))))
+
+theorem stage8_map_653b98f4557cf221
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
     (atom_0a144a185683915f : Prop)
     (h_atom_0a144a185683915f : atom_0a144a185683915f ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.superiorsWithDiocesanHouseCalled s))
-    : ((atom_e979a1cc37eae705) → ((atom_92ccae7e43c632eb) ∧ ((atom_20cd9f757380b30a) ∧ ((atom_1e569228fafca501) ∧ ((atom_b37ea51ecb8e54ac) ∧ ((atom_8ae0588ebba71f41) ∧ ((atom_dfd82945deb1bd25) ∧ ((atom_9c4197ef3a09a83d) ∧ ((atom_ca3e1db802d22e95) ∧ ((atom_a3948ce9890e5461) ∧ (atom_0a144a185683915f))))))))))) := by
-  intro h_pre_0
-  exact (And.intro ((h_atom_92ccae7e43c632eb.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).1)) ((And.intro ((h_atom_20cd9f757380b30a.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.1)) ((And.intro ((h_atom_1e569228fafca501.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_b37ea51ecb8e54ac.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.1)) ((And.intro ((h_atom_8ae0588ebba71f41.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.1)) ((And.intro ((h_atom_dfd82945deb1bd25.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.2.1)) ((And.intro ((h_atom_9c4197ef3a09a83d.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.2.2.1)) ((And.intro ((h_atom_ca3e1db802d22e95.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.2.2.2.1)) ((And.intro ((h_atom_a3948ce9890e5461.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.2.2.2.2.1)) ((h_atom_0a144a185683915f.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_clergy_laity_and_local_superiors_are_called s ((h_atom_e979a1cc37eae705.mp h_pre_0))).2.2.2.2.2.2.2.2.2)))))))))))))))))))
+    (atom_556cd118065fd2e1 : Prop)
+    (h_atom_556cd118065fd2e1 : atom_556cd118065fd2e1 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants.bishopDeterminesSuperiorNumberAndMethod s))
+    : (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodReligiousSuperiorSelectionByCanon463p1 s) ↔ ((atom_0a144a185683915f) ∧ (atom_556cd118065fd2e1)) := by
+  unfold CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodReligiousSuperiorSelectionByCanon463p1
+  simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_6fcc231142be1f4c
-    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation)
-    (atom_fc061dd9e9c07b4b : Prop)
-    (h_atom_fc061dd9e9c07b4b : atom_fc061dd9e9c07b4b ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodMandatoryAttendanceByCanon463 s))
-    (atom_58a2923c568fdd71 : Prop)
-    (h_atom_58a2923c568fdd71 : atom_58a2923c568fdd71 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.mandatoryMember s))
-    (atom_8c87100692892858 : Prop)
-    (h_atom_8c87100692892858 : atom_8c87100692892858 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.justImpediment s))
-    (atom_3d7ac5e8703a9b01 : Prop)
-    (h_atom_3d7ac5e8703a9b01 : atom_3d7ac5e8703a9b01 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation.memberAttends s))
-    : ((atom_fc061dd9e9c07b4b) → ((atom_58a2923c568fdd71) → ((¬ (atom_8c87100692892858)) → (atom_3d7ac5e8703a9b01)))) := by
-  intro h_pre_0 h_pre_1 h_pre_2
-  exact (h_atom_3d7ac5e8703a9b01.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.mandatory_synod_member_attends_unless_legitimately_impeded s ((h_atom_fc061dd9e9c07b4b.mp h_pre_0)) ((h_atom_58a2923c568fdd71.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_8c87100692892858.mpr stage8_h_1)))))
+theorem stage8_map_05c64dcb1d1bfadd
+    (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
+    (atom_fff68854d8ab8c66 : Prop)
+    (h_atom_fff68854d8ab8c66 : atom_fff68854d8ab8c66 ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1 s))
+    (atom_2f7d7dadea2c90ea : Prop)
+    (h_atom_2f7d7dadea2c90ea : atom_2f7d7dadea2c90ea ↔ (CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodReligiousSuperiorSelectionByCanon463p1 s))
+    : ((atom_fff68854d8ab8c66) → (atom_2f7d7dadea2c90ea)) := by
+  intro h_pre_0
+  exact (h_atom_2f7d7dadea2c90ea.mpr (@CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop s ((h_atom_fff68854d8ab8c66.mp h_pre_0))))
 
 theorem stage8_map_5b3deab2129550a4
     (s : CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants)
@@ -35013,27 +35233,31 @@ theorem stage8_map_139b6f2f886035a1
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_4109caf3c1c44584.mpr (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon509p2_canonry_recipient_meets_priestly_and_ministry_criteria c ((h_atom_0cb66b05fb32a8c2.mp h_pre_0)) ((h_atom_41894bde9c9abda0.mp h_pre_1))).1)) ((And.intro ((h_atom_8bf12c7c46017234.mpr (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon509p2_canonry_recipient_meets_priestly_and_ministry_criteria c ((h_atom_0cb66b05fb32a8c2.mp h_pre_0)) ((h_atom_41894bde9c9abda0.mp h_pre_1))).2.1)) ((h_atom_953dea80d5987ecc.mpr (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon509p2_canonry_recipient_meets_priestly_and_ministry_criteria c ((h_atom_0cb66b05fb32a8c2.mp h_pre_0)) ((h_atom_41894bde9c9abda0.mp h_pre_1))).2.2)))))
 
-theorem stage8_map_37c902e01fd50f69
+theorem stage8_map_593f3df3f3630c22
     (c : CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules)
+    (atom_090a96f3bd6a5eb4 : Prop)
+    (h_atom_090a96f3bd6a5eb4 : atom_090a96f3bd6a5eb4 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.newParishUnionToChapter c))
     (atom_d44e7c7eddb038c3 : Prop)
     (h_atom_d44e7c7eddb038c3 : atom_d44e7c7eddb038c3 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishUnitedToChapter c))
-    (atom_3c9640961cae50c3 : Prop)
-    (h_atom_3c9640961cae50c3 : atom_3c9640961cae50c3 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishSeparationOrderedByBishop c))
-    : (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.ParishChapterSeparationByCanon510p1 c) ↔ ((atom_d44e7c7eddb038c3) → (atom_3c9640961cae50c3)) := by
+    (atom_f5466ac597b08b7a : Prop)
+    (h_atom_f5466ac597b08b7a : atom_f5466ac597b08b7a ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishSeparatedFromChapterByBishop c))
+    : (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.ParishChapterSeparationByCanon510p1 c) ↔ ((¬ (atom_090a96f3bd6a5eb4)) ∧ ((atom_d44e7c7eddb038c3) → (atom_f5466ac597b08b7a))) := by
   unfold CanonLaw.Stage4.DiocesanCouncilsAndFinance.ParishChapterSeparationByCanon510p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_c1ace582ce8bb0f8
+theorem stage8_map_36f75b8002b00a0b
     (c : CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules)
     (atom_ee2beb1578aeccd0 : Prop)
     (h_atom_ee2beb1578aeccd0 : atom_ee2beb1578aeccd0 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.ParishChapterSeparationByCanon510p1 c))
+    (atom_090a96f3bd6a5eb4 : Prop)
+    (h_atom_090a96f3bd6a5eb4 : atom_090a96f3bd6a5eb4 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.newParishUnionToChapter c))
     (atom_d44e7c7eddb038c3 : Prop)
     (h_atom_d44e7c7eddb038c3 : atom_d44e7c7eddb038c3 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishUnitedToChapter c))
-    (atom_3c9640961cae50c3 : Prop)
-    (h_atom_3c9640961cae50c3 : atom_3c9640961cae50c3 ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishSeparationOrderedByBishop c))
-    : ((atom_ee2beb1578aeccd0) → ((atom_d44e7c7eddb038c3) → (atom_3c9640961cae50c3))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_3c9640961cae50c3.mpr (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon510p1_parish_is_separated_from_chapter c ((h_atom_ee2beb1578aeccd0.mp h_pre_0)) ((h_atom_d44e7c7eddb038c3.mp h_pre_1))))
+    (atom_f5466ac597b08b7a : Prop)
+    (h_atom_f5466ac597b08b7a : atom_f5466ac597b08b7a ↔ (CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules.parishSeparatedFromChapterByBishop c))
+    : ((atom_ee2beb1578aeccd0) → ((¬ (atom_090a96f3bd6a5eb4)) ∧ ((atom_d44e7c7eddb038c3) → (atom_f5466ac597b08b7a)))) := by
+  intro h_pre_0
+  exact (And.intro ((fun stage8_h_1 => (@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon510p1_parish_is_separated_from_chapter c ((h_atom_ee2beb1578aeccd0.mp h_pre_0))).1 (h_atom_090a96f3bd6a5eb4.mp stage8_h_1))) ((fun stage8_h_2 => (h_atom_f5466ac597b08b7a.mpr ((@CanonLaw.Stage4.DiocesanCouncilsAndFinance.canon510p1_parish_is_separated_from_chapter c ((h_atom_ee2beb1578aeccd0.mp h_pre_0))).2 (h_atom_d44e7c7eddb038c3.mp stage8_h_2))))))
 
 theorem stage8_map_c895b5b5c5a26cd0
     (c : CanonLaw.Stage4.DiocesanCouncilsAndFinance.CathedralChapterRules)
@@ -35491,31 +35715,63 @@ theorem stage8_map_7582f64e866af2cf
   intro h_pre_0 h_pre_1
   exact (And.intro ((Or.elim (@CanonLaw.Stage4.ParochialMinistry.canon518_personal_parish_uses_rite_language_nationality_or_other_defined_reason p ((h_atom_bc3f31c65ab67ec0.mp h_pre_0)) ((And.intro ((h_atom_8ab54eb7a89fdcd0.mp h_pre_1.1)) ((h_atom_b4add3d0523a095a.mp h_pre_1.2))))).1 (fun stage8_h_1 => Or.inl (h_atom_ae2eec2f0969bdc6.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a77e1993dc109be4.mpr stage8_h_2)))) ((And.intro ((Or.elim (@CanonLaw.Stage4.ParochialMinistry.canon518_personal_parish_uses_rite_language_nationality_or_other_defined_reason p ((h_atom_bc3f31c65ab67ec0.mp h_pre_0)) ((And.intro ((h_atom_8ab54eb7a89fdcd0.mp h_pre_1.1)) ((h_atom_b4add3d0523a095a.mp h_pre_1.2))))).2.1 (fun stage8_h_3 => Or.inl (h_atom_a4d5c3d15f2f0b47.mpr stage8_h_3)) (fun stage8_h_4 => Or.inr (h_atom_602f336d7df6edaf.mpr stage8_h_4)))) ((h_atom_307807ce5d83c3c9.mpr (@CanonLaw.Stage4.ParochialMinistry.canon518_personal_parish_uses_rite_language_nationality_or_other_defined_reason p ((h_atom_bc3f31c65ab67ec0.mp h_pre_0)) ((And.intro ((h_atom_8ab54eb7a89fdcd0.mp h_pre_1.1)) ((h_atom_b4add3d0523a095a.mp h_pre_1.2))))).2.2)))))
 
-theorem stage8_map_3c86a9883706665b
+theorem stage8_map_cba81648a36aee08
     (p : CanonLaw.Stage4.ParochialMinistry.PastorOffice)
     (atom_45e5ef5519bce57a : Prop)
     (h_atom_45e5ef5519bce57a : atom_45e5ef5519bce57a ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.parishProperPastor p))
+    (atom_68c3985508af2bd9 : Prop)
+    (h_atom_68c3985508af2bd9 : atom_68c3985508af2bd9 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.pastoralCareEntrusted p))
     (atom_77a581d7df4ad069 : Prop)
     (h_atom_77a581d7df4ad069 : atom_77a581d7df4ad069 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.entrustedCommunity p))
     (atom_b28908869ee60bd7 : Prop)
     (h_atom_b28908869ee60bd7 : atom_b28908869ee60bd7 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.underDiocesanBishopAuthority p))
-    : (@CanonLaw.Stage4.ParochialMinistry.ProperPastorByCanon519 p) ↔ ((atom_45e5ef5519bce57a) ∧ ((atom_77a581d7df4ad069) ∧ (atom_b28908869ee60bd7))) := by
+    (atom_0c485fb37d04a599 : Prop)
+    (h_atom_0c485fb37d04a599 : atom_0c485fb37d04a599 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.calledToShareBishopsMinistryOfChrist p))
+    (atom_8a17ceafdf8c57d7 : Prop)
+    (h_atom_8a17ceafdf8c57d7 : atom_8a17ceafdf8c57d7 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesTeachingFunction p))
+    (atom_201ad552948134a8 : Prop)
+    (h_atom_201ad552948134a8 : atom_201ad552948134a8 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesSanctifyingFunction p))
+    (atom_f37eaaff21441567 : Prop)
+    (h_atom_f37eaaff21441567 : atom_f37eaaff21441567 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesGoverningFunction p))
+    (atom_276ed8cdc9ad78a4 : Prop)
+    (h_atom_276ed8cdc9ad78a4 : atom_276ed8cdc9ad78a4 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.cooperatesWithOtherPresbytersOrDeacons p))
+    (atom_0e91a29ce4cee776 : Prop)
+    (h_atom_0e91a29ce4cee776 : atom_0e91a29ce4cee776 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.receivesAssistanceOfLayFaithful p))
+    (atom_25f296383ba86e67 : Prop)
+    (h_atom_25f296383ba86e67 : atom_25f296383ba86e67 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.functionsExercisedAccordingToLaw p))
+    : (@CanonLaw.Stage4.ParochialMinistry.ProperPastorByCanon519 p) ↔ ((atom_45e5ef5519bce57a) ∧ ((atom_68c3985508af2bd9) ∧ ((atom_77a581d7df4ad069) ∧ ((atom_b28908869ee60bd7) ∧ ((atom_0c485fb37d04a599) ∧ ((atom_8a17ceafdf8c57d7) ∧ ((atom_201ad552948134a8) ∧ ((atom_f37eaaff21441567) ∧ ((atom_276ed8cdc9ad78a4) ∧ ((atom_0e91a29ce4cee776) ∧ (atom_25f296383ba86e67))))))))))) := by
   unfold CanonLaw.Stage4.ParochialMinistry.ProperPastorByCanon519
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_3b9efe28a5d4a39a
+theorem stage8_map_994f12f750a778ac
     (p : CanonLaw.Stage4.ParochialMinistry.PastorOffice)
     (atom_c586dc947f4a9d6b : Prop)
     (h_atom_c586dc947f4a9d6b : atom_c586dc947f4a9d6b ↔ (CanonLaw.Stage4.ParochialMinistry.ProperPastorByCanon519 p))
     (atom_45e5ef5519bce57a : Prop)
     (h_atom_45e5ef5519bce57a : atom_45e5ef5519bce57a ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.parishProperPastor p))
+    (atom_68c3985508af2bd9 : Prop)
+    (h_atom_68c3985508af2bd9 : atom_68c3985508af2bd9 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.pastoralCareEntrusted p))
     (atom_77a581d7df4ad069 : Prop)
     (h_atom_77a581d7df4ad069 : atom_77a581d7df4ad069 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.entrustedCommunity p))
     (atom_b28908869ee60bd7 : Prop)
     (h_atom_b28908869ee60bd7 : atom_b28908869ee60bd7 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.underDiocesanBishopAuthority p))
-    : ((atom_c586dc947f4a9d6b) → ((atom_45e5ef5519bce57a) ∧ ((atom_77a581d7df4ad069) ∧ (atom_b28908869ee60bd7)))) := by
+    (atom_0c485fb37d04a599 : Prop)
+    (h_atom_0c485fb37d04a599 : atom_0c485fb37d04a599 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.calledToShareBishopsMinistryOfChrist p))
+    (atom_8a17ceafdf8c57d7 : Prop)
+    (h_atom_8a17ceafdf8c57d7 : atom_8a17ceafdf8c57d7 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesTeachingFunction p))
+    (atom_201ad552948134a8 : Prop)
+    (h_atom_201ad552948134a8 : atom_201ad552948134a8 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesSanctifyingFunction p))
+    (atom_f37eaaff21441567 : Prop)
+    (h_atom_f37eaaff21441567 : atom_f37eaaff21441567 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.exercisesGoverningFunction p))
+    (atom_276ed8cdc9ad78a4 : Prop)
+    (h_atom_276ed8cdc9ad78a4 : atom_276ed8cdc9ad78a4 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.cooperatesWithOtherPresbytersOrDeacons p))
+    (atom_0e91a29ce4cee776 : Prop)
+    (h_atom_0e91a29ce4cee776 : atom_0e91a29ce4cee776 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.receivesAssistanceOfLayFaithful p))
+    (atom_25f296383ba86e67 : Prop)
+    (h_atom_25f296383ba86e67 : atom_25f296383ba86e67 ↔ (CanonLaw.Stage4.ParochialMinistry.PastorOffice.functionsExercisedAccordingToLaw p))
+    : ((atom_c586dc947f4a9d6b) → ((atom_45e5ef5519bce57a) ∧ ((atom_68c3985508af2bd9) ∧ ((atom_77a581d7df4ad069) ∧ ((atom_b28908869ee60bd7) ∧ ((atom_0c485fb37d04a599) ∧ ((atom_8a17ceafdf8c57d7) ∧ ((atom_201ad552948134a8) ∧ ((atom_f37eaaff21441567) ∧ ((atom_276ed8cdc9ad78a4) ∧ ((atom_0e91a29ce4cee776) ∧ (atom_25f296383ba86e67)))))))))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_45e5ef5519bce57a.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).1)) ((And.intro ((h_atom_77a581d7df4ad069.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.1)) ((h_atom_b28908869ee60bd7.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2)))))
+  exact (And.intro ((h_atom_45e5ef5519bce57a.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).1)) ((And.intro ((h_atom_68c3985508af2bd9.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.1)) ((And.intro ((h_atom_77a581d7df4ad069.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_b28908869ee60bd7.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.1)) ((And.intro ((h_atom_0c485fb37d04a599.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.1)) ((And.intro ((h_atom_8a17ceafdf8c57d7.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.1)) ((And.intro ((h_atom_201ad552948134a8.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.2.1)) ((And.intro ((h_atom_f37eaaff21441567.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.2.2.1)) ((And.intro ((h_atom_276ed8cdc9ad78a4.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.2.2.2.1)) ((And.intro ((h_atom_0e91a29ce4cee776.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.2.2.2.2.1)) ((h_atom_25f296383ba86e67.mpr (@CanonLaw.Stage4.ParochialMinistry.canon519_pastor_is_proper_shepherd_under_diocesan_bishop p ((h_atom_c586dc947f4a9d6b.mp h_pre_0))).2.2.2.2.2.2.2.2.2.2)))))))))))))))))))))
 
 theorem stage8_map_ec88b209633458b7
     (g : CanonLaw.Stage4.ParochialMinistry.ParishGovernanceRules)
@@ -36005,19 +36261,73 @@ theorem stage8_map_d8bd3181f35ef0a7
   intro h_pre_0
   exact (And.intro ((h_atom_cd552215376e31b4.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).1)) ((And.intro ((h_atom_0657feccf915de90.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.1)) ((And.intro ((h_atom_23383559c9268ea8.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_924b3c35c3fa890a.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.2.2.1)) ((And.intro ((h_atom_97760e994bcb8330.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.2.2.2.1)) ((And.intro ((h_atom_c55c80f1c478b3a1.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.2.2.2.2.1)) ((h_atom_fe840489e6c54ea3.mpr (@CanonLaw.Stage4.ParochialMinistry.parish_pastoral_functions_include_sacraments_and_funeral_ministry d ((h_atom_48af1a6f74d8f66b.mp h_pre_0))).2.2.2.2.2.2)))))))))))))
 
-theorem stage8_map_a592e64adc071614
+theorem stage8_map_bd3cbb89fbf72586
+    (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
+    (atom_80442d9d781e058f : Prop)
+    (h_atom_80442d9d781e058f : atom_80442d9d781e058f ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.diocesanBishopCompetentToSetOfferingAndRemunerationNorms a))
+    (atom_c413654f1aef9e41 : Prop)
+    (h_atom_c413654f1aef9e41 : atom_c413654f1aef9e41 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.diocesanBishopSetsOfferingAndRemunerationNorms a))
+    (atom_27ec244ad5859015 : Prop)
+    (h_atom_27ec244ad5859015 : atom_27ec244ad5859015 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.presbyteralCouncilHeardBeforeNorms a))
+    (atom_6f87af3b9ece9f2f : Prop)
+    (h_atom_6f87af3b9ece9f2f : atom_6f87af3b9ece9f2f ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.normsProvideForOfferingDestination a))
+    (atom_fbbecb8e05138ff9 : Prop)
+    (h_atom_fbbecb8e05138ff9 : atom_fbbecb8e05138ff9 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.normsProvideForClericRemuneration a))
+    : (@CanonLaw.Stage4.ParochialMinistry.DiocesanOfferingNormsByCanon531 a) ↔ ((atom_80442d9d781e058f) ∧ ((atom_c413654f1aef9e41) → ((atom_27ec244ad5859015) ∧ ((atom_6f87af3b9ece9f2f) ∧ (atom_fbbecb8e05138ff9))))) := by
+  unfold CanonLaw.Stage4.ParochialMinistry.DiocesanOfferingNormsByCanon531
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_a45e2723f52dc69b
+    (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
+    (atom_f994beaa021d03e3 : Prop)
+    (h_atom_f994beaa021d03e3 : atom_f994beaa021d03e3 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishFundOfferingByCanon531 a))
+    (atom_2dd397e2b8f0fe8b : Prop)
+    (h_atom_2dd397e2b8f0fe8b : atom_2dd397e2b8f0fe8b ↔ (CanonLaw.Stage4.ParochialMinistry.DiocesanOfferingNormsByCanon531 a))
+    : (@CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531 a) ↔ ((atom_f994beaa021d03e3) ∧ (atom_2dd397e2b8f0fe8b)) := by
+  unfold CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_92eea6ed531a717d
     (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
     (atom_61045125d32069a4 : Prop)
     (h_atom_61045125d32069a4 : atom_61045125d32069a4 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.parochialFunctionPerformedByAnother a))
     (atom_e661adc73baab1c4 : Prop)
     (h_atom_e661adc73baab1c4 : atom_e661adc73baab1c4 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringReceivedForFunction a))
-    (atom_a6bd4bf170aa64f5 : Prop)
-    (h_atom_a6bd4bf170aa64f5 : atom_a6bd4bf170aa64f5 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringDispositionAccordingToDiocesanNorm a))
-    : (@CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531 a) ↔ (((atom_61045125d32069a4) ∧ (atom_e661adc73baab1c4)) → (atom_a6bd4bf170aa64f5)) := by
-  unfold CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531
+    (atom_abc14ac1a0c9ff77 : Prop)
+    (h_atom_abc14ac1a0c9ff77 : atom_abc14ac1a0c9ff77 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.contraryOffererIntentionClear a))
+    (atom_b9b918d076a3a59d : Prop)
+    (h_atom_b9b918d076a3a59d : atom_b9b918d076a3a59d ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringCarriedIntoParishFund a))
+    : (@CanonLaw.Stage4.ParochialMinistry.ParishFundOfferingByCanon531 a) ↔ (((atom_61045125d32069a4) ∧ ((atom_e661adc73baab1c4) ∧ (¬ (atom_abc14ac1a0c9ff77)))) → (atom_b9b918d076a3a59d)) := by
+  unfold CanonLaw.Stage4.ParochialMinistry.ParishFundOfferingByCanon531
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_7dac9b463c06473d
+theorem stage8_map_a328e524a00cb691
+    (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
+    (atom_873a3be9e3599539 : Prop)
+    (h_atom_873a3be9e3599539 : atom_873a3be9e3599539 ↔ (CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531 a))
+    (atom_80442d9d781e058f : Prop)
+    (h_atom_80442d9d781e058f : atom_80442d9d781e058f ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.diocesanBishopCompetentToSetOfferingAndRemunerationNorms a))
+    : ((atom_873a3be9e3599539) → (atom_80442d9d781e058f)) := by
+  intro h_pre_0
+  exact (h_atom_80442d9d781e058f.mpr (@CanonLaw.Stage4.ParochialMinistry.canon531_diocesan_bishop_has_competence_to_establish_offering_norms a ((h_atom_873a3be9e3599539.mp h_pre_0))))
+
+theorem stage8_map_bc807be2b72f2d76
+    (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
+    (atom_873a3be9e3599539 : Prop)
+    (h_atom_873a3be9e3599539 : atom_873a3be9e3599539 ↔ (CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531 a))
+    (atom_c413654f1aef9e41 : Prop)
+    (h_atom_c413654f1aef9e41 : atom_c413654f1aef9e41 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.diocesanBishopSetsOfferingAndRemunerationNorms a))
+    (atom_27ec244ad5859015 : Prop)
+    (h_atom_27ec244ad5859015 : atom_27ec244ad5859015 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.presbyteralCouncilHeardBeforeNorms a))
+    (atom_6f87af3b9ece9f2f : Prop)
+    (h_atom_6f87af3b9ece9f2f : atom_6f87af3b9ece9f2f ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.normsProvideForOfferingDestination a))
+    (atom_fbbecb8e05138ff9 : Prop)
+    (h_atom_fbbecb8e05138ff9 : atom_fbbecb8e05138ff9 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.normsProvideForClericRemuneration a))
+    : ((atom_873a3be9e3599539) → ((atom_c413654f1aef9e41) → ((atom_27ec244ad5859015) ∧ ((atom_6f87af3b9ece9f2f) ∧ (atom_fbbecb8e05138ff9))))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_27ec244ad5859015.mpr (@CanonLaw.Stage4.ParochialMinistry.canon531_diocesan_bishop_sets_norms_after_hearing_council a ((h_atom_873a3be9e3599539.mp h_pre_0)) ((h_atom_c413654f1aef9e41.mp h_pre_1))).1)) ((And.intro ((h_atom_6f87af3b9ece9f2f.mpr (@CanonLaw.Stage4.ParochialMinistry.canon531_diocesan_bishop_sets_norms_after_hearing_council a ((h_atom_873a3be9e3599539.mp h_pre_0)) ((h_atom_c413654f1aef9e41.mp h_pre_1))).2.1)) ((h_atom_fbbecb8e05138ff9.mpr (@CanonLaw.Stage4.ParochialMinistry.canon531_diocesan_bishop_sets_norms_after_hearing_council a ((h_atom_873a3be9e3599539.mp h_pre_0)) ((h_atom_c413654f1aef9e41.mp h_pre_1))).2.2)))))
+
+theorem stage8_map_8ab6e8e675d3707b
     (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
     (atom_873a3be9e3599539 : Prop)
     (h_atom_873a3be9e3599539 : atom_873a3be9e3599539 ↔ (CanonLaw.Stage4.ParochialMinistry.OfferingDispositionByCanon531 a))
@@ -36025,11 +36335,13 @@ theorem stage8_map_7dac9b463c06473d
     (h_atom_61045125d32069a4 : atom_61045125d32069a4 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.parochialFunctionPerformedByAnother a))
     (atom_e661adc73baab1c4 : Prop)
     (h_atom_e661adc73baab1c4 : atom_e661adc73baab1c4 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringReceivedForFunction a))
-    (atom_a6bd4bf170aa64f5 : Prop)
-    (h_atom_a6bd4bf170aa64f5 : atom_a6bd4bf170aa64f5 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringDispositionAccordingToDiocesanNorm a))
-    : ((atom_873a3be9e3599539) → ((atom_61045125d32069a4) → ((atom_e661adc73baab1c4) → (atom_a6bd4bf170aa64f5)))) := by
-  intro h_pre_0 h_pre_1 h_pre_2
-  exact (h_atom_a6bd4bf170aa64f5.mpr (@CanonLaw.Stage4.ParochialMinistry.offerings_from_parochial_functions_follow_diocesan_disposition_norm a ((h_atom_873a3be9e3599539.mp h_pre_0)) ((h_atom_61045125d32069a4.mp h_pre_1)) ((h_atom_e661adc73baab1c4.mp h_pre_2))))
+    (atom_abc14ac1a0c9ff77 : Prop)
+    (h_atom_abc14ac1a0c9ff77 : atom_abc14ac1a0c9ff77 ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.contraryOffererIntentionClear a))
+    (atom_b9b918d076a3a59d : Prop)
+    (h_atom_b9b918d076a3a59d : atom_b9b918d076a3a59d ↔ (CanonLaw.Stage4.ParochialMinistry.ParishAdministration.offeringCarriedIntoParishFund a))
+    : ((atom_873a3be9e3599539) → ((atom_61045125d32069a4) → ((atom_e661adc73baab1c4) → ((¬ (atom_abc14ac1a0c9ff77)) → (atom_b9b918d076a3a59d))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
+  exact (h_atom_b9b918d076a3a59d.mpr (@CanonLaw.Stage4.ParochialMinistry.offerings_from_parochial_functions_follow_diocesan_disposition_norm a ((h_atom_873a3be9e3599539.mp h_pre_0)) ((h_atom_61045125d32069a4.mp h_pre_1)) ((h_atom_e661adc73baab1c4.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_abc14ac1a0c9ff77.mpr stage8_h_1)))))
 
 theorem stage8_map_f30f05d1a26914a1
     (p : CanonLaw.Stage4.ParochialMinistry.PastorOffice)
@@ -39654,27 +39966,23 @@ theorem stage8_map_5369970462c63752
   intro h_pre_0
   exact (h_atom_af339d9f6a9a0d78.mpr (@CanonLaw.Stage4.ConsecratedLife.canon624p3_superior_may_be_removed_or_transferred_for_proper_cause g ((h_atom_25e2d1ec21d40c46.mp h_pre_0))))
 
-theorem stage8_map_793cee21e615ceda
+theorem stage8_map_bc55699563f95f4b
     (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
-    (atom_d567e97f495d38ad : Prop)
-    (h_atom_d567e97f495d38ad : atom_d567e97f495d38ad ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.superiorConstitutedAccordingToConstitutions g))
-    (atom_f40dfbd46fbecc51 : Prop)
-    (h_atom_f40dfbd46fbecc51 : atom_f40dfbd46fbecc51 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.appointmentsAndElectionsFollowUniversalAndProperLaw g))
-    : (@CanonLaw.Stage4.ConsecratedLife.SuperiorConstitutionByCanon625p1 g) ↔ ((atom_d567e97f495d38ad) ∧ (atom_f40dfbd46fbecc51)) := by
+    (atom_a9432dca65f23e00 : Prop)
+    (h_atom_a9432dca65f23e00 : atom_a9432dca65f23e00 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.supremeModeratorDesignatedAccordingToConstitutions g))
+    : (@CanonLaw.Stage4.ConsecratedLife.SuperiorConstitutionByCanon625p1 g) ↔ (atom_a9432dca65f23e00) := by
   unfold CanonLaw.Stage4.ConsecratedLife.SuperiorConstitutionByCanon625p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_799e8f4e072c2575
+theorem stage8_map_13a66435e32d3775
     (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
     (atom_86da9990e5dfca12 : Prop)
     (h_atom_86da9990e5dfca12 : atom_86da9990e5dfca12 ↔ (CanonLaw.Stage4.ConsecratedLife.SuperiorConstitutionByCanon625p1 g))
-    (atom_d567e97f495d38ad : Prop)
-    (h_atom_d567e97f495d38ad : atom_d567e97f495d38ad ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.superiorConstitutedAccordingToConstitutions g))
-    (atom_f40dfbd46fbecc51 : Prop)
-    (h_atom_f40dfbd46fbecc51 : atom_f40dfbd46fbecc51 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.appointmentsAndElectionsFollowUniversalAndProperLaw g))
-    : ((atom_86da9990e5dfca12) → ((atom_d567e97f495d38ad) ∧ (atom_f40dfbd46fbecc51))) := by
+    (atom_a9432dca65f23e00 : Prop)
+    (h_atom_a9432dca65f23e00 : atom_a9432dca65f23e00 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.supremeModeratorDesignatedAccordingToConstitutions g))
+    : ((atom_86da9990e5dfca12) → (atom_a9432dca65f23e00)) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_d567e97f495d38ad.mpr (@CanonLaw.Stage4.ConsecratedLife.canon625p1_superiors_are_constituted_under_constitutions_and_universal_law g ((h_atom_86da9990e5dfca12.mp h_pre_0))).1)) ((h_atom_f40dfbd46fbecc51.mpr (@CanonLaw.Stage4.ConsecratedLife.canon625p1_superiors_are_constituted_under_constitutions_and_universal_law g ((h_atom_86da9990e5dfca12.mp h_pre_0))).2)))
+  exact (h_atom_a9432dca65f23e00.mpr (@CanonLaw.Stage4.ConsecratedLife.canon625p1_supreme_moderator_is_designated_under_constitutions g ((h_atom_86da9990e5dfca12.mp h_pre_0))))
 
 theorem stage8_map_da156beef64306e7
     (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
@@ -39934,27 +40242,53 @@ theorem stage8_map_b738ae9b4d6d070a
   intro h_pre_0
   exact (h_atom_4af3955a683c6337.mpr (@CanonLaw.Stage4.ConsecratedLife.canon632_proper_law_defines_other_chapters_and_assemblies g ((h_atom_48ad67745f77c3a7.mp h_pre_0))))
 
-theorem stage8_map_aa67bb6ca50c4f36
+theorem stage8_map_9aa5d8db18ed3241
     (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
+    (atom_e3ad5186ddcd34ef : Prop)
+    (h_atom_e3ad5186ddcd34ef : atom_e3ad5186ddcd34ef ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansFaithfullyFulfillAssignedTask g))
+    (atom_0c4227ef0025a2f4 : Prop)
+    (h_atom_0c4227ef0025a2f4 : atom_0c4227ef0025a2f4 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansFollowUniversalAndProperLaw g))
     (atom_ddd29dff133a3c6d : Prop)
     (h_atom_ddd29dff133a3c6d : atom_ddd29dff133a3c6d ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansExpressAllMembersForCommonGood g))
-    (atom_6b25a429db647541 : Prop)
-    (h_atom_6b25a429db647541 : atom_6b25a429db647541 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationUsedWithPrudentDiscretion g))
-    : (@CanonLaw.Stage4.ConsecratedLife.ParticipationByCanon633 g) ↔ ((atom_ddd29dff133a3c6d) ∧ (atom_6b25a429db647541)) := by
-  unfold CanonLaw.Stage4.ConsecratedLife.ParticipationByCanon633
+    : (@CanonLaw.Stage4.ConsecratedLife.ParticipationOrganFaithfulnessByCanon633p1 g) ↔ ((atom_e3ad5186ddcd34ef) ∧ ((atom_0c4227ef0025a2f4) ∧ (atom_ddd29dff133a3c6d))) := by
+  unfold CanonLaw.Stage4.ConsecratedLife.ParticipationOrganFaithfulnessByCanon633p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_3ec8b28e5754f1a6
+theorem stage8_map_ed51bb37203665de
     (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
-    (atom_dc8989a84b307e15 : Prop)
-    (h_atom_dc8989a84b307e15 : atom_dc8989a84b307e15 ↔ (CanonLaw.Stage4.ConsecratedLife.ParticipationByCanon633 g))
+    (atom_cd09872f33252fd4 : Prop)
+    (h_atom_cd09872f33252fd4 : atom_cd09872f33252fd4 ↔ (CanonLaw.Stage4.ConsecratedLife.ParticipationOrganFaithfulnessByCanon633p1 g))
+    (atom_e3ad5186ddcd34ef : Prop)
+    (h_atom_e3ad5186ddcd34ef : atom_e3ad5186ddcd34ef ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansFaithfullyFulfillAssignedTask g))
+    (atom_0c4227ef0025a2f4 : Prop)
+    (h_atom_0c4227ef0025a2f4 : atom_0c4227ef0025a2f4 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansFollowUniversalAndProperLaw g))
     (atom_ddd29dff133a3c6d : Prop)
     (h_atom_ddd29dff133a3c6d : atom_ddd29dff133a3c6d ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationOrgansExpressAllMembersForCommonGood g))
+    : ((atom_cd09872f33252fd4) → ((atom_e3ad5186ddcd34ef) ∧ ((atom_0c4227ef0025a2f4) ∧ (atom_ddd29dff133a3c6d)))) := by
+  intro h_pre_0
+  exact (And.intro ((h_atom_e3ad5186ddcd34ef.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633p1_participation_organs_faithfully_follow_law g ((h_atom_cd09872f33252fd4.mp h_pre_0))).1)) ((And.intro ((h_atom_0c4227ef0025a2f4.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633p1_participation_organs_faithfully_follow_law g ((h_atom_cd09872f33252fd4.mp h_pre_0))).2.1)) ((h_atom_ddd29dff133a3c6d.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633p1_participation_organs_faithfully_follow_law g ((h_atom_cd09872f33252fd4.mp h_pre_0))).2.2)))))
+
+theorem stage8_map_892be8d4b13f92d8
+    (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
     (atom_6b25a429db647541 : Prop)
     (h_atom_6b25a429db647541 : atom_6b25a429db647541 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationUsedWithPrudentDiscretion g))
-    : ((atom_dc8989a84b307e15) → ((atom_ddd29dff133a3c6d) ∧ (atom_6b25a429db647541))) := by
+    (atom_642c65719378bdb2 : Prop)
+    (h_atom_642c65719378bdb2 : atom_642c65719378bdb2 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationMethodConformsToInstituteNatureAndPurpose g))
+    : (@CanonLaw.Stage4.ConsecratedLife.ParticipationExpressionByCanon633p2 g) ↔ ((atom_6b25a429db647541) ∧ (atom_642c65719378bdb2)) := by
+  unfold CanonLaw.Stage4.ConsecratedLife.ParticipationExpressionByCanon633p2
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_d6c45db1504f1378
+    (g : CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms)
+    (atom_ce256f1906d1a917 : Prop)
+    (h_atom_ce256f1906d1a917 : atom_ce256f1906d1a917 ↔ (CanonLaw.Stage4.ConsecratedLife.ParticipationExpressionByCanon633p2 g))
+    (atom_6b25a429db647541 : Prop)
+    (h_atom_6b25a429db647541 : atom_6b25a429db647541 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationUsedWithPrudentDiscretion g))
+    (atom_642c65719378bdb2 : Prop)
+    (h_atom_642c65719378bdb2 : atom_642c65719378bdb2 ↔ (CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms.participationMethodConformsToInstituteNatureAndPurpose g))
+    : ((atom_ce256f1906d1a917) → ((atom_6b25a429db647541) ∧ (atom_642c65719378bdb2))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_ddd29dff133a3c6d.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633_participation_organs_serve_common_good_with_discretion g ((h_atom_dc8989a84b307e15.mp h_pre_0))).1)) ((h_atom_6b25a429db647541.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633_participation_organs_serve_common_good_with_discretion g ((h_atom_dc8989a84b307e15.mp h_pre_0))).2)))
+  exact (And.intro ((h_atom_6b25a429db647541.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633p2_organs_prudently_express_all_members_concern g ((h_atom_ce256f1906d1a917.mp h_pre_0))).1)) ((h_atom_642c65719378bdb2.mpr (@CanonLaw.Stage4.ConsecratedLife.canon633p2_organs_prudently_express_all_members_concern g ((h_atom_ce256f1906d1a917.mp h_pre_0))).2)))
 
 theorem stage8_map_f7c0a532a416f727
     (i : CanonLaw.Stage4.ConsecratedLife.InstituteIdentity)
@@ -42366,35 +42700,55 @@ theorem stage8_map_7dd68be0caf3071c
   intro h_pre_0 h_pre_1
   exact (Or.elim (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.canon682p2_either_authority_can_remove_after_notifying_the_other r ((h_atom_0ec41bd250695a35.mp h_pre_0)) ((h_atom_33f9f44417a023f6.mp h_pre_1))) (fun stage8_h_1 => Or.inl (h_atom_0d76e85de838d5ce.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_72d4572658e3e490.mpr stage8_h_2)))
 
-theorem stage8_map_24166bfdd8db28f9
+theorem stage8_map_280bd022ec848215
     (r : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations)
     (atom_ea9ff6f0fa10792a : Prop)
     (h_atom_ea9ff6f0fa10792a : atom_ea9ff6f0fa10792a ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.pastoralVisitationOrNecessity r))
-    (atom_93660a8c899725bb : Prop)
-    (h_atom_93660a8c899725bb : atom_93660a8c899725bb ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.religiousChurchOratorySchoolOrCharityWork r))
+    (atom_8243152b6e4feb0d : Prop)
+    (h_atom_8243152b6e4feb0d : atom_8243152b6e4feb0d ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.churchOrOratoryHabituallyFrequentedByFaithful
+  r))
+    (atom_dc447e8c5e77ed28 : Prop)
+    (h_atom_dc447e8c5e77ed28 : atom_dc447e8c5e77ed28 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.schoolEntrustedToReligious r))
     (atom_3059a8ed78159700 : Prop)
     (h_atom_3059a8ed78159700 : atom_3059a8ed78159700 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.schoolOpenOnlyToInstituteStudents r))
-    (atom_89463f59c45bf6b1 : Prop)
-    (h_atom_89463f59c45bf6b1 : atom_89463f59c45bf6b1 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.bishopVisitsWork r))
-    : (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.EpiscopalVisitationByCanon683p1 r) ↔ (((atom_ea9ff6f0fa10792a) ∧ ((atom_93660a8c899725bb) ∧ (¬ (atom_3059a8ed78159700)))) → (atom_89463f59c45bf6b1)) := by
+    (atom_e56f41ba6567157a : Prop)
+    (h_atom_e56f41ba6567157a : atom_e56f41ba6567157a ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.otherWorkEntrustedToReligious r))
+    (atom_f777d24459836735 : Prop)
+    (h_atom_f777d24459836735 : atom_f777d24459836735 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal
+  r))
+    (atom_5b99824ca045240c : Prop)
+    (h_atom_5b99824ca045240c : atom_5b99824ca045240c ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.bishopHasCanon683p1VisitationFaculty r))
+    (atom_28450099b23f8180 : Prop)
+    (h_atom_28450099b23f8180 : atom_28450099b23f8180 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.visitationMayBePersonallyOrByDelegate r))
+    : (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.EpiscopalVisitationByCanon683p1 r) ↔ (((atom_ea9ff6f0fa10792a) ∧ ((atom_8243152b6e4feb0d) ∨ (((atom_dc447e8c5e77ed28) ∧ (¬ (atom_3059a8ed78159700))) ∨ ((atom_e56f41ba6567157a) ∧ (atom_f777d24459836735))))) → ((atom_5b99824ca045240c) ∧ (atom_28450099b23f8180))) := by
   unfold CanonLaw.Stage4.ReligiousGovernanceAndTransfer.EpiscopalVisitationByCanon683p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_0432a3f398373de7
+theorem stage8_map_71d1546368cc2c85
     (r : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations)
     (atom_1a06fdd83ad8895c : Prop)
     (h_atom_1a06fdd83ad8895c : atom_1a06fdd83ad8895c ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.EpiscopalVisitationByCanon683p1 r))
     (atom_ea9ff6f0fa10792a : Prop)
     (h_atom_ea9ff6f0fa10792a : atom_ea9ff6f0fa10792a ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.pastoralVisitationOrNecessity r))
-    (atom_93660a8c899725bb : Prop)
-    (h_atom_93660a8c899725bb : atom_93660a8c899725bb ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.religiousChurchOratorySchoolOrCharityWork r))
+    (atom_8243152b6e4feb0d : Prop)
+    (h_atom_8243152b6e4feb0d : atom_8243152b6e4feb0d ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.churchOrOratoryHabituallyFrequentedByFaithful
+  r))
+    (atom_dc447e8c5e77ed28 : Prop)
+    (h_atom_dc447e8c5e77ed28 : atom_dc447e8c5e77ed28 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.schoolEntrustedToReligious r))
     (atom_3059a8ed78159700 : Prop)
     (h_atom_3059a8ed78159700 : atom_3059a8ed78159700 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.schoolOpenOnlyToInstituteStudents r))
-    (atom_89463f59c45bf6b1 : Prop)
-    (h_atom_89463f59c45bf6b1 : atom_89463f59c45bf6b1 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.bishopVisitsWork r))
-    : ((atom_1a06fdd83ad8895c) → ((atom_ea9ff6f0fa10792a) → ((atom_93660a8c899725bb) → ((¬ (atom_3059a8ed78159700)) → (atom_89463f59c45bf6b1))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
-  exact (h_atom_89463f59c45bf6b1.mpr (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.canon683p1_visitation_excludes_school_only_for_institute_students r ((h_atom_1a06fdd83ad8895c.mp h_pre_0)) ((h_atom_ea9ff6f0fa10792a.mp h_pre_1)) ((h_atom_93660a8c899725bb.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_3059a8ed78159700.mpr stage8_h_1)))))
+    (atom_e56f41ba6567157a : Prop)
+    (h_atom_e56f41ba6567157a : atom_e56f41ba6567157a ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.otherWorkEntrustedToReligious r))
+    (atom_f777d24459836735 : Prop)
+    (h_atom_f777d24459836735 : atom_f777d24459836735 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.otherWorkIsReligiousOrCharitableAndSpiritualOrTemporal
+  r))
+    (atom_5b99824ca045240c : Prop)
+    (h_atom_5b99824ca045240c : atom_5b99824ca045240c ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.bishopHasCanon683p1VisitationFaculty r))
+    (atom_28450099b23f8180 : Prop)
+    (h_atom_28450099b23f8180 : atom_28450099b23f8180 ↔ (CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations.visitationMayBePersonallyOrByDelegate r))
+    : ((atom_1a06fdd83ad8895c) → ((atom_ea9ff6f0fa10792a) → (((atom_8243152b6e4feb0d) ∨ (((atom_dc447e8c5e77ed28) ∧ (¬ (atom_3059a8ed78159700))) ∨ ((atom_e56f41ba6567157a) ∧ (atom_f777d24459836735)))) → ((atom_5b99824ca045240c) ∧ (atom_28450099b23f8180))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (And.intro ((h_atom_5b99824ca045240c.mpr (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.canon683p1_eligible_work_is_within_bishops_visitation_faculty r ((h_atom_1a06fdd83ad8895c.mp h_pre_0)) ((h_atom_ea9ff6f0fa10792a.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_8243152b6e4feb0d.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (Or.elim stage8_h_2 (fun stage8_h_3 => Or.inl (And.intro ((h_atom_dc447e8c5e77ed28.mp stage8_h_3.1)) ((fun stage8_h_5 => stage8_h_3.2 (h_atom_3059a8ed78159700.mpr stage8_h_5))))) (fun stage8_h_4 => Or.inr (And.intro ((h_atom_e56f41ba6567157a.mp stage8_h_4.1)) ((h_atom_f777d24459836735.mp stage8_h_4.2))))))))).1)) ((h_atom_28450099b23f8180.mpr (@CanonLaw.Stage4.ReligiousGovernanceAndTransfer.canon683p1_eligible_work_is_within_bishops_visitation_faculty r ((h_atom_1a06fdd83ad8895c.mp h_pre_0)) ((h_atom_ea9ff6f0fa10792a.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_8243152b6e4feb0d.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (Or.elim stage8_h_2 (fun stage8_h_3 => Or.inl (And.intro ((h_atom_dc447e8c5e77ed28.mp stage8_h_3.1)) ((fun stage8_h_5 => stage8_h_3.2 (h_atom_3059a8ed78159700.mpr stage8_h_5))))) (fun stage8_h_4 => Or.inr (And.intro ((h_atom_e56f41ba6567157a.mp stage8_h_4.1)) ((h_atom_f777d24459836735.mp stage8_h_4.2))))))))).2)))
 
 theorem stage8_map_c15e732293fdacac
     (r : CanonLaw.Stage4.ReligiousGovernanceAndTransfer.ReligiousApostolateRelations)
@@ -42790,7 +43144,7 @@ theorem stage8_map_ddaea590ab1c5ec6
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (And.intro ((h_atom_83e07d4652f6f823.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant c ((h_atom_f3b78dc8e426be85.mp h_pre_0)) ((h_atom_4860087eab8b62ec.mp h_pre_1)) ((h_atom_32cf4d299bdc8ceb.mp h_pre_2)) ((h_atom_3d0d455560a883cc.mp h_pre_3))).1)) ((h_atom_e0aa9af8897ebd5d.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant c ((h_atom_f3b78dc8e426be85.mp h_pre_0)) ((h_atom_4860087eab8b62ec.mp h_pre_1)) ((h_atom_32cf4d299bdc8ceb.mp h_pre_2)) ((h_atom_3d0d455560a883cc.mp h_pre_3))).2)))
 
-theorem stage8_map_cb056657464e5e6f
+theorem stage8_map_0bfbfd093b8b7ac5
     (c : CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase)
     (atom_02d0ec20a898c395 : Prop)
     (h_atom_02d0ec20a898c395 : atom_02d0ec20a898c395 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.exclaustratedMember c))
@@ -42798,9 +43152,59 @@ theorem stage8_map_cb056657464e5e6f
     (h_atom_17677972bf93da18 : atom_17677972bf93da18 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.obligationsIncompatibleWithExclaustration c))
     (atom_0482fe85eec434de : Prop)
     (h_atom_0482fe85eec434de : atom_0482fe85eec434de ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.incompatibleObligationsReleased c))
-    : (@CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687 c) ↔ (((atom_02d0ec20a898c395) ∧ (atom_17677972bf93da18)) → (atom_0482fe85eec434de)) := by
+    (atom_a7e74e2155c8f9c9 : Prop)
+    (h_atom_a7e74e2155c8f9c9 : atom_a7e74e2155c8f9c9 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.memberRemainsDependentOnAndUnderCareOfSuperiors c))
+    (atom_162f94ca457c97c0 : Prop)
+    (h_atom_162f94ca457c97c0 : atom_162f94ca457c97c0 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.cleric c))
+    (atom_18b6f4da7ec7ec5b : Prop)
+    (h_atom_18b6f4da7ec7ec5b : atom_18b6f4da7ec7ec5b ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.clericRemainsSubjectToLocalOrdinary c))
+    (atom_efbec23ac4b7c03b : Prop)
+    (h_atom_efbec23ac4b7c03b : atom_efbec23ac4b7c03b ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.indultProvidesOtherwiseForHabit c))
+    (atom_874cea0650cea016 : Prop)
+    (h_atom_874cea0650cea016 : atom_874cea0650cea016 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.memberPermittedToWearHabit c))
+    : (@CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687 c) ↔ ((((atom_02d0ec20a898c395) ∧ (atom_17677972bf93da18)) → (atom_0482fe85eec434de)) ∧ (((atom_02d0ec20a898c395) → (atom_a7e74e2155c8f9c9)) ∧ ((((atom_02d0ec20a898c395) ∧ (atom_162f94ca457c97c0)) → (atom_18b6f4da7ec7ec5b)) ∧ (((atom_02d0ec20a898c395) ∧ (¬ (atom_efbec23ac4b7c03b))) → (atom_874cea0650cea016))))) := by
   unfold CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687
   simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_269a9a76ab493adc
+    (c : CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase)
+    (atom_a91dd338430c8dd3 : Prop)
+    (h_atom_a91dd338430c8dd3 : atom_a91dd338430c8dd3 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687 c))
+    (atom_02d0ec20a898c395 : Prop)
+    (h_atom_02d0ec20a898c395 : atom_02d0ec20a898c395 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.exclaustratedMember c))
+    (atom_162f94ca457c97c0 : Prop)
+    (h_atom_162f94ca457c97c0 : atom_162f94ca457c97c0 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.cleric c))
+    (atom_18b6f4da7ec7ec5b : Prop)
+    (h_atom_18b6f4da7ec7ec5b : atom_18b6f4da7ec7ec5b ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.clericRemainsSubjectToLocalOrdinary c))
+    : ((atom_a91dd338430c8dd3) → ((atom_02d0ec20a898c395) → ((atom_162f94ca457c97c0) → (atom_18b6f4da7ec7ec5b)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_18b6f4da7ec7ec5b.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon687_exclaustrated_cleric_remains_subject_to_local_ordinary c ((h_atom_a91dd338430c8dd3.mp h_pre_0)) ((h_atom_02d0ec20a898c395.mp h_pre_1)) ((h_atom_162f94ca457c97c0.mp h_pre_2))))
+
+theorem stage8_map_98a589cfce50a0f0
+    (c : CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase)
+    (atom_a91dd338430c8dd3 : Prop)
+    (h_atom_a91dd338430c8dd3 : atom_a91dd338430c8dd3 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687 c))
+    (atom_02d0ec20a898c395 : Prop)
+    (h_atom_02d0ec20a898c395 : atom_02d0ec20a898c395 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.exclaustratedMember c))
+    (atom_efbec23ac4b7c03b : Prop)
+    (h_atom_efbec23ac4b7c03b : atom_efbec23ac4b7c03b ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.indultProvidesOtherwiseForHabit c))
+    (atom_874cea0650cea016 : Prop)
+    (h_atom_874cea0650cea016 : atom_874cea0650cea016 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.memberPermittedToWearHabit c))
+    : ((atom_a91dd338430c8dd3) → ((atom_02d0ec20a898c395) → ((¬ (atom_efbec23ac4b7c03b)) → (atom_874cea0650cea016)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_874cea0650cea016.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise c ((h_atom_a91dd338430c8dd3.mp h_pre_0)) ((h_atom_02d0ec20a898c395.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_efbec23ac4b7c03b.mpr stage8_h_1)))))
+
+theorem stage8_map_20ae6223d3824e84
+    (c : CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase)
+    (atom_a91dd338430c8dd3 : Prop)
+    (h_atom_a91dd338430c8dd3 : atom_a91dd338430c8dd3 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustratedObligationsByCanon687 c))
+    (atom_02d0ec20a898c395 : Prop)
+    (h_atom_02d0ec20a898c395 : atom_02d0ec20a898c395 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.exclaustratedMember c))
+    (atom_a7e74e2155c8f9c9 : Prop)
+    (h_atom_a7e74e2155c8f9c9 : atom_a7e74e2155c8f9c9 ↔ (CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase.memberRemainsDependentOnAndUnderCareOfSuperiors c))
+    : ((atom_a91dd338430c8dd3) → ((atom_02d0ec20a898c395) → (atom_a7e74e2155c8f9c9))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_a7e74e2155c8f9c9.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon687_exclaustrated_member_remains_under_superior_care c ((h_atom_a91dd338430c8dd3.mp h_pre_0)) ((h_atom_02d0ec20a898c395.mp h_pre_1))))
 
 theorem stage8_map_be37349611c67c6e
     (c : CanonLaw.Stage4.ReligiousSeparation.ExclaustrationCase)
@@ -43140,15 +43544,17 @@ theorem stage8_map_01919bee5578ced5
   unfold CanonLaw.Stage4.ReligiousSeparation.AdExperimentumIncardinationByCanon693
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_ab76a9453d313ac5
+theorem stage8_map_150534599db10262
     (d : CanonLaw.Stage4.ReligiousSeparation.DepartureCase)
     (atom_7e5e1121ba11a642 : Prop)
     (h_atom_7e5e1121ba11a642 : atom_7e5e1121ba11a642 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.cleric d))
-    (atom_f2966d8914b680fd : Prop)
-    (h_atom_f2966d8914b680fd : atom_f2966d8914b680fd ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.acceptingBishopIncardinates d))
     (atom_3ac1d608772098e2 : Prop)
     (h_atom_3ac1d608772098e2 : atom_3ac1d608772098e2 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.clericalIndultGranted d))
-    : (@CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 d) ↔ (((atom_7e5e1121ba11a642) ∧ (atom_f2966d8914b680fd)) → (atom_3ac1d608772098e2)) := by
+    (atom_f2966d8914b680fd : Prop)
+    (h_atom_f2966d8914b680fd : atom_f2966d8914b680fd ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.acceptingBishopIncardinates d))
+    (atom_96ed94eba1864011 : Prop)
+    (h_atom_96ed94eba1864011 : atom_96ed94eba1864011 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.bishopReceivesClericAdExperimentum d))
+    : (@CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 d) ↔ ((atom_7e5e1121ba11a642) → ((atom_3ac1d608772098e2) → ((atom_f2966d8914b680fd) ∨ (atom_96ed94eba1864011)))) := by
   unfold CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -43168,19 +43574,21 @@ theorem stage8_map_684d4e5419c9affe
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (h_atom_5a3b804b76527436.mpr (@CanonLaw.Stage4.ReligiousSeparation.canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal d ((h_atom_09c0e0a9d98bfa6b.mp h_pre_0)) ((h_atom_96ed94eba1864011.mp h_pre_1)) ((h_atom_65cb49e24416e79c.mp h_pre_2)) ((fun stage8_h_1 => h_pre_3 (h_atom_c755dec9c4a79665.mpr stage8_h_1)))))
 
-theorem stage8_map_9e73de77f04a04c5
+theorem stage8_map_17eaa2b6fe1cad4f
     (d : CanonLaw.Stage4.ReligiousSeparation.DepartureCase)
     (atom_8ab5961e148e3611 : Prop)
     (h_atom_8ab5961e148e3611 : atom_8ab5961e148e3611 ↔ (CanonLaw.Stage4.ReligiousSeparation.ClericDepartureByCanon693 d))
     (atom_7e5e1121ba11a642 : Prop)
     (h_atom_7e5e1121ba11a642 : atom_7e5e1121ba11a642 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.cleric d))
-    (atom_f2966d8914b680fd : Prop)
-    (h_atom_f2966d8914b680fd : atom_f2966d8914b680fd ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.acceptingBishopIncardinates d))
     (atom_3ac1d608772098e2 : Prop)
     (h_atom_3ac1d608772098e2 : atom_3ac1d608772098e2 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.clericalIndultGranted d))
-    : ((atom_8ab5961e148e3611) → ((atom_7e5e1121ba11a642) → ((atom_f2966d8914b680fd) → (atom_3ac1d608772098e2)))) := by
+    (atom_f2966d8914b680fd : Prop)
+    (h_atom_f2966d8914b680fd : atom_f2966d8914b680fd ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.acceptingBishopIncardinates d))
+    (atom_96ed94eba1864011 : Prop)
+    (h_atom_96ed94eba1864011 : atom_96ed94eba1864011 ↔ (CanonLaw.Stage4.ReligiousSeparation.DepartureCase.bishopReceivesClericAdExperimentum d))
+    : ((atom_8ab5961e148e3611) → ((atom_7e5e1121ba11a642) → ((atom_3ac1d608772098e2) → ((atom_f2966d8914b680fd) ∨ (atom_96ed94eba1864011))))) := by
   intro h_pre_0 h_pre_1 h_pre_2
-  exact (h_atom_3ac1d608772098e2.mpr (@CanonLaw.Stage4.ReligiousSeparation.cleric_departure_requires_bishop_incardination d ((h_atom_8ab5961e148e3611.mp h_pre_0)) ((h_atom_7e5e1121ba11a642.mp h_pre_1)) ((h_atom_f2966d8914b680fd.mp h_pre_2))))
+  exact (Or.elim (@CanonLaw.Stage4.ReligiousSeparation.cleric_departure_indult_requires_incardination_or_ad_experimentum d ((h_atom_8ab5961e148e3611.mp h_pre_0)) ((h_atom_7e5e1121ba11a642.mp h_pre_1)) ((h_atom_3ac1d608772098e2.mp h_pre_2))) (fun stage8_h_1 => Or.inl (h_atom_f2966d8914b680fd.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_96ed94eba1864011.mpr stage8_h_2)))
 
 theorem stage8_numeric_bridge_3e5ad059afcf_d060a31d3f168237
     (apostasy : Prop)
@@ -45584,16 +45992,16 @@ theorem stage8_map_8b7d53f33f326d6b
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (And.intro ((h_atom_60a250f030e527b9.mpr (@CanonLaw.Stage4.SecularInstitutesAndSocieties.canon745_out_of_society_indult_limits_duration_and_preserves_care s ((h_atom_3a298470cd0434f0.mp h_pre_0)) ((h_atom_5c09e897aeedcc1f.mp h_pre_1)) ((h_atom_4805879f38544d88.mp h_pre_2)) ((h_atom_5e55aa0445354e07.mp h_pre_3))).1)) ((And.intro ((h_atom_b0773a5310e7939b.mpr (@CanonLaw.Stage4.SecularInstitutesAndSocieties.canon745_out_of_society_indult_limits_duration_and_preserves_care s ((h_atom_3a298470cd0434f0.mp h_pre_0)) ((h_atom_5c09e897aeedcc1f.mp h_pre_1)) ((h_atom_4805879f38544d88.mp h_pre_2)) ((h_atom_5e55aa0445354e07.mp h_pre_3))).2.1)) ((And.intro ((h_atom_63d455f76d810bfd.mpr (@CanonLaw.Stage4.SecularInstitutesAndSocieties.canon745_out_of_society_indult_limits_duration_and_preserves_care s ((h_atom_3a298470cd0434f0.mp h_pre_0)) ((h_atom_5c09e897aeedcc1f.mp h_pre_1)) ((h_atom_4805879f38544d88.mp h_pre_2)) ((h_atom_5e55aa0445354e07.mp h_pre_3))).2.2.1)) ((fun stage8_h_1 => (And.intro ((h_atom_1d81b4203648a96a.mpr ((@CanonLaw.Stage4.SecularInstitutesAndSocieties.canon745_out_of_society_indult_limits_duration_and_preserves_care s ((h_atom_3a298470cd0434f0.mp h_pre_0)) ((h_atom_5c09e897aeedcc1f.mp h_pre_1)) ((h_atom_4805879f38544d88.mp h_pre_2)) ((h_atom_5e55aa0445354e07.mp h_pre_3))).2.2.2 (h_atom_22e69c3e9feed60b.mp stage8_h_1)).1)) ((h_atom_43c8a6839ac48824.mpr ((@CanonLaw.Stage4.SecularInstitutesAndSocieties.canon745_out_of_society_indult_limits_duration_and_preserves_care s ((h_atom_3a298470cd0434f0.mp h_pre_0)) ((h_atom_5c09e897aeedcc1f.mp h_pre_1)) ((h_atom_4805879f38544d88.mp h_pre_2)) ((h_atom_5e55aa0445354e07.mp h_pre_3))).2.2.2 (h_atom_22e69c3e9feed60b.mp stage8_h_1)).2))))))))))
 
-theorem stage8_map_c9058933b2d2d1ff
+theorem stage8_map_9b64c3e71f88ac2c
     (a : CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Adaptation)
     (norm : CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746ReferencedNorm)
-    (atom_f47f5c0a053f9aea : Prop)
-    (h_atom_f47f5c0a053f9aea : atom_f47f5c0a053f9aea ↔ (match CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Adaptation.treatment a norm with
+    (atom_394ce2024eacbf42 : Prop)
+    (h_atom_394ce2024eacbf42 : atom_394ce2024eacbf42 ↔ (match CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Adaptation.treatment a norm with
 | CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Treatment.retain =>
   CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Adaptation.originalNormObserved a norm
 | CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Treatment.adapt =>
   CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746Adaptation.adaptedNormObserved a norm))
-    : (@CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746RequirementAt a norm) ↔ (atom_f47f5c0a053f9aea) := by
+    : (@CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746RequirementAt a norm) ↔ (atom_394ce2024eacbf42) := by
   unfold CanonLaw.Stage4.SecularInstitutesAndSocieties.Canon746RequirementAt
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -47582,27 +47990,31 @@ theorem stage8_map_89f934126953578f
   intro h_pre_0
   exact (And.intro ((h_atom_db5c9d89cdf0c236.mpr (@CanonLaw.Stage4.TeachingAuthority.bishops_sponsor_and_support_missionary_work x ((h_atom_4c9c73ddff664a35.mp h_pre_0))).1)) ((h_atom_fb3f2ab7e80faafa.mpr (@CanonLaw.Stage4.TeachingAuthority.bishops_sponsor_and_support_missionary_work x ((h_atom_4c9c73ddff664a35.mp h_pre_0))).2)))
 
-theorem stage8_map_d3de14f424c8ad2e
+theorem stage8_map_fdc1e935fe5592bc
     (x : CanonLaw.Stage4.TeachingAuthority.MissionGovernance)
     (atom_4e8a63efac74ff26 : Prop)
     (h_atom_4e8a63efac74ff26 : atom_4e8a63efac74ff26 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.consecratedMembers x))
-    (atom_26ee783dcc405f49 : Prop)
-    (h_atom_26ee783dcc405f49 : atom_26ee783dcc405f49 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.consecratedLifeService x))
-    : (@CanonLaw.Stage4.TeachingAuthority.ConsecratedMissionService x) ↔ ((atom_4e8a63efac74ff26) ∧ (atom_26ee783dcc405f49)) := by
+    (atom_3113335ac1eb8786 : Prop)
+    (h_atom_3113335ac1eb8786 : atom_3113335ac1eb8786 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.dedicatedToChurchServiceByConsecration x))
+    (atom_ab29798b22ed2fce : Prop)
+    (h_atom_ab29798b22ed2fce : atom_ab29798b22ed2fce ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.missionaryActionUndertakenInInstituteSpecificManner x))
+    : (@CanonLaw.Stage4.TeachingAuthority.ConsecratedMissionService x) ↔ ((atom_4e8a63efac74ff26) → ((atom_3113335ac1eb8786) ∧ (atom_ab29798b22ed2fce))) := by
   unfold CanonLaw.Stage4.TeachingAuthority.ConsecratedMissionService
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_c30180654d5fb29e
+theorem stage8_map_be03d97183b51265
     (x : CanonLaw.Stage4.TeachingAuthority.MissionGovernance)
     (atom_b9f053c2c6102029 : Prop)
     (h_atom_b9f053c2c6102029 : atom_b9f053c2c6102029 ↔ (CanonLaw.Stage4.TeachingAuthority.ConsecratedMissionService x))
     (atom_4e8a63efac74ff26 : Prop)
     (h_atom_4e8a63efac74ff26 : atom_4e8a63efac74ff26 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.consecratedMembers x))
-    (atom_26ee783dcc405f49 : Prop)
-    (h_atom_26ee783dcc405f49 : atom_26ee783dcc405f49 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.consecratedLifeService x))
-    : ((atom_b9f053c2c6102029) → ((atom_4e8a63efac74ff26) ∧ (atom_26ee783dcc405f49))) := by
-  intro h_pre_0
-  exact (And.intro ((h_atom_4e8a63efac74ff26.mpr (@CanonLaw.Stage4.TeachingAuthority.consecrated_members_are_a_distinct_missionary_resource x ((h_atom_b9f053c2c6102029.mp h_pre_0))).1)) ((h_atom_26ee783dcc405f49.mpr (@CanonLaw.Stage4.TeachingAuthority.consecrated_members_are_a_distinct_missionary_resource x ((h_atom_b9f053c2c6102029.mp h_pre_0))).2)))
+    (atom_3113335ac1eb8786 : Prop)
+    (h_atom_3113335ac1eb8786 : atom_3113335ac1eb8786 ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.dedicatedToChurchServiceByConsecration x))
+    (atom_ab29798b22ed2fce : Prop)
+    (h_atom_ab29798b22ed2fce : atom_ab29798b22ed2fce ↔ (CanonLaw.Stage4.TeachingAuthority.MissionGovernance.missionaryActionUndertakenInInstituteSpecificManner x))
+    : ((atom_b9f053c2c6102029) → ((atom_4e8a63efac74ff26) → ((atom_3113335ac1eb8786) ∧ (atom_ab29798b22ed2fce)))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_3113335ac1eb8786.mpr (@CanonLaw.Stage4.TeachingAuthority.canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner x ((h_atom_b9f053c2c6102029.mp h_pre_0)) ((h_atom_4e8a63efac74ff26.mp h_pre_1))).1)) ((h_atom_ab29798b22ed2fce.mpr (@CanonLaw.Stage4.TeachingAuthority.canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner x ((h_atom_b9f053c2c6102029.mp h_pre_0)) ((h_atom_4e8a63efac74ff26.mp h_pre_1))).2)))
 
 theorem stage8_map_440fa464bb872939
     (x : CanonLaw.Stage4.TeachingAuthority.MissionCase)
@@ -48218,41 +48630,111 @@ theorem stage8_map_3e3c38510419dcad
   intro h_pre_0
   exact (h_atom_2dff2228c53b9714.mpr (@CanonLaw.Stage4.EducationAndPublication.catholic_title_requires_competent_consent x ((h_atom_d9ef05307a3ea61e.mp h_pre_0))))
 
-theorem stage8_map_259de0e6d509dbb2
+theorem stage8_map_7205d52084945cf1
     (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
     (atom_03772efbf5be0095 : Prop)
     (h_atom_03772efbf5be0095 : atom_03772efbf5be0095 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.school r))
     (atom_5e482e9aeade9778 : Prop)
     (h_atom_5e482e9aeade9778 : atom_5e482e9aeade9778 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religionCourse r))
+    (atom_237ec0b3c6cbb2b1 : Prop)
+    (h_atom_237ec0b3c6cbb2b1 : atom_237ec0b3c6cbb2b1 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religiousInstructionThroughSocialMedia r))
     (atom_24e5566bf1b8a6cf : Prop)
     (h_atom_24e5566bf1b8a6cf : atom_24e5566bf1b8a6cf ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ecclesiasticalAuthoritySupervisesContent r))
-    (atom_4c86a761c663adcb : Prop)
-    (h_atom_4c86a761c663adcb : atom_4c86a761c663adcb ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.localOrdinaryAppointsOrApprovesTeacher r))
-    (atom_df38c015ad615a0a : Prop)
-    (h_atom_df38c015ad615a0a : atom_df38c015ad615a0a ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherCatholicDoctrineAndLifeQualified r))
-    (atom_3b4c299de6aca997 : Prop)
-    (h_atom_3b4c299de6aca997 : atom_3b4c299de6aca997 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasCompetenceAndPedagogicalSkill r))
-    : (@CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionGovernance r) ↔ (((atom_03772efbf5be0095) ∧ (atom_5e482e9aeade9778)) → ((atom_24e5566bf1b8a6cf) ∧ ((atom_4c86a761c663adcb) ∧ ((atom_df38c015ad615a0a) ∧ (atom_3b4c299de6aca997))))) := by
-  unfold CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionGovernance
+    (atom_c59c7baee9cd1b72 : Prop)
+    (h_atom_c59c7baee9cd1b72 : atom_c59c7baee9cd1b72 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.episcopalConferenceIssuesGeneralNorms r))
+    (atom_ef82b16bf8848982 : Prop)
+    (h_atom_ef82b16bf8848982 : atom_ef82b16bf8848982 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.diocesanBishopOrganizesAndOversees r))
+    : (@CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionAuthorityByCanon804p1 r) ↔ ((((atom_03772efbf5be0095) ∧ (atom_5e482e9aeade9778)) ∨ (atom_237ec0b3c6cbb2b1)) → ((atom_24e5566bf1b8a6cf) ∧ ((atom_c59c7baee9cd1b72) ∧ (atom_ef82b16bf8848982)))) := by
+  unfold CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionAuthorityByCanon804p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_c43befd32f469877
+theorem stage8_map_62aa5ba03e939c90
     (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
-    (atom_a9fb15a02f3af8b8 : Prop)
-    (h_atom_a9fb15a02f3af8b8 : atom_a9fb15a02f3af8b8 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionGovernance r))
+    (atom_26884eb9a384d7ad : Prop)
+    (h_atom_26884eb9a384d7ad : atom_26884eb9a384d7ad ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionAuthorityByCanon804p1 r))
     (atom_03772efbf5be0095 : Prop)
     (h_atom_03772efbf5be0095 : atom_03772efbf5be0095 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.school r))
     (atom_5e482e9aeade9778 : Prop)
     (h_atom_5e482e9aeade9778 : atom_5e482e9aeade9778 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religionCourse r))
-    (atom_4c86a761c663adcb : Prop)
-    (h_atom_4c86a761c663adcb : atom_4c86a761c663adcb ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.localOrdinaryAppointsOrApprovesTeacher r))
-    (atom_df38c015ad615a0a : Prop)
-    (h_atom_df38c015ad615a0a : atom_df38c015ad615a0a ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherCatholicDoctrineAndLifeQualified r))
-    (atom_3b4c299de6aca997 : Prop)
-    (h_atom_3b4c299de6aca997 : atom_3b4c299de6aca997 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasCompetenceAndPedagogicalSkill r))
-    : ((atom_a9fb15a02f3af8b8) → ((atom_03772efbf5be0095) → ((atom_5e482e9aeade9778) → ((atom_4c86a761c663adcb) ∧ ((atom_df38c015ad615a0a) ∧ (atom_3b4c299de6aca997)))))) := by
+    (atom_237ec0b3c6cbb2b1 : Prop)
+    (h_atom_237ec0b3c6cbb2b1 : atom_237ec0b3c6cbb2b1 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religiousInstructionThroughSocialMedia r))
+    (atom_24e5566bf1b8a6cf : Prop)
+    (h_atom_24e5566bf1b8a6cf : atom_24e5566bf1b8a6cf ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ecclesiasticalAuthoritySupervisesContent r))
+    (atom_c59c7baee9cd1b72 : Prop)
+    (h_atom_c59c7baee9cd1b72 : atom_c59c7baee9cd1b72 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.episcopalConferenceIssuesGeneralNorms r))
+    (atom_ef82b16bf8848982 : Prop)
+    (h_atom_ef82b16bf8848982 : atom_ef82b16bf8848982 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.diocesanBishopOrganizesAndOversees r))
+    : ((atom_26884eb9a384d7ad) → ((((atom_03772efbf5be0095) ∧ (atom_5e482e9aeade9778)) ∨ (atom_237ec0b3c6cbb2b1)) → ((atom_24e5566bf1b8a6cf) ∧ ((atom_c59c7baee9cd1b72) ∧ (atom_ef82b16bf8848982))))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_24e5566bf1b8a6cf.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p1_religious_instruction_under_ecclesial_control_and_norms r ((h_atom_26884eb9a384d7ad.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (And.intro ((h_atom_03772efbf5be0095.mp stage8_h_1.1)) ((h_atom_5e482e9aeade9778.mp stage8_h_1.2)))) (fun stage8_h_2 => Or.inr (h_atom_237ec0b3c6cbb2b1.mp stage8_h_2))))).1)) ((And.intro ((h_atom_c59c7baee9cd1b72.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p1_religious_instruction_under_ecclesial_control_and_norms r ((h_atom_26884eb9a384d7ad.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (And.intro ((h_atom_03772efbf5be0095.mp stage8_h_1.1)) ((h_atom_5e482e9aeade9778.mp stage8_h_1.2)))) (fun stage8_h_2 => Or.inr (h_atom_237ec0b3c6cbb2b1.mp stage8_h_2))))).2.1)) ((h_atom_ef82b16bf8848982.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p1_religious_instruction_under_ecclesial_control_and_norms r ((h_atom_26884eb9a384d7ad.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (And.intro ((h_atom_03772efbf5be0095.mp stage8_h_1.1)) ((h_atom_5e482e9aeade9778.mp stage8_h_1.2)))) (fun stage8_h_2 => Or.inr (h_atom_237ec0b3c6cbb2b1.mp stage8_h_2))))).2.2)))))
+
+theorem stage8_map_aba7cef5015051ef
+    (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
+    (atom_03772efbf5be0095 : Prop)
+    (h_atom_03772efbf5be0095 : atom_03772efbf5be0095 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.school r))
+    (atom_a121b1aba12e79c9 : Prop)
+    (h_atom_a121b1aba12e79c9 : atom_a121b1aba12e79c9 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherDesignatedForReligionInstruction r))
+    (atom_707a6779caa9e6d0 : Prop)
+    (h_atom_707a6779caa9e6d0 : atom_707a6779caa9e6d0 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryEnsuresTeacherExcellence r))
+    (atom_f40ce09a8b8dfe16 : Prop)
+    (h_atom_f40ce09a8b8dfe16 : atom_f40ce09a8b8dfe16 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasCorrectDoctrine r))
+    (atom_72fd1c967c2e5945 : Prop)
+    (h_atom_72fd1c967c2e5945 : atom_72fd1c967c2e5945 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherWitnessesChristianLife r))
+    (atom_9910e461b55bedf7 : Prop)
+    (h_atom_9910e461b55bedf7 : atom_9910e461b55bedf7 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasPedagogicalSkill r))
+    : (@CanonLaw.Stage4.EducationAndPublication.ReligionTeacherExcellenceByCanon804p2 r) ↔ (((atom_03772efbf5be0095) ∧ (atom_a121b1aba12e79c9)) → ((atom_707a6779caa9e6d0) ∧ ((atom_f40ce09a8b8dfe16) ∧ ((atom_72fd1c967c2e5945) ∧ (atom_9910e461b55bedf7))))) := by
+  unfold CanonLaw.Stage4.EducationAndPublication.ReligionTeacherExcellenceByCanon804p2
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_fbe8a60df6ef9f99
+    (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
+    (atom_e339f77091f77cf3 : Prop)
+    (h_atom_e339f77091f77cf3 : atom_e339f77091f77cf3 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligionTeacherExcellenceByCanon804p2 r))
+    (atom_03772efbf5be0095 : Prop)
+    (h_atom_03772efbf5be0095 : atom_03772efbf5be0095 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.school r))
+    (atom_a121b1aba12e79c9 : Prop)
+    (h_atom_a121b1aba12e79c9 : atom_a121b1aba12e79c9 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherDesignatedForReligionInstruction r))
+    (atom_707a6779caa9e6d0 : Prop)
+    (h_atom_707a6779caa9e6d0 : atom_707a6779caa9e6d0 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryEnsuresTeacherExcellence r))
+    (atom_f40ce09a8b8dfe16 : Prop)
+    (h_atom_f40ce09a8b8dfe16 : atom_f40ce09a8b8dfe16 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasCorrectDoctrine r))
+    (atom_72fd1c967c2e5945 : Prop)
+    (h_atom_72fd1c967c2e5945 : atom_72fd1c967c2e5945 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherWitnessesChristianLife r))
+    (atom_9910e461b55bedf7 : Prop)
+    (h_atom_9910e461b55bedf7 : atom_9910e461b55bedf7 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherHasPedagogicalSkill r))
+    : ((atom_e339f77091f77cf3) → ((atom_03772efbf5be0095) → ((atom_a121b1aba12e79c9) → ((atom_707a6779caa9e6d0) ∧ ((atom_f40ce09a8b8dfe16) ∧ ((atom_72fd1c967c2e5945) ∧ (atom_9910e461b55bedf7))))))) := by
   intro h_pre_0 h_pre_1 h_pre_2
-  exact (And.intro ((h_atom_4c86a761c663adcb.mpr (@CanonLaw.Stage4.EducationAndPublication.religious_instruction_teacher_needs_approval_and_qualification r ((h_atom_a9fb15a02f3af8b8.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_5e482e9aeade9778.mp h_pre_2))).1)) ((And.intro ((h_atom_df38c015ad615a0a.mpr (@CanonLaw.Stage4.EducationAndPublication.religious_instruction_teacher_needs_approval_and_qualification r ((h_atom_a9fb15a02f3af8b8.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_5e482e9aeade9778.mp h_pre_2))).2.1)) ((h_atom_3b4c299de6aca997.mpr (@CanonLaw.Stage4.EducationAndPublication.religious_instruction_teacher_needs_approval_and_qualification r ((h_atom_a9fb15a02f3af8b8.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_5e482e9aeade9778.mp h_pre_2))).2.2)))))
+  exact (And.intro ((h_atom_707a6779caa9e6d0.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r ((h_atom_e339f77091f77cf3.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_a121b1aba12e79c9.mp h_pre_2))).1)) ((And.intro ((h_atom_f40ce09a8b8dfe16.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r ((h_atom_e339f77091f77cf3.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_a121b1aba12e79c9.mp h_pre_2))).2.1)) ((And.intro ((h_atom_72fd1c967c2e5945.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r ((h_atom_e339f77091f77cf3.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_a121b1aba12e79c9.mp h_pre_2))).2.2.1)) ((h_atom_9910e461b55bedf7.mpr (@CanonLaw.Stage4.EducationAndPublication.canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r ((h_atom_e339f77091f77cf3.mp h_pre_0)) ((h_atom_03772efbf5be0095.mp h_pre_1)) ((h_atom_a121b1aba12e79c9.mp h_pre_2))).2.2.2)))))))
+
+theorem stage8_map_090cc3f7c7f4ad92
+    (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
+    (atom_93ae1b8c5dc57903 : Prop)
+    (h_atom_93ae1b8c5dc57903 : atom_93ae1b8c5dc57903 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherOfReligionInOrdinaryDiocese r))
+    (atom_8317cbdd54916abd : Prop)
+    (h_atom_8317cbdd54916abd : atom_8317cbdd54916abd ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryHasRightToAppointOrApproveReligionTeacher r))
+    (atom_9abdcc0013cd29f3 : Prop)
+    (h_atom_9abdcc0013cd29f3 : atom_9abdcc0013cd29f3 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religionOrMoralsRequireTeacherRemoval r))
+    (atom_66550d8325a92bcd : Prop)
+    (h_atom_66550d8325a92bcd : atom_66550d8325a92bcd ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryHasRightToRemoveOrRequireRemoval r))
+    : (@CanonLaw.Stage4.EducationAndPublication.LocalOrdinaryTeacherCompetenceByCanon805 r) ↔ ((atom_93ae1b8c5dc57903) → ((atom_8317cbdd54916abd) ∧ ((atom_9abdcc0013cd29f3) → (atom_66550d8325a92bcd)))) := by
+  unfold CanonLaw.Stage4.EducationAndPublication.LocalOrdinaryTeacherCompetenceByCanon805
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_2b1c53f51e8564e3
+    (r : CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase)
+    (atom_eb4de43f7afc6a13 : Prop)
+    (h_atom_eb4de43f7afc6a13 : atom_eb4de43f7afc6a13 ↔ (CanonLaw.Stage4.EducationAndPublication.LocalOrdinaryTeacherCompetenceByCanon805 r))
+    (atom_93ae1b8c5dc57903 : Prop)
+    (h_atom_93ae1b8c5dc57903 : atom_93ae1b8c5dc57903 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.teacherOfReligionInOrdinaryDiocese r))
+    (atom_8317cbdd54916abd : Prop)
+    (h_atom_8317cbdd54916abd : atom_8317cbdd54916abd ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryHasRightToAppointOrApproveReligionTeacher r))
+    (atom_9abdcc0013cd29f3 : Prop)
+    (h_atom_9abdcc0013cd29f3 : atom_9abdcc0013cd29f3 ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.religionOrMoralsRequireTeacherRemoval r))
+    (atom_66550d8325a92bcd : Prop)
+    (h_atom_66550d8325a92bcd : atom_66550d8325a92bcd ↔ (CanonLaw.Stage4.EducationAndPublication.ReligiousInstructionCase.ordinaryHasRightToRemoveOrRequireRemoval r))
+    : ((atom_eb4de43f7afc6a13) → ((atom_93ae1b8c5dc57903) → ((atom_8317cbdd54916abd) ∧ ((atom_9abdcc0013cd29f3) → (atom_66550d8325a92bcd))))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_8317cbdd54916abd.mpr (@CanonLaw.Stage4.EducationAndPublication.canon805_local_ordinary_has_appointment_and_removal_competence r ((h_atom_eb4de43f7afc6a13.mp h_pre_0)) ((h_atom_93ae1b8c5dc57903.mp h_pre_1))).1)) ((fun stage8_h_1 => (h_atom_66550d8325a92bcd.mpr ((@CanonLaw.Stage4.EducationAndPublication.canon805_local_ordinary_has_appointment_and_removal_competence r ((h_atom_eb4de43f7afc6a13.mp h_pre_0)) ((h_atom_93ae1b8c5dc57903.mp h_pre_1))).2 (h_atom_9abdcc0013cd29f3.mp stage8_h_1))))))
 
 theorem stage8_map_694325d78f19bf78
     (x : CanonLaw.Stage4.EducationAndPublication.EducationCase)
@@ -49458,10 +49940,10 @@ theorem stage8_map_47d1782025b5fdea
   intro h_pre_0
   exact (And.intro ((h_atom_6857cf24febdbd9d.mpr (@CanonLaw.Stage4.EducationAndPublication.profession_is_personal_and_uses_approved_formula p ((h_atom_d4bb7d6bd10e117e.mp h_pre_0))).1)) ((h_atom_da651926972a73fd.mpr (@CanonLaw.Stage4.EducationAndPublication.profession_is_personal_and_uses_approved_formula p ((h_atom_d4bb7d6bd10e117e.mp h_pre_0))).2)))
 
-theorem stage8_map_6ea0c1d5c9270308
+theorem stage8_map_216cdf4ab01fced4
     (p : CanonLaw.Stage4.EducationAndPublication.ProfessionCase)
-    (atom_adaa75f1c28a7c9f : Prop)
-    (h_atom_adaa75f1c28a7c9f : atom_adaa75f1c28a7c9f ↔ (match CanonLaw.Stage4.EducationAndPublication.ProfessionCase.office p,
+    (atom_fc9504cb7ca81bef : Prop)
+    (h_atom_fc9504cb7ca81bef : atom_fc9504cb7ca81bef ↔ (match CanonLaw.Stage4.EducationAndPublication.ProfessionCase.office p,
   CanonLaw.Stage4.EducationAndPublication.ProfessionCase.venue p with
 | CanonLaw.Stage4.EducationAndPublication.ProfessionOffice.councilVoter,
   CanonLaw.Stage4.EducationAndPublication.ProfessionVenue.councilPresident =>
@@ -49507,7 +49989,7 @@ theorem stage8_map_6ea0c1d5c9270308
   CanonLaw.Stage4.EducationAndPublication.ProfessionVenue.majorSuperior =>
   CanonLaw.Stage4.EducationAndPublication.ProfessionCase.statutesObserved p
 | x, x_1 => False))
-    : (@CanonLaw.Stage4.EducationAndPublication.ProfessionVenueMatchesOffice p) ↔ (atom_adaa75f1c28a7c9f) := by
+    : (@CanonLaw.Stage4.EducationAndPublication.ProfessionVenueMatchesOffice p) ↔ (atom_fc9504cb7ca81bef) := by
   unfold CanonLaw.Stage4.EducationAndPublication.ProfessionVenueMatchesOffice
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -52228,7 +52710,7 @@ theorem stage8_map_815de91a486f5c95
   unfold CanonLaw.Stage4.BaptismAndConfirmation.SponsorPenaltyAndParentBarByCanon874p1i4
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_290988547a38e92e
+theorem stage8_map_e9447422f72926d1
     (b : CanonLaw.Stage4.BaptismAndConfirmation.BaptismalDiscipline)
     (atom_dc2b8180e8330fd9 : Prop)
     (h_atom_dc2b8180e8330fd9 : atom_dc2b8180e8330fd9 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.SponsorPenaltyAndParentBarByCanon874p1i4 b))
@@ -52236,7 +52718,7 @@ theorem stage8_map_290988547a38e92e
     (h_atom_d73c922ad2fd3949 : atom_d73c922ad2fd3949 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.BaptismalDiscipline.sponsorHasLegitimatelyImposedOrDeclaredPenalty b))
     : ((atom_dc2b8180e8330fd9) → (¬ (atom_d73c922ad2fd3949))) := by
   intro h_pre_0
-  exact (fun stage8_h_1 => (@CanonLaw.Stage4.BaptismAndConfirmation.canon874p1i4_sponsor_is_not_penalized_or_candidate_parent b ((h_atom_dc2b8180e8330fd9.mp h_pre_0))) (h_atom_d73c922ad2fd3949.mp stage8_h_1))
+  exact (fun stage8_h_1 => (@CanonLaw.Stage4.BaptismAndConfirmation.canon874p1i4_sponsor_is_not_bound_by_legitimately_imposed_or_declared_penalty b ((h_atom_dc2b8180e8330fd9.mp h_pre_0))) (h_atom_d73c922ad2fd3949.mp stage8_h_1))
 
 theorem stage8_map_ab3ccf08cf7594e2
     (b : CanonLaw.Stage4.BaptismAndConfirmation.BaptismalDiscipline)
@@ -52971,33 +53453,45 @@ theorem stage8_map_2ceb657ea7538b23
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon886p1_express_prohibition_blocks_within_diocese_route c ((fun stage8_h_1 => h_pre_0 (h_atom_c5e68a08056df916.mpr stage8_h_1)))) (h_atom_3b967b5a47a821e7.mp stage8_h_2))
 
-theorem stage8_map_5ce404dea8243539
+theorem stage8_map_9a3d1c594e39acc2
     (c : CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline)
+    (atom_5243ef6fcc8fbbe1 : Prop)
+    (h_atom_5243ef6fcc8fbbe1 : atom_5243ef6fcc8fbbe1 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.bishopAdministersConfirmationOutsideOwnDiocese c))
+    (atom_80ad0053505132de : Prop)
+    (h_atom_80ad0053505132de : atom_80ad0053505132de ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.recipientIsBishopsOwnSubject c))
     (atom_d7d7191a287233d4 : Prop)
     (h_atom_d7d7191a287233d4 : atom_d7d7191a287233d4 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.outsideDioceseHasPresumedOrExpressLicense c))
-    : (@CanonLaw.Stage4.BaptismAndConfirmation.OutsideDioceseConfirmationByCanon886p2 c) ↔ (atom_d7d7191a287233d4) := by
+    : (@CanonLaw.Stage4.BaptismAndConfirmation.OutsideDioceseConfirmationByCanon886p2 c) ↔ ((atom_5243ef6fcc8fbbe1) → ((atom_80ad0053505132de) ∨ (atom_d7d7191a287233d4))) := by
   unfold CanonLaw.Stage4.BaptismAndConfirmation.OutsideDioceseConfirmationByCanon886p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_9a940a798003adb0
+theorem stage8_map_a01c8602373db470
     (c : CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline)
     (atom_548f9649d9b2736c : Prop)
     (h_atom_548f9649d9b2736c : atom_548f9649d9b2736c ↔ (CanonLaw.Stage4.BaptismAndConfirmation.OutsideDioceseConfirmationByCanon886p2 c))
+    (atom_5243ef6fcc8fbbe1 : Prop)
+    (h_atom_5243ef6fcc8fbbe1 : atom_5243ef6fcc8fbbe1 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.bishopAdministersConfirmationOutsideOwnDiocese c))
+    (atom_80ad0053505132de : Prop)
+    (h_atom_80ad0053505132de : atom_80ad0053505132de ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.recipientIsBishopsOwnSubject c))
     (atom_d7d7191a287233d4 : Prop)
     (h_atom_d7d7191a287233d4 : atom_d7d7191a287233d4 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.outsideDioceseHasPresumedOrExpressLicense c))
-    : ((atom_548f9649d9b2736c) → (atom_d7d7191a287233d4)) := by
-  intro h_pre_0
-  exact (h_atom_d7d7191a287233d4.mpr (@CanonLaw.Stage4.BaptismAndConfirmation.canon886p2_bishop_outside_diocese_obtains_license c ((h_atom_548f9649d9b2736c.mp h_pre_0))))
+    : ((atom_548f9649d9b2736c) → ((atom_5243ef6fcc8fbbe1) → ((atom_80ad0053505132de) ∨ (atom_d7d7191a287233d4)))) := by
+  intro h_pre_0 h_pre_1
+  exact (Or.elim (@CanonLaw.Stage4.BaptismAndConfirmation.canon886p2_bishop_outside_diocese_obtains_license c ((h_atom_548f9649d9b2736c.mp h_pre_0)) ((h_atom_5243ef6fcc8fbbe1.mp h_pre_1))) (fun stage8_h_1 => Or.inl (h_atom_80ad0053505132de.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_d7d7191a287233d4.mpr stage8_h_2)))
 
-theorem stage8_map_418266b59d5e47a3
+theorem stage8_map_55660a89d7979263
     (c : CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline)
+    (atom_5243ef6fcc8fbbe1 : Prop)
+    (h_atom_5243ef6fcc8fbbe1 : atom_5243ef6fcc8fbbe1 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.bishopAdministersConfirmationOutsideOwnDiocese c))
+    (atom_80ad0053505132de : Prop)
+    (h_atom_80ad0053505132de : atom_80ad0053505132de ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.recipientIsBishopsOwnSubject c))
     (atom_d7d7191a287233d4 : Prop)
     (h_atom_d7d7191a287233d4 : atom_d7d7191a287233d4 ↔ (CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline.outsideDioceseHasPresumedOrExpressLicense c))
     (atom_548f9649d9b2736c : Prop)
     (h_atom_548f9649d9b2736c : atom_548f9649d9b2736c ↔ (CanonLaw.Stage4.BaptismAndConfirmation.OutsideDioceseConfirmationByCanon886p2 c))
-    : ((¬ (atom_d7d7191a287233d4)) → (¬ (atom_548f9649d9b2736c))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon886p2_missing_outside_diocese_license_blocks_route c ((fun stage8_h_1 => h_pre_0 (h_atom_d7d7191a287233d4.mpr stage8_h_1)))) (h_atom_548f9649d9b2736c.mp stage8_h_2))
+    : ((atom_5243ef6fcc8fbbe1) → ((¬ (atom_80ad0053505132de)) → ((¬ (atom_d7d7191a287233d4)) → (¬ (atom_548f9649d9b2736c))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon886p2_missing_outside_diocese_license_blocks_route c ((h_atom_5243ef6fcc8fbbe1.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_80ad0053505132de.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_2 (h_atom_d7d7191a287233d4.mpr stage8_h_2)))) (h_atom_548f9649d9b2736c.mp stage8_h_3))
 
 theorem stage8_map_846f1e829d999270
     (c : CanonLaw.Stage4.BaptismAndConfirmation.ConfirmationDiscipline)
@@ -53449,7 +53943,17 @@ theorem stage8_map_6e2297bf7eb30403
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon898_missing_eucharistic_honor_blocks_honor_rule e ((fun stage8_h_1 => h_pre_0 (h_atom_4ee6f043237998ce.mpr stage8_h_1)))) (h_atom_ac51bdc9f925a4a6.mp stage8_h_2))
 
-theorem stage8_map_378558efa695b683
+theorem stage8_map_7692624d5dfad919
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_ea040e762aa4ec70 : Prop)
+    (h_atom_ea040e762aa4ec70 : atom_ea040e762aa4ec70 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.pastorsDiligentlyTeachEucharistObligation e))
+    (atom_ac51bdc9f925a4a6 : Prop)
+    (h_atom_ac51bdc9f925a4a6 : atom_ac51bdc9f925a4a6 ↔ (CanonLaw.Stage4.Eucharist.EucharisticHonorByCanon898 e))
+    : ((¬ (atom_ea040e762aa4ec70)) → (¬ (atom_ac51bdc9f925a4a6))) := by
+  intro h_pre_0
+  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon898_missing_pastoral_instruction_blocks_complete_honor_rule e ((fun stage8_h_1 => h_pre_0 (h_atom_ea040e762aa4ec70.mpr stage8_h_1)))) (h_atom_ac51bdc9f925a4a6.mp stage8_h_2))
+
+theorem stage8_map_58e5b2f639cb2e50
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_4ee6f043237998ce : Prop)
     (h_atom_4ee6f043237998ce : atom_4ee6f043237998ce ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulHonorEucharist e))
@@ -53459,7 +53963,9 @@ theorem stage8_map_378558efa695b683
     (h_atom_bd5d980caa45b15e : atom_bd5d980caa45b15e ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulReceiveFrequentlyAndDevoutly e))
     (atom_7f956e8fc6c922e1 : Prop)
     (h_atom_7f956e8fc6c922e1 : atom_7f956e8fc6c922e1 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulAdoreEucharist e))
-    : (@CanonLaw.Stage4.Eucharist.EucharisticHonorByCanon898 e) ↔ ((atom_4ee6f043237998ce) ∧ ((atom_d11fdd66057cdbec) ∧ ((atom_bd5d980caa45b15e) ∧ (atom_7f956e8fc6c922e1)))) := by
+    (atom_ea040e762aa4ec70 : Prop)
+    (h_atom_ea040e762aa4ec70 : atom_ea040e762aa4ec70 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.pastorsDiligentlyTeachEucharistObligation e))
+    : (@CanonLaw.Stage4.Eucharist.EucharisticHonorByCanon898 e) ↔ (((atom_4ee6f043237998ce) ∧ ((atom_d11fdd66057cdbec) ∧ ((atom_bd5d980caa45b15e) ∧ (atom_7f956e8fc6c922e1)))) ∧ (atom_ea040e762aa4ec70)) := by
   unfold CanonLaw.Stage4.Eucharist.EucharisticHonorByCanon898
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -53478,6 +53984,16 @@ theorem stage8_map_2967e1722079ceba
     : ((atom_ac51bdc9f925a4a6) → ((atom_4ee6f043237998ce) ∧ ((atom_d11fdd66057cdbec) ∧ ((atom_bd5d980caa45b15e) ∧ (atom_7f956e8fc6c922e1))))) := by
   intro h_pre_0
   exact (And.intro ((h_atom_4ee6f043237998ce.mpr (@CanonLaw.Stage4.Eucharist.canon898_honor_includes_participation_reception_and_adoration e ((h_atom_ac51bdc9f925a4a6.mp h_pre_0))).1)) ((And.intro ((h_atom_d11fdd66057cdbec.mpr (@CanonLaw.Stage4.Eucharist.canon898_honor_includes_participation_reception_and_adoration e ((h_atom_ac51bdc9f925a4a6.mp h_pre_0))).2.1)) ((And.intro ((h_atom_bd5d980caa45b15e.mpr (@CanonLaw.Stage4.Eucharist.canon898_honor_includes_participation_reception_and_adoration e ((h_atom_ac51bdc9f925a4a6.mp h_pre_0))).2.2.1)) ((h_atom_7f956e8fc6c922e1.mpr (@CanonLaw.Stage4.Eucharist.canon898_honor_includes_participation_reception_and_adoration e ((h_atom_ac51bdc9f925a4a6.mp h_pre_0))).2.2.2)))))))
+
+theorem stage8_map_d218cac635f4e061
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_ac51bdc9f925a4a6 : Prop)
+    (h_atom_ac51bdc9f925a4a6 : atom_ac51bdc9f925a4a6 ↔ (CanonLaw.Stage4.Eucharist.EucharisticHonorByCanon898 e))
+    (atom_ea040e762aa4ec70 : Prop)
+    (h_atom_ea040e762aa4ec70 : atom_ea040e762aa4ec70 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.pastorsDiligentlyTeachEucharistObligation e))
+    : ((atom_ac51bdc9f925a4a6) → (atom_ea040e762aa4ec70)) := by
+  intro h_pre_0
+  exact (h_atom_ea040e762aa4ec70.mpr (@CanonLaw.Stage4.Eucharist.canon898_pastors_diligently_teach_the_faithful_this_obligation e ((h_atom_ac51bdc9f925a4a6.mp h_pre_0))))
 
 theorem stage8_map_f576abbe666f7854
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
@@ -53503,37 +54019,61 @@ theorem stage8_map_a721ac77f80c2829
   unfold CanonLaw.Stage4.Eucharist.EucharisticChristActionByCanon899p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_d10a3d548e0d15fb
+theorem stage8_map_efe270413408beec
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
-    (atom_526690a88b9211c2 : Prop)
-    (h_atom_526690a88b9211c2 : atom_526690a88b9211c2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishopOrAuthorizedPresbyter e))
+    (atom_3f1acaf6d2532287 : Prop)
+    (h_atom_3f1acaf6d2532287 : atom_3f1acaf6d2532287 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishop e))
+    (atom_2192c1eca1857afd : Prop)
+    (h_atom_2192c1eca1857afd : atom_2192c1eca1857afd ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByPresbyter e))
+    (atom_3acd70fffaecf098 : Prop)
+    (h_atom_3acd70fffaecf098 : atom_3acd70fffaecf098 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.presbyterPresidesUnderBishopAuthority e))
     (atom_fa234372bfb7ab21 : Prop)
     (h_atom_fa234372bfb7ab21 : atom_fa234372bfb7ab21 ↔ (CanonLaw.Stage4.Eucharist.EucharisticAssemblyByCanon899p2 e))
-    : ((¬ (atom_526690a88b9211c2)) → (¬ (atom_fa234372bfb7ab21))) := by
+    : ((¬ ((atom_3f1acaf6d2532287) ∨ ((atom_2192c1eca1857afd) ∧ (atom_3acd70fffaecf098)))) → (¬ (atom_fa234372bfb7ab21))) := by
   intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon899p2_missing_assembly_leader_blocks_ordered_assembly e ((fun stage8_h_1 => h_pre_0 (h_atom_526690a88b9211c2.mpr stage8_h_1)))) (h_atom_fa234372bfb7ab21.mp stage8_h_2))
+  exact (fun stage8_h_4 => (@CanonLaw.Stage4.BookIVSubstantive.canon899p2_missing_assembly_leader_blocks_ordered_assembly e ((fun stage8_h_1 => h_pre_0 (Or.elim stage8_h_1 (fun stage8_h_2 => Or.inl (h_atom_3f1acaf6d2532287.mpr stage8_h_2)) (fun stage8_h_3 => Or.inr (And.intro ((h_atom_2192c1eca1857afd.mpr stage8_h_3.1)) ((h_atom_3acd70fffaecf098.mpr stage8_h_3.2)))))))) (h_atom_fa234372bfb7ab21.mp stage8_h_4))
 
-theorem stage8_map_bc1572f0b7dcd84f
+theorem stage8_map_d61823a89d1e6088
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
-    (atom_526690a88b9211c2 : Prop)
-    (h_atom_526690a88b9211c2 : atom_526690a88b9211c2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishopOrAuthorizedPresbyter e))
-    (atom_457f22f767b7a60a : Prop)
-    (h_atom_457f22f767b7a60a : atom_457f22f767b7a60a ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.attendeesParticipateAccordingToOrder e))
-    : (@CanonLaw.Stage4.Eucharist.EucharisticAssemblyByCanon899p2 e) ↔ ((atom_526690a88b9211c2) ∧ (atom_457f22f767b7a60a)) := by
+    (atom_7a0fcf549a773199 : Prop)
+    (h_atom_7a0fcf549a773199 : atom_7a0fcf549a773199 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.peopleOfGodGatheredForEucharisticSynaxis e))
+    (atom_3f1acaf6d2532287 : Prop)
+    (h_atom_3f1acaf6d2532287 : atom_3f1acaf6d2532287 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishop e))
+    (atom_2192c1eca1857afd : Prop)
+    (h_atom_2192c1eca1857afd : atom_2192c1eca1857afd ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByPresbyter e))
+    (atom_3acd70fffaecf098 : Prop)
+    (h_atom_3acd70fffaecf098 : atom_3acd70fffaecf098 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.presbyterPresidesUnderBishopAuthority e))
+    (atom_e5b4fdac32d8f403 : Prop)
+    (h_atom_e5b4fdac32d8f403 : atom_e5b4fdac32d8f403 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.presidingMinisterActsInPersonaChristi e))
+    (atom_adff8346839409a1 : Prop)
+    (h_atom_adff8346839409a1 : atom_adff8346839409a1 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.allPresentFaithfulParticipate e))
+    (atom_1efbedcf54f1ff08 : Prop)
+    (h_atom_1efbedcf54f1ff08 : atom_1efbedcf54f1ff08 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.participationFollowsOrdersAndLiturgicalFunctions e))
+    : (@CanonLaw.Stage4.Eucharist.EucharisticAssemblyByCanon899p2 e) ↔ ((atom_7a0fcf549a773199) ∧ (((atom_3f1acaf6d2532287) ∨ ((atom_2192c1eca1857afd) ∧ (atom_3acd70fffaecf098))) ∧ ((atom_e5b4fdac32d8f403) ∧ ((atom_adff8346839409a1) ∧ (atom_1efbedcf54f1ff08))))) := by
   unfold CanonLaw.Stage4.Eucharist.EucharisticAssemblyByCanon899p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_06dae116767cfe6a
+theorem stage8_map_97a442ba331eb94f
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_fa234372bfb7ab21 : Prop)
     (h_atom_fa234372bfb7ab21 : atom_fa234372bfb7ab21 ↔ (CanonLaw.Stage4.Eucharist.EucharisticAssemblyByCanon899p2 e))
-    (atom_526690a88b9211c2 : Prop)
-    (h_atom_526690a88b9211c2 : atom_526690a88b9211c2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishopOrAuthorizedPresbyter e))
-    (atom_457f22f767b7a60a : Prop)
-    (h_atom_457f22f767b7a60a : atom_457f22f767b7a60a ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.attendeesParticipateAccordingToOrder e))
-    : ((atom_fa234372bfb7ab21) → ((atom_526690a88b9211c2) ∧ (atom_457f22f767b7a60a))) := by
+    (atom_7a0fcf549a773199 : Prop)
+    (h_atom_7a0fcf549a773199 : atom_7a0fcf549a773199 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.peopleOfGodGatheredForEucharisticSynaxis e))
+    (atom_3f1acaf6d2532287 : Prop)
+    (h_atom_3f1acaf6d2532287 : atom_3f1acaf6d2532287 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByBishop e))
+    (atom_2192c1eca1857afd : Prop)
+    (h_atom_2192c1eca1857afd : atom_2192c1eca1857afd ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.assemblyLedByPresbyter e))
+    (atom_3acd70fffaecf098 : Prop)
+    (h_atom_3acd70fffaecf098 : atom_3acd70fffaecf098 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.presbyterPresidesUnderBishopAuthority e))
+    (atom_e5b4fdac32d8f403 : Prop)
+    (h_atom_e5b4fdac32d8f403 : atom_e5b4fdac32d8f403 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.presidingMinisterActsInPersonaChristi e))
+    (atom_adff8346839409a1 : Prop)
+    (h_atom_adff8346839409a1 : atom_adff8346839409a1 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.allPresentFaithfulParticipate e))
+    (atom_1efbedcf54f1ff08 : Prop)
+    (h_atom_1efbedcf54f1ff08 : atom_1efbedcf54f1ff08 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.participationFollowsOrdersAndLiturgicalFunctions e))
+    : ((atom_fa234372bfb7ab21) → ((atom_7a0fcf549a773199) ∧ (((atom_3f1acaf6d2532287) ∨ ((atom_2192c1eca1857afd) ∧ (atom_3acd70fffaecf098))) ∧ ((atom_e5b4fdac32d8f403) ∧ ((atom_adff8346839409a1) ∧ (atom_1efbedcf54f1ff08)))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_526690a88b9211c2.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).1)) ((h_atom_457f22f767b7a60a.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).2)))
+  exact (And.intro ((h_atom_7a0fcf549a773199.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).1)) ((And.intro ((Or.elim (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).2.1 (fun stage8_h_1 => Or.inl (h_atom_3f1acaf6d2532287.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_2192c1eca1857afd.mpr stage8_h_2.1)) ((h_atom_3acd70fffaecf098.mpr stage8_h_2.2)))))) ((And.intro ((h_atom_e5b4fdac32d8f403.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_adff8346839409a1.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).2.2.2.1)) ((h_atom_1efbedcf54f1ff08.mpr (@CanonLaw.Stage4.Eucharist.canon899p2_assembly_has_presiding_minister_and_ordered_participation e ((h_atom_fa234372bfb7ab21.mp h_pre_0))).2.2.2.2)))))))))
 
 theorem stage8_map_89f8cd65f7526a56
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
@@ -53641,37 +54181,65 @@ theorem stage8_map_cd3c8380b1645fe7
   intro h_pre_0
   exact (h_atom_6f553959da5289db.mpr (@CanonLaw.Stage4.Eucharist.canon901_priest_may_apply_mass_for_living_or_dead e ((h_atom_c25d2a16787cecca.mp h_pre_0))))
 
-theorem stage8_map_863b28429ef05fae
+theorem stage8_map_73a6444d2149979c
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
-    (atom_8b9b5dfb07531b78 : Prop)
-    (h_atom_8b9b5dfb07531b78 : atom_8b9b5dfb07531b78 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPastorallyUsefulOrSuitable e))
+    (atom_0b055855aa7773db : Prop)
+    (h_atom_0b055855aa7773db : atom_0b055855aa7773db ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration e))
     (atom_75e0997801346e2e : Prop)
     (h_atom_75e0997801346e2e : atom_75e0997801346e2e ↔ (CanonLaw.Stage4.Eucharist.ConcelebrationByCanon902 e))
-    : ((¬ (atom_8b9b5dfb07531b78)) → (¬ (atom_75e0997801346e2e))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon902_missing_concelebration_suitability_blocks_route e ((fun stage8_h_1 => h_pre_0 (h_atom_8b9b5dfb07531b78.mpr stage8_h_1)))) (h_atom_75e0997801346e2e.mp stage8_h_2))
+    (atom_143beff7c03acbed : Prop)
+    (h_atom_143beff7c03acbed : atom_143beff7c03acbed ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPermitted e))
+    : ((atom_0b055855aa7773db) → ((atom_75e0997801346e2e) → (¬ (atom_143beff7c03acbed)))) := by
+  intro h_pre_0 h_pre_1
+  exact (fun stage8_h_1 => (@CanonLaw.Stage4.BookIVSubstantive.canon902_faithful_welfare_exception_removes_general_permission e ((h_atom_0b055855aa7773db.mp h_pre_0)) ((h_atom_75e0997801346e2e.mp h_pre_1))) (h_atom_143beff7c03acbed.mp stage8_h_1))
 
-theorem stage8_map_b0b2eaa5ff437a6a
+theorem stage8_map_f454ffee3d3c9469
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
-    (atom_8b9b5dfb07531b78 : Prop)
-    (h_atom_8b9b5dfb07531b78 : atom_8b9b5dfb07531b78 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPastorallyUsefulOrSuitable e))
+    (atom_143beff7c03acbed : Prop)
+    (h_atom_143beff7c03acbed : atom_143beff7c03acbed ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPermitted e))
+    (atom_0b055855aa7773db : Prop)
+    (h_atom_0b055855aa7773db : atom_0b055855aa7773db ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration e))
     (atom_39b80191fb56f126 : Prop)
     (h_atom_39b80191fb56f126 : atom_39b80191fb56f126 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.individualCelebrationFreedomPreserved e))
-    : (@CanonLaw.Stage4.Eucharist.ConcelebrationByCanon902 e) ↔ ((atom_8b9b5dfb07531b78) ∧ (atom_39b80191fb56f126)) := by
+    (atom_6d9f97b529b643c9 : Prop)
+    (h_atom_6d9f97b529b643c9 : atom_6d9f97b529b643c9 ↔ (CanonLaw.Stage4.Eucharist.IndividualCelebrationLimitByCanon902 e))
+    : (@CanonLaw.Stage4.Eucharist.ConcelebrationByCanon902 e) ↔ (((atom_143beff7c03acbed) ↔ (¬ (atom_0b055855aa7773db))) ∧ ((atom_39b80191fb56f126) ∧ (atom_6d9f97b529b643c9))) := by
   unfold CanonLaw.Stage4.Eucharist.ConcelebrationByCanon902
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_535ba927f95ea891
+theorem stage8_map_1b7feebfd06ce51f
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_d0f371825e0861a7 : Prop)
+    (h_atom_d0f371825e0861a7 : atom_d0f371825e0861a7 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.individualCelebrationConcurrentWithConcelebrationInSameChurchOrOratory e))
+    : (@CanonLaw.Stage4.Eucharist.IndividualCelebrationLimitByCanon902 e) ↔ ((atom_d0f371825e0861a7) → (False)) := by
+  unfold CanonLaw.Stage4.Eucharist.IndividualCelebrationLimitByCanon902
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_9858377313a21f3f
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_75e0997801346e2e : Prop)
     (h_atom_75e0997801346e2e : atom_75e0997801346e2e ↔ (CanonLaw.Stage4.Eucharist.ConcelebrationByCanon902 e))
-    (atom_8b9b5dfb07531b78 : Prop)
-    (h_atom_8b9b5dfb07531b78 : atom_8b9b5dfb07531b78 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPastorallyUsefulOrSuitable e))
+    (atom_143beff7c03acbed : Prop)
+    (h_atom_143beff7c03acbed : atom_143beff7c03acbed ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.concelebrationPermitted e))
+    (atom_0b055855aa7773db : Prop)
+    (h_atom_0b055855aa7773db : atom_0b055855aa7773db ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration e))
     (atom_39b80191fb56f126 : Prop)
     (h_atom_39b80191fb56f126 : atom_39b80191fb56f126 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.individualCelebrationFreedomPreserved e))
-    : ((atom_75e0997801346e2e) → ((atom_8b9b5dfb07531b78) ∧ (atom_39b80191fb56f126))) := by
+    (atom_6d9f97b529b643c9 : Prop)
+    (h_atom_6d9f97b529b643c9 : atom_6d9f97b529b643c9 ↔ (CanonLaw.Stage4.Eucharist.IndividualCelebrationLimitByCanon902 e))
+    : ((atom_75e0997801346e2e) → (((atom_143beff7c03acbed) ↔ (¬ (atom_0b055855aa7773db))) ∧ ((atom_39b80191fb56f126) ∧ (atom_6d9f97b529b643c9)))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_8b9b5dfb07531b78.mpr (@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).1)) ((h_atom_39b80191fb56f126.mpr (@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).2)))
+  exact (And.intro ((Iff.intro ((fun stage8_h_1 => (fun stage8_h_2 => (((@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).1).mp (h_atom_143beff7c03acbed.mp stage8_h_1)) (h_atom_0b055855aa7773db.mp stage8_h_2)))) ((fun stage8_h_3 => (h_atom_143beff7c03acbed.mpr (((@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).1).mpr (fun stage8_h_4 => stage8_h_3 (h_atom_0b055855aa7773db.mpr stage8_h_4)))))))) ((And.intro ((h_atom_39b80191fb56f126.mpr (@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).2.1)) ((h_atom_6d9f97b529b643c9.mpr (@CanonLaw.Stage4.Eucharist.canon902_concelebration_preserves_individual_freedom e ((h_atom_75e0997801346e2e.mp h_pre_0))).2.2)))))
+
+theorem stage8_map_925cf53a297f1f22
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_6d9f97b529b643c9 : Prop)
+    (h_atom_6d9f97b529b643c9 : atom_6d9f97b529b643c9 ↔ (CanonLaw.Stage4.Eucharist.IndividualCelebrationLimitByCanon902 e))
+    (atom_d0f371825e0861a7 : Prop)
+    (h_atom_d0f371825e0861a7 : atom_d0f371825e0861a7 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.individualCelebrationConcurrentWithConcelebrationInSameChurchOrOratory e))
+    : ((atom_6d9f97b529b643c9) → ((atom_d0f371825e0861a7) → (False))) := by
+  intro h_pre_0 h_pre_1
+  exact (@CanonLaw.Stage4.Eucharist.canon902_individual_celebration_is_not_concurrent_in_same_place e ((h_atom_6d9f97b529b643c9.mp h_pre_0)) ((h_atom_d0f371825e0861a7.mp h_pre_1)))
 
 theorem stage8_map_9f1296a607f4680e
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
@@ -54885,7 +55453,7 @@ theorem stage8_map_91de13a0f514b37d
   intro h_pre_0
   exact (h_atom_f8ba63f3bba1c8c1.mpr (@CanonLaw.Stage4.Eucharist.canon931_time_observes_liturgical_norms e ((h_atom_6fd4ddbe1ab591e7.mp h_pre_0))))
 
-theorem stage8_map_a0925f30afde85fa
+theorem stage8_map_6a2e7810cc777022
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_b3386b480be24adf : Prop)
     (h_atom_b3386b480be24adf : atom_b3386b480be24adf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.celebrationAtSacredPlace e))
@@ -54893,13 +55461,13 @@ theorem stage8_map_a0925f30afde85fa
     (h_atom_eefd246c1e2582cf : atom_eefd246c1e2582cf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.particularNecessityOutsideSacredPlace e))
     (atom_49cbd011d4869386 : Prop)
     (h_atom_49cbd011d4869386 : atom_49cbd011d4869386 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.outsidePlaceIsHonest e))
-    (atom_37bf1ab1168a98dd : Prop)
-    (h_atom_37bf1ab1168a98dd : atom_37bf1ab1168a98dd ↔ (CanonLaw.Stage4.Eucharist.EucharisticPlaceAndAltarByCanon932 e))
-    : ((¬ (atom_b3386b480be24adf)) → ((¬ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386))) → (¬ (atom_37bf1ab1168a98dd)))) := by
+    (atom_0c3cc70e435e917a : Prop)
+    (h_atom_0c3cc70e435e917a : atom_0c3cc70e435e917a ↔ (CanonLaw.Stage4.Eucharist.EucharisticPlaceByCanon932p1 e))
+    : ((¬ (atom_b3386b480be24adf)) → ((¬ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386))) → (¬ (atom_0c3cc70e435e917a)))) := by
   intro h_pre_0 h_pre_1
-  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon932p1_missing_sacred_place_or_honest_exception_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_b3386b480be24adf.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((h_atom_49cbd011d4869386.mpr stage8_h_2.2)))))) (h_atom_37bf1ab1168a98dd.mp stage8_h_3))
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon932p1_missing_sacred_place_or_honest_exception_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_b3386b480be24adf.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((h_atom_49cbd011d4869386.mpr stage8_h_2.2)))))) (h_atom_0c3cc70e435e917a.mp stage8_h_3))
 
-theorem stage8_map_8b4bcaa704bd7761
+theorem stage8_map_79caab4dda3a800b
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_b3386b480be24adf : Prop)
     (h_atom_b3386b480be24adf : atom_b3386b480be24adf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.celebrationAtSacredPlace e))
@@ -54907,37 +55475,25 @@ theorem stage8_map_8b4bcaa704bd7761
     (h_atom_eefd246c1e2582cf : atom_eefd246c1e2582cf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.particularNecessityOutsideSacredPlace e))
     (atom_49cbd011d4869386 : Prop)
     (h_atom_49cbd011d4869386 : atom_49cbd011d4869386 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.outsidePlaceIsHonest e))
-    (atom_0ceaabb8c37baf5d : Prop)
-    (h_atom_0ceaabb8c37baf5d : atom_0ceaabb8c37baf5d ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarDedicatedOrBlessed e))
-    (atom_b5e0fa6af2eb1b91 : Prop)
-    (h_atom_b5e0fa6af2eb1b91 : atom_b5e0fa6af2eb1b91 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.suitableTableOutsideSacredPlace e))
-    (atom_643e6d03e0559cc9 : Prop)
-    (h_atom_643e6d03e0559cc9 : atom_643e6d03e0559cc9 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarClothAndCorporalUsed e))
-    : (@CanonLaw.Stage4.Eucharist.EucharisticPlaceAndAltarByCanon932 e) ↔ (((atom_b3386b480be24adf) ∨ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386))) ∧ ((atom_0ceaabb8c37baf5d) ∨ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9))))) := by
-  unfold CanonLaw.Stage4.Eucharist.EucharisticPlaceAndAltarByCanon932
+    : (@CanonLaw.Stage4.Eucharist.EucharisticPlaceByCanon932p1 e) ↔ ((atom_b3386b480be24adf) ∨ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386))) := by
+  unfold CanonLaw.Stage4.Eucharist.EucharisticPlaceByCanon932p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_af30ed78e5e7b75d
+theorem stage8_map_ea13e15f9afa307e
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
-    (atom_37bf1ab1168a98dd : Prop)
-    (h_atom_37bf1ab1168a98dd : atom_37bf1ab1168a98dd ↔ (CanonLaw.Stage4.Eucharist.EucharisticPlaceAndAltarByCanon932 e))
+    (atom_0c3cc70e435e917a : Prop)
+    (h_atom_0c3cc70e435e917a : atom_0c3cc70e435e917a ↔ (CanonLaw.Stage4.Eucharist.EucharisticPlaceByCanon932p1 e))
     (atom_b3386b480be24adf : Prop)
     (h_atom_b3386b480be24adf : atom_b3386b480be24adf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.celebrationAtSacredPlace e))
     (atom_eefd246c1e2582cf : Prop)
     (h_atom_eefd246c1e2582cf : atom_eefd246c1e2582cf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.particularNecessityOutsideSacredPlace e))
     (atom_49cbd011d4869386 : Prop)
     (h_atom_49cbd011d4869386 : atom_49cbd011d4869386 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.outsidePlaceIsHonest e))
-    (atom_0ceaabb8c37baf5d : Prop)
-    (h_atom_0ceaabb8c37baf5d : atom_0ceaabb8c37baf5d ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarDedicatedOrBlessed e))
-    (atom_b5e0fa6af2eb1b91 : Prop)
-    (h_atom_b5e0fa6af2eb1b91 : atom_b5e0fa6af2eb1b91 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.suitableTableOutsideSacredPlace e))
-    (atom_643e6d03e0559cc9 : Prop)
-    (h_atom_643e6d03e0559cc9 : atom_643e6d03e0559cc9 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarClothAndCorporalUsed e))
-    : ((atom_37bf1ab1168a98dd) → (((atom_b3386b480be24adf) ∨ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386))) ∧ ((atom_0ceaabb8c37baf5d) ∨ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9)))))) := by
+    : ((atom_0c3cc70e435e917a) → ((atom_b3386b480be24adf) ∨ ((atom_eefd246c1e2582cf) ∧ (atom_49cbd011d4869386)))) := by
   intro h_pre_0
-  exact (And.intro ((Or.elim (@CanonLaw.Stage4.Eucharist.canon932_place_and_altar_have_exceptional_routes e ((h_atom_37bf1ab1168a98dd.mp h_pre_0))).1 (fun stage8_h_1 => Or.inl (h_atom_b3386b480be24adf.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((h_atom_49cbd011d4869386.mpr stage8_h_2.2)))))) ((Or.elim (@CanonLaw.Stage4.Eucharist.canon932_place_and_altar_have_exceptional_routes e ((h_atom_37bf1ab1168a98dd.mp h_pre_0))).2 (fun stage8_h_3 => Or.inl (h_atom_0ceaabb8c37baf5d.mpr stage8_h_3)) (fun stage8_h_4 => Or.inr (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_4.1)) ((And.intro ((h_atom_b5e0fa6af2eb1b91.mpr stage8_h_4.2.1)) ((h_atom_643e6d03e0559cc9.mpr stage8_h_4.2.2)))))))))
+  exact (Or.elim (@CanonLaw.Stage4.Eucharist.canon932p1_eucharistic_celebration_uses_sacred_place_or_its_exception e ((h_atom_0c3cc70e435e917a.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_b3386b480be24adf.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((h_atom_49cbd011d4869386.mpr stage8_h_2.2)))))
 
-theorem stage8_map_2dcef7b53d7387af
+theorem stage8_map_8c489309ec1190b7
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_0ceaabb8c37baf5d : Prop)
     (h_atom_0ceaabb8c37baf5d : atom_0ceaabb8c37baf5d ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarDedicatedOrBlessed e))
@@ -54947,11 +55503,41 @@ theorem stage8_map_2dcef7b53d7387af
     (h_atom_b5e0fa6af2eb1b91 : atom_b5e0fa6af2eb1b91 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.suitableTableOutsideSacredPlace e))
     (atom_643e6d03e0559cc9 : Prop)
     (h_atom_643e6d03e0559cc9 : atom_643e6d03e0559cc9 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarClothAndCorporalUsed e))
-    (atom_37bf1ab1168a98dd : Prop)
-    (h_atom_37bf1ab1168a98dd : atom_37bf1ab1168a98dd ↔ (CanonLaw.Stage4.Eucharist.EucharisticPlaceAndAltarByCanon932 e))
-    : ((¬ (atom_0ceaabb8c37baf5d)) → ((¬ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9)))) → (¬ (atom_37bf1ab1168a98dd)))) := by
+    (atom_3e46b53dd56d42ad : Prop)
+    (h_atom_3e46b53dd56d42ad : atom_3e46b53dd56d42ad ↔ (CanonLaw.Stage4.Eucharist.EucharisticAltarByCanon932p2 e))
+    : ((¬ (atom_0ceaabb8c37baf5d)) → ((¬ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9)))) → (¬ (atom_3e46b53dd56d42ad)))) := by
   intro h_pre_0 h_pre_1
-  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon932p2_missing_dedicated_altar_or_valid_exception_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_0ceaabb8c37baf5d.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((And.intro ((h_atom_b5e0fa6af2eb1b91.mpr stage8_h_2.2.1)) ((h_atom_643e6d03e0559cc9.mpr stage8_h_2.2.2)))))))) (h_atom_37bf1ab1168a98dd.mp stage8_h_3))
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon932p2_missing_dedicated_altar_or_valid_exception_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_0ceaabb8c37baf5d.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((And.intro ((h_atom_b5e0fa6af2eb1b91.mpr stage8_h_2.2.1)) ((h_atom_643e6d03e0559cc9.mpr stage8_h_2.2.2)))))))) (h_atom_3e46b53dd56d42ad.mp stage8_h_3))
+
+theorem stage8_map_9f2ee4daa0dedc1b
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_0ceaabb8c37baf5d : Prop)
+    (h_atom_0ceaabb8c37baf5d : atom_0ceaabb8c37baf5d ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarDedicatedOrBlessed e))
+    (atom_eefd246c1e2582cf : Prop)
+    (h_atom_eefd246c1e2582cf : atom_eefd246c1e2582cf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.particularNecessityOutsideSacredPlace e))
+    (atom_b5e0fa6af2eb1b91 : Prop)
+    (h_atom_b5e0fa6af2eb1b91 : atom_b5e0fa6af2eb1b91 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.suitableTableOutsideSacredPlace e))
+    (atom_643e6d03e0559cc9 : Prop)
+    (h_atom_643e6d03e0559cc9 : atom_643e6d03e0559cc9 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarClothAndCorporalUsed e))
+    : (@CanonLaw.Stage4.Eucharist.EucharisticAltarByCanon932p2 e) ↔ ((atom_0ceaabb8c37baf5d) ∨ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9)))) := by
+  unfold CanonLaw.Stage4.Eucharist.EucharisticAltarByCanon932p2
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_858ccf51422e5729
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_3e46b53dd56d42ad : Prop)
+    (h_atom_3e46b53dd56d42ad : atom_3e46b53dd56d42ad ↔ (CanonLaw.Stage4.Eucharist.EucharisticAltarByCanon932p2 e))
+    (atom_0ceaabb8c37baf5d : Prop)
+    (h_atom_0ceaabb8c37baf5d : atom_0ceaabb8c37baf5d ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarDedicatedOrBlessed e))
+    (atom_eefd246c1e2582cf : Prop)
+    (h_atom_eefd246c1e2582cf : atom_eefd246c1e2582cf ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.particularNecessityOutsideSacredPlace e))
+    (atom_b5e0fa6af2eb1b91 : Prop)
+    (h_atom_b5e0fa6af2eb1b91 : atom_b5e0fa6af2eb1b91 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.suitableTableOutsideSacredPlace e))
+    (atom_643e6d03e0559cc9 : Prop)
+    (h_atom_643e6d03e0559cc9 : atom_643e6d03e0559cc9 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.altarClothAndCorporalUsed e))
+    : ((atom_3e46b53dd56d42ad) → ((atom_0ceaabb8c37baf5d) ∨ ((atom_eefd246c1e2582cf) ∧ ((atom_b5e0fa6af2eb1b91) ∧ (atom_643e6d03e0559cc9))))) := by
+  intro h_pre_0
+  exact (Or.elim (@CanonLaw.Stage4.Eucharist.canon932p2_eucharistic_altar_is_dedicated_or_uses_exceptional_table e ((h_atom_3e46b53dd56d42ad.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_0ceaabb8c37baf5d.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_eefd246c1e2582cf.mpr stage8_h_2.1)) ((And.intro ((h_atom_b5e0fa6af2eb1b91.mpr stage8_h_2.2.1)) ((h_atom_643e6d03e0559cc9.mpr stage8_h_2.2.2)))))))
 
 theorem stage8_map_39644bfe9793c738
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
@@ -55165,7 +55751,7 @@ theorem stage8_map_c99a984cccf66930
   intro h_pre_0
   exact (Or.elim (@CanonLaw.Stage4.Eucharist.canon936_religious_house_reservation_uses_principal_place_or_permission e ((h_atom_1f865262157ace22.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_e724f6826120d15c.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_46c7dcddac2d71df.mpr stage8_h_2)))
 
-theorem stage8_map_b847fcd28f284d90
+theorem stage8_map_9cd35d9165298106
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_41656625015b081b : Prop)
     (h_atom_41656625015b081b : atom_41656625015b081b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenSeveralHoursDaily e))
@@ -55175,29 +55761,65 @@ theorem stage8_map_b847fcd28f284d90
     (h_atom_799ed53ecfdd0a38 : atom_799ed53ecfdd0a38 ↔ (CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e))
     : ((¬ (atom_41656625015b081b)) → ((¬ (atom_3c800f93d430c753)) → (¬ (atom_799ed53ecfdd0a38)))) := by
   intro h_pre_0 h_pre_1
-  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon937_reserved_church_without_access_or_grave_reason_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_41656625015b081b.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_2)))) (h_atom_799ed53ecfdd0a38.mp stage8_h_3))
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon937_closed_church_without_grave_reason_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_41656625015b081b.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_2)))) (h_atom_799ed53ecfdd0a38.mp stage8_h_3))
 
-theorem stage8_map_56698b6a4c8d8179
+theorem stage8_map_25632b8076835730
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_492b05786b62fb0b : Prop)
+    (h_atom_492b05786b62fb0b : atom_492b05786b62fb0b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulCanPrayBeforeReservedSacrament e))
+    (atom_3c800f93d430c753 : Prop)
+    (h_atom_3c800f93d430c753 : atom_3c800f93d430c753 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.graveReasonPreventsDailyOpening e))
+    (atom_799ed53ecfdd0a38 : Prop)
+    (h_atom_799ed53ecfdd0a38 : atom_799ed53ecfdd0a38 ↔ (CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e))
+    : ((¬ (atom_492b05786b62fb0b)) → ((¬ (atom_3c800f93d430c753)) → (¬ (atom_799ed53ecfdd0a38)))) := by
+  intro h_pre_0 h_pre_1
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon937_open_church_without_prayer_access_fails e ((fun stage8_h_1 => h_pre_0 (h_atom_492b05786b62fb0b.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_2)))) (h_atom_799ed53ecfdd0a38.mp stage8_h_3))
+
+theorem stage8_map_8c84da87458942cc
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_41656625015b081b : Prop)
     (h_atom_41656625015b081b : atom_41656625015b081b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenSeveralHoursDaily e))
+    (atom_82dcd1a1970a1ee2 : Prop)
+    (h_atom_82dcd1a1970a1ee2 : atom_82dcd1a1970a1ee2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenToFaithful e))
+    (atom_492b05786b62fb0b : Prop)
+    (h_atom_492b05786b62fb0b : atom_492b05786b62fb0b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulCanPrayBeforeReservedSacrament e))
     (atom_3c800f93d430c753 : Prop)
     (h_atom_3c800f93d430c753 : atom_3c800f93d430c753 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.graveReasonPreventsDailyOpening e))
-    : (@CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e) ↔ ((atom_41656625015b081b) ∨ (atom_3c800f93d430c753)) := by
+    : (@CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e) ↔ (((atom_41656625015b081b) ∧ ((atom_82dcd1a1970a1ee2) ∧ (atom_492b05786b62fb0b))) ∨ (atom_3c800f93d430c753)) := by
   unfold CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_789866191a061054
+theorem stage8_map_c8c47995fd723919
+    (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
+    (atom_799ed53ecfdd0a38 : Prop)
+    (h_atom_799ed53ecfdd0a38 : atom_799ed53ecfdd0a38 ↔ (CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e))
+    (atom_3c800f93d430c753 : Prop)
+    (h_atom_3c800f93d430c753 : atom_3c800f93d430c753 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.graveReasonPreventsDailyOpening e))
+    (atom_41656625015b081b : Prop)
+    (h_atom_41656625015b081b : atom_41656625015b081b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenSeveralHoursDaily e))
+    (atom_82dcd1a1970a1ee2 : Prop)
+    (h_atom_82dcd1a1970a1ee2 : atom_82dcd1a1970a1ee2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenToFaithful e))
+    (atom_492b05786b62fb0b : Prop)
+    (h_atom_492b05786b62fb0b : atom_492b05786b62fb0b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulCanPrayBeforeReservedSacrament e))
+    : ((atom_799ed53ecfdd0a38) → ((¬ (atom_3c800f93d430c753)) → ((atom_41656625015b081b) ∧ ((atom_82dcd1a1970a1ee2) ∧ (atom_492b05786b62fb0b))))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_41656625015b081b.mpr (@CanonLaw.Stage4.Eucharist.canon937_faithful_have_daily_prayer_access_unless_grave_reason e ((h_atom_799ed53ecfdd0a38.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_1)))).1)) ((And.intro ((h_atom_82dcd1a1970a1ee2.mpr (@CanonLaw.Stage4.Eucharist.canon937_faithful_have_daily_prayer_access_unless_grave_reason e ((h_atom_799ed53ecfdd0a38.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_1)))).2.1)) ((h_atom_492b05786b62fb0b.mpr (@CanonLaw.Stage4.Eucharist.canon937_faithful_have_daily_prayer_access_unless_grave_reason e ((h_atom_799ed53ecfdd0a38.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_3c800f93d430c753.mpr stage8_h_1)))).2.2)))))
+
+theorem stage8_map_d5b4eb293de8d199
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
     (atom_799ed53ecfdd0a38 : Prop)
     (h_atom_799ed53ecfdd0a38 : atom_799ed53ecfdd0a38 ↔ (CanonLaw.Stage4.Eucharist.DailyChurchAccessByCanon937 e))
     (atom_41656625015b081b : Prop)
     (h_atom_41656625015b081b : atom_41656625015b081b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenSeveralHoursDaily e))
+    (atom_82dcd1a1970a1ee2 : Prop)
+    (h_atom_82dcd1a1970a1ee2 : atom_82dcd1a1970a1ee2 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.reservedChurchOpenToFaithful e))
+    (atom_492b05786b62fb0b : Prop)
+    (h_atom_492b05786b62fb0b : atom_492b05786b62fb0b ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.faithfulCanPrayBeforeReservedSacrament e))
     (atom_3c800f93d430c753 : Prop)
     (h_atom_3c800f93d430c753 : atom_3c800f93d430c753 ↔ (CanonLaw.Stage4.Eucharist.EucharisticDiscipline.graveReasonPreventsDailyOpening e))
-    : ((atom_799ed53ecfdd0a38) → ((atom_41656625015b081b) ∨ (atom_3c800f93d430c753))) := by
+    : ((atom_799ed53ecfdd0a38) → (((atom_41656625015b081b) ∧ ((atom_82dcd1a1970a1ee2) ∧ (atom_492b05786b62fb0b))) ∨ (atom_3c800f93d430c753))) := by
   intro h_pre_0
-  exact (Or.elim (@CanonLaw.Stage4.Eucharist.canon937_reservation_church_access_default_has_grave_reason_exception e ((h_atom_799ed53ecfdd0a38.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_41656625015b081b.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_3c800f93d430c753.mpr stage8_h_2)))
+  exact (Or.elim (@CanonLaw.Stage4.Eucharist.canon937_reservation_church_access_default_has_grave_reason_exception e ((h_atom_799ed53ecfdd0a38.mp h_pre_0))) (fun stage8_h_1 => Or.inl (And.intro ((h_atom_41656625015b081b.mpr stage8_h_1.1)) ((And.intro ((h_atom_82dcd1a1970a1ee2.mpr stage8_h_1.2.1)) ((h_atom_492b05786b62fb0b.mpr stage8_h_1.2.2)))))) (fun stage8_h_2 => Or.inr (h_atom_3c800f93d430c753.mpr stage8_h_2)))
 
 theorem stage8_map_c693e63e954e61bf
     (e : CanonLaw.Stage4.Eucharist.EucharisticDiscipline)
@@ -59682,33 +60304,57 @@ theorem stage8_map_05ca012c2b90f4b1
   intro h_pre_0
   exact (h_atom_e61b54a3dcd3bff0.mpr (@CanonLaw.Stage4.HolyOrders.canon1036_candidate_signs_free_perpetual_declaration o ((h_atom_d50e2871fbdfbf86.mp h_pre_0))))
 
-theorem stage8_map_92267233cd5038d1
+theorem stage8_map_f484a54d55ad2780
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
-    (atom_06a17bd982833cf2 : Prop)
-    (h_atom_06a17bd982833cf2 : atom_06a17bd982833cf2 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyObligationPubliclyAssumed o))
+    (atom_fad33d3460a996b5 : Prop)
+    (h_atom_fad33d3460a996b5 : atom_fad33d3460a996b5 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsUnmarriedPermanentDiaconateCandidate o))
+    (atom_a820df04275e7a94 : Prop)
+    (h_atom_a820df04275e7a94 : atom_a820df04275e7a94 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsPresbyterateCandidate o))
+    (atom_a6a0b5257d4af460 : Prop)
+    (h_atom_a6a0b5257d4af460 : atom_a6a0b5257d4af460 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateAdmittedToDiaconate o))
+    (atom_e5f08413c0edc19d : Prop)
+    (h_atom_e5f08413c0edc19d : atom_e5f08413c0edc19d ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch o))
+    (atom_cb9d08c93a50fd5b : Prop)
+    (h_atom_cb9d08c93a50fd5b : atom_cb9d08c93a50fd5b ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.perpetualVowsInReligiousInstitute o))
     (atom_1ee27cdf0c9e6f66 : Prop)
     (h_atom_1ee27cdf0c9e6f66 : atom_1ee27cdf0c9e6f66 ↔ (CanonLaw.Stage4.HolyOrders.CelibacyCommitmentByCanon1037 o))
-    : ((¬ (atom_06a17bd982833cf2)) → (¬ (atom_1ee27cdf0c9e6f66))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1037_missing_public_celibacy_commitment_blocks_admission o ((fun stage8_h_1 => h_pre_0 (h_atom_06a17bd982833cf2.mpr stage8_h_1)))) (h_atom_1ee27cdf0c9e6f66.mp stage8_h_2))
+    : ((((atom_fad33d3460a996b5) ∨ (atom_a820df04275e7a94)) ∧ (atom_a6a0b5257d4af460)) → ((¬ ((atom_e5f08413c0edc19d) ∨ (atom_cb9d08c93a50fd5b))) → (¬ (atom_1ee27cdf0c9e6f66)))) := by
+  intro h_pre_0 h_pre_1
+  exact (fun stage8_h_6 => (@CanonLaw.Stage4.BookIVSubstantive.canon1037_missing_public_celibacy_commitment_blocks_admission o ((And.intro ((Or.elim h_pre_0.1 (fun stage8_h_1 => Or.inl (h_atom_fad33d3460a996b5.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a820df04275e7a94.mp stage8_h_2)))) ((h_atom_a6a0b5257d4af460.mp h_pre_0.2)))) ((fun stage8_h_3 => h_pre_1 (Or.elim stage8_h_3 (fun stage8_h_4 => Or.inl (h_atom_e5f08413c0edc19d.mpr stage8_h_4)) (fun stage8_h_5 => Or.inr (h_atom_cb9d08c93a50fd5b.mpr stage8_h_5)))))) (h_atom_1ee27cdf0c9e6f66.mp stage8_h_6))
 
-theorem stage8_map_a47d7997e545758e
+theorem stage8_map_64da0db6e1f69178
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
-    (atom_06a17bd982833cf2 : Prop)
-    (h_atom_06a17bd982833cf2 : atom_06a17bd982833cf2 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyObligationPubliclyAssumed o))
-    : (@CanonLaw.Stage4.HolyOrders.CelibacyCommitmentByCanon1037 o) ↔ (atom_06a17bd982833cf2) := by
+    (atom_fad33d3460a996b5 : Prop)
+    (h_atom_fad33d3460a996b5 : atom_fad33d3460a996b5 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsUnmarriedPermanentDiaconateCandidate o))
+    (atom_a820df04275e7a94 : Prop)
+    (h_atom_a820df04275e7a94 : atom_a820df04275e7a94 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsPresbyterateCandidate o))
+    (atom_a6a0b5257d4af460 : Prop)
+    (h_atom_a6a0b5257d4af460 : atom_a6a0b5257d4af460 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateAdmittedToDiaconate o))
+    (atom_e5f08413c0edc19d : Prop)
+    (h_atom_e5f08413c0edc19d : atom_e5f08413c0edc19d ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch o))
+    (atom_cb9d08c93a50fd5b : Prop)
+    (h_atom_cb9d08c93a50fd5b : atom_cb9d08c93a50fd5b ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.perpetualVowsInReligiousInstitute o))
+    : (@CanonLaw.Stage4.HolyOrders.CelibacyCommitmentByCanon1037 o) ↔ ((((atom_fad33d3460a996b5) ∨ (atom_a820df04275e7a94)) ∧ (atom_a6a0b5257d4af460)) → ((atom_e5f08413c0edc19d) ∨ (atom_cb9d08c93a50fd5b))) := by
   unfold CanonLaw.Stage4.HolyOrders.CelibacyCommitmentByCanon1037
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_e0b3954e55cba54a
+theorem stage8_map_f6b75b488fc30fef
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
     (atom_1ee27cdf0c9e6f66 : Prop)
     (h_atom_1ee27cdf0c9e6f66 : atom_1ee27cdf0c9e6f66 ↔ (CanonLaw.Stage4.HolyOrders.CelibacyCommitmentByCanon1037 o))
-    (atom_06a17bd982833cf2 : Prop)
-    (h_atom_06a17bd982833cf2 : atom_06a17bd982833cf2 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyObligationPubliclyAssumed o))
-    : ((atom_1ee27cdf0c9e6f66) → (atom_06a17bd982833cf2)) := by
-  intro h_pre_0
-  exact (h_atom_06a17bd982833cf2.mpr (@CanonLaw.Stage4.HolyOrders.canon1037_public_celibacy_commitment_precedes_admission o ((h_atom_1ee27cdf0c9e6f66.mp h_pre_0))))
+    (atom_fad33d3460a996b5 : Prop)
+    (h_atom_fad33d3460a996b5 : atom_fad33d3460a996b5 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsUnmarriedPermanentDiaconateCandidate o))
+    (atom_a820df04275e7a94 : Prop)
+    (h_atom_a820df04275e7a94 : atom_a820df04275e7a94 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateIsPresbyterateCandidate o))
+    (atom_a6a0b5257d4af460 : Prop)
+    (h_atom_a6a0b5257d4af460 : atom_a6a0b5257d4af460 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.candidateAdmittedToDiaconate o))
+    (atom_e5f08413c0edc19d : Prop)
+    (h_atom_e5f08413c0edc19d : atom_e5f08413c0edc19d ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch o))
+    (atom_cb9d08c93a50fd5b : Prop)
+    (h_atom_cb9d08c93a50fd5b : atom_cb9d08c93a50fd5b ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.perpetualVowsInReligiousInstitute o))
+    : ((atom_1ee27cdf0c9e6f66) → ((((atom_fad33d3460a996b5) ∨ (atom_a820df04275e7a94)) ∧ (atom_a6a0b5257d4af460)) → ((atom_e5f08413c0edc19d) ∨ (atom_cb9d08c93a50fd5b)))) := by
+  intro h_pre_0 h_pre_1
+  exact (Or.elim (@CanonLaw.Stage4.HolyOrders.canon1037_public_celibacy_commitment_precedes_admission o ((h_atom_1ee27cdf0c9e6f66.mp h_pre_0)) ((And.intro ((Or.elim h_pre_1.1 (fun stage8_h_1 => Or.inl (h_atom_fad33d3460a996b5.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a820df04275e7a94.mp stage8_h_2)))) ((h_atom_a6a0b5257d4af460.mp h_pre_1.2))))) (fun stage8_h_3 => Or.inl (h_atom_e5f08413c0edc19d.mpr stage8_h_3)) (fun stage8_h_4 => Or.inr (h_atom_cb9d08c93a50fd5b.mpr stage8_h_4)))
 
 theorem stage8_map_4941473730bc13d0
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
@@ -60420,27 +61066,31 @@ theorem stage8_map_5df742284b770111
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1053p2_missing_authentic_certificate_blocks_documentation o ((fun stage8_h_1 => h_pre_0 (h_atom_03f6f829e8006b21.mpr stage8_h_1)))) (h_atom_fcd5324a2a2c273b.mp stage8_h_2))
 
-theorem stage8_map_6b35a2fea0a8b52e
+theorem stage8_map_c87ff0539cdacf87
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
     (atom_03f6f829e8006b21 : Prop)
     (h_atom_03f6f829e8006b21 : atom_03f6f829e8006b21 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.authenticOrdinationCertificateIssued o))
+    (atom_acd9460e7c39902d : Prop)
+    (h_atom_acd9460e7c39902d : atom_acd9460e7c39902d ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.externallyOrdainedByForeignBishopWithDimissorialLetters o))
     (atom_b714130913542899 : Prop)
     (h_atom_b714130913542899 : atom_b714130913542899 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.externallyOrdainedCandidateShowsCertificateToOwnOrdinary o))
-    : (@CanonLaw.Stage4.HolyOrders.OrdinationCertificateByCanon1053p2 o) ↔ ((atom_03f6f829e8006b21) ∧ (atom_b714130913542899)) := by
+    : (@CanonLaw.Stage4.HolyOrders.OrdinationCertificateByCanon1053p2 o) ↔ ((atom_03f6f829e8006b21) ∧ ((atom_acd9460e7c39902d) → (atom_b714130913542899))) := by
   unfold CanonLaw.Stage4.HolyOrders.OrdinationCertificateByCanon1053p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_49d30f5c7732c7cd
+theorem stage8_map_17c73e8719874607
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
     (atom_fcd5324a2a2c273b : Prop)
     (h_atom_fcd5324a2a2c273b : atom_fcd5324a2a2c273b ↔ (CanonLaw.Stage4.HolyOrders.OrdinationCertificateByCanon1053p2 o))
     (atom_03f6f829e8006b21 : Prop)
     (h_atom_03f6f829e8006b21 : atom_03f6f829e8006b21 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.authenticOrdinationCertificateIssued o))
+    (atom_acd9460e7c39902d : Prop)
+    (h_atom_acd9460e7c39902d : atom_acd9460e7c39902d ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.externallyOrdainedByForeignBishopWithDimissorialLetters o))
     (atom_b714130913542899 : Prop)
     (h_atom_b714130913542899 : atom_b714130913542899 ↔ (CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline.externallyOrdainedCandidateShowsCertificateToOwnOrdinary o))
-    : ((atom_fcd5324a2a2c273b) → ((atom_03f6f829e8006b21) ∧ (atom_b714130913542899))) := by
+    : ((atom_fcd5324a2a2c273b) → ((atom_03f6f829e8006b21) ∧ ((atom_acd9460e7c39902d) → (atom_b714130913542899)))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_03f6f829e8006b21.mpr (@CanonLaw.Stage4.HolyOrders.canon1053p2_authentic_ordination_certificate_is_issued_and_presented o ((h_atom_fcd5324a2a2c273b.mp h_pre_0))).1)) ((h_atom_b714130913542899.mpr (@CanonLaw.Stage4.HolyOrders.canon1053p2_authentic_ordination_certificate_is_issued_and_presented o ((h_atom_fcd5324a2a2c273b.mp h_pre_0))).2)))
+  exact (And.intro ((h_atom_03f6f829e8006b21.mpr (@CanonLaw.Stage4.HolyOrders.canon1053p2_authentic_ordination_certificate_is_issued_and_presented o ((h_atom_fcd5324a2a2c273b.mp h_pre_0))).1)) ((fun stage8_h_1 => (h_atom_b714130913542899.mpr ((@CanonLaw.Stage4.HolyOrders.canon1053p2_authentic_ordination_certificate_is_issued_and_presented o ((h_atom_fcd5324a2a2c273b.mp h_pre_0))).2 (h_atom_acd9460e7c39902d.mp stage8_h_1))))))
 
 theorem stage8_map_2d89eae647011d53
     (o : CanonLaw.Stage4.HolyOrders.HolyOrdersDiscipline)
@@ -61952,53 +62602,217 @@ theorem stage8_map_f7a38dbb081eaabf
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_3 => (@CanonLaw.Stage4.Matrimony.canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed m ((h_atom_35e8d57948b75690.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (h_atom_0a790ba05ea25668.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_2fe8f9a178aa232f.mp stage8_h_2))))) (h_atom_18d20c66d56ce246.mp stage8_h_3))
 
-theorem stage8_map_55c2d41012d05302
-    (m : CanonLaw.Stage4.Matrimony.MarriagePreparation)
-    (atom_1be3c24492989f81 : Prop)
-    (h_atom_1be3c24492989f81 : atom_1be3c24492989f81 ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.urgentDangerOfDeath m))
-    (atom_f9900de946c07b3f : Prop)
-    (h_atom_f9900de946c07b3f : atom_f9900de946c07b3f ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.emergencyDispensationGranted m))
+theorem stage8_map_7faf1d5e52619fd4
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
     (atom_f6024096f5e013da : Prop)
     (h_atom_f6024096f5e013da : atom_f6024096f5e013da ↔ (CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p1 m))
-    : ((atom_1be3c24492989f81) → ((¬ (atom_f9900de946c07b3f)) → (¬ (atom_f6024096f5e013da)))) := by
+    (atom_90997dd451896de4 : Prop)
+    (h_atom_90997dd451896de4 : atom_90997dd451896de4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryHasCanon1079p1ImpedimentFaculty m))
+    (atom_00e342858aadecb0 : Prop)
+    (h_atom_00e342858aadecb0 : atom_00e342858aadecb0 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentArisesFromPresbyterate m))
+    : ((atom_f6024096f5e013da) → ((atom_90997dd451896de4) → (¬ (atom_00e342858aadecb0)))) := by
   intro h_pre_0 h_pre_1
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p1_danger_without_emergency_dispensation_fails m ((h_atom_1be3c24492989f81.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_f9900de946c07b3f.mpr stage8_h_1)))) (h_atom_f6024096f5e013da.mp stage8_h_2))
+  exact (fun stage8_h_1 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty m ((h_atom_f6024096f5e013da.mp h_pre_0)) ((h_atom_90997dd451896de4.mp h_pre_1))) (h_atom_00e342858aadecb0.mp stage8_h_1))
 
-theorem stage8_map_fd2d7f76378c62ad
-    (m : CanonLaw.Stage4.Matrimony.MarriagePreparation)
-    (atom_1be3c24492989f81 : Prop)
-    (h_atom_1be3c24492989f81 : atom_1be3c24492989f81 ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.urgentDangerOfDeath m))
-    (atom_41a20f20504484ad : Prop)
-    (h_atom_41a20f20504484ad : atom_41a20f20504484ad ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.localOrdinaryCannotBeReached m))
-    (atom_1bd2e657a21c41ca : Prop)
-    (h_atom_1bd2e657a21c41ca : atom_1bd2e657a21c41ca ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.emergencyMinisterHasDispensationFaculty m))
+theorem stage8_map_8f97ceccd622b0d6
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_6df54166401ee5a3 : Prop)
+    (h_atom_6df54166401ee5a3 : atom_6df54166401ee5a3 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryHasCanon1079p1FormFaculty m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_90997dd451896de4 : Prop)
+    (h_atom_90997dd451896de4 : atom_90997dd451896de4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryHasCanon1079p1ImpedimentFaculty m))
+    (atom_9fefd288034948f1 : Prop)
+    (h_atom_9fefd288034948f1 : atom_9fefd288034948f1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentIsEcclesiasticalPublicOrOccult m))
+    (atom_00e342858aadecb0 : Prop)
+    (h_atom_00e342858aadecb0 : atom_00e342858aadecb0 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentArisesFromPresbyterate m))
+    : (@CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p1 m) ↔ (((atom_6df54166401ee5a3) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)))) ∧ ((atom_90997dd451896de4) ↔ ((atom_dc4ea943834cb586) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ ((atom_9fefd288034948f1) ∧ (¬ (atom_00e342858aadecb0))))))) := by
+  unfold CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p1
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_a8fa0b3d4ced9504
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_f6024096f5e013da : Prop)
+    (h_atom_f6024096f5e013da : atom_f6024096f5e013da ↔ (CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p1 m))
+    (atom_6df54166401ee5a3 : Prop)
+    (h_atom_6df54166401ee5a3 : atom_6df54166401ee5a3 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryHasCanon1079p1FormFaculty m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_90997dd451896de4 : Prop)
+    (h_atom_90997dd451896de4 : atom_90997dd451896de4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryHasCanon1079p1ImpedimentFaculty m))
+    (atom_9fefd288034948f1 : Prop)
+    (h_atom_9fefd288034948f1 : atom_9fefd288034948f1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentIsEcclesiasticalPublicOrOccult m))
+    (atom_00e342858aadecb0 : Prop)
+    (h_atom_00e342858aadecb0 : atom_00e342858aadecb0 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentArisesFromPresbyterate m))
+    : ((atom_f6024096f5e013da) → (((atom_6df54166401ee5a3) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)))) ∧ ((atom_90997dd451896de4) ↔ ((atom_dc4ea943834cb586) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ ((atom_9fefd288034948f1) ∧ (¬ (atom_00e342858aadecb0)))))))) := by
+  intro h_pre_0
+  exact (And.intro ((Iff.intro ((fun stage8_h_1 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).1).mp (h_atom_6df54166401ee5a3.mp stage8_h_1)).1)) ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).1).mp (h_atom_6df54166401ee5a3.mp stage8_h_1)).2 (fun stage8_h_2 => Or.inl (h_atom_09f3e9ec8f3f3044.mpr stage8_h_2)) (fun stage8_h_3 => Or.inr (h_atom_2b50d096fae07fc2.mpr stage8_h_3))))))) ((fun stage8_h_4 => (h_atom_6df54166401ee5a3.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).1).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_4.1)) ((Or.elim stage8_h_4.2 (fun stage8_h_5 => Or.inl (h_atom_09f3e9ec8f3f3044.mp stage8_h_5)) (fun stage8_h_6 => Or.inr (h_atom_2b50d096fae07fc2.mp stage8_h_6))))))))))) ((Iff.intro ((fun stage8_h_7 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).2).mp (h_atom_90997dd451896de4.mp stage8_h_7)).1)) ((And.intro ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).2).mp (h_atom_90997dd451896de4.mp stage8_h_7)).2.1 (fun stage8_h_8 => Or.inl (h_atom_09f3e9ec8f3f3044.mpr stage8_h_8)) (fun stage8_h_9 => Or.inr (h_atom_2b50d096fae07fc2.mpr stage8_h_9)))) ((And.intro ((h_atom_9fefd288034948f1.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).2).mp (h_atom_90997dd451896de4.mp stage8_h_7)).2.2.1)) ((fun stage8_h_10 => (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).2).mp (h_atom_90997dd451896de4.mp stage8_h_7)).2.2.2 (h_atom_00e342858aadecb0.mp stage8_h_10)))))))))) ((fun stage8_h_11 => (h_atom_90997dd451896de4.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments m ((h_atom_f6024096f5e013da.mp h_pre_0))).2).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_11.1)) ((And.intro ((Or.elim stage8_h_11.2.1 (fun stage8_h_12 => Or.inl (h_atom_09f3e9ec8f3f3044.mp stage8_h_12)) (fun stage8_h_13 => Or.inr (h_atom_2b50d096fae07fc2.mp stage8_h_13)))) ((And.intro ((h_atom_9fefd288034948f1.mp stage8_h_11.2.2.1)) ((fun stage8_h_14 => stage8_h_11.2.2.2 (h_atom_00e342858aadecb0.mpr stage8_h_14)))))))))))))))
+
+theorem stage8_map_075ae7a347f378c7
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
     (atom_47d4474e8f8e37f5 : Prop)
     (h_atom_47d4474e8f8e37f5 : atom_47d4474e8f8e37f5 ↔ (CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p2 m))
-    : (((atom_1be3c24492989f81) ∧ (atom_41a20f20504484ad)) → ((¬ (atom_1bd2e657a21c41ca)) → (¬ (atom_47d4474e8f8e37f5)))) := by
-  intro h_pre_0 h_pre_1
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p2_unreachable_ordinary_without_faculty_fails m ((And.intro ((h_atom_1be3c24492989f81.mp h_pre_0.1)) ((h_atom_41a20f20504484ad.mp h_pre_0.2)))) ((fun stage8_h_1 => h_pre_1 (h_atom_1bd2e657a21c41ca.mpr stage8_h_1)))) (h_atom_47d4474e8f8e37f5.mp stage8_h_2))
+    (atom_72f7756be2433ff7 : Prop)
+    (h_atom_72f7756be2433ff7 : atom_72f7756be2433ff7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsParishPastor m))
+    (atom_28a2f9202f1e529f : Prop)
+    (h_atom_28a2f9202f1e529f : atom_28a2f9202f1e529f ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsProperlyDelegatedSacredMinister m))
+    (atom_0417cc40f71eaba1 : Prop)
+    (h_atom_0417cc40f71eaba1 : atom_0417cc40f71eaba1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsPriestOrDeaconAssistingUnderCanon1116p2 m))
+    (atom_2ccd6e1ab29047b4 : Prop)
+    (h_atom_2ccd6e1ab29047b4 : atom_2ccd6e1ab29047b4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerHasCanon1079p2FormFaculty m))
+    : ((atom_47d4474e8f8e37f5) → ((¬ (atom_72f7756be2433ff7)) → ((¬ (atom_28a2f9202f1e529f)) → ((¬ (atom_0417cc40f71eaba1)) → (¬ (atom_2ccd6e1ab29047b4)))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
+  exact (fun stage8_h_4 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p2_missing_all_source_named_ministers_blocks_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_72f7756be2433ff7.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_2 (h_atom_28a2f9202f1e529f.mpr stage8_h_2))) ((fun stage8_h_3 => h_pre_3 (h_atom_0417cc40f71eaba1.mpr stage8_h_3)))) (h_atom_2ccd6e1ab29047b4.mp stage8_h_4))
 
-theorem stage8_map_460f9a2d2f066511
-    (m : CanonLaw.Stage4.Matrimony.MarriagePreparation)
-    (atom_34037ddaee4af836 : Prop)
-    (h_atom_34037ddaee4af836 : atom_34037ddaee4af836 ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.confessorDispensesOccultImpedimentForInternalForum m))
+theorem stage8_map_a011fe2bb3245da6
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_2ccd6e1ab29047b4 : Prop)
+    (h_atom_2ccd6e1ab29047b4 : atom_2ccd6e1ab29047b4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerHasCanon1079p2FormFaculty m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_dfabc26ac9c543c7 : Prop)
+    (h_atom_dfabc26ac9c543c7 : atom_dfabc26ac9c543c7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryCannotBeReached m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_72f7756be2433ff7 : Prop)
+    (h_atom_72f7756be2433ff7 : atom_72f7756be2433ff7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsParishPastor m))
+    (atom_28a2f9202f1e529f : Prop)
+    (h_atom_28a2f9202f1e529f : atom_28a2f9202f1e529f ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsProperlyDelegatedSacredMinister m))
+    (atom_0417cc40f71eaba1 : Prop)
+    (h_atom_0417cc40f71eaba1 : atom_0417cc40f71eaba1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsPriestOrDeaconAssistingUnderCanon1116p2 m))
+    (atom_83909ffb61919c5d : Prop)
+    (h_atom_83909ffb61919c5d : atom_83909ffb61919c5d ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerHasCanon1079p2ImpedimentFaculty m))
+    (atom_9fefd288034948f1 : Prop)
+    (h_atom_9fefd288034948f1 : atom_9fefd288034948f1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentIsEcclesiasticalPublicOrOccult m))
+    (atom_00e342858aadecb0 : Prop)
+    (h_atom_00e342858aadecb0 : atom_00e342858aadecb0 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentArisesFromPresbyterate m))
+    : (@CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p2 m) ↔ (((atom_2ccd6e1ab29047b4) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_dfabc26ac9c543c7) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ ((atom_72f7756be2433ff7) ∨ ((atom_28a2f9202f1e529f) ∨ (atom_0417cc40f71eaba1))))))) ∧ ((atom_83909ffb61919c5d) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_dfabc26ac9c543c7) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ (((atom_72f7756be2433ff7) ∨ ((atom_28a2f9202f1e529f) ∨ (atom_0417cc40f71eaba1))) ∧ ((atom_9fefd288034948f1) ∧ (¬ (atom_00e342858aadecb0))))))))) := by
+  unfold CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p2
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_cbaaac4c5c359991
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_47d4474e8f8e37f5 : Prop)
+    (h_atom_47d4474e8f8e37f5 : atom_47d4474e8f8e37f5 ↔ (CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p2 m))
+    (atom_2ccd6e1ab29047b4 : Prop)
+    (h_atom_2ccd6e1ab29047b4 : atom_2ccd6e1ab29047b4 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerHasCanon1079p2FormFaculty m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_dfabc26ac9c543c7 : Prop)
+    (h_atom_dfabc26ac9c543c7 : atom_dfabc26ac9c543c7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryCannotBeReached m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_72f7756be2433ff7 : Prop)
+    (h_atom_72f7756be2433ff7 : atom_72f7756be2433ff7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsParishPastor m))
+    (atom_28a2f9202f1e529f : Prop)
+    (h_atom_28a2f9202f1e529f : atom_28a2f9202f1e529f ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsProperlyDelegatedSacredMinister m))
+    (atom_0417cc40f71eaba1 : Prop)
+    (h_atom_0417cc40f71eaba1 : atom_0417cc40f71eaba1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerIsPriestOrDeaconAssistingUnderCanon1116p2 m))
+    (atom_83909ffb61919c5d : Prop)
+    (h_atom_83909ffb61919c5d : atom_83909ffb61919c5d ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.ministerHasCanon1079p2ImpedimentFaculty m))
+    (atom_9fefd288034948f1 : Prop)
+    (h_atom_9fefd288034948f1 : atom_9fefd288034948f1 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentIsEcclesiasticalPublicOrOccult m))
+    (atom_00e342858aadecb0 : Prop)
+    (h_atom_00e342858aadecb0 : atom_00e342858aadecb0 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.impedimentArisesFromPresbyterate m))
+    : ((atom_47d4474e8f8e37f5) → (((atom_2ccd6e1ab29047b4) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_dfabc26ac9c543c7) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ ((atom_72f7756be2433ff7) ∨ ((atom_28a2f9202f1e529f) ∨ (atom_0417cc40f71eaba1))))))) ∧ ((atom_83909ffb61919c5d) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_dfabc26ac9c543c7) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ (((atom_72f7756be2433ff7) ∨ ((atom_28a2f9202f1e529f) ∨ (atom_0417cc40f71eaba1))) ∧ ((atom_9fefd288034948f1) ∧ (¬ (atom_00e342858aadecb0)))))))))) := by
+  intro h_pre_0
+  exact (And.intro ((Iff.intro ((fun stage8_h_1 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).1).mp (h_atom_2ccd6e1ab29047b4.mp stage8_h_1)).1)) ((And.intro ((h_atom_dfabc26ac9c543c7.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).1).mp (h_atom_2ccd6e1ab29047b4.mp stage8_h_1)).2.1)) ((And.intro ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).1).mp (h_atom_2ccd6e1ab29047b4.mp stage8_h_1)).2.2.1 (fun stage8_h_2 => Or.inl (h_atom_09f3e9ec8f3f3044.mpr stage8_h_2)) (fun stage8_h_3 => Or.inr (h_atom_2b50d096fae07fc2.mpr stage8_h_3)))) ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).1).mp (h_atom_2ccd6e1ab29047b4.mp stage8_h_1)).2.2.2 (fun stage8_h_4 => Or.inl (h_atom_72f7756be2433ff7.mpr stage8_h_4)) (fun stage8_h_5 => Or.inr (Or.elim stage8_h_5 (fun stage8_h_6 => Or.inl (h_atom_28a2f9202f1e529f.mpr stage8_h_6)) (fun stage8_h_7 => Or.inr (h_atom_0417cc40f71eaba1.mpr stage8_h_7))))))))))))) ((fun stage8_h_8 => (h_atom_2ccd6e1ab29047b4.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).1).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_8.1)) ((And.intro ((h_atom_dfabc26ac9c543c7.mp stage8_h_8.2.1)) ((And.intro ((Or.elim stage8_h_8.2.2.1 (fun stage8_h_9 => Or.inl (h_atom_09f3e9ec8f3f3044.mp stage8_h_9)) (fun stage8_h_10 => Or.inr (h_atom_2b50d096fae07fc2.mp stage8_h_10)))) ((Or.elim stage8_h_8.2.2.2 (fun stage8_h_11 => Or.inl (h_atom_72f7756be2433ff7.mp stage8_h_11)) (fun stage8_h_12 => Or.inr (Or.elim stage8_h_12 (fun stage8_h_13 => Or.inl (h_atom_28a2f9202f1e529f.mp stage8_h_13)) (fun stage8_h_14 => Or.inr (h_atom_0417cc40f71eaba1.mp stage8_h_14))))))))))))))))) ((Iff.intro ((fun stage8_h_15 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).1)) ((And.intro ((h_atom_dfabc26ac9c543c7.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).2.1)) ((And.intro ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).2.2.1 (fun stage8_h_16 => Or.inl (h_atom_09f3e9ec8f3f3044.mpr stage8_h_16)) (fun stage8_h_17 => Or.inr (h_atom_2b50d096fae07fc2.mpr stage8_h_17)))) ((And.intro ((Or.elim (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).2.2.2.1 (fun stage8_h_18 => Or.inl (h_atom_72f7756be2433ff7.mpr stage8_h_18)) (fun stage8_h_19 => Or.inr (Or.elim stage8_h_19 (fun stage8_h_20 => Or.inl (h_atom_28a2f9202f1e529f.mpr stage8_h_20)) (fun stage8_h_21 => Or.inr (h_atom_0417cc40f71eaba1.mpr stage8_h_21)))))) ((And.intro ((h_atom_9fefd288034948f1.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).2.2.2.2.1)) ((fun stage8_h_22 => (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mp (h_atom_83909ffb61919c5d.mp stage8_h_15)).2.2.2.2.2 (h_atom_00e342858aadecb0.mp stage8_h_22)))))))))))))) ((fun stage8_h_23 => (h_atom_83909ffb61919c5d.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty m ((h_atom_47d4474e8f8e37f5.mp h_pre_0))).2).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_23.1)) ((And.intro ((h_atom_dfabc26ac9c543c7.mp stage8_h_23.2.1)) ((And.intro ((Or.elim stage8_h_23.2.2.1 (fun stage8_h_24 => Or.inl (h_atom_09f3e9ec8f3f3044.mp stage8_h_24)) (fun stage8_h_25 => Or.inr (h_atom_2b50d096fae07fc2.mp stage8_h_25)))) ((And.intro ((Or.elim stage8_h_23.2.2.2.1 (fun stage8_h_26 => Or.inl (h_atom_72f7756be2433ff7.mp stage8_h_26)) (fun stage8_h_27 => Or.inr (Or.elim stage8_h_27 (fun stage8_h_28 => Or.inl (h_atom_28a2f9202f1e529f.mp stage8_h_28)) (fun stage8_h_29 => Or.inr (h_atom_0417cc40f71eaba1.mp stage8_h_29)))))) ((And.intro ((h_atom_9fefd288034948f1.mp stage8_h_23.2.2.2.2.1)) ((fun stage8_h_30 => stage8_h_23.2.2.2.2.2 (h_atom_00e342858aadecb0.mpr stage8_h_30)))))))))))))))))))
+
+theorem stage8_map_25208451002a5fd4
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
     (atom_d8a46fd6c84b2026 : Prop)
     (h_atom_d8a46fd6c84b2026 : atom_d8a46fd6c84b2026 ↔ (CanonLaw.Stage4.Matrimony.ConfessorEmergencyDispensationByCanon1079p3 m))
-    : ((¬ (atom_34037ddaee4af836)) → (¬ (atom_d8a46fd6c84b2026))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p3_missing_confessor_faculty_blocks_occult_dispensation m ((fun stage8_h_1 => h_pre_0 (h_atom_34037ddaee4af836.mpr stage8_h_1)))) (h_atom_d8a46fd6c84b2026.mp stage8_h_2))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_0e79658dadd3c385 : Prop)
+    (h_atom_0e79658dadd3c385 : atom_0e79658dadd3c385 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessor m))
+    (atom_5ae5636c7592018a : Prop)
+    (h_atom_5ae5636c7592018a : atom_5ae5636c7592018a ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.occultImpediment m))
+    (atom_c95b3575406e75ac : Prop)
+    (h_atom_c95b3575406e75ac : atom_c95b3575406e75ac ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessorHasCanon1079p3InternalFacultyWithinConfession m))
+    : ((atom_d8a46fd6c84b2026) → (((atom_dc4ea943834cb586) ∧ ((atom_0e79658dadd3c385) ∧ (atom_5ae5636c7592018a))) → (atom_c95b3575406e75ac))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_c95b3575406e75ac.mpr (@CanonLaw.Stage4.BookIVSubstantive.canon1079p3_occult_internal_forum_faculty_requires_confessor_route m ((h_atom_d8a46fd6c84b2026.mp h_pre_0)) ((And.intro ((h_atom_dc4ea943834cb586.mp h_pre_1.1)) ((And.intro ((h_atom_0e79658dadd3c385.mp h_pre_1.2.1)) ((h_atom_5ae5636c7592018a.mp h_pre_1.2.2))))))))
 
-theorem stage8_map_b6271fb67b8c4bce
-    (m : CanonLaw.Stage4.Matrimony.MarriagePreparation)
-    (atom_b1cf1405b324beb1 : Prop)
-    (h_atom_b1cf1405b324beb1 : atom_b1cf1405b324beb1 ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.communicationOnlyByTelegraphOrTelephone m))
-    (atom_41a20f20504484ad : Prop)
-    (h_atom_41a20f20504484ad : atom_41a20f20504484ad ↔ (CanonLaw.Stage4.Matrimony.MarriagePreparation.localOrdinaryCannotBeReached m))
+theorem stage8_map_764a79ceb640ecff
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_c95b3575406e75ac : Prop)
+    (h_atom_c95b3575406e75ac : atom_c95b3575406e75ac ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessorHasCanon1079p3InternalFacultyWithinConfession m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_0e79658dadd3c385 : Prop)
+    (h_atom_0e79658dadd3c385 : atom_0e79658dadd3c385 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessor m))
+    (atom_5ae5636c7592018a : Prop)
+    (h_atom_5ae5636c7592018a : atom_5ae5636c7592018a ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.occultImpediment m))
+    (atom_e6d08dc0949b699c : Prop)
+    (h_atom_e6d08dc0949b699c : atom_e6d08dc0949b699c ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessorHasCanon1079p3InternalFacultyOutsideConfession m))
+    : (@CanonLaw.Stage4.Matrimony.ConfessorEmergencyDispensationByCanon1079p3 m) ↔ (((atom_c95b3575406e75ac) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_0e79658dadd3c385) ∧ (atom_5ae5636c7592018a)))) ∧ ((atom_e6d08dc0949b699c) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_0e79658dadd3c385) ∧ (atom_5ae5636c7592018a))))) := by
+  unfold CanonLaw.Stage4.Matrimony.ConfessorEmergencyDispensationByCanon1079p3
+  simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_736db8524a487a01
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_d8a46fd6c84b2026 : Prop)
+    (h_atom_d8a46fd6c84b2026 : atom_d8a46fd6c84b2026 ↔ (CanonLaw.Stage4.Matrimony.ConfessorEmergencyDispensationByCanon1079p3 m))
+    (atom_c95b3575406e75ac : Prop)
+    (h_atom_c95b3575406e75ac : atom_c95b3575406e75ac ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessorHasCanon1079p3InternalFacultyWithinConfession m))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_0e79658dadd3c385 : Prop)
+    (h_atom_0e79658dadd3c385 : atom_0e79658dadd3c385 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessor m))
+    (atom_5ae5636c7592018a : Prop)
+    (h_atom_5ae5636c7592018a : atom_5ae5636c7592018a ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.occultImpediment m))
+    (atom_e6d08dc0949b699c : Prop)
+    (h_atom_e6d08dc0949b699c : atom_e6d08dc0949b699c ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.confessorHasCanon1079p3InternalFacultyOutsideConfession m))
+    : ((atom_d8a46fd6c84b2026) → (((atom_c95b3575406e75ac) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_0e79658dadd3c385) ∧ (atom_5ae5636c7592018a)))) ∧ ((atom_e6d08dc0949b699c) ↔ ((atom_dc4ea943834cb586) ∧ ((atom_0e79658dadd3c385) ∧ (atom_5ae5636c7592018a)))))) := by
+  intro h_pre_0
+  exact (And.intro ((Iff.intro ((fun stage8_h_1 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).1).mp (h_atom_c95b3575406e75ac.mp stage8_h_1)).1)) ((And.intro ((h_atom_0e79658dadd3c385.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).1).mp (h_atom_c95b3575406e75ac.mp stage8_h_1)).2.1)) ((h_atom_5ae5636c7592018a.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).1).mp (h_atom_c95b3575406e75ac.mp stage8_h_1)).2.2))))))) ((fun stage8_h_2 => (h_atom_c95b3575406e75ac.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).1).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_2.1)) ((And.intro ((h_atom_0e79658dadd3c385.mp stage8_h_2.2.1)) ((h_atom_5ae5636c7592018a.mp stage8_h_2.2.2))))))))))) ((Iff.intro ((fun stage8_h_3 => (And.intro ((h_atom_dc4ea943834cb586.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).2).mp (h_atom_e6d08dc0949b699c.mp stage8_h_3)).1)) ((And.intro ((h_atom_0e79658dadd3c385.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).2).mp (h_atom_e6d08dc0949b699c.mp stage8_h_3)).2.1)) ((h_atom_5ae5636c7592018a.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).2).mp (h_atom_e6d08dc0949b699c.mp stage8_h_3)).2.2))))))) ((fun stage8_h_4 => (h_atom_e6d08dc0949b699c.mpr (((@CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment m ((h_atom_d8a46fd6c84b2026.mp h_pre_0))).2).mpr (And.intro ((h_atom_dc4ea943834cb586.mp stage8_h_4.1)) ((And.intro ((h_atom_0e79658dadd3c385.mp stage8_h_4.2.1)) ((h_atom_5ae5636c7592018a.mp stage8_h_4.2.2))))))))))))
+
+theorem stage8_map_3934e95a42a75b45
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
     (atom_a2e1630eb0d66f23 : Prop)
     (h_atom_a2e1630eb0d66f23 : atom_a2e1630eb0d66f23 ↔ (CanonLaw.Stage4.Matrimony.OrdinaryReachabilityByCanon1079p4 m))
-    : ((atom_b1cf1405b324beb1) → ((¬ (atom_41a20f20504484ad)) → (¬ (atom_a2e1630eb0d66f23)))) := by
-  intro h_pre_0 h_pre_1
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1079p4_communication_without_unreachability_fails m ((h_atom_b1cf1405b324beb1.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_41a20f20504484ad.mpr stage8_h_1)))) (h_atom_a2e1630eb0d66f23.mp stage8_h_2))
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_5cbcb344f57611ef : Prop)
+    (h_atom_5cbcb344f57611ef : atom_5cbcb344f57611ef ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.communicationOnlyByTelegraphOrTelephone m))
+    (atom_dfabc26ac9c543c7 : Prop)
+    (h_atom_dfabc26ac9c543c7 : atom_dfabc26ac9c543c7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryCannotBeReached m))
+    : ((atom_a2e1630eb0d66f23) → ((atom_dc4ea943834cb586) → (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) → ((atom_5cbcb344f57611ef) → (atom_dfabc26ac9c543c7))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
+  exact (h_atom_dfabc26ac9c543c7.mpr (@CanonLaw.Stage4.BookIVSubstantive.canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable m ((h_atom_a2e1630eb0d66f23.mp h_pre_0)) ((h_atom_dc4ea943834cb586.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_09f3e9ec8f3f3044.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_2b50d096fae07fc2.mp stage8_h_2)))) ((h_atom_5cbcb344f57611ef.mp h_pre_3))))
+
+theorem stage8_map_b36898b97b9ab494
+    (m : CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase)
+    (atom_dc4ea943834cb586 : Prop)
+    (h_atom_dc4ea943834cb586 : atom_dc4ea943834cb586 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.urgentDangerOfDeath m))
+    (atom_09f3e9ec8f3f3044 : Prop)
+    (h_atom_09f3e9ec8f3f3044 : atom_09f3e9ec8f3f3044 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyIsLocalOrdinarySubject m))
+    (atom_2b50d096fae07fc2 : Prop)
+    (h_atom_2b50d096fae07fc2 : atom_2b50d096fae07fc2 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.partyActuallyPresentInOrdinaryTerritory m))
+    (atom_5cbcb344f57611ef : Prop)
+    (h_atom_5cbcb344f57611ef : atom_5cbcb344f57611ef ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.communicationOnlyByTelegraphOrTelephone m))
+    (atom_dfabc26ac9c543c7 : Prop)
+    (h_atom_dfabc26ac9c543c7 : atom_dfabc26ac9c543c7 ↔ (CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase.localOrdinaryCannotBeReached m))
+    : (@CanonLaw.Stage4.Matrimony.OrdinaryReachabilityByCanon1079p4 m) ↔ (((atom_dc4ea943834cb586) ∧ (((atom_09f3e9ec8f3f3044) ∨ (atom_2b50d096fae07fc2)) ∧ (atom_5cbcb344f57611ef))) → (atom_dfabc26ac9c543c7)) := by
+  unfold CanonLaw.Stage4.Matrimony.OrdinaryReachabilityByCanon1079p4
+  simp_all <;> intros <;> (first | assumption | rfl)
 
 theorem stage8_map_653ccc614516c2b0
     (m : CanonLaw.Stage4.Matrimony.MarriagePreparation)
@@ -63849,33 +64663,36 @@ theorem stage8_map_902f5e09b4af26c5
   intro h_pre_0
   exact (h_atom_cc7568e6ba9b1209.mpr (@CanonLaw.Stage4.Matrimony.canon1125maini2_other_party_is_informed_of_catholic_promises f ((h_atom_11a0ae2aefd04d1b.mp h_pre_0))))
 
-theorem stage8_map_99dafc2aed43379c
+theorem stage8_map_9f6885825971bd83
     (f : CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline)
-    (atom_091abacb45cb279b : Prop)
-    (h_atom_091abacb45cb279b : atom_091abacb45cb279b ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEssentialProperties f))
+    (atom_0ca45ca7f36fb3c4 : Prop)
+    (h_atom_0ca45ca7f36fb3c4 : atom_0ca45ca7f36fb3c4 ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded
+  f))
     (atom_9149a363225b0b6b : Prop)
     (h_atom_9149a363225b0b6b : atom_9149a363225b0b6b ↔ (CanonLaw.Stage4.Matrimony.InstructionByCanon1125maini3 f))
-    : ((¬ (atom_091abacb45cb279b)) → (¬ (atom_9149a363225b0b6b))) := by
+    : ((¬ (atom_0ca45ca7f36fb3c4)) → (¬ (atom_9149a363225b0b6b))) := by
   intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1125maini3_missing_essential_property_instruction_blocks_license_route f ((fun stage8_h_1 => h_pre_0 (h_atom_091abacb45cb279b.mpr stage8_h_1)))) (h_atom_9149a363225b0b6b.mp stage8_h_2))
+  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1125maini3_missing_full_instruction_content_blocks_license_route f ((fun stage8_h_1 => h_pre_0 (h_atom_0ca45ca7f36fb3c4.mpr stage8_h_1)))) (h_atom_9149a363225b0b6b.mp stage8_h_2))
 
-theorem stage8_map_eb862ab0250d1183
+theorem stage8_map_02ad21bfe2926a3e
     (f : CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline)
-    (atom_091abacb45cb279b : Prop)
-    (h_atom_091abacb45cb279b : atom_091abacb45cb279b ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEssentialProperties f))
-    : (@CanonLaw.Stage4.Matrimony.InstructionByCanon1125maini3 f) ↔ (atom_091abacb45cb279b) := by
+    (atom_0ca45ca7f36fb3c4 : Prop)
+    (h_atom_0ca45ca7f36fb3c4 : atom_0ca45ca7f36fb3c4 ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded
+  f))
+    : (@CanonLaw.Stage4.Matrimony.InstructionByCanon1125maini3 f) ↔ (atom_0ca45ca7f36fb3c4) := by
   unfold CanonLaw.Stage4.Matrimony.InstructionByCanon1125maini3
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_daceead6dec79038
+theorem stage8_map_729077ef2214cbdb
     (f : CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline)
     (atom_9149a363225b0b6b : Prop)
     (h_atom_9149a363225b0b6b : atom_9149a363225b0b6b ↔ (CanonLaw.Stage4.Matrimony.InstructionByCanon1125maini3 f))
-    (atom_091abacb45cb279b : Prop)
-    (h_atom_091abacb45cb279b : atom_091abacb45cb279b ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEssentialProperties f))
-    : ((atom_9149a363225b0b6b) → (atom_091abacb45cb279b)) := by
+    (atom_0ca45ca7f36fb3c4 : Prop)
+    (h_atom_0ca45ca7f36fb3c4 : atom_0ca45ca7f36fb3c4 ↔ (CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline.bothPartiesInstructedAboutEndsAndEssentialPropertiesNotToBeExcluded
+  f))
+    : ((atom_9149a363225b0b6b) → (atom_0ca45ca7f36fb3c4)) := by
   intro h_pre_0
-  exact (h_atom_091abacb45cb279b.mpr (@CanonLaw.Stage4.Matrimony.canon1125maini3_both_parties_are_instructed_about_essential_properties f ((h_atom_9149a363225b0b6b.mp h_pre_0))))
+  exact (h_atom_0ca45ca7f36fb3c4.mpr (@CanonLaw.Stage4.Matrimony.canon1125maini3_both_parties_are_instructed_about_ends_and_essential_properties_not_to_be_excluded f ((h_atom_9149a363225b0b6b.mp h_pre_0))))
 
 theorem stage8_map_ffc47af84b5f3a23
     (f : CanonLaw.Stage4.Matrimony.MarriageFollowupDiscipline)
@@ -64563,19 +65380,41 @@ theorem stage8_map_ce2f0a2ebf0881d4
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1144p1_missing_one_required_interrogation_question_fails d ((h_atom_c49c886aaba965c0.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_1dd9d1049d0ff477.mpr stage8_h_1)))) (h_atom_b57de7c1b9f84276.mp stage8_h_2))
 
-theorem stage8_map_a955a9e8f07e0290
+theorem stage8_map_1181fe79f38f6b0b
     (d : CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline)
+    (atom_cb5dcb13217285bf : Prop)
+    (h_atom_cb5dcb13217285bf : atom_cb5dcb13217285bf ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.ordinaryDispensesInterrogation d))
     (atom_46504d784bbea8df : Prop)
     (h_atom_46504d784bbea8df : atom_46504d784bbea8df ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.graveCauseForPreBaptismException d))
-    (atom_a3583c4735433f61 : Prop)
-    (h_atom_a3583c4735433f61 : atom_a3583c4735433f61 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.ordinaryPermitsPreBaptismOrDispenses d))
     (atom_0329245ef3cd5c07 : Prop)
     (h_atom_0329245ef3cd5c07 : atom_0329245ef3cd5c07 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.processShowsInterrogationImpossibleOrUseless d))
+    (atom_ccfe220ac93c3797 : Prop)
+    (h_atom_ccfe220ac93c3797 : atom_ccfe220ac93c3797 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.dispensationBeforeBaptism d))
+    (atom_4236da1130dacd86 : Prop)
+    (h_atom_4236da1130dacd86 : atom_4236da1130dacd86 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.dispensationAfterBaptism d))
     (atom_2dcbc4991d1a932a : Prop)
     (h_atom_2dcbc4991d1a932a : atom_2dcbc4991d1a932a ↔ (CanonLaw.Stage4.Matrimony.PaulineInterrogationExceptionByCanon1144p2 d))
-    : ((atom_46504d784bbea8df) → ((¬ ((atom_a3583c4735433f61) ∧ (atom_0329245ef3cd5c07))) → (¬ (atom_2dcbc4991d1a932a)))) := by
+    : ((atom_cb5dcb13217285bf) → ((¬ ((atom_46504d784bbea8df) ∧ ((atom_0329245ef3cd5c07) ∧ ((atom_ccfe220ac93c3797) ∨ (atom_4236da1130dacd86))))) → (¬ (atom_2dcbc4991d1a932a)))) := by
   intro h_pre_0 h_pre_1
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1144p2_exception_without_permission_or_process_fails d ((h_atom_46504d784bbea8df.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (And.intro ((h_atom_a3583c4735433f61.mpr stage8_h_1.1)) ((h_atom_0329245ef3cd5c07.mpr stage8_h_1.2)))))) (h_atom_2dcbc4991d1a932a.mp stage8_h_2))
+  exact (fun stage8_h_4 => (@CanonLaw.Stage4.BookIVSubstantive.canon1144p2_dispensation_requires_grave_cause_process_and_a_timing_route d ((h_atom_cb5dcb13217285bf.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (And.intro ((h_atom_46504d784bbea8df.mpr stage8_h_1.1)) ((And.intro ((h_atom_0329245ef3cd5c07.mpr stage8_h_1.2.1)) ((Or.elim stage8_h_1.2.2 (fun stage8_h_2 => Or.inl (h_atom_ccfe220ac93c3797.mpr stage8_h_2)) (fun stage8_h_3 => Or.inr (h_atom_4236da1130dacd86.mpr stage8_h_3)))))))))) (h_atom_2dcbc4991d1a932a.mp stage8_h_4))
+
+theorem stage8_map_a136dd9effddc0a9
+    (d : CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline)
+    (atom_c49c886aaba965c0 : Prop)
+    (h_atom_c49c886aaba965c0 : atom_c49c886aaba965c0 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.interrogationDone d))
+    (atom_64527776e581049b : Prop)
+    (h_atom_64527776e581049b : atom_64527776e581049b ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.interrogationAfterBaptism d))
+    (atom_72dda4c8b678eb76 : Prop)
+    (h_atom_72dda4c8b678eb76 : atom_72dda4c8b678eb76 ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.interrogationBeforeBaptism d))
+    (atom_46504d784bbea8df : Prop)
+    (h_atom_46504d784bbea8df : atom_46504d784bbea8df ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.graveCauseForPreBaptismException d))
+    (atom_88043291ead3c3ac : Prop)
+    (h_atom_88043291ead3c3ac : atom_88043291ead3c3ac ↔ (CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline.ordinaryPermitsPreBaptismInterrogation d))
+    (atom_2dcbc4991d1a932a : Prop)
+    (h_atom_2dcbc4991d1a932a : atom_2dcbc4991d1a932a ↔ (CanonLaw.Stage4.Matrimony.PaulineInterrogationExceptionByCanon1144p2 d))
+    : ((atom_c49c886aaba965c0) → ((¬ (atom_64527776e581049b)) → ((¬ ((atom_72dda4c8b678eb76) ∧ ((atom_46504d784bbea8df) ∧ (atom_88043291ead3c3ac)))) → (¬ (atom_2dcbc4991d1a932a))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (fun stage8_h_3 => (@CanonLaw.Stage4.BookIVSubstantive.canon1144p2_exception_without_permission_or_process_fails d ((h_atom_c49c886aaba965c0.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (h_atom_64527776e581049b.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_2 (And.intro ((h_atom_72dda4c8b678eb76.mpr stage8_h_2.1)) ((And.intro ((h_atom_46504d784bbea8df.mpr stage8_h_2.2.1)) ((h_atom_88043291ead3c3ac.mpr stage8_h_2.2.2)))))))) (h_atom_2dcbc4991d1a932a.mp stage8_h_3))
 
 theorem stage8_map_dfbb40d7f7c18a10
     (d : CanonLaw.Stage4.Matrimony.MarriageDissolutionDiscipline)
@@ -66019,33 +66858,45 @@ theorem stage8_map_7a71a4f1e6942ca0
   intro h_pre_0
   exact (And.intro ((h_atom_02f85de5a3d0c343.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1181_funeral_offerings_follow_norms_without_class_preference_or_poverty_exclusion w ((h_atom_c9bb27af2f01c15e.mp h_pre_0))).1)) ((And.intro ((h_atom_365a8174ba5be9f1.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1181_funeral_offerings_follow_norms_without_class_preference_or_poverty_exclusion w ((h_atom_c9bb27af2f01c15e.mp h_pre_0))).2.1)) ((h_atom_7c1b663e506e2358.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1181_funeral_offerings_follow_norms_without_class_preference_or_poverty_exclusion w ((h_atom_c9bb27af2f01c15e.mp h_pre_0))).2.2)))))
 
-theorem stage8_map_f764f3f2f9f02ea5
+theorem stage8_map_748cbe4e5062a7af
     (w : CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline)
+    (atom_817000a36ce8b3dc : Prop)
+    (h_atom_817000a36ce8b3dc : atom_817000a36ce8b3dc ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialCompleted w))
+    (atom_a4066e6fa70aee5d : Prop)
+    (h_atom_a4066e6fa70aee5d : atom_a4066e6fa70aee5d ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRegisterEntryMadeAfterCompletion w))
     (atom_2ffafefc8821faad : Prop)
     (h_atom_2ffafefc8821faad : atom_2ffafefc8821faad ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRecordedUnderParticularLaw w))
     (atom_0934383fd850d6fa : Prop)
     (h_atom_0934383fd850d6fa : atom_0934383fd850d6fa ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.BurialRegisterByCanon1182 w))
-    : ((¬ (atom_2ffafefc8821faad)) → (¬ (atom_0934383fd850d6fa))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1182_missing_burial_register_blocks_record w ((fun stage8_h_1 => h_pre_0 (h_atom_2ffafefc8821faad.mpr stage8_h_1)))) (h_atom_0934383fd850d6fa.mp stage8_h_2))
+    : ((atom_817000a36ce8b3dc) → ((¬ ((atom_a4066e6fa70aee5d) ∧ (atom_2ffafefc8821faad))) → (¬ (atom_0934383fd850d6fa)))) := by
+  intro h_pre_0 h_pre_1
+  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1182_missing_burial_register_blocks_record w ((h_atom_817000a36ce8b3dc.mp h_pre_0)) ((fun stage8_h_1 => h_pre_1 (And.intro ((h_atom_a4066e6fa70aee5d.mpr stage8_h_1.1)) ((h_atom_2ffafefc8821faad.mpr stage8_h_1.2)))))) (h_atom_0934383fd850d6fa.mp stage8_h_2))
 
-theorem stage8_map_65b4c0abebdbf028
+theorem stage8_map_9f8971665a50a7de
     (w : CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline)
+    (atom_817000a36ce8b3dc : Prop)
+    (h_atom_817000a36ce8b3dc : atom_817000a36ce8b3dc ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialCompleted w))
+    (atom_a4066e6fa70aee5d : Prop)
+    (h_atom_a4066e6fa70aee5d : atom_a4066e6fa70aee5d ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRegisterEntryMadeAfterCompletion w))
     (atom_2ffafefc8821faad : Prop)
     (h_atom_2ffafefc8821faad : atom_2ffafefc8821faad ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRecordedUnderParticularLaw w))
-    : (@CanonLaw.Stage4.WorshipAndSacredPlaces.BurialRegisterByCanon1182 w) ↔ (atom_2ffafefc8821faad) := by
+    : (@CanonLaw.Stage4.WorshipAndSacredPlaces.BurialRegisterByCanon1182 w) ↔ ((atom_817000a36ce8b3dc) → ((atom_a4066e6fa70aee5d) ∧ (atom_2ffafefc8821faad))) := by
   unfold CanonLaw.Stage4.WorshipAndSacredPlaces.BurialRegisterByCanon1182
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_f24949f5a5cd3488
+theorem stage8_map_b90bedd3363f05e2
     (w : CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline)
     (atom_0934383fd850d6fa : Prop)
     (h_atom_0934383fd850d6fa : atom_0934383fd850d6fa ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.BurialRegisterByCanon1182 w))
+    (atom_817000a36ce8b3dc : Prop)
+    (h_atom_817000a36ce8b3dc : atom_817000a36ce8b3dc ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialCompleted w))
+    (atom_a4066e6fa70aee5d : Prop)
+    (h_atom_a4066e6fa70aee5d : atom_a4066e6fa70aee5d ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRegisterEntryMadeAfterCompletion w))
     (atom_2ffafefc8821faad : Prop)
     (h_atom_2ffafefc8821faad : atom_2ffafefc8821faad ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline.burialRecordedUnderParticularLaw w))
-    : ((atom_0934383fd850d6fa) → (atom_2ffafefc8821faad)) := by
-  intro h_pre_0
-  exact (h_atom_2ffafefc8821faad.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1182_burial_is_recorded_under_particular_law w ((h_atom_0934383fd850d6fa.mp h_pre_0))))
+    : ((atom_0934383fd850d6fa) → ((atom_817000a36ce8b3dc) → ((atom_a4066e6fa70aee5d) ∧ (atom_2ffafefc8821faad)))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_a4066e6fa70aee5d.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1182_burial_is_recorded_under_particular_law w ((h_atom_0934383fd850d6fa.mp h_pre_0)) ((h_atom_817000a36ce8b3dc.mp h_pre_1))).1)) ((h_atom_2ffafefc8821faad.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1182_burial_is_recorded_under_particular_law w ((h_atom_0934383fd850d6fa.mp h_pre_0)) ((h_atom_817000a36ce8b3dc.mp h_pre_1))).2)))
 
 theorem stage8_map_3300b0192f501a55
     (w : CanonLaw.Stage4.WorshipAndSacredPlaces.WorshipDiscipline)
@@ -66859,33 +67710,37 @@ theorem stage8_map_61ade376ca365ed6
   intro h_pre_0
   exact (Or.elim (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1194_vow_ends_by_time_change_failed_condition_dispensation_or_commutation d ((h_atom_75b8c7a23a5571e1.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_520d2cc8653a90b8.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (Or.elim stage8_h_2 (fun stage8_h_3 => Or.inl (h_atom_f381bf0d91ecda11.mpr stage8_h_3)) (fun stage8_h_4 => Or.inr (Or.elim stage8_h_4 (fun stage8_h_5 => Or.inl (h_atom_877794bebe5ba4cd.mpr stage8_h_5)) (fun stage8_h_6 => Or.inr (Or.elim stage8_h_6 (fun stage8_h_7 => Or.inl (h_atom_3a77d2a754e4faab.mpr stage8_h_7)) (fun stage8_h_8 => Or.inr (h_atom_fce8c91458a4720f.mpr stage8_h_8)))))))))
 
-theorem stage8_map_2027ce8859417c16
+theorem stage8_map_ce34b3ead7a932a2
     (d : CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline)
     (atom_d52fb63fb161ea8e : Prop)
     (h_atom_d52fb63fb161ea8e : atom_d52fb63fb161ea8e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowerControlsVowSubjectMatter d))
     (atom_7d0c69ec3cc0c182 : Prop)
     (h_atom_7d0c69ec3cc0c182 : atom_7d0c69ec3cc0c182 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowFulfillmentWouldCausePrejudiceToVower d))
-    (atom_5df135f17f117d6e : Prop)
-    (h_atom_5df135f17f117d6e : atom_5df135f17f117d6e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowSuspendedByCompetentHolder d))
+    (atom_49154705211609a9 : Prop)
+    (h_atom_49154705211609a9 : atom_49154705211609a9 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermittedByCanon1195 d))
+    (atom_ae2d8da34f5431b1 : Prop)
+    (h_atom_ae2d8da34f5431b1 : atom_ae2d8da34f5431b1 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermissionLimitedToPeriodOfPrejudice d))
     (atom_01a8806927d5e280 : Prop)
     (h_atom_01a8806927d5e280 : atom_01a8806927d5e280 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.VowSuspensionByCanon1195 d))
-    : ((atom_d52fb63fb161ea8e) → ((atom_7d0c69ec3cc0c182) → ((¬ (atom_5df135f17f117d6e)) → (¬ (atom_01a8806927d5e280))))) := by
+    : ((atom_d52fb63fb161ea8e) → ((atom_7d0c69ec3cc0c182) → ((¬ ((atom_49154705211609a9) ∧ (atom_ae2d8da34f5431b1))) → (¬ (atom_01a8806927d5e280))))) := by
   intro h_pre_0 h_pre_1 h_pre_2
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1195_prejudicial_vow_without_suspension_fails d ((h_atom_d52fb63fb161ea8e.mp h_pre_0)) ((h_atom_7d0c69ec3cc0c182.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (h_atom_5df135f17f117d6e.mpr stage8_h_1)))) (h_atom_01a8806927d5e280.mp stage8_h_2))
+  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookIVSubstantive.canon1195_prejudicial_vow_without_suspension_fails d ((h_atom_d52fb63fb161ea8e.mp h_pre_0)) ((h_atom_7d0c69ec3cc0c182.mp h_pre_1)) ((fun stage8_h_1 => h_pre_2 (And.intro ((h_atom_49154705211609a9.mpr stage8_h_1.1)) ((h_atom_ae2d8da34f5431b1.mpr stage8_h_1.2)))))) (h_atom_01a8806927d5e280.mp stage8_h_2))
 
-theorem stage8_map_34609e2d87ffec63
+theorem stage8_map_32a90fc5d0c5120c
     (d : CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline)
     (atom_d52fb63fb161ea8e : Prop)
     (h_atom_d52fb63fb161ea8e : atom_d52fb63fb161ea8e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowerControlsVowSubjectMatter d))
     (atom_7d0c69ec3cc0c182 : Prop)
     (h_atom_7d0c69ec3cc0c182 : atom_7d0c69ec3cc0c182 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowFulfillmentWouldCausePrejudiceToVower d))
-    (atom_5df135f17f117d6e : Prop)
-    (h_atom_5df135f17f117d6e : atom_5df135f17f117d6e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowSuspendedByCompetentHolder d))
-    : (@CanonLaw.Stage4.WorshipAndSacredPlaces.VowSuspensionByCanon1195 d) ↔ (((atom_d52fb63fb161ea8e) ∧ (atom_7d0c69ec3cc0c182)) → (atom_5df135f17f117d6e)) := by
+    (atom_49154705211609a9 : Prop)
+    (h_atom_49154705211609a9 : atom_49154705211609a9 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermittedByCanon1195 d))
+    (atom_ae2d8da34f5431b1 : Prop)
+    (h_atom_ae2d8da34f5431b1 : atom_ae2d8da34f5431b1 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermissionLimitedToPeriodOfPrejudice d))
+    : (@CanonLaw.Stage4.WorshipAndSacredPlaces.VowSuspensionByCanon1195 d) ↔ (((atom_d52fb63fb161ea8e) ∧ (atom_7d0c69ec3cc0c182)) → ((atom_49154705211609a9) ∧ (atom_ae2d8da34f5431b1))) := by
   unfold CanonLaw.Stage4.WorshipAndSacredPlaces.VowSuspensionByCanon1195
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_f34b37d02a9fe946
+theorem stage8_map_ffeb2ec401f5e030
     (d : CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline)
     (atom_01a8806927d5e280 : Prop)
     (h_atom_01a8806927d5e280 : atom_01a8806927d5e280 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.VowSuspensionByCanon1195 d))
@@ -66893,11 +67748,13 @@ theorem stage8_map_f34b37d02a9fe946
     (h_atom_d52fb63fb161ea8e : atom_d52fb63fb161ea8e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowerControlsVowSubjectMatter d))
     (atom_7d0c69ec3cc0c182 : Prop)
     (h_atom_7d0c69ec3cc0c182 : atom_7d0c69ec3cc0c182 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowFulfillmentWouldCausePrejudiceToVower d))
-    (atom_5df135f17f117d6e : Prop)
-    (h_atom_5df135f17f117d6e : atom_5df135f17f117d6e ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.vowSuspendedByCompetentHolder d))
-    : ((atom_01a8806927d5e280) → (((atom_d52fb63fb161ea8e) ∧ (atom_7d0c69ec3cc0c182)) → (atom_5df135f17f117d6e))) := by
+    (atom_49154705211609a9 : Prop)
+    (h_atom_49154705211609a9 : atom_49154705211609a9 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermittedByCanon1195 d))
+    (atom_ae2d8da34f5431b1 : Prop)
+    (h_atom_ae2d8da34f5431b1 : atom_ae2d8da34f5431b1 ↔ (CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline.suspensionPermissionLimitedToPeriodOfPrejudice d))
+    : ((atom_01a8806927d5e280) → (((atom_d52fb63fb161ea8e) ∧ (atom_7d0c69ec3cc0c182)) → ((atom_49154705211609a9) ∧ (atom_ae2d8da34f5431b1)))) := by
   intro h_pre_0 h_pre_1
-  exact (h_atom_5df135f17f117d6e.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1195_vow_holder_may_suspend_when_performance_prejudices_holder d ((h_atom_01a8806927d5e280.mp h_pre_0)) ((And.intro ((h_atom_d52fb63fb161ea8e.mp h_pre_1.1)) ((h_atom_7d0c69ec3cc0c182.mp h_pre_1.2))))))
+  exact (And.intro ((h_atom_49154705211609a9.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1195_vow_holder_may_suspend_when_performance_prejudices_holder d ((h_atom_01a8806927d5e280.mp h_pre_0)) ((And.intro ((h_atom_d52fb63fb161ea8e.mp h_pre_1.1)) ((h_atom_7d0c69ec3cc0c182.mp h_pre_1.2))))).1)) ((h_atom_ae2d8da34f5431b1.mpr (@CanonLaw.Stage4.WorshipAndSacredPlaces.canon1195_vow_holder_may_suspend_when_performance_prejudices_holder d ((h_atom_01a8806927d5e280.mp h_pre_0)) ((And.intro ((h_atom_d52fb63fb161ea8e.mp h_pre_1.1)) ((h_atom_7d0c69ec3cc0c182.mp h_pre_1.2))))).2)))
 
 theorem stage8_map_e82a3e25cbba398e
     (d : CanonLaw.Stage4.WorshipAndSacredPlaces.DevotionalDiscipline)
@@ -70439,14 +71296,14 @@ theorem stage8_map_aff7eaa64be961d4
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookVSubstantive.canon1267_p2_substantive cause ((fun stage8_h_1 => h_pre_0 (h_atom_8f32ca522764d2f7.mpr stage8_h_1)))) (h_atom_8af7c2feb5f02266.mp stage8_h_2))
 
-theorem stage8_map_5728df0a1ada1636
+theorem stage8_map_6514122b920a092e
     (case : CanonLaw.Stage4.TemporalGoods.OblationAcceptance)
-    (atom_beda436f585db01d : Prop)
-    (h_atom_beda436f585db01d : atom_beda436f585db01d ↔ (match case with
+    (atom_4d563e5f31d70efa : Prop)
+    (h_atom_4d563e5f31d70efa : atom_4d563e5f31d70efa ↔ (match case with
 | CanonLaw.Stage4.TemporalGoods.OblationAcceptance.ordinary justCause => justCause
 | CanonLaw.Stage4.TemporalGoods.OblationAcceptance.importantPublicPerson justCause ordinaryLicense =>
   justCause ∧ ordinaryLicense))
-    : (@CanonLaw.Stage4.TemporalGoods.MayRejectOblation case) ↔ (atom_beda436f585db01d) := by
+    : (@CanonLaw.Stage4.TemporalGoods.MayRejectOblation case) ↔ (atom_4d563e5f31d70efa) := by
   unfold CanonLaw.Stage4.TemporalGoods.MayRejectOblation
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -71120,15 +71977,15 @@ theorem stage8_map_b6e37425c07344e2
   unfold CanonLaw.Stage4.EcclesiasticalAdministration.MandateByCanon1282
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_01baa5f7da0dc19a
+theorem stage8_map_a96c8ada69e5630f
     (i : CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory)
-    (atom_56a5548f09e91637 : Prop)
-    (h_atom_56a5548f09e91637 : atom_56a5548f09e91637 ↔ (CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory.administratorSwornBeforeOrdinary i))
+    (atom_4a9d100591e454be : Prop)
+    (h_atom_4a9d100591e454be : atom_4a9d100591e454be ↔ (CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory.itemsAccuratelyInventoried i))
     (atom_228e7b347a9f5f50 : Prop)
     (h_atom_228e7b347a9f5f50 : atom_228e7b347a9f5f50 ↔ (CanonLaw.Stage4.EcclesiasticalAdministration.EntryRequirementsByCanon1283 i))
-    : ((¬ (atom_56a5548f09e91637)) → (¬ (atom_228e7b347a9f5f50))) := by
+    : ((¬ (atom_4a9d100591e454be)) → (¬ (atom_228e7b347a9f5f50))) := by
   intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookVSubstantive.canon1283_main_substantive i ((fun stage8_h_1 => h_pre_0 (h_atom_56a5548f09e91637.mpr stage8_h_1)))) (h_atom_228e7b347a9f5f50.mp stage8_h_2))
+  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookVSubstantive.canon1283_maini1_substantive i ((fun stage8_h_1 => h_pre_0 (h_atom_4a9d100591e454be.mpr stage8_h_1)))) (h_atom_228e7b347a9f5f50.mp stage8_h_2))
 
 theorem stage8_map_2c8592ec73ef7d1a
     (i : CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory)
@@ -71151,16 +72008,6 @@ theorem stage8_map_2c8592ec73ef7d1a
     : (@CanonLaw.Stage4.EcclesiasticalAdministration.EntryRequirementsByCanon1283 i) ↔ ((atom_56a5548f09e91637) ∧ ((atom_4a9d100591e454be) ∧ ((atom_885ee71158b0a580) ∧ ((atom_b3596d99d4fddb47) ∧ ((atom_f78284378d01cadf) ∧ ((atom_de64415c3a03db65) ∧ ((atom_99715ada845e470b) ∧ (atom_d5228369c47f7ebc)))))))) := by
   unfold CanonLaw.Stage4.EcclesiasticalAdministration.EntryRequirementsByCanon1283
   simp_all <;> intros <;> (first | assumption | rfl)
-
-theorem stage8_map_a96c8ada69e5630f
-    (i : CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory)
-    (atom_4a9d100591e454be : Prop)
-    (h_atom_4a9d100591e454be : atom_4a9d100591e454be ↔ (CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory.itemsAccuratelyInventoried i))
-    (atom_228e7b347a9f5f50 : Prop)
-    (h_atom_228e7b347a9f5f50 : atom_228e7b347a9f5f50 ↔ (CanonLaw.Stage4.EcclesiasticalAdministration.EntryRequirementsByCanon1283 i))
-    : ((¬ (atom_4a9d100591e454be)) → (¬ (atom_228e7b347a9f5f50))) := by
-  intro h_pre_0
-  exact (fun stage8_h_2 => (@CanonLaw.Stage4.BookVSubstantive.canon1283_maini1_substantive i ((fun stage8_h_1 => h_pre_0 (h_atom_4a9d100591e454be.mpr stage8_h_1)))) (h_atom_228e7b347a9f5f50.mp stage8_h_2))
 
 theorem stage8_map_1d5b5df2b29c5932
     (i : CanonLaw.Stage4.EcclesiasticalAdministration.EntryInventory)
@@ -72263,13 +73110,13 @@ theorem stage8_map_88ddb04c954c04ac
     : (¬ (atom_ee352c83cf18fad4)) := by
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.BookVSubstantive.canon1303_p1_substantive) (h_atom_ee352c83cf18fad4.mp stage8_h_1))
 
-theorem stage8_map_641186c4fd02fb19
+theorem stage8_map_8a97583e347c3011
     (kind : CanonLaw.Stage4.PiousFoundations.FoundationKind)
-    (atom_69a687ffa30eb808 : Prop)
-    (h_atom_69a687ffa30eb808 : atom_69a687ffa30eb808 ↔ (match kind with
+    (atom_00d9515272f2afe4 : Prop)
+    (h_atom_00d9515272f2afe4 : atom_00d9515272f2afe4 ↔ (match kind with
 | CanonLaw.Stage4.PiousFoundations.FoundationKind.autonomous dedicated erected => dedicated ∧ erected
 | CanonLaw.Stage4.PiousFoundations.FoundationKind.nonAutonomous assigned recurring => assigned ∧ recurring))
-    : (@CanonLaw.Stage4.PiousFoundations.FoundationExists kind) ↔ (atom_69a687ffa30eb808) := by
+    : (@CanonLaw.Stage4.PiousFoundations.FoundationExists kind) ↔ (atom_00d9515272f2afe4) := by
   unfold CanonLaw.Stage4.PiousFoundations.FoundationExists
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -72469,10 +73316,10 @@ theorem stage8_map_f3ca3aefbf1bb321
   intro h_pre_0 h_pre_1
   exact (@CanonLaw.Stage4.BookVSubstantive.canon1308_p1_substantive c ((fun stage8_h_1 => h_pre_0 (h_atom_2627e82cc484989c.mpr stage8_h_1))) ((h_atom_4dadb1b803e529ab.mp h_pre_1)))
 
-theorem stage8_map_562ec5bae3a171f7
+theorem stage8_map_847b957fac103703
     (c : CanonLaw.Stage4.PiousFoundations.MassObligationReduction)
-    (atom_1a26e88e1041c01f : Prop)
-    (h_atom_1a26e88e1041c01f : atom_1a26e88e1041c01f ↔ (match CanonLaw.Stage4.PiousFoundations.MassObligationReduction.version c with
+    (atom_4bff502c2e6b8812 : Prop)
+    (h_atom_4bff502c2e6b8812 : atom_4bff502c2e6b8812 ↔ (match CanonLaw.Stage4.PiousFoundations.MassObligationReduction.version c with
 | CanonLaw.Stage4.PiousFoundations.Canon1308Version.archivedPage =>
   CanonLaw.Stage4.PiousFoundations.MassObligationReduction.justAndNecessaryCause c ∧
     CanonLaw.Stage4.PiousFoundations.MassObligationReduction.apostolicSee c
@@ -72480,7 +73327,7 @@ theorem stage8_map_562ec5bae3a171f7
   CanonLaw.Stage4.PiousFoundations.MassObligationReduction.justAndNecessaryCause c ∧
     (CanonLaw.Stage4.PiousFoundations.MassObligationReduction.diocesanBishop c ∨
       CanonLaw.Stage4.PiousFoundations.MassObligationReduction.clericalInstituteOrSocietySupremeModerator c)))
-    : (@CanonLaw.Stage4.PiousFoundations.Canon1308AuthorityAndCause c) ↔ (atom_1a26e88e1041c01f) := by
+    : (@CanonLaw.Stage4.PiousFoundations.Canon1308AuthorityAndCause c) ↔ (atom_4bff502c2e6b8812) := by
   unfold CanonLaw.Stage4.PiousFoundations.Canon1308AuthorityAndCause
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -72769,10 +73616,10 @@ theorem stage8_map_a241fe17cbf7f833
   intro h_pre_0 h_pre_1 h_pre_2
   exact (@CanonLaw.Stage4.BookVSubstantive.canon1310_p2_substantive c ((fun stage8_h_1 => h_pre_0 (h_atom_14e5b6d3b2694504.mpr stage8_h_1))) ((fun stage8_h_2 => h_pre_1 (h_atom_4c0b26edbcaf0650.mpr stage8_h_2))) ((Or.elim h_pre_2 (fun stage8_h_3 => Or.inl (And.intro ((h_atom_14e5b6d3b2694504.mp stage8_h_3.1)) ((h_atom_c21de7d1441b73d4.mp stage8_h_3.2)))) (fun stage8_h_4 => Or.inr (And.intro ((h_atom_4c0b26edbcaf0650.mp stage8_h_4.1)) ((And.intro ((h_atom_94a505eea880a35b.mp stage8_h_4.2.1)) ((And.intro ((h_atom_f5d4d070cd6fbe08.mp stage8_h_4.2.2.1)) ((And.intro ((h_atom_bfd7dfa0357d08e9.mp stage8_h_4.2.2.2.1)) ((And.intro ((h_atom_e92832d6bf224f63.mp stage8_h_4.2.2.2.2.1)) ((fun stage8_h_5 => stage8_h_4.2.2.2.2.2 (h_atom_99821e16b5ed9b17.mpr stage8_h_5))))))))))))))))
 
-theorem stage8_map_b3e491c9f034fbfc
+theorem stage8_map_03d46a175555b8a3
     (c : CanonLaw.Stage4.PiousFoundations.PiousWillModification)
-    (atom_c2e50c8b6c2106fd : Prop)
-    (h_atom_c2e50c8b6c2106fd : atom_c2e50c8b6c2106fd ↔ (match CanonLaw.Stage4.PiousFoundations.PiousWillModification.version c with
+    (atom_beed6d45f1de2d87 : Prop)
+    (h_atom_beed6d45f1de2d87 : atom_beed6d45f1de2d87 ↔ (match CanonLaw.Stage4.PiousFoundations.PiousWillModification.version c with
 | CanonLaw.Stage4.PiousFoundations.Canon1310Version.archivedPage =>
   CanonLaw.Stage4.PiousFoundations.PiousWillModification.justAndNecessaryCause c ∧
       CanonLaw.Stage4.PiousFoundations.PiousWillModification.expressFounderDelegationToOrdinary c ∨
@@ -72788,7 +73635,7 @@ theorem stage8_map_b3e491c9f034fbfc
       CanonLaw.Stage4.PiousFoundations.PiousWillModification.interestedPersonsHeard c ∧
         CanonLaw.Stage4.PiousFoundations.PiousWillModification.financeCouncilHeard c ∧
           CanonLaw.Stage4.PiousFoundations.PiousWillModification.founderIntentPreservedAsFarAsPossible c))
-    : (@CanonLaw.Stage4.PiousFoundations.CanOrdinaryModifyCanon1310 c) ↔ (atom_c2e50c8b6c2106fd) := by
+    : (@CanonLaw.Stage4.PiousFoundations.CanOrdinaryModifyCanon1310 c) ↔ (atom_beed6d45f1de2d87) := by
   unfold CanonLaw.Stage4.PiousFoundations.CanOrdinaryModifyCanon1310
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -73127,25 +73974,25 @@ theorem stage8_map_35dc71c8dca594d4
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1315p1_1983_no_competence_blocks_this_penal_power c ((h_atom_9941f06053449380.mp h_pre_0))) (h_atom_4d53e65f4faa5c5d.mp stage8_h_1))
 
-theorem stage8_map_2299e5e8248b2d66
+theorem stage8_map_d303eeba1b80c791
     (c : CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase)
     (atom_2fc558d3233b342f : Prop)
     (h_atom_2fc558d3233b342f : atom_2fc558d3233b342f ↔ (CanonLaw.Stage4.PenalLaw.ModePermittedByCanon1315 (CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.textVersion c)
   (CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.selectedMode c)))
-    (atom_18fa192e9ba89aec : Prop)
-    (h_atom_18fa192e9ba89aec : atom_18fa192e9ba89aec ↔ (match CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.selectedMode c with
+    (atom_e2b27824b500735f : Prop)
+    (h_atom_e2b27824b500735f : atom_e2b27824b500735f ↔ (match CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.selectedMode c with
 | CanonLaw.Stage4.PenalLaw.Canon1315DeterminationMode.fixedByLaw =>
   CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.lawSpecifiesPenalty c
 | CanonLaw.Stage4.PenalLaw.Canon1315DeterminationMode.leftToPrudentJudge =>
   CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.lawLeavesToPrudentJudge c))
-    : (@CanonLaw.Stage4.PenalLaw.LawSelectedModeByCanon1315 c) ↔ ((atom_2fc558d3233b342f) ∧ (atom_18fa192e9ba89aec)) := by
+    : (@CanonLaw.Stage4.PenalLaw.LawSelectedModeByCanon1315 c) ↔ ((atom_2fc558d3233b342f) ∧ (atom_e2b27824b500735f)) := by
   unfold CanonLaw.Stage4.PenalLaw.LawSelectedModeByCanon1315
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_313b47b771bece1f
+theorem stage8_map_ea4b6922962eb542
     (c : CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase)
-    (atom_a1a18513fe6299ac : Prop)
-    (h_atom_a1a18513fe6299ac : atom_a1a18513fe6299ac ↔ (match CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.selectedMode c with
+    (atom_3db16db0cce491ff : Prop)
+    (h_atom_3db16db0cce491ff : atom_3db16db0cce491ff ↔ (match CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.selectedMode c with
 | CanonLaw.Stage4.PenalLaw.Canon1315DeterminationMode.fixedByLaw =>
   CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.lawSpecifiesPenalty c
 | CanonLaw.Stage4.PenalLaw.Canon1315DeterminationMode.leftToPrudentJudge =>
@@ -73153,7 +74000,7 @@ theorem stage8_map_313b47b771bece1f
     CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.judgeCompetentForMatter c ∧
       CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.judgeHasDeterminedPenalty c ∧
         CanonLaw.Stage4.PenalLaw.Canon1315DeterminationCase.judicialAssessmentPrudent c))
-    : (@CanonLaw.Stage4.PenalLaw.PenaltyDeterminedByCanon1315 c) ↔ (atom_a1a18513fe6299ac) := by
+    : (@CanonLaw.Stage4.PenalLaw.PenaltyDeterminedByCanon1315 c) ↔ (atom_3db16db0cce491ff) := by
   unfold CanonLaw.Stage4.PenalLaw.PenaltyDeterminedByCanon1315
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -74787,14 +75634,14 @@ theorem stage8_map_ede4df4bb584a068
   intro h_pre_0
   exact (h_atom_479a40c9ce84a21a.mpr (@CanonLaw.Stage4.PenalLaw.canon1331p1i3_1983_office_ministry_and_governance_prohibited c ((h_atom_8cd0567e6ec53390.mp h_pre_0))))
 
-theorem stage8_map_41bdc8f48bfda3d7
+theorem stage8_map_6b157455c1af5ba1
     (c : CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicCaseByCanon1331p2)
     (effect : CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicEffectByCanon1331p2)
     (atom_96b8fcf368582e77 : Prop)
     (h_atom_96b8fcf368582e77 : atom_96b8fcf368582e77 ↔ (CanonLaw.Stage4.PenalLaw.AdditionalEffectsByCanon1331p2
   (CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicCaseByCanon1331p2.disposition c)))
-    (atom_c4c9f47ddf7d988c : Prop)
-    (h_atom_c4c9f47ddf7d988c : atom_c4c9f47ddf7d988c ↔ (match effect with
+    (atom_e2de61a13061b473 : Prop)
+    (h_atom_e2de61a13061b473 : atom_e2de61a13061b473 ↔ (match effect with
 | CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicEffectByCanon1331p2.liturgicalRestraintOrCessation =>
   CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicCaseByCanon1331p2.attemptsFirstItemLiturgicalAct c = true ∧
     CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicCaseByCanon1331p2.graveCausePreventsRestraint c = false
@@ -74804,7 +75651,7 @@ theorem stage8_map_41bdc8f48bfda3d7
 CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicEffectByCanon1331p2.ecclesiasticalDignityOfficeOrFunctionAcquisitionInvalid =>
   True
 | CanonLaw.Stage4.PenalLaw.OriginalExcommunicationPublicEffectByCanon1331p2.ecclesiasticalFruitsNotOwned => True))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalPublicEffectTriggeredByCanon1331p2 c effect) ↔ ((atom_96b8fcf368582e77) ∧ (atom_c4c9f47ddf7d988c)) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalPublicEffectTriggeredByCanon1331p2 c effect) ↔ ((atom_96b8fcf368582e77) ∧ (atom_e2de61a13061b473)) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalPublicEffectTriggeredByCanon1331p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -75024,11 +75871,11 @@ theorem stage8_map_8547969fbba3d9d6
   intro h_pre_0 h_pre_1 h_pre_2
   exact (h_atom_88525c45444458ac.mpr (@CanonLaw.Stage4.PenalLaw.canon1333p2_1983_governance_invalidity_needs_special_rule_and_sentence c ((h_atom_32ab4d6f635fd73c.mp h_pre_0)) ((h_atom_9472041578326950.mp h_pre_1)) ((h_atom_b0addc40fe1e21ee.mp h_pre_2))))
 
-theorem stage8_map_3e8b8c0f8465b8bd
+theorem stage8_map_b7a795f28ec5b2da
     (c : CanonLaw.Stage4.PenalLaw.SuspensionExclusionByCanon1333p3)
     (effect : CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionByCanon1333p3)
-    (atom_7c9925d3b2306103 : Prop)
-    (h_atom_7c9925d3b2306103 : atom_7c9925d3b2306103 ↔ (match effect with
+    (atom_8f08ba450c4f1a38 : Prop)
+    (h_atom_8f08ba450c4f1a38 : atom_8f08ba450c4f1a38 ↔ (match effect with
 | CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionByCanon1333p3.powerOutsideSuperiorAuthority =>
   CanonLaw.Stage4.PenalLaw.SuspensionExclusionByCanon1333p3.officeOrPowerOutsideSuperiorAuthority c = true
 | CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionByCanon1333p3.officeAttachedResidenceRight =>
@@ -75036,7 +75883,7 @@ theorem stage8_map_3e8b8c0f8465b8bd
 | CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionByCanon1333p3.administrationOfOfficeGoodsUnderAutomaticPenalty =>
   CanonLaw.Stage4.PenalLaw.SuspensionExclusionByCanon1333p3.lataeSententiaeSuspension c = true ∧
     CanonLaw.Stage4.PenalLaw.SuspensionExclusionByCanon1333p3.administersGoodsBelongingToOwnOffice c = true))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionAppliesByCanon1333p3 c effect) ↔ (atom_7c9925d3b2306103) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionAppliesByCanon1333p3 c effect) ↔ (atom_8f08ba450c4f1a38) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalSuspensionExclusionAppliesByCanon1333p3
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -75373,12 +76220,12 @@ theorem stage8_map_6a0a451fe49dde7d
   unfold CanonLaw.Stage4.PenalLaw.ResidencePrescriptionPermittedByCanon1337p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_7c63f35270c2185b
+theorem stage8_map_9c249ba0327ac7b3
     (kind : CanonLaw.Stage4.PenalLaw.ResidencePenaltyKindByCanon1337p1)
     (target : CanonLaw.Stage4.PenalLaw.ResidencePenaltyTargetByCanon1337p1)
     (withinReligiousConstitutions : Bool)
-    (atom_145afed3ebc85ee4 : Prop)
-    (h_atom_145afed3ebc85ee4 : atom_145afed3ebc85ee4 ↔ (match kind, target, withinReligiousConstitutions with
+    (atom_0585c075de4a870d : Prop)
+    (h_atom_0585c075de4a870d : atom_0585c075de4a870d ↔ (match kind, target, withinReligiousConstitutions with
 | CanonLaw.Stage4.PenalLaw.ResidencePenaltyKindByCanon1337p1.prohibitResidence,
   CanonLaw.Stage4.PenalLaw.ResidencePenaltyTargetByCanon1337p1.secularCleric, x => True
 | CanonLaw.Stage4.PenalLaw.ResidencePenaltyKindByCanon1337p1.prohibitResidence,
@@ -75390,7 +76237,7 @@ theorem stage8_map_7c63f35270c2185b
 | CanonLaw.Stage4.PenalLaw.ResidencePenaltyKindByCanon1337p1.prescribeResidence,
   CanonLaw.Stage4.PenalLaw.ResidencePenaltyTargetByCanon1337p1.religious, false => False
 | x, CanonLaw.Stage4.PenalLaw.ResidencePenaltyTargetByCanon1337p1.layFaithful, x_1 => False))
-    : (@CanonLaw.Stage4.PenalLaw.TargetCoveredByResidencePenaltyByCanon1337p1 kind target withinReligiousConstitutions) ↔ (atom_145afed3ebc85ee4) := by
+    : (@CanonLaw.Stage4.PenalLaw.TargetCoveredByResidencePenaltyByCanon1337p1 kind target withinReligiousConstitutions) ↔ (atom_0585c075de4a870d) := by
   unfold CanonLaw.Stage4.PenalLaw.TargetCoveredByResidencePenaltyByCanon1337p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -75418,15 +76265,15 @@ theorem stage8_map_728a017caa8a708f
   intro h_pre_0 h_pre_1
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1337p2_1983_absent_consent_and_exception_blocks_prescription c ((h_atom_08b562587810246e.mp h_pre_0)) ((h_atom_473f3089b68e8ab4.mp h_pre_1))) (h_atom_35f644df700bddb8.mp stage8_h_1))
 
-theorem stage8_map_c147f11b0d09e565
+theorem stage8_map_d3889ca68cdf9c96
     (stage8_param_0 : CanonLaw.Stage4.PenalLaw.Canon1338PenaltyEffect)
-    (atom_de9bb802c5c8aa88 : Prop)
-    (h_atom_de9bb802c5c8aa88 : atom_de9bb802c5c8aa88 ↔ (match stage8_param_0 with
+    (atom_51324637faab4e67 : Prop)
+    (h_atom_51324637faab4e67 : atom_51324637faab4e67 ↔ (match stage8_param_0 with
 | CanonLaw.Stage4.PenalLaw.Canon1338PenaltyEffect.prohibitExerciseOfOrderPower => True
 | CanonLaw.Stage4.PenalLaw.Canon1338PenaltyEffect.depriveOrderPower => False
 | CanonLaw.Stage4.PenalLaw.Canon1338PenaltyEffect.depriveAcademicDegree => False
 | CanonLaw.Stage4.PenalLaw.Canon1338PenaltyEffect.prohibitOtherRightOrOffice => True))
-    : (@CanonLaw.Stage4.PenalLaw.EffectPermittedByCanon1338p2 stage8_param_0) ↔ (atom_de9bb802c5c8aa88) := by
+    : (@CanonLaw.Stage4.PenalLaw.EffectPermittedByCanon1338p2 stage8_param_0) ↔ (atom_51324637faab4e67) := by
   unfold CanonLaw.Stage4.PenalLaw.EffectPermittedByCanon1338p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -75678,18 +76525,18 @@ theorem stage8_map_f1c63976ee744c78
   unfold CanonLaw.Stage4.PenalLaw.JudgeRuleTransferredToSuperiorByCanon1342p3
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_969053f5475dc031
+theorem stage8_map_66b71f78446be30f
     (c : CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeCase)
     (act : CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeAct)
     (atom_df5ebf9410852458 : Prop)
     (h_atom_df5ebf9410852458 : atom_df5ebf9410852458 ↔ (CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeCase.competentSuperior c = true))
-    (atom_75e232e6e5e01926 : Prop)
-    (h_atom_75e232e6e5e01926 : atom_75e232e6e5e01926 ↔ (match act with
+    (atom_6ad811e49a046840 : Prop)
+    (h_atom_6ad811e49a046840 : atom_6ad811e49a046840 ↔ (match act with
 | CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeAct.imposeOrDeclarePenalty =>
   CanonLaw.Stage4.PenalLaw.DecreeMayImposeOrDeclarePenaltyByCanon1342
     (CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeCase.penalty c)
 | CanonLaw.Stage4.PenalLaw.OriginalCanon1342DecreeAct.applyPenalRemedyOrPenance => True))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalDecreeActPermittedByCanon1342p1 c act) ↔ ((atom_df5ebf9410852458) ∧ (atom_75e232e6e5e01926)) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalDecreeActPermittedByCanon1342p1 c act) ↔ ((atom_df5ebf9410852458) ∧ (atom_6ad811e49a046840)) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalDecreeActPermittedByCanon1342p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -75757,17 +76604,17 @@ theorem stage8_map_8326e3df746681af
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1343_1983_no_choice_blocks_both_adjustments c ((h_atom_06f9dae8e7a08d4a.mp h_pre_0)) adjustment) (h_atom_ff4683f21a0ad08e.mp stage8_h_1))
 
-theorem stage8_map_6763c9ab4eebf462
+theorem stage8_map_1bb2297aacf935d9
     (c : CanonLaw.Stage4.PenalLaw.OriginalCanon1344Case)
     (stage8_param_1 : CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption)
-    (atom_59db4e1477cd1daf : Prop)
-    (h_atom_59db4e1477cd1daf : atom_59db4e1477cd1daf ↔ (match stage8_param_1 with
+    (atom_2a7e0adac8b81021 : Prop)
+    (h_atom_2a7e0adac8b81021 : atom_2a7e0adac8b81021 ↔ (match stage8_param_1 with
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.defer => CanonLaw.Stage4.PenalLaw.OriginalDeferPenaltyByCanon1344i1 c
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.abstainMitigateOrPenance =>
   CanonLaw.Stage4.PenalLaw.OriginalAbstainMitigateOrPenanceByCanon1344i2 c
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.suspendExpiatory =>
   CanonLaw.Stage4.PenalLaw.OriginalSuspendExpiatoryPenaltyByCanon1344i3 c))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalOptionAvailableByCanon1344 c stage8_param_1) ↔ (atom_59db4e1477cd1daf) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalOptionAvailableByCanon1344 c stage8_param_1) ↔ (atom_2a7e0adac8b81021) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalOptionAvailableByCanon1344
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -76163,17 +77010,22 @@ theorem stage8_map_ff24ac2bd98d8bcc
   intro h_pre_0 h_pre_1
   exact (h_atom_c6c87ceb3cdaf845.mpr (@CanonLaw.Stage4.PenalLaw.canon1354p3_1983_reserved_remission_requires_strict_interpretation c ((h_atom_3c78a95f32c13e53.mp h_pre_0)) ((h_atom_7cb75191d5d813a7.mp h_pre_1))))
 
-theorem stage8_map_c6f1a2480eb341c6
+theorem stage8_map_2e818b1711874135
     (c : CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355)
     (role : CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355)
     (atom_f7e8b6c57fa4b8ec : Prop)
     (h_atom_f7e8b6c57fa4b8ec : atom_f7e8b6c57fa4b8ec ↔ (CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.reservedToApostolicSee c = false))
-    (atom_7cc8d6fa796d1b91 : Prop)
-    (h_atom_7cc8d6fa796d1b91 : atom_7cc8d6fa796d1b91 ↔ (match CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.penaltyMode c,
+    (atom_7d4a4bb0f10c28f0 : Prop)
+    (h_atom_7d4a4bb0f10c28f0 : atom_7d4a4bb0f10c28f0 ↔ (match CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.penaltyMode c,
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.penaltyDeclared c, role with
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.promotingOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.promotingOrdinaryForCase c = true
+| CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
+  CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.decreeImposingOrdinary =>
+  CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother
+      c =
+    true
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.localOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.offenderPresentInLocalOrdinaryPlace c = true ∧
@@ -76183,6 +77035,11 @@ theorem stage8_map_c6f1a2480eb341c6
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.promotingOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.promotingOrdinaryForCase c = true
+| CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
+  CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.decreeImposingOrdinary =>
+  CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother
+      c =
+    true
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.localOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.offenderPresentInLocalOrdinaryPlace c = true ∧
@@ -76199,7 +77056,7 @@ theorem stage8_map_c6f1a2480eb341c6
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.bishopInConfession =>
   CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.sacramentalConfession c = true
 | x, x_1, x_2 => False))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalMayRemitLawPenaltyByCanon1355 c role) ↔ ((atom_f7e8b6c57fa4b8ec) ∧ (atom_7cc8d6fa796d1b91)) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalMayRemitLawPenaltyByCanon1355 c role) ↔ ((atom_f7e8b6c57fa4b8ec) ∧ (atom_7d4a4bb0f10c28f0)) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalMayRemitLawPenaltyByCanon1355
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -76218,6 +77075,26 @@ theorem stage8_map_dd615cd9576d74b5
     : ((atom_c0992cfae9405b78) → ((atom_f7e8b6c57fa4b8ec) ∧ ((atom_39edc28485bfa616) ∨ (atom_f5feb67b56b8d5e1)))) := by
   intro h_pre_0
   exact (And.intro ((h_atom_f7e8b6c57fa4b8ec.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route c ((h_atom_c0992cfae9405b78.mp h_pre_0))).1)) ((Or.elim (@CanonLaw.Stage4.PenalLaw.canon1355p1_1983_only_imposed_or_declared_unreserved_law_penalty_uses_first_route c ((h_atom_c0992cfae9405b78.mp h_pre_0))).2 (fun stage8_h_1 => Or.inl (h_atom_39edc28485bfa616.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_f5feb67b56b8d5e1.mpr stage8_h_2)))))
+
+theorem stage8_map_8e4482368e792c77
+    (c : CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355)
+    (atom_f7e8b6c57fa4b8ec : Prop)
+    (h_atom_f7e8b6c57fa4b8ec : atom_f7e8b6c57fa4b8ec ↔ (CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.reservedToApostolicSee c = false))
+    (atom_1e56676d2af9d58e : Prop)
+    (h_atom_1e56676d2af9d58e : atom_1e56676d2af9d58e ↔ (CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.decreeImposingOrdinaryImposedOrDeclaredPenaltyPersonallyOrThroughAnother
+    c =
+  true))
+    (atom_39edc28485bfa616 : Prop)
+    (h_atom_39edc28485bfa616 : atom_39edc28485bfa616 ↔ (CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.penaltyMode c =
+  CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae))
+    (atom_f5feb67b56b8d5e1 : Prop)
+    (h_atom_f5feb67b56b8d5e1 : atom_f5feb67b56b8d5e1 ↔ (CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355.penaltyDeclared c = true))
+    (atom_89956302c4a75b43 : Prop)
+    (h_atom_89956302c4a75b43 : atom_89956302c4a75b43 ↔ (CanonLaw.Stage4.PenalLaw.OriginalMayRemitLawPenaltyByCanon1355 c
+  CanonLaw.Stage4.PenalLaw.OriginalLawRemissionRoleByCanon1355.decreeImposingOrdinary))
+    : ((atom_f7e8b6c57fa4b8ec) → ((atom_1e56676d2af9d58e) → (((atom_39edc28485bfa616) ∨ (atom_f5feb67b56b8d5e1)) → (atom_89956302c4a75b43)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_89956302c4a75b43.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route c ((h_atom_f7e8b6c57fa4b8ec.mp h_pre_0)) ((h_atom_1e56676d2af9d58e.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_39edc28485bfa616.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_f5feb67b56b8d5e1.mp stage8_h_2))))))
 
 theorem stage8_map_04d10c0880b3ff21
     (c : CanonLaw.Stage4.PenalLaw.OriginalLawRemissionCaseByCanon1355)
@@ -76286,21 +77163,21 @@ theorem stage8_map_d13c95297c080255
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4 h_pre_5
   exact (And.intro ((h_atom_c2979354e7779285.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes c ((h_atom_f7e8b6c57fa4b8ec.mp h_pre_0)) ((h_atom_67fb21f7c4f05e16.mp h_pre_1)) ((h_atom_e36d62b3aa5c4b4d.mp h_pre_2)) ((h_atom_4740f23513badcf4.mp h_pre_3)) ((h_atom_fd43831c5e466428.mp h_pre_4)) ((h_atom_10f959a0b8a37a06.mp h_pre_5))).1)) ((And.intro ((h_atom_06f3eeb6cf415d5a.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes c ((h_atom_f7e8b6c57fa4b8ec.mp h_pre_0)) ((h_atom_67fb21f7c4f05e16.mp h_pre_1)) ((h_atom_e36d62b3aa5c4b4d.mp h_pre_2)) ((h_atom_4740f23513badcf4.mp h_pre_3)) ((h_atom_fd43831c5e466428.mp h_pre_4)) ((h_atom_10f959a0b8a37a06.mp h_pre_5))).2.1)) ((h_atom_434ce625b50bc171.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p2_1983_undeclared_automatic_law_penalty_has_three_routes c ((h_atom_f7e8b6c57fa4b8ec.mp h_pre_0)) ((h_atom_67fb21f7c4f05e16.mp h_pre_1)) ((h_atom_e36d62b3aa5c4b4d.mp h_pre_2)) ((h_atom_4740f23513badcf4.mp h_pre_3)) ((h_atom_fd43831c5e466428.mp h_pre_4)) ((h_atom_10f959a0b8a37a06.mp h_pre_5))).2.2)))))
 
-theorem stage8_map_14a66831eb41bbd0
+theorem stage8_map_6bfe9aac0d7cce3b
     (c : CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionCaseByCanon1356)
     (role : CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionRoleByCanon1356)
     (atom_db6040907c7eae7c : Prop)
     (h_atom_db6040907c7eae7c : atom_db6040907c7eae7c ↔ (CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionCaseByCanon1356.preceptIssuedByApostolicSee c = false))
     (atom_5f8dcad32d7efd50 : Prop)
     (h_atom_5f8dcad32d7efd50 : atom_5f8dcad32d7efd50 ↔ (CanonLaw.Stage4.PenalLaw.OriginalPreceptAuthorConsultationSatisfiedByCanon1356p2 c))
-    (atom_ea6f4eec97c45d2d : Prop)
-    (h_atom_ea6f4eec97c45d2d : atom_ea6f4eec97c45d2d ↔ (match role with
+    (atom_1940a6287576736e : Prop)
+    (h_atom_1940a6287576736e : atom_1940a6287576736e ↔ (match role with
 | CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionRoleByCanon1356.localOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionCaseByCanon1356.offenderPresentInLocalOrdinaryPlace c = true
 | CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionRoleByCanon1356.promotingOrdinary =>
   CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionCaseByCanon1356.penaltyImposedOrDeclared c = true ∧
     CanonLaw.Stage4.PenalLaw.OriginalPreceptRemissionCaseByCanon1356.ordinaryPromotedOrDecreedPenalty c = true))
-    : (@CanonLaw.Stage4.PenalLaw.OriginalMayRemitPreceptPenaltyByCanon1356 c role) ↔ ((atom_db6040907c7eae7c) ∧ ((atom_5f8dcad32d7efd50) ∧ (atom_ea6f4eec97c45d2d))) := by
+    : (@CanonLaw.Stage4.PenalLaw.OriginalMayRemitPreceptPenaltyByCanon1356 c role) ↔ ((atom_db6040907c7eae7c) ∧ ((atom_5f8dcad32d7efd50) ∧ (atom_1940a6287576736e))) := by
   unfold CanonLaw.Stage4.PenalLaw.OriginalMayRemitPreceptPenaltyByCanon1356
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -76924,15 +77801,15 @@ theorem stage8_map_d7cf799b8235000f
   intro h_pre_0 h_pre_1
   exact (h_atom_4de0e80ec35916b0.mpr (@CanonLaw.Stage4.PenalLaw.canon1374_1983_promoter_interdict_route c ((h_atom_f72c584daf30e2a8.mp h_pre_0)) ((h_atom_0e6b761ee6e1988d.mp h_pre_1))))
 
-theorem stage8_map_912b2659c1b45cf6
+theorem stage8_map_8596ced43bd3483a
     (c : CanonLaw.Stage4.PenalLaw.OriginalLibertyCaseByCanon1375)
     (atom_a15355409c3f39b1 : Prop)
     (h_atom_a15355409c3f39b1 : atom_a15355409c3f39b1 ↔ (CanonLaw.Stage4.PenalLaw.OriginalLibertyCaseByCanon1375.interferenceEstablished c = true))
-    (atom_8ad69299b9b1075b : Prop)
-    (h_atom_8ad69299b9b1075b : atom_8ad69299b9b1075b ↔ (CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyPermittedByCanon1375 c))
-    : ((atom_a15355409c3f39b1) → (atom_8ad69299b9b1075b)) := by
+    (atom_4e2cd3022acabbae : Prop)
+    (h_atom_4e2cd3022acabbae : atom_4e2cd3022acabbae ↔ (CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyDutyByCanon1375 c))
+    : ((atom_a15355409c3f39b1) → (atom_4e2cd3022acabbae)) := by
   intro h_pre_0
-  exact (h_atom_8ad69299b9b1075b.mpr (@CanonLaw.Stage4.PenalLaw.canon1375_1983_each_listed_liberty_interference_permits_just_penalty c ((h_atom_a15355409c3f39b1.mp h_pre_0))))
+  exact (h_atom_4e2cd3022acabbae.mpr (@CanonLaw.Stage4.PenalLaw.canon1375_1983_each_listed_liberty_interference_requires_just_penalty c ((h_atom_a15355409c3f39b1.mp h_pre_0))))
 
 theorem stage8_map_ceea1148bc671811
     (c : CanonLaw.Stage4.PenalLaw.OriginalSacredThingProfanationByCanon1376)
@@ -77736,11 +78613,11 @@ theorem stage8_map_5fad6d2627f4512d
   unfold CanonLaw.Stage4.PenalLaw.Canon1311p2PenaltyObserved
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_baf1b1b39d97d5dd
+theorem stage8_map_2f5acda2f8713258
     (r : CanonLaw.Stage4.PenalLaw.Canon1311p2Response)
     (stage8_param_1 : CanonLaw.Stage4.PenalLaw.Canon1311p2Requirement)
-    (atom_4d78e43cbbd21aac : Prop)
-    (h_atom_4d78e43cbbd21aac : atom_4d78e43cbbd21aac ↔ (match stage8_param_1 with
+    (atom_e1130b46f1e3f61a : Prop)
+    (h_atom_e1130b46f1e3f61a : atom_e1130b46f1e3f61a ↔ (match stage8_param_1 with
 | CanonLaw.Stage4.PenalLaw.Canon1311p2Requirement.safeguardCommunity =>
   CanonLaw.Stage4.PenalLaw.Canon1311p2Response.safeguardedCommunity r
 | CanonLaw.Stage4.PenalLaw.Canon1311p2Requirement.promoteCommunity =>
@@ -77753,7 +78630,7 @@ theorem stage8_map_baf1b1b39d97d5dd
   CanonLaw.Stage4.PenalLaw.Canon1311p2Response.usedMeans r means
 | CanonLaw.Stage4.PenalLaw.Canon1311p2Requirement.applyNecessaryPenalty =>
   CanonLaw.Stage4.PenalLaw.Canon1311p2PenaltyObserved r))
-    : (@CanonLaw.Stage4.PenalLaw.Canon1311p2RequirementFulfilled r stage8_param_1) ↔ (atom_4d78e43cbbd21aac) := by
+    : (@CanonLaw.Stage4.PenalLaw.Canon1311p2RequirementFulfilled r stage8_param_1) ↔ (atom_e1130b46f1e3f61a) := by
   unfold CanonLaw.Stage4.PenalLaw.Canon1311p2RequirementFulfilled
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -77946,10 +78823,10 @@ theorem stage8_map_6aaf078452ae69bf
   intro h_pre_0
   exact (fun stage8_h_2 => (@CanonLaw.Stage4.PenalLaw.canon1315p1_revised_unsuitable_penalty_is_not_authorized_here c ((fun stage8_h_1 => h_pre_0 (h_atom_ec225baf5835c373.mpr stage8_h_1)))) (h_atom_de9ccec4b8f34159.mp stage8_h_2))
 
-theorem stage8_map_5509fd51b1568b3d
+theorem stage8_map_bf7048e78491d4c4
     (c : CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2)
-    (atom_3c95b5035449f7f6 : Prop)
-    (h_atom_3c95b5035449f7f6 : atom_3c95b5035449f7f6 ↔ (match CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.act c with
+    (atom_7c1d08436810b2cd : Prop)
+    (h_atom_7c1d08436810b2cd : atom_7c1d08436810b2cd ↔ (match CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.act c with
 | CanonLaw.Stage4.PenalLaw.LowerPenalLegislativeActByCanon1315p2.penalizeSuperiorLawWithinCompetence =>
   CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.territorialAndPersonalCompetenceRespected c = true ∧
     CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.superiorLawHasPenaltyForOffense c = true
@@ -77957,7 +78834,7 @@ theorem stage8_map_5509fd51b1568b3d
   CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.universalLawHasPenaltyForOffense c = true
 | CanonLaw.Stage4.PenalLaw.LowerPenalLegislativeActByCanon1315p2.determineUniversalIndeterminateOrFacultativePenalty =>
   CanonLaw.Stage4.PenalLaw.LowerPenalLegislatorByCanon1315p2.universalPenaltyIsIndeterminateOrFacultative c = true))
-    : (@CanonLaw.Stage4.PenalLaw.LowerLegislatorActAllowedByCanon1315p2 c) ↔ (atom_3c95b5035449f7f6) := by
+    : (@CanonLaw.Stage4.PenalLaw.LowerLegislatorActAllowedByCanon1315p2 c) ↔ (atom_7c1d08436810b2cd) := by
   unfold CanonLaw.Stage4.PenalLaw.LowerLegislatorActAllowedByCanon1315p2
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -78112,15 +78989,27 @@ theorem stage8_map_0ffa288dee45e28c
   intro h_pre_0 h_pre_1
   exact (And.intro ((h_atom_688901f0094321c2.mpr (@CanonLaw.Stage4.PenalLaw.canon1318_censure_requires_maximum_moderation_and_special_gravity c ((h_atom_76b08679d440cc83.mp h_pre_0)) ((h_atom_faf7eace3e052899.mp h_pre_1))).1)) ((h_atom_1e141bc4780f5293.mpr (@CanonLaw.Stage4.PenalLaw.canon1318_censure_requires_maximum_moderation_and_special_gravity c ((h_atom_76b08679d440cc83.mp h_pre_0)) ((h_atom_faf7eace3e052899.mp h_pre_1))).2)))
 
-theorem stage8_map_e780008659e6c42a
+theorem stage8_map_ebc9d5cf30ab1298
     (c : CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319)
     (atom_ed4725ddea4827c7 : Prop)
     (h_atom_ed4725ddea4827c7 : atom_ed4725ddea4827c7 ↔ (CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319.authorityCanImposeExternalForumPrecepts c = true))
+    (atom_1169889856237e77 : Prop)
+    (h_atom_1169889856237e77 : atom_1169889856237e77 ↔ (CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319.penaltyIsDeterminate c = true))
     (atom_e0521896ef3929a0 : Prop)
     (h_atom_e0521896ef3929a0 : atom_e0521896ef3929a0 ↔ (CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319.penaltyIsPerpetualExpiatory c = false))
-    : (@CanonLaw.Stage4.PenalLaw.PenalPreceptAllowedByCanon1319p1 c) ↔ ((atom_ed4725ddea4827c7) ∧ (atom_e0521896ef3929a0)) := by
+    : (@CanonLaw.Stage4.PenalLaw.PenalPreceptAllowedByCanon1319p1 c) ↔ ((atom_ed4725ddea4827c7) ∧ ((atom_1169889856237e77) ∧ (atom_e0521896ef3929a0))) := by
   unfold CanonLaw.Stage4.PenalLaw.PenalPreceptAllowedByCanon1319p1
   simp_all <;> intros <;> (first | assumption | rfl)
+
+theorem stage8_map_005804479134af9c
+    (c : CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319)
+    (atom_06438f2dc6fd2408 : Prop)
+    (h_atom_06438f2dc6fd2408 : atom_06438f2dc6fd2408 ↔ (CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319.penaltyIsDeterminate c = false))
+    (atom_cbd798051fe864d5 : Prop)
+    (h_atom_cbd798051fe864d5 : atom_cbd798051fe864d5 ↔ (CanonLaw.Stage4.PenalLaw.PenalPreceptAllowedByCanon1319p1 c))
+    : ((atom_06438f2dc6fd2408) → (¬ (atom_cbd798051fe864d5))) := by
+  intro h_pre_0
+  exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept c ((h_atom_06438f2dc6fd2408.mp h_pre_0))) (h_atom_cbd798051fe864d5.mp stage8_h_1))
 
 theorem stage8_map_ea1d77113f8252e9
     (c : CanonLaw.Stage4.PenalLaw.PenalPreceptByCanon1319)
@@ -79191,18 +80080,18 @@ theorem stage8_map_709a00e50a214a5c
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1332p3_grave_cause_exception_limits_interdict_liturgical_restraint c ((h_atom_f01090306cda9823.mp h_pre_0))) (h_atom_0d131216bb7101e5.mp stage8_h_1))
 
-theorem stage8_map_141bcffb6b3410f9
+theorem stage8_map_37748d9b44b8b846
     (c : CanonLaw.Stage4.PenalLaw.SuspensionScopeByCanon1333p1)
     (effect : CanonLaw.Stage4.PenalLaw.SuspensionEffectByCanon1333p1)
-    (atom_bb39f4bc98bc4705 : Prop)
-    (h_atom_bb39f4bc98bc4705 : atom_bb39f4bc98bc4705 ↔ (match effect with
+    (atom_e73c5d76d2767b75 : Prop)
+    (h_atom_e73c5d76d2767b75 : atom_e73c5d76d2767b75 ↔ (match effect with
 | CanonLaw.Stage4.PenalLaw.SuspensionEffectByCanon1333p1.orderPowerActs =>
   CanonLaw.Stage4.PenalLaw.SuspensionScopeByCanon1333p1.orderPowerActsSpecified c = true
 | CanonLaw.Stage4.PenalLaw.SuspensionEffectByCanon1333p1.governancePowerActs =>
   CanonLaw.Stage4.PenalLaw.SuspensionScopeByCanon1333p1.governancePowerActsSpecified c = true
 | CanonLaw.Stage4.PenalLaw.SuspensionEffectByCanon1333p1.officeRightsOrDuties =>
   CanonLaw.Stage4.PenalLaw.SuspensionScopeByCanon1333p1.officeRightsOrDutiesSpecified c = true))
-    : (@CanonLaw.Stage4.PenalLaw.SuspensionProhibitsByCanon1333p1 c effect) ↔ (atom_bb39f4bc98bc4705) := by
+    : (@CanonLaw.Stage4.PenalLaw.SuspensionProhibitsByCanon1333p1 c effect) ↔ (atom_e73c5d76d2767b75) := by
   unfold CanonLaw.Stage4.PenalLaw.SuspensionProhibitsByCanon1333p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -80005,17 +80894,17 @@ theorem stage8_map_5fab76cd0b9c4572
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1343_no_authorized_choice_no_tempering_route c ((h_atom_ff8e83dff3dc5d71.mp h_pre_0))) (h_atom_805f912dc5f87489.mp stage8_h_1))
 
-theorem stage8_map_9642a858fba9de6c
+theorem stage8_map_4d3a43a83f81d160
     (c : CanonLaw.Stage4.PenalLaw.JudicialDiscretionByCanon1344)
     (stage8_param_1 : CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption)
-    (atom_45ed855534c17b1d : Prop)
-    (h_atom_45ed855534c17b1d : atom_45ed855534c17b1d ↔ (match stage8_param_1 with
+    (atom_33d657da3a40129e : Prop)
+    (h_atom_33d657da3a40129e : atom_33d657da3a40129e ↔ (match stage8_param_1 with
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.defer => CanonLaw.Stage4.PenalLaw.MayDeferPenaltyByCanon1344i1 c
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.abstainMitigateOrPenance =>
   CanonLaw.Stage4.PenalLaw.MayAbstainOrMitigateByCanon1344i2 c
 | CanonLaw.Stage4.PenalLaw.Canon1344JudicialOption.suspendExpiatory =>
   CanonLaw.Stage4.PenalLaw.MaySuspendExpiatoryPenaltyByCanon1344i3 c))
-    : (@CanonLaw.Stage4.PenalLaw.RevisedOptionAvailableByCanon1344 c stage8_param_1) ↔ (atom_45ed855534c17b1d) := by
+    : (@CanonLaw.Stage4.PenalLaw.RevisedOptionAvailableByCanon1344 c stage8_param_1) ↔ (atom_33d657da3a40129e) := by
   unfold CanonLaw.Stage4.PenalLaw.RevisedOptionAvailableByCanon1344
   simp_all <;> intros <;> (first | assumption | rfl)
 
@@ -80431,24 +81320,34 @@ theorem stage8_map_807867279c830862
   intro h_pre_0 h_pre_1
   exact (h_atom_c6c87ceb3cdaf845.mpr (@CanonLaw.Stage4.PenalLaw.canon1354p3_reservation_must_be_interpreted_strictly c ((h_atom_3c78a95f32c13e53.mp h_pre_0)) ((h_atom_7cb75191d5d813a7.mp h_pre_1))))
 
-theorem stage8_map_af26629d37c4ecf7
+theorem stage8_map_111e52f6bcb90b55
     (c : CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355)
     (role : CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355)
     (atom_2f2688e0f10ee14a : Prop)
     (h_atom_2f2688e0f10ee14a : atom_2f2688e0f10ee14a ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.reservedToApostolicSee c = false))
-    (atom_1fcedd88ce08237f : Prop)
-    (h_atom_1fcedd88ce08237f : atom_1fcedd88ce08237f ↔ (match CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.mode c,
+    (atom_4850c66ec2e2c5b3 : Prop)
+    (h_atom_4850c66ec2e2c5b3 : atom_4850c66ec2e2c5b3 ↔ (match CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.mode c,
   CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.declared c, role with
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.promotingOrdinary =>
-  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedOrPenaltyDecreedByAuthority c = true
+  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedByOrdinary c = true
+| CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
+  CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.decreeImposingOrdinary =>
+  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary
+      c =
+    true
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae, x,
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.ordinaryOfPlaceAfterConsultation =>
   CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.offenderPresentOrOffenseInTerritory c = true ∧
     CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.consultationCompletedOrImpossible c = true
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.promotingOrdinary =>
-  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedOrPenaltyDecreedByAuthority c = true
+  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedByOrdinary c = true
+| CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
+  CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.decreeImposingOrdinary =>
+  CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary
+      c =
+    true
 | CanonLaw.Stage4.PenalLaw.PenaltyMode.lataeSententiae, true,
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.ordinaryOfPlaceAfterConsultation =>
   CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.offenderPresentOrOffenseInTerritory c = true ∧
@@ -80463,16 +81362,35 @@ theorem stage8_map_af26629d37c4ecf7
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.bishopInSacramentalConfession =>
   CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.remissionOccursInSacramentalConfession c = true
 | x, x_1, x_2 => False))
-    : (@CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355 c role) ↔ ((atom_2f2688e0f10ee14a) ∧ (atom_1fcedd88ce08237f)) := by
+    : (@CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355 c role) ↔ ((atom_2f2688e0f10ee14a) ∧ (atom_4850c66ec2e2c5b3)) := by
   unfold CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355
   simp_all <;> intros <;> (first | assumption | rfl)
 
-theorem stage8_map_dd9368bed074b0fa
+theorem stage8_map_f899c717eb56c31b
     (c : CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355)
     (atom_2f2688e0f10ee14a : Prop)
     (h_atom_2f2688e0f10ee14a : atom_2f2688e0f10ee14a ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.reservedToApostolicSee c = false))
-    (atom_9f9e16f557c76897 : Prop)
-    (h_atom_9f9e16f557c76897 : atom_9f9e16f557c76897 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedOrPenaltyDecreedByAuthority c = true))
+    (atom_fabb6250a685f58c : Prop)
+    (h_atom_fabb6250a685f58c : atom_fabb6250a685f58c ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.penaltyImposedOrDeclaredByDecreePersonallyOrThroughAnotherByOrdinary
+    c =
+  true))
+    (atom_4563c2e5485259b1 : Prop)
+    (h_atom_4563c2e5485259b1 : atom_4563c2e5485259b1 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.mode c = CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae))
+    (atom_435145c94e176833 : Prop)
+    (h_atom_435145c94e176833 : atom_435145c94e176833 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.declared c = true))
+    (atom_241482e7f58786cc : Prop)
+    (h_atom_241482e7f58786cc : atom_241482e7f58786cc ↔ (CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355 c
+  CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.decreeImposingOrdinary))
+    : ((atom_2f2688e0f10ee14a) → ((atom_fabb6250a685f58c) → (((atom_4563c2e5485259b1) ∨ (atom_435145c94e176833)) → (atom_241482e7f58786cc)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_241482e7f58786cc.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1_decree_imposing_ordinary_has_separate_remission_route c ((h_atom_2f2688e0f10ee14a.mp h_pre_0)) ((h_atom_fabb6250a685f58c.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_4563c2e5485259b1.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_435145c94e176833.mp stage8_h_2))))))
+
+theorem stage8_map_ed32572630d8c6c4
+    (c : CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355)
+    (atom_2f2688e0f10ee14a : Prop)
+    (h_atom_2f2688e0f10ee14a : atom_2f2688e0f10ee14a ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.reservedToApostolicSee c = false))
+    (atom_278ff2de844c5d07 : Prop)
+    (h_atom_278ff2de844c5d07 : atom_278ff2de844c5d07 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedByOrdinary c = true))
     (atom_4563c2e5485259b1 : Prop)
     (h_atom_4563c2e5485259b1 : atom_4563c2e5485259b1 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.mode c = CanonLaw.Stage4.PenalLaw.PenaltyMode.ferendaeSententiae))
     (atom_435145c94e176833 : Prop)
@@ -80480,9 +81398,20 @@ theorem stage8_map_dd9368bed074b0fa
     (atom_02868a15ac6b9429 : Prop)
     (h_atom_02868a15ac6b9429 : atom_02868a15ac6b9429 ↔ (CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355 c
   CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.promotingOrdinary))
-    : ((atom_2f2688e0f10ee14a) → ((atom_9f9e16f557c76897) → (((atom_4563c2e5485259b1) ∨ (atom_435145c94e176833)) → (atom_02868a15ac6b9429)))) := by
+    : ((atom_2f2688e0f10ee14a) → ((atom_278ff2de844c5d07) → (((atom_4563c2e5485259b1) ∨ (atom_435145c94e176833)) → (atom_02868a15ac6b9429)))) := by
   intro h_pre_0 h_pre_1 h_pre_2
-  exact (h_atom_02868a15ac6b9429.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1_promoting_ordinary_remits_unreserved_penalty c ((h_atom_2f2688e0f10ee14a.mp h_pre_0)) ((h_atom_9f9e16f557c76897.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_4563c2e5485259b1.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_435145c94e176833.mp stage8_h_2))))))
+  exact (h_atom_02868a15ac6b9429.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1_promoting_ordinary_remits_unreserved_penalty c ((h_atom_2f2688e0f10ee14a.mp h_pre_0)) ((h_atom_278ff2de844c5d07.mp h_pre_1)) ((Or.elim h_pre_2 (fun stage8_h_1 => Or.inl (h_atom_4563c2e5485259b1.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_435145c94e176833.mp stage8_h_2))))))
+
+theorem stage8_map_69f277f007c712d6
+    (c : CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355)
+    (atom_02868a15ac6b9429 : Prop)
+    (h_atom_02868a15ac6b9429 : atom_02868a15ac6b9429 ↔ (CanonLaw.Stage4.PenalLaw.CanRemitByCanon1355 c
+  CanonLaw.Stage4.PenalLaw.RemissionAuthorityRoleByCanon1355.promotingOrdinary))
+    (atom_278ff2de844c5d07 : Prop)
+    (h_atom_278ff2de844c5d07 : atom_278ff2de844c5d07 ↔ (CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355.judgmentPromotedByOrdinary c = true))
+    : ((atom_02868a15ac6b9429) → (atom_278ff2de844c5d07)) := by
+  intro h_pre_0
+  exact (h_atom_278ff2de844c5d07.mpr (@CanonLaw.Stage4.PenalLaw.canon1355p1_promoter_route_requires_promoting_ordinary_to_promote c ((h_atom_02868a15ac6b9429.mp h_pre_0))))
 
 theorem stage8_map_bfb59a2fa63f0354
     (c : CanonLaw.Stage4.PenalLaw.RemissionCaseByCanon1355)
@@ -80792,6 +81721,16 @@ theorem stage8_map_9f3f7d2a86a6cc69
   unfold CanonLaw.Stage4.PenalLaw.CensureRemissionMayBeGrantedByCanon1358p1
   simp_all <;> intros <;> (first | assumption | rfl)
 
+theorem stage8_map_71bc3f301588c230
+    (c : CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358)
+    (atom_518cb3ffe31719f4 : Prop)
+    (h_atom_518cb3ffe31719f4 : atom_518cb3ffe31719f4 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionMayBeGrantedByCanon1358p1 c))
+    (atom_deee5c4911e00ae0 : Prop)
+    (h_atom_deee5c4911e00ae0 : atom_deee5c4911e00ae0 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358.remissionDenied c = false))
+    : (@CanonLaw.Stage4.PenalLaw.CensureRemissionNotDeniedByCanon1358p1 c) ↔ ((atom_518cb3ffe31719f4) → (atom_deee5c4911e00ae0)) := by
+  unfold CanonLaw.Stage4.PenalLaw.CensureRemissionNotDeniedByCanon1358p1
+  simp_all <;> intros <;> (first | assumption | rfl)
+
 theorem stage8_map_c046b90146fc5403
     (c : CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358)
     (atom_22101664e8c6dddd : Prop)
@@ -80801,6 +81740,30 @@ theorem stage8_map_c046b90146fc5403
     : ((atom_22101664e8c6dddd) → (¬ (atom_518cb3ffe31719f4))) := by
   intro h_pre_0
   exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1358p1_censure_not_remitted_while_contumacy_remains c ((h_atom_22101664e8c6dddd.mp h_pre_0))) (h_atom_518cb3ffe31719f4.mp stage8_h_1))
+
+theorem stage8_map_82e5d1cccf0e0f8f
+    (c : CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358)
+    (atom_518cb3ffe31719f4 : Prop)
+    (h_atom_518cb3ffe31719f4 : atom_518cb3ffe31719f4 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionMayBeGrantedByCanon1358p1 c))
+    (atom_adb3db28464b0c31 : Prop)
+    (h_atom_adb3db28464b0c31 : atom_adb3db28464b0c31 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358.remissionDenied c = true))
+    (atom_6152c4ab4f896bf3 : Prop)
+    (h_atom_6152c4ab4f896bf3 : atom_6152c4ab4f896bf3 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionNotDeniedByCanon1358p1 c))
+    : ((atom_518cb3ffe31719f4) → ((atom_adb3db28464b0c31) → (¬ (atom_6152c4ab4f896bf3)))) := by
+  intro h_pre_0 h_pre_1
+  exact (fun stage8_h_1 => (@CanonLaw.Stage4.PenalLaw.canon1358p1_denial_after_contumacy_and_reparation_fails c ((h_atom_518cb3ffe31719f4.mp h_pre_0)) ((h_atom_adb3db28464b0c31.mp h_pre_1))) (h_atom_6152c4ab4f896bf3.mp stage8_h_1))
+
+theorem stage8_map_22611524fdaf5502
+    (c : CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358)
+    (atom_6152c4ab4f896bf3 : Prop)
+    (h_atom_6152c4ab4f896bf3 : atom_6152c4ab4f896bf3 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionNotDeniedByCanon1358p1 c))
+    (atom_518cb3ffe31719f4 : Prop)
+    (h_atom_518cb3ffe31719f4 : atom_518cb3ffe31719f4 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionMayBeGrantedByCanon1358p1 c))
+    (atom_deee5c4911e00ae0 : Prop)
+    (h_atom_deee5c4911e00ae0 : atom_deee5c4911e00ae0 ↔ (CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358.remissionDenied c = false))
+    : ((atom_6152c4ab4f896bf3) → ((atom_518cb3ffe31719f4) → (atom_deee5c4911e00ae0))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_deee5c4911e00ae0.mpr (@CanonLaw.Stage4.PenalLaw.canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation c ((h_atom_6152c4ab4f896bf3.mp h_pre_0)) ((h_atom_518cb3ffe31719f4.mp h_pre_1))))
 
 theorem stage8_map_6a9723ea81aff40e
     (c : CanonLaw.Stage4.PenalLaw.CensureRemissionCaseByCanon1358)
@@ -84110,28 +85073,34 @@ theorem stage8_map_130d7d6ab30ef05e
   intro h_pre_0
   exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1_any_enumerated_pontifical_reservation_routes_to_pontiff c ((h_atom_f2db8998d3ae8367.mp h_pre_0))))
 
-theorem stage8_map_ef2647cb6e0ba19c
+theorem stage8_map_d743b0612fd73ef3
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_7485c8f280d8f41e : Prop)
     (h_atom_7485c8f280d8f41e : atom_7485c8f280d8f41e ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.highestStateOfficeHolder c = true))
     (atom_cccd62f508f77d22 : Prop)
     (h_atom_cccd62f508f77d22 : atom_cccd62f508f77d22 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.romanPontiff))
-    : ((atom_7485c8f280d8f41e) → (atom_cccd62f508f77d22)) := by
-  intro h_pre_0
-  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i1_highest_state_office_case_is_pontifical c ((h_atom_7485c8f280d8f41e.mp h_pre_0))))
+    : ((atom_72ecba7e8b647c27) → ((atom_7485c8f280d8f41e) → (atom_cccd62f508f77d22))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i1_highest_state_office_case_is_pontifical c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_7485c8f280d8f41e.mp h_pre_1))))
 
-theorem stage8_map_d01a4cda8090c525
+theorem stage8_map_38f86f4fb63e6d35
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_35ae89ea2322aff8 : Prop)
     (h_atom_35ae89ea2322aff8 : atom_35ae89ea2322aff8 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.cardinal c = true))
     (atom_cccd62f508f77d22 : Prop)
     (h_atom_cccd62f508f77d22 : atom_cccd62f508f77d22 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.romanPontiff))
-    : ((atom_35ae89ea2322aff8) → (atom_cccd62f508f77d22)) := by
-  intro h_pre_0
-  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i2_cardinal_case_is_pontifical c ((h_atom_35ae89ea2322aff8.mp h_pre_0))))
+    : ((atom_72ecba7e8b647c27) → ((atom_35ae89ea2322aff8) → (atom_cccd62f508f77d22))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i2_cardinal_case_is_pontifical c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_35ae89ea2322aff8.mp h_pre_1))))
 
-theorem stage8_map_9c1615ace2f0fe1c
+theorem stage8_map_9fd907de086fc805
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_8196eb32b2b2e7e3 : Prop)
     (h_atom_8196eb32b2b2e7e3 : atom_8196eb32b2b2e7e3 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.apostolicLegate c = true))
     (atom_b6fcf420808b0316 : Prop)
@@ -84140,19 +85109,21 @@ theorem stage8_map_9c1615ace2f0fe1c
     (h_atom_cb2d9144639e780d : atom_cb2d9144639e780d ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.penalCase c = true))
     (atom_cccd62f508f77d22 : Prop)
     (h_atom_cccd62f508f77d22 : atom_cccd62f508f77d22 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.romanPontiff))
-    : (((atom_8196eb32b2b2e7e3) ∨ ((atom_b6fcf420808b0316) ∧ (atom_cb2d9144639e780d))) → (atom_cccd62f508f77d22)) := by
-  intro h_pre_0
-  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i3_legates_and_bishops_in_penal_cases_are_pontifical c ((Or.elim h_pre_0 (fun stage8_h_1 => Or.inl (h_atom_8196eb32b2b2e7e3.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_b6fcf420808b0316.mp stage8_h_2.1)) ((h_atom_cb2d9144639e780d.mp stage8_h_2.2))))))))
+    : ((atom_72ecba7e8b647c27) → (((atom_8196eb32b2b2e7e3) ∨ ((atom_b6fcf420808b0316) ∧ (atom_cb2d9144639e780d))) → (atom_cccd62f508f77d22))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i3_legates_and_bishops_in_penal_cases_are_pontifical c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((Or.elim h_pre_1 (fun stage8_h_1 => Or.inl (h_atom_8196eb32b2b2e7e3.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (And.intro ((h_atom_b6fcf420808b0316.mp stage8_h_2.1)) ((h_atom_cb2d9144639e780d.mp stage8_h_2.2))))))))
 
-theorem stage8_map_d1a3942c46b186f0
+theorem stage8_map_f4ec5eb8ead54c8b
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_8d792f43ede87b6f : Prop)
     (h_atom_8d792f43ede87b6f : atom_8d792f43ede87b6f ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.popeCalledCase c = true))
     (atom_cccd62f508f77d22 : Prop)
     (h_atom_cccd62f508f77d22 : atom_cccd62f508f77d22 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.romanPontiff))
-    : ((atom_8d792f43ede87b6f) → (atom_cccd62f508f77d22)) := by
-  intro h_pre_0
-  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i4_papal_avocation_overrides_ordinary_forum c ((h_atom_8d792f43ede87b6f.mp h_pre_0))))
+    : ((atom_72ecba7e8b647c27) → ((atom_8d792f43ede87b6f) → (atom_cccd62f508f77d22))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_cccd62f508f77d22.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p1i4_papal_avocation_overrides_ordinary_forum c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_8d792f43ede87b6f.mp h_pre_1))))
 
 theorem stage8_map_118f38d94aed7718
     (atom_d5d495aac6482dc4 : Prop)
@@ -84170,20 +85141,24 @@ theorem stage8_map_d92193b0758e7df6
   intro h_pre_0
   exact (h_atom_a78d33ce00da3a13.mpr (@CanonLaw.BookVII.ProceduralRules.canon1405_specific_confirmation_requires_prior_mandate mandate ((h_atom_0ab8d9384a68ca21.mp h_pre_0))))
 
-theorem stage8_map_a502540a417f4814
+theorem stage8_map_cb3c9db8fc34f369
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_3e145a4c86b3fc65 : Prop)
     (h_atom_3e145a4c86b3fc65 : atom_3e145a4c86b3fc65 ↔ (CanonLaw.BookVII.Parallel.Agent1.pontiffReserved c = false))
     (atom_e0f41f139b6e8aab : Prop)
     (h_atom_e0f41f139b6e8aab : atom_e0f41f139b6e8aab ↔ (CanonLaw.BookVII.Parallel.Agent1.rotaReserved c = true))
     (atom_9f4cc211ad642be1 : Prop)
     (h_atom_9f4cc211ad642be1 : atom_9f4cc211ad642be1 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.rota))
-    : ((atom_3e145a4c86b3fc65) → ((atom_e0f41f139b6e8aab) → (atom_9f4cc211ad642be1))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3_rota_reservation_yields_rota_when_not_pontifical c ((h_atom_3e145a4c86b3fc65.mp h_pre_0)) ((h_atom_e0f41f139b6e8aab.mp h_pre_1))))
+    : ((atom_72ecba7e8b647c27) → ((atom_3e145a4c86b3fc65) → ((atom_e0f41f139b6e8aab) → (atom_9f4cc211ad642be1)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3_rota_reservation_yields_rota_when_not_pontifical c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_3e145a4c86b3fc65.mp h_pre_1)) ((h_atom_e0f41f139b6e8aab.mp h_pre_2))))
 
-theorem stage8_map_4bd2aa824d19ad97
+theorem stage8_map_2650c67800098e21
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_b6fcf420808b0316 : Prop)
     (h_atom_b6fcf420808b0316 : atom_b6fcf420808b0316 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.bishop c = true))
     (atom_49c97a65d1ff4575 : Prop)
@@ -84194,45 +85169,51 @@ theorem stage8_map_4bd2aa824d19ad97
     (h_atom_3e145a4c86b3fc65 : atom_3e145a4c86b3fc65 ↔ (CanonLaw.BookVII.Parallel.Agent1.pontiffReserved c = false))
     (atom_9f4cc211ad642be1 : Prop)
     (h_atom_9f4cc211ad642be1 : atom_9f4cc211ad642be1 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.rota))
-    : ((atom_b6fcf420808b0316) → ((atom_49c97a65d1ff4575) → ((atom_7370ef8c51634811) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
-  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i1_contentious_bishop_case_routes_to_rota_absent_1419_exception c ((h_atom_b6fcf420808b0316.mp h_pre_0)) ((h_atom_49c97a65d1ff4575.mp h_pre_1)) ((h_atom_7370ef8c51634811.mp h_pre_2)) ((h_atom_3e145a4c86b3fc65.mp h_pre_3))))
+    : ((atom_72ecba7e8b647c27) → ((atom_b6fcf420808b0316) → ((atom_49c97a65d1ff4575) → ((atom_7370ef8c51634811) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1)))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4
+  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i1_contentious_bishop_case_routes_to_rota_absent_1419_exception c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_b6fcf420808b0316.mp h_pre_1)) ((h_atom_49c97a65d1ff4575.mp h_pre_2)) ((h_atom_7370ef8c51634811.mp h_pre_3)) ((h_atom_3e145a4c86b3fc65.mp h_pre_4))))
 
-theorem stage8_map_6efafd7f300ba64d
+theorem stage8_map_6477dd0c15c358c0
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_b09a3b9d07e838b6 : Prop)
     (h_atom_b09a3b9d07e838b6 : atom_b09a3b9d07e838b6 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.monasticSupreme c = true))
     (atom_3e145a4c86b3fc65 : Prop)
     (h_atom_3e145a4c86b3fc65 : atom_3e145a4c86b3fc65 ↔ (CanonLaw.BookVII.Parallel.Agent1.pontiffReserved c = false))
     (atom_9f4cc211ad642be1 : Prop)
     (h_atom_9f4cc211ad642be1 : atom_9f4cc211ad642be1 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.rota))
-    : ((atom_b09a3b9d07e838b6) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i2_monastic_superior_case_routes_to_rota c ((h_atom_b09a3b9d07e838b6.mp h_pre_0)) ((h_atom_3e145a4c86b3fc65.mp h_pre_1))))
+    : ((atom_72ecba7e8b647c27) → ((atom_b09a3b9d07e838b6) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i2_monastic_superior_case_routes_to_rota c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_b09a3b9d07e838b6.mp h_pre_1)) ((h_atom_3e145a4c86b3fc65.mp h_pre_2))))
 
-theorem stage8_map_e617beae49c3d9aa
+theorem stage8_map_2d14599de2939f57
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_4af3a1ee0a65a456 : Prop)
     (h_atom_4af3a1ee0a65a456 : atom_4af3a1ee0a65a456 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.pontificalInstituteSupreme c = true))
     (atom_3e145a4c86b3fc65 : Prop)
     (h_atom_3e145a4c86b3fc65 : atom_3e145a4c86b3fc65 ↔ (CanonLaw.BookVII.Parallel.Agent1.pontiffReserved c = false))
     (atom_9f4cc211ad642be1 : Prop)
     (h_atom_9f4cc211ad642be1 : atom_9f4cc211ad642be1 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.rota))
-    : ((atom_4af3a1ee0a65a456) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i2_pontifical_institute_moderator_case_routes_to_rota c ((h_atom_4af3a1ee0a65a456.mp h_pre_0)) ((h_atom_3e145a4c86b3fc65.mp h_pre_1))))
+    : ((atom_72ecba7e8b647c27) → ((atom_4af3a1ee0a65a456) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i2_pontifical_institute_moderator_case_routes_to_rota c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_4af3a1ee0a65a456.mp h_pre_1)) ((h_atom_3e145a4c86b3fc65.mp h_pre_2))))
 
-theorem stage8_map_2b13f8fa777b4586
+theorem stage8_map_368aae79623fd5d0
     (c : CanonLaw.BookVII.Parallel.Agent1.ReservedCase)
+    (atom_72ecba7e8b647c27 : Prop)
+    (h_atom_72ecba7e8b647c27 : atom_72ecba7e8b647c27 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.caseFallsWithinCanon1401EcclesiasticalDomain c = true))
     (atom_ddc290086bdca5c1 : Prop)
     (h_atom_ddc290086bdca5c1 : atom_ddc290086bdca5c1 ↔ (CanonLaw.BookVII.Parallel.Agent1.ReservedCase.noLowerEcclesiasticalSuperior c = true))
     (atom_3e145a4c86b3fc65 : Prop)
     (h_atom_3e145a4c86b3fc65 : atom_3e145a4c86b3fc65 ↔ (CanonLaw.BookVII.Parallel.Agent1.pontiffReserved c = false))
     (atom_9f4cc211ad642be1 : Prop)
     (h_atom_9f4cc211ad642be1 : atom_9f4cc211ad642be1 ↔ (CanonLaw.BookVII.Parallel.Agent1.reservationForum c = CanonLaw.BookVII.Parallel.Agent1.TribunalForum.rota))
-    : ((atom_ddc290086bdca5c1) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1))) := by
-  intro h_pre_0 h_pre_1
-  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i3_no_lower_superior_case_routes_to_rota c ((h_atom_ddc290086bdca5c1.mp h_pre_0)) ((h_atom_3e145a4c86b3fc65.mp h_pre_1))))
+    : ((atom_72ecba7e8b647c27) → ((atom_ddc290086bdca5c1) → ((atom_3e145a4c86b3fc65) → (atom_9f4cc211ad642be1)))) := by
+  intro h_pre_0 h_pre_1 h_pre_2
+  exact (h_atom_9f4cc211ad642be1.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1405p3i3_no_lower_superior_case_routes_to_rota c ((h_atom_72ecba7e8b647c27.mp h_pre_0)) ((h_atom_ddc290086bdca5c1.mp h_pre_1)) ((h_atom_3e145a4c86b3fc65.mp h_pre_2))))
 
 theorem stage8_map_0de620d655018413
     (atom_ad5de595180510c7 : Prop)
@@ -85513,13 +86494,21 @@ theorem stage8_map_1c684245fb656bcf
   intro h_pre_0
   exact (Or.elim (@CanonLaw.BookVII.Parallel.Agent1.canon1442_supreme_papal_judgment_uses_enumerated_channel c ((h_atom_80fa29e70b3abb66.mp h_pre_0))) (fun stage8_h_1 => Or.inl (h_atom_0f45bdddcbbde33d.mpr stage8_h_1)) (fun stage8_h_2 => Or.inr (Or.elim stage8_h_2 (fun stage8_h_3 => Or.inl (h_atom_0b4228a311afccab.mpr stage8_h_3)) (fun stage8_h_4 => Or.inr (h_atom_b491163dca819599.mpr stage8_h_4)))))
 
-theorem stage8_map_ba15287ff35dc4e4
-    (atom_805e9693e71423e9 : Prop)
-    (h_atom_805e9693e71423e9 : atom_805e9693e71423e9 ↔ (CanonLaw.BookVII.Parallel.Agent1.papalJudgmentChannel
-    CanonLaw.BookVII.Parallel.Agent1.PapalJudicialChannel.OrdinaryApostolicTribunal =
-  true))
-    : (atom_805e9693e71423e9) := by
-  exact (h_atom_805e9693e71423e9.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal))
+theorem stage8_map_ecb658dd6f3231b1
+    (f : CanonLaw.BookVII.Parallel.Agent1.RotaAppealTribunalFacts)
+    (atom_a775a75336f28eae : Prop)
+    (h_atom_a775a75336f28eae : atom_a775a75336f28eae ↔ (CanonLaw.BookVII.Parallel.Agent1.rotaAppealTribunalByCanon1443 f = true))
+    (atom_fb1a67048aca1950 : Prop)
+    (h_atom_fb1a67048aca1950 : atom_fb1a67048aca1950 ↔ (CanonLaw.BookVII.Parallel.Agent1.RotaAppealTribunalFacts.tribunalIsRomanRota f = true))
+    (atom_486aaf899fd9c703 : Prop)
+    (h_atom_486aaf899fd9c703 : atom_486aaf899fd9c703 ↔ (CanonLaw.BookVII.Parallel.Agent1.RotaAppealTribunalFacts.constitutedByRomanPontiff f = true))
+    (atom_19d45635c7235393 : Prop)
+    (h_atom_19d45635c7235393 : atom_19d45635c7235393 ↔ (CanonLaw.BookVII.Parallel.Agent1.RotaAppealTribunalFacts.ordinaryTribunal f = true))
+    (atom_b15e040ff8d08881 : Prop)
+    (h_atom_b15e040ff8d08881 : atom_b15e040ff8d08881 ↔ (CanonLaw.BookVII.Parallel.Agent1.RotaAppealTribunalFacts.establishedToReceiveAppeals f = true))
+    : ((atom_a775a75336f28eae) → ((atom_fb1a67048aca1950) ∧ ((atom_486aaf899fd9c703) ∧ ((atom_19d45635c7235393) ∧ (atom_b15e040ff8d08881))))) := by
+  intro h_pre_0
+  exact (And.intro ((h_atom_fb1a67048aca1950.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal f ((h_atom_a775a75336f28eae.mp h_pre_0))).1)) ((And.intro ((h_atom_486aaf899fd9c703.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal f ((h_atom_a775a75336f28eae.mp h_pre_0))).2.1)) ((And.intro ((h_atom_19d45635c7235393.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal f ((h_atom_a775a75336f28eae.mp h_pre_0))).2.2.1)) ((h_atom_b15e040ff8d08881.mpr (@CanonLaw.BookVII.Parallel.Agent1.canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal f ((h_atom_a775a75336f28eae.mp h_pre_0))).2.2.2)))))))
 
 theorem stage8_map_c0bc2ae88b05dc2b
     (f : CanonLaw.BookVII.Parallel.Agent1.RotaSectionOneFacts)
@@ -87185,6 +88174,30 @@ theorem stage8_map_d2318df646fa384f
     : (atom_39e1c30972c9619c) := by
   exact (h_atom_39e1c30972c9619c.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_admission_requires_citation_absent_exception))
 
+theorem stage8_map_6f93e69a43d96a27
+    (atom_daa383775267ff7f : Prop)
+    (h_atom_daa383775267ff7f : atom_daa383775267ff7f ↔ (CanonLaw.BookVII.ProceduralRules.citationResponseMethodSelected false true = true))
+    : (atom_daa383775267ff7f) := by
+  exact (h_atom_daa383775267ff7f.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_appearance_to_settle_doubts_is_a_selected_response_route))
+
+theorem stage8_map_196fd1b4043b4ce6
+    (atom_16c224d770401986 : Prop)
+    (h_atom_16c224d770401986 : atom_16c224d770401986 ↔ (CanonLaw.BookVII.ProceduralRules.furtherAppearanceDecreePermitted true false = false))
+    : (atom_16c224d770401986) := by
+  exact (h_atom_16c224d770401986.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_new_appearance_decree_is_not_permitted_without_necessity))
+
+theorem stage8_map_be666acb178f7e74
+    (atom_56ebc4a0d2c1e0db : Prop)
+    (h_atom_56ebc4a0d2c1e0db : atom_56ebc4a0d2c1e0db ↔ (CanonLaw.BookVII.ProceduralRules.furtherAppearanceDecreePermitted true true = true))
+    : (atom_56ebc4a0d2c1e0db) := by
+  exact (h_atom_56ebc4a0d2c1e0db.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_new_appearance_decree_is_permitted_after_written_replies_when_necessary))
+
+theorem stage8_map_cd4684b17e794dcc
+    (atom_514d59e18139816d : Prop)
+    (h_atom_514d59e18139816d : atom_514d59e18139816d ↔ (CanonLaw.BookVII.ProceduralRules.citationResponseMethodSelected true false = true))
+    : (atom_514d59e18139816d) := by
+  exact (h_atom_514d59e18139816d.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_written_response_is_a_selected_response_route))
+
 theorem stage8_map_5832e7ef52103767
     (atom_8b2a88a9add72b8f : Prop)
     (h_atom_8b2a88a9add72b8f : atom_8b2a88a9add72b8f ↔ (CanonLaw.BookVII.ProceduralRules.citationDecreeInTime true 20 = true))
@@ -87196,6 +88209,16 @@ theorem stage8_map_91033f2a5ea500a4
     (h_atom_77671e0c82248935 : atom_77671e0c82248935 ↔ (CanonLaw.BookVII.ProceduralRules.citationDecreeInTime true 21 = false))
     : (atom_77671e0c82248935) := by
   exact (h_atom_77671e0c82248935.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_twenty_first_day_citation_exceeds_period))
+
+theorem stage8_map_8d4fb1431ec95764
+    (actuaryRecordsAppearance : Bool)
+    (atom_0bbc25a07b189ecc : Prop)
+    (h_atom_0bbc25a07b189ecc : atom_0bbc25a07b189ecc ↔ (CanonLaw.BookVII.ProceduralRules.appearanceRecordDuty true actuaryRecordsAppearance = true))
+    (atom_4eb6a432cf3fe898 : Prop)
+    (h_atom_4eb6a432cf3fe898 : atom_4eb6a432cf3fe898 ↔ (actuaryRecordsAppearance = true))
+    : ((atom_0bbc25a07b189ecc) → (atom_4eb6a432cf3fe898)) := by
+  intro h_pre_0
+  exact (h_atom_4eb6a432cf3fe898.mpr (@CanonLaw.BookVII.ProceduralRules.canon1507_appearance_requires_actuary_record actuaryRecordsAppearance ((h_atom_0bbc25a07b189ecc.mp h_pre_0))))
 
 theorem stage8_map_0eaa335a948eae67
     (atom_257c7a5383ad8a09 : Prop)
@@ -88541,10 +89564,14 @@ theorem stage8_map_8240d4dccf8855a0
     : (((nat_term_e8634889c446e40c : Int) = ((expense : Int) + (profit : Int)))) := by
   exact ((stage8_numeric_bridge_8240d4dccf88_ce9416fa1f08a1ed expense profit nat_term_e8634889c446e40c h_nat_term_e8634889c446e40c).mp ((@CanonLaw.BookVII.Parallel.Agent2.canon1571_witness_reimbursement_includes_expense_and_lost_profit expense profit)))
 
-theorem stage8_map_554d79b07c63f507
+theorem stage8_map_b3c5e19d86eb2dc5
     (f : CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts)
     (atom_e15f5b68bb6be522 : Prop)
     (h_atom_e15f5b68bb6be522 : atom_e15f5b68bb6be522 ↔ (CanonLaw.BookVII.Parallel.Agent2.witnessCredibilityReviewComplete f))
+    (atom_88c3edb0fd47c9d4 : Prop)
+    (h_atom_88c3edb0fd47c9d4 : atom_88c3edb0fd47c9d4 ↔ (CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts.testimonialLettersNeeded f = true))
+    (atom_8fa7abf08c57538e : Prop)
+    (h_atom_8fa7abf08c57538e : atom_8fa7abf08c57538e ↔ (CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts.testimonialLettersObtained f = true))
     (atom_92c1db037d377333 : Prop)
     (h_atom_92c1db037d377333 : atom_92c1db037d377333 ↔ (CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts.testimonyCoherent f = true))
     (atom_25e1b17944bce9a3 : Prop)
@@ -88553,14 +89580,18 @@ theorem stage8_map_554d79b07c63f507
     (h_atom_30a73236310a8276 : atom_30a73236310a8276 ↔ (CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts.honorAndConditionSuitable f = true))
     (atom_1cd4233085ead175 : Prop)
     (h_atom_1cd4233085ead175 : atom_1cd4233085ead175 ↔ (CanonLaw.BookVII.Parallel.Agent2.CredibilityReviewFacts.relatedToParties f = true))
-    : ((atom_e15f5b68bb6be522) → ((atom_92c1db037d377333) ∧ ((atom_25e1b17944bce9a3) ∧ ((atom_30a73236310a8276) ∧ (atom_1cd4233085ead175))))) := by
+    : ((atom_e15f5b68bb6be522) → (((atom_88c3edb0fd47c9d4) → (atom_8fa7abf08c57538e)) ∧ ((atom_92c1db037d377333) ∧ ((atom_25e1b17944bce9a3) ∧ ((atom_30a73236310a8276) ∧ (atom_1cd4233085ead175)))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_92c1db037d377333.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).1)) ((And.intro ((h_atom_25e1b17944bce9a3.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.1)) ((And.intro ((h_atom_30a73236310a8276.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.2.1)) ((h_atom_1cd4233085ead175.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.2.2)))))))
+  exact (And.intro ((fun stage8_h_1 => (h_atom_8fa7abf08c57538e.mpr ((@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).1 (h_atom_88c3edb0fd47c9d4.mp stage8_h_1))))) ((And.intro ((h_atom_92c1db037d377333.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.1)) ((And.intro ((h_atom_25e1b17944bce9a3.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_30a73236310a8276.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.2.2.1)) ((h_atom_1cd4233085ead175.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation f ((h_atom_e15f5b68bb6be522.mp h_pre_0))).2.2.2.2)))))))))
 
-theorem stage8_map_82176877a70a3624
+theorem stage8_map_0a8c3c9f493ed2d8
     (f : CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors)
     (atom_7408681a13a84607 : Prop)
     (h_atom_7408681a13a84607 : atom_7408681a13a84607 ↔ (CanonLaw.BookVII.ProceduralRules.credibilityAssessmentComplete f = true))
+    (atom_8c58000154bdee72 : Prop)
+    (h_atom_8c58000154bdee72 : atom_8c58000154bdee72 ↔ (CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors.testimonialLettersNeeded f = true))
+    (atom_ccf93e86c4712a71 : Prop)
+    (h_atom_ccf93e86c4712a71 : atom_ccf93e86c4712a71 ↔ (CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors.testimonialLettersObtained f = true))
     (atom_75aa434118425a27 : Prop)
     (h_atom_75aa434118425a27 : atom_75aa434118425a27 ↔ (CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors.characterConsidered f = true))
     (atom_bc38b2ba5e7ff024 : Prop)
@@ -88569,9 +89600,9 @@ theorem stage8_map_82176877a70a3624
     (h_atom_d6c9ea292f4eca6b : atom_d6c9ea292f4eca6b ↔ (CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors.consistencyConsidered f = true))
     (atom_378a116c95ab4c41 : Prop)
     (h_atom_378a116c95ab4c41 : atom_378a116c95ab4c41 ↔ (CanonLaw.BookVII.ProceduralRules.WitnessCredibilityFactors.corroborationConsidered f = true))
-    : ((atom_7408681a13a84607) → ((atom_75aa434118425a27) ∧ ((atom_bc38b2ba5e7ff024) ∧ ((atom_d6c9ea292f4eca6b) ∧ (atom_378a116c95ab4c41))))) := by
+    : ((atom_7408681a13a84607) → (((atom_8c58000154bdee72) → (atom_ccf93e86c4712a71)) ∧ ((atom_75aa434118425a27) ∧ ((atom_bc38b2ba5e7ff024) ∧ ((atom_d6c9ea292f4eca6b) ∧ (atom_378a116c95ab4c41)))))) := by
   intro h_pre_0
-  exact (And.intro ((h_atom_75aa434118425a27.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).1)) ((And.intro ((h_atom_bc38b2ba5e7ff024.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.1)) ((And.intro ((h_atom_d6c9ea292f4eca6b.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.2.1)) ((h_atom_378a116c95ab4c41.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.2.2)))))))
+  exact (And.intro ((fun stage8_h_1 => (h_atom_ccf93e86c4712a71.mpr ((@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).1 (h_atom_8c58000154bdee72.mp stage8_h_1))))) ((And.intro ((h_atom_75aa434118425a27.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.1)) ((And.intro ((h_atom_bc38b2ba5e7ff024.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_d6c9ea292f4eca6b.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.2.2.1)) ((h_atom_378a116c95ab4c41.mpr (@CanonLaw.BookVII.ProceduralRules.canon1572_complete_credibility_review_checks_all_factors f ((h_atom_7408681a13a84607.mp h_pre_0))).2.2.2.2)))))))))
 
 theorem stage8_map_a2784d136d464387
     (r : CanonLaw.BookVII.Parallel.Agent1Supplement.CorroborationReview)
@@ -88775,12 +89806,23 @@ theorem stage8_map_2faad612156ef3b1
     : (atom_6c2fd17639b79f1a) := by
   exact (h_atom_6c2fd17639b79f1a.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1583_completed_recognition_is_recorded))
 
-theorem stage8_map_62f9564b4a44f2cb
-    (kind : CanonLaw.BookVII.Parallel.Agent2.PresumptionKind)
-    (atom_cb3f97a8ca8f99ae : Prop)
-    (h_atom_cb3f97a8ca8f99ae : atom_cb3f97a8ca8f99ae ↔ (CanonLaw.BookVII.Parallel.Agent2.presumptionKind kind = true))
-    : (atom_cb3f97a8ca8f99ae) := by
-  exact (h_atom_cb3f97a8ca8f99ae.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1584_presumption_distinguishes_law_from_judicial_inference kind))
+theorem stage8_map_5acd7916e714e535
+    (f : CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts)
+    (atom_c433885d1cebdfa3 : Prop)
+    (h_atom_c433885d1cebdfa3 : atom_c433885d1cebdfa3 ↔ (CanonLaw.BookVII.Parallel.Agent2.presumptionKind f = true))
+    (atom_3b28c58e14003acc : Prop)
+    (h_atom_3b28c58e14003acc : atom_3b28c58e14003acc ↔ (CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts.subjectMatterUncertain f = true))
+    (atom_cff2045f74bc4d3d : Prop)
+    (h_atom_cff2045f74bc4d3d : atom_cff2045f74bc4d3d ↔ (CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts.conjectureProbable f = true))
+    (atom_1713d2ae8abcdc42 : Prop)
+    (h_atom_1713d2ae8abcdc42 : atom_1713d2ae8abcdc42 ↔ (match CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts.kind f with
+| CanonLaw.BookVII.Parallel.Agent2.PresumptionKind.legal =>
+  CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts.establishedByLaw f = true
+| CanonLaw.BookVII.Parallel.Agent2.PresumptionKind.judicial =>
+  CanonLaw.BookVII.Parallel.Agent2.PresumptionFacts.conjecturedByJudge f = true))
+    : ((atom_c433885d1cebdfa3) → ((atom_3b28c58e14003acc) ∧ ((atom_cff2045f74bc4d3d) ∧ (atom_1713d2ae8abcdc42)))) := by
+  intro h_pre_0
+  exact (And.intro ((h_atom_3b28c58e14003acc.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1584_presumption_distinguishes_law_from_judicial_inference f ((h_atom_c433885d1cebdfa3.mp h_pre_0))).1)) ((And.intro ((h_atom_cff2045f74bc4d3d.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1584_presumption_distinguishes_law_from_judicial_inference f ((h_atom_c433885d1cebdfa3.mp h_pre_0))).2.1)) ((h_atom_1713d2ae8abcdc42.mpr (@CanonLaw.BookVII.Parallel.Agent2.canon1584_presumption_distinguishes_law_from_judicial_inference f ((h_atom_c433885d1cebdfa3.mp h_pre_0))).2.2)))))
 
 theorem stage8_map_d2cb151931de71b5
     (atom_aa48721f54cf380f : Prop)
@@ -90330,30 +91372,39 @@ theorem stage8_map_59a2592cbc9233f2
     : (atom_dbd83cfd54816950) := by
   exact (h_atom_dbd83cfd54816950.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p2_severable_separate_obligation_does_not_trigger_extension))
 
-theorem stage8_numeric_bridge_b723abbd6657_4523c96d4f4be886
-    (daysFromPrincipalNotice : Nat)
-    : ((daysFromPrincipalNotice ≤ 15)) ↔ (((daysFromPrincipalNotice : Int) ≤ 15)) := by
-  constructor <;> intro h <;> exact_mod_cast h
+theorem stage8_map_681c4ac9448d8c24
+    (atom_8d1e4bc2d826584b : Prop)
+    (h_atom_8d1e4bc2d826584b : atom_8d1e4bc2d826584b ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays
+    (have __src := CanonLaw.BookVII.Parallel.Agent3.incidentalAppealAtFifteenDays;
+    CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.mk
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.principalAppealFiledByOneParty __src)
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.incidentalAppealFiledByOpposingParty __src)
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.differentSentenceHead __src) true
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.daysFromPrincipalNotice __src)) =
+  true))
+    : (atom_8d1e4bc2d826584b) := by
+  exact (h_atom_8d1e4bc2d826584b.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_expired_ordinary_time_does_not_defeat_timely_incidental_appeal))
 
-theorem stage8_map_b723abbd6657dce9
-    (daysFromPrincipalNotice : Nat)
-    (atom_af981462b7ab6c36 : Prop)
-    (h_atom_af981462b7ab6c36 : atom_af981462b7ab6c36 ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays daysFromPrincipalNotice = true))
-    : ((atom_af981462b7ab6c36) → (((daysFromPrincipalNotice : Int) ≤ 15))) := by
-  intro h_pre_0
-  exact ((stage8_numeric_bridge_b723abbd6657_4523c96d4f4be886 daysFromPrincipalNotice).mp ((@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_expired_ordinary_time_does_not_defeat_timely_incidental_appeal daysFromPrincipalNotice ((h_atom_af981462b7ab6c36.mp h_pre_0)))))
+theorem stage8_map_100dc870bcbd4e9c
+    (atom_319ce375c1d65b89 : Prop)
+    (h_atom_319ce375c1d65b89 : atom_319ce375c1d65b89 ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays
+    CanonLaw.BookVII.Parallel.Agent3.incidentalAppealAtFifteenDays =
+  true))
+    : (atom_319ce375c1d65b89) := by
+  exact (h_atom_319ce375c1d65b89.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_incidental_appeal_accepted_at_fifteenth_day))
 
-theorem stage8_map_6a31d61a2e45f7c5
-    (atom_d558d97cd7845963 : Prop)
-    (h_atom_d558d97cd7845963 : atom_d558d97cd7845963 ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays 15 = true))
-    : (atom_d558d97cd7845963) := by
-  exact (h_atom_d558d97cd7845963.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_incidental_appeal_accepted_at_fifteenth_day))
-
-theorem stage8_map_9cd29d432acc4f5f
-    (atom_08ac6ecbec98f183 : Prop)
-    (h_atom_08ac6ecbec98f183 : atom_08ac6ecbec98f183 ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays 16 = false))
-    : (atom_08ac6ecbec98f183) := by
-  exact (h_atom_08ac6ecbec98f183.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_incidental_appeal_rejected_after_fifteen_day_limit))
+theorem stage8_map_e093e53295f7e74c
+    (atom_1d8100396e97fa19 : Prop)
+    (h_atom_1d8100396e97fa19 : atom_1d8100396e97fa19 ↔ (CanonLaw.BookVII.Parallel.Agent3.incidentalAppealWithinFifteenDays
+    (have __src := CanonLaw.BookVII.Parallel.Agent3.incidentalAppealAtFifteenDays;
+    CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.mk
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.principalAppealFiledByOneParty __src)
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.incidentalAppealFiledByOpposingParty __src)
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.differentSentenceHead __src)
+      (CanonLaw.BookVII.Parallel.Agent3.IncidentalAppealFacts.ordinaryAppealPeriodExpired __src) 16) =
+  false))
+    : (atom_1d8100396e97fa19) := by
+  exact (h_atom_1d8100396e97fa19.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1637p3_incidental_appeal_rejected_after_fifteen_day_limit))
 
 theorem stage8_map_17c2eab5882f90a3
     (atom_1584ff5a9d89e842 : Prop)
@@ -91238,7 +92289,7 @@ theorem stage8_map_9f0103489ec7eaa5
     : (atom_301567bffdb77cee) := by
   exact (h_atom_301567bffdb77cee.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1658p2_no_supporting_document_creates_no_attachment_duty))
 
-theorem stage8_numeric_bridge_392b6c2fc62b_dd97ff7b8cddefb0
+theorem stage8_numeric_bridge_ab9909b8139f_dd97ff7b8cddefb0
     (d : CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines)
     (nat_term_335608ca7701a718 : Nat)
     (h_nat_term_335608ca7701a718 : nat_term_335608ca7701a718 = (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.orderWithinDays d))
@@ -91249,7 +92300,7 @@ theorem stage8_numeric_bridge_392b6c2fc62b_dd97ff7b8cddefb0
   subst nat_term_f2111d421f50b288
   constructor <;> intro h <;> exact_mod_cast h
 
-theorem stage8_numeric_bridge_392b6c2fc62b_3127fe4386de0e14
+theorem stage8_numeric_bridge_ab9909b8139f_3127fe4386de0e14
     (d : CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines)
     (nat_term_335608ca7701a718 : Nat)
     (h_nat_term_335608ca7701a718 : nat_term_335608ca7701a718 = (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.orderWithinDays d))
@@ -91260,7 +92311,7 @@ theorem stage8_numeric_bridge_392b6c2fc62b_3127fe4386de0e14
   subst nat_term_f2111d421f50b288
   constructor <;> intro h <;> exact_mod_cast h
 
-theorem stage8_map_392b6c2fc62bcbee
+theorem stage8_map_ab9909b8139f59ad
     (d : CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines)
     (nat_term_335608ca7701a718 : Nat)
     (h_nat_term_335608ca7701a718 : nat_term_335608ca7701a718 = (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.orderWithinDays d))
@@ -91268,17 +92319,23 @@ theorem stage8_map_392b6c2fc62bcbee
     (h_nat_term_f2111d421f50b288 : nat_term_f2111d421f50b288 = (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.responseWithinDays d))
     (atom_df911c91efbae14f : Prop)
     (h_atom_df911c91efbae14f : atom_df911c91efbae14f ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.oralCitationDeadlinesValid d = true))
-    : ((atom_df911c91efbae14f) → ((((nat_term_335608ca7701a718 : Int) ≤ 3)) ∧ (((nat_term_f2111d421f50b288 : Int) ≤ 15)))) := by
+    (atom_349cc50b15ff595e : Prop)
+    (h_atom_349cc50b15ff595e : atom_349cc50b15ff595e ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.judgeOrdersCopyOfPetitionNotifiedToRespondent d = true))
+    (atom_a2fcc4bbd47e1e3a : Prop)
+    (h_atom_a2fcc4bbd47e1e3a : atom_a2fcc4bbd47e1e3a ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.responseOpportunityAllowsWrittenResponse d = true))
+    (atom_82ade802528350f0 : Prop)
+    (h_atom_82ade802528350f0 : atom_82ade802528350f0 ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.responseOpportunityIsToTribunalChancery d = true))
+    : ((atom_df911c91efbae14f) → ((((nat_term_335608ca7701a718 : Int) ≤ 3)) ∧ ((((nat_term_f2111d421f50b288 : Int) ≤ 15)) ∧ ((atom_349cc50b15ff595e) ∧ ((atom_a2fcc4bbd47e1e3a) ∧ (atom_82ade802528350f0)))))) := by
   intro h_pre_0
-  exact (And.intro (((stage8_numeric_bridge_392b6c2fc62b_dd97ff7b8cddefb0 d nat_term_335608ca7701a718 h_nat_term_335608ca7701a718 nat_term_f2111d421f50b288 h_nat_term_f2111d421f50b288).mp ((@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).1))) (((stage8_numeric_bridge_392b6c2fc62b_3127fe4386de0e14 d nat_term_335608ca7701a718 h_nat_term_335608ca7701a718 nat_term_f2111d421f50b288 h_nat_term_f2111d421f50b288).mp ((@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).2))))
+  exact (And.intro (((stage8_numeric_bridge_ab9909b8139f_dd97ff7b8cddefb0 d nat_term_335608ca7701a718 h_nat_term_335608ca7701a718 nat_term_f2111d421f50b288 h_nat_term_f2111d421f50b288).mp ((@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).1))) ((And.intro (((stage8_numeric_bridge_ab9909b8139f_3127fe4386de0e14 d nat_term_335608ca7701a718 h_nat_term_335608ca7701a718 nat_term_f2111d421f50b288 h_nat_term_f2111d421f50b288).mp ((@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).2.1))) ((And.intro ((h_atom_349cc50b15ff595e.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).2.2.1)) ((And.intro ((h_atom_a2fcc4bbd47e1e3a.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).2.2.2.1)) ((h_atom_82ade802528350f0.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits d ((h_atom_df911c91efbae14f.mp h_pre_0))).2.2.2.2)))))))))
 
-theorem stage8_map_1a8dfc3d822a9f93
-    (atom_8ae1d3c4b88d8edf : Prop)
-    (h_atom_8ae1d3c4b88d8edf : atom_8ae1d3c4b88d8edf ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.oralCitationDeadlinesValid
-    (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.mk true true 4 15) =
+theorem stage8_map_016c4457ac2a0d60
+    (atom_dce8f41983bf6b0f : Prop)
+    (h_atom_dce8f41983bf6b0f : atom_dce8f41983bf6b0f ↔ (CanonLaw.BookVII.Parallel.Agent2Supplement.oralCitationDeadlinesValid
+    (CanonLaw.BookVII.Parallel.Agent2Supplement.OralCitationDeadlines.mk true true 4 15 true true true) =
   false))
-    : (atom_8ae1d3c4b88d8edf) := by
-  exact (h_atom_8ae1d3c4b88d8edf.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_order_on_fourth_day_misses_deadline))
+    : (atom_dce8f41983bf6b0f) := by
+  exact (h_atom_dce8f41983bf6b0f.mpr (@CanonLaw.BookVII.Parallel.Agent2Supplement.canon1659p1_order_on_fourth_day_misses_deadline))
 
 theorem stage8_map_3846addf52786078
     (atom_fe97e11ed2b184bd : Prop)
@@ -92453,31 +93510,45 @@ theorem stage8_map_ebf8175df8f76ede
     : (atom_b941039ad0605124) := by
   exact (h_atom_b941039ad0605124.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p1_sentence_prohibition_blocks_new_marriage ordinaryProhibition))
 
-theorem stage8_map_13834bfbd31f113e
+theorem stage8_map_18bdba2b2700cdfe
     (f : CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts)
     (atom_093ec46b7942ace1 : Prop)
     (h_atom_093ec46b7942ace1 : atom_093ec46b7942ace1 ↔ (CanonLaw.BookVII.Parallel.Agent3.executableNullityNotificationCompliant f = true))
+    (atom_e7fe49501e3300d4 : Prop)
+    (h_atom_e7fe49501e3300d4 : atom_e7fe49501e3300d4 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.sentenceExecutable f = true))
     (atom_e23ecabb69f4755e : Prop)
     (h_atom_e23ecabb69f4755e : atom_e23ecabb69f4755e ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.vicarNotifiedLocalOrdinary f = true))
-    (atom_d38128a3cd0ed113 : Prop)
-    (h_atom_d38128a3cd0ed113 : atom_d38128a3cd0ed113 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.ordinaryCausedMarriageRegisterAnnotation f = true))
-    (atom_3ac3dfdeadac8632 : Prop)
-    (h_atom_3ac3dfdeadac8632 : atom_3ac3dfdeadac8632 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.ordinaryCausedBaptismRegisterAnnotation f = true))
-    (atom_2990fdcbadb5cde1 : Prop)
-    (h_atom_2990fdcbadb5cde1 : atom_2990fdcbadb5cde1 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.nullityAndAnyProhibitionsRecorded f = true))
-    : ((atom_093ec46b7942ace1) → ((atom_e23ecabb69f4755e) ∧ ((atom_d38128a3cd0ed113) ∧ ((atom_3ac3dfdeadac8632) ∧ (atom_2990fdcbadb5cde1))))) := by
-  intro h_pre_0
-  exact (And.intro ((h_atom_e23ecabb69f4755e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0))).1)) ((And.intro ((h_atom_d38128a3cd0ed113.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0))).2.1)) ((And.intro ((h_atom_3ac3dfdeadac8632.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0))).2.2.1)) ((h_atom_2990fdcbadb5cde1.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0))).2.2.2)))))))
+    (atom_8f077defe3055622 : Prop)
+    (h_atom_8f077defe3055622 : atom_8f077defe3055622 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.vicarNotifiedImmediatelyAfterExecution f = true))
+    (atom_3007103100dc257c : Prop)
+    (h_atom_3007103100dc257c : atom_3007103100dc257c ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.marriageRegisterAnnotationMade f = true))
+    (atom_0f16ea281fa79a3e : Prop)
+    (h_atom_0f16ea281fa79a3e : atom_0f16ea281fa79a3e ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.marriageRegisterAnnotationPromptlyMade f = true))
+    (atom_26089004c150442f : Prop)
+    (h_atom_26089004c150442f : atom_26089004c150442f ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.marriageRegisterNotesNullityAndAnyProhibitions f =
+  true))
+    (atom_7f2b44171ef48b7e : Prop)
+    (h_atom_7f2b44171ef48b7e : atom_7f2b44171ef48b7e ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.baptismRegisterAnnotationMade f = true))
+    (atom_b8c924a3bd02bc9e : Prop)
+    (h_atom_b8c924a3bd02bc9e : atom_b8c924a3bd02bc9e ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.baptismRegisterAnnotationPromptlyMade f = true))
+    (atom_55197dc9558455e5 : Prop)
+    (h_atom_55197dc9558455e5 : atom_55197dc9558455e5 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.baptismRegisterNotesNullityAndAnyProhibitions f =
+  true))
+    : ((atom_093ec46b7942ace1) → ((atom_e7fe49501e3300d4) → ((atom_e23ecabb69f4755e) ∧ ((atom_8f077defe3055622) ∧ ((atom_3007103100dc257c) ∧ ((atom_0f16ea281fa79a3e) ∧ ((atom_26089004c150442f) ∧ ((atom_7f2b44171ef48b7e) ∧ ((atom_b8c924a3bd02bc9e) ∧ (atom_55197dc9558455e5)))))))))) := by
+  intro h_pre_0 h_pre_1
+  exact (And.intro ((h_atom_e23ecabb69f4755e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).1)) ((And.intro ((h_atom_8f077defe3055622.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.1)) ((And.intro ((h_atom_3007103100dc257c.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.1)) ((And.intro ((h_atom_0f16ea281fa79a3e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.2.1)) ((And.intro ((h_atom_26089004c150442f.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.2.2.1)) ((And.intro ((h_atom_7f2b44171ef48b7e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.2.2.2.1)) ((And.intro ((h_atom_b8c924a3bd02bc9e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.2.2.2.2.1)) ((h_atom_55197dc9558455e5.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations f ((h_atom_093ec46b7942ace1.mp h_pre_0)) ((h_atom_e7fe49501e3300d4.mp h_pre_1))).2.2.2.2.2.2.2)))))))))))))))
 
-theorem stage8_map_866536e77db7cfcf
+theorem stage8_map_61dca7490a3f955c
     (f : CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts)
-    (atom_f40578912f79445a : Prop)
-    (h_atom_f40578912f79445a : atom_f40578912f79445a ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.ordinaryCausedBaptismRegisterAnnotation f = false))
+    (atom_e7fe49501e3300d4 : Prop)
+    (h_atom_e7fe49501e3300d4 : atom_e7fe49501e3300d4 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.sentenceExecutable f = true))
+    (atom_890d289cf7dc7154 : Prop)
+    (h_atom_890d289cf7dc7154 : atom_890d289cf7dc7154 ↔ (CanonLaw.BookVII.Parallel.Agent3.ExecutableNullityNotificationFacts.baptismRegisterAnnotationMade f = false))
     (atom_c2d45990ad91154e : Prop)
     (h_atom_c2d45990ad91154e : atom_c2d45990ad91154e ↔ (CanonLaw.BookVII.Parallel.Agent3.executableNullityNotificationCompliant f = false))
-    : ((atom_f40578912f79445a) → (atom_c2d45990ad91154e)) := by
-  intro h_pre_0
-  exact (h_atom_c2d45990ad91154e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_missing_baptismal_annotation_is_noncompliant f ((h_atom_f40578912f79445a.mp h_pre_0))))
+    : ((atom_e7fe49501e3300d4) → ((atom_890d289cf7dc7154) → (atom_c2d45990ad91154e))) := by
+  intro h_pre_0 h_pre_1
+  exact (h_atom_c2d45990ad91154e.mpr (@CanonLaw.BookVII.Parallel.Agent3.canon1682p2_missing_baptismal_annotation_is_noncompliant f ((h_atom_e7fe49501e3300d4.mp h_pre_0)) ((h_atom_890d289cf7dc7154.mp h_pre_1))))
 
 theorem stage8_map_5ff8fc5cf296cb4a
     (f : CanonLaw.BookVII.Parallel.Agent3.BriefNullityEligibilityFacts)
@@ -94979,21 +96050,21 @@ theorem stage8_map_5f2420b8242fe3b7
     : ((atom_7bafeba856334c9c) ∧ ((atom_8fbbad9709238012) ∧ (atom_3f24f2e5b4c3c608))) := by
   exact (And.intro ((h_atom_7bafeba856334c9c.mpr (@canon1739_conditional_remedies_require_expediency competent caseWarrants).1)) ((And.intro ((h_atom_8fbbad9709238012.mpr (@canon1739_conditional_remedies_require_expediency competent caseWarrants).2.1)) ((h_atom_3f24f2e5b4c3c608.mpr (@canon1739_conditional_remedies_require_expediency competent caseWarrants).2.2)))))
 
-theorem stage8_map_e2d88164ec16b7fd
+theorem stage8_map_980d8254e15e2743
     (competent : Bool)
     (caseWarrants : Bool)
     (moreExpedient : Bool)
     (remedy : Canon1739Remedy)
-    (atom_5d2a95d276751569 : Prop)
-    (h_atom_5d2a95d276751569 : atom_5d2a95d276751569 ↔ (canon1739RemedyWithinAuthority competent caseWarrants moreExpedient remedy =
+    (atom_ee2b8da6b403bcbd : Prop)
+    (h_atom_ee2b8da6b403bcbd : atom_ee2b8da6b403bcbd ↔ (canon1739RemedyWithinAuthority competent caseWarrants moreExpedient remedy =
   (competent && caseWarrants &&
     match remedy with
     | Canon1739Remedy.amend => moreExpedient
     | Canon1739Remedy.substitute => moreExpedient
     | Canon1739Remedy.obrogate => moreExpedient
     | x => true)))
-    : (atom_5d2a95d276751569) := by
-  exact (h_atom_5d2a95d276751569.mpr (@canon1739_each_remedy_is_represented competent caseWarrants moreExpedient remedy))
+    : (atom_ee2b8da6b403bcbd) := by
+  exact (h_atom_ee2b8da6b403bcbd.mpr (@canon1739_each_remedy_is_represented competent caseWarrants moreExpedient remedy))
 
 theorem stage8_map_543e8ac297e919c8
     (remedy : Canon1739Remedy)

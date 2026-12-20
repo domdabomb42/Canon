@@ -14,6 +14,124 @@
     "CanonLaw/BookVII/ProceduralRules.lean",
     "CanonLaw/BookVII/SentenceProcedure.lean"
   ],
-  "unique_theorem_declarations": 1061,
-  "unresolved_links": []
+  "unique_theorem_declarations": 1066,
+  "unresolved_links": [
+    {
+      "canon": 1405,
+      "clause": "p1i1",
+      "declaration": "ReservedCase",
+      "modules": [
+        "CanonLaw/BookVII/Parallel/Agent1.lean"
+      ],
+      "stable_id": "CIC:1405:p1i1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1405,
+      "clause": "p1i1",
+      "declaration": "reservationForum",
+      "modules": [
+        "CanonLaw/BookVII/Parallel/Agent1.lean"
+      ],
+      "stable_id": "CIC:1405:p1i1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1405,
+      "clause": "p1i2",
+      "declaration": "ReservedCase",
+      "modules": [
+        "CanonLaw/BookVII/Parallel/Agent1.lean"
+      ],
+      "stable_id": "CIC:1405:p1i2@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1405,
+      "clause": "p1i2",
+      "declaration": "reservationForum",
+      "modules": [
+        "CanonLaw/BookVII/Parallel/Agent1.lean"
+      ],
+      "stable_id": "CIC:1405:p1i2@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1507,
+      "clause": "p1",
+      "declaration": "citationResponseMethodSelected",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1507:p1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1507,
+      "clause": "p1",
+      "declaration": "furtherAppearanceDecreePermitted",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1507:p1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1507,
+      "clause": "p3",
+      "declaration": "appearanceRecordDuty",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1507:p3@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini1",
+      "declaration": "WitnessCredibilityFactors",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini1",
+      "declaration": "credibilityAssessmentComplete",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini1@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini2",
+      "declaration": "WitnessCredibilityFactors",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini2@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini2",
+      "declaration": "credibilityAssessmentComplete",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini2@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini3",
+      "declaration": "WitnessCredibilityFactors",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini3@archive-7eb4bdf06c28"
+    },
+    {
+      "canon": 1572,
+      "clause": "maini3",
+      "declaration": "credibilityAssessmentComplete",
+      "modules": [
+        "CanonLaw/BookVII/ProceduralRules.lean"
+      ],
+      "stable_id": "CIC:1572:maini3@archive-7eb4bdf06c28"
+    }
+  ]
 }

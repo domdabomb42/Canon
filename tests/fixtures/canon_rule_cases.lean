@@ -13123,8 +13123,24 @@ example : CanonLaw.BookIII.Canon782.supremeMissionDirection true = true := by de
 example : CanonLaw.BookIII.Canon782.bishopMissionPromotionDuty false = false := by decide
 example : CanonLaw.BookIII.Canon782.bishopMissionPromotionDuty true = true := by decide
 -- Canon 783, specialMissionaryDuty: explicit positive/negative and boundary cases.
-example : CanonLaw.BookIII.Canon783.specialMissionaryDuty false = false := by decide
-example : CanonLaw.BookIII.Canon783.specialMissionaryDuty true = true := by decide
+example : CanonLaw.BookIII.Canon783.specialMissionaryDuty {
+    consecratedInstituteMember := false
+    dedicatedToChurchServiceByConsecration := false
+    missionaryActionUndertaken := false
+    actionFollowsInstituteSpecificManner := false
+  } = true := by decide
+example : CanonLaw.BookIII.Canon783.specialMissionaryDuty {
+    consecratedInstituteMember := true
+    dedicatedToChurchServiceByConsecration := true
+    missionaryActionUndertaken := true
+    actionFollowsInstituteSpecificManner := true
+  } = true := by decide
+example : CanonLaw.BookIII.Canon783.specialMissionaryDuty {
+    consecratedInstituteMember := true
+    dedicatedToChurchServiceByConsecration := true
+    missionaryActionUndertaken := true
+    actionFollowsInstituteSpecificManner := false
+  } = false := by decide
 -- Canon 784, missionaryDesignationGate: explicit positive/negative and boundary cases.
 example : CanonLaw.BookIII.Canon784.missionaryDesignationGate false = false := by decide
 example : CanonLaw.BookIII.Canon784.missionaryDesignationGate true = true := by decide
@@ -23106,8 +23122,9 @@ example : CanonLaw.BookVII.Canon1507.citationDecreeDuty false true = false := by
 example : CanonLaw.BookVII.Canon1507.citationDecreeDuty true false = true := by decide
 example : CanonLaw.BookVII.Canon1507.citationDecreeDuty true true = false := by decide
 -- Canon 1507, writtenOrAppearanceChoiceDuty: explicit positive/negative and boundary cases.
-example : CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty false = false := by decide
-example : CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty true = true := by decide
+example : CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty false false false = false := by decide
+example : CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty true true false = true := by decide
+example : CanonLaw.BookVII.Canon1507.writtenOrAppearanceChoiceDuty true true true = false := by decide
 -- Canon 1507, furtherAppearanceDecreePermission: explicit positive/negative and boundary cases.
 example : CanonLaw.BookVII.Canon1507.furtherAppearanceDecreePermission false false = false := by decide
 example : CanonLaw.BookVII.Canon1507.furtherAppearanceDecreePermission false true = false := by decide
@@ -23123,8 +23140,9 @@ example : CanonLaw.BookVII.Canon1507.deemedAcceptanceCitationDeadline true 19 = 
 example : CanonLaw.BookVII.Canon1507.deemedAcceptanceCitationDeadline true 20 = true := by decide
 example : CanonLaw.BookVII.Canon1507.deemedAcceptanceCitationDeadline true 21 = false := by decide
 -- Canon 1507, appearanceRecordDuty: explicit positive/negative and boundary cases.
-example : CanonLaw.BookVII.Canon1507.appearanceRecordDuty false = false := by decide
-example : CanonLaw.BookVII.Canon1507.appearanceRecordDuty true = true := by decide
+example : CanonLaw.BookVII.Canon1507.appearanceRecordDuty false false = true := by decide
+example : CanonLaw.BookVII.Canon1507.appearanceRecordDuty true true = true := by decide
+example : CanonLaw.BookVII.Canon1507.appearanceRecordDuty true false = false := by decide
 -- Canon 1508, libellusAttachmentException: explicit positive/negative and boundary cases.
 example : CanonLaw.BookVII.Canon1508.libellusAttachmentException false false = false := by decide
 example : CanonLaw.BookVII.Canon1508.libellusAttachmentException false true = false := by decide

@@ -101,6 +101,150 @@ def stage4_coverage_summary() -> list[dict]:
     return result
 
 
+def stage4_clause_links(candidate: dict) -> list[dict]:
+    """Resolve the execution bridge to exact Stage 4 witness rows.
+
+    The link is deliberately narrow: it records the clause row and theorem
+    declaration used by the Stage 7 proof. It does not certify transcription,
+    interpretation, or legislative applicability.
+    """
+    source = candidate.get("source_rule")
+    source_canon = candidate.get("source_canon")
+    target_canon = candidate.get("target_canon")
+    target_rules = candidate.get("candidate_target_rules", [])
+    expected = None
+
+    if (source == "CanonLaw.BookVI.Canon1363.executionPrescriptionGate"
+            and source_canon == 1363 and target_canon == 1651
+            and "CanonLaw.BookVII.Canon1651.executionDecreeGate" in target_rules):
+        expected = [
+        {
+            "role": "source",
+            "canon": 1363,
+            "clause": "p1",
+            "declaration": "CanonLaw.Stage4.PenalLaw.canon1363_unnotified_execution_decree_after_limitation_extinguishes_enforcement",
+        },
+        {
+            "role": "source",
+            "canon": 1363,
+            "clause": "p2",
+            "declaration": "CanonLaw.Stage4.PenalLaw.canon1363_extra_judicial_penalty_uses_same_execution_limitation",
+        },
+        {
+            "role": "target",
+            "canon": 1651,
+            "clause": "main",
+            "declaration": "CanonLaw.BookVII.Parallel.Agent2.canon1651_no_execution_without_executory_decree",
+        },
+        ]
+    elif (source == "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate"
+            and source_canon == 1342 and target_canon == 1720
+            and "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate" in target_rules):
+        expected = [
+            {"role": "source", "canon": 1342, "clause": "p1",
+             "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree",
+             "stable_id": "CIC:1342:p1@1983-aas-85cd71a9fcf1",
+             "source_version_scope": "1983 original text; Stage 7 Book VI input is not edition-selecting"},
+            {"role": "source", "canon": 1342, "clause": "p1",
+             "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_no_just_cause_blocks_penalty_decree_route",
+             "stable_id": "CIC:1342:p1@CIC:1342:whole:pascite_gregem_dei_2021",
+             "source_version_scope": "Pascite 2021 text; Stage 7 Book VI input is not edition-selecting"},
+            {"role": "target", "canon": 1720, "clause": "main",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720_only_selected_decree_route_triggers_extrajudicial_procedure",
+             "source_version_scope": "1983 archive text"},
+            {"role": "target", "canon": 1720, "clause": "maini1",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i1_no_defense_without_properly_summoned_nonappearance_blocks_decree",
+             "source_version_scope": "1983 archive text"},
+            {"role": "target", "canon": 1720, "clause": "maini2",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i2_two_assessors_and_complete_careful_review_are_required",
+             "source_version_scope": "1983 archive text"},
+            {"role": "target", "canon": 1720, "clause": "maini3",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards",
+             "source_version_scope": "1983 archive text"},
+        ]
+    elif (source == "CanonLaw.BookII.Canon535.baptismRecordOtherStatusDuty"
+            and source_canon == 535 and target_canon == 1133
+            and "CanonLaw.BookIV.Canon1133.secretRegisterDuty" in target_rules):
+        expected = [
+            {"role": "source", "canon": 535, "clause": "p2",
+             "declaration": "CanonLaw.Stage4.ParochialMinistry.canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate",
+             "stable_id": "CIC:535:p2@archive-be259afe3e25",
+             "source_version_scope": "1983 archive text; marriage entry is expressly subject to c.1133"},
+            {"role": "source", "canon": 535, "clause": "p2",
+             "declaration": "CanonLaw.Stage4.ParochialMinistry.canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate",
+             "stable_id": "CIC:535:p2@CIC:535:p2:de_concordia_2016",
+             "source_version_scope": "2016 amendment row; Stage 7 Book II input is not edition-selecting"},
+            {"role": "target", "canon": 1133, "clause": "main",
+             "declaration": "CanonLaw.Stage4.Matrimony.canon1133_secret_marriage_uses_secret_curial_register",
+             "source_version_scope": "1983 archive text"},
+        ]
+    elif (source == "CanonLaw.BookVII.Parallel.Agent2Supplement.selectedPenalRouteCompliesWithCanon1342"
+            and source_canon == 1728 and target_canon == 1342):
+        expected = [
+            {"role": "source", "canon": 1728, "clause": "p1",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards",
+             "source_version_scope": "1983 archive text"},
+            {"role": "target", "canon": 1342, "clause": "p1",
+             "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree",
+             "source_version_scope": "1983 original text; direct Stage 4 penalty predicate"},
+        ]
+    elif (source == "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate"
+            and source_canon == 1720 and target_canon == 1321):
+        expected = [
+            {"role": "source", "canon": 1720, "clause": "maini3",
+             "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards",
+             "source_version_scope": "1983 archive text"},
+            {"role": "target", "canon": 1321, "clause": "p1",
+             "declaration": "CanonLaw.Stage4.PenalLaw.canon1321p1_1983_proved_external_violation_and_grave_fault_required",
+             "stable_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+             "source_version_scope": "1983 original text; Stage 7 Book VI input is not edition-selecting"},
+            {"role": "target", "canon": 1321, "clause": "p2",
+             "declaration": "CanonLaw.Stage4.PenalLaw.canon1321p2_punishment_requires_proved_external_violation_and_grave_imputability",
+             "stable_id": "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021",
+             "source_version_scope": "Pascite 2021 text; Stage 7 Book VI input is not edition-selecting"},
+        ]
+
+    if expected is None:
+        return []
+    links = []
+    for link in expected:
+        book = book_of(link["canon"])
+        relative = (
+            "review/stage4/coverage.json" if book == 1
+            else f"review/stage4/book{book}-coverage.json"
+        )
+        rows = read_json(relative).get("provisions", [])
+        short_name = link["declaration"].rsplit(".", 1)[-1]
+        matches = []
+        for row in rows:
+            declarations = set(row.get("lean_declarations", []))
+            declarations.update(row.get("proved_theorem_declarations", []))
+            if (row.get("canon") == link["canon"]
+                    and row.get("clause") == link["clause"]
+                    and (not link.get("stable_id")
+                         or row.get("stable_id") == link["stable_id"])
+                    and short_name in declarations):
+                matches.append(row)
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected one exact Stage 4 row for {link['declaration']}; found {len(matches)}"
+            )
+        row = matches[0]
+        witness = row.get("source_witness") or row.get("source_provenance") or {}
+        if not row.get("stable_id") or not witness.get("clause_text_sha256"):
+            raise RuntimeError(f"Stage 4 row lacks a stable source witness: {link['declaration']}")
+        links.append({
+            **link,
+            "stable_id": row["stable_id"],
+            "source_url": witness.get("source_url"),
+            "source_sha256": witness.get("source_sha256"),
+            "source_clause_sha256": witness.get("clause_text_sha256"),
+            "coordinate": witness.get("coordinate"),
+            "link_validation": "unique_stage4_clause_row_and_named_theorem",
+        })
+    return links
+
+
 def lean_dependency_graph_summary() -> dict:
     summary = read_json("review/stage2/lean-dependency-summary.json")
     return {
@@ -350,6 +494,8 @@ def build() -> dict:
            "CanonLaw.BookIV.Canon958.annualBookInspection")] = offering_records_bridge
     execution_prescription_bridge = [
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
     ]
@@ -446,7 +592,7 @@ def build() -> dict:
         else:
             status = "external"
             disposition = "Identifier-based candidate only; no explicit cross-canon textual reference or verified semantic relationship is established."
-        dependencies.append({
+        dependency = {
             "dependency_id": f"stage2-{stable_id}",
             "source_rule": source,
             "source_canon": candidate["source_canon"],
@@ -463,7 +609,11 @@ def build() -> dict:
             "status": status,
             "integrating_theorems": bridges,
             "disposition": disposition,
-        })
+        }
+        exact_clause_links = stage4_clause_links(candidate)
+        if exact_clause_links:
+            dependency["stage4_clause_links"] = exact_clause_links
+        dependencies.append(dependency)
 
     stage7_declarations = [
         {
@@ -597,6 +747,28 @@ def build() -> dict:
             "dependencies_by_canon": {"1363": ["CanonLaw.BookVI.Canon1363.executionPrescriptionGate"], "1651": ["CanonLaw.BookVII.Canon1651.executionDecreeGate"]},
             "status": "integrated",
             "qualification": "Same decree and judgment; the c.1651 necessary gate does not override c.1363's modeled prescription bar.",
+        },
+        {
+            "declaration": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
+            "kind": "theorem",
+            "file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+            "canons": [1363, 1651],
+            "books": [6, 7],
+            "cross_book": True,
+            "dependencies_by_canon": {"1363": ["CanonLaw.BookVI.Canon1363.executionPrescriptionGate"], "1651": ["CanonLaw.BookVII.Canon1651.executionDecreeGate"]},
+            "status": "integrated",
+            "qualification": "Final-sentence execution path; finality, notice, elapsed period, decree identity, and judgment identity remain explicit inputs.",
+        },
+        {
+            "declaration": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
+            "kind": "theorem",
+            "file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+            "canons": [1363, 1651],
+            "books": [6, 7],
+            "cross_book": True,
+            "dependencies_by_canon": {"1363": ["CanonLaw.BookVI.Canon1363.executionPrescriptionGate"], "1651": ["CanonLaw.BookVII.Canon1651.executionDecreeGate"]},
+            "status": "integrated",
+            "qualification": "Extra-judicial execution path; route status, notice, elapsed period, decree identity, and judgment identity remain explicit inputs.",
         },
         {
             "declaration": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
@@ -1498,6 +1670,23 @@ def build() -> dict:
         ],
         "disposition": "Stage 7 verified conditional bridge; it does not infer liability, guilt, or penalty from procedural readiness.",
     })
+
+    for dependency in dependencies:
+        if dependency["dependency_id"] not in {
+            "stage4-bridge-bookvii-bookvi-canon1728-1342",
+            "stage7-bridge-bookvi-bookvii-penal",
+        }:
+            continue
+        dependency["stage4_clause_links"] = stage4_clause_links({
+            "source_rule": dependency["source_rule"],
+            "source_canon": dependency["source_canon"],
+            "target_canon": dependency["target_canon"],
+            "candidate_target_rules": dependency["candidate_target_rules"],
+        })
+        if not dependency["stage4_clause_links"]:
+            raise RuntimeError(
+                f"Stage 4 source mapping missing for {dependency['dependency_id']}"
+            )
 
     source_availability_counts = Counter()
     target_availability_counts = Counter()

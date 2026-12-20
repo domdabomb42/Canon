@@ -404,8 +404,9 @@ structure MissionGovernance where
   particularChurchParticipates : Prop
   diocesanBishopCoordinates : Prop
   missionaryInstituteAgreements : Prop
-  consecratedLifeService : Prop
+  dedicatedToChurchServiceByConsecration : Prop
   consecratedMembers : Prop
+  missionaryActionUndertakenInInstituteSpecificManner : Prop
   missionVocationsPromoted : Prop
   diocesanPriestForMissionWorks : Prop
   trainedLayCatechists : Prop
@@ -431,7 +432,9 @@ def MissionCatechistFormation (x : MissionGovernance) : Prop :=
   x.trainedLayCatechists ∧ x.catechistSchoolOrMissionaryFormation
 
 def ConsecratedMissionService (x : MissionGovernance) : Prop :=
-  x.consecratedMembers ∧ x.consecratedLifeService
+  x.consecratedMembers →
+    (x.dedicatedToChurchServiceByConsecration ∧
+      x.missionaryActionUndertakenInInstituteSpecificManner)
 
 def MissionPromotionInEachDiocese (x : MissionGovernance) : Prop :=
   x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks ∧
@@ -482,9 +485,11 @@ theorem mission_catechist_requires_formation
     (x : MissionGovernance) (h : MissionCatechistFormation x) :
     x.trainedLayCatechists ∧ x.catechistSchoolOrMissionaryFormation := h
 
-theorem consecrated_members_are_a_distinct_missionary_resource
+theorem canon783_consecrated_members_serve_church_and_mission_in_institute_specific_manner
     (x : MissionGovernance) (h : ConsecratedMissionService x) :
-    x.consecratedMembers ∧ x.consecratedLifeService := h
+    x.consecratedMembers →
+      (x.dedicatedToChurchServiceByConsecration ∧
+        x.missionaryActionUndertakenInInstituteSpecificManner) := h
 
 theorem diocesan_mission_promotion_includes_annual_day_and_offering
     (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
@@ -936,6 +941,41 @@ def PostCommunionCatechesis (c : CatechesisProgram) : Prop :=
 def AccessibleCatechesis (c : CatechesisProgram) : Prop := c.accommodatesDisabilityAsPossible
 
 def YouthAndAdultCatechesis (c : CatechesisProgram) : Prop := c.youthAndAdultFaithFormation
+
+structure ParishCatecheticalFormation where
+  parishPastor : Prop
+  pastorFormsAdultsYouthAndChildren : Prop
+  parishClergyCooperate : Prop
+  consecratedInstituteMembersCooperate : Prop
+  apostolicSocietyMembersCooperate : Prop
+  cooperationConsidersInstituteNature : Prop
+  layFaithfulCooperate : Prop
+  catechistsCooperate : Prop
+  unimpededNamedCollaboratorsDoNotRefuse : Prop
+  pastorPromotesFamilyCatechesis : Prop
+  pastorFostersFamilyCatechesis : Prop
+
+def ParishCatechesisDutyByCanon776 (c : ParishCatecheticalFormation) : Prop :=
+  (c.parishPastor →
+    (c.pastorFormsAdultsYouthAndChildren ∧ c.parishClergyCooperate ∧
+      c.consecratedInstituteMembersCooperate ∧ c.apostolicSocietyMembersCooperate ∧
+      c.cooperationConsidersInstituteNature ∧ c.layFaithfulCooperate ∧
+      c.catechistsCooperate ∧ c.pastorPromotesFamilyCatechesis ∧
+      c.pastorFostersFamilyCatechesis)) ∧
+    c.unimpededNamedCollaboratorsDoNotRefuse
+
+theorem canon776_pastor_duties_include_all_named_cooperators_and_family_catechesis
+    (c : ParishCatecheticalFormation) (h : ParishCatechesisDutyByCanon776 c)
+    (pastor : c.parishPastor) :
+    c.pastorFormsAdultsYouthAndChildren ∧ c.parishClergyCooperate ∧
+      c.consecratedInstituteMembersCooperate ∧ c.apostolicSocietyMembersCooperate ∧
+      c.cooperationConsidersInstituteNature ∧ c.layFaithfulCooperate ∧
+      c.catechistsCooperate ∧ c.pastorPromotesFamilyCatechesis ∧
+      c.pastorFostersFamilyCatechesis := h.1 pastor
+
+theorem canon776_unimpeded_collaborators_do_not_refuse_cooperation
+    (c : ParishCatecheticalFormation) (h : ParishCatechesisDutyByCanon776 c) :
+    c.unimpededNamedCollaboratorsDoNotRefuse := h.2
 
 def ParishSpecialPreachingSchedule (c : CatechesisProgram) : Prop :=
   c.parishPastor ∧ c.diocesanBishopOrdersSpecialPreaching ∧ c.scheduledByPastorUnderBishopNorms

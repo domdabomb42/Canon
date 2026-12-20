@@ -69,7 +69,12 @@ class BookVInventoryRegressionTests(unittest.TestCase):
             row for row in self.rows
             if row["mathematical_formalization"] == "complete"
         ]
-        self.assertEqual(len(complete), 120)
+        self.assertEqual(len(complete), 119)
+        context_only = self.by_id["CIC:1283:main@archive-3a448a0dce8d"]
+        self.assertEqual(context_only["mathematical_formalization"], "context_only")
+        self.assertEqual(context_only["source_scope_status"], "heading_context_only")
+        self.assertEqual(context_only["substantive_theorem_declarations"], [])
+        self.assertEqual(context_only["lean_declarations"], [])
         for row in complete:
             with self.subTest(stable_id=row["stable_id"]):
                 substantive = row["substantive_theorem_declarations"]

@@ -43,8 +43,8 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(self.registry["external_premises"]), 82)
         self.assertTrue(all(p["status"] == "external" for p in self.registry["external_premises"]))
-        self.assertEqual(len(self.registry["existing_cross_canon_integrations"]), 130)
-        self.assertEqual(self.registry["integration_declaration_counts"], {"integrated": 126, "partial": 4})
+        self.assertEqual(len(self.registry["existing_cross_canon_integrations"]), 132)
+        self.assertEqual(self.registry["integration_declaration_counts"], {"integrated": 128, "partial": 4})
         integrations = self.registry["existing_cross_canon_integrations"]
         self.assertTrue(all("endpoint_validation" in row for row in integrations))
         self.assertTrue(all(
@@ -249,6 +249,7 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         self.assertIn("mitigation_blocks_automatic_route", source)
         self.assertIn("c1720_procedure_supplies_c1342_procedure_premise", source)
         self.assertIn("c1720_ready_without_just_reasons_fails_c1342_gate", source)
+
         self.assertNotRegex(source, r"\b(sorry|admit|axiom)\b")
         sacramental = (ROOT / "CanonLaw/Stage7/SacramentalProcedure.lean").read_text(encoding="utf-8")
         self.assertIn("unbaptized_person_may_act_without_other_sacrament_validity", sacramental)
@@ -359,6 +360,33 @@ class Stage7IntegrationRegistryTests(unittest.TestCase):
         self.assertIn("sameOffender", penal)
         self.assertIn("sameOffense", penal)
         self.assertNotRegex(penal, r"\b(sorry|admit|axiom)\b")
+
+    def test_high_risk_handoffs_have_version_scoped_exact_stage4_clause_links(self):
+        by_id = {row["dependency_id"]: row for row in self.registry["dependencies"]}
+        expected_counts = {
+            "stage2-116f2bb64e706738": 6,
+            "stage4-bridge-bookvii-bookvi-canon1728-1342": 2,
+            "stage7-bridge-bookvi-bookvii-penal": 3,
+            "stage2-d684c53d14fe0ea9": 3,
+        }
+        for dependency_id, count in expected_counts.items():
+            links = by_id[dependency_id].get("stage4_clause_links", [])
+            self.assertEqual(len(links), count)
+            self.assertTrue(all(link.get("stable_id") for link in links))
+            self.assertTrue(all(len(link.get("source_sha256", "")) == 64 for link in links))
+            self.assertTrue(all(len(link.get("source_clause_sha256", "")) == 64
+                                for link in links))
+        c1342_c1720 = by_id["stage2-116f2bb64e706738"]["stage4_clause_links"]
+        self.assertEqual({link.get("source_version_scope") for link in c1342_c1720
+                          if link["canon"] == 1342}, {
+            "1983 original text; Stage 7 Book VI input is not edition-selecting",
+            "Pascite 2021 text; Stage 7 Book VI input is not edition-selecting",
+        })
+        c535 = by_id["stage2-d684c53d14fe0ea9"]["stage4_clause_links"]
+        self.assertEqual({link["stable_id"] for link in c535 if link["canon"] == 535}, {
+            "CIC:535:p2@archive-be259afe3e25",
+            "CIC:535:p2@CIC:535:p2:de_concordia_2016",
+        })
 
 
 if __name__ == "__main__":

@@ -94,6 +94,13 @@ structure PastorOffice where
   pastorExercisesCare : Prop
   entrustedCommunity : Prop
   underDiocesanBishopAuthority : Prop
+  calledToShareBishopsMinistryOfChrist : Prop
+  exercisesTeachingFunction : Prop
+  exercisesSanctifyingFunction : Prop
+  exercisesGoverningFunction : Prop
+  cooperatesWithOtherPresbytersOrDeacons : Prop
+  receivesAssistanceOfLayFaithful : Prop
+  functionsExercisedAccordingToLaw : Prop
   soundDoctrineAndMoralIntegrity : Prop
   zealForSoulsAndOtherVirtues : Prop
 
@@ -122,7 +129,11 @@ def CareAfterPossessionByCanon527p1 (p : PastorOffice) : Prop :=
   p.canonicalPossessionTaken → p.pastorExercisesCare
 
 def ProperPastorByCanon519 (p : PastorOffice) : Prop :=
-  p.parishProperPastor ∧ p.entrustedCommunity ∧ p.underDiocesanBishopAuthority
+  p.parishProperPastor /\ p.pastoralCareEntrusted /\ p.entrustedCommunity /\
+    p.underDiocesanBishopAuthority /\ p.calledToShareBishopsMinistryOfChrist /\
+    p.exercisesTeachingFunction /\ p.exercisesSanctifyingFunction /\
+    p.exercisesGoverningFunction /\ p.cooperatesWithOtherPresbytersOrDeacons /\
+    p.receivesAssistanceOfLayFaithful /\ p.functionsExercisedAccordingToLaw
 
 def PastorSuitabilityByCanon521p2 (p : PastorOffice) : Prop :=
   p.soundDoctrineAndMoralIntegrity ∧ p.zealForSoulsAndOtherVirtues
@@ -137,7 +148,11 @@ theorem pastor_suitability_must_be_clearly_evident
 
 theorem canon519_pastor_is_proper_shepherd_under_diocesan_bishop
     (p : PastorOffice) (h : ProperPastorByCanon519 p) :
-    p.parishProperPastor ∧ p.entrustedCommunity ∧ p.underDiocesanBishopAuthority := h
+    p.parishProperPastor /\ p.pastoralCareEntrusted /\ p.entrustedCommunity /\
+      p.underDiocesanBishopAuthority /\ p.calledToShareBishopsMinistryOfChrist /\
+      p.exercisesTeachingFunction /\ p.exercisesSanctifyingFunction /\
+      p.exercisesGoverningFunction /\ p.cooperatesWithOtherPresbytersOrDeacons /\
+      p.receivesAssistanceOfLayFaithful /\ p.functionsExercisedAccordingToLaw := h
 
 theorem canon521p2_suitability_includes_doctrine_integrity_zeal_and_virtue
     (p : PastorOffice) (h : PastorSuitabilityByCanon521p2 p) :
@@ -965,7 +980,13 @@ theorem parochial_administrator_preserves_pastor_rights_and_parish_goods
 structure ParishAdministration where
   parochialFunctionPerformedByAnother : Prop
   offeringReceivedForFunction : Prop
-  offeringDispositionAccordingToDiocesanNorm : Prop
+  contraryOffererIntentionClear : Prop
+  offeringCarriedIntoParishFund : Prop
+  diocesanBishopCompetentToSetOfferingAndRemunerationNorms : Prop
+  diocesanBishopSetsOfferingAndRemunerationNorms : Prop
+  presbyteralCouncilHeardBeforeNorms : Prop
+  normsProvideForOfferingDestination : Prop
+  normsProvideForClericRemuneration : Prop
   baptismRegisterAnnotationsComplete : Prop
   parishSealMaintained : Prop
   juridicStatusDocumentsRecorded : Prop
@@ -976,9 +997,19 @@ structure ParishAdministration where
   localOrdinaryInformedImmediately : Prop
   olderParishRegistersCarefullyPreserved : Prop
 
+def ParishFundOfferingByCanon531 (a : ParishAdministration) : Prop :=
+  (a.parochialFunctionPerformedByAnother ∧ a.offeringReceivedForFunction ∧
+    ¬ a.contraryOffererIntentionClear) →
+    a.offeringCarriedIntoParishFund
+
+def DiocesanOfferingNormsByCanon531 (a : ParishAdministration) : Prop :=
+  a.diocesanBishopCompetentToSetOfferingAndRemunerationNorms ∧
+    (a.diocesanBishopSetsOfferingAndRemunerationNorms →
+      (a.presbyteralCouncilHeardBeforeNorms ∧ a.normsProvideForOfferingDestination ∧
+        a.normsProvideForClericRemuneration))
+
 def OfferingDispositionByCanon531 (a : ParishAdministration) : Prop :=
-  (a.parochialFunctionPerformedByAnother ∧ a.offeringReceivedForFunction) →
-    a.offeringDispositionAccordingToDiocesanNorm
+  ParishFundOfferingByCanon531 a ∧ DiocesanOfferingNormsByCanon531 a
 
 def BaptismRegisterByCanon535p2 (a : ParishAdministration) : Prop :=
   a.baptismRegisterAnnotationsComplete
@@ -1000,8 +1031,20 @@ def VacancyReportByCanon541p2 (a : ParishAdministration) : Prop :=
 
 theorem offerings_from_parochial_functions_follow_diocesan_disposition_norm
     (a : ParishAdministration) (h : OfferingDispositionByCanon531 a)
-    (function : a.parochialFunctionPerformedByAnother) (offering : a.offeringReceivedForFunction) :
-    a.offeringDispositionAccordingToDiocesanNorm := h ⟨function, offering⟩
+    (function : a.parochialFunctionPerformedByAnother)
+    (offering : a.offeringReceivedForFunction)
+    (noDonorException : ¬ a.contraryOffererIntentionClear) :
+    a.offeringCarriedIntoParishFund := h.1 ⟨function, offering, noDonorException⟩
+
+theorem canon531_diocesan_bishop_sets_norms_after_hearing_council
+    (a : ParishAdministration) (h : OfferingDispositionByCanon531 a)
+    (setsNorms : a.diocesanBishopSetsOfferingAndRemunerationNorms) :
+    a.presbyteralCouncilHeardBeforeNorms ∧ a.normsProvideForOfferingDestination ∧
+      a.normsProvideForClericRemuneration := h.2.2 setsNorms
+
+theorem canon531_diocesan_bishop_has_competence_to_establish_offering_norms
+    (a : ParishAdministration) (h : OfferingDispositionByCanon531 a) :
+    a.diocesanBishopCompetentToSetOfferingAndRemunerationNorms := h.2.1
 
 theorem parish_keeps_seal_and_records_juridic_status_documents
     (a : ParishAdministration) (h : ParishSealByCanon535p3 a) :

@@ -110,10 +110,11 @@ theorem canon1403p2_no_referral_or_inherent_rule_excludes_code_rule
 
 /- cc.1405-1406 -/
 inductive TribunalForum where
-  | diocesan | metropolitan | romanPontiff | rota
+  | outsideEcclesiasticalDomain | diocesan | metropolitan | romanPontiff | rota
   deriving DecidableEq, Repr
 
 structure ReservedCase where
+  caseFallsWithinCanon1401EcclesiasticalDomain : Bool
   highestStateOfficeHolder : Bool
   cardinal : Bool
   apostolicLegate : Bool
@@ -128,68 +129,101 @@ structure ReservedCase where
   deriving DecidableEq, Repr
 
 def pontiffReserved (c : ReservedCase) : Bool :=
-  c.highestStateOfficeHolder || c.cardinal || c.apostolicLegate ||
-    (c.bishop && c.penalCase) || c.popeCalledCase
+  c.caseFallsWithinCanon1401EcclesiasticalDomain &&
+    (c.highestStateOfficeHolder || c.cardinal || c.apostolicLegate ||
+      (c.bishop && c.penalCase) || c.popeCalledCase)
 
 def rotaReserved (c : ReservedCase) : Bool :=
-  (c.bishop && c.contentiousCase && !c.bishopFirstInstanceException) ||
-    c.monasticSupreme || c.pontificalInstituteSupreme || c.noLowerEcclesiasticalSuperior
+  c.caseFallsWithinCanon1401EcclesiasticalDomain &&
+    ((c.bishop && c.contentiousCase && !c.bishopFirstInstanceException) ||
+      c.monasticSupreme || c.pontificalInstituteSupreme || c.noLowerEcclesiasticalSuperior)
 
 def reservationForum (c : ReservedCase) : TribunalForum :=
-  if pontiffReserved c then .romanPontiff else if rotaReserved c then .rota else .diocesan
+  if !c.caseFallsWithinCanon1401EcclesiasticalDomain then .outsideEcclesiasticalDomain
+  else if pontiffReserved c then .romanPontiff else if rotaReserved c then .rota else .diocesan
+
+theorem canon1405_case_outside_canon1401_has_no_ecclesiastical_forum_assignment
+    (c : ReservedCase) (outside : c.caseFallsWithinCanon1401EcclesiasticalDomain = false) :
+    reservationForum c = .outsideEcclesiasticalDomain := by
+  simp [reservationForum, outside]
 
 theorem canon1405p1_any_enumerated_pontifical_reservation_routes_to_pontiff
     (c : ReservedCase) (h : pontiffReserved c = true) :
-    reservationForum c = .romanPontiff := by simp [reservationForum, h]
+    reservationForum c = .romanPontiff := by
+  have withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true := by
+    simp [pontiffReserved] at h
+    exact h.1
+  simp [reservationForum, withinScope, h]
 
 theorem canon1405p1i1_highest_state_office_case_is_pontifical
-    (c : ReservedCase) (h : c.highestStateOfficeHolder = true) :
-    reservationForum c = .romanPontiff := by simp [reservationForum, pontiffReserved, h]
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (h : c.highestStateOfficeHolder = true) :
+    reservationForum c = .romanPontiff := by
+  simp [reservationForum, pontiffReserved, withinScope, h]
 
 theorem canon1405p1i2_cardinal_case_is_pontifical
-    (c : ReservedCase) (h : c.cardinal = true) :
-    reservationForum c = .romanPontiff := by simp [reservationForum, pontiffReserved, h]
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (h : c.cardinal = true) :
+    reservationForum c = .romanPontiff := by
+  simp [reservationForum, pontiffReserved, withinScope, h]
 
 theorem canon1405p1i3_legates_and_bishops_in_penal_cases_are_pontifical
     (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
     (h : c.apostolicLegate = true ∨ (c.bishop = true ∧ c.penalCase = true)) :
     reservationForum c = .romanPontiff := by
   cases h with
-  | inl hl => simp [reservationForum, pontiffReserved, hl]
-  | inr hbp => simp [reservationForum, pontiffReserved, hbp.1, hbp.2]
+  | inl hl => simp [reservationForum, pontiffReserved, withinScope, hl]
+  | inr hbp => simp [reservationForum, pontiffReserved, withinScope, hbp.1, hbp.2]
 
 theorem canon1405p1i4_papal_avocation_overrides_ordinary_forum
-    (c : ReservedCase) (h : c.popeCalledCase = true) :
-    reservationForum c = .romanPontiff := by simp [reservationForum, pontiffReserved, h]
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (h : c.popeCalledCase = true) :
+    reservationForum c = .romanPontiff := by
+  simp [reservationForum, pontiffReserved, withinScope, h]
 
 theorem canon1405p3_rota_reservation_yields_rota_when_not_pontifical
-    (c : ReservedCase) (hp : pontiffReserved c = false) (hr : rotaReserved c = true) :
-    reservationForum c = .rota := by simp [reservationForum, hp, hr]
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (hp : pontiffReserved c = false) (hr : rotaReserved c = true) :
+    reservationForum c = .rota := by
+  simp [reservationForum, withinScope, hp, hr]
 
 theorem canon1405p3i1_contentious_bishop_case_routes_to_rota_absent_1419_exception
-    (c : ReservedCase) (hb : c.bishop = true) (hc : c.contentiousCase = true)
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (hb : c.bishop = true) (hc : c.contentiousCase = true)
     (he : c.bishopFirstInstanceException = false) (hp : pontiffReserved c = false) :
     reservationForum c = .rota := by
-  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c hp
-  simp [rotaReserved, hb, hc, he]
+  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c withinScope hp
+  simp [rotaReserved, withinScope, hb, hc, he]
 
 theorem canon1405p3i2_monastic_superior_case_routes_to_rota
-    (c : ReservedCase) (hm : c.monasticSupreme = true) (hp : pontiffReserved c = false) :
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (hm : c.monasticSupreme = true) (hp : pontiffReserved c = false) :
     reservationForum c = .rota := by
-  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c hp
-  simp [rotaReserved, hm]
+  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c withinScope hp
+  simp [rotaReserved, withinScope, hm]
 
 theorem canon1405p3i2_pontifical_institute_moderator_case_routes_to_rota
-    (c : ReservedCase) (hi : c.pontificalInstituteSupreme = true)
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (hi : c.pontificalInstituteSupreme = true)
     (hp : pontiffReserved c = false) : reservationForum c = .rota := by
-  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c hp
-  simp [rotaReserved, hi]
+  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c withinScope hp
+  simp [rotaReserved, withinScope, hi]
 
 theorem canon1405p3i3_no_lower_superior_case_routes_to_rota
-    (c : ReservedCase) (hn : c.noLowerEcclesiasticalSuperior = true)
+    (c : ReservedCase)
+    (withinScope : c.caseFallsWithinCanon1401EcclesiasticalDomain = true)
+    (hn : c.noLowerEcclesiasticalSuperior = true)
     (hp : pontiffReserved c = false) : reservationForum c = .rota := by
-  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c hp
-  simp [rotaReserved, hn]
+  apply canon1405p3_rota_reservation_yields_rota_when_not_pontifical c withinScope hp
+  simp [rotaReserved, withinScope, hn]
 
 def judgeHasAbsoluteCompetence (c : ReservedCase) (forum : TribunalForum) : Bool :=
   match reservationForum c, forum with
@@ -1231,9 +1265,35 @@ theorem canon1442_supreme_papal_judgment_uses_enumerated_channel
       (Or (c = .OrdinaryApostolicTribunal) (c = .DelegatedJudge)) := by
   cases c <;> simp_all [papalJudgmentChannel]
 
-theorem canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal :
-    papalJudgmentChannel .OrdinaryApostolicTribunal = true := by
-  rfl
+structure RotaAppealTribunalFacts where
+  tribunalIsRomanRota : Bool
+  constitutedByRomanPontiff : Bool
+  ordinaryTribunal : Bool
+  establishedToReceiveAppeals : Bool
+  deriving DecidableEq, Repr
+
+def rotaAppealTribunalByCanon1443 (f : RotaAppealTribunalFacts) : Bool :=
+  decide (f.tribunalIsRomanRota = true /\ f.constitutedByRomanPontiff = true /\
+    f.ordinaryTribunal = true /\ f.establishedToReceiveAppeals = true)
+
+theorem canon1443_roman_rota_is_the_ordinary_papal_appeal_tribunal
+    (f : RotaAppealTribunalFacts) (h : rotaAppealTribunalByCanon1443 f = true) :
+    f.tribunalIsRomanRota = true /\ f.constitutedByRomanPontiff = true /\
+      f.ordinaryTribunal = true /\ f.establishedToReceiveAppeals = true :=
+  of_decide_eq_true h
+
+def romanRotaAppealTribunalExample : RotaAppealTribunalFacts :=
+  { tribunalIsRomanRota := true
+    constitutedByRomanPontiff := true
+    ordinaryTribunal := true
+    establishedToReceiveAppeals := true }
+
+theorem canon1443_complete_rota_tribunal_facts_satisfy_the_rule :
+    rotaAppealTribunalByCanon1443 romanRotaAppealTribunalExample = true := by decide
+
+theorem canon1443_tribunal_without_papal_constitution_does_not_satisfy_rule :
+    rotaAppealTribunalByCanon1443 { romanRotaAppealTribunalExample with
+      constitutedByRomanPontiff := false } = false := by decide
 
 def rotaFirstInstancePermitted (canon1405p3Case papalAvocation papalCommissioned : Bool) : Bool :=
   canon1405p3Case || (papalAvocation && papalCommissioned)

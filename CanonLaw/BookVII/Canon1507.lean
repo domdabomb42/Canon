@@ -26,8 +26,15 @@ theorem citationDecreeDuty_blocked (libellusAcceptedByDecree : Bool) :
   cases libellusAcceptedByDecree <;> decide
 
 /-- p1: Determine written response versus appearance for joinder. -/
-def writtenOrAppearanceChoiceDuty (citationDecreeIssued : Bool) : Bool :=
-  citationDecreeIssued
+def writtenOrAppearanceChoiceDuty (citationDecreeIssued writtenResponseSelected
+    appearsToSettleDoubts : Bool) : Bool :=
+  citationDecreeIssued && (writtenResponseSelected != appearsToSettleDoubts)
+
+theorem writtenOrAppearanceChoiceDuty_requires_selected_method
+    (writtenResponseSelected appearsToSettleDoubts : Bool)
+    (h : writtenOrAppearanceChoiceDuty true writtenResponseSelected appearsToSettleDoubts = true) :
+    writtenResponseSelected != appearsToSettleDoubts := by
+  simpa [writtenOrAppearanceChoiceDuty] using h
 
 /-- p1: Judge may order meeting by new decree. -/
 def furtherAppearanceDecreePermission (writtenResponses : Bool) (judgeFindsMeetingNecessary : Bool) : Bool :=
@@ -45,7 +52,13 @@ def deemedAcceptanceCitationDeadline (deemedAccepted : Bool) (daysAfterRequest :
   (deemedAccepted && (decide (daysAfterRequest ≤ 20)))
 
 /-- Notary records actual appearance despite no citation. -/
-def appearanceRecordDuty (partiesActuallyAppearToPursueCase : Bool) : Bool :=
-  partiesActuallyAppearToPursueCase
+def appearanceRecordDuty (partiesActuallyAppearToPursueCase actuaryRecordsAppearance : Bool) : Bool :=
+  !partiesActuallyAppearToPursueCase || actuaryRecordsAppearance
+
+theorem appearanceRequiresNotarialRecord
+    (actuaryRecordsAppearance : Bool)
+    (h : appearanceRecordDuty true actuaryRecordsAppearance = true) :
+    actuaryRecordsAppearance = true := by
+  simpa [appearanceRecordDuty] using h
 
 end CanonLaw.BookVII.Canon1507

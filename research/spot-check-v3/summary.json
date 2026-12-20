@@ -1,0 +1,141 @@
+{
+  "sample_size": 390,
+  "stage_results": {
+    "4": {
+      "random_n": 100,
+      "random_structural_failures": 0,
+      "high_risk_n": 50,
+      "recently_completed_n": 0,
+      "eligible_uninspected_population_N": 3236,
+      "random_structural_failure_rate": 0.0,
+      "confidence_interval_95_exact_hypergeometric": {
+        "lower_defects": 0,
+        "upper_defects": 115,
+        "lower_rate": 0.0,
+        "upper_rate": 0.03553770086526576
+      },
+      "targeted_strata_not_included_in_ci": true
+    },
+    "5": {
+      "random_n": 60,
+      "random_structural_failures": 0,
+      "high_risk_n": 20,
+      "recently_completed_n": 0,
+      "eligible_uninspected_population_N": 3508,
+      "random_structural_failure_rate": 0.0,
+      "confidence_interval_95_exact_hypergeometric": {
+        "lower_defects": 0,
+        "upper_defects": 207,
+        "lower_rate": 0.0,
+        "upper_rate": 0.059007981755986316
+      },
+      "targeted_strata_not_included_in_ci": true
+    },
+    "7": {
+      "random_n": 35,
+      "random_structural_failures": 0,
+      "high_risk_n": 12,
+      "recently_completed_n": 0,
+      "eligible_uninspected_population_N": 47,
+      "random_structural_failure_rate": 0.0,
+      "confidence_interval_95_exact_hypergeometric": {
+        "lower_defects": 0,
+        "upper_defects": 2,
+        "lower_rate": 0.0,
+        "upper_rate": 0.0425531914893617
+      },
+      "targeted_strata_not_included_in_ci": true
+    },
+    "8": {
+      "random_n": 85,
+      "random_structural_failures": 0,
+      "high_risk_n": 28,
+      "recently_completed_n": 0,
+      "eligible_uninspected_population_N": 7068,
+      "random_structural_failure_rate": 0.0,
+      "confidence_interval_95_exact_hypergeometric": {
+        "lower_defects": 0,
+        "upper_defects": 298,
+        "lower_rate": 0.0,
+        "upper_rate": 0.04216185625353707
+      },
+      "targeted_strata_not_included_in_ci": true
+    }
+  },
+  "category_counts": {
+    "stage4_random": 100,
+    "stage4_high_risk": 50,
+    "stage5_random": 60,
+    "stage5_high_risk": 20,
+    "stage7_random": 35,
+    "stage7_high_risk": 12,
+    "stage8_random": 85,
+    "stage8_high_risk": 28
+  },
+  "structural_failures_by_category": {},
+  "total_structural_failures": 0,
+  "source_first_metadata_counts": {
+    "stage4_source_transcription_status": {
+      "exact_clause_span_hash_verified": 117,
+      "exact_local_witness_span_hash_verified": 2,
+      "registered_slice_and_clause_hash_verified": 7,
+      "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending": 6,
+      "None": 18
+    },
+    "stage4_translation_status": {
+      "None": 41,
+      "language_unverified": 102,
+      "versioned_translation_available": 1,
+      "translation_unavailable": 6
+    },
+    "stage4_alignment_status": {
+      "unreviewed_same_id": 135,
+      "registered_bilingual_unreviewed": 6,
+      "registered_translation_unreviewed": 1,
+      "original_1983_Latin_agent_visually_collated;_no_English_translation": 6,
+      "latin_only": 1,
+      "english_only": 1
+    },
+    "stage5_unresolved_applicability_issue_mentions": {
+      "english_witness_status_requires_review": 64,
+      "legislative_history_and_effective_scope_unverified": 80,
+      "english_translation_unavailable": 7,
+      "exception_or_dispensation_requires_case_review": 30,
+      "authority_requires_case_review": 23,
+      "jurisdiction_requires_case_review": 13,
+      "temporal_requires_case_review": 11,
+      "earlier_version_history_incomplete": 12,
+      "precedence_or_conflict_requires_case_review": 13
+    },
+    "stage7_endpoints_without_registry_dependency_refs": 14,
+    "stage8_items_with_all_opaque_atoms_unasserted": 113
+  },
+  "audit_scope_limit": "These intervals estimate detectable source/link/certificate failures in each eligible uninspected random stratum. They do not estimate legal correctness, law-in-force status, or interpretation quality.",
+  "sample_frame_input_hashes_verified": 18,
+  "pipeline_status": {
+    "book6_complete_clause_witnesses": 462,
+    "book6_versioned_witnesses": 462,
+    "book6_substantive_mapped_theorems": 570,
+    "book6_inventory_snapshot_verified": false,
+    "book6_historical_ocr_visual_collation_complete": false,
+    "stage7_exact_endpoints": 128,
+    "stage7_kernel_certificates": 127,
+    "stage7_abstentions": 1,
+    "stage8_verified_correspondences": 7300,
+    "stage8_abstentions": 308,
+    "synthetic_solver_comparisons": 27930,
+    "synthetic_solver_comparisons_passed": 27930,
+    "stage5_provisions": 3770,
+    "stage5_legal_certifications": 0,
+    "stage5_legal_conclusions": 0
+  },
+  "baseline_comparison": {
+    "stage4_random_unresolved": 71,
+    "stage4_random_major": 14,
+    "stage5_random_major_or_critical": 2,
+    "stage7_random_minor": 4,
+    "stage8_random_pass": 60,
+    "baseline_e2e_full_chain": 0,
+    "scores_not_directly_comparable_to_postremediation_structural_outcome": true
+  }
+}

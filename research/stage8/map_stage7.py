@@ -52,6 +52,7 @@ def build() -> dict:
                 "target_rules": dependency.get("candidate_target_rules", []),
                 "source_canon": dependency.get("source_canon"),
                 "target_canon": dependency.get("target_canon"),
+                "stage4_clause_links": dependency.get("stage4_clause_links", []),
             })
 
     mappings = []

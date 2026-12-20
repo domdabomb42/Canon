@@ -386,7 +386,8 @@ structure CathedralChapterRules where
   candidateCommendableMinistry : Prop
   canonryConferredOnSuitablePriest : Prop
   parishUnitedToChapter : Prop
-  parishSeparationOrderedByBishop : Prop
+  newParishUnionToChapter : Prop
+  parishSeparatedFromChapterByBishop : Prop
   parishAndChapterSameChurch : Prop
   pastorDesignated : Prop
   pastorParishRightsAndDutiesPreserved : Prop
@@ -429,7 +430,8 @@ def CanonrySuitabilityByCanon509p2 (c : CathedralChapterRules) : Prop :=
     (c.candidateIsPriest ∧ c.candidateDoctrineAndIntegrity ∧ c.candidateCommendableMinistry)
 
 def ParishChapterSeparationByCanon510p1 (c : CathedralChapterRules) : Prop :=
-  c.parishUnitedToChapter → c.parishSeparationOrderedByBishop
+  ¬ c.newParishUnionToChapter ∧
+    (c.parishUnitedToChapter → c.parishSeparatedFromChapterByBishop)
 
 def CombinedParishChapterByCanon510p2p3 (c : CathedralChapterRules) : Prop :=
   c.parishAndChapterSameChurch →
@@ -530,8 +532,9 @@ theorem canon509p2_canonry_recipient_meets_priestly_and_ministry_criteria
     c.candidateIsPriest ∧ c.candidateDoctrineAndIntegrity ∧ c.candidateCommendableMinistry := h appointment
 
 theorem canon510p1_parish_is_separated_from_chapter
-    (c : CathedralChapterRules) (h : ParishChapterSeparationByCanon510p1 c)
-    (united : c.parishUnitedToChapter) : c.parishSeparationOrderedByBishop := h united
+    (c : CathedralChapterRules) (h : ParishChapterSeparationByCanon510p1 c) :
+    ¬ c.newParishUnionToChapter ∧
+      (c.parishUnitedToChapter → c.parishSeparatedFromChapterByBishop) := h
 
 theorem canon510p2p3_shared_church_preserves_pastoral_office_and_resolves_conflict
     (c : CathedralChapterRules) (h : CombinedParishChapterByCanon510p2p3 c)

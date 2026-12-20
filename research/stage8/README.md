@@ -49,7 +49,7 @@ Theorem-level numeric expressions may also use typed abstract Nat source
 terms when the certificate includes each exact source-term equality. These
 equalities are explicit correspondence premises, not factual evidence or a
 proof that arbitrary solver assignments are realizable. Current coverage
-includes 145 such theorem schemas with 260 equality premises. Numeric rule
+includes 147 such theorem schemas with 262 equality premises. Numeric rule
 coverage and per-book counts are recorded in `results/mapping-coverage.json`.
 
 Source certificate parameters retain nondependent function types and fully
@@ -88,27 +88,33 @@ structures; exception scope and alternative legal readings are not interpreted.
 ## Current coverage and limits
 
 `results/mapping-coverage.json` is authoritative. Current accepted mappings:
-2,268 Stage 4 definitions, 3,920 Stage 4 theorem schemas across Books I–VI,
-and 1,057 Book VII theorem schemas, for 7,245 total. All 7,245 have compiled
-correspondence certificates and abstract Z3 checks. All 3,770 mathematically
-complete clause witnesses have at least one accepted mapping. These checks do not amount to legal
-contradiction analysis; source-linked synthetic scenario results are in
-`results/scenario-checks.json`.
+2,301 Stage 4 definitions, 3,987 Stage 4 theorem schemas across Books I-VI,
+and 1,066 Book VII theorem schemas, for 7,354 total. All 7,354 have compiled
+correspondence certificates and abstract Z3 checks; 313 unsupported declaration
+candidates remain explicit abstentions. All 3,769 Stage 8-eligible
+operative clause witnesses have at least one accepted rule mapping. The Stage 4
+inventory has 3,770 stable identities: 3,769 operative witnesses and one
+context-only c.1283 heading, which is not an independent rule. These checks do
+not amount to legal contradiction analysis; source-linked synthetic scenario
+results are in `results/scenario-checks.json`.
 
 The additional corpus sweep in `results/mapping-scenario-checks.json` compares
-the independent IR evaluator with Z3 for 27,701 explicit synthetic valuations
-across all 7,245 accepted mappings: 19,739 SAT, 7,962 UNSAT, zero discrepancies.
+the independent IR evaluator with Z3 for 28,143 explicit synthetic valuations
+across all 7,354 accepted mappings: 20,074 SAT, 8,069 UNSAT, zero discrepancies.
 It samples Boolean patterns and Nat boundaries rather than proving complete
 branch coverage or legal realizability. The transitive axiom audit inspected
-all 7,505 generated correspondence/helper theorems; only `Classical.choice`,
+all 7,618 generated correspondence/helper theorems; only `Classical.choice`,
 `propext`, and `Quot.sound` occurred. The consolidated audit records input hashes and flags
 stale scenario or axiom results after a mapping regeneration.
 
-The mapping audit records unique opaque atoms, all unasserted, and typed
-abstract Nat source terms. Stage 5 currently reports no fully integrated
+The mapping audit records 12,523 unique opaque atoms (all unasserted) and 201
+typed abstract Nat source terms. Stage 5 currently reports no fully integrated
 provision, complete verified legislative history, or law-in-force certification;
-the certification workflow therefore returns zero. Stage 7 dependencies remain
-registry metadata unless separately reviewed and supported.
+the certification workflow therefore returns zero. Stage 7 has 128 exact
+theorem endpoints: 127 kernel-verified correspondence certificates and one
+explicit abstention. The 1,091-row dependency registry contains 48 integrated,
+963 partial, 78 external, and 2 blocked rows; their mathematical handoffs do
+not certify the proposed legal relationships.
 
 See `progress.md`, `requirements-audit.md`, `results/stage8-logical-fragment-audit.json`,
 and `results/legislative-certification-audit.json` for per-book coverage,

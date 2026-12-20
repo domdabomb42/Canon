@@ -591,6 +591,8 @@ theorem canon1571_witness_reimbursement_includes_expense_and_lost_profit
     witnessExpenseReimbursement expense profit = expense + profit := rfl
 
 structure CredibilityReviewFacts where
+  testimonialLettersNeeded : Bool
+  testimonialLettersObtained : Bool
   testimonyCoherent : Bool
   knowledgeCertain : Bool
   honorAndConditionSuitable : Bool
@@ -598,13 +600,21 @@ structure CredibilityReviewFacts where
   deriving DecidableEq, Repr
 
 def witnessCredibilityReviewComplete (f : CredibilityReviewFacts) : Prop :=
-  f.testimonyCoherent = true ∧ f.knowledgeCertain = true ∧
+  (f.testimonialLettersNeeded = false ∨ f.testimonialLettersObtained = true) ∧
+    f.testimonyCoherent = true ∧ f.knowledgeCertain = true ∧
     f.honorAndConditionSuitable = true ∧ f.relatedToParties = true
 
 theorem canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation
     (f : CredibilityReviewFacts) (h : witnessCredibilityReviewComplete f) :
-    f.testimonyCoherent = true ∧ f.knowledgeCertain = true ∧
-      f.honorAndConditionSuitable = true ∧ f.relatedToParties = true := h
+    (f.testimonialLettersNeeded = true → f.testimonialLettersObtained = true) ∧
+      f.testimonyCoherent = true ∧ f.knowledgeCertain = true ∧
+      f.honorAndConditionSuitable = true ∧ f.relatedToParties = true := by
+  rcases h with ⟨letters, coherent, knowledge, condition, relation⟩
+  refine ⟨?_, coherent, knowledge, condition, relation⟩
+  intro needed
+  rcases letters with notNeeded | obtained
+  · simp_all
+  · exact obtained
 
 def expertExclusionAllowed (sameLegalGroundAsWitness : Bool) (exclusionRequestedOrOrdered : Bool) : Bool :=
   sameLegalGroundAsWitness && exclusionRequestedOrOrdered
@@ -668,12 +678,61 @@ inductive PresumptionKind where
   | judicial
   deriving DecidableEq, Repr
 
-def presumptionKind (kind : PresumptionKind) : Bool :=
-  match kind with
-  | .legal | .judicial => true
+structure PresumptionFacts where
+  kind : PresumptionKind
+  subjectMatterUncertain : Bool
+  conjectureProbable : Bool
+  establishedByLaw : Bool
+  conjecturedByJudge : Bool
+  deriving DecidableEq, Repr
+
+def presumptionKind (f : PresumptionFacts) : Bool :=
+  f.subjectMatterUncertain && f.conjectureProbable &&
+    (match f.kind with
+     | .legal => f.establishedByLaw
+     | .judicial => f.conjecturedByJudge)
 
 theorem canon1584_presumption_distinguishes_law_from_judicial_inference
-    (kind : PresumptionKind) : presumptionKind kind = true := by cases kind <;> rfl
+    (f : PresumptionFacts) (h : presumptionKind f = true) :
+    f.subjectMatterUncertain = true /\ f.conjectureProbable = true /\
+      (match f.kind with
+       | .legal => f.establishedByLaw = true
+       | .judicial => f.conjecturedByJudge = true) := by
+  cases f with
+  | mk kind uncertain probable established inferred =>
+      cases kind with
+      | legal =>
+          simp [presumptionKind] at h
+          exact ⟨h.1.1, h.1.2, h.2⟩
+      | judicial =>
+          simp [presumptionKind] at h
+          exact ⟨h.1.1, h.1.2, h.2⟩
+
+def lawfulPresumptionExample : PresumptionFacts :=
+  { kind := .legal
+    subjectMatterUncertain := true
+    conjectureProbable := true
+    establishedByLaw := true
+    conjecturedByJudge := false }
+
+def judicialPresumptionExample : PresumptionFacts :=
+  { kind := .judicial
+    subjectMatterUncertain := true
+    conjectureProbable := true
+    establishedByLaw := false
+    conjecturedByJudge := true }
+
+theorem canon1584_probable_legal_presumption_for_uncertain_thing_passes :
+    presumptionKind lawfulPresumptionExample = true := by decide
+
+theorem canon1584_probable_judicial_presumption_for_uncertain_thing_passes :
+    presumptionKind judicialPresumptionExample = true := by decide
+
+theorem canon1584_certain_fact_is_not_a_presumption :
+    presumptionKind { lawfulPresumptionExample with subjectMatterUncertain := false } = false := by decide
+
+theorem canon1584_improbable_conjecture_is_not_a_presumption :
+    presumptionKind { judicialPresumptionExample with conjectureProbable := false } = false := by decide
 
 /-! ## Incidental matters, appearances, conclusion and deliberation (cc.1589-1613) -/
 

@@ -15,14 +15,14 @@ Updated: 2026-12-18
 - Versioned clause witnesses: 741.
 - Complete: 741/741 (100.0%); partial: 0.
 - Source-linked typed clause models: 729 archive models; registered amendment witnesses use separate version-specific theorem links.
-- Substantive mapped theorem declarations: 752.
-- Stage 4 theorem declarations: 1253; distinct mapped theorem names: 1224.
+- Substantive mapped theorem declarations: 754.
+- Stage 4 theorem declarations: 1268; distinct mapped theorem names: 1234.
 
 Completion requires an exact Latin witness span and a substantive derived theorem. Theorem wrappers that only return an assumed rule hypothesis count as source-linked models, not completed mathematical formalizations. Amendment witnesses require explicit version-specific theorem links and never inherit archive mappings. See `book4-blockers.json` for source and legal certification limitations.
 
 ## Verification
 
 - Full `lake build`: passed (1,952 jobs).
-- `python tools/audit.py`: passed (19,299 declarations, 9,177 theorems, zero violations).
+- `python tools/audit.py`: passed (19,309 declarations, 9,184 theorems, zero violations).
 - `python -m pytest tests -q`: passed (102 tests).
 - `python tools/stage4_book4_coverage.py`: passed source-hash/span and source-to-declaration checks for all 741 clause witnesses; split archive fragments are recovered from their pinned containing-canon witnesses and recorded in the coverage JSON.

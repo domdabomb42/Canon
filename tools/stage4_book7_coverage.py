@@ -36,17 +36,19 @@ def build() -> dict:
     cb = {int(c["id"]): c for c in corpus["canons"] if 1400 <= int(c["id"]) <= 1752}
     rb = {int(c["id"]): c for c in reconciled["canons"] if 1400 <= int(c["id"]) <= 1752}
     files = sorted((ROOT / "CanonLaw/BookVII").glob("Canon*.lean"))
-    declarations: dict[str, set[str]] = {}
-    for path in files:
-        declarations[path.stem] = {name for _, name in re.findall(
-            r"^[ \t]*(def|abbrev|structure|inductive|theorem|lemma)[ \t\n]+([\w'!?]+)",
-            path.read_text(encoding="utf-8"), re.M)}
+    declaration_kinds_by_file = {}
+    for path in (ROOT / "CanonLaw/BookVII").rglob("*.lean"):
+        relative = path.relative_to(ROOT).as_posix()
+        declaration_kinds_by_file[relative] = {
+            name: kind for kind, name in re.findall(
+                r"^[ \t]*(def|abbrev|structure|inductive|theorem|lemma)[ \t\n]+([\w'!?]+)",
+                path.read_text(encoding="utf-8"), re.M)}
     special_paths = [ROOT / "CanonLaw/BookVII/ProceduralRules.lean",
                      ROOT / "CanonLaw/BookVII/SentenceProcedure.lean",
-                     ROOT / "CanonLaw/BookVII/Parallel/Agent4.lean",
                      ROOT / "CanonLaw/BookVII/Canon1675.lean",
                      ROOT / "CanonLaw/BookVII/Canon1677.lean",
                      ROOT / "CanonLaw/BookVII/Canon1684.lean"]
+    special_paths.extend(sorted((ROOT / "CanonLaw/BookVII/Parallel").glob("*.lean")))
     special_declaration_paths: dict[str, str] = {}
     for path in special_paths:
         for _, name in re.findall(
@@ -54,6 +56,11 @@ def build() -> dict:
             path.read_text(encoding="utf-8"), re.M):
             special_declaration_paths[name] = path.relative_to(ROOT).as_posix()
     special_decls = set(special_declaration_paths)
+
+    def declaration_kind(name: str, mapping_paths: dict[str, str]) -> str | None:
+        relative = mapping_paths.get(name) or special_declaration_paths.get(name)
+        return declaration_kinds_by_file.get(relative or "", {}).get(name)
+
     parallel_mappings = assignment_mappings()
     clause_models = {
         (1400, "p1"): ["canon1400p1_person_right_or_juridic_fact_is_judiciable",
@@ -69,6 +76,10 @@ def build() -> dict:
         (1401, "maini1"): ["canon1401_spiritual_object_is_assigned"],
         (1401, "maini2"): ["canon1401_offense_object_is_assigned"],
         (1404, "main"): ["canon1404_first_see_case_requires_first_see_judge"],
+        (1405, "p1i1"): ["ReservedCase", "reservationForum",
+                          "canon1405p1i1_highest_state_office_case_is_pontifical"],
+        (1405, "p1i2"): ["ReservedCase", "reservationForum",
+                          "canon1405p1i2_cardinal_case_is_pontifical"],
         (1406, "p1"): ["canon1406_judgment_by_other_judge_is_invalid"],
         (1405, "p2"): ["canon1405_specific_confirmation_requires_prior_mandate",
                         "canon1405_no_prior_mandate_blocks_review"],
@@ -169,10 +180,10 @@ def build() -> dict:
                         "canon1505_eleventh_day_recourse_is_late"],
         (1506, "main"): ["canon1506_one_month_without_decree_allows_admission_request",
                           "canon1506_no_admission_request_means_not_deemed_admitted"],
-        (1507, "p1"): ["canon1507_admission_requires_citation_absent_exception"],
+        (1507, "p1"): ["canon1507_admission_requires_citation_absent_exception", "citationResponseMethodSelected", "furtherAppearanceDecreePermitted", "canon1507_written_response_is_a_selected_response_route", "canon1507_appearance_to_settle_doubts_is_a_selected_response_route", "canon1507_new_appearance_decree_is_permitted_after_written_replies_when_necessary", "canon1507_new_appearance_decree_is_not_permitted_without_necessity"],
         (1507, "p2"): ["canon1507_twentieth_day_citation_is_timely",
                         "canon1507_twenty_first_day_citation_exceeds_period"],
-        (1507, "p3"): ["canon1507_appearance_waives_separate_citation"],
+        (1507, "p3"): ["appearanceRecordDuty", "canon1507_appearance_waives_separate_citation", "canon1507_appearance_requires_actuary_record"],
         (1508, "p1"): ["canon1508_citation_requires_notice_and_petition_or_grave_reason"],
         (1508, "p2"): ["canon1508_citation_requires_notice_and_petition_or_grave_reason"],
         (1509, "p1"): ["canon1509_notification_requires_record_of_fact_and_means"],
@@ -227,9 +238,12 @@ def build() -> dict:
         (1567, "p1"): ["canon1567_testimony_record_requires_notary_and_substance"],
         (1569, "p1"): ["canon1569_deposition_act_requires_review_and_all_signatures"],
         (1569, "p2"): ["canon1569_deposition_act_requires_review_and_all_signatures"],
-        (1572, "maini1"): ["canon1572_complete_credibility_review_checks_all_factors"],
-        (1572, "maini2"): ["canon1572_complete_credibility_review_checks_all_factors"],
-        (1572, "maini3"): ["canon1572_complete_credibility_review_checks_all_factors"],
+        (1572, "maini1"): ["WitnessCredibilityFactors", "credibilityAssessmentComplete",
+                            "canon1572_complete_credibility_review_checks_all_factors"],
+        (1572, "maini2"): ["WitnessCredibilityFactors", "credibilityAssessmentComplete",
+                            "canon1572_complete_credibility_review_checks_all_factors"],
+        (1572, "maini3"): ["WitnessCredibilityFactors", "credibilityAssessmentComplete",
+                            "canon1572_complete_credibility_review_checks_all_factors"],
         (1573, "main"): ["canon1573_single_witness_full_proof_requires_qualified_exception"],
         (1574, "main"): ["canon1574_law_or_judicial_order_requires_expert"],
         (1575, "main"): ["canon1575_expert_appointment_requires_judicial_selection_and_hearing"],
@@ -417,7 +431,9 @@ def build() -> dict:
                 proposed = parallel_mappings.get(f"CIC:{n}:{cid}@archive-unspanned", proposed)
             mapped += [name for name, _ in proposed if name not in mapped]
             mapping_paths = {name: module for name, module in proposed}
-            complete = bool(mapped and witness)
+            theorem_decls = [name for name in mapped
+                             if declaration_kind(name, mapping_paths) in {"theorem", "lemma"}]
+            complete = bool(theorem_decls and witness)
             archive.append({
                 "stable_id": f"CIC:{n}:{cid}@archive-{(witness or {}).get('source_sha256', 'unspanned')[:12]}",
                 "canon": n, "clause": cid, "version_track": "pinned_archive_page_witness",
@@ -444,9 +460,13 @@ def build() -> dict:
                                 f"CanonLaw/BookVII/{module}.lean"),
                 "mapping_modules": sorted({mapping_paths.get(name) or special_declaration_paths.get(name)
                                             for name in mapped}),
-                "lean_declarations": mapped, "proved_theorem_declarations": mapped,
-                "substantive_theorem_declarations": mapped,
+                "lean_declarations": mapped, "proved_theorem_declarations": theorem_decls,
+                "substantive_theorem_declarations": theorem_decls,
                 "source_context_note": (
+                    "The c.1572 lead-in's `requisitis, si opus sit, testimonialibus litteris` condition is modeled as required letters implying obtained letters; the four listed credibility factors remain separate inputs."
+                    if (n, cid) in {(1572, "maini1"), (1572, "maini2"), (1572, "maini3")} else
+                    "The c.1405 §1 lead-in limits these reservations to cases within c.1401. ReservedCase now carries that scope input; outside-domain cases are kept separate from diocesan, Rota, and papal forum assignments."
+                    if (n, cid) in {(1405, "p1i1"), (1405, "p1i2")} else
                     "Enumeration lead-in: the immediately following p1i1-p1i2 clauses define the listed trial objects; "
                     "this row is assessed with both child clauses, not as an independent object category."
                     if (n, cid) == (1400, "p1") else None),
@@ -463,7 +483,9 @@ def build() -> dict:
             proposed = parallel_mappings.get(stable_id, [])
             mapped += [name for name, _ in proposed if name not in mapped]
             mapping_paths = {name: module for name, module in proposed}
-            complete = bool(mapped)
+            theorem_decls = [name for name in mapped
+                             if declaration_kind(name, mapping_paths) in {"theorem", "lemma"}]
+            complete = bool(theorem_decls)
             registered.append({
                 "stable_id": f"CIC:{version['target']['canon']}:{clause['clause']}@{version['id']}",
                 "canon": int(version["target"]["canon"]), "clause": clause["clause"],
@@ -481,7 +503,8 @@ def build() -> dict:
                 "mapping_modules": sorted({mapping_paths.get(name) or special_declaration_paths.get(name)
                                             for name in mapped}),
                 "lean_declarations": mapped,
-                "proved_theorem_declarations": mapped, "substantive_theorem_declarations": mapped,
+                "proved_theorem_declarations": theorem_decls,
+                "substantive_theorem_declarations": theorem_decls,
                 "blocker": None if complete else "No explicit version-specific substantive theorem mapping; archive candidate declarations are not inherited."
             })
     rows = archive + registered

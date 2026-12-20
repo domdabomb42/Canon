@@ -21,6 +21,11 @@ structure ExclaustrationCase where
   exclaustratedMember : Prop
   obligationsIncompatibleWithExclaustration : Prop
   incompatibleObligationsReleased : Prop
+  memberRemainsDependentOnAndUnderCareOfSuperiors : Prop
+  cleric : Prop
+  clericRemainsSubjectToLocalOrdinary : Prop
+  indultProvidesOtherwiseForHabit : Prop
+  memberPermittedToWearHabit : Prop
 
 /- The archived and 2022 §1 texts differ at the ordinary grant limit.
    These predicates describe permission and reserved competence, not an
@@ -76,8 +81,12 @@ def ImposedExclaustrationByCanon686p3 (c : ExclaustrationCase) : Prop :=
     (c.apostolicSeeGrantsImposedExclaustration ∧ c.equityAndCharityObserved)
 
 def ExclaustratedObligationsByCanon687 (c : ExclaustrationCase) : Prop :=
-  (c.exclaustratedMember ∧ c.obligationsIncompatibleWithExclaustration) →
-    c.incompatibleObligationsReleased
+  ((c.exclaustratedMember ∧ c.obligationsIncompatibleWithExclaustration) →
+    c.incompatibleObligationsReleased) ∧
+    (c.exclaustratedMember → c.memberRemainsDependentOnAndUnderCareOfSuperiors) ∧
+    ((c.exclaustratedMember ∧ c.cleric) → c.clericRemainsSubjectToLocalOrdinary) ∧
+    ((c.exclaustratedMember ∧ ¬ c.indultProvidesOtherwiseForHabit) →
+      c.memberPermittedToWearHabit)
 
 theorem archive_ordinary_exclaustration_has_three_year_limit
     (c : VoluntaryExclaustrationCase)
@@ -153,7 +162,22 @@ theorem canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_
 theorem exclaustration_releases_only_incompatible_obligations
     (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
     (member : c.exclaustratedMember) (incompatible : c.obligationsIncompatibleWithExclaustration) :
-    c.incompatibleObligationsReleased := h ⟨member, incompatible⟩
+    c.incompatibleObligationsReleased := h.1 ⟨member, incompatible⟩
+
+theorem canon687_exclaustrated_member_remains_under_superior_care
+    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
+    (member : c.exclaustratedMember) :
+    c.memberRemainsDependentOnAndUnderCareOfSuperiors := h.2.1 member
+
+theorem canon687_exclaustrated_cleric_remains_subject_to_local_ordinary
+    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
+    (member : c.exclaustratedMember) (cleric : c.cleric) :
+    c.clericRemainsSubjectToLocalOrdinary := h.2.2.1 ⟨member, cleric⟩
+
+theorem canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise
+    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
+    (member : c.exclaustratedMember) (noIndultException : ¬ c.indultProvidesOtherwiseForHabit) :
+    c.memberPermittedToWearHabit := h.2.2.2 ⟨member, noIndultException⟩
 
 structure DepartureCase where
   temporaryProfessionExpired : Prop
@@ -233,7 +257,8 @@ def IndultEffectByCanon692 (d : DepartureCase) : Prop :=
   (d.indultGranted ∧ d.indultNotRejectedAtNotification) → d.indultTakesEffectOnNotification
 
 def ClericDepartureByCanon693 (d : DepartureCase) : Prop :=
-  (d.cleric ∧ d.acceptingBishopIncardinates) → d.clericalIndultGranted
+  d.cleric → d.clericalIndultGranted →
+    (d.acceptingBishopIncardinates ∨ d.bishopReceivesClericAdExperimentum)
 
 def AdExperimentumIncardinationByCanon693 (d : DepartureCase) : Prop :=
   (d.bishopReceivesClericAdExperimentum ∧ d.fiveYearsOfExperimentCompleted ∧
@@ -303,10 +328,10 @@ theorem departure_indult_takes_effect_at_notification_if_not_rejected
     (granted : d.indultGranted) (notRejected : d.indultNotRejectedAtNotification) :
     d.indultTakesEffectOnNotification := h ⟨granted, notRejected⟩
 
-theorem cleric_departure_requires_bishop_incardination
+theorem cleric_departure_indult_requires_incardination_or_ad_experimentum
     (d : DepartureCase) (h : ClericDepartureByCanon693 d)
-    (cleric : d.cleric) (incardinated : d.acceptingBishopIncardinates) :
-    d.clericalIndultGranted := h ⟨cleric, incardinated⟩
+    (cleric : d.cleric) (indult : d.clericalIndultGranted) :
+    d.acceptingBishopIncardinates ∨ d.bishopReceivesClericAdExperimentum := h cleric indult
 
 theorem canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal
     (d : DepartureCase) (h : AdExperimentumIncardinationByCanon693 d)

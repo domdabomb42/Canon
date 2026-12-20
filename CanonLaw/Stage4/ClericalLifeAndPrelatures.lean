@@ -28,6 +28,12 @@ structure ClericalObligation where
   clericAssumesCivilPowerOffice : Prop
   ordinaryPermissionForLayGoodsManagement : Prop
   managesLayPersonGoods : Prop
+  undertakesSecularOfficeRequiringAccounts : Prop
+  givesSurety : Prop
+  consultsOwnOrdinaryBeforeSurety : Prop
+  signsPromissoryNote : Prop
+  noteCreatesObligationToPayMoney : Prop
+  noteHasDefinedCause : Prop
   clericConductsTradeForOwnAdvantage : Prop
   tradeProhibited : Prop
 
@@ -49,8 +55,20 @@ def ClericalOfficeByCanon274p1 (c : ClericalObligation) : Prop :=
 def AssignedFunctionByCanon274p2 (c : ClericalObligation) : Prop :=
   (c.cleric ∧ c.legitimatelyAssignedOffice) → c.fulfillsAssignedFunction
 
+def ClericalFinancialConductLimitsByCanon285p4 (c : ClericalObligation) : Prop :=
+  ((c.managesLayPersonGoods \/ c.undertakesSecularOfficeRequiringAccounts) →
+      c.ordinaryPermissionForLayGoodsManagement) /\
+    (c.givesSurety → c.consultsOwnOrdinaryBeforeSurety) /\
+    (c.signsPromissoryNote →
+      (¬ c.noteCreatesObligationToPayMoney \/ c.noteHasDefinedCause))
+
+/- This definition follows the pinned Latin text's "nulla definita causa" clause.
+   The paired English witness phrases the note condition as payment "on demand";
+   translation alignment remains unverified, so the English wording is not used
+   to add a second interpretation to the source model. -/
+
 def LayGoodsManagementByCanon285p4 (c : ClericalObligation) : Prop :=
-  c.managesLayPersonGoods → c.ordinaryPermissionForLayGoodsManagement
+  ClericalFinancialConductLimitsByCanon285p4 c
 
 def CivilPowerOfficeByCanon285p3 (c : ClericalObligation) : Prop :=
   c.clericAssumesCivilPowerOffice → c.forbiddenCivilPowerOffice
@@ -83,9 +101,38 @@ theorem cleric_fulfills_legitimately_assigned_function
     (cleric : c.cleric) (assigned : c.legitimatelyAssignedOffice) :
     c.fulfillsAssignedFunction := h ⟨cleric, assigned⟩
 
-theorem lay_goods_management_requires_ordinary_permission
-    (c : ClericalObligation) (h : LayGoodsManagementByCanon285p4 c)
-    (manages : c.managesLayPersonGoods) : c.ordinaryPermissionForLayGoodsManagement := h manages
+theorem canon285p4_administration_surety_and_promissory_note_limits
+    (c : ClericalObligation) (h : ClericalFinancialConductLimitsByCanon285p4 c) :
+    ((c.managesLayPersonGoods \/ c.undertakesSecularOfficeRequiringAccounts) →
+        c.ordinaryPermissionForLayGoodsManagement) /\
+      (c.givesSurety → c.consultsOwnOrdinaryBeforeSurety) /\
+      (c.signsPromissoryNote →
+        (¬ c.noteCreatesObligationToPayMoney \/ c.noteHasDefinedCause)) := h
+
+theorem canon285p4_unlicensed_management_or_accountable_office_fails
+    (c : ClericalObligation)
+    (trigger : c.managesLayPersonGoods \/ c.undertakesSecularOfficeRequiringAccounts)
+    (missingPermission : ¬ c.ordinaryPermissionForLayGoodsManagement) :
+    ¬ ClericalFinancialConductLimitsByCanon285p4 c := by
+  intro compliant
+  exact missingPermission (compliant.1 trigger)
+
+theorem canon285p4_surety_without_ordinary_consultation_fails
+    (c : ClericalObligation) (surety : c.givesSurety)
+    (missingConsultation : ¬ c.consultsOwnOrdinaryBeforeSurety) :
+    ¬ ClericalFinancialConductLimitsByCanon285p4 c := by
+  intro compliant
+  exact missingConsultation (compliant.2.1 surety)
+
+theorem canon285p4_undefined_money_note_cannot_be_signed
+    (c : ClericalObligation) (signs : c.signsPromissoryNote)
+    (moneyObligation : c.noteCreatesObligationToPayMoney)
+    (noDefinedCause : ¬ c.noteHasDefinedCause) :
+    ¬ ClericalFinancialConductLimitsByCanon285p4 c := by
+  intro compliant
+  rcases compliant.2.2 signs with noMoneyObligation | definedCause
+  · exact noMoneyObligation moneyObligation
+  · exact noDefinedCause definedCause
 
 theorem clerical_trade_for_own_advantage_is_prohibited
     (c : ClericalObligation) (h : TradeByCanon286 c)

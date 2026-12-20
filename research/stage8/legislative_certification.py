@@ -69,7 +69,11 @@ def certify() -> dict:
         if p.get("fully_integrated") is not True: reasons.append("stage5_integration_incomplete")
         if p.get("independent_legal_review") is not True: reasons.append("independent_legal_review_missing")
         reasons.extend(_applicability_blockers(p))
-        if not candidates: reasons.append("source_linked_stage8_rule_missing")
+        source_scope_context_only = p.get("stage4_formalization_status") == "context_only"
+        if source_scope_context_only:
+            reasons.append("stage4_source_scope_context_only")
+        elif not candidates:
+            reasons.append("source_linked_stage8_rule_missing")
         if candidates and not any(m.get("proof_correspondence") == "lean_kernel_verified" for m in candidates):
             reasons.append("lean_correspondence_not_verified")
         passed = not reasons
@@ -82,7 +86,10 @@ def certify() -> dict:
             "selected_version": p.get("legislative_version"),
             "evidence_fields": {key: _field_evidence(p, key) for key in [
                 "legislative_version", "unresolved_applicability", "independent_legal_review",
-                "individual_applicability_screen_complete", "fully_integrated", "source_span_present", "alignment_status"]},
+                "individual_applicability_screen_complete", "fully_integrated", "source_span_present",
+                "alignment_status", "stage4_formalization_status"]},
+            "source_scope_status": ("context_only_not_an_operative_rule"
+                if source_scope_context_only else "operative_or_unclassified"),
             "stage5_applicability_status": p.get("stage5_status"),
             "stage8_lean_verified_rule_candidates": [m["declaration"] for m in candidates
                 if m.get("proof_correspondence") == "lean_kernel_verified"],
@@ -99,7 +106,8 @@ def certify() -> dict:
         "gates": ["complete source witness and reviewed alignment", "selected instrument and effective date",
             "earlier legislative history complete", "Stage 5 law-in-force flag explicitly certified",
             "individual applicability screen complete", "Stage 5 fully integrated", "independent legal review",
-            "no unresolved applicability", "source-linked Stage 8 rule", "Lean correspondence kernel-verified"],
+            "no unresolved applicability", "source-linked Stage 8 rule for operative provisions",
+            "Lean correspondence kernel-verified"],
         "limitations": ["passing all gates is an evidence workflow state, not a legal conclusion",
             "no provision is certified from absence of a blocker", "Stage 5 metadata is consumed as recorded and not inferred"],
         "records": rows}

@@ -90,7 +90,7 @@ DECLARATIONS = {
     (233, "p1"): ["CommunityVocationDutyByCanon233p1", "christian_community_fosters_sacred_vocations"],
     (233, "p2"): ["MatureCandidateCareByCanon233p2", "mature_candidate_is_prudently_assisted_and_prepared"],
     (234, "p1"): ["ExistingMinorSeminaryByCanon234p1", "ErectionByCanon234p1", "existing_minor_seminary_is_preserved_and_fostered", "bishop_erects_minor_seminary_when_judged_expedient"],
-    (234, "p2"): ["PreparatoryStudiesByCanon234p2", "exception_does_not_trigger_universal_local_curriculum_rule"],
+    (234, "p2"): ["PreparatoryStudiesByCanon234p2", "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies", "exception_does_not_trigger_universal_local_curriculum_rule"],
     (235, "p1"): ["MajorSeminaryDurationByCanon235p1", "shorter_major_formation_route_never_falls_below_four_years"],
     (235, "p2"): ["OutsideSeminaryFormationByCanon235p2", "priest_supervises_legitimately_external_candidate"],
     (236, "main"): ["PermanentDeaconGeneralFormationByCanon236", "permanent_deacon_formation_is_governed_by_conference_norms"],
@@ -474,9 +474,9 @@ DECLARATIONS = {
     (466, "main"): ["SynodLegislatorByCanon466", "diocesan_synod_members_consult_but_bishop_alone_legislates"],
     (461, "p1"): ["SynodCelebrationByCanon461p1", "bishop_convokes_synod_when_pastoral_circumstances_suggest"],
     (463, "p1"): ["SynodRequiredParticipantsByCanon463p1",
-        "canon463p1_required_clergy_laity_and_local_superiors_are_called",
-        "SynodMandatoryAttendanceByCanon463",
-        "mandatory_synod_member_attends_unless_legitimately_impeded"],
+        "SynodParticipantSelectionRulesByCanon463p1",
+        "canon463p1_required_members_owe_participation",
+        "canon463p1_member_selection_obeys_source_criteria"],
     (464, "main"): ["SynodNoProxyByCanon464", "impeded_synod_member_cannot_send_proxy"],
     (465, "main"): ["SynodFreeDiscussionByCanon465", "synod_members_have_free_discussion_of_questions"],
     (436, "p1i1"): ["SuffraganVigilanceByCanon436p1i1", "metropolitan_reports_abuses_and_safeguards_discipline"],
@@ -684,7 +684,7 @@ DECLARATIONS = {
     (624, "p1"): ["CanonicalSuperiorTermByCanon624", "canon624_superior_terms_are_suitable_and_proper_law_limits_continuity"],
     (624, "p2"): ["CanonicalSuperiorTermByCanon624", "canon624_superior_terms_are_suitable_and_proper_law_limits_continuity"],
     (624, "p3"): ["SuperiorTransferByCanon624p3", "canon624p3_superior_may_be_removed_or_transferred_for_proper_cause"],
-    (625, "p1"): ["SuperiorConstitutionByCanon625p1", "canon625p1_superiors_are_constituted_under_constitutions_and_universal_law"],
+    (625, "p1"): ["SuperiorConstitutionByCanon625p1", "canon625p1_supreme_moderator_is_designated_under_constitutions"],
     (625, "p2"): ["ReservedElectionPresidencyByCanon625p2", "canon625p2_bishop_presides_reserved_elections"],
     (625, "p3"): ["SuperiorAppointmentByCanon625", "canon625_other_superior_appointment_respects_confirmation_or_consultation"],
     (626, "main"): ["SuperiorSelectionByCanon626", "canon626_selections_follow_law_and_exclude_favoritism"],
@@ -704,8 +704,8 @@ DECLARATIONS = {
     (631, "p2"): ["ChapterConstitutionByCanon631p2p3", "canon631_chapter_scope_and_member_suggestions_follow_constitutions"],
     (631, "p3"): ["ChapterConstitutionByCanon631p2p3", "canon631_chapter_scope_and_member_suggestions_follow_constitutions"],
     (632, "main"): ["OtherAssembliesByCanon632", "canon632_proper_law_defines_other_chapters_and_assemblies"],
-    (633, "p1"): ["ParticipationByCanon633", "canon633_participation_organs_serve_common_good_with_discretion"],
-    (633, "p2"): ["ParticipationByCanon633", "canon633_participation_organs_serve_common_good_with_discretion"],
+    (633, "p1"): ["ParticipationOrganFaithfulnessByCanon633p1", "canon633p1_participation_organs_faithfully_follow_law"],
+    (633, "p2"): ["ParticipationExpressionByCanon633p2", "canon633p2_organs_prudently_express_all_members_concern"],
     (634, "p2"): ["CollectivePovertyByCanon634p2", "canon634p2_institute_avoids_luxury_excess_profit_and_accumulation"],
     (636, "p1"): ["InstituteEconomistByCanon636", "canon636_economist_is_distinct_and_accountable"],
     (636, "p2"): ["InstituteEconomistByCanon636", "canon636_economist_is_distinct_and_accountable"],
@@ -816,7 +816,7 @@ DECLARATIONS = {
     (680, "main"): ["ApostolicCoordinationByCanon680", "canon680_diocesan_coordination_preserves_institute_character"],
     (681, "p1"): ["EntrustedWorkAuthorityByCanon681p1", "canon681p1_entrusted_work_is_under_bishop_direction_without_erasing_superior_rights"],
     (682, "p2"): ["RemovalOfEntrustedOfficeByCanon682p2", "canon682p2_either_authority_can_remove_after_notifying_the_other"],
-    (683, "p1"): ["EpiscopalVisitationByCanon683p1", "canon683p1_visitation_excludes_school_only_for_institute_students"],
+    (683, "p1"): ["EpiscopalVisitationByCanon683p1", "canon683p1_eligible_work_is_within_bishops_visitation_faculty"],
     (683, "p2"): ["EpiscopalRemedyByCanon683p2", "canon683p2_bishop_may_remedy_abuse_after_warning_is_futile"],
     (671, "main"): ["ExternalOfficeByCanon671", "external_office_requires_major_superior_permission"],
     (675, "p3"): ["ChurchMandateByCanon675p3", "church_mandated_apostolate_requires_competent_mission"],
@@ -869,7 +869,7 @@ DECLARATIONS = {
     (703, "main"): ["canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
                     "canon703_followup_is_dismissal_process_or_apostolic_referral"],
     (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
-    (687, "main"): ["ExclaustratedObligationsByCanon687", "exclaustration_releases_only_incompatible_obligations"],
+    (687, "main"): ["ExclaustratedObligationsByCanon687", "exclaustration_releases_only_incompatible_obligations", "canon687_exclaustrated_member_remains_under_superior_care", "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary", "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"],
     (688, "p1"): ["TemporaryProfessionDepartureByCanon688p1", "temporary_profession_expiry_and_petition_allow_departure"],
     (688, "p2"): ["TemporaryDepartureIndultCase",
                     "ArchivePontificalDeparturePermissionByCanon688p2",
@@ -884,7 +884,7 @@ DECLARATIONS = {
     (691, "p1"): ["PerpetualDeparturePetitionByCanon691p1", "perpetual_departure_indult_is_sought_through_supreme_moderator"],
     (691, "p2"): ["PerpetualDepartureAuthorityByCanon691p2", "canon691p2_perpetual_departure_authority_tracks_institute_right"],
     (692, "main"): ["IndultEffectByCanon692", "departure_indult_takes_effect_at_notification_if_not_rejected"],
-    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_requires_bishop_incardination", "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"],
+    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_indult_requires_incardination_or_ad_experimentum", "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"],
     (704, "main"): ["SeparationReportByCanon704", "canon704_separated_religious_are_included_in_report_to_apostolic_see"],
     (705, "main"): ["ReligiousBishopByCanon705", "canon705_raised_religious_bishop_remains_member_and_obeys_only_pontiff"],
     (706, "main"): ["GoodsOfReligiousBishopByCanon706", "canon706_religious_bishop_goods_respect_profession_status_and_donor_intent"],
@@ -998,7 +998,7 @@ DECLARATIONS = {
     (280, "main"): ["ClericalCommonLifeByCanon280", "canon280_common_life_is_recommended_and_preserved_if_established"],
     (285, "p3"): ["CivilPowerOfficeByCanon285p3"],
     (285, "p3"): ["PublicCivilOfficeByCanon285p3", "canon285p3_cleric_public_office_entailing_civil_power_is_forbidden"],
-    (285, "p4"): ["LayGoodsManagementByCanon285p4", "lay_goods_management_requires_ordinary_permission"],
+    (285, "p4"): ["ClericalFinancialConductLimitsByCanon285p4", "canon285p4_administration_surety_and_promissory_note_limits"],
     (286, "main"): ["TradeByCanon286", "clerical_trade_for_own_advantage_is_prohibited"],
     (290, "main"): ["LossRoutesByCanon290", "legal_loss_route_changes_clerical_status_not_ordained_fact"],
     (290, "maini1"): ["LossRoutesByCanon290", "legal_loss_route_changes_clerical_status_not_ordained_fact"],
@@ -1055,7 +1055,7 @@ DECLARATIONS = {
     (540, "p2"): ["AdministratorRestraintByCanon540p2", "parochial_administrator_preserves_pastor_rights_and_parish_goods"],
     (540, "p3"): ["AdministratorAccountByCanon540p3", "canon540p3_administrator_renders_account_to_pastor"],
     (541, "p1"): ["InterimParishGovernanceByCanon541p1", "canon541p1_vicar_assumes_interim_governance_until_administrator", "NoVicarInterimGovernanceByCanon541p1", "canon541p1_without_vicar_particular_law_selects_interim_priest"],
-    (531, "main"): ["OfferingDispositionByCanon531", "offerings_from_parochial_functions_follow_diocesan_disposition_norm"],
+    (531, "main"): ["OfferingDispositionByCanon531", "ParishFundOfferingByCanon531", "DiocesanOfferingNormsByCanon531", "offerings_from_parochial_functions_follow_diocesan_disposition_norm", "canon531_diocesan_bishop_sets_norms_after_hearing_council", "canon531_diocesan_bishop_has_competence_to_establish_offering_norms"],
     (535, "p2"): ["BaptismRegisterByCanon535p2"],
     (535, "p3"): ["ParishSealByCanon535p3", "parish_keeps_seal_and_records_juridic_status_documents"],
     (537, "main"): ["ParishFinanceCouncilByCanon537"],
@@ -1124,15 +1124,15 @@ DECLARATIONS = {
     (460, "main"): ["SynodDefinitionByCanon460", "canon460_diocesan_synod_is_selected_assistance_for_whole_community"],
     (461, "p2"): ["MultipleDioceseSynodByCanon461p2", "canon461p2_bishop_with_multiple_trusts_may_convocate_one_synod"],
     (462, "p2"): ["SynodDelegatedPresidencyByCanon462p2", "canon462p2_bishop_presides_but_may_delegate_individual_sessions"],
-    (463, "p1i1"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i2"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i3"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i4"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i5"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i6"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i7"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i8"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
-    (463, "p1i9"): ["SynodRequiredParticipantsByCanon463p1", "canon463p1_required_clergy_laity_and_local_superiors_are_called"],
+    (463, "p1i1"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i1_coadjutor_and_auxiliary_bishops_are_called"],
+    (463, "p1i2"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i2_general_episcopal_and_judicial_vicars_are_called"],
+    (463, "p1i3"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i3_cathedral_canons_are_called"],
+    (463, "p1i4"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i4_presbyteral_council_members_are_called"],
+    (463, "p1i5"): ["SynodLayMemberSelectionByCanon463p1", "canon463p1_lay_member_selection_uses_council_or_bishop_route"],
+    (463, "p1i6"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i6_major_seminary_rector_is_called"],
+    (463, "p1i7"): ["SynodOtherRequiredMembersByCanon463p1", "canon463p1i7_forane_vicars_are_called"],
+    (463, "p1i8"): ["SynodForanePresbyterSelectionByCanon463p1", "canon463p1_forane_presbyter_selection_uses_local_souls_pastors"],
+    (463, "p1i9"): ["SynodReligiousSuperiorSelectionByCanon463p1", "canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop"],
     (463, "p2"): ["SynodOtherMembersByCanon463p2", "canon463p2_bishop_may_call_other_clerics_consecrated_or_lay_faithful"],
     (463, "p3"): ["SynodObserversByCanon463p3", "canon463p3_non_catholic_observers_require_bishops_judgment_of_opportunity"],
     (468, "p1"): ["BishopSuspendsSynodByCanon468p1", "canon468p1_bishop_may_suspend_or_dissolve_synod_by_prudent_judgment"],
@@ -1448,9 +1448,17 @@ def build() -> dict:
                 row["source_split_recovery"] = split_recovery
             if (n, cid) == (463, "p1"):
                 row["source_context_note"] = (
-                    "Enumeration lead-in: the immediate p1i1-p1i9 list supplies the required member classes. "
-                    "Coverage separately maps the complete call list and the general attendance duty; the two "
-                    "predicates are not a proof about an identified person across structures."
+                    "The p1 lead-in requires the listed people to be summoned as synod members and binds them "
+                    "to participate. The formal rule includes an aggregate participation-duty premise and the "
+                    "selection routes for lay members, forane presbyters, and religious superiors. These remain "
+                    "untyped propositions; they do not identify or verify actual participants."
+                )
+            if (n, cid) == (443, "p1i3"):
+                row["source_context_note"] = (
+                    "This is a p1 item in the three-class deliberative-membership list. The special-function "
+                    "titular-bishop class is qualified by a function entrusted by the Apostolic See or Episcopal "
+                    "Conference and exercised in the territory; the Stage 4 rule requires both qualifiers before "
+                    "it yields the call and deliberative vote."
                 )
             if n == 746:
                 row["source_editorial_annotation"] = (

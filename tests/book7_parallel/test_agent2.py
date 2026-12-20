@@ -71,6 +71,14 @@ def test_exact_source_references_are_preserved():
             assert row["source_reference"]["end"] is None
 
 
+def test_canon1572_model_requires_letters_when_needed():
+    text, declarations = _decls()
+    for field in ("testimonialLettersNeeded", "testimonialLettersObtained"):
+        assert re.search(rf"\b{field}\s*:\s*Bool", text)
+    assert "f.testimonialLettersNeeded = false ∨ f.testimonialLettersObtained = true" in text
+    assert "canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation" in declarations
+
+
 def test_agent_module_compiles_with_checkpoint_dependencies():
     result = subprocess.run(
         ["lake", "build", "CanonLaw.BookVII.Parallel.Agent2",

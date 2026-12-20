@@ -42,12 +42,12 @@
     "historical_direct_version_specific_witnesses": 190,
     "historical_agent_visually_collated_witnesses": 195,
     "source_linked_clause_models": 462,
-    "substantive_mapped_theorems": 567,
+    "substantive_mapped_theorems": 573,
     "assumed_rule_mapped_theorems": 0,
     "assumed_consequence_mapped_theorems": 0,
     "external_judgment_premise_theorems": 4,
     "coverage_rate": 1.0,
-    "penal_law_theorem_declarations": 729
+    "penal_law_theorem_declarations": 736
   },
   "source_certification": {
     "pinned_hashes_and_available_spans_verified": true,
@@ -191,7 +191,7 @@
       "stable_id": "CIC:1312:p1@1983-aas-85cd71a9fcf1",
       "canon": 1312,
       "clause": "p1",
-      "latin_text": "Sanctiones poenales in Ecclesia sunt :",
+      "latin_text": "Sanctiones poenales in Ecclesia sunt : 1° poenae medicinales seu censurae, quae in cann. 1331-1333 recensentur ; 2° poenae expiatoriae, de quibus in can. 1336.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -199,21 +199,25 @@
         "pdf_page_end_zero_based": 257,
         "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
         "ocr_clause_start": 262,
-        "ocr_clause_end": 303,
+        "ocr_clause_end": 429,
         "canon_pdf_page_start_zero_based": 257,
         "canon_pdf_page_end_zero_based": 257,
         "canon_extracted_text_sha256": "81a85cd5c126d80705bcd61e45c394f7926f2a977636e434535fadc45af76a77",
-        "ocr_clause_fragment_sha256": "15141826d01a11d4e43ea217096ce1e81239bd9bea4095700e5d053d8cf3deca",
-        "visual_correction": null,
-        "normalized_clause_sha256": "66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604",
-        "clause_text_sha256": "66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604"
+        "ocr_clause_fragment_sha256": "6b02ccf6b6a90ebafea1a9fa0c9ce446db2bba85d3415ccc599aaa6fadddce9d",
+        "visual_correction": {
+          "ocr_normalized_clause_sha256": "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
+          "replacement_from": "I o",
+          "replacement_to": "1°"
+        },
+        "normalized_clause_sha256": "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b",
+        "clause_text_sha256": "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b"
       },
       "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
       "agent_visual_collation": {
         "pdf_page_zero_based": 257,
         "printed_page": 227,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604",
+        "date": "2026-12-20",
+        "normalized_clause_sha256": "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b",
         "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
       },
       "english_text": null,
@@ -239,7 +243,7 @@
       "blocker": null,
       "historical_direct_proof": {
         "basis": "version_specific_original_1983_clause_model",
-        "original_clause_sha256": "66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604",
+        "original_clause_sha256": "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b",
         "agent_visual_collation_complete": true,
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
@@ -7931,13 +7935,16 @@
         "OriginalLawRemissionCaseByCanon1355",
         "OriginalLawRemissionRoleByCanon1355",
         "OriginalMayRemitLawPenaltyByCanon1355",
-        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
+        "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "proved_theorem_declarations": [
-        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
+        "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "substantive_theorem_declarations": [
-        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+        "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
+        "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -7947,7 +7954,8 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route"
+          "canon1355p1i1_1983_promoting_ordinary_has_first_remission_route",
+          "canon1355p1i1_1983_decree_imposing_ordinary_has_separate_remission_route"
         ]
       }
     },
@@ -10432,14 +10440,14 @@
       "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
       "lean_declarations": [
         "OriginalLibertyCaseByCanon1375",
-        "OriginalJustPenaltyPermittedByCanon1375",
-        "canon1375_1983_each_listed_liberty_interference_permits_just_penalty"
+        "OriginalJustPenaltyDutyByCanon1375",
+        "canon1375_1983_each_listed_liberty_interference_requires_just_penalty"
       ],
       "proved_theorem_declarations": [
-        "canon1375_1983_each_listed_liberty_interference_permits_just_penalty"
+        "canon1375_1983_each_listed_liberty_interference_requires_just_penalty"
       ],
       "substantive_theorem_declarations": [
-        "canon1375_1983_each_listed_liberty_interference_permits_just_penalty"
+        "canon1375_1983_each_listed_liberty_interference_requires_just_penalty"
       ],
       "blocker": null,
       "historical_direct_proof": {
@@ -10449,7 +10457,7 @@
         "contextual_legal_review_complete": false,
         "law_in_force_certified": false,
         "selected_substantive_theorems": [
-          "canon1375_1983_each_listed_liberty_interference_permits_just_penalty"
+          "canon1375_1983_each_listed_liberty_interference_requires_just_penalty"
         ]
       }
     },
@@ -14263,14 +14271,17 @@
         "PenalPreceptByCanon1319",
         "PenalPreceptAllowedByCanon1319p1",
         "canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept",
+        "canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept",
         "canon1319p1_lack_of_precept_competence_blocks_penal_precept"
       ],
       "proved_theorem_declarations": [
         "canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept",
+        "canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept",
         "canon1319p1_lack_of_precept_competence_blocks_penal_precept"
       ],
       "substantive_theorem_declarations": [
         "canon1319p1_perpetual_expiatory_penalty_cannot_be_threatened_by_precept",
+        "canon1319p1_indeterminate_penalty_cannot_be_threatened_by_precept",
         "canon1319p1_lack_of_precept_competence_blocks_penal_precept"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -23273,13 +23284,16 @@
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
         "CanRemitByCanon1355",
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "proved_theorem_declarations": [
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "substantive_theorem_declarations": [
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -23340,13 +23354,19 @@
         "RemissionAuthorityRoleByCanon1355",
         "RemissionCaseByCanon1355",
         "CanRemitByCanon1355",
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
+        "canon1355p1_promoter_route_requires_promoting_ordinary_to_promote"
       ],
       "proved_theorem_declarations": [
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
+        "canon1355p1_promoter_route_requires_promoting_ordinary_to_promote"
       ],
       "substantive_theorem_declarations": [
-        "canon1355p1_promoting_ordinary_remits_unreserved_penalty"
+        "canon1355p1_promoting_ordinary_remits_unreserved_penalty",
+        "canon1355p1_decree_imposing_ordinary_has_separate_remission_route",
+        "canon1355p1_promoter_route_requires_promoting_ordinary_to_promote"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],
@@ -24286,16 +24306,23 @@
       "lean_declarations": [
         "CensureRemissionCaseByCanon1358",
         "CensureRemissionMayBeGrantedByCanon1358p1",
+        "CensureRemissionNotDeniedByCanon1358p1",
         "canon1358p1_censure_not_remitted_while_contumacy_remains",
-        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends"
+        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+        "canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+        "canon1358p1_denial_after_contumacy_and_reparation_fails"
       ],
       "proved_theorem_declarations": [
         "canon1358p1_censure_not_remitted_while_contumacy_remains",
-        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends"
+        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+        "canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+        "canon1358p1_denial_after_contumacy_and_reparation_fails"
       ],
       "substantive_theorem_declarations": [
         "canon1358p1_censure_not_remitted_while_contumacy_remains",
-        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends"
+        "canon1358p1_reparation_condition_still_applies_after_contumacy_ends",
+        "canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation",
+        "canon1358p1_denial_after_contumacy_and_reparation_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "assumed_consequence_theorem_declarations": [],

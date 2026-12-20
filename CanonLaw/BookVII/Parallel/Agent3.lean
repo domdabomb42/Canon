@@ -89,19 +89,46 @@ theorem canon1637p2_joint_and_several_obligation_extends_challenge
 /-- C. 1637 Ã‚Â§3: incidental appeal on another head has a peremptory fifteen-day
 window measured from notification of the principal appeal. This counted-day
 input does not itself implement calendar-time computation. -/
-def incidentalAppealWithinFifteenDays (daysFromPrincipalNotice : Nat) : Bool :=
-  decide (daysFromPrincipalNotice <= 15)
+structure IncidentalAppealFacts where
+  principalAppealFiledByOneParty : Bool
+  incidentalAppealFiledByOpposingParty : Bool
+  differentSentenceHead : Bool
+  ordinaryAppealPeriodExpired : Bool
+  daysFromPrincipalNotice : Nat
+  deriving DecidableEq, Repr
+
+def incidentalAppealWithinFifteenDays (f : IncidentalAppealFacts) : Bool :=
+  decide (f.principalAppealFiledByOneParty = true /\
+    f.incidentalAppealFiledByOpposingParty = true /\
+    f.differentSentenceHead = true /\ f.daysFromPrincipalNotice <= 15)
+
+def incidentalAppealAtFifteenDays : IncidentalAppealFacts :=
+  { principalAppealFiledByOneParty := true
+    incidentalAppealFiledByOpposingParty := true
+    differentSentenceHead := true
+    ordinaryAppealPeriodExpired := false
+    daysFromPrincipalNotice := 15 }
 
 theorem canon1637p3_incidental_appeal_accepted_at_fifteenth_day :
-    incidentalAppealWithinFifteenDays 15 = true := by decide
+    incidentalAppealWithinFifteenDays incidentalAppealAtFifteenDays = true := by decide
 
 theorem canon1637p3_incidental_appeal_rejected_after_fifteen_day_limit :
-    incidentalAppealWithinFifteenDays 16 = false := by decide
+    incidentalAppealWithinFifteenDays { incidentalAppealAtFifteenDays with
+      daysFromPrincipalNotice := 16 } = false := by decide
 
-theorem canon1637p3_expired_ordinary_time_does_not_defeat_timely_incidental_appeal
-    (daysFromPrincipalNotice : Nat)
-    (h : incidentalAppealWithinFifteenDays daysFromPrincipalNotice = true) :
-    daysFromPrincipalNotice <= 15 := of_decide_eq_true h
+theorem canon1637p3_missing_principal_appeal_blocks_incidental_route :
+    incidentalAppealWithinFifteenDays { incidentalAppealAtFifteenDays with
+      principalAppealFiledByOneParty := false } = false := by decide
+
+theorem canon1637p3_incidental_appeal_requires_opposing_party_and_different_head :
+    incidentalAppealWithinFifteenDays { incidentalAppealAtFifteenDays with
+      incidentalAppealFiledByOpposingParty := false } = false /\
+    incidentalAppealWithinFifteenDays { incidentalAppealAtFifteenDays with
+      differentSentenceHead := false } = false := by decide
+
+theorem canon1637p3_expired_ordinary_time_does_not_defeat_timely_incidental_appeal :
+    incidentalAppealWithinFifteenDays { incidentalAppealAtFifteenDays with
+      ordinaryAppealPeriodExpired := true } = true := by decide
 
 /-- C. 1637 Ã‚Â§4: absent evidence to the contrary, an appeal is presumed to
 challenge every head of the sentence. -/
@@ -1203,31 +1230,83 @@ register annotations of nullity and any prohibitions. -/
 structure ExecutableNullityNotificationFacts where
   sentenceExecutable : Bool
   vicarNotifiedLocalOrdinary : Bool
-  ordinaryCausedMarriageRegisterAnnotation : Bool
-  ordinaryCausedBaptismRegisterAnnotation : Bool
-  nullityAndAnyProhibitionsRecorded : Bool
+  vicarNotifiedImmediatelyAfterExecution : Bool
+  marriageRegisterAnnotationMade : Bool
+  marriageRegisterAnnotationPromptlyMade : Bool
+  marriageRegisterNotesNullityAndAnyProhibitions : Bool
+  baptismRegisterAnnotationMade : Bool
+  baptismRegisterAnnotationPromptlyMade : Bool
+  baptismRegisterNotesNullityAndAnyProhibitions : Bool
   deriving DecidableEq, Repr
 
 def executableNullityNotificationCompliant (f : ExecutableNullityNotificationFacts) : Bool :=
-  f.sentenceExecutable && f.vicarNotifiedLocalOrdinary &&
-    f.ordinaryCausedMarriageRegisterAnnotation && f.ordinaryCausedBaptismRegisterAnnotation &&
-    f.nullityAndAnyProhibitionsRecorded
+  decide (f.sentenceExecutable = true ->
+    (f.vicarNotifiedLocalOrdinary = true /\
+      f.vicarNotifiedImmediatelyAfterExecution = true /\
+      f.marriageRegisterAnnotationMade = true /\ f.marriageRegisterAnnotationPromptlyMade = true /\
+      f.marriageRegisterNotesNullityAndAnyProhibitions = true /\
+      f.baptismRegisterAnnotationMade = true /\ f.baptismRegisterAnnotationPromptlyMade = true /\
+      f.baptismRegisterNotesNullityAndAnyProhibitions = true))
 
 theorem canon1682p2_executable_sentence_requires_local_ordinary_notification_and_both_annotations
     (f : ExecutableNullityNotificationFacts)
-    (h : executableNullityNotificationCompliant f = true) :
-    And (f.vicarNotifiedLocalOrdinary = true)
-      (And (f.ordinaryCausedMarriageRegisterAnnotation = true)
-        (And (f.ordinaryCausedBaptismRegisterAnnotation = true)
-          (f.nullityAndAnyProhibitionsRecorded = true))) := by
-  simp [executableNullityNotificationCompliant] at h
-  exact And.intro h.1.1.1.2 (And.intro h.1.1.2 (And.intro h.1.2 h.2))
+    (h : executableNullityNotificationCompliant f = true)
+    (executed : f.sentenceExecutable = true) :
+    f.vicarNotifiedLocalOrdinary = true /\
+      f.vicarNotifiedImmediatelyAfterExecution = true /\
+      f.marriageRegisterAnnotationMade = true /\ f.marriageRegisterAnnotationPromptlyMade = true /\
+      f.marriageRegisterNotesNullityAndAnyProhibitions = true /\
+      f.baptismRegisterAnnotationMade = true /\ f.baptismRegisterAnnotationPromptlyMade = true /\
+      f.baptismRegisterNotesNullityAndAnyProhibitions = true :=
+  (of_decide_eq_true h) executed
 
 theorem canon1682p2_missing_baptismal_annotation_is_noncompliant
     (f : ExecutableNullityNotificationFacts)
-    (h : f.ordinaryCausedBaptismRegisterAnnotation = false) :
+    (executed : f.sentenceExecutable = true)
+    (h : f.baptismRegisterAnnotationMade = false) :
     executableNullityNotificationCompliant f = false := by
-  simp [executableNullityNotificationCompliant, h]
+  simp [executableNullityNotificationCompliant, executed, h]
+
+theorem canon1682p2_missing_prompt_marriage_annotation_is_noncompliant
+    (f : ExecutableNullityNotificationFacts)
+    (executed : f.sentenceExecutable = true)
+    (h : f.marriageRegisterAnnotationPromptlyMade = false) :
+    executableNullityNotificationCompliant f = false := by
+  simp [executableNullityNotificationCompliant, executed, h]
+
+def executableNullityNotificationComplete : ExecutableNullityNotificationFacts :=
+  { sentenceExecutable := true
+    vicarNotifiedLocalOrdinary := true
+    vicarNotifiedImmediatelyAfterExecution := true
+    marriageRegisterAnnotationMade := true
+    marriageRegisterAnnotationPromptlyMade := true
+    marriageRegisterNotesNullityAndAnyProhibitions := true
+    baptismRegisterAnnotationMade := true
+    baptismRegisterAnnotationPromptlyMade := true
+    baptismRegisterNotesNullityAndAnyProhibitions := true }
+
+theorem canon1682p2_complete_timely_notification_and_both_register_entries_complies :
+    executableNullityNotificationCompliant executableNullityNotificationComplete = true := by decide
+
+theorem canon1682p2_notification_after_delay_fails_compliance :
+    executableNullityNotificationCompliant { executableNullityNotificationComplete with
+      vicarNotifiedImmediatelyAfterExecution := false } = false := by decide
+
+theorem canon1682p2_baptism_register_without_nullity_or_prohibition_note_fails :
+    executableNullityNotificationCompliant { executableNullityNotificationComplete with
+      baptismRegisterNotesNullityAndAnyProhibitions := false } = false := by decide
+
+theorem canon1682p2_unexecutable_sentence_does_not_trigger_notification_duties :
+    executableNullityNotificationCompliant { executableNullityNotificationComplete with
+      sentenceExecutable := false
+      vicarNotifiedLocalOrdinary := false
+      vicarNotifiedImmediatelyAfterExecution := false
+      marriageRegisterAnnotationMade := false
+      marriageRegisterAnnotationPromptlyMade := false
+      marriageRegisterNotesNullityAndAnyProhibitions := false
+      baptismRegisterAnnotationMade := false
+      baptismRegisterAnnotationPromptlyMade := false
+      baptismRegisterNotesNullityAndAnyProhibitions := false } = true := by decide
 
 
 /-- C. 1683: the diocesan bishop judges by brief process only if the petition is

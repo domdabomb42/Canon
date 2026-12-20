@@ -88,7 +88,11 @@ structure HolyOrdersDiscipline where
   lectorAndAcolyteReceivedAndExercised : Prop
   sixMonthsBetweenAcolyteAndDiaconate : Prop
   candidateSignedFreeAndPerpetualDeclaration : Prop
-  celibacyObligationPubliclyAssumed : Prop
+  candidateIsUnmarriedPermanentDiaconateCandidate : Prop
+  candidateIsPresbyterateCandidate : Prop
+  candidateAdmittedToDiaconate : Prop
+  celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch : Prop
+  perpetualVowsInReligiousInstitute : Prop
   candidateDeclinesPresbyterate : Prop
   deaconProhibitedFromMinistry : Prop
   canonicalImpedimentOrGraveCauseToRestrictDeacon : Prop
@@ -105,6 +109,7 @@ structure HolyOrdersDiscipline where
   ordinationProceedsDespiteDoubt : Prop
   ordinationNamesMinisterPlaceAndDateRecorded : Prop
   authenticOrdinationCertificateIssued : Prop
+  externallyOrdainedByForeignBishopWithDimissorialLetters : Prop
   externallyOrdainedCandidateShowsCertificateToOwnOrdinary : Prop
   ordinationNoticeSentToBaptismParish : Prop
   ordinationEnteredInBaptismRegister : Prop
@@ -324,7 +329,10 @@ def CandidateDeclarationByCanon1036 (o : HolyOrdersDiscipline) : Prop :=
   o.candidateSignedFreeAndPerpetualDeclaration
 
 def CelibacyCommitmentByCanon1037 (o : HolyOrdersDiscipline) : Prop :=
-  o.celibacyObligationPubliclyAssumed
+  ((o.candidateIsUnmarriedPermanentDiaconateCandidate ∨ o.candidateIsPresbyterateCandidate) ∧
+      o.candidateAdmittedToDiaconate) →
+    (o.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch ∨
+      o.perpetualVowsInReligiousInstitute)
 
 def DiaconalFreedomByCanon1038 (o : HolyOrdersDiscipline) : Prop :=
   o.deaconProhibitedFromMinistry -> o.canonicalImpedimentOrGraveCauseToRestrictDeacon
@@ -352,7 +360,9 @@ def OrdinationRegisterByCanon1053p1 (o : HolyOrdersDiscipline) : Prop :=
   o.ordinationNamesMinisterPlaceAndDateRecorded
 
 def OrdinationCertificateByCanon1053p2 (o : HolyOrdersDiscipline) : Prop :=
-  o.authenticOrdinationCertificateIssued /\ o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary
+  o.authenticOrdinationCertificateIssued /\
+    (o.externallyOrdainedByForeignBishopWithDimissorialLetters ->
+      o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary)
 
 def BaptismalParishNoticeByCanon1054 (o : HolyOrdersDiscipline) : Prop :=
   o.ordinationNoticeSentToBaptismParish /\ o.ordinationEnteredInBaptismRegister
@@ -688,7 +698,10 @@ theorem canon1036_candidate_signs_free_perpetual_declaration
 
 theorem canon1037_public_celibacy_commitment_precedes_admission
     (o : HolyOrdersDiscipline) (h : CelibacyCommitmentByCanon1037 o) :
-    o.celibacyObligationPubliclyAssumed := h
+    ((o.candidateIsUnmarriedPermanentDiaconateCandidate ∨ o.candidateIsPresbyterateCandidate) ∧
+      o.candidateAdmittedToDiaconate) →
+      (o.celibacyPubliclyAssumedInPrescribedRiteBeforeGodAndChurch ∨
+        o.perpetualVowsInReligiousInstitute) := h
 
 theorem canon1038_deacon_is_not_barred_from_ministry_without_ground
     (o : HolyOrdersDiscipline) (h : DiaconalFreedomByCanon1038 o)
@@ -725,7 +738,9 @@ theorem canon1053p1_ordination_register_records_names_minister_place_and_day
 
 theorem canon1053p2_authentic_ordination_certificate_is_issued_and_presented
     (o : HolyOrdersDiscipline) (h : OrdinationCertificateByCanon1053p2 o) :
-    o.authenticOrdinationCertificateIssued /\ o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary := h
+    o.authenticOrdinationCertificateIssued /\
+      (o.externallyOrdainedByForeignBishopWithDimissorialLetters ->
+        o.externallyOrdainedCandidateShowsCertificateToOwnOrdinary) := h
 
 theorem canon1054_ordaining_authority_notifies_baptism_parish_for_register
     (o : HolyOrdersDiscipline) (h : BaptismalParishNoticeByCanon1054 o) :

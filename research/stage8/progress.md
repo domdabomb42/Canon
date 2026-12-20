@@ -1,10 +1,10 @@
 # Stage 8 progress
 
-Updated: 2026-12-19
+Updated: 2026-12-20
 
 ## Status
 
-Stage 8 now maps all 3,770 mathematically complete clause witnesses across all
+Stage 8 currently maps all 3,769 eligible complete clause witnesses across all
 seven books. It remains a research engine: solver checks, Lean correspondence
 proofs, Stage 5 evidence gates, and legally validated conclusions remain
 distinct. No source/version evidence is promoted from absence or from a solver
@@ -12,15 +12,18 @@ model.
 
 ## Current verified checkpoint
 
-- Stage 4 reconciliation reports 3,770/3,770 source-anchored theorem mappings
-  and zero mathematically unfinished identities. The c.604 §3 English-only
+- Stage 4 reconciliation retains 3,770 stable identities: 3,769 operative
+  witnesses have verified theorem mappings, and the c.1283 parent heading is
+  context-only. There are zero unfinished operative mappings. The c.604 §3 English-only
   archive alias is deduplicated against its registered 2022 insertion; 33
   additional registered witnesses remain separately counted.
-- Stage 8 maps 3,770/3,770 clauses with 7,245 compiled Lean correspondence
-  certificates and abstract Z3 checks. Its transitive proof audit inspected
-  7,505 theorems, finding no unexpected axioms or proof placeholders. Its 28
-  engine tests pass. The independent scenario sweep matched Z3 in all 27,701
-  synthetic comparisons, and the aggregate Stage 8 audit passes.
+- Stage 8 currently maps 3,769/3,769 eligible clauses with 7,354 compiled
+  Lean correspondence certificates and abstract Z3 checks. Its transitive
+  proof audit inspected 7,618 theorems, finding no unexpected axioms or proof
+  placeholders. The independent synthetic sweep matched Z3 in all 28,143
+  comparisons. The post-regeneration Stage 8 engine suite passed 28/28. The
+  full repository suite passed 168/168, `lake build` passed all 1,986 jobs, and
+  the production declaration audit found zero violations.
 - Canon 746's eleven cross-referenced norms are formalized with explicit
   retained/adapted choices. The concrete adaptations, source editorial marker,
   source transcription review, legislative applicability, and canonical
@@ -28,6 +31,26 @@ model.
 - The Stage 7 registry and Stage 5 metadata were regenerated. Legislative
   certifications and legally validated conclusions remain zero. The synthetic
   scenario sweep and aggregate audit results are recorded in `results/`.
+- The fresh Stage 7 handoff audit checked all 1,091 registry dependencies and
+  found zero registry/certificate mismatches. There are 128 exact theorem
+  endpoints, 127 kernel-verified certificates, and one explicit existential
+  abstention. The 390-item post-remediation structural audit is recorded in
+  `research/spot-check-v4/`; it does not claim legal correctness.
+
+- 2026-12-20 remediation checkpoint: Stage 8 extraction and mapping were rerun
+  after the Stage 4/Stage 5 and Stage 7 repairs. Extraction recorded 2,942
+  proposition-valued definitions, 4,082 linked Stage 4 theorem types, and
+  1,066 Book VII theorem types. The mapper accepted 2,301 definitions and 5,053
+  theorem schemas (7,354 total), compiled all correspondence certificates,
+  and left 313 declarations abstained. The independent IR/Z3 sweep matched in
+  28,143/28,143 synthetic valuations. The transitive audit checked 7,618
+  theorems with only standard foundation axioms and no placeholders. Stage 5
+  evaluated 3,770 provisions and issued zero legal certifications and zero
+  legally validated conclusions. Source transcription, legal meaning,
+  applicability, and law-in-force remain outside these mathematical checks.
+  The legislative gate now labels the single c.1283 heading-only parent row as
+  context-only rather than a missing operative rule; it remains not certified.
+  The Stage 8 tests and aggregate hash audit pass after this classification fix.
 
 ## Earlier checkpoint notes
 
@@ -226,7 +249,7 @@ truth premises.
    evidence. Independent qualified legal review is also absent. Hence no
    legislative certification can be issued.
 2. Stage 4 exports no supported rule for some completed provision links, and
-   295 declaration candidates abstain for the specific unsupported
+   313 declaration candidates abstain for the specific unsupported
    structures listed above. The only sound current result for these is an
    explicit abstention.
 3. The supported logical fragment does not include general temporal, identity,

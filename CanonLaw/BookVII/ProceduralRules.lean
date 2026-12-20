@@ -864,6 +864,28 @@ def citationRequiredAfterAdmission (libellusAdmitted lawException : Bool) : Bool
 theorem canon1507_admission_requires_citation_absent_exception :
     citationRequiredAfterAdmission true false = true := by rfl
 
+/-- c.1507 §1: the citation decree specifies one response route for settling
+   the issues: a written response or appearance before the judge. -/
+def citationResponseMethodSelected (writtenResponseSelected appearsToSettleDoubts : Bool) : Bool :=
+  writtenResponseSelected != appearsToSettleDoubts
+
+theorem canon1507_written_response_is_a_selected_response_route :
+    citationResponseMethodSelected true false = true := by rfl
+
+theorem canon1507_appearance_to_settle_doubts_is_a_selected_response_route :
+    citationResponseMethodSelected false true = true := by rfl
+
+/-- c.1507 §1: written replies can be followed by a new decree ordering
+   appearance when the judge finds a meeting necessary. This is a permission. -/
+def furtherAppearanceDecreePermitted (writtenResponses judgeFindsMeetingNecessary : Bool) : Bool :=
+  writtenResponses && judgeFindsMeetingNecessary
+
+theorem canon1507_new_appearance_decree_is_permitted_after_written_replies_when_necessary :
+    furtherAppearanceDecreePermitted true true = true := by rfl
+
+theorem canon1507_new_appearance_decree_is_not_permitted_without_necessity :
+    furtherAppearanceDecreePermitted true false = false := by rfl
+
 /-- c.1507 §2: after deemed admission under c.1506, the citation decree is
 issued within twenty days of the admission request. -/
 def citationDecreeInTime (decreeIssued : Bool) (elapsedDays : Nat) : Bool :=
@@ -882,6 +904,16 @@ def separateCitationRequired (partiesAppearedBeforeJudge : Bool) : Bool :=
 
 theorem canon1507_appearance_waives_separate_citation :
     separateCitationRequired true = false := by rfl
+
+/-- c.1507 §3: the actuary records actual appearance in the acts. -/
+def appearanceRecordDuty (partiesAppearedBeforeJudge actuaryRecordsAppearance : Bool) : Bool :=
+  !partiesAppearedBeforeJudge || actuaryRecordsAppearance
+
+theorem canon1507_appearance_requires_actuary_record
+    (actuaryRecordsAppearance : Bool)
+    (h : appearanceRecordDuty true actuaryRecordsAppearance = true) :
+    actuaryRecordsAppearance = true := by
+  simpa [appearanceRecordDuty] using h
 
 /-- c.1508: citation is notified to the respondent and other persons who must
 appear; the libellus accompanies it unless the judge states a grave reason. -/
@@ -1299,6 +1331,8 @@ theorem canon1569_deposition_act_requires_review_and_all_signatures
 /-- c.1572: the judge assesses credibility by character, source of knowledge,
 consistency, and corroboration. -/
 structure WitnessCredibilityFactors where
+  testimonialLettersNeeded : Bool
+  testimonialLettersObtained : Bool
   characterConsidered : Bool
   personalKnowledgeConsidered : Bool
   consistencyConsidered : Bool
@@ -1306,16 +1340,19 @@ structure WitnessCredibilityFactors where
   deriving DecidableEq, Repr
 
 def credibilityAssessmentComplete (f : WitnessCredibilityFactors) : Bool :=
-  f.characterConsidered && f.personalKnowledgeConsidered &&
+  (!f.testimonialLettersNeeded || f.testimonialLettersObtained) &&
+    f.characterConsidered && f.personalKnowledgeConsidered &&
     f.consistencyConsidered && f.corroborationConsidered
 
 theorem canon1572_complete_credibility_review_checks_all_factors
     (f : WitnessCredibilityFactors) (h : credibilityAssessmentComplete f = true) :
-    f.characterConsidered = true /\ f.personalKnowledgeConsidered = true /\
-      f.consistencyConsidered = true /\ f.corroborationConsidered = true := by
+    (f.testimonialLettersNeeded = true -> f.testimonialLettersObtained = true) /\
+      (f.characterConsidered = true /\ f.personalKnowledgeConsidered = true /\
+        f.consistencyConsidered = true /\ f.corroborationConsidered = true) := by
   cases f with
-  | mk character knowledge consistency corroboration =>
-      cases character <;> cases knowledge <;> cases consistency <;> cases corroboration <;>
+  | mk lettersNeeded lettersObtained character knowledge consistency corroboration =>
+      cases lettersNeeded <;> cases lettersObtained <;> cases character <;>
+        cases knowledge <;> cases consistency <;> cases corroboration <;>
         simp [credibilityAssessmentComplete] at h ⊢
 
 /-- c.1573: one witness ordinarily cannot establish full proof unless the

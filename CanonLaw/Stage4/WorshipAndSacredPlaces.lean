@@ -63,6 +63,8 @@ structure WorshipDiscipline where
   funeralOfferingsFollowParticularNorms : Prop
   noClassDistinctionAtFuneral : Prop
   poorNotDeprivedOfDueFuneral : Prop
+  burialCompleted : Prop
+  burialRegisterEntryMadeAfterCompletion : Prop
   burialRecordedUnderParticularLaw : Prop
   deceasedIsCatechumen : Prop
   deceasedChildParentsIntendedBaptism : Prop
@@ -116,7 +118,8 @@ structure DevotionalDiscipline where
   vowCommuted : Prop
   vowerControlsVowSubjectMatter : Prop
   vowFulfillmentWouldCausePrejudiceToVower : Prop
-  vowSuspendedByCompetentHolder : Prop
+  suspensionPermittedByCanon1195 : Prop
+  suspensionPermissionLimitedToPeriodOfPrejudice : Prop
   privateVowDispensedForJustCause : Prop
   dispensationHarmsAcquiredRightOfAnother : Prop
   ordinaryOrPastorDispensesSubjectOrTravelerVow : Prop
@@ -364,7 +367,8 @@ def FuneralOfferingByCanon1181 (w : WorshipDiscipline) : Prop :=
   w.funeralOfferingsFollowParticularNorms /\ w.noClassDistinctionAtFuneral /\ w.poorNotDeprivedOfDueFuneral
 
 def BurialRegisterByCanon1182 (w : WorshipDiscipline) : Prop :=
-  w.burialRecordedUnderParticularLaw
+  w.burialCompleted ->
+    (w.burialRegisterEntryMadeAfterCompletion /\ w.burialRecordedUnderParticularLaw)
 
 def FuneralForCatechumenByCanon1183p1 (w : WorshipDiscipline) : Prop :=
   w.deceasedIsCatechumen \/
@@ -441,7 +445,8 @@ def VowCessationByCanon1194 (d : DevotionalDiscipline) : Prop :=
     d.vowDispensed \/ d.vowCommuted
 
 def VowSuspensionByCanon1195 (d : DevotionalDiscipline) : Prop :=
-  (d.vowerControlsVowSubjectMatter /\ d.vowFulfillmentWouldCausePrejudiceToVower) -> d.vowSuspendedByCompetentHolder
+  (d.vowerControlsVowSubjectMatter /\ d.vowFulfillmentWouldCausePrejudiceToVower) ->
+    (d.suspensionPermittedByCanon1195 /\ d.suspensionPermissionLimitedToPeriodOfPrejudice)
 
 def PrivateVowDispensationByCanon1196 (d : DevotionalDiscipline) : Prop :=
   d.privateVowDispensedForJustCause /\ Not d.dispensationHarmsAcquiredRightOfAnother
@@ -839,7 +844,9 @@ theorem canon1181_funeral_offerings_follow_norms_without_class_preference_or_pov
     w.funeralOfferingsFollowParticularNorms /\ w.noClassDistinctionAtFuneral /\ w.poorNotDeprivedOfDueFuneral := h
 
 theorem canon1182_burial_is_recorded_under_particular_law
-    (w : WorshipDiscipline) (h : BurialRegisterByCanon1182 w) : w.burialRecordedUnderParticularLaw := h
+    (w : WorshipDiscipline) (h : BurialRegisterByCanon1182 w)
+    (burialComplete : w.burialCompleted) :
+    w.burialRegisterEntryMadeAfterCompletion /\ w.burialRecordedUnderParticularLaw := h burialComplete
 
 theorem canon1183p1_catechumens_and_conditional_other_cases_can_receive_funeral
     (w : WorshipDiscipline) (h : FuneralForCatechumenByCanon1183p1 w) :
@@ -936,7 +943,7 @@ theorem canon1194_vow_ends_by_time_change_failed_condition_dispensation_or_commu
 theorem canon1195_vow_holder_may_suspend_when_performance_prejudices_holder
     (d : DevotionalDiscipline) (h : VowSuspensionByCanon1195 d)
     (condition : d.vowerControlsVowSubjectMatter /\ d.vowFulfillmentWouldCausePrejudiceToVower) :
-    d.vowSuspendedByCompetentHolder := h condition
+    d.suspensionPermittedByCanon1195 /\ d.suspensionPermissionLimitedToPeriodOfPrejudice := h condition
 
 theorem canon1196_private_vow_dispensation_requires_cause_and_respects_acquired_rights
     (d : DevotionalDiscipline) (h : PrivateVowDispensationByCanon1196 d) :

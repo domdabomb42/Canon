@@ -1039,54 +1039,54 @@ theorem stage8_map_887e18312d95a299
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (And.intro ((h_atom_854823feb32b3f61.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_f71f7d8e6e2a13f9.mp h_pre_3))).1)) ((And.intro ((h_atom_d2662eb6e9edad9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_f71f7d8e6e2a13f9.mp h_pre_3))).2.1)) ((And.intro ((h_atom_ec464d191a5fc721.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_f71f7d8e6e2a13f9.mp h_pre_3))).2.2.1)) ((h_atom_4b9f3766965f61fd.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_f71f7d8e6e2a13f9.mp h_pre_3))).2.2.2)))))))
 
-theorem stage8_map_e71dda803835b6a7
-    (atom_dd78a01eb68aaf4e : Prop)
-    (h_atom_dd78a01eb68aaf4e : atom_dd78a01eb68aaf4e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Decree
+theorem stage8_map_3e78e5be95a01a80
+    (atom_0fec31a9c013c001 : Prop)
+    (h_atom_0fec31a9c013c001 : atom_0fec31a9c013c001 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Decree
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true) =
+      false false true) =
   CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ExecutionDecree
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true)))
-    (atom_5735445a5c7b7a6e : Prop)
-    (h_atom_5735445a5c7b7a6e : atom_5735445a5c7b7a6e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Judgment
+      false false true)))
+    (atom_b8bdc2d724826fb7 : Prop)
+    (h_atom_b8bdc2d724826fb7 : atom_b8bdc2d724826fb7 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Judgment
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true) =
+      false false true) =
   CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ResJudicataJudgment
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true)))
-    (atom_9b423dc461352586 : Prop)
-    (h_atom_9b423dc461352586 : atom_9b423dc461352586 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutoryDecreeGateByCanon1651
+      false false true)))
+    (atom_f0cace6f6850ec06 : Prop)
+    (h_atom_f0cace6f6850ec06 : atom_f0cace6f6850ec06 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutoryDecreeGateByCanon1651
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true) =
+      false false true) =
   true))
-    (atom_cc8e27a4f5f4b6d4 : Prop)
-    (h_atom_cc8e27a4f5f4b6d4 : atom_cc8e27a4f5f4b6d4 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionPrescriptionByCanon1363
+    (atom_4bdab66adb352eb8 : Prop)
+    (h_atom_4bdab66adb352eb8 : atom_4bdab66adb352eb8 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionPrescriptionByCanon1363
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true) =
+      false false true) =
   true))
-    (atom_859166fa04555779 : Prop)
-    (h_atom_859166fa04555779 : atom_859166fa04555779 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionRouteByCanons1363And1651
+    (atom_63efcb6b49e74424 : Prop)
+    (h_atom_63efcb6b49e74424 : atom_63efcb6b49e74424 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionRouteByCanons1363And1651
     (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.mk
       (CanonLaw.Ontology.EventId.mk "executory-decree-1") (CanonLaw.Ontology.EventId.mk "executory-decree-1")
       (CanonLaw.Ontology.EventId.mk "final-judgment-1") (CanonLaw.Ontology.EventId.mk "final-judgment-1") true true
-      true) =
+      false false true) =
   false))
-    : ((atom_dd78a01eb68aaf4e) ∧ ((atom_5735445a5c7b7a6e) ∧ ((atom_9b423dc461352586) ∧ ((atom_cc8e27a4f5f4b6d4) ∧ (atom_859166fa04555779))))) := by
-  exact (And.intro ((h_atom_dd78a01eb68aaf4e.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).1)) ((And.intro ((h_atom_5735445a5c7b7a6e.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.1)) ((And.intro ((h_atom_9b423dc461352586.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.1)) ((And.intro ((h_atom_cc8e27a4f5f4b6d4.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.2.1)) ((h_atom_859166fa04555779.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.2.2)))))))))
+    : ((atom_0fec31a9c013c001) ∧ ((atom_b8bdc2d724826fb7) ∧ ((atom_f0cace6f6850ec06) ∧ ((atom_4bdab66adb352eb8) ∧ (atom_63efcb6b49e74424))))) := by
+  exact (And.intro ((h_atom_0fec31a9c013c001.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).1)) ((And.intro ((h_atom_b8bdc2d724826fb7.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.1)) ((And.intro ((h_atom_f0cace6f6850ec06.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.1)) ((And.intro ((h_atom_4bdab66adb352eb8.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.2.1)) ((h_atom_63efcb6b49e74424.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample).2.2.2.2)))))))))
 
-theorem stage8_map_d9bb8348d8edfa88
+theorem stage8_map_2bcb09356c242344
     (c : CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase)
     (atom_854823feb32b3f61 : Prop)
     (h_atom_854823feb32b3f61 : atom_854823feb32b3f61 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Decree c =
@@ -1096,8 +1096,10 @@ theorem stage8_map_d9bb8348d8edfa88
   CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ResJudicataJudgment c))
     (atom_2b8f66bd95a9bd9e : Prop)
     (h_atom_2b8f66bd95a9bd9e : atom_2b8f66bd95a9bd9e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.issued c = true))
-    (atom_2f2c7d2a6dd299aa : Prop)
-    (h_atom_2f2c7d2a6dd299aa : atom_2f2c7d2a6dd299aa ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.executionDecreeNotNotified c = true))
+    (atom_a25a7c381283916c : Prop)
+    (h_atom_a25a7c381283916c : atom_a25a7c381283916c ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.penaltyImposedOrDeclaredExtraJudicially c = true))
+    (atom_75c355c329e93478 : Prop)
+    (h_atom_75c355c329e93478 : atom_75c355c329e93478 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.executionDecreeNotified c = false))
     (atom_87a8ba9e16e2b41e : Prop)
     (h_atom_87a8ba9e16e2b41e : atom_87a8ba9e16e2b41e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.applicablePeriodExpiredSinceResJudicata c = true))
     (atom_93f13912ac34b01c : Prop)
@@ -1106,9 +1108,63 @@ theorem stage8_map_d9bb8348d8edfa88
     (h_atom_6e71b3551628660d : atom_6e71b3551628660d ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionPrescriptionByCanon1363 c = true))
     (atom_83ceea3b8ce95e9a : Prop)
     (h_atom_83ceea3b8ce95e9a : atom_83ceea3b8ce95e9a ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionRouteByCanons1363And1651 c = false))
-    : ((atom_854823feb32b3f61) → ((atom_d2662eb6e9edad9a) → ((atom_2b8f66bd95a9bd9e) → ((atom_2f2c7d2a6dd299aa) → ((atom_87a8ba9e16e2b41e) → ((atom_854823feb32b3f61) ∧ ((atom_d2662eb6e9edad9a) ∧ ((atom_93f13912ac34b01c) ∧ ((atom_6e71b3551628660d) ∧ (atom_83ceea3b8ce95e9a)))))))))) := by
-  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4
-  exact (And.intro ((h_atom_854823feb32b3f61.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_2f2c7d2a6dd299aa.mp h_pre_3)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_4))).1)) ((And.intro ((h_atom_d2662eb6e9edad9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_2f2c7d2a6dd299aa.mp h_pre_3)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_4))).2.1)) ((And.intro ((h_atom_93f13912ac34b01c.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_2f2c7d2a6dd299aa.mp h_pre_3)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_4))).2.2.1)) ((And.intro ((h_atom_6e71b3551628660d.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_2f2c7d2a6dd299aa.mp h_pre_3)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_4))).2.2.2.1)) ((h_atom_83ceea3b8ce95e9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_2f2c7d2a6dd299aa.mp h_pre_3)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_4))).2.2.2.2)))))))))
+    : ((atom_854823feb32b3f61) → ((atom_d2662eb6e9edad9a) → ((atom_2b8f66bd95a9bd9e) → ((atom_a25a7c381283916c) → ((atom_75c355c329e93478) → ((atom_87a8ba9e16e2b41e) → ((atom_854823feb32b3f61) ∧ ((atom_d2662eb6e9edad9a) ∧ ((atom_93f13912ac34b01c) ∧ ((atom_6e71b3551628660d) ∧ (atom_83ceea3b8ce95e9a))))))))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4 h_pre_5
+  exact (And.intro ((h_atom_854823feb32b3f61.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_a25a7c381283916c.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).1)) ((And.intro ((h_atom_d2662eb6e9edad9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_a25a7c381283916c.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.1)) ((And.intro ((h_atom_93f13912ac34b01c.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_a25a7c381283916c.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.1)) ((And.intro ((h_atom_6e71b3551628660d.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_a25a7c381283916c.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.1)) ((h_atom_83ceea3b8ce95e9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_a25a7c381283916c.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.2)))))))))
+
+theorem stage8_map_a55aeb26d3dff0d6
+    (c : CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase)
+    (atom_854823feb32b3f61 : Prop)
+    (h_atom_854823feb32b3f61 : atom_854823feb32b3f61 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Decree c =
+  CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ExecutionDecree c))
+    (atom_d2662eb6e9edad9a : Prop)
+    (h_atom_d2662eb6e9edad9a : atom_d2662eb6e9edad9a ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Judgment c =
+  CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ResJudicataJudgment c))
+    (atom_2b8f66bd95a9bd9e : Prop)
+    (h_atom_2b8f66bd95a9bd9e : atom_2b8f66bd95a9bd9e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.issued c = true))
+    (atom_7e02a2eb7b6e1c67 : Prop)
+    (h_atom_7e02a2eb7b6e1c67 : atom_7e02a2eb7b6e1c67 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.sentenceOrDecreeIsFinal c = true))
+    (atom_75c355c329e93478 : Prop)
+    (h_atom_75c355c329e93478 : atom_75c355c329e93478 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.executionDecreeNotified c = false))
+    (atom_87a8ba9e16e2b41e : Prop)
+    (h_atom_87a8ba9e16e2b41e : atom_87a8ba9e16e2b41e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.applicablePeriodExpiredSinceResJudicata c = true))
+    (atom_93f13912ac34b01c : Prop)
+    (h_atom_93f13912ac34b01c : atom_93f13912ac34b01c ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutoryDecreeGateByCanon1651 c = true))
+    (atom_6e71b3551628660d : Prop)
+    (h_atom_6e71b3551628660d : atom_6e71b3551628660d ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionPrescriptionByCanon1363 c = true))
+    (atom_83ceea3b8ce95e9a : Prop)
+    (h_atom_83ceea3b8ce95e9a : atom_83ceea3b8ce95e9a ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionRouteByCanons1363And1651 c = false))
+    : ((atom_854823feb32b3f61) → ((atom_d2662eb6e9edad9a) → ((atom_2b8f66bd95a9bd9e) → ((atom_7e02a2eb7b6e1c67) → ((atom_75c355c329e93478) → ((atom_87a8ba9e16e2b41e) → ((atom_854823feb32b3f61) ∧ ((atom_d2662eb6e9edad9a) ∧ ((atom_93f13912ac34b01c) ∧ ((atom_6e71b3551628660d) ∧ (atom_83ceea3b8ce95e9a))))))))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4 h_pre_5
+  exact (And.intro ((h_atom_854823feb32b3f61.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_7e02a2eb7b6e1c67.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).1)) ((And.intro ((h_atom_d2662eb6e9edad9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_7e02a2eb7b6e1c67.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.1)) ((And.intro ((h_atom_93f13912ac34b01c.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_7e02a2eb7b6e1c67.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.1)) ((And.intro ((h_atom_6e71b3551628660d.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_7e02a2eb7b6e1c67.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.1)) ((h_atom_83ceea3b8ce95e9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((h_atom_7e02a2eb7b6e1c67.mp h_pre_3)) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.2)))))))))
+
+theorem stage8_map_8db868d499e9a745
+    (c : CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase)
+    (atom_854823feb32b3f61 : Prop)
+    (h_atom_854823feb32b3f61 : atom_854823feb32b3f61 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Decree c =
+  CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ExecutionDecree c))
+    (atom_d2662eb6e9edad9a : Prop)
+    (h_atom_d2662eb6e9edad9a : atom_d2662eb6e9edad9a ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1651Judgment c =
+  CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.canon1363ResJudicataJudgment c))
+    (atom_2b8f66bd95a9bd9e : Prop)
+    (h_atom_2b8f66bd95a9bd9e : atom_2b8f66bd95a9bd9e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.issued c = true))
+    (atom_7e02a2eb7b6e1c67 : Prop)
+    (h_atom_7e02a2eb7b6e1c67 : atom_7e02a2eb7b6e1c67 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.sentenceOrDecreeIsFinal c = true))
+    (atom_a25a7c381283916c : Prop)
+    (h_atom_a25a7c381283916c : atom_a25a7c381283916c ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.penaltyImposedOrDeclaredExtraJudicially c = true))
+    (atom_75c355c329e93478 : Prop)
+    (h_atom_75c355c329e93478 : atom_75c355c329e93478 ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.executionDecreeNotified c = false))
+    (atom_87a8ba9e16e2b41e : Prop)
+    (h_atom_87a8ba9e16e2b41e : atom_87a8ba9e16e2b41e ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.DecreeExecutionCase.applicablePeriodExpiredSinceResJudicata c = true))
+    (atom_93f13912ac34b01c : Prop)
+    (h_atom_93f13912ac34b01c : atom_93f13912ac34b01c ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutoryDecreeGateByCanon1651 c = true))
+    (atom_6e71b3551628660d : Prop)
+    (h_atom_6e71b3551628660d : atom_6e71b3551628660d ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionPrescriptionByCanon1363 c = true))
+    (atom_83ceea3b8ce95e9a : Prop)
+    (h_atom_83ceea3b8ce95e9a : atom_83ceea3b8ce95e9a ↔ (CanonLaw.Stage7.ExecutionPrescriptionIntegration.ExecutionRouteByCanons1363And1651 c = false))
+    : ((atom_854823feb32b3f61) → ((atom_d2662eb6e9edad9a) → ((atom_2b8f66bd95a9bd9e) → (((atom_7e02a2eb7b6e1c67) ∨ (atom_a25a7c381283916c)) → ((atom_75c355c329e93478) → ((atom_87a8ba9e16e2b41e) → ((atom_854823feb32b3f61) ∧ ((atom_d2662eb6e9edad9a) ∧ ((atom_93f13912ac34b01c) ∧ ((atom_6e71b3551628660d) ∧ (atom_83ceea3b8ce95e9a))))))))))) := by
+  intro h_pre_0 h_pre_1 h_pre_2 h_pre_3 h_pre_4 h_pre_5
+  exact (And.intro ((h_atom_854823feb32b3f61.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((Or.elim h_pre_3 (fun stage8_h_1 => Or.inl (h_atom_7e02a2eb7b6e1c67.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a25a7c381283916c.mp stage8_h_2)))) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).1)) ((And.intro ((h_atom_d2662eb6e9edad9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((Or.elim h_pre_3 (fun stage8_h_1 => Or.inl (h_atom_7e02a2eb7b6e1c67.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a25a7c381283916c.mp stage8_h_2)))) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.1)) ((And.intro ((h_atom_93f13912ac34b01c.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((Or.elim h_pre_3 (fun stage8_h_1 => Or.inl (h_atom_7e02a2eb7b6e1c67.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a25a7c381283916c.mp stage8_h_2)))) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.1)) ((And.intro ((h_atom_6e71b3551628660d.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((Or.elim h_pre_3 (fun stage8_h_1 => Or.inl (h_atom_7e02a2eb7b6e1c67.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a25a7c381283916c.mp stage8_h_2)))) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.1)) ((h_atom_83ceea3b8ce95e9a.mpr (@CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription c ((h_atom_854823feb32b3f61.mp h_pre_0)) ((h_atom_d2662eb6e9edad9a.mp h_pre_1)) ((h_atom_2b8f66bd95a9bd9e.mp h_pre_2)) ((Or.elim h_pre_3 (fun stage8_h_1 => Or.inl (h_atom_7e02a2eb7b6e1c67.mp stage8_h_1)) (fun stage8_h_2 => Or.inr (h_atom_a25a7c381283916c.mp stage8_h_2)))) ((h_atom_75c355c329e93478.mp h_pre_4)) ((h_atom_87a8ba9e16e2b41e.mp h_pre_5))).2.2.2.2)))))))))
 
 theorem stage8_map_2e280330800f09fe
     (c : CanonLaw.Stage7.FinanceOfficerIntegration.FinanceOfficerCase)
@@ -1958,9 +2014,9 @@ theorem stage8_map_7780fc7b476ecf19
   intro h_pre_0 h_pre_1 h_pre_2 h_pre_3
   exact (And.intro ((h_atom_ccbfe355e5e5d3d8.mpr (@CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability m ((h_atom_ccbfe355e5e5d3d8.mp h_pre_0)) ((h_atom_289e5e1e2e5ed770.mp h_pre_1)) ((h_atom_32076d2741a8e953.mp h_pre_2)) ((h_atom_430b069229fb34f3.mp h_pre_3))).1)) ((And.intro ((h_atom_289e5e1e2e5ed770.mpr (@CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability m ((h_atom_ccbfe355e5e5d3d8.mp h_pre_0)) ((h_atom_289e5e1e2e5ed770.mp h_pre_1)) ((h_atom_32076d2741a8e953.mp h_pre_2)) ((h_atom_430b069229fb34f3.mp h_pre_3))).2.1)) ((And.intro ((h_atom_32076d2741a8e953.mpr (@CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability m ((h_atom_ccbfe355e5e5d3d8.mp h_pre_0)) ((h_atom_289e5e1e2e5ed770.mp h_pre_1)) ((h_atom_32076d2741a8e953.mp h_pre_2)) ((h_atom_430b069229fb34f3.mp h_pre_3))).2.2.1)) ((h_atom_7b0ee275470eafc7.mpr (@CanonLaw.Stage7.PenalIntegration.procedure_ready_does_not_establish_grave_imputability m ((h_atom_ccbfe355e5e5d3d8.mp h_pre_0)) ((h_atom_289e5e1e2e5ed770.mp h_pre_1)) ((h_atom_32076d2741a8e953.mp h_pre_2)) ((h_atom_430b069229fb34f3.mp h_pre_3))).2.2.2)))))))
 
-theorem stage8_map_a48c6acb17795518
-    (atom_794ad5cb398ae015 : Prop)
-    (h_atom_794ad5cb398ae015 : atom_794ad5cb398ae015 ↔ (CanonLaw.Stage7.PenalIntegration.PenalMatter.canon1720Offender
+theorem stage8_map_adb13dfca6a255db
+    (atom_d41d8f15acbd898a : Prop)
+    (h_atom_d41d8f15acbd898a : atom_d41d8f15acbd898a ↔ (CanonLaw.Stage7.PenalIntegration.PenalMatter.canon1720Offender
     (CanonLaw.Stage7.PenalIntegration.PenalMatter.mk (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1") (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
@@ -1972,8 +2028,8 @@ theorem stage8_map_a48c6acb17795518
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") 30 true false true false false true false true true true true true
       false true true fun x => rfl)))
-    (atom_99e2949afb797ce3 : Prop)
-    (h_atom_99e2949afb797ce3 : atom_99e2949afb797ce3 ↔ (CanonLaw.Stage7.PenalIntegration.PenalMatter.canon1720Offense
+    (atom_51d563eb4adcb7fe : Prop)
+    (h_atom_51d563eb4adcb7fe : atom_51d563eb4adcb7fe ↔ (CanonLaw.Stage7.PenalIntegration.PenalMatter.canon1720Offense
     (CanonLaw.Stage7.PenalIntegration.PenalMatter.mk (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1") (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
@@ -1985,32 +2041,32 @@ theorem stage8_map_a48c6acb17795518
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") 30 true false true false false true false true true true true true
       false true true fun x => rfl)))
-    (atom_23d57827f212009b : Prop)
-    (h_atom_23d57827f212009b : atom_23d57827f212009b ↔ (CanonLaw.Stage7.PenalIntegration.Canon1720DecreeProcedureReady
+    (atom_c22dfab6844b3134 : Prop)
+    (h_atom_c22dfab6844b3134 : atom_c22dfab6844b3134 ↔ (CanonLaw.Stage7.PenalIntegration.Canon1720DecreeProcedureReady
     (CanonLaw.Stage7.PenalIntegration.PenalMatter.mk (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1") (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") 30 true false true false false true false true true true true true
       false true true fun x => rfl) =
   true))
-    (atom_98a84d1f38a31b4f : Prop)
-    (h_atom_98a84d1f38a31b4f : atom_98a84d1f38a31b4f ↔ (CanonLaw.Stage7.PenalIntegration.Canon1321NecessaryThreshold
+    (atom_ec1c3359d077e606 : Prop)
+    (h_atom_ec1c3359d077e606 : atom_ec1c3359d077e606 ↔ (CanonLaw.Stage7.PenalIntegration.Canon1321NecessaryThreshold
     (CanonLaw.Stage7.PenalIntegration.PenalMatter.mk (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1") (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") 30 true false true false false true false true true true true true
       false true true fun x => rfl) =
   false))
-    (atom_54c61cd2773c634e : Prop)
-    (h_atom_54c61cd2773c634e : atom_54c61cd2773c634e ↔ (CanonLaw.Stage7.PenalIntegration.AutomaticPenaltyScreen
+    (atom_713993032c8fb846 : Prop)
+    (h_atom_713993032c8fb846 : atom_713993032c8fb846 ↔ (CanonLaw.Stage7.PenalIntegration.AutomaticPenaltyScreen
     (CanonLaw.Stage7.PenalIntegration.PenalMatter.mk (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1") (CanonLaw.Ontology.PhysicalPersonId.mk "offender-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") (CanonLaw.Ontology.EventId.mk "offense-1")
       (CanonLaw.Ontology.EventId.mk "offense-1") 30 true false true false false true false true true true true true
       false true true fun x => rfl) =
   false))
-    : ((atom_794ad5cb398ae015) ∧ ((atom_99e2949afb797ce3) ∧ ((atom_23d57827f212009b) ∧ ((atom_98a84d1f38a31b4f) ∧ (atom_54c61cd2773c634e))))) := by
-  exact (And.intro ((h_atom_794ad5cb398ae015.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).1)) ((And.intro ((h_atom_99e2949afb797ce3.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.1)) ((And.intro ((h_atom_23d57827f212009b.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.1)) ((And.intro ((h_atom_98a84d1f38a31b4f.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.2.1)) ((h_atom_54c61cd2773c634e.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.2.2)))))))))
+    : ((atom_d41d8f15acbd898a) ∧ ((atom_51d563eb4adcb7fe) ∧ ((atom_c22dfab6844b3134) ∧ ((atom_ec1c3359d077e606) ∧ (atom_713993032c8fb846))))) := by
+  exact (And.intro ((h_atom_d41d8f15acbd898a.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).1)) ((And.intro ((h_atom_51d563eb4adcb7fe.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.1)) ((And.intro ((h_atom_c22dfab6844b3134.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.1)) ((And.intro ((h_atom_ec1c3359d077e606.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.2.1)) ((h_atom_713993032c8fb846.mpr (@CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold).2.2.2.2)))))))))
 
 theorem stage8_map_9c8d9bf7e0bd1434
     (c : CanonLaw.Stage7.PiousGoodsIntegration.PiousGoodsCase)

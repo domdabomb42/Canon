@@ -206,7 +206,8 @@ structure BishopProvision where
   candidateGoodReputation : Prop
   candidatePromotedToEpiscopate : Prop
   legitimateImpedimentToConsecration : Prop
-  episcopalConsecrationWithinThreeMonths : Prop
+  apostolicLettersReceived : Prop
+  episcopalConsecrationWithinThreeMonthsOfReceipt : Prop
   consecratedBeforeTakingPossession : Prop
 
 def AppointmentByCanon377p1 (c : BishopProvision) : Prop :=
@@ -240,8 +241,9 @@ def NoCivilEpiscopalPrivilegeByCanon377p5 (c : BishopProvision) : Prop :=
   ¬ c.civilAuthorityHasEpiscopalAppointmentPrivilege
 
 def EpiscopalConsecrationDeadlineByCanon379 (c : BishopProvision) : Prop :=
-  (c.candidatePromotedToEpiscopate ∧ ¬ c.legitimateImpedimentToConsecration) →
-    (c.episcopalConsecrationWithinThreeMonths ∧ c.consecratedBeforeTakingPossession)
+  (c.candidatePromotedToEpiscopate ∧ c.apostolicLettersReceived ∧
+    ¬ c.legitimateImpedimentToConsecration) →
+    (c.episcopalConsecrationWithinThreeMonthsOfReceipt ∧ c.consecratedBeforeTakingPossession)
 
 def ProfessionBeforePossessionByCanon380 (c : BishopProvision) : Prop :=
   c.canonicalPossessionTaken → (c.professionOfFaith ∧ c.fidelityOath)
@@ -297,8 +299,10 @@ theorem canon378p1i2_candidate_has_good_reputation
 
 theorem canon379_consecration_precedes_possession_within_three_months_absent_impediment
     (c : BishopProvision) (h : EpiscopalConsecrationDeadlineByCanon379 c)
-    (promoted : c.candidatePromotedToEpiscopate) (unimpeded : ¬ c.legitimateImpedimentToConsecration) :
-    c.episcopalConsecrationWithinThreeMonths ∧ c.consecratedBeforeTakingPossession := h ⟨promoted, unimpeded⟩
+    (promoted : c.candidatePromotedToEpiscopate) (letters : c.apostolicLettersReceived)
+    (unimpeded : ¬ c.legitimateImpedimentToConsecration) :
+    c.episcopalConsecrationWithinThreeMonthsOfReceipt ∧ c.consecratedBeforeTakingPossession :=
+  h ⟨promoted, letters, unimpeded⟩
 
 theorem profession_and_oath_precede_canonical_possession
     (c : BishopProvision) (h : ProfessionBeforePossessionByCanon380 c)

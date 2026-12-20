@@ -18,6 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+from edition_registry import normalize as normalize_registered_text
 from edition_registry import split_registered_witness
 from source_parser import normalize as normalize_source_text
 
@@ -214,11 +215,12 @@ def merged_book7_proofs() -> dict[str, dict]:
 
 
 def registered_version_rows() -> dict[int, list[dict]]:
-    """Preserve registered amendment witnesses absent from Stage 4 coverage."""
-    source_map = load(EDITION_REGISTRY)["sources"]
+    """Preserve registered provision witnesses without whole/clause ID collisions."""
+    source_map = edition_registry_data()["sources"]
     rows: dict[int, list[dict]] = {}
     for version in load(VERSIONS):
         canon = int(version["target"]["canon"])
+        rows.setdefault(canon, [])
         p = version["target"].get("paragraph")
         i = version["target"].get("item")
         clause = (f"p{p}" if p else "main") + (f"i{i}" if i else "")
@@ -231,11 +233,12 @@ def registered_version_rows() -> dict[int, list[dict]]:
             "canon": canon, "clause": clause,
             "stable_id": f"CIC:{canon}:{clause}@{version['id']}",
             "version_track": "registered_amendment_witness",
-            "latin_text": latin["text"] if latin else None,
-            "english_text": english["text"] if english else None,
+            "latin_text": normalize_registered_text(latin["text"]) if latin else None,
+            "english_text": normalize_registered_text(english["text"]) if english else None,
             "source_witness": ({"source_url": latin_source.get("url"),
                 "source_sha256": latin_source.get("sha256"),
-                "clause_text_sha256": latin.get("text_sha256")}
+                "clause_text_sha256": hashlib.sha256(
+                    normalize_registered_text(latin["text"]).encode("utf-8")).hexdigest()}
                 if latin else None),
             "translation_witness": ({"source_url": english_source.get("url"),
                 "source_sha256": english_source.get("sha256")}
@@ -250,9 +253,15 @@ def registered_version_rows() -> dict[int, list[dict]]:
                 "earlier_history_complete": version.get("earlier_history_complete", False),
                 "law_in_force_certified": False},
         }
-        rows.setdefault(canon, []).append(whole_row)
+        clauses = split_registered_witness(latin["text"], canon, "la") if p is None and latin else []
+        # A whole-canon witness can itself parse to a `main` clause plus children.
+        # Both formerly received the same stable ID, conflating the whole text
+        # with only its main clause. Keep the clause row when it exists; child
+        # rows collectively preserve the full witness. If no main clause exists,
+        # retain the whole witness as the `main` row (for example c.112).
+        if not clauses or len(clauses) == 1 or not any(part["id"] == "main" for part in clauses):
+            rows.setdefault(canon, []).append(whole_row)
         if p is None and latin:
-            clauses = split_registered_witness(latin["text"], canon, "la")
             if len(clauses) > 1:
                 english_clauses = ({c["id"]: c["text"] for c in
                     split_registered_witness(english["text"], canon, "en")}
@@ -269,6 +278,10 @@ def registered_version_rows() -> dict[int, list[dict]]:
                         "english_language_status": "versioned_translation_available"
                             if part["id"] in english_clauses else "translation_unavailable"}
                     rows[canon].append(child)
+    identities = [row["stable_id"] for canon_rows in rows.values() for row in canon_rows]
+    if len(identities) != len(set(identities)):
+        duplicates = sorted(identity for identity, count in Counter(identities).items() if count > 1)
+        raise ValueError(f"Registered amendment rows have duplicate stable identities: {duplicates[:10]}")
     return rows
 
 
@@ -288,6 +301,11 @@ def source_ref(row: dict, roster: dict) -> dict:
 
 
 @lru_cache(maxsize=1)
+def edition_registry_data() -> dict:
+    return load(EDITION_REGISTRY)
+
+
+@lru_cache(maxsize=1)
 def source_records_by_url() -> dict[str, dict]:
     """Map source URLs to their locally pinned cache records when available."""
     records: dict[str, dict] = {}
@@ -299,10 +317,17 @@ def source_records_by_url() -> dict[str, dict]:
                     "cache_path": source.get("cache_path") or source.get("cache"),
                 }
     if EDITION_REGISTRY.exists():
-        for source in load(EDITION_REGISTRY).get("sources", {}).values():
+        for source in edition_registry_data().get("sources", {}).values():
             if source.get("url"):
                 records[source["url"]] = {**records.get(source["url"], {}), **source}
     return records
+
+
+@lru_cache(maxsize=1)
+def source_records_by_sha256() -> dict[str, dict]:
+    return {record.get("sha256") or record.get("lock_sha256"): record
+            for record in source_records_by_url().values()
+            if record.get("sha256") or record.get("lock_sha256")}
 
 
 @lru_cache(maxsize=64)
@@ -329,6 +354,263 @@ def normalized_source_page(url: str) -> dict | None:
             "lock_sha256": record.get("lock_sha256") or expected_sha or actual_sha}
 
 
+@lru_cache(maxsize=16)
+def pinned_pdf_text(url: str, expected_sha256: str) -> dict | None:
+    """Extract only from a PDF whose cached bytes match the registered lock."""
+    record = source_records_by_url().get(url)
+    if not record or record.get("format") != "pdf":
+        return None
+    relative = record.get("cache_path") or record.get("cache")
+    if not relative:
+        return None
+    path = ROOT / relative
+    if not path.is_file():
+        return None
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    locked = record.get("sha256") or record.get("lock_sha256")
+    if actual != expected_sha256 or (locked and actual != locked):
+        return {"integrity_error": True, "sha256": actual}
+    # Historical Book VI coordinates are relative to this exact 16-page range.
+    import pymupdf
+    from book6_1983_witnesses import PAGE_RANGE
+    pdf = pymupdf.open(path)
+    pages = [pdf[index].get_text() for index in PAGE_RANGE]
+    starts = []
+    text = ""
+    page_starts = {}
+    for index, page in zip(PAGE_RANGE, pages):
+        starts.append(len(text))
+        page_starts[index] = len(text)
+        text += page + "\n"
+    return {"text": text, "page_starts": page_starts, "sha256": actual}
+
+
+def exact_historical_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | None]:
+    """Verify Book VI OCR coordinates against the locked AAS PDF extraction."""
+    supplied = row.get("source_witness") or {}
+    if supplied.get("ocr_text_coordinate") != "concatenated_PyMuPDF_page_text":
+        return None, None
+    source_url = supplied.get("source_url")
+    source_hash = supplied.get("source_sha256")
+    if not source_url or not source_hash:
+        return None, "historical_pdf_lock_missing"
+    pdf = pinned_pdf_text(source_url, source_hash)
+    if not pdf or pdf.get("integrity_error"):
+        return None, "historical_pdf_bytes_missing_or_changed"
+    start, end = supplied.get("ocr_clause_start"), supplied.get("ocr_clause_end")
+    if not isinstance(start, int) or not isinstance(end, int) or not (0 <= start < end <= len(pdf["text"])):
+        return None, "historical_pdf_coordinates_invalid"
+    raw_clause = pdf["text"][start:end]
+    raw_hash = hashlib.sha256(raw_clause.encode("utf-8")).hexdigest()
+    if raw_hash != supplied.get("ocr_clause_fragment_sha256"):
+        return None, "historical_pdf_ocr_fragment_hash_mismatch"
+    from book6_1983_witnesses import VISUALLY_CORRECTED_TEXT, normalize_fragment
+    expected = normalize_fragment(raw_clause)
+    correction = VISUALLY_CORRECTED_TEXT.get((int(row["canon"]), str(row.get("clause") or row.get("id"))))
+    if correction:
+        old_hash, old, new = correction
+        if hashlib.sha256(expected.encode("utf-8")).hexdigest() != old_hash or expected.count(old) != 1:
+            return None, "historical_pdf_visual_correction_anchor_mismatch"
+        expected = expected.replace(old, new)
+    expected_hash = hashlib.sha256(expected.encode("utf-8")).hexdigest()
+    if (expected != latin or expected_hash != supplied.get("normalized_clause_sha256") or
+            expected_hash != supplied.get("clause_text_sha256")):
+        return None, "historical_pdf_normalized_clause_mismatch"
+    page_start, page_end = supplied.get("pdf_page_start_zero_based"), supplied.get("pdf_page_end_zero_based")
+    if not isinstance(page_start, int) or not isinstance(page_end, int) or page_end < page_start:
+        return None, "historical_pdf_page_coordinates_invalid"
+    from book6_1983_witnesses import PAGE_RANGE
+    if page_start not in PAGE_RANGE or page_end not in PAGE_RANGE:
+        return None, "historical_pdf_page_outside_locked_range"
+    start_page = max(index for index, offset in pdf["page_starts"].items() if offset <= start)
+    end_page = max(index for index, offset in pdf["page_starts"].items() if offset < end)
+    if (start_page, end_page) != (page_start, page_end):
+        return None, "historical_pdf_page_coordinate_mismatch"
+    return ({**supplied, "coordinate": "concatenated_PyMuPDF_page_text",
+             "start": start, "end": end, "source_url": source_url,
+             "source_sha256": source_hash, "clause_text_sha256": expected_hash},
+            "exact_clause_span_verified_in_locked_pdf_ocr")
+
+
+def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | None]:
+    """Verify other recorded PyMuPDF page coordinates against pinned PDF bytes."""
+    supplied = row.get("source_witness") or {}
+    coordinate = supplied.get("coordinate")
+    if coordinate not in {"normalized_pdf_page_text", "normalized_pymupdf_page_text",
+                          "normalized_concatenated_page_text"}:
+        return None, None
+    source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
+    source_url = supplied.get("source_url")
+    record = source_records_by_url().get(source_url) if source_url else None
+    if record is None and source_hash:
+        record = source_records_by_sha256().get(source_hash)
+    if not record or record.get("format") != "pdf":
+        return None, "pinned_pdf_source_record_missing"
+    path = ROOT / (record.get("cache_path") or record.get("cache") or "")
+    if not path.is_file():
+        return None, "pinned_pdf_bytes_missing"
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    locked = record.get("sha256") or record.get("lock_sha256")
+    if actual != source_hash or (locked and actual != locked):
+        return None, "pinned_pdf_bytes_changed"
+    import pymupdf
+    pdf = pymupdf.open(path)
+    if coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text"}:
+        page_index = supplied.get("page_zero_based")
+        if not isinstance(page_index, int) or not 0 <= page_index < len(pdf):
+            return None, "pinned_pdf_page_coordinate_invalid"
+        from book6_1983_witnesses import normalize_fragment
+        page_text = normalize_fragment(pdf[page_index].get_text())
+        if hashlib.sha256(page_text.encode("utf-8")).hexdigest() != supplied.get("page_text_sha256"):
+            return None, "pinned_pdf_page_text_hash_mismatch"
+        start, end = supplied.get("start"), supplied.get("end")
+        if not isinstance(start, int) or not isinstance(end, int) or not (0 <= start < end <= len(page_text)):
+            return None, "pinned_pdf_clause_coordinates_invalid"
+        extracted = page_text[start:end]
+    else:
+        first_page = supplied.get("pdf_page_start_zero_based")
+        last_page = supplied.get("pdf_page_end_zero_based")
+        start, end = supplied.get("start"), supplied.get("end")
+        if (not isinstance(first_page, int) or not isinstance(last_page, int) or
+                not 0 <= first_page <= last_page < len(pdf) or
+                not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start):
+            return None, "pinned_pdf_concatenated_coordinates_invalid"
+        from book7_1983_aas_witnesses import normalize as normalize_book7_aas
+        page_text = normalize_book7_aas("\n".join(
+            pdf[index].get_text() for index in range(first_page, last_page + 1)))
+        if end > len(page_text):
+            return None, "pinned_pdf_concatenated_coordinates_out_of_range"
+        extracted = page_text[start:end]
+    clause_hash = hashlib.sha256(extracted.encode("utf-8")).hexdigest()
+    latin_hash = hashlib.sha256(latin.encode("utf-8")).hexdigest()
+    if extracted != latin or clause_hash != latin_hash or supplied.get("clause_text_sha256") != latin_hash:
+        return None, "pinned_pdf_clause_text_mismatch"
+    return ({**supplied, "source_url": source_url or record.get("url"),
+             "source_sha256": actual, "clause_text_sha256": clause_hash},
+            "exact_clause_span_verified_in_locked_pdf")
+
+
+@lru_cache(maxsize=32)
+def registered_source_blocks(source_id: str) -> tuple[dict, list[str]] | None:
+    """Read one registered source and verify its byte lock before slicing it."""
+    registry = edition_registry_data()
+    source = registry.get("sources", {}).get(source_id)
+    if not source:
+        return None
+    path = ROOT / source["cache_path"]
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    actual = hashlib.sha256(raw).hexdigest()
+    if actual != source["sha256"]:
+        return {**source, "integrity_error": True, "actual_sha256": actual}, []
+    if source.get("format") == "pdf":
+        from io import BytesIO
+        from pypdf import PdfReader
+        blocks = [page.extract_text() for page in PdfReader(BytesIO(raw)).pages]
+        if source.get("strip_latin_page_numbers"):
+            blocks = [re.sub(r"^\s*___\s*\d+\s*", "", block) for block in blocks]
+    else:
+        soup = BeautifulSoup(raw.decode(source["encoding"]), "html.parser")
+        blocks = [block.get_text(" ", strip=True)
+                  for block in soup.select(source.get("block_selector", "p"))]
+    return {**source, "actual_sha256": actual}, [normalize_registered_text(x) for x in blocks]
+
+
+def exact_registered_clause_witness(row: dict, latin: str) -> tuple[dict | None, str | None]:
+    """Map a unique clause substring to the registered provision's hashed source slices."""
+    stable = row.get("stable_id", "")
+    version_id = (row.get("source_version") or {}).get("id") or (
+        stable.rsplit("@", 1)[1] if "@" in stable else None)
+    if not version_id:
+        return None, None
+    registry = edition_registry_data()
+    versions = [v for v in registry.get("versions", []) if v.get("id") == version_id]
+    if not versions:
+        return None, None
+    if len(versions) != 1:
+        return None, "registered_version_identity_not_unique"
+    version = versions[0]
+    if int(version["target"]["canon"]) != int(row["canon"]):
+        return None, "registered_version_canon_mismatch"
+    witnesses = [w for w in version.get("witnesses", []) if w.get("language") == "la"]
+    if len(witnesses) != 1:
+        return None, "registered_latin_witness_missing_or_ambiguous"
+    witness = witnesses[0]
+    witness_source_id = witness.get("source_id")
+    if not witness_source_id:
+        return None, "registered_source_identity_missing"
+    segments = []
+    for source_slice in witness.get("slices", []):
+        loaded = registered_source_blocks(witness_source_id)
+        if not loaded:
+            return None, "registered_source_bytes_unavailable"
+        source, blocks = loaded
+        if source.get("integrity_error"):
+            return None, "registered_source_bytes_changed"
+        index, start, end = (source_slice.get(k) for k in ("paragraph_index", "start", "end"))
+        if not all(isinstance(v, int) for v in (index, start, end)) or not (
+                0 <= index < len(blocks) and 0 <= start < end <= len(blocks[index])):
+            return None, "registered_slice_coordinates_invalid"
+        piece = blocks[index][start:end]
+        piece_hash = hashlib.sha256(piece.encode("utf-8")).hexdigest()
+        if piece_hash != source_slice.get("sha256"):
+            return None, "registered_slice_hash_mismatch"
+        segments.append({**source_slice, "source_id": witness_source_id,
+                         "text": piece, "source_url": source["url"],
+                         "source_sha256": source["actual_sha256"]})
+    full_text = " ".join(segment["text"] for segment in segments)
+    full_hash = hashlib.sha256(full_text.encode("utf-8")).hexdigest()
+    if full_hash != witness.get("text_sha256"):
+        return None, "registered_provision_hash_mismatch"
+    hits, search_from = [], 0
+    while True:
+        hit = full_text.find(latin, search_from)
+        if hit < 0:
+            break
+        hits.append(hit)
+        search_from = hit + 1
+    if not hits:
+        return None, "registered_clause_not_uniquely_located"
+    first = hits[0]
+    if len(hits) > 1:
+        clause_id = str(row.get("clause") or row.get("provision") or row.get("id") or "main")
+        parsed = split_registered_witness(full_text, int(row["canon"]), "la")
+        target = [(index, item) for index, item in enumerate(parsed) if item["id"] == clause_id]
+        if len(target) != 1 or target[0][1]["text"] != latin:
+            return None, "registered_clause_not_uniquely_located"
+        index = target[0][0]
+        same_text_count = sum(item["text"] == latin for item in parsed)
+        ordinal = sum(item["text"] == latin for item in parsed[:index])
+        if len(hits) != same_text_count or ordinal >= len(hits):
+            return None, "registered_clause_not_uniquely_located"
+        first = hits[ordinal]
+    last = first + len(latin)
+    mapped, offset = [], 0
+    for segment in segments:
+        segment_start, segment_end = offset, offset + len(segment["text"])
+        intersect_start, intersect_end = max(first, segment_start), min(last, segment_end)
+        if intersect_start < intersect_end:
+            source_start = segment["start"] + intersect_start - segment_start
+            source_end = segment["start"] + intersect_end - segment_start
+            piece = segment["text"][intersect_start - segment_start:intersect_end - segment_start]
+            mapped.append({"source_id": segment["source_id"], "source_url": segment["source_url"],
+                "source_sha256": segment["source_sha256"],
+                "paragraph_index": segment["paragraph_index"], "start": source_start,
+                "end": source_end, "slice_sha256": hashlib.sha256(piece.encode("utf-8")).hexdigest()})
+        offset = segment_end + 1  # registered reconstruction joins exact slices with one ASCII space
+    if not mapped:
+        return None, "registered_clause_span_empty"
+    return ({"source_url": segments[0]["source_url"],
+             "source_sha256": segments[0]["source_sha256"],
+             "source_lock_sha256": segments[0]["source_sha256"],
+             "coordinate": "normalized_registered_block_text_slices",
+             "slices": mapped, "join_rule": "single_ASCII_space_between_registered_slices",
+             "clause_text_sha256": hashlib.sha256(latin.encode("utf-8")).hexdigest(),
+             "registered_provision_text_sha256": full_hash},
+            "exact_clause_span_recovered_from_registered_witness")
+
+
 def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dict | None, str]:
     """Require a clause hash or recover an exact child span from pinned bytes."""
     if not latin:
@@ -338,6 +620,24 @@ def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dic
     source_url = supplied.get("source_url") or roster.get("latin_url")
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
     clause_hash = supplied.get("clause_text_sha256")
+    pdf_witness, pdf_status = exact_historical_pdf_witness(row, latin)
+    if pdf_status is not None:
+        return pdf_witness, pdf_status
+    if row.get("source_anomaly"):
+        pdf_witness, pdf_status = exact_other_pdf_witness(row, latin)
+        if pdf_status is not None:
+            return pdf_witness, pdf_status
+    registered_witness, registered_status = exact_registered_clause_witness(row, latin)
+    if registered_status is not None:
+        if registered_witness is None:
+            return None, registered_status
+        if (source_url and registered_witness["source_url"] != source_url or
+                source_hash and registered_witness["source_sha256"] != source_hash):
+            return None, "registered_witness_identity_or_source_lock_mismatch"
+        return registered_witness, registered_status
+    pdf_witness, pdf_status = exact_other_pdf_witness(row, latin)
+    if pdf_status is not None:
+        return pdf_witness, pdf_status
     if (re.fullmatch(r"[0-9a-fA-F]{64}", str(source_hash or "")) and
             clause_hash == latin_hash):
         lock_hash = supplied.get("source_lock_sha256")
@@ -402,6 +702,22 @@ def row_stable_id(row: dict, canon: int | None = None) -> str:
     return row.get("stable_id") or f"CIC:{canon}:{clause}@reconciled"
 
 
+def has_exact_source_coordinates(witness: dict | None) -> bool:
+    if not witness or not witness.get("coordinate"):
+        return False
+    if isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int):
+        return witness["start"] < witness["end"]
+    slices = witness.get("slices")
+    return (witness.get("coordinate") == "normalized_registered_block_text_slices" and
+            witness.get("join_rule") == "single_ASCII_space_between_registered_slices" and
+            isinstance(slices, list) and bool(slices) and all(
+                isinstance(item.get("paragraph_index"), int) and
+                isinstance(item.get("start"), int) and
+                isinstance(item.get("end"), int) and item["start"] < item["end"] and
+                re.fullmatch(r"[0-9a-f]{64}", str(item.get("slice_sha256", "")))
+                for item in slices))
+
+
 def assess_clause(row: dict, roster: dict, book: int) -> dict:
     latin = row.get("latin_text") if isinstance(row.get("latin_text"), str) else ""
     english = row.get("english_text") or ""
@@ -426,7 +742,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     witness_present = witness is not None
     if not witness_present:
         issues.append("exact_latin_clause_witness_missing")
-    elif not (isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)):
+    elif not has_exact_source_coordinates(witness):
         issues.append("clause_hash_verified_without_source_coordinates")
     gap = LATIN_GAP_REVIEW.get((roster["canon"], clause)) if not witness_present else None
     theorem_names = row.get("proved_theorem_declarations") or []
@@ -447,10 +763,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
         "source_span": ({key: witness[key] for key in
-            ("coordinate", "start", "end", "containing_canon_span") if key in witness}
-            if witness and witness.get("coordinate") and
-                isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)
-            else None),
+            ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule")
+            if key in witness} if has_exact_source_coordinates(witness) else None),
         "translation_span": ({key: row["translation_witness"][key] for key in
             ("coordinate", "start", "end", "containing_canon_span")
             if key in row["translation_witness"]}
@@ -459,8 +773,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "latin_excerpt_sha256": hashlib.sha256(latin.encode()).hexdigest() if latin else None,
         "latin_text_present": bool(latin),
         "english_text_present": bool(english),
-        "source_span_present": bool(witness and witness.get("coordinate") and
-            isinstance(witness.get("start"), int) and isinstance(witness.get("end"), int)),
+        "source_span_present": has_exact_source_coordinates(witness),
         "alignment_status": row.get("alignment_status", "unreviewed"),
         "english_language_status": row.get("english_language_status", "unreviewed"),
         "specific_condition_cues_latin": cues,
@@ -534,6 +847,16 @@ def markdown(state: dict) -> str:
         lines.append(f"| {book} | {b['individually_assessed_canons']}/{b['total_canons']} | "
             f"{b['assessment_percentage']:.2f}% | {b['assessed_canons']} | {b['fully_integrated_canons']} | "
             f"{b['full_integration_percentage']:.2f}% | {b['assessed_provisions']} |")
+    reconciliation = state.get("source_witness_reconciliation")
+    if reconciliation:
+        lines += ["", "## Registered source text reconciliation", "",
+            f"Stage 5 reconciles exact pinned registered-instrument Latin slices for "
+            f"{reconciliation['registered_instrument_rows_with_exact_identity']} amendment identities. "
+            f"{reconciliation['text_mismatches_with_stage4_coverage']} identities have a different Latin text hash "
+            f"in Stage 4 coverage; {reconciliation['unresolved_stage4_proof_to_text_mappings']} proof-to-text mappings "
+            "remain pending, and known alternate-extractor cases are separately identified. "
+            "Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. "
+            "No interpretive or law-in-force conclusion is recorded."]
     lines += ["", "## Unresolved applicability issues", ""]
     lines += [f"- {name}: {count} provision witnesses" for name, count in issue_counts.most_common()]
     if state.get("book4_7_revisit"):
@@ -889,6 +1212,9 @@ def main() -> None:
             "english_translation_realignments": [],
             "law_in_force_certified": False,
         }
+        registered_by_id = {row["stable_id"]: row
+                            for rows in registered.values() for row in rows}
+        source_text_reconciliations = []
         for record in state["records"]:
             canon = record["canon"]
             record["individually_assessed"] = True
@@ -899,7 +1225,49 @@ def main() -> None:
             raw_by_id = {row_stable_id(row, canon): row for row in raw_rows}
             refreshed = []
             for previous in record["provisions"]:
-                raw = raw_by_id.get(previous["stable_id"])
+                stage4_raw = raw_by_id.get(previous["stable_id"])
+                registered_raw = registered_by_id.get(previous["stable_id"])
+                raw = stage4_raw
+                alignment = None
+                if registered_raw and stage4_raw:
+                    stage4_latin = stage4_raw.get("latin_text") or ""
+                    registered_latin = registered_raw.get("latin_text") or ""
+                    stage4_hash = hashlib.sha256(stage4_latin.encode("utf-8")).hexdigest()
+                    registered_hash = hashlib.sha256(registered_latin.encode("utf-8")).hexdigest()
+                    raw = {**stage4_raw, **registered_raw}
+                    # Keep the source translation/status already reviewed in Stage 4;
+                    # Latin source text and its exact witness come from the registered instrument.
+                    for key in ("english_text", "translation_witness", "english_language_status"):
+                        if key in stage4_raw:
+                            raw[key] = stage4_raw[key]
+                    if stage4_hash != registered_hash:
+                        alignment = {
+                            "status": "registered_instrument_text_differs_from_stage4_coverage",
+                            "stage4_latin_text_sha256": stage4_hash,
+                            "registered_latin_text_sha256": registered_hash,
+                            "stage4_source_witness": stage4_raw.get("source_witness"),
+                            "registered_source_url": (registered_raw.get("source_witness") or {}).get("source_url"),
+                            "registered_source_sha256": (registered_raw.get("source_witness") or {}).get("source_sha256"),
+                            "legal_or_effective_date_conclusion": False,
+                        }
+                        if stage4_raw.get("source_anomaly"):
+                            alignment.update({
+                                "resolution_status": "stage4_alternate_extraction_selected_from_same_locked_pdf",
+                                "method": "Stage 4 records a PyMuPDF alternate extraction for the exact page; the registered pypdf slice contains the documented internal-space artifact",
+                                "stage4_source_anomaly": stage4_raw["source_anomaly"],
+                                "independent_visual_transcription_review_pending": True,
+                            })
+                            # Keep the alternate extraction and its page coordinates;
+                            # it was recovered from the same locked official PDF.
+                            raw = stage4_raw
+                        else:
+                            alignment.update({
+                                "resolution_status": "stage4_proof_to_text_alignment_pending",
+                                "method": "Stage 5 Latin screening uses the exact pinned registered instrument slices until the Stage 4 text and proof mapping are reconciled",
+                            })
+                        source_text_reconciliations.append({
+                            "stable_id": previous["stable_id"], **alignment,
+                        })
                 if raw is None:
                     provision = {**previous,
                         "mechanically_assessed": False,
@@ -913,6 +1281,15 @@ def main() -> None:
                     provision["unresolved_applicability"] = sorted(issues)
                 else:
                     provision = assess_clause(raw, roster[canon - 1], record["book"])
+                    if alignment:
+                        provision["stage4_source_text_reconciliation"] = alignment
+                        if alignment["resolution_status"] == "stage4_proof_to_text_alignment_pending":
+                            provision["stage4_formalization_status"] = "source_text_reconciliation_pending"
+                            issue = "stage4_source_text_reconciliation_pending"
+                        else:
+                            issue = "source_transcription_review_pending"
+                        if issue not in provision["unresolved_applicability"]:
+                            provision["unresolved_applicability"].append(issue)
                     if source_inventory_changed:
                         if previous.get("latin_excerpt_sha256") != provision.get("latin_excerpt_sha256"):
                             source_reassessment["latin_text_hash_changes"] += 1
@@ -953,6 +1330,18 @@ def main() -> None:
                 for p in record["provisions"])
             record["partial_provisions"] = sum(p["stage5_status"].startswith("partially")
                 for p in record["provisions"])
+        state["source_witness_reconciliation"] = {
+            "registered_instrument_rows_with_exact_identity": len(registered_by_id),
+            "text_mismatches_with_stage4_coverage": len(source_text_reconciliations),
+            "unresolved_stage4_proof_to_text_mappings": sum(
+                item["resolution_status"] == "stage4_proof_to_text_alignment_pending"
+                for item in source_text_reconciliations),
+            "alternate_extractor_disagreements_with_source_coordinates": sum(
+                item["resolution_status"] == "stage4_alternate_extraction_selected_from_same_locked_pdf"
+                for item in source_text_reconciliations),
+            "mismatches": source_text_reconciliations,
+            "interpretive_or_law_in_force_conclusions": 0,
+        }
         for checkpoint in state["checkpoints"]:
             group = state["records"][checkpoint["start"]-1:checkpoint["end"]]
             checkpoint["assessed"] = sum(r["mechanically_assessed"] for r in group)

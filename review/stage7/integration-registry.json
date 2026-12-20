@@ -21,7 +21,7 @@
     "unique_source_target_canon_pairs": 820,
     "cross_book_candidate_rows": 258,
     "cross_book_unique_source_target_pairs": 191,
-    "existing_cross_canon_declarations": 130,
+    "existing_cross_canon_declarations": 132,
     "semantic_correctness_certified": false,
     "law_in_force_certified": false
   },
@@ -39,7 +39,7 @@
       "sha256": "fd04a0dc50ff801c13e8f12bbcfdba8fea10c78bbd9bb06898cf1cb48674c321"
     },
     "CanonLaw/BookVII/Parallel/Agent2Supplement.lean": {
-      "sha256": "8865cb9ce046d1285c6f346d59d07a39aee284c7b649e09ced4e0bbb61caaf39"
+      "sha256": "9c8eea148aa85fada7aef71d47cd562f796825171416304d774f0595e8767939"
     },
     "CanonLaw/Proofs/ContinuationInteractions.lean": {
       "sha256": "e89b10bdc3a100fbc8d23d2016412c34ae93b3856738971c2429937e3098a41e"
@@ -93,7 +93,7 @@
       "sha256": "0923dbccc819a3d6bc3911cae6ed96ffcfca9e1a22923a49ba1cfa1b71b4f39b"
     },
     "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean": {
-      "sha256": "60411e2ae147444e2082cdce1de7c4c1543ca9474a9375de5d560b0cf7d1f2fe"
+      "sha256": "c6e50201439f4eb629dfac4f25370fb52e89aab7b9bd1319024b349ef26f252c"
     },
     "CanonLaw/Stage7/FinanceOfficerIntegration.lean": {
       "sha256": "568fcfbae9b73fa4ab6c5ca9fea82efbb928fa91ca526f2d4ce489ea47fa3f2e"
@@ -171,22 +171,22 @@
       "sha256": "d7fa7bb9ad728e84fefd3447bce7ae1c22f89bead433ee82cefc693fb49b1370"
     },
     "review/stage4/book2-coverage.json": {
-      "sha256": "942627c4132620febc7d1164d8773862fb64fbd59c76b4ab7260eabbae1e4895"
+      "sha256": "311a6fa799fde69074bcad553cbdff1c636705e36e2282241d4b4584cb6ba7d4"
     },
     "review/stage4/book3-coverage.json": {
-      "sha256": "a14b8f51ec047dad202b2c3a8fdfc8bd38e927d105495ac3babc6808195904e3"
+      "sha256": "f5f927a1c95c705d4de52a57ea1aed6f079106737797929a6603f848e204f07f"
     },
     "review/stage4/book4-coverage.json": {
-      "sha256": "e4d9664170c01e2660f343ac646183db7eda3bab0a8beb652cae969a088ada46"
+      "sha256": "6143e6dbf395a22c436d55bc14613496a120f2e889f69cdd398a6a913874a17f"
     },
     "review/stage4/book5-coverage.json": {
-      "sha256": "c343cb0412493580b6bb3c4fafd06926df01cd0298c982987b218eaac2990816"
+      "sha256": "8f89451b79be6c595a8c58327b597fab713697627e040b1f1259cfac4323b1b5"
     },
     "review/stage4/book6-coverage.json": {
-      "sha256": "de5063cf27f40f93a5ff82d71e82ab56616e58a936b565f0aeb9784077e7a78f"
+      "sha256": "3cc29b4eb235f3f28bad377421997af605d111f3d968d6a24ce18f1b44cfbda4"
     },
     "review/stage4/book7-coverage.json": {
-      "sha256": "a0ad730c5225a5fc97197f3a79a738ba3906631b6574fecb37749e43ce7d0d9f"
+      "sha256": "7f97d636801a57ee5f252436e759b628325a5909628d5eb7995f04da9796dcc6"
     },
     "review/stage4/coverage.json": {
       "sha256": "eb1780bc495c4041ff560bd0c9916a66623b66298f7a6d9b307b95e1b619648d"
@@ -195,7 +195,7 @@
       "sha256": "992b6bf40b56b589c5b51574c2ac0f11d6087d245e16e6782946426ac62f57e9"
     },
     "review/stage5/progress.json": {
-      "sha256": "cd12b0a06afcaf575c7729230ecd9c309485b649c0627761bb1ab0ce47920381"
+      "sha256": "9c53b7d2b410442c9429e4531d09c77019490c2502ca3132322431102a371393"
     }
   },
   "stage4_coverage": [
@@ -215,7 +215,7 @@
     {
       "book": 2,
       "source_file": "review/stage4/book2-coverage.json",
-      "sha256": "942627c4132620febc7d1164d8773862fb64fbd59c76b4ab7260eabbae1e4895",
+      "sha256": "311a6fa799fde69074bcad553cbdff1c636705e36e2282241d4b4584cb6ba7d4",
       "provision_rows": 1127,
       "mathematical_formalization_counts": {
         "complete": 1127
@@ -227,7 +227,7 @@
     {
       "book": 3,
       "source_file": "review/stage4/book3-coverage.json",
-      "sha256": "a14b8f51ec047dad202b2c3a8fdfc8bd38e927d105495ac3babc6808195904e3",
+      "sha256": "f5f927a1c95c705d4de52a57ea1aed6f079106737797929a6603f848e204f07f",
       "provision_rows": 156,
       "mathematical_formalization_counts": {
         "complete": 156
@@ -239,7 +239,7 @@
     {
       "book": 4,
       "source_file": "review/stage4/book4-coverage.json",
-      "sha256": "e4d9664170c01e2660f343ac646183db7eda3bab0a8beb652cae969a088ada46",
+      "sha256": "6143e6dbf395a22c436d55bc14613496a120f2e889f69cdd398a6a913874a17f",
       "provision_rows": 741,
       "mathematical_formalization_counts": {
         "complete": 741
@@ -251,19 +251,20 @@
     {
       "book": 5,
       "source_file": "review/stage4/book5-coverage.json",
-      "sha256": "c343cb0412493580b6bb3c4fafd06926df01cd0298c982987b218eaac2990816",
+      "sha256": "8f89451b79be6c595a8c58327b597fab713697627e040b1f1259cfac4323b1b5",
       "provision_rows": 120,
       "mathematical_formalization_counts": {
-        "complete": 120
+        "complete": 119,
+        "context_only": 1
       },
-      "rows_with_named_declarations": 120,
+      "rows_with_named_declarations": 119,
       "declaration_mapping_field": "proved_theorem_declarations",
       "legislative_applicability_certified": false
     },
     {
       "book": 6,
       "source_file": "review/stage4/book6-coverage.json",
-      "sha256": "de5063cf27f40f93a5ff82d71e82ab56616e58a936b565f0aeb9784077e7a78f",
+      "sha256": "3cc29b4eb235f3f28bad377421997af605d111f3d968d6a24ce18f1b44cfbda4",
       "provision_rows": 462,
       "mathematical_formalization_counts": {
         "complete": 462
@@ -275,7 +276,7 @@
     {
       "book": 7,
       "source_file": "review/stage4/book7-coverage.json",
-      "sha256": "a0ad730c5225a5fc97197f3a79a738ba3906631b6574fecb37749e43ce7d0d9f",
+      "sha256": "7f97d636801a57ee5f252436e759b628325a5909628d5eb7995f04da9796dcc6",
       "provision_rows": 786,
       "mathematical_formalization_counts": {
         "complete": 786
@@ -312,7 +313,7 @@
     "no_declared_target": 66
   },
   "integration_declaration_counts": {
-    "integrated": 126,
+    "integrated": 128,
     "partial": 4
   },
   "cross_book_dependency_counts": {
@@ -628,6 +629,8 @@
       "integrating_theorems": [
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription",
         "CanonLaw.Stage7.PenalIntegration.c1720_procedure_supplies_c1342_procedure_premise",
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
@@ -11333,6 +11336,47 @@
         "CanonLaw.Stage7.MarriageRegisterIntegration.secret_marriage_uses_only_special_register_route"
       ],
       "disposition": "Exact source-to-target rule dependency appears in an existing cross-canon Lean theorem.",
+      "stage4_clause_links": [
+        {
+          "role": "source",
+          "canon": 535,
+          "clause": "p2",
+          "declaration": "CanonLaw.Stage4.ParochialMinistry.canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate",
+          "stable_id": "CIC:535:p2@archive-be259afe3e25",
+          "source_version_scope": "1983 archive text; marriage entry is expressly subject to c.1133",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+          "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+          "source_clause_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "source",
+          "canon": 535,
+          "clause": "p2",
+          "declaration": "CanonLaw.Stage4.ParochialMinistry.canon535p2_baptism_record_tracks_canonical_status_changes_and_certificate",
+          "stable_id": "CIC:535:p2@CIC:535:p2:de_concordia_2016",
+          "source_version_scope": "2016 amendment row; Stage 7 Book II input is not edition-selecting",
+          "source_url": "https://www.vatican.va/content/francesco/la/apost_letters/documents/papa-francesco-lettera-ap_20160531_de-concordia-inter-codices.html",
+          "source_sha256": "5408f27ff3515c85c621f8c1752cc5e5a91d654956cbdfc4bdfd4ffc1b3d6d5e",
+          "source_clause_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
+          "coordinate": "normalized_registered_block_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1133,
+          "clause": "main",
+          "declaration": "CanonLaw.Stage4.Matrimony.canon1133_secret_marriage_uses_secret_curial_register",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_clause_sha256": "e6ea4b07ae446924fb56372a7f2908b04bc03101cbde5955f3c1b534d5e71e1b",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        }
+      ],
       "source_rule_availability": {
         "constant": "CanonLaw.BookII.Canon535.baptismRecordOtherStatusDuty",
         "declared": true,
@@ -38206,6 +38250,86 @@
         "CanonLaw.Stage7.PenalIntegration.c1720_ready_without_just_reasons_fails_c1342_gate"
       ],
       "disposition": "Exact source-to-target rule dependency appears in an existing cross-canon Lean theorem.",
+      "stage4_clause_links": [
+        {
+          "role": "source",
+          "canon": 1342,
+          "clause": "p1",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree",
+          "stable_id": "CIC:1342:p1@1983-aas-85cd71a9fcf1",
+          "source_version_scope": "1983 original text; Stage 7 Book VI input is not edition-selecting",
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "source_clause_sha256": "8d371734695ccda91b623988761579278d022715ea3f5316144dc10c2fdfe684",
+          "coordinate": null,
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "source",
+          "canon": 1342,
+          "clause": "p1",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_no_just_cause_blocks_penalty_decree_route",
+          "stable_id": "CIC:1342:p1@CIC:1342:whole:pascite_gregem_dei_2021",
+          "source_version_scope": "Pascite 2021 text; Stage 7 Book VI input is not edition-selecting",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "source_clause_sha256": "40d71f0c961c3e8de23464f07ab44a7dc471e37f5182a7913fdd2fb9d8e1a844",
+          "coordinate": "normalized_registered_block_text_slices",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1720,
+          "clause": "main",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720_only_selected_decree_route_triggers_extrajudicial_procedure",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1720:main@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "0c96fb8be2ce8281522465997bcc7a6f24dc616787cdf460b1ecfde9f7fc2c74",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1720,
+          "clause": "maini1",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i1_no_defense_without_properly_summoned_nonappearance_blocks_decree",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1720:maini1@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "43ac0d0d7f40631aa9da4dfc46570d1fb6fb4c47a98332e7f9eb6152b2258de5",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1720,
+          "clause": "maini2",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i2_two_assessors_and_complete_careful_review_are_required",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1720:maini2@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "cffff29eeba7bb6745ac3c09071f72eda00d4431b4bd8f87769b46248e14d0b2",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1720,
+          "clause": "maini3",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1720:maini3@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "8d4225cc9337c31a469426cc76cbd79ec6ccceddea6f9f97a952c8297a9b3af7",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        }
+      ],
       "source_rule_availability": {
         "constant": "CanonLaw.BookVI.Canon1342.extraJudicialPenaltyNecessaryGate",
         "declared": true,
@@ -41150,9 +41274,49 @@
       "integrating_theorems": [
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.current_period_preserves_modeled_execution_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.expired_execution_counterexample",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
+        "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
         "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription"
       ],
       "disposition": "Exact source-to-target rule dependency appears in an existing cross-canon Lean theorem.",
+      "stage4_clause_links": [
+        {
+          "role": "source",
+          "canon": 1363,
+          "clause": "p1",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1363_unnotified_execution_decree_after_limitation_extinguishes_enforcement",
+          "stable_id": "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "source_clause_sha256": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+          "coordinate": "normalized_registered_block_text_slices",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "source",
+          "canon": 1363,
+          "clause": "p2",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1363_extra_judicial_penalty_uses_same_execution_limitation",
+          "stable_id": "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "source_clause_sha256": "a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892",
+          "coordinate": "normalized_registered_block_text_slices",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1651,
+          "clause": "main",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2.canon1651_no_execution_without_executory_decree",
+          "stable_id": "CIC:1651:main@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "a2be013987897b81a07aacc455dd5ea6e312e352e28411bba797a833f19f32c7",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        }
+      ],
       "source_rule_availability": {
         "constant": "CanonLaw.BookVI.Canon1363.executionPrescriptionGate",
         "declared": true,
@@ -64548,6 +64712,34 @@
         "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards"
       ],
       "disposition": "Existing Stage 4 theorem bridge; no new legal interpretation is certified by Stage 7.",
+      "stage4_clause_links": [
+        {
+          "role": "source",
+          "canon": 1728,
+          "clause": "p1",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1728p1_extrajudicial_route_inherits_canon1342_defense_and_certainty_safeguards",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1728:p1@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "fa36528352f2c3835c11991ba512da10f8a39a23bea4dd73668d86eeec90488d",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1342,
+          "clause": "p1",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree",
+          "source_version_scope": "1983 original text; direct Stage 4 penalty predicate",
+          "stable_id": "CIC:1342:p1@1983-aas-85cd71a9fcf1",
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "source_clause_sha256": "8d371734695ccda91b623988761579278d022715ea3f5316144dc10c2fdfe684",
+          "coordinate": null,
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        }
+      ],
       "source_rule_availability": {
         "constant": "CanonLaw.BookVII.Parallel.Agent2Supplement.selectedPenalRouteCompliesWithCanon1342",
         "declared": true,
@@ -64596,6 +64788,47 @@
         "CanonLaw.Stage7.PenalIntegration.same_matter_procedure_without_liability_threshold"
       ],
       "disposition": "Stage 7 verified conditional bridge; it does not infer liability, guilt, or penalty from procedural readiness.",
+      "stage4_clause_links": [
+        {
+          "role": "source",
+          "canon": 1720,
+          "clause": "maini3",
+          "declaration": "CanonLaw.BookVII.Parallel.Agent2Supplement.canon1720i3_decree_requires_certain_unexpired_delict_and_reasoned_book_vi_safeguards",
+          "source_version_scope": "1983 archive text",
+          "stable_id": "CIC:1720:maini3@archive-7eb4bdf06c28",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+          "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+          "source_clause_sha256": "8d4225cc9337c31a469426cc76cbd79ec6ccceddea6f9f97a952c8297a9b3af7",
+          "coordinate": "normalized_page_text",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1321,
+          "clause": "p1",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1321p1_1983_proved_external_violation_and_grave_fault_required",
+          "stable_id": "CIC:1321:p1@1983-aas-85cd71a9fcf1",
+          "source_version_scope": "1983 original text; Stage 7 Book VI input is not edition-selecting",
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "source_clause_sha256": "93ca3bc0a79d9c3d878f250ba8474d1038551890719e36d865e1e5a5038419f1",
+          "coordinate": null,
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        },
+        {
+          "role": "target",
+          "canon": 1321,
+          "clause": "p2",
+          "declaration": "CanonLaw.Stage4.PenalLaw.canon1321p2_punishment_requires_proved_external_violation_and_grave_imputability",
+          "stable_id": "CIC:1321:p2@CIC:1321:whole:pascite_gregem_dei_2021",
+          "source_version_scope": "Pascite 2021 text; Stage 7 Book VI input is not edition-selecting",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+          "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+          "source_clause_sha256": "93ca3bc0a79d9c3d878f250ba8474d1038551890719e36d865e1e5a5038419f1",
+          "coordinate": "normalized_registered_block_text_slices",
+          "link_validation": "unique_stage4_clause_row_and_named_theorem"
+        }
+      ],
       "source_rule_availability": {
         "constant": "CanonLaw.BookVII.Canon1720.extrajudicialDecreeGate",
         "declared": true,
@@ -80779,6 +81012,108 @@
         "valid": true,
         "endpoint": {
           "constant": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.issued_decree_does_not_defeat_execution_prescription",
+          "declared": true,
+          "lean_file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+          "declaration_kind": "theorem"
+        },
+        "expected_file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+        "file_matches": true,
+        "dependencies_declared": true,
+        "dependency_availability": [
+          {
+            "constant": "CanonLaw.BookVI.Canon1363.executionPrescriptionGate",
+            "declared": true,
+            "lean_file": "CanonLaw/BookVI/Canon1363.lean",
+            "declaration_kind": "def"
+          },
+          {
+            "constant": "CanonLaw.BookVII.Canon1651.executionDecreeGate",
+            "declared": true,
+            "lean_file": "CanonLaw/BookVII/Canon1651.lean",
+            "declaration_kind": "def"
+          }
+        ],
+        "meaning": "Exact Lean endpoint and named rule dependencies are present; compilation and substantive correctness are assessed separately."
+      }
+    },
+    {
+      "declaration": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
+      "kind": "theorem",
+      "file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "cross_book": true,
+      "dependencies_by_canon": {
+        "1363": [
+          "CanonLaw.BookVI.Canon1363.executionPrescriptionGate"
+        ],
+        "1651": [
+          "CanonLaw.BookVII.Canon1651.executionDecreeGate"
+        ]
+      },
+      "status": "integrated",
+      "qualification": "Final-sentence execution path; finality, notice, elapsed period, decree identity, and judgment identity remain explicit inputs.",
+      "endpoint_validation": {
+        "valid": true,
+        "endpoint": {
+          "constant": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.final_sentence_execution_expiry_blocks_modeled_route",
+          "declared": true,
+          "lean_file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+          "declaration_kind": "theorem"
+        },
+        "expected_file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+        "file_matches": true,
+        "dependencies_declared": true,
+        "dependency_availability": [
+          {
+            "constant": "CanonLaw.BookVI.Canon1363.executionPrescriptionGate",
+            "declared": true,
+            "lean_file": "CanonLaw/BookVI/Canon1363.lean",
+            "declaration_kind": "def"
+          },
+          {
+            "constant": "CanonLaw.BookVII.Canon1651.executionDecreeGate",
+            "declared": true,
+            "lean_file": "CanonLaw/BookVII/Canon1651.lean",
+            "declaration_kind": "def"
+          }
+        ],
+        "meaning": "Exact Lean endpoint and named rule dependencies are present; compilation and substantive correctness are assessed separately."
+      }
+    },
+    {
+      "declaration": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
+      "kind": "theorem",
+      "file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
+      "canons": [
+        1363,
+        1651
+      ],
+      "books": [
+        6,
+        7
+      ],
+      "cross_book": true,
+      "dependencies_by_canon": {
+        "1363": [
+          "CanonLaw.BookVI.Canon1363.executionPrescriptionGate"
+        ],
+        "1651": [
+          "CanonLaw.BookVII.Canon1651.executionDecreeGate"
+        ]
+      },
+      "status": "integrated",
+      "qualification": "Extra-judicial execution path; route status, notice, elapsed period, decree identity, and judgment identity remain explicit inputs.",
+      "endpoint_validation": {
+        "valid": true,
+        "endpoint": {
+          "constant": "CanonLaw.Stage7.ExecutionPrescriptionIntegration.extra_judicial_execution_expiry_blocks_modeled_route",
           "declared": true,
           "lean_file": "CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean",
           "declaration_kind": "theorem"

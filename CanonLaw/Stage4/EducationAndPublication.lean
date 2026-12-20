@@ -229,25 +229,59 @@ theorem school_governance_model_requires_visit_authority
 
 structure ReligiousInstructionCase where
   school : Prop
-  catholicOrOther : Prop
+  schoolIsNonCatholic : Prop
   religionCourse : Prop
+  religiousInstructionThroughSocialMedia : Prop
   ecclesiasticalAuthoritySupervisesContent : Prop
-  localOrdinaryAppointsOrApprovesTeacher : Prop
-  teacherCatholicDoctrineAndLifeQualified : Prop
-  teacherHasCompetenceAndPedagogicalSkill : Prop
+  episcopalConferenceIssuesGeneralNorms : Prop
+  diocesanBishopOrganizesAndOversees : Prop
+  teacherDesignatedForReligionInstruction : Prop
+  ordinaryEnsuresTeacherExcellence : Prop
+  teacherHasCorrectDoctrine : Prop
+  teacherWitnessesChristianLife : Prop
+  teacherHasPedagogicalSkill : Prop
+  teacherOfReligionInOrdinaryDiocese : Prop
+  ordinaryHasRightToAppointOrApproveReligionTeacher : Prop
+  religionOrMoralsRequireTeacherRemoval : Prop
+  ordinaryHasRightToRemoveOrRequireRemoval : Prop
+
+def ReligiousInstructionAuthorityByCanon804p1 (r : ReligiousInstructionCase) : Prop :=
+  ((r.school ∧ r.religionCourse) ∨ r.religiousInstructionThroughSocialMedia) →
+    (r.ecclesiasticalAuthoritySupervisesContent ∧ r.episcopalConferenceIssuesGeneralNorms ∧
+      r.diocesanBishopOrganizesAndOversees)
+
+def ReligionTeacherExcellenceByCanon804p2 (r : ReligiousInstructionCase) : Prop :=
+  (r.school ∧ r.teacherDesignatedForReligionInstruction) →
+    (r.ordinaryEnsuresTeacherExcellence ∧ r.teacherHasCorrectDoctrine ∧
+      r.teacherWitnessesChristianLife ∧ r.teacherHasPedagogicalSkill)
+
+def LocalOrdinaryTeacherCompetenceByCanon805 (r : ReligiousInstructionCase) : Prop :=
+  r.teacherOfReligionInOrdinaryDiocese →
+    (r.ordinaryHasRightToAppointOrApproveReligionTeacher ∧
+      (r.religionOrMoralsRequireTeacherRemoval → r.ordinaryHasRightToRemoveOrRequireRemoval))
 
 def ReligiousInstructionGovernance (r : ReligiousInstructionCase) : Prop :=
-  r.school ∧ r.religionCourse →
-    (r.ecclesiasticalAuthoritySupervisesContent ∧
-      r.localOrdinaryAppointsOrApprovesTeacher ∧
-      r.teacherCatholicDoctrineAndLifeQualified ∧ r.teacherHasCompetenceAndPedagogicalSkill)
+  ReligiousInstructionAuthorityByCanon804p1 r ∧ ReligionTeacherExcellenceByCanon804p2 r ∧
+    LocalOrdinaryTeacherCompetenceByCanon805 r
 
-theorem religious_instruction_teacher_needs_approval_and_qualification
-    (r : ReligiousInstructionCase) (rule : ReligiousInstructionGovernance r)
-    (school : r.school) (course : r.religionCourse) :
-    r.localOrdinaryAppointsOrApprovesTeacher ∧
-      r.teacherCatholicDoctrineAndLifeQualified ∧ r.teacherHasCompetenceAndPedagogicalSkill := by
-  exact (rule ⟨school, course⟩).2
+theorem canon804p1_religious_instruction_under_ecclesial_control_and_norms
+    (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
+    (scope : (r.school ∧ r.religionCourse) ∨ r.religiousInstructionThroughSocialMedia) :
+    r.ecclesiasticalAuthoritySupervisesContent ∧ r.episcopalConferenceIssuesGeneralNorms ∧
+      r.diocesanBishopOrganizesAndOversees := rule scope
+
+theorem canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy
+    (r : ReligiousInstructionCase) (rule : ReligionTeacherExcellenceByCanon804p2 r)
+    (school : r.school) (designated : r.teacherDesignatedForReligionInstruction) :
+    r.ordinaryEnsuresTeacherExcellence ∧ r.teacherHasCorrectDoctrine ∧
+      r.teacherWitnessesChristianLife ∧ r.teacherHasPedagogicalSkill := rule ⟨school, designated⟩
+
+theorem canon805_local_ordinary_has_appointment_and_removal_competence
+    (r : ReligiousInstructionCase) (rule : LocalOrdinaryTeacherCompetenceByCanon805 r)
+    (teacher : r.teacherOfReligionInOrdinaryDiocese) :
+    r.ordinaryHasRightToAppointOrApproveReligionTeacher ∧
+      (r.religionOrMoralsRequireTeacherRemoval → r.ordinaryHasRightToRemoveOrRequireRemoval) :=
+  rule teacher
 
 structure AcademicCooperation where
   university : Prop

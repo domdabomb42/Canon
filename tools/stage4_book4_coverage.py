@@ -107,7 +107,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (874, "p1i1"): ["SponsorAppointmentByCanon874p1i1", "canon874p1i1_sponsor_is_designated_and_willing"],
     (874, "p1i2"): ["SponsorAgeByCanon874p1i2", "canon874p1i2_sponsor_age_rule_contains_local_exception"],
     (874, "p1i3"): ["SponsorCatholicStatusByCanon874p1i3", "canon874p1i3_sponsor_is_confirmed_communicated_and_congruent_in_life"],
-    (874, "p1i4"): ["SponsorPenaltyAndParentBarByCanon874p1i4", "canon874p1i4_sponsor_is_not_penalized_or_candidate_parent"],
+    (874, "p1i4"): ["SponsorPenaltyAndParentBarByCanon874p1i4", "canon874p1i4_sponsor_is_not_bound_by_legitimately_imposed_or_declared_penalty"],
     (874, "p1i5"): ["SponsorParentBarByCanon874p1i5", "canon874p1i5_candidate_parent_cannot_be_sponsor"],
     (874, "p2"): ["NonCatholicSponsorWitnessByCanon874p2", "canon874p2_non_catholic_baptized_person_is_witness_only_with_catholic_sponsor"],
     (875, "main"): ["BaptismProofByCanon875", "canon875_baptismal_witness_supports_proof_without_sponsor"],
@@ -148,14 +148,14 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
         "canon895_missing_baptism_parish_notice_blocks_complete_register"],
     (896, "main"): ["ConfirmationNoticeByCanon896", "canon896_confirmation_notice_reaches_absent_pastor"],
     (897, "main"): ["EucharisticCulmenAndSourceByCanon897", "canon897_missing_eucharistic_presence_blocks_culmen_model"],
-    (898, "main"): ["EucharisticHonorByCanon898", "canon898_honor_includes_participation_reception_and_adoration"],
+    (898, "main"): ["EucharisticHonorByCanon898", "canon898_honor_includes_participation_reception_and_adoration", "canon898_pastors_diligently_teach_the_faithful_this_obligation"],
     (899, "p1"): ["EucharisticChristActionByCanon899p1", "canon899p1_missing_christic_offering_condition_blocks_celebration_model"],
     (899, "p2"): ["EucharisticAssemblyByCanon899p2", "canon899p2_assembly_has_presiding_minister_and_ordered_participation"],
     (899, "p3"): ["EucharisticFruitByCanon899p3", "canon899p3_celebration_is_ordered_to_its_intended_fruit"],
     (900, "p1"): ["ValidlyOrdainedEucharisticMinisterByCanon900p1", "canon900p1_nonpriest_cannot_be_eucharistic_minister"],
     (900, "p2"): ["PriestCelebrationLiceityByCanon900p2", "canon900p2_liceity_is_distinct_from_validity"],
     (901, "main"): ["MassApplicationByCanon901", "canon901_priest_may_apply_mass_for_living_or_dead"],
-    (902, "main"): ["ConcelebrationByCanon902", "canon902_concelebration_preserves_individual_freedom"],
+    (902, "main"): ["ConcelebrationByCanon902", "IndividualCelebrationLimitByCanon902", "canon902_concelebration_preserves_individual_freedom", "canon902_individual_celebration_is_not_concurrent_in_same_place"],
     (903, "main"): ["UnfamiliarCelebrantAdmissionByCanon903", "canon903_unfamiliar_priest_requires_credentials_or_reliable_knowledge"],
     (904, "main"): ["FrequentCelebrationByCanon904", "canon904_priest_celebrates_frequently_and_daily_celebration_is_commended"],
     (905, "p1"): ["MultipleMassLimitByCanon905p1", "canon905p1_unpermitted_multiple_celebration_fails"],
@@ -197,8 +197,8 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (930, "p1"): ["IllPriestCelebrationByCanon930p1", "canon930p1_seated_celebration_for_infirm_priest_is_conditioned"],
     (930, "p2"): ["IllPriestTextByCanon930p2", "canon930p2_infirm_priest_uses_approved_text_and_assistance_when_needed"],
     (931, "main"): ["EucharisticTimeByCanon931", "canon931_time_observes_liturgical_norms"],
-    (932, "p1"): ["EucharisticPlaceAndAltarByCanon932", "canon932_place_and_altar_have_exceptional_routes"],
-    (932, "p2"): ["EucharisticPlaceAndAltarByCanon932", "canon932_place_and_altar_have_exceptional_routes"],
+    (932, "p1"): ["EucharisticPlaceByCanon932p1", "canon932p1_eucharistic_celebration_uses_sacred_place_or_its_exception"],
+    (932, "p2"): ["EucharisticAltarByCanon932p2", "canon932p2_eucharistic_altar_is_dedicated_or_uses_exceptional_table"],
     (933, "main"): ["NonCatholicChurchVenueByCanon933", "canon933_non_catholic_venue_without_license_fails"],
     (934, "p1"): ["ReservationLocationByCanon934p1", "canon934p1_missing_reservation_route_blocks_location"],
     (934, "p1i1"): ["RequiredReservationByCanon934p1i1", "canon934p1i1_reservation_is_required_in_named_churches"],
@@ -206,7 +206,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (934, "p2"): ["ReservationCareByCanon934p2", "canon934p2_reservation_has_custody_and_regular_mass_care"],
     (935, "main"): ["PrivateEucharistRetentionByCanon935", "canon935_private_retention_requires_pastoral_necessity_and_bishop_norms"],
     (936, "main"): ["ReligiousHouseReservationByCanon936", "canon936_religious_house_reservation_uses_principal_place_or_permission"],
-    (937, "main"): ["DailyChurchAccessByCanon937", "canon937_reservation_church_access_default_has_grave_reason_exception"],
+    (937, "main"): ["DailyChurchAccessByCanon937", "canon937_reservation_church_access_default_has_grave_reason_exception", "canon937_faithful_have_daily_prayer_access_unless_grave_reason"],
     (938, "p1"): ["SingleTabernacleByCanon938p1", "canon938p1_one_habitual_tabernacle"],
     (938, "p2"): ["SuitableTabernacleLocationByCanon938p2", "canon938p2_tabernacle_has_prominent_prayer_suitable_location"],
     (938, "p3"): ["SecureTabernacleByCanon938p3", "canon938p3_tabernacle_is_immovable_opaque_and_secured"],
@@ -465,6 +465,10 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1078, "p2i1"): ["ReservedImpedimentByCanon1078p2i1", "canon1078p2i1_orders_and_pontifical_vows_are_reserved"],
     (1078, "p2i2"): ["ReservedImpedimentByCanon1078p2i2", "canon1078p2i2_crime_impediment_is_reserved"],
     (1078, "p3"): ["NonDispensableConsanguinityByCanon1078p3", "canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed"],
+    (1079, "p1"): ["EmergencyMarriageDispensationCase", "EmergencyDispensationByCanon1079p1", "canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments", "canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty"],
+    (1079, "p2"): ["EmergencyMarriageDispensationCase", "EmergencyDispensationByCanon1079p2", "canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty", "canon1079p2_missing_all_source_named_ministers_blocks_faculty"],
+    (1079, "p3"): ["EmergencyMarriageDispensationCase", "ConfessorEmergencyDispensationByCanon1079p3", "canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment"],
+    (1079, "p4"): ["EmergencyMarriageDispensationCase", "OrdinaryReachabilityByCanon1079p4", "canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable"],
     (1081, "main"): ["DispensationRecordByCanon1081", "canon1081_external_dispensation_is_reported_and_registered"],
     (1082, "main"): ["InternalForumDispensationRecordByCanon1082", "canon1082_internal_forum_occult_dispensation_uses_secret_register"],
     (1083, "p1"): ["MarriageAgeByCanon1083p1", "canon1083p1_minimum_age_thresholds_are_separate_by_sex"],
@@ -501,7 +505,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1125, "main"): ["MixedMarriageCauseByCanon1125main", "canon1125main_mixed_marriage_license_requires_just_reasonable_cause"],
     (1125, "maini1"): ["CatholicPromiseByCanon1125maini1", "canon1125maini1_catholic_party_promises_fidelity_and_catholic_upbringing"],
     (1125, "maini2"): ["NoticeOfPromiseByCanon1125maini2", "canon1125maini2_other_party_is_informed_of_catholic_promises"],
-    (1125, "maini3"): ["InstructionByCanon1125maini3", "canon1125maini3_both_parties_are_instructed_about_essential_properties"],
+    (1125, "maini3"): ["InstructionByCanon1125maini3", "canon1125maini3_both_parties_are_instructed_about_ends_and_essential_properties_not_to_be_excluded"],
     (1126, "main"): ["MixedPromiseProcedureByCanon1126", "canon1126_conference_sets_method_and_proof_for_mixed_marriage_promises"],
     (1127, "p2"): ["MixedFormDispensationByCanon1127p2", "canon1127p2_grave_form_difficulty_uses_case_specific_dispensation_and_consultation"],
     (1127, "p3"): ["DoubleReligiousCeremonyByCanon1127p3", "canon1127p3_duplicate_religious_consent_ceremony_is_forbidden"],
@@ -657,6 +661,12 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (1253, "main"): ["ConferencePenanceNormsByCanon1253", "canon1253_conference_defines_penitential_practice_and_substitutions"],
 }
 
+# These declarations expose the formalized source-rule assumption. They may
+# be useful wrappers, but do not count as an independently derived consequence.
+ASSUMED_RULE_DECLARATIONS = {
+    "canon1174p2_other_faithful_are_invited_as_circumstances_permit",
+}
+
 # Conservative completion gate. A theorem that simply returns its supplied
 # rule hypothesis documents a source-linked proposition but does not establish
 # a substantive consequence. These declarations contain an actual logical
@@ -804,11 +814,12 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon895_missing_confirmation_register_identity_blocks_register",
     "canon896_missing_prompt_notice_blocks_confirmation_notice",
     "canon898_missing_eucharistic_honor_blocks_honor_rule",
+    "canon898_missing_pastoral_instruction_blocks_complete_honor_rule",
     "canon899p2_missing_assembly_leader_blocks_ordered_assembly",
     "canon899p3_missing_fruitful_order_blocks_eucharistic_fruit",
     "canon900p2_missing_liceity_condition_blocks_priest_route",
     "canon901_missing_mass_application_permission_blocks_application",
-    "canon902_missing_concelebration_suitability_blocks_route",
+    "canon902_faithful_welfare_exception_removes_general_permission",
     "canon903_unknown_celebrant_without_credentials_blocks_admission",
     "canon904_missing_frequent_celebration_blocks_frequency_rule",
     "canon906_without_faithful_requires_reasonable_cause",
@@ -844,7 +855,8 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon934p2_missing_responsible_custody_blocks_reservation_care",
     "canon935_private_retention_without_pastoral_basis_fails",
     "canon936_secondary_oratory_without_permission_fails",
-    "canon937_reserved_church_without_access_or_grave_reason_fails",
+    "canon937_closed_church_without_grave_reason_fails",
+    "canon937_open_church_without_prayer_access_fails",
     "canon938p1_missing_single_tabernacle_blocks_rule",
     "canon938p2_missing_suitable_tabernacle_location_blocks_rule",
     "canon938p3_missing_tabernacle_security_condition_fails",
@@ -1046,10 +1058,10 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon1078p2i1_missing_reserved_order_or_vow_route_fails",
     "canon1078p2i2_missing_crime_impediment_route_fails",
     "canon1078p3_consanguinity_with_dispensation_fails_non_dispensability",
-    "canon1079p1_danger_without_emergency_dispensation_fails",
-    "canon1079p2_unreachable_ordinary_without_faculty_fails",
-    "canon1079p3_missing_confessor_faculty_blocks_occult_dispensation",
-    "canon1079p4_communication_without_unreachability_fails",
+    "canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty",
+    "canon1079p2_missing_all_source_named_ministers_blocks_faculty",
+    "canon1079p3_occult_internal_forum_faculty_requires_confessor_route",
+    "canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable",
     "canon1080_prepared_delay_without_emergency_dispensation_fails",
     "canon1081_missing_dispensation_report_blocks_record",
     "canon1082_internal_dispensation_without_secret_register_fails",
@@ -1079,7 +1091,7 @@ SUBSTANTIVE_DECLARATIONS = {
     "canon1125main_mixed_marriage_without_reasonable_cause_fails",
     "canon1125maini1_missing_catholic_party_promise_blocks_license_route",
     "canon1125maini2_missing_notice_of_promise_blocks_license_route",
-    "canon1125maini3_missing_essential_property_instruction_blocks_license_route",
+    "canon1125maini3_missing_full_instruction_content_blocks_license_route",
     "canon1126_missing_conference_promise_procedure_blocks_mixed_marriage",
     "canon1127p2_grave_form_difficulty_without_case_dispensation_fails",
     "canon1127p3_duplicate_religious_ceremony_without_prohibition_fails",
@@ -1431,7 +1443,7 @@ SUBSTANTIVE_EXTRA = {
     (1144, "p1"): ["canon1144p1_missing_one_required_interrogation_question_fails"],
     (1144, "p1i1"): ["canon1144p1_missing_one_required_interrogation_question_fails"],
     (1144, "p1i2"): ["canon1144p1_missing_one_required_interrogation_question_fails"],
-    (1144, "p2"): ["canon1144p2_exception_without_permission_or_process_fails"],
+    (1144, "p2"): ["canon1144p2_exception_without_permission_or_process_fails", "canon1144p2_dispensation_requires_grave_cause_process_and_a_timing_route"],
     (1145, "p1"): ["canon1145p1_authority_without_response_period_or_warning_fails"],
     (1145, "p2"): ["canon1145p2_unobservable_form_without_private_interrogation_fails"],
     (1145, "p3"): ["canon1145p3_interrogation_without_external_forum_record_fails"],
@@ -1640,14 +1652,14 @@ SUBSTANTIVE_EXTRA = {
         "canon895_missing_confirmation_register_identity_blocks_register"],
     (896, "main"): ["canon896_missing_prompt_notice_blocks_confirmation_notice"],
     (897, "main"): ["canon897_missing_eucharistic_presence_blocks_culmen_model"],
-    (898, "main"): ["canon898_missing_eucharistic_honor_blocks_honor_rule"],
+    (898, "main"): ["canon898_missing_eucharistic_honor_blocks_honor_rule", "canon898_missing_pastoral_instruction_blocks_complete_honor_rule"],
     (899, "p1"): ["canon899p1_missing_christic_offering_condition_blocks_celebration_model"],
     (899, "p2"): ["canon899p2_missing_assembly_leader_blocks_ordered_assembly"],
     (899, "p3"): ["canon899p3_missing_fruitful_order_blocks_eucharistic_fruit"],
     (900, "p1"): ["canon900p1_nonpriest_cannot_be_eucharistic_minister"],
     (900, "p2"): ["canon900p2_missing_liceity_condition_blocks_priest_route"],
     (901, "main"): ["canon901_missing_mass_application_permission_blocks_application"],
-    (902, "main"): ["canon902_missing_concelebration_suitability_blocks_route"],
+    (902, "main"): ["canon902_faithful_welfare_exception_removes_general_permission"],
     (903, "main"): ["canon903_unknown_celebrant_without_credentials_blocks_admission"],
     (904, "main"): ["canon904_missing_frequent_celebration_blocks_frequency_rule"],
     (905, "p1"): ["canon905p1_unpermitted_multiple_celebration_fails"],
@@ -1698,7 +1710,7 @@ SUBSTANTIVE_EXTRA = {
     (934, "p2"): ["canon934p2_missing_responsible_custody_blocks_reservation_care"],
     (935, "main"): ["canon935_private_retention_without_pastoral_basis_fails"],
     (936, "main"): ["canon936_secondary_oratory_without_permission_fails"],
-    (937, "main"): ["canon937_reserved_church_without_access_or_grave_reason_fails"],
+    (937, "main"): ["canon937_closed_church_without_grave_reason_fails", "canon937_open_church_without_prayer_access_fails"],
     (938, "p1"): ["canon938p1_missing_single_tabernacle_blocks_rule"],
     (938, "p2"): ["canon938p2_missing_suitable_tabernacle_location_blocks_rule"],
     (938, "p3"): ["canon938p3_missing_tabernacle_security_condition_fails"],
@@ -1909,10 +1921,10 @@ SUBSTANTIVE_EXTRA = {
     (1078, "p2i1"): ["canon1078p2i1_missing_reserved_order_or_vow_route_fails"],
     (1078, "p2i2"): ["canon1078p2i2_missing_crime_impediment_route_fails"],
     (1078, "p3"): ["canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"],
-    (1079, "p1"): ["canon1079p1_danger_without_emergency_dispensation_fails"],
-    (1079, "p2"): ["canon1079p2_unreachable_ordinary_without_faculty_fails"],
-    (1079, "p3"): ["canon1079p3_missing_confessor_faculty_blocks_occult_dispensation"],
-    (1079, "p4"): ["canon1079p4_communication_without_unreachability_fails"],
+    (1079, "p1"): ["canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty"],
+    (1079, "p2"): ["canon1079p2_missing_all_source_named_ministers_blocks_faculty"],
+    (1079, "p3"): ["canon1079p3_occult_internal_forum_faculty_requires_confessor_route"],
+    (1079, "p4"): ["canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable"],
     (1080, "main"): ["canon1080_prepared_delay_without_emergency_dispensation_fails"],
     (1081, "main"): ["canon1081_missing_dispensation_report_blocks_record"],
     (1082, "main"): ["canon1082_internal_dispensation_without_secret_register_fails"],
@@ -1943,7 +1955,7 @@ SUBSTANTIVE_EXTRA = {
     (1125, "main"): ["canon1125main_mixed_marriage_without_reasonable_cause_fails"],
     (1125, "maini1"): ["canon1125maini1_missing_catholic_party_promise_blocks_license_route"],
     (1125, "maini2"): ["canon1125maini2_missing_notice_of_promise_blocks_license_route"],
-    (1125, "maini3"): ["canon1125maini3_missing_essential_property_instruction_blocks_license_route"],
+    (1125, "maini3"): ["canon1125maini3_missing_full_instruction_content_blocks_license_route"],
     (1126, "main"): ["canon1126_missing_conference_promise_procedure_blocks_mixed_marriage"],
     (1127, "p2"): ["canon1127p2_grave_form_difficulty_without_case_dispensation_fails"],
     (1127, "p3"): ["canon1127p3_duplicate_religious_ceremony_without_prohibition_fails"],
@@ -2410,6 +2422,7 @@ def build() -> dict:
                 declaration_locations.append({"name": name, "module": location, "kind": kind})
             supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
             theorem_decls = [x for x in decls if available.get(x) in {"theorem", "lemma"}]
+            assumed_rule_decls = [x for x in theorem_decls if x in ASSUMED_RULE_DECLARATIONS]
             missing = [x for x in decls if x not in available]
             source_linked = bool(parent_spans.get("la") and theorem_decls and not missing)
             substantive_decls = [x for x in theorem_decls if x in SUBSTANTIVE_DECLARATIONS]
@@ -2437,7 +2450,9 @@ def build() -> dict:
                 "source_linked_clause_model": source_linked,
                 "lean_module": primary_module, "supporting_lean_modules": supporting_modules,
                 "lean_declarations": decls, "declaration_locations": declaration_locations,
-                "proved_theorem_declarations": theorem_decls, "substantive_theorem_declarations": substantive_decls,
+                "proved_theorem_declarations": theorem_decls,
+                "assumed_rule_theorem_declarations": assumed_rule_decls,
+                "substantive_theorem_declarations": substantive_decls,
                 "blocker": blocker, "source_anomaly": source_anomaly,
                 "agent_visual_collation": (source_anomaly or {}).get("agent_visual_collation")})
             if split_recovery:
@@ -2468,6 +2483,8 @@ def build() -> dict:
                 declaration_locations.append({"name": name, "module": location, "kind": kind})
             supporting_modules = list(dict.fromkeys(x["module"] for x in declaration_locations))
             versioned_theorems = [x for x in versioned_decls if versioned_kinds.get(x) in {"theorem", "lemma"}]
+            versioned_assumed_rules = [x for x in versioned_theorems
+                                       if x in ASSUMED_RULE_DECLARATIONS]
             complete = bool(versioned_theorems and not [x for x in versioned_decls if x not in versioned_kinds])
             registered.append({"stable_id": f"CIC:{key[0]}:{clause['clause']}@{version['id']}",
                 "canon": key[0], "clause": clause["clause"], "version_track": "registered_amendment_witness",
@@ -2484,6 +2501,7 @@ def build() -> dict:
                 "lean_module": f"CanonLaw/Stage4/{mod}.lean", "supporting_lean_modules": supporting_modules,
                 "lean_declarations": decls + versioned_decls, "declaration_locations": declaration_locations,
                 "proved_theorem_declarations": versioned_theorems,
+                "assumed_rule_theorem_declarations": versioned_assumed_rules,
                 "substantive_theorem_declarations": versioned_theorems,
                 "blocker": None if complete else f"No explicit version-specific theorem mapping for {version['id']}:{clause['clause']}; archive declarations are not inherited."})
     rows.extend(registered)

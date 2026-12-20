@@ -102,6 +102,11 @@ class ReconciliationTests(unittest.TestCase):
     def test_all_clause_identities_have_verified_theorem_mappings(self):
         result = inventory()
         self.assertEqual(result["unfinished_count"], 0)
+        self.assertEqual(result["context_only_count"], 1)
+        self.assertEqual(result["context_only"][0]["stable_id"],
+                         "CIC:1283:main@archive-3a448a0dce8d")
+        self.assertEqual(result["context_only"][0]["source_scope_status"],
+                         "heading_context_only")
         by_id = {r["stable_id"]: r for r in result["unfinished"]}
         self.assertNotIn("CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021", by_id)
         self.assertNotIn("CIC:1315:p2@1983-aas-85cd71a9fcf1", by_id)

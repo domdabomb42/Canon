@@ -528,7 +528,7 @@ theorem canon874p1i3_sponsor_is_confirmed_communicated_and_congruent_in_life
     (b : BaptismalDiscipline) (h : SponsorCatholicStatusByCanon874p1i3 b) :
     b.sponsorCatholicConfirmedAndCommunicated /\ b.sponsorLifeConformsToFaithAndOffice := h
 
-theorem canon874p1i4_sponsor_is_not_penalized_or_candidate_parent
+theorem canon874p1i4_sponsor_is_not_bound_by_legitimately_imposed_or_declared_penalty
     (b : BaptismalDiscipline) (h : SponsorPenaltyAndParentBarByCanon874p1i4 b) :
     Not b.sponsorHasLegitimatelyImposedOrDeclaredPenalty := h
 
@@ -596,6 +596,8 @@ structure ConfirmationDiscipline where
   diocesanBishopOwesProvisionForSubjects : Prop
   facultiedPresbyterUsesFacultyForBeneficiaries : Prop
   ownDioceseNonSubjectHasNoExpressOrdinaryProhibition : Prop
+  bishopAdministersConfirmationOutsideOwnDiocese : Prop
+  recipientIsBishopsOwnSubject : Prop
   outsideDioceseHasPresumedOrExpressLicense : Prop
   designatedTerritory : Prop
   nonSubjectInDesignatedTerritoryHasNoProhibition : Prop
@@ -677,7 +679,8 @@ def WithinDioceseConfirmationByCanon886p1 (c : ConfirmationDiscipline) : Prop :=
   c.ownDioceseNonSubjectHasNoExpressOrdinaryProhibition
 
 def OutsideDioceseConfirmationByCanon886p2 (c : ConfirmationDiscipline) : Prop :=
-  c.outsideDioceseHasPresumedOrExpressLicense
+  c.bishopAdministersConfirmationOutsideOwnDiocese ->
+    (c.recipientIsBishopsOwnSubject \/ c.outsideDioceseHasPresumedOrExpressLicense)
 
 def PresbyterTerritorialLiceityByCanon887 (c : ConfirmationDiscipline) : Prop :=
   c.designatedTerritory /\ c.nonSubjectInDesignatedTerritoryHasNoProhibition
@@ -752,8 +755,9 @@ theorem canon886p1_bishop_in_own_diocese_requires_no_express_prohibition
     c.ownDioceseNonSubjectHasNoExpressOrdinaryProhibition := h
 
 theorem canon886p2_bishop_outside_diocese_obtains_license
-    (c : ConfirmationDiscipline) (h : OutsideDioceseConfirmationByCanon886p2 c) :
-    c.outsideDioceseHasPresumedOrExpressLicense := h
+    (c : ConfirmationDiscipline) (h : OutsideDioceseConfirmationByCanon886p2 c)
+    (outside : c.bishopAdministersConfirmationOutsideOwnDiocese) :
+    c.recipientIsBishopsOwnSubject \/ c.outsideDioceseHasPresumedOrExpressLicense := h outside
 
 theorem canon883_faculties_are_distinct_jurisdictional_routes
     (c : ConfirmationDiscipline) (h : ConfirmationFacultiesByCanon883 c) :

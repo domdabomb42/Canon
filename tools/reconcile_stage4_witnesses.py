@@ -66,6 +66,7 @@ def inventory() -> dict:
                 "verified_theorems": sorted(set(verified)), "unresolved_declarations": unresolved,
                 "module_mismatches": module_mismatches,
                 "mapping_verified": bool(verified) and source_anchor,
+                "source_scope_status": row.get("source_scope_status"),
                 "blocker": row.get("blocker") or row.get("interpretive_blocker"),
                 "source_version": row.get("source_version")}
     stage5 = json.loads((ROOT / "review/stage5/progress.json").read_text(encoding="utf-8"))
@@ -91,10 +92,14 @@ def inventory() -> dict:
                     "tracked_status": "absent_from_stage4", "source_anchor_present": bool(provision.get("latin_text_present")),
                     "source_transcription_status": None,
                     "verified_theorems": [], "unresolved_declarations": [], "mapping_verified": False,
+                    "source_scope_status": None,
                     "blocker": "Registered Stage 5 witness absent from Stage 4 coverage",
                     "source_version": provision.get("legislative_version")}
-    unfinished = [r for r in rows.values() if r["tracked_status"] not in
-                  ("complete", "complete_relative_to_local_witness") or not r["mapping_verified"]]
+    context_only = [r for r in rows.values()
+                    if r.get("source_scope_status") == "heading_context_only"]
+    unfinished = [r for r in rows.values() if r.get("source_scope_status") != "heading_context_only"
+                  and (r["tracked_status"] not in
+                       ("complete", "complete_relative_to_local_witness") or not r["mapping_verified"])]
     for row in unfinished:
         canon, book = row["canon"], row["book"]
         categories = set()
@@ -121,6 +126,7 @@ def inventory() -> dict:
         row["blocker_categories"] = sorted(categories)
         row["qualified_canonical_review_required"] = qualified_review
     unfinished.sort(key=lambda r: (r["book"], r["canon"], r["clause"], r["stable_id"]))
+    context_only.sort(key=lambda r: (r["book"], r["canon"], r["clause"], r["stable_id"]))
     category_counts = dict(sorted(Counter(category for row in unfinished
         for category in row["blocker_categories"]).items()))
     by_book = []
@@ -129,12 +135,14 @@ def inventory() -> dict:
         by_book.append({"book": book, "witnesses": len(subset),
             "tracked_complete": sum(r["tracked_status"] in ("complete", "complete_relative_to_local_witness") for r in subset),
             "complete_with_verified_mapping": sum(r["tracked_status"] in ("complete", "complete_relative_to_local_witness") and r["mapping_verified"] for r in subset),
+            "context_only": sum(r in context_only for r in subset),
             "unfinished_or_mapping_gap": sum(r in unfinished for r in subset)})
     return {"scope": "Stage 4 plus Stage 5 stable witness identities",
         "verification_limit": "Declaration identity and local source anchors only; substantive adequacy and legal meaning not certified",
         "witnesses": len(rows), "stage5_witnesses_absent_from_stage4": missing,
         "stage5_registered_additions_in_stage4": sum(r.get("registered_addition", False) for r in rows.values()),
-        "by_book": by_book, "unfinished_count": len(unfinished),
+        "by_book": by_book, "context_only_count": len(context_only), "context_only": context_only,
+        "unfinished_count": len(unfinished),
         "blocker_category_counts_nonexclusive": category_counts, "unfinished": unfinished}
 
 
@@ -142,11 +150,12 @@ def main() -> None:
     result = inventory()
     (STAGE / "reconciled-unfinished.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# Reconciled unfinished witnesses", "", result["verification_limit"], "",
-             f"Total: {result['witnesses']}; unfinished or mapping gap: {result['unfinished_count']}; previously missing Stage 5 versions now registered: {result['stage5_registered_additions_in_stage4']}; still absent: {len(result['stage5_witnesses_absent_from_stage4'])}.", "",
-             "| Book | Witnesses | Tracked complete | Complete with verified mapping | Unfinished or mapping gap |",
-             "|---:|---:|---:|---:|---:|"]
+             f"Total: {result['witnesses']}; context-only identities: {result['context_only_count']}; unfinished operative witnesses or mapping gaps: {result['unfinished_count']}; previously missing Stage 5 versions now registered: {result['stage5_registered_additions_in_stage4']}; still absent: {len(result['stage5_witnesses_absent_from_stage4'])}.", "",
+             "Context-only source identities are reported separately and are not counted as operative rule implementations.", "",
+             "| Book | Witnesses | Tracked complete | Complete with verified mapping | Context-only | Unfinished or mapping gap |",
+             "|---:|---:|---:|---:|---:|---:|"]
     for row in result["by_book"]:
-        lines.append(f"| {row['book']} | {row['witnesses']} | {row['tracked_complete']} | {row['complete_with_verified_mapping']} | {row['unfinished_or_mapping_gap']} |")
+        lines.append(f"| {row['book']} | {row['witnesses']} | {row['tracked_complete']} | {row['complete_with_verified_mapping']} | {row['context_only']} | {row['unfinished_or_mapping_gap']} |")
     lines += ["", "See `reconciled-unfinished.json` for every stable ID and blocker.", ""]
     lines += ["## Blocker triage (nonexclusive)", "",
               "Categories are mechanical work queues, not legal determinations. A source anchor or theorem link does not establish transcription or interpretation.", ""]

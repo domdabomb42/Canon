@@ -38,11 +38,42 @@ class Book2InventoryRegressionTests(unittest.TestCase):
     def test_canon463p1_headnote_maps_both_summons_and_attendance_content(self):
         row = next(r for r in self.rows if r["canon"] == 463 and r["clause"] == "p1"
                    and r["version_track"] == "pinned_archive_page_witness")
-        self.assertIn("canon463p1_required_clergy_laity_and_local_superiors_are_called",
+        self.assertIn("obligatione tenentur", row["latin_text"])
+        complete_p1_text = " ".join(
+            r["latin_text"] for r in self.rows
+            if r["canon"] == 463 and (r["clause"] == "p1" or r["clause"].startswith("p1i"))
+            and r["version_track"] == "pinned_archive_page_witness"
+        )
+        for source_requirement in (
+            "a consilio pastorali eligendi",
+            "modo et numero ab Episcopo dioecesano determinandis",
+            "ubi hoc consilium non exstet",
+            "ab omnibus qui curam animarum inibi habeant",
+            "eligendi numero et modo ab Episcopo dioecesano determinatis",
+        ):
+            with self.subTest(source_requirement=source_requirement):
+                self.assertIn(source_requirement, complete_p1_text)
+        self.assertIn("canon463p1_required_members_owe_participation",
                       row["proved_theorem_declarations"])
-        self.assertIn("mandatory_synod_member_attends_unless_legitimately_impeded",
+        self.assertIn("canon463p1_member_selection_obeys_source_criteria",
                       row["proved_theorem_declarations"])
-        self.assertIn("enumeration lead-in", row["source_context_note"].lower())
+        self.assertNotIn("mandatory_synod_member_attends_unless_legitimately_impeded",
+                         row["proved_theorem_declarations"])
+        self.assertIn("aggregate participation-duty premise", row["source_context_note"].lower())
+
+    def test_canon443p1i3_special_function_class_keeps_source_qualifiers(self):
+        row = next(r for r in self.rows if r["canon"] == 443 and r["clause"] == "p1i3"
+                   and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("peculiari munere", row["latin_text"])
+        self.assertIn("Apostolica Sede", row["latin_text"])
+        self.assertIn("Episcoporum conferentia", row["latin_text"])
+        self.assertIn("both qualifiers", row["source_context_note"])
+        self.assertIn("canon443p1i3_special_function_titular_bishops_are_deliberative_members",
+                      row["proved_theorem_declarations"])
+        module = (ROOT / "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean").read_text(encoding="utf-8")
+        self.assertIn("specialFunctionEntrustedByApostolicSeeOrConference", module)
+        self.assertIn("specialFunctionExercisedInTerritory", module)
+        self.assertRegex(module, r"specialFunctionEntrustedByApostolicSeeOrConference[\s\S]{0,120}specialFunctionExercisedInTerritory[\s\S]{0,160}specialFunctionTitularBishopCalled")
 
     def test_archive_page_spans_match_locked_bytes_and_clause_hashes(self):
         pages = {}
@@ -206,21 +237,35 @@ class Book2InventoryRegressionTests(unittest.TestCase):
     def test_c481_c563_and_c643_preserve_sampled_exceptions_and_conditions(self):
         c481 = next(r for r in self.rows if r["canon"] == 481 and r["clause"] == "p1"
                     and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("remotione eisdem ab Episcopo dioecesano intimata", c481["latin_text"])
+        self.assertIn("salvis cann. 406 et 409", c481["latin_text"])
         self.assertIn("canon481p1_canon406409_exception_blocks_vacancy_trigger",
                       c481["proved_theorem_declarations"])
+        vicar_module = (ROOT / "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean").read_text(encoding="utf-8")
+        self.assertIn("removalNotifiedToVicar", vicar_module)
+        self.assertIn("canon406Or409VacancyExceptionApplies", vicar_module)
 
         c563 = next(r for r in self.rows if r["canon"] == 563 and r["clause"] == "main"
                     and r["version_track"] == "pinned_archive_page_witness")
+        for source_phrase in ("loci Ordinarius", "ex iusta causa", "pro suo prudenti arbitrio", "can. 682"):
+            self.assertIn(source_phrase, c563["latin_text"])
         self.assertIn("canon563_local_ordinary_removes_rector_for_just_cause",
                       c563["proved_theorem_declarations"])
         self.assertIn("canon563_removal_preserves_canon682p2_when_applicable",
                       c563["proved_theorem_declarations"])
+        rector_module = (ROOT / "CanonLaw/Stage4/ParochialMinistry.lean").read_text(encoding="utf-8")
+        self.assertIn("r.localOrdinaryRemovesRector", rector_module)
+        self.assertIn("r.localOrdinaryUsesPrudentJudgmentForRemoval", rector_module)
+        self.assertIn("r.canon682p2Applies", rector_module)
 
         c643 = next(r for r in self.rows if r["canon"] == 643 and r["clause"] == "p1i3"
                     and r["version_track"] == "pinned_archive_page_witness")
+        self.assertIn("salvo praescripto can. 684", c643["latin_text"])
         self.assertIn("Canon643BondImpedimentByCanon643p1i3", c643["lean_declarations"])
         self.assertIn("canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684",
                       c643["proved_theorem_declarations"])
+        admission_module = (ROOT / "CanonLaw/Stage4/ReligiousFormationAndProfession.lean").read_text(encoding="utf-8")
+        self.assertIn("¬ c.transferExceptionUnderCanon684", admission_module)
 
     def test_c216_maps_scoped_apostolic_action_right_separately_from_name_consent(self):
         row = next(r for r in self.rows if r["canon"] == 216 and r["clause"] == "main"

@@ -632,20 +632,30 @@ structure OralCitationDeadlines where
   libellusHasSomeBasis : Bool
   orderWithinDays : Nat
   responseWithinDays : Nat
+  judgeOrdersCopyOfPetitionNotifiedToRespondent : Bool
+  responseOpportunityAllowsWrittenResponse : Bool
+  responseOpportunityIsToTribunalChancery : Bool
   deriving DecidableEq, Repr
 
 def oralCitationDeadlinesValid (d : OralCitationDeadlines) : Bool :=
   d.failedReconciliation && d.libellusHasSomeBasis &&
-    decide (d.orderWithinDays ≤ 3) && decide (d.responseWithinDays ≤ 15)
+    decide (d.orderWithinDays ≤ 3) && decide (d.responseWithinDays ≤ 15) &&
+    d.judgeOrdersCopyOfPetitionNotifiedToRespondent &&
+    d.responseOpportunityAllowsWrittenResponse && d.responseOpportunityIsToTribunalChancery
 
 theorem canon1659p1_deadline_validity_requires_three_and_fifteen_day_limits
     (d : OralCitationDeadlines)
     (h : oralCitationDeadlinesValid d = true) :
-    d.orderWithinDays ≤ 3 ∧ d.responseWithinDays ≤ 15 := by
-  cases d <;> simp [oralCitationDeadlinesValid] at h ⊢ <;> exact ⟨h.1.2, h.2⟩
+    d.orderWithinDays ≤ 3 ∧ d.responseWithinDays ≤ 15 ∧
+      d.judgeOrdersCopyOfPetitionNotifiedToRespondent = true ∧
+      d.responseOpportunityAllowsWrittenResponse = true ∧
+      d.responseOpportunityIsToTribunalChancery = true := by
+  cases d with
+  | mk reconciliation basis order response copy written chancery =>
+      simp_all [oralCitationDeadlinesValid]
 
 theorem canon1659p1_order_on_fourth_day_misses_deadline :
-    oralCitationDeadlinesValid ⟨true, true, 4, 15⟩ = false := by decide
+    oralCitationDeadlinesValid ⟨true, true, 4, 15, true, true, true⟩ = false := by decide
 
 /-- c.1659 §2: notice under §1 has the legal effect of judicial citation. -/
 inductive OralNoticeEffect where

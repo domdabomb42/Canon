@@ -55,6 +55,35 @@ def test_canon1400p1_headnote_maps_both_enumerated_trial_object_classes():
     assert "not as an independent object category" in row["source_context_note"]
 
 
+def test_canon1572_lead_in_requires_testimonial_letters_when_needed():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    row = next(r for r in data["provisions"] if r["canon"] == 1572 and
+               r["clause"] == "maini1" and
+               r["version_track"] == "pinned_archive_page_witness")
+    context_data = json.loads(
+        (ROOT / "research/remediation/fragment-context-review.json").read_text(encoding="utf-8"))
+    context = next(r for r in context_data["records"]
+                   if r["stable_id"] == "CIC:1572:maini1@archive-7eb4bdf06c28")
+    assert "requisitis, si opus sit, testimonialibus litteris" in context["context_text"]
+    assert "WitnessCredibilityFactors" in row["lean_declarations"]
+    assert "credibilityAssessmentComplete" in row["lean_declarations"]
+    assert "canon1572_complete_credibility_review_checks_all_factors" in row["proved_theorem_declarations"]
+    module = (ROOT / "CanonLaw/BookVII/ProceduralRules.lean").read_text(encoding="utf-8")
+    assert "testimonialLettersNeeded" in module
+    assert "testimonialLettersObtained" in module
+    assert "!f.testimonialLettersNeeded || f.testimonialLettersObtained" in module
+
+
+def test_canon1445p1i1_maps_to_its_specific_signatura_route():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    row = next(r for r in data["provisions"] if r["canon"] == 1445 and
+               r["clause"] == "p1i1" and
+               r["version_track"] == "pinned_archive_page_witness")
+    assert row["proved_theorem_declarations"] == [
+        "canon1445p1i1_signatura_route_is_limited_to_rota_sentence_recourses"]
+    assert "canon1445p1_signatura_competence_is_source_enumerated" not in row["proved_theorem_declarations"]
+
+
 def test_clause_spans_are_exact_and_mapped_theorems_exist():
     data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     modules = {module for row in data["provisions"] for module in row.get("mapping_modules", [])}

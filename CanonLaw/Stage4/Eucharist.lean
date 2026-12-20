@@ -21,14 +21,22 @@ structure EucharisticDiscipline where
   faithfulParticipateActively : Prop
   faithfulReceiveFrequentlyAndDevoutly : Prop
   faithfulAdoreEucharist : Prop
-  assemblyLedByBishopOrAuthorizedPresbyter : Prop
-  attendeesParticipateAccordingToOrder : Prop
+  pastorsDiligentlyTeachEucharistObligation : Prop
+  peopleOfGodGatheredForEucharisticSynaxis : Prop
+  assemblyLedByBishop : Prop
+  assemblyLedByPresbyter : Prop
+  presbyterPresidesUnderBishopAuthority : Prop
+  presidingMinisterActsInPersonaChristi : Prop
+  allPresentFaithfulParticipate : Prop
+  participationFollowsOrdersAndLiturgicalFunctions : Prop
   celebrationOrderedForFruitfulParticipation : Prop
   priestNotCanonicallyImpeded : Prop
   priestObservesApplicableCelebrationNorms : Prop
   priestMayApplyMassForLivingOrDead : Prop
-  concelebrationPastorallyUsefulOrSuitable : Prop
+  faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration : Prop
+  concelebrationPermitted : Prop
   individualCelebrationFreedomPreserved : Prop
+  individualCelebrationConcurrentWithConcelebrationInSameChurchOrOratory : Prop
   celebrantUnknownToChurchRector : Prop
   celebrantHasRecentCommendatoryLetter : Prop
   celebrantKnownReliableByRector : Prop
@@ -142,6 +150,8 @@ structure EucharisticDiscipline where
   ordinaryPermitsSecondaryOratory : Prop
   reservedChurchOpenSeveralHoursDaily : Prop
   graveReasonPreventsDailyOpening : Prop
+  reservedChurchOpenToFaithful : Prop
+  faithfulCanPrayBeforeReservedSacrament : Prop
   oneTabernacleUsedHabitually : Prop
   tabernacleProminentVisibleOrnateAndPrayerSuitable : Prop
   tabernacleImmovableSolidOpaqueAndSecure : Prop
@@ -202,8 +212,9 @@ structure EucharisticDiscipline where
   ordinaryReviewsStipendBooksAnnually : Prop
 
 def EucharisticHonorByCanon898 (e : EucharisticDiscipline) : Prop :=
-  e.faithfulHonorEucharist /\ e.faithfulParticipateActively /\
-    e.faithfulReceiveFrequentlyAndDevoutly /\ e.faithfulAdoreEucharist
+  (e.faithfulHonorEucharist /\ e.faithfulParticipateActively /\
+    e.faithfulReceiveFrequentlyAndDevoutly /\ e.faithfulAdoreEucharist) /\
+    e.pastorsDiligentlyTeachEucharistObligation
 
 def EucharisticCulmenAndSourceByCanon897 (e : EucharisticDiscipline) : Prop :=
   e.christContainedOfferedReceived /\ e.churchLivesAndGrowsByEucharist /\
@@ -221,7 +232,11 @@ def PriestEucharisticPreparationByCanon909 (e : EucharisticDiscipline) : Prop :=
   e.priestPreparesByPrayer /\ e.priestGivesThanksAfterCelebration
 
 def EucharisticAssemblyByCanon899p2 (e : EucharisticDiscipline) : Prop :=
-  e.assemblyLedByBishopOrAuthorizedPresbyter /\ e.attendeesParticipateAccordingToOrder
+  e.peopleOfGodGatheredForEucharisticSynaxis /\
+    (e.assemblyLedByBishop \/
+      (e.assemblyLedByPresbyter /\ e.presbyterPresidesUnderBishopAuthority)) /\
+    e.presidingMinisterActsInPersonaChristi /\ e.allPresentFaithfulParticipate /\
+    e.participationFollowsOrdersAndLiturgicalFunctions
 
 def EucharisticFruitByCanon899p3 (e : EucharisticDiscipline) : Prop :=
   e.celebrationOrderedForFruitfulParticipation
@@ -232,8 +247,14 @@ def PriestCelebrationLiceityByCanon900p2 (e : EucharisticDiscipline) : Prop :=
 def MassApplicationByCanon901 (e : EucharisticDiscipline) : Prop :=
   e.priestMayApplyMassForLivingOrDead
 
+def IndividualCelebrationLimitByCanon902 (e : EucharisticDiscipline) : Prop :=
+  e.individualCelebrationConcurrentWithConcelebrationInSameChurchOrOratory -> False
+
 def ConcelebrationByCanon902 (e : EucharisticDiscipline) : Prop :=
-  e.concelebrationPastorallyUsefulOrSuitable /\ e.individualCelebrationFreedomPreserved
+  (e.concelebrationPermitted <->
+    Not e.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration) /\
+    e.individualCelebrationFreedomPreserved /\
+    IndividualCelebrationLimitByCanon902 e
 
 def UnfamiliarCelebrantAdmissionByCanon903 (e : EucharisticDiscipline) : Prop :=
   Not e.celebrantUnknownToChurchRector \/ e.celebrantHasRecentCommendatoryLetter \/
@@ -362,12 +383,17 @@ def IllPriestTextByCanon930p2 (e : EucharisticDiscipline) : Prop :=
 def EucharisticTimeByCanon931 (e : EucharisticDiscipline) : Prop :=
   e.celebrationAtPermittedDayAndHour
 
-def EucharisticPlaceAndAltarByCanon932 (e : EucharisticDiscipline) : Prop :=
-  (e.celebrationAtSacredPlace \/
-    (e.particularNecessityOutsideSacredPlace /\ e.outsidePlaceIsHonest)) /\
-  (e.altarDedicatedOrBlessed \/
+def EucharisticPlaceByCanon932p1 (e : EucharisticDiscipline) : Prop :=
+  e.celebrationAtSacredPlace \/
+    (e.particularNecessityOutsideSacredPlace /\ e.outsidePlaceIsHonest)
+
+def EucharisticAltarByCanon932p2 (e : EucharisticDiscipline) : Prop :=
+  e.altarDedicatedOrBlessed \/
     (e.particularNecessityOutsideSacredPlace /\ e.suitableTableOutsideSacredPlace /\
-      e.altarClothAndCorporalUsed))
+      e.altarClothAndCorporalUsed)
+
+def EucharisticPlaceAndAltarByCanon932 (e : EucharisticDiscipline) : Prop :=
+  EucharisticPlaceByCanon932p1 e /\ EucharisticAltarByCanon932p2 e
 
 def NonCatholicChurchVenueByCanon933 (e : EucharisticDiscipline) : Prop :=
   e.nonCatholicChurchCelebrationCause ->
@@ -394,7 +420,8 @@ def ReligiousHouseReservationByCanon936 (e : EucharisticDiscipline) : Prop :=
   e.religiousHouseUsesChurchOrPrincipalOratory \/ e.ordinaryPermitsSecondaryOratory
 
 def DailyChurchAccessByCanon937 (e : EucharisticDiscipline) : Prop :=
-  e.reservedChurchOpenSeveralHoursDaily \/ e.graveReasonPreventsDailyOpening
+  (e.reservedChurchOpenSeveralHoursDaily /\ e.reservedChurchOpenToFaithful /\
+    e.faithfulCanPrayBeforeReservedSacrament) \/ e.graveReasonPreventsDailyOpening
 
 def TabernacleLocationAndSecurityByCanon938 (e : EucharisticDiscipline) : Prop :=
   e.oneTabernacleUsedHabitually /\ e.tabernacleProminentVisibleOrnateAndPrayerSuitable /\
@@ -503,11 +530,19 @@ def StipendLedgerByCanon958 (e : EucharisticDiscipline) : Prop :=
 theorem canon898_honor_includes_participation_reception_and_adoration
     (e : EucharisticDiscipline) (h : EucharisticHonorByCanon898 e) :
     e.faithfulHonorEucharist /\ e.faithfulParticipateActively /\
-      e.faithfulReceiveFrequentlyAndDevoutly /\ e.faithfulAdoreEucharist := h
+      e.faithfulReceiveFrequentlyAndDevoutly /\ e.faithfulAdoreEucharist := h.1
+
+theorem canon898_pastors_diligently_teach_the_faithful_this_obligation
+    (e : EucharisticDiscipline) (h : EucharisticHonorByCanon898 e) :
+    e.pastorsDiligentlyTeachEucharistObligation := h.2
 
 theorem canon899p2_assembly_has_presiding_minister_and_ordered_participation
     (e : EucharisticDiscipline) (h : EucharisticAssemblyByCanon899p2 e) :
-    e.assemblyLedByBishopOrAuthorizedPresbyter /\ e.attendeesParticipateAccordingToOrder := h
+    e.peopleOfGodGatheredForEucharisticSynaxis /\
+      (e.assemblyLedByBishop \/
+        (e.assemblyLedByPresbyter /\ e.presbyterPresidesUnderBishopAuthority)) /\
+      e.presidingMinisterActsInPersonaChristi /\ e.allPresentFaithfulParticipate /\
+      e.participationFollowsOrdersAndLiturgicalFunctions := h
 
 theorem canon899p3_celebration_is_ordered_to_its_intended_fruit
     (e : EucharisticDiscipline) (h : EucharisticFruitByCanon899p3 e) :
@@ -523,7 +558,15 @@ theorem canon901_priest_may_apply_mass_for_living_or_dead
 
 theorem canon902_concelebration_preserves_individual_freedom
     (e : EucharisticDiscipline) (h : ConcelebrationByCanon902 e) :
-    e.concelebrationPastorallyUsefulOrSuitable /\ e.individualCelebrationFreedomPreserved := h
+    (e.concelebrationPermitted <->
+      Not e.faithfulWelfareRequiresOrAdvisesOtherwiseForConcelebration) /\
+      e.individualCelebrationFreedomPreserved /\
+      IndividualCelebrationLimitByCanon902 e := h
+
+theorem canon902_individual_celebration_is_not_concurrent_in_same_place
+    (e : EucharisticDiscipline) (h : IndividualCelebrationLimitByCanon902 e)
+    (concurrent : e.individualCelebrationConcurrentWithConcelebrationInSameChurchOrOratory) :
+    False := h concurrent
 
 theorem canon903_unfamiliar_priest_requires_credentials_or_reliable_knowledge
     (e : EucharisticDiscipline) (h : UnfamiliarCelebrantAdmissionByCanon903 e) :
@@ -640,11 +683,27 @@ theorem canon931_time_observes_liturgical_norms
 
 theorem canon932_place_and_altar_have_exceptional_routes
     (e : EucharisticDiscipline) (h : EucharisticPlaceAndAltarByCanon932 e) :
-    (e.celebrationAtSacredPlace \/
-      (e.particularNecessityOutsideSacredPlace /\ e.outsidePlaceIsHonest)) /\
-    (e.altarDedicatedOrBlessed \/
+    EucharisticPlaceByCanon932p1 e /\ EucharisticAltarByCanon932p2 e := h
+
+theorem canon932p1_eucharistic_celebration_uses_sacred_place_or_its_exception
+    (e : EucharisticDiscipline) (h : EucharisticPlaceByCanon932p1 e) :
+    e.celebrationAtSacredPlace \/
+      (e.particularNecessityOutsideSacredPlace /\ e.outsidePlaceIsHonest) := h
+
+theorem canon932p2_eucharistic_altar_is_dedicated_or_uses_exceptional_table
+    (e : EucharisticDiscipline) (h : EucharisticAltarByCanon932p2 e) :
+    e.altarDedicatedOrBlessed \/
       (e.particularNecessityOutsideSacredPlace /\ e.suitableTableOutsideSacredPlace /\
-        e.altarClothAndCorporalUsed)) := h
+        e.altarClothAndCorporalUsed) := h
+
+theorem canon937_faithful_have_daily_prayer_access_unless_grave_reason
+    (e : EucharisticDiscipline) (h : DailyChurchAccessByCanon937 e)
+    (noGraveReason : Not e.graveReasonPreventsDailyOpening) :
+    e.reservedChurchOpenSeveralHoursDaily /\ e.reservedChurchOpenToFaithful /\
+      e.faithfulCanPrayBeforeReservedSacrament := by
+  rcases h with access | graveReason
+  · exact access
+  · exact False.elim (noGraveReason graveReason)
 
 theorem canon933_non_catholic_venue_requires_license_and_removal_of_scandal
     (e : EucharisticDiscipline) (h : NonCatholicChurchVenueByCanon933 e)
@@ -679,7 +738,8 @@ theorem canon936_religious_house_reservation_uses_principal_place_or_permission
 
 theorem canon937_reservation_church_access_default_has_grave_reason_exception
     (e : EucharisticDiscipline) (h : DailyChurchAccessByCanon937 e) :
-    e.reservedChurchOpenSeveralHoursDaily \/ e.graveReasonPreventsDailyOpening := h
+    (e.reservedChurchOpenSeveralHoursDaily ∧ e.reservedChurchOpenToFaithful ∧
+      e.faithfulCanPrayBeforeReservedSacrament) \/ e.graveReasonPreventsDailyOpening := h
 
 theorem canon938_tabernacle_has_location_security_and_key_custody
     (e : EucharisticDiscipline) (h : TabernacleLocationAndSecurityByCanon938 e) :

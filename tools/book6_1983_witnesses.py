@@ -23,6 +23,9 @@ PAGE_RANGE = range(257, 273)  # zero based PDF pages, AAS printed pp. 227-242
 # The OCR text is retained by its fragment hash below. These replacements
 # were checked against rendered AAS PDF pages 259–260 and 264.
 VISUALLY_CORRECTED_TEXT = {
+    (1312, "p1"): (
+        "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
+        "I o", "1\u00b0"),
     (1323, "maini4"): (
         "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
         "maius", "malus"),
@@ -42,7 +45,7 @@ VISUALLY_CORRECTED_TEXT = {
 AGENT_VISUALLY_COLLATED = {
     # Rendered AAS PDF page 257 (printed p. 227), compared clause by clause.
     (1311, "main"): "f1a1e2573488a25de91d21d1c8a04bb2a532ca7d8e5e20d05b1f1b1574d20dfd",
-    (1312, "p1"): "66162cea6e80cda9e701c002692ccd2e2ffb38ce37ab9d27e34e52faf022c604",
+    (1312, "p1"): "5854129d05d98d7208f89f3533b07700a1b8352f94202d3cab196367ca62aa6b",
     (1312, "p1i1"): "d273fb1b0ad179157bbd122d8549b65ea12f6a733ea7a9e6c36fceceb7881d1f",
     (1312, "p1i2"): "4dcff089865c80f53cf3a26210fbbf91dde97cdfcbe015328ca692045d005f75",
     (1312, "p2"): "8214d892901863c57fcdc810fdf5a6fab23b0507d2ae75e8d3be7a90fbdb2e70",
@@ -254,6 +257,7 @@ AGENT_VISUALLY_COLLATED = {
     (1328, "p1"): "92e21b4c278a20209aee0876cc8a01343015164b40a8a95ab728b12fbf27a776",
     (1328, "p2"): "8d1fd997dc62486777dea055977eb664c36068f9f3dc8b29addf05b813d5a0ee",
 }
+AGENT_VISUAL_COLLATION_DATES = {(1312, "p1"): "2026-12-20"}
 HEADER = re.compile(r"(?m)^Can\.\s*(\d{4})\s*(?:[-T])?")
 PARAGRAPH = re.compile(r"(?m)^[ \t]*§\s*(\d+)\s*[.]")
 ITEM = re.compile(r"(?m)^[ \t]*(?:I\s*o|([1-9]\d*)°)\s+")
@@ -333,6 +337,19 @@ def build() -> dict:
         first_page = PAGE_RANGE.start + bisect.bisect_right(starts, marker.start()) - 1
         last_page = PAGE_RANGE.start + bisect.bisect_right(starts, end - 1) - 1
         clauses = split_canon(raw_canon)
+        if canon == 1312:
+            # The source's §1 is a lead-in followed by two numbered items.
+            # Keep the parent witness over the complete visible §1 span while
+            # retaining the narrower child rows for item-level mapping.
+            p1_start = next(start for identifier, _, start, _ in clauses
+                            if identifier == "p1")
+            p1i2_end = next(stop for identifier, _, _, stop in clauses
+                            if identifier == "p1i2")
+            full_p1 = normalize_fragment(raw_canon[p1_start:p1i2_end])
+            clauses = [(identifier, full_p1, p1_start, p1i2_end)
+                       if identifier == "p1" else clause
+                       for clause in clauses
+                       for identifier in [clause[0]]]
         if not clauses:
             raise ValueError(f"No historical clauses parsed for canon {canon}")
         for identifier, value, start, stop in clauses:
@@ -379,7 +396,8 @@ def build() -> dict:
                     bisect.bisect_right(starts, absolute_start) - 1,
                     "printed_page": PAGE_RANGE.start +
                     bisect.bisect_right(starts, absolute_start) - 31,
-                    "date": "2026-12-19",
+                    "date": AGENT_VISUAL_COLLATION_DATES.get(
+                        (canon, identifier), "2026-12-19"),
                     "normalized_clause_sha256": collated_hash,
                     "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"}
                     if collated_hash else None),
