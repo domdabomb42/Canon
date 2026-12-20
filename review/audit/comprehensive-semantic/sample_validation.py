@@ -148,11 +148,14 @@ def main():
     paths = list((ROOT / "CanonLaw").rglob("*.lean"))
     paths += list((ROOT / "review/stage4").glob("*coverage.json"))
     paths += [ROOT / relative for relative in (
-        "data/processed/reconciled-candidate-inventory.json", "data/source_lock.json",
+        "data/processed/reconciled-candidate-inventory.json", "data/processed/sources.json",
+        "data/source_lock.json", "data/source_corrections.json", "data/editions/registry.json",
         "review/stage5/progress.json", "review/stage7/integration-registry.json",
         "research/stage8/results/definition-mappings.json", "research/stage8/results/stage7-mappings.json",
         "research/stage8/results/lean-correspondence-axioms.json", "results/proof_dependencies.json",
-        "research/stage8/engine.py", "research/spot-check/methodology.md",
+        "research/stage8/engine.py", "research/spot-check/methodology.md", "research/spot-check/sample.py",
+        "review/audit/comprehensive-semantic/sample_validation.py", "review/audit/semantic-post-remediation/sample.py",
+        "review/audit/comprehensive-semantic/inventory.json", "review/audit/comprehensive-semantic/integration-ledger.json",
         "review/audit/semantic-post-remediation/sample-manifest.json",
     )]
     manifest["input_sha256"] = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
